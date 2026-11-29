@@ -1,0 +1,67 @@
+{
+  "run": "4-mixed-087ceba6",
+  "hostSha256": "5b0794cbb56f950c0c862770004ac8f19c5a907063d5d562075224daf8c1e102",
+  "roster": "Lucie+Potency,Ashka,Freya,Thorn+SinisterSap",
+  "clients": [
+    {
+      "client": "client-1",
+      "recording": "261129-140822.clientreplay",
+      "decodedSnapshots": 1584
+    },
+    {
+      "client": "client-2",
+      "recording": "261129-140823.clientreplay",
+      "decodedSnapshots": 1584
+    },
+    {
+      "client": "client-3",
+      "recording": "261129-140824.clientreplay",
+      "decodedSnapshots": 1584
+    },
+    {
+      "client": "client-4",
+      "recording": "261129-140825.clientreplay",
+      "decodedSnapshots": 1584
+    }
+  ],
+  "events": [
+    {
+      "release": 876,
+      "hit": 880,
+      "end": 906,
+      "reason": "Clarity",
+      "casterEnergy": 8.0,
+      "healthOnHit": 232.0,
+      "healthOnRemoval": 236.0,
+      "shieldBeforeRemoval": 20.0,
+      "castSeconds": 29.2
+    },
+    {
+      "release": 1170,
+      "hit": 1174,
+      "end": 1239,
+      "reason": "duration",
+      "casterEnergy": 16.0,
+      "healthOnHit": 228.0,
+      "healthOnRemoval": 216.0,
+      "shieldBeforeRemoval": 20.0,
+      "castSeconds": 39.0
+    },
+    {
+      "release": 1479,
+      "hit": 1484,
+      "end": 1515,
+      "reason": "shield broken",
+      "casterEnergy": 24.0,
+      "healthOnHit": 208.0,
+      "healthOnRemoval": 195.0,
+      "shieldBeforeRemoval": 5.0,
+      "castSeconds": 49.3
+    }
+  ],
+  "ownerCooldownEnds": [
+    37.7,
+    47.5,
+    57.8
+  ]
+}

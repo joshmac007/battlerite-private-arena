@@ -1,0 +1,151 @@
+{
+  "run": "4-mixed-1b358834",
+  "hostSha256": "dbc441049989216403a3e646b7765317c46e88022026875e0ed126fb9b507840",
+  "clients": [
+    {
+      "client": "client-1",
+      "replay": "261129-182708.clientreplay",
+      "decoded": 1179
+    },
+    {
+      "client": "client-2",
+      "replay": "261129-182709.clientreplay",
+      "decoded": 1179
+    },
+    {
+      "client": "client-3",
+      "replay": "261129-182710.clientreplay",
+      "decoded": 1179
+    },
+    {
+      "client": "client-4",
+      "replay": "261129-182711.clientreplay",
+      "decoded": 1179
+    }
+  ],
+  "encounter": {
+    "shots": [
+      {
+        "ability": 1497250588,
+        "release": 864,
+        "hit": 869,
+        "damage": 22.0,
+        "energy": 8.0
+      },
+      {
+        "ability": 1529787171,
+        "release": 890,
+        "hit": 897,
+        "damage": 17.0,
+        "energy": 7.0
+      },
+      {
+        "ability": 385747261,
+        "release": 920,
+        "hit": 927,
+        "damage": 17.0,
+        "energy": 7.0
+      },
+      {
+        "ability": 1529787171,
+        "release": 979,
+        "hit": 986,
+        "damage": 17.0,
+        "energy": 7.0
+      },
+      {
+        "ability": 1497250588,
+        "release": 1019,
+        "hit": 1024,
+        "damage": 28.0,
+        "energy": 8.0
+      },
+      {
+        "ability": 1529787171,
+        "release": 1229,
+        "hit": 1236,
+        "damage": 15.0,
+        "energy": 7.0
+      }
+    ],
+    "start": 869,
+    "end": 1106,
+    "samples": 237,
+    "maxFactorError": 6.666666818588851e-08,
+    "initialSpeed": 3.59,
+    "minimumSpeed": 3.44,
+    "recoveredSpeed": 3.75,
+    "castBars": [
+      {
+        "onset": 845,
+        "release": 864,
+        "windup": [
+          0.03,
+          0.07,
+          0.1,
+          0.14,
+          0.18,
+          0.21,
+          0.25,
+          0.28,
+          0.32,
+          0.36,
+          0.39,
+          0.43,
+          0.47,
+          0.5,
+          0.54,
+          0.57,
+          0.61,
+          0.65,
+          0.68
+        ],
+        "recovery": [
+          0.0,
+          0.03,
+          0.06
+        ]
+      },
+      {
+        "onset": 1000,
+        "release": 1019,
+        "windup": [
+          0.03,
+          0.07,
+          0.1,
+          0.14,
+          0.18,
+          0.21,
+          0.25,
+          0.28,
+          0.32,
+          0.36,
+          0.39,
+          0.43,
+          0.47,
+          0.5,
+          0.54,
+          0.57,
+          0.61,
+          0.65,
+          0.68
+        ],
+        "recovery": [
+          0.0,
+          0.03,
+          0.06
+        ]
+      }
+    ]
+  },
+  "ownerCooldowns": [
+    [
+      864,
+      32.9
+    ],
+    [
+      1019,
+      38.1
+    ]
+  ]
+}

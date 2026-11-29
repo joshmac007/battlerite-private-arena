@@ -1,0 +1,83 @@
+{
+  "scope": "Single private E cast with no battlerites, against Bakko on Mount Araz; four local native clients.",
+  "gameplayVersion": 410,
+  "run": "4-mixed-75f050f5",
+  "hostSha256": "b23c26d7307c5e83b6faf63290ce5f1d0d06efa30e9b726a5dd9a61779c13194",
+  "clients": [
+    {
+      "client": "client-1",
+      "unparsedSnapshots": {},
+      "ownerHud": false,
+      "renderedCastClips": [],
+      "events": {
+        "release": 842,
+        "contact": 849,
+        "return": 858,
+        "pushEnd": 866,
+        "snareEnd": 894,
+        "reboundEndpoint": [
+          -2.26,
+          1.01
+        ],
+        "energyGain": 6
+      }
+    },
+    {
+      "client": "client-2",
+      "unparsedSnapshots": {},
+      "ownerHud": false,
+      "renderedCastClips": [],
+      "events": {
+        "release": 842,
+        "contact": 849,
+        "return": 858,
+        "pushEnd": 866,
+        "snareEnd": 894,
+        "reboundEndpoint": [
+          -2.26,
+          1.01
+        ],
+        "energyGain": 6
+      }
+    },
+    {
+      "client": "client-3",
+      "unparsedSnapshots": {},
+      "ownerHud": true,
+      "renderedCastClips": [
+        "Igniter_Inair",
+        "Igniter_LavaStream"
+      ],
+      "events": {
+        "release": 842,
+        "contact": 849,
+        "return": 858,
+        "pushEnd": 866,
+        "snareEnd": 894,
+        "reboundEndpoint": [
+          -2.26,
+          1.01
+        ],
+        "energyGain": 6
+      }
+    },
+    {
+      "client": "client-4",
+      "unparsedSnapshots": {},
+      "ownerHud": false,
+      "renderedCastClips": [],
+      "events": {
+        "release": 842,
+        "contact": 849,
+        "return": 858,
+        "pushEnd": 866,
+        "snareEnd": 894,
+        "reboundEndpoint": [
+          -2.26,
+          1.01
+        ],
+        "energyGain": 6
+      }
+    }
+  ]
+}

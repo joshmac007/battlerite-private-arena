@@ -1,0 +1,112 @@
+{
+  "gameplayVersion": 410,
+  "run": "4-mixed-30b808ae",
+  "hostSha256": "c89aedd127ee0206c70da7f935e05227fdf8a2bbe0005bdf6f8ce0afb3c13716",
+  "scope": "One empty-loadout Q against Bakko with four independent local clients. Original comparisons cover cast clocks and the coincident health loss on an attributed stun target. Original stun termination, multi-target energy and battlerite variants remain unverified.",
+  "originalComparisons": [
+    {
+      "recording": "261124-055058.clientreplay",
+      "originalRelease": 460,
+      "matchedClockFields": [
+        "firstObservedCast",
+        "postCastClear",
+        "impact"
+      ],
+      "healthLossOnStunnedTargets": [
+        20.0
+      ]
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "originalRelease": 629,
+      "matchedClockFields": [
+        "firstObservedCast",
+        "postCastClear",
+        "impact"
+      ],
+      "healthLossOnStunnedTargets": []
+    }
+  ],
+  "clients": [
+    {
+      "client": "client-1",
+      "ownerHud": false,
+      "ownerCooldownDeadlines": [],
+      "renderedClips": [],
+      "events": {
+        "release": 839,
+        "firstObservedCast": 830,
+        "postCastClear": 851,
+        "impact": 869,
+        "stunRemoved": 887,
+        "stunDurationField": 0.6,
+        "damage": 20,
+        "energyGained": 5,
+        "origin": "{X:-2.13 Y:1}",
+        "endpoint": "{X:2.1 Y:0.98}"
+      },
+      "unparsedSnapshots": {}
+    },
+    {
+      "client": "client-2",
+      "ownerHud": false,
+      "ownerCooldownDeadlines": [],
+      "renderedClips": [],
+      "events": {
+        "release": 839,
+        "firstObservedCast": 830,
+        "postCastClear": 851,
+        "impact": 869,
+        "stunRemoved": 887,
+        "stunDurationField": 0.6,
+        "damage": 20,
+        "energyGained": 5,
+        "origin": "{X:-2.13 Y:1}",
+        "endpoint": "{X:2.1 Y:0.98}"
+      },
+      "unparsedSnapshots": {}
+    },
+    {
+      "client": "client-3",
+      "ownerHud": true,
+      "ownerCooldownDeadlines": [
+        36.0
+      ],
+      "renderedClips": [
+        "Igniter_Volcano_Exec"
+      ],
+      "events": {
+        "release": 839,
+        "firstObservedCast": 830,
+        "postCastClear": 851,
+        "impact": 869,
+        "stunRemoved": 887,
+        "stunDurationField": 0.6,
+        "damage": 20,
+        "energyGained": 5,
+        "origin": "{X:-2.13 Y:1}",
+        "endpoint": "{X:2.1 Y:0.98}"
+      },
+      "unparsedSnapshots": {}
+    },
+    {
+      "client": "client-4",
+      "ownerHud": false,
+      "ownerCooldownDeadlines": [],
+      "renderedClips": [],
+      "events": {
+        "release": 839,
+        "firstObservedCast": 830,
+        "postCastClear": 851,
+        "impact": 869,
+        "stunRemoved": 887,
+        "stunDurationField": 0.6,
+        "damage": 20,
+        "energyGained": 5,
+        "origin": "{X:-2.13 Y:1}",
+        "endpoint": "{X:2.1 Y:0.98}"
+      },
+      "unparsedSnapshots": {}
+    }
+  ]
+}

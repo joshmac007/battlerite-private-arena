@@ -1,0 +1,444 @@
+{
+  "gameplayVersion": 410,
+  "match": "4-mixed-13f83e47",
+  "zipSha256": "d07a1818eb90d972bae38b39043f8a82772dde4e7395c58b4e1303710581b7ae",
+  "hostSha256": "57b2c1ef4b109b0f247bdb83e008bb419ad3e93c8da3700abae1bba446d97f16",
+  "scope": "Native clients on one PC, no battlerites. Two primary Fireball hits against Bakko.",
+  "clients": [
+    {
+      "client": "client-1",
+      "recording": "261128-214527.clientreplay",
+      "ownerSlots": {},
+      "observedOwnerCasts": [],
+      "ownerModel": null,
+      "casts": [
+        {
+          "release": 949,
+          "impact": 951,
+          "ability": 2031258179,
+          "projectile": 645237674,
+          "target": [
+            210,
+            1
+          ],
+          "windupTicksFromFirstFlag": 9,
+          "damage": 15.0,
+          "energyGain": 6.0,
+          "launchState": {
+            "Range": "7.3",
+            "StartPosition": "{X:-0.96 Y:0.91}",
+            "Direction": "{X:1 Y:0.01}",
+            "OriginalOwner": "{ Id: 212 Gen: 1}",
+            "Team": "1",
+            "ServerCreateTime": "31.81",
+            "Owner": "{ Id: 212 Gen: 1}",
+            "AbilityType": "11150"
+          }
+        },
+        {
+          "release": 981,
+          "impact": 983,
+          "ability": 436368160,
+          "projectile": 417957450,
+          "target": [
+            210,
+            1
+          ],
+          "windupTicksFromFirstFlag": 9,
+          "damage": 15.0,
+          "energyGain": 6.0,
+          "launchState": {
+            "Range": "7.3",
+            "StartPosition": "{X:-0.96 Y:1.11}",
+            "Direction": "{X:1 Y:0.01}",
+            "OriginalOwner": "{ Id: 212 Gen: 1}",
+            "Team": "1",
+            "ServerCreateTime": "32.88",
+            "Owner": "{ Id: 212 Gen: 1}",
+            "AbilityType": "2446"
+          }
+        }
+      ]
+    },
+    {
+      "client": "client-2",
+      "recording": "261128-214542.clientreplay",
+      "ownerSlots": {},
+      "observedOwnerCasts": [],
+      "ownerModel": null,
+      "casts": [
+        {
+          "release": 949,
+          "impact": 951,
+          "ability": 2031258179,
+          "projectile": 645237674,
+          "target": [
+            210,
+            1
+          ],
+          "windupTicksFromFirstFlag": 9,
+          "damage": 15.0,
+          "energyGain": 6.0,
+          "launchState": {
+            "Range": "7.3",
+            "StartPosition": "{X:-0.96 Y:0.91}",
+            "Direction": "{X:1 Y:0.01}",
+            "OriginalOwner": "{ Id: 212 Gen: 1}",
+            "Team": "1",
+            "ServerCreateTime": "31.81",
+            "Owner": "{ Id: 212 Gen: 1}",
+            "AbilityType": "11150"
+          }
+        },
+        {
+          "release": 981,
+          "impact": 983,
+          "ability": 436368160,
+          "projectile": 417957450,
+          "target": [
+            210,
+            1
+          ],
+          "windupTicksFromFirstFlag": 9,
+          "damage": 15.0,
+          "energyGain": 6.0,
+          "launchState": {
+            "Range": "7.3",
+            "StartPosition": "{X:-0.96 Y:1.11}",
+            "Direction": "{X:1 Y:0.01}",
+            "OriginalOwner": "{ Id: 212 Gen: 1}",
+            "Team": "1",
+            "ServerCreateTime": "32.88",
+            "Owner": "{ Id: 212 Gen: 1}",
+            "AbilityType": "2446"
+          }
+        }
+      ]
+    },
+    {
+      "client": "client-3",
+      "recording": "261128-214555.clientreplay",
+      "ownerSlots": {
+        "0": 2031258179,
+        "1": 5,
+        "2": 47,
+        "3": 776026463,
+        "4": 64240820,
+        "5": 1639501394,
+        "6": 972014570,
+        "8": 1298058293,
+        "14": 430692619,
+        "15": 7984539,
+        "16": 1149962309
+      },
+      "observedOwnerCasts": [
+        {
+          "tick": 942,
+          "ability": 2031258179,
+          "index": 0
+        },
+        {
+          "tick": 972,
+          "ability": 436368160,
+          "index": 1
+        }
+      ],
+      "ownerModel": {
+        "prefabs": [
+          "Igniter_Set01_Tex01_Prefab(Clone)"
+        ],
+        "visibleSamples": 137,
+        "fireballClips": [
+          "Igniter_FireballsHeavy_Left_Antip",
+          "Igniter_FireballsHeavy_Left_Exec",
+          "Igniter_FireballsHeavy_Right_Exec"
+        ]
+      },
+      "casts": [
+        {
+          "release": 949,
+          "impact": 951,
+          "ability": 2031258179,
+          "projectile": 645237674,
+          "target": [
+            210,
+            1
+          ],
+          "windupTicksFromFirstFlag": 9,
+          "damage": 15.0,
+          "energyGain": 6.0,
+          "launchState": {
+            "Range": "7.3",
+            "StartPosition": "{X:-0.96 Y:0.91}",
+            "Direction": "{X:1 Y:0.01}",
+            "OriginalOwner": "{ Id: 212 Gen: 1}",
+            "Team": "1",
+            "ServerCreateTime": "31.81",
+            "Owner": "{ Id: 212 Gen: 1}",
+            "AbilityType": "11150"
+          }
+        },
+        {
+          "release": 981,
+          "impact": 983,
+          "ability": 436368160,
+          "projectile": 417957450,
+          "target": [
+            210,
+            1
+          ],
+          "windupTicksFromFirstFlag": 9,
+          "damage": 15.0,
+          "energyGain": 6.0,
+          "launchState": {
+            "Range": "7.3",
+            "StartPosition": "{X:-0.96 Y:1.11}",
+            "Direction": "{X:1 Y:0.01}",
+            "OriginalOwner": "{ Id: 212 Gen: 1}",
+            "Team": "1",
+            "ServerCreateTime": "32.88",
+            "Owner": "{ Id: 212 Gen: 1}",
+            "AbilityType": "2446"
+          }
+        }
+      ],
+      "ownerSlotChanges": [
+        {
+          "tick": 949,
+          "slot": 0,
+          "abilityIndex": 1,
+          "groupCooldownEnd": 32.2
+        },
+        {
+          "tick": 981,
+          "slot": 0,
+          "abilityIndex": 0,
+          "groupCooldownEnd": 33.3
+        }
+      ],
+      "ownerCastClocks": [
+        {
+          "release": 949,
+          "ability": 2031258179,
+          "owner": [
+            212,
+            1
+          ],
+          "rites": [],
+          "firstObservedWindup": 940,
+          "fromFirstFlagTicks": 9,
+          "fromFirstFlagMillis": 300,
+          "castProgressSamples": [
+            [
+              940,
+              31510,
+              0.04
+            ],
+            [
+              941,
+              31543,
+              0.08
+            ],
+            [
+              942,
+              31577,
+              0.12
+            ],
+            [
+              943,
+              31610,
+              0.16
+            ],
+            [
+              944,
+              31643,
+              0.2
+            ],
+            [
+              945,
+              31677,
+              0.24
+            ],
+            [
+              946,
+              31710,
+              0.28
+            ],
+            [
+              947,
+              31743,
+              0.32
+            ],
+            [
+              948,
+              31777,
+              0.36
+            ]
+          ],
+          "medianCastClockRate": 1.212121212121212,
+          "firstObservedPostCast": 949,
+          "firstObservedPostCastClear": 952,
+          "postCastClearFromRelease": 3,
+          "postCastProgressSamples": [
+            [
+              949,
+              31810,
+              0.0
+            ],
+            [
+              950,
+              31843,
+              0.03
+            ],
+            [
+              951,
+              31877,
+              0.07
+            ]
+          ]
+        },
+        {
+          "release": 981,
+          "ability": 436368160,
+          "owner": [
+            212,
+            1
+          ],
+          "rites": [],
+          "firstObservedWindup": 972,
+          "fromFirstFlagTicks": 9,
+          "fromFirstFlagMillis": 300,
+          "castProgressSamples": [
+            [
+              972,
+              32577,
+              0.04
+            ],
+            [
+              973,
+              32610,
+              0.08
+            ],
+            [
+              974,
+              32643,
+              0.12
+            ],
+            [
+              975,
+              32677,
+              0.16
+            ],
+            [
+              976,
+              32710,
+              0.2
+            ],
+            [
+              977,
+              32743,
+              0.24
+            ],
+            [
+              978,
+              32777,
+              0.28
+            ],
+            [
+              979,
+              32810,
+              0.32
+            ],
+            [
+              980,
+              32843,
+              0.36
+            ]
+          ],
+          "medianCastClockRate": 1.2121212121212115,
+          "firstObservedPostCast": 981,
+          "firstObservedPostCastClear": 984,
+          "postCastClearFromRelease": 3,
+          "postCastProgressSamples": [
+            [
+              981,
+              32877,
+              0.0
+            ],
+            [
+              982,
+              32910,
+              0.03
+            ],
+            [
+              983,
+              32943,
+              0.07
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "client": "client-4",
+      "recording": "261128-214611.clientreplay",
+      "ownerSlots": {},
+      "observedOwnerCasts": [],
+      "ownerModel": null,
+      "casts": [
+        {
+          "release": 949,
+          "impact": 951,
+          "ability": 2031258179,
+          "projectile": 645237674,
+          "target": [
+            210,
+            1
+          ],
+          "windupTicksFromFirstFlag": 9,
+          "damage": 15.0,
+          "energyGain": 6.0,
+          "launchState": {
+            "Range": "7.3",
+            "StartPosition": "{X:-0.96 Y:0.91}",
+            "Direction": "{X:1 Y:0.01}",
+            "OriginalOwner": "{ Id: 212 Gen: 1}",
+            "Team": "1",
+            "ServerCreateTime": "31.81",
+            "Owner": "{ Id: 212 Gen: 1}",
+            "AbilityType": "11150"
+          }
+        },
+        {
+          "release": 981,
+          "impact": 983,
+          "ability": 436368160,
+          "projectile": 417957450,
+          "target": [
+            210,
+            1
+          ],
+          "windupTicksFromFirstFlag": 9,
+          "damage": 15.0,
+          "energyGain": 6.0,
+          "launchState": {
+            "Range": "7.3",
+            "StartPosition": "{X:-0.96 Y:1.11}",
+            "Direction": "{X:1 Y:0.01}",
+            "OriginalOwner": "{ Id: 212 Gen: 1}",
+            "Team": "1",
+            "ServerCreateTime": "32.88",
+            "Owner": "{ Id: 212 Gen: 1}",
+            "AbilityType": "2446"
+          }
+        }
+      ]
+    }
+  ],
+  "completeMatch": [
+    "client-1 saw owner 200, full roster, 3-0 score, three resets and all red deaths. All 12 system children verified. Native score indicator read four score states. Rendered clock 0.0..89.9s.",
+    "client-2 saw owner 210, full roster, 3-0 score, three resets and all red deaths. All 12 system children verified. Native score indicator read four score states. Rendered clock 0.0..89.8s.",
+    "client-3 saw owner 212, full roster, 3-0 score, three resets and all red deaths. All 12 system children verified. Native score indicator read four score states. Rendered clock 0.0..89.8s.",
+    "client-4 saw owner 214, full roster, 3-0 score, three resets and all red deaths. All 12 system children verified. Native score indicator read four score states. Rendered clock 0.0..89.8s."
+  ]
+}

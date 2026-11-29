@@ -1,0 +1,4363 @@
+{
+  "gameplayVersion": 410,
+  "observedChampions": [
+    "Ashka",
+    "Poloma",
+    "Thorn",
+    "Ulric"
+  ],
+  "scope": "Complete observed owner snapshots on playable champion entities, with the original grouped ability rows and all 17 bindings. Tables are indexed by their decoded contents. Missing owner snapshots leave the original hotbar unknown. These records establish controls and grouping only.",
+  "recordings": [
+    {
+      "recording": "261124-053721.clientreplay",
+      "gameplayVersion": 410,
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "matchType": "PRIVATE",
+      "snapshots": 19556,
+      "unparsedSnapshots": {},
+      "counts": {
+        "abilitySystemSpawns": 29,
+        "withoutOwnerBaselineHeader": 21
+      },
+      "candidates": [
+        {
+          "tick": 396,
+          "child": [
+            21,
+            1
+          ],
+          "owner": [
+            20,
+            1
+          ],
+          "champion": 1134478706,
+          "equippedBattlerites": null,
+          "table": "278649bc99e9a1787978b371b0e051f8dfa72c0bffc58f9b0d2a3bac278ab559"
+        },
+        {
+          "tick": 5839,
+          "child": [
+            373,
+            2
+          ],
+          "owner": [
+            372,
+            2
+          ],
+          "champion": 1134478706,
+          "equippedBattlerites": null,
+          "table": "8261b337ea7e0a7fc6e4ed9bb03d09a240abcef9b851d60d9dd475251bf1d470"
+        },
+        {
+          "tick": 11566,
+          "child": [
+            30,
+            3
+          ],
+          "owner": [
+            27,
+            3
+          ],
+          "champion": 1134478706,
+          "equippedBattlerites": null,
+          "table": "8261b337ea7e0a7fc6e4ed9bb03d09a240abcef9b851d60d9dd475251bf1d470"
+        },
+        {
+          "tick": 15218,
+          "child": [
+            21,
+            4
+          ],
+          "owner": [
+            434,
+            5
+          ],
+          "champion": 1134478706,
+          "equippedBattlerites": null,
+          "table": "8261b337ea7e0a7fc6e4ed9bb03d09a240abcef9b851d60d9dd475251bf1d470"
+        }
+      ]
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "gameplayVersion": 410,
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "matchType": "PRIVATE",
+      "snapshots": 19195,
+      "unparsedSnapshots": {},
+      "counts": {
+        "abilitySystemSpawns": 29,
+        "withoutOwnerBaselineHeader": 21
+      },
+      "candidates": [
+        {
+          "tick": 295,
+          "child": [
+            21,
+            1
+          ],
+          "owner": [
+            20,
+            1
+          ],
+          "champion": 1463164578,
+          "equippedBattlerites": null,
+          "table": "802b6f19ca448e91df08662e7edf8cdd370b56a035f88c85301e726a967acfc8"
+        },
+        {
+          "tick": 6358,
+          "child": [
+            23,
+            2
+          ],
+          "owner": [
+            18,
+            2
+          ],
+          "champion": 1463164578,
+          "equippedBattlerites": null,
+          "table": "f03bf6f999aa36e7748a328a6fce757f5f161aa95991925bc7a1c8f83f7a7a0b"
+        },
+        {
+          "tick": 9988,
+          "child": [
+            605,
+            2
+          ],
+          "owner": [
+            604,
+            2
+          ],
+          "champion": 1463164578,
+          "equippedBattlerites": null,
+          "table": "f03bf6f999aa36e7748a328a6fce757f5f161aa95991925bc7a1c8f83f7a7a0b"
+        },
+        {
+          "tick": 14540,
+          "child": [
+            639,
+            3
+          ],
+          "owner": [
+            650,
+            3
+          ],
+          "champion": 1463164578,
+          "equippedBattlerites": null,
+          "table": "f03bf6f999aa36e7748a328a6fce757f5f161aa95991925bc7a1c8f83f7a7a0b"
+        }
+      ]
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "gameplayVersion": 410,
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "matchType": "PRIVATE",
+      "snapshots": 24867,
+      "unparsedSnapshots": {},
+      "counts": {
+        "abilitySystemSpawns": 39,
+        "withoutOwnerBaselineHeader": 31
+      },
+      "candidates": [
+        {
+          "tick": 294,
+          "child": [
+            21,
+            1
+          ],
+          "owner": [
+            20,
+            1
+          ],
+          "champion": 1455985392,
+          "equippedBattlerites": null,
+          "table": "13237e72dcff04d3b9e0ef4916cbff136fa4680d050333e831855955ed106692"
+        },
+        {
+          "tick": 6819,
+          "child": [
+            213,
+            2
+          ],
+          "owner": [
+            219,
+            2
+          ],
+          "champion": 1455985392,
+          "equippedBattlerites": null,
+          "table": "13237e72dcff04d3b9e0ef4916cbff136fa4680d050333e831855955ed106692"
+        },
+        {
+          "tick": 10072,
+          "child": [
+            790,
+            2
+          ],
+          "owner": [
+            806,
+            2
+          ],
+          "champion": 1455985392,
+          "equippedBattlerites": null,
+          "table": "13237e72dcff04d3b9e0ef4916cbff136fa4680d050333e831855955ed106692"
+        },
+        {
+          "tick": 15198,
+          "child": [
+            730,
+            3
+          ],
+          "owner": [
+            716,
+            3
+          ],
+          "champion": 1455985392,
+          "equippedBattlerites": null,
+          "table": "13237e72dcff04d3b9e0ef4916cbff136fa4680d050333e831855955ed106692"
+        },
+        {
+          "tick": 19339,
+          "child": [
+            654,
+            4
+          ],
+          "owner": [
+            651,
+            4
+          ],
+          "champion": 1455985392,
+          "equippedBattlerites": null,
+          "table": "13237e72dcff04d3b9e0ef4916cbff136fa4680d050333e831855955ed106692"
+        }
+      ]
+    },
+    {
+      "recording": "261126-032744.clientreplay",
+      "gameplayVersion": 410,
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "matchType": "TRAINING",
+      "snapshots": 2122,
+      "unparsedSnapshots": {},
+      "counts": {
+        "abilitySystemSpawns": 12,
+        "withoutOwnerBaselineHeader": 6
+      },
+      "candidates": [
+        {
+          "tick": 261,
+          "child": [
+            23,
+            1
+          ],
+          "owner": [
+            22,
+            1
+          ],
+          "champion": 1455985392,
+          "equippedBattlerites": null,
+          "table": "82ab714f061454800fb5986c6744b16607d6b669006d5fea5e8a6410427e8b91"
+        }
+      ]
+    },
+    {
+      "recording": "260623-093850.clientreplay",
+      "gameplayVersion": 410,
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "matchType": "TRAINING",
+      "snapshots": 499,
+      "unparsedSnapshots": {},
+      "counts": {
+        "abilitySystemSpawns": 10,
+        "withoutOwnerBaselineHeader": 7
+      },
+      "candidates": [
+        {
+          "tick": 173,
+          "child": [
+            22,
+            1
+          ],
+          "owner": [
+            21,
+            1
+          ],
+          "champion": 1,
+          "equippedBattlerites": null,
+          "table": "49e80d0ce8681b2981c90416a1c5a17affe0bc25553037552aca4c72f2efb2ae"
+        }
+      ]
+    }
+  ],
+  "tables": {
+    "278649bc99e9a1787978b371b0e051f8dfa72c0bffc58f9b0d2a3bac278ab559": {
+      "charged": "31",
+      "groups": [
+        {
+          "type": 564979068,
+          "fields": {
+            "Cooldown": "8",
+            "AbilitiesInGroup": "3,8",
+            "ShareCooldown": "True",
+            "ShareCharges": "True"
+          }
+        },
+        {
+          "type": 564979068,
+          "fields": {
+            "Cooldown": "10",
+            "AbilitiesInGroup": "5,7",
+            "ShareCooldown": "True",
+            "ShareCharges": "True"
+          }
+        },
+        {
+          "type": 564979068,
+          "fields": {
+            "AbilitiesInGroup": "15,16",
+            "ShareCooldown": "True"
+          }
+        }
+      ],
+      "abilities": [
+        {
+          "type": 540689967,
+          "fields": {
+            "Cooldown": "0.2"
+          }
+        },
+        {
+          "type": 1294678396,
+          "fields": {
+            "AbilityIndex": "1",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 887586317,
+          "fields": {
+            "AbilityIndex": "2",
+            "Cooldown": "12"
+          }
+        },
+        {
+          "type": 920831585,
+          "fields": {
+            "AbilityIndex": "3",
+            "AbilityGroupIndex": "0",
+            "Cooldown": "8"
+          }
+        },
+        {
+          "type": 1237706436,
+          "fields": {
+            "AbilityIndex": "4"
+          }
+        },
+        {
+          "type": 502476848,
+          "fields": {
+            "AbilityIndex": "5",
+            "AbilityGroupIndex": "1",
+            "Cooldown": "10"
+          }
+        },
+        {
+          "type": 577791518,
+          "fields": {
+            "AbilityIndex": "6",
+            "Cooldown": "0.5"
+          }
+        },
+        {
+          "type": 871945642,
+          "fields": {
+            "AbilityIndex": "7",
+            "AbilityGroupIndex": "1",
+            "Cooldown": "10",
+            "IsEXAbility": "True"
+          }
+        },
+        {
+          "type": 740507874,
+          "fields": {
+            "AbilityIndex": "8",
+            "AbilityGroupIndex": "0",
+            "Cooldown": "8",
+            "IsEXAbility": "True"
+          }
+        },
+        {
+          "type": 1186741240,
+          "fields": {
+            "AbilityIndex": "9"
+          }
+        },
+        {
+          "type": 7667133,
+          "fields": {
+            "AbilityIndex": "10",
+            "Cooldown": "6"
+          }
+        },
+        {
+          "type": 1363812572,
+          "fields": {
+            "AbilityIndex": "11",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1298058293,
+          "fields": {
+            "AbilityIndex": "12",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1028311787,
+          "fields": {
+            "AbilityIndex": "13",
+            "Cooldown": "10"
+          }
+        },
+        {
+          "type": 1329737337,
+          "fields": {
+            "AbilityIndex": "14",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 965269796,
+          "fields": {
+            "AbilityIndex": "15",
+            "AbilityGroupIndex": "2",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 1876264193,
+          "fields": {
+            "AbilityIndex": "16",
+            "AbilityGroupIndex": "2",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 602958072,
+          "fields": {
+            "AbilityIndex": "17",
+            "Cooldown": "6"
+          }
+        },
+        {
+          "type": 1649290346,
+          "fields": {
+            "AbilityIndex": "18",
+            "Cooldown": "7"
+          }
+        },
+        {
+          "type": 591132973,
+          "fields": {
+            "AbilityIndex": "19",
+            "Cooldown": "16"
+          }
+        },
+        {
+          "type": 1393303867,
+          "fields": {
+            "AbilityIndex": "20",
+            "Cooldown": "5"
+          }
+        },
+        {
+          "type": 37637017,
+          "fields": {
+            "AbilityIndex": "21",
+            "Cooldown": "0.1"
+          }
+        },
+        {
+          "type": 530368714,
+          "fields": {
+            "AbilityIndex": "22",
+            "Cooldown": "0.2"
+          }
+        },
+        {
+          "type": 870983357,
+          "fields": {
+            "AbilityIndex": "23",
+            "Cooldown": "0.2"
+          }
+        },
+        {
+          "type": 975130159,
+          "fields": {
+            "AbilityIndex": "24",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 1447341572,
+          "fields": {
+            "AbilityIndex": "25",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 433425556,
+          "fields": {
+            "AbilityIndex": "26",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 836168679,
+          "fields": {
+            "AbilityIndex": "27",
+            "Cooldown": "3"
+          }
+        },
+        {
+          "type": 1935901591,
+          "fields": {
+            "AbilityIndex": "28"
+          }
+        },
+        {
+          "type": 620852958,
+          "fields": {
+            "AbilityIndex": "29",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1729744537,
+          "fields": {
+            "AbilityIndex": "30",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 770881663,
+          "fields": {
+            "AbilityIndex": "31",
+            "Charges": "3",
+            "MaxCharges": "3",
+            "Cooldown": "6"
+          }
+        },
+        {
+          "type": 1151396392,
+          "fields": {
+            "AbilityIndex": "32",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 1360928687,
+          "fields": {
+            "AbilityIndex": "33",
+            "Cooldown": "10"
+          }
+        },
+        {
+          "type": 1650642276,
+          "fields": {
+            "AbilityIndex": "34",
+            "Cooldown": "3"
+          }
+        },
+        {
+          "type": 986346145,
+          "fields": {
+            "AbilityIndex": "35",
+            "Cooldown": "5"
+          }
+        },
+        {
+          "type": 1999763350,
+          "fields": {
+            "AbilityIndex": "36",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 137516688,
+          "fields": {
+            "AbilityIndex": "37",
+            "Cooldown": "2"
+          }
+        },
+        {
+          "type": 962772222,
+          "fields": {
+            "AbilityIndex": "38",
+            "Cooldown": "0.4"
+          }
+        },
+        {
+          "type": 2137643535,
+          "fields": {
+            "AbilityIndex": "39",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1196119986,
+          "fields": {
+            "AbilityIndex": "40",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1807520664,
+          "fields": {
+            "AbilityIndex": "41",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 571710541,
+          "fields": {
+            "AbilityIndex": "42",
+            "Cooldown": "0.5"
+          }
+        },
+        {
+          "type": 996635858,
+          "fields": {
+            "AbilityIndex": "43",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1443111587,
+          "fields": {
+            "AbilityIndex": "44",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 141776845,
+          "fields": {
+            "AbilityIndex": "45",
+            "Cooldown": "2.5"
+          }
+        },
+        {
+          "type": 2108381900,
+          "fields": {
+            "AbilityIndex": "46",
+            "Cooldown": "5"
+          }
+        },
+        {
+          "type": 1060000524,
+          "fields": {
+            "AbilityIndex": "47",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 1222222293,
+          "fields": {
+            "AbilityIndex": "48",
+            "Cooldown": "0.5"
+          }
+        },
+        {
+          "type": 1809092962,
+          "fields": {
+            "AbilityIndex": "49",
+            "Cooldown": "8",
+            "IsDisabled": "True"
+          }
+        },
+        {
+          "type": 467383770,
+          "fields": {
+            "AbilityIndex": "50",
+            "Cooldown": "0.5"
+          }
+        },
+        {
+          "type": 1505177735,
+          "fields": {
+            "AbilityIndex": "51",
+            "Cooldown": "6"
+          }
+        }
+      ],
+      "slots": [
+        {
+          "type": 896554138,
+          "fields": {}
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "2"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "3"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "5"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "10"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "1"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "11"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "12"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1",
+            "Disabled": "True"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1",
+            "Disabled": "True"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1",
+            "Disabled": "True"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1",
+            "Disabled": "True"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "49"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "8"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "7"
+          }
+        }
+      ],
+      "boundTypes": [
+        540689967,
+        887586317,
+        920831585,
+        502476848,
+        7667133,
+        1294678396,
+        1363812572,
+        null,
+        1298058293,
+        null,
+        null,
+        null,
+        null,
+        null,
+        1809092962,
+        740507874,
+        871945642
+      ]
+    },
+    "8261b337ea7e0a7fc6e4ed9bb03d09a240abcef9b851d60d9dd475251bf1d470": {
+      "charged": "31",
+      "groups": [
+        {
+          "type": 564979068,
+          "fields": {
+            "Cooldown": "8",
+            "AbilitiesInGroup": "3,8",
+            "ShareCooldown": "True",
+            "ShareCharges": "True"
+          }
+        },
+        {
+          "type": 564979068,
+          "fields": {
+            "Cooldown": "9",
+            "AbilitiesInGroup": "5,7",
+            "ShareCooldown": "True",
+            "ShareCharges": "True"
+          }
+        },
+        {
+          "type": 564979068,
+          "fields": {
+            "AbilitiesInGroup": "15,16",
+            "ShareCooldown": "True"
+          }
+        }
+      ],
+      "abilities": [
+        {
+          "type": 540689967,
+          "fields": {
+            "Cooldown": "0.2"
+          }
+        },
+        {
+          "type": 1294678396,
+          "fields": {
+            "AbilityIndex": "1",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 887586317,
+          "fields": {
+            "AbilityIndex": "2",
+            "Cooldown": "12"
+          }
+        },
+        {
+          "type": 920831585,
+          "fields": {
+            "AbilityIndex": "3",
+            "AbilityGroupIndex": "0",
+            "Cooldown": "8"
+          }
+        },
+        {
+          "type": 1237706436,
+          "fields": {
+            "AbilityIndex": "4"
+          }
+        },
+        {
+          "type": 502476848,
+          "fields": {
+            "AbilityIndex": "5",
+            "AbilityGroupIndex": "1",
+            "Cooldown": "9"
+          }
+        },
+        {
+          "type": 577791518,
+          "fields": {
+            "AbilityIndex": "6",
+            "Cooldown": "0.5"
+          }
+        },
+        {
+          "type": 871945642,
+          "fields": {
+            "AbilityIndex": "7",
+            "AbilityGroupIndex": "1",
+            "Cooldown": "9",
+            "IsEXAbility": "True"
+          }
+        },
+        {
+          "type": 740507874,
+          "fields": {
+            "AbilityIndex": "8",
+            "AbilityGroupIndex": "0",
+            "Cooldown": "8",
+            "IsEXAbility": "True"
+          }
+        },
+        {
+          "type": 1186741240,
+          "fields": {
+            "AbilityIndex": "9"
+          }
+        },
+        {
+          "type": 7667133,
+          "fields": {
+            "AbilityIndex": "10",
+            "Cooldown": "6"
+          }
+        },
+        {
+          "type": 1363812572,
+          "fields": {
+            "AbilityIndex": "11",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1298058293,
+          "fields": {
+            "AbilityIndex": "12",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1028311787,
+          "fields": {
+            "AbilityIndex": "13",
+            "Cooldown": "10"
+          }
+        },
+        {
+          "type": 1329737337,
+          "fields": {
+            "AbilityIndex": "14",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 965269796,
+          "fields": {
+            "AbilityIndex": "15",
+            "AbilityGroupIndex": "2",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 1876264193,
+          "fields": {
+            "AbilityIndex": "16",
+            "AbilityGroupIndex": "2",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 602958072,
+          "fields": {
+            "AbilityIndex": "17",
+            "Cooldown": "6"
+          }
+        },
+        {
+          "type": 1649290346,
+          "fields": {
+            "AbilityIndex": "18",
+            "Cooldown": "7"
+          }
+        },
+        {
+          "type": 591132973,
+          "fields": {
+            "AbilityIndex": "19",
+            "Cooldown": "16"
+          }
+        },
+        {
+          "type": 1393303867,
+          "fields": {
+            "AbilityIndex": "20",
+            "Cooldown": "5"
+          }
+        },
+        {
+          "type": 37637017,
+          "fields": {
+            "AbilityIndex": "21",
+            "Cooldown": "0.1"
+          }
+        },
+        {
+          "type": 530368714,
+          "fields": {
+            "AbilityIndex": "22",
+            "Cooldown": "0.2"
+          }
+        },
+        {
+          "type": 870983357,
+          "fields": {
+            "AbilityIndex": "23",
+            "Cooldown": "0.2"
+          }
+        },
+        {
+          "type": 975130159,
+          "fields": {
+            "AbilityIndex": "24",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 1447341572,
+          "fields": {
+            "AbilityIndex": "25",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 433425556,
+          "fields": {
+            "AbilityIndex": "26",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 836168679,
+          "fields": {
+            "AbilityIndex": "27",
+            "Cooldown": "3"
+          }
+        },
+        {
+          "type": 1935901591,
+          "fields": {
+            "AbilityIndex": "28"
+          }
+        },
+        {
+          "type": 620852958,
+          "fields": {
+            "AbilityIndex": "29",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1729744537,
+          "fields": {
+            "AbilityIndex": "30",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 770881663,
+          "fields": {
+            "AbilityIndex": "31",
+            "Charges": "3",
+            "MaxCharges": "3",
+            "Cooldown": "6"
+          }
+        },
+        {
+          "type": 1151396392,
+          "fields": {
+            "AbilityIndex": "32",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 1360928687,
+          "fields": {
+            "AbilityIndex": "33",
+            "Cooldown": "10"
+          }
+        },
+        {
+          "type": 1650642276,
+          "fields": {
+            "AbilityIndex": "34",
+            "Cooldown": "3"
+          }
+        },
+        {
+          "type": 986346145,
+          "fields": {
+            "AbilityIndex": "35",
+            "Cooldown": "5"
+          }
+        },
+        {
+          "type": 1999763350,
+          "fields": {
+            "AbilityIndex": "36",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 137516688,
+          "fields": {
+            "AbilityIndex": "37",
+            "Cooldown": "2"
+          }
+        },
+        {
+          "type": 962772222,
+          "fields": {
+            "AbilityIndex": "38",
+            "Cooldown": "0.4"
+          }
+        },
+        {
+          "type": 2137643535,
+          "fields": {
+            "AbilityIndex": "39",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1196119986,
+          "fields": {
+            "AbilityIndex": "40",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1807520664,
+          "fields": {
+            "AbilityIndex": "41",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 571710541,
+          "fields": {
+            "AbilityIndex": "42",
+            "Cooldown": "0.5"
+          }
+        },
+        {
+          "type": 996635858,
+          "fields": {
+            "AbilityIndex": "43",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1443111587,
+          "fields": {
+            "AbilityIndex": "44",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 141776845,
+          "fields": {
+            "AbilityIndex": "45",
+            "Cooldown": "2.5"
+          }
+        },
+        {
+          "type": 2108381900,
+          "fields": {
+            "AbilityIndex": "46",
+            "Cooldown": "5"
+          }
+        },
+        {
+          "type": 1060000524,
+          "fields": {
+            "AbilityIndex": "47",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 1222222293,
+          "fields": {
+            "AbilityIndex": "48",
+            "Cooldown": "0.5"
+          }
+        },
+        {
+          "type": 1809092962,
+          "fields": {
+            "AbilityIndex": "49",
+            "Cooldown": "8",
+            "IsDisabled": "True"
+          }
+        },
+        {
+          "type": 467383770,
+          "fields": {
+            "AbilityIndex": "50",
+            "Cooldown": "0.5"
+          }
+        },
+        {
+          "type": 1505177735,
+          "fields": {
+            "AbilityIndex": "51",
+            "Cooldown": "6"
+          }
+        }
+      ],
+      "slots": [
+        {
+          "type": 896554138,
+          "fields": {}
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "2"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "3"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "5"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "10"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "1"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "11"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "12"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1",
+            "Disabled": "True"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1",
+            "Disabled": "True"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1",
+            "Disabled": "True"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1",
+            "Disabled": "True"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "49"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "8"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "7"
+          }
+        }
+      ],
+      "boundTypes": [
+        540689967,
+        887586317,
+        920831585,
+        502476848,
+        7667133,
+        1294678396,
+        1363812572,
+        null,
+        1298058293,
+        null,
+        null,
+        null,
+        null,
+        null,
+        1809092962,
+        740507874,
+        871945642
+      ]
+    },
+    "802b6f19ca448e91df08662e7edf8cdd370b56a035f88c85301e726a967acfc8": {
+      "charged": "36",
+      "groups": [
+        {
+          "type": 564979068,
+          "fields": {
+            "Cooldown": "0.1",
+            "AbilitiesInGroup": "0,1,5",
+            "ShareCooldown": "True"
+          }
+        },
+        {
+          "type": 564979068,
+          "fields": {
+            "Cooldown": "0.1",
+            "AbilitiesInGroup": "2,3,4",
+            "ShareCooldown": "True"
+          }
+        },
+        {
+          "type": 564979068,
+          "fields": {
+            "Cooldown": "6",
+            "AbilitiesInGroup": "6,7",
+            "ShareCooldown": "True",
+            "ShareCharges": "True"
+          }
+        },
+        {
+          "type": 564979068,
+          "fields": {
+            "Cooldown": "8",
+            "AbilitiesInGroup": "8,10",
+            "ShareCooldown": "True",
+            "ShareCharges": "True"
+          }
+        },
+        {
+          "type": 564979068,
+          "fields": {
+            "AbilitiesInGroup": "19,20",
+            "ShareCooldown": "True"
+          }
+        }
+      ],
+      "abilities": [
+        {
+          "type": 924650616,
+          "fields": {
+            "AbilityGroupIndex": "0",
+            "Cooldown": "0.1",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 2085496928,
+          "fields": {
+            "AbilityIndex": "1",
+            "AbilityGroupIndex": "0",
+            "Cooldown": "0.1",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 1939205838,
+          "fields": {
+            "AbilityIndex": "2",
+            "AbilityGroupIndex": "1",
+            "Cooldown": "0.1",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 615128300,
+          "fields": {
+            "AbilityIndex": "3",
+            "AbilityGroupIndex": "1",
+            "Cooldown": "0.1",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 423680046,
+          "fields": {
+            "AbilityIndex": "4",
+            "AbilityGroupIndex": "1",
+            "Cooldown": "0.1",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 1861865761,
+          "fields": {
+            "AbilityIndex": "5",
+            "AbilityGroupIndex": "0",
+            "Cooldown": "0.1",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 503632860,
+          "fields": {
+            "AbilityIndex": "6",
+            "AbilityGroupIndex": "2",
+            "Cooldown": "6"
+          }
+        },
+        {
+          "type": 491882699,
+          "fields": {
+            "AbilityIndex": "7",
+            "AbilityGroupIndex": "2",
+            "Cooldown": "6",
+            "IsEXAbility": "True"
+          }
+        },
+        {
+          "type": 1959850778,
+          "fields": {
+            "AbilityIndex": "8",
+            "AbilityGroupIndex": "3",
+            "Cooldown": "8"
+          }
+        },
+        {
+          "type": 2105064273,
+          "fields": {
+            "AbilityIndex": "9"
+          }
+        },
+        {
+          "type": 97621559,
+          "fields": {
+            "AbilityIndex": "10",
+            "AbilityGroupIndex": "3",
+            "Cooldown": "8",
+            "IsEXAbility": "True"
+          }
+        },
+        {
+          "type": 1104790984,
+          "fields": {
+            "AbilityIndex": "11",
+            "Cooldown": "8"
+          }
+        },
+        {
+          "type": 967473878,
+          "fields": {
+            "AbilityIndex": "12",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 571225273,
+          "fields": {
+            "AbilityIndex": "13",
+            "Cooldown": "10"
+          }
+        },
+        {
+          "type": 735405928,
+          "fields": {
+            "AbilityIndex": "14",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 1086483653,
+          "fields": {
+            "AbilityIndex": "15",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1298058293,
+          "fields": {
+            "AbilityIndex": "16",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1028311787,
+          "fields": {
+            "AbilityIndex": "17",
+            "Cooldown": "10"
+          }
+        },
+        {
+          "type": 1329737337,
+          "fields": {
+            "AbilityIndex": "18",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 965269796,
+          "fields": {
+            "AbilityIndex": "19",
+            "AbilityGroupIndex": "4",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 1876264193,
+          "fields": {
+            "AbilityIndex": "20",
+            "AbilityGroupIndex": "4",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 602958072,
+          "fields": {
+            "AbilityIndex": "21",
+            "Cooldown": "6"
+          }
+        },
+        {
+          "type": 1649290346,
+          "fields": {
+            "AbilityIndex": "22",
+            "Cooldown": "7"
+          }
+        },
+        {
+          "type": 591132973,
+          "fields": {
+            "AbilityIndex": "23",
+            "Cooldown": "16"
+          }
+        },
+        {
+          "type": 1393303867,
+          "fields": {
+            "AbilityIndex": "24",
+            "Cooldown": "5"
+          }
+        },
+        {
+          "type": 37637017,
+          "fields": {
+            "AbilityIndex": "25",
+            "Cooldown": "0.1"
+          }
+        },
+        {
+          "type": 530368714,
+          "fields": {
+            "AbilityIndex": "26",
+            "Cooldown": "0.2"
+          }
+        },
+        {
+          "type": 870983357,
+          "fields": {
+            "AbilityIndex": "27",
+            "Cooldown": "0.2"
+          }
+        },
+        {
+          "type": 975130159,
+          "fields": {
+            "AbilityIndex": "28",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 1447341572,
+          "fields": {
+            "AbilityIndex": "29",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 433425556,
+          "fields": {
+            "AbilityIndex": "30",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 836168679,
+          "fields": {
+            "AbilityIndex": "31",
+            "Cooldown": "3"
+          }
+        },
+        {
+          "type": 1935901591,
+          "fields": {
+            "AbilityIndex": "32"
+          }
+        },
+        {
+          "type": 577791518,
+          "fields": {
+            "AbilityIndex": "33",
+            "Cooldown": "0.5"
+          }
+        },
+        {
+          "type": 620852958,
+          "fields": {
+            "AbilityIndex": "34",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1729744537,
+          "fields": {
+            "AbilityIndex": "35",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 770881663,
+          "fields": {
+            "AbilityIndex": "36",
+            "Charges": "3",
+            "MaxCharges": "3",
+            "Cooldown": "6"
+          }
+        },
+        {
+          "type": 1151396392,
+          "fields": {
+            "AbilityIndex": "37",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 1360928687,
+          "fields": {
+            "AbilityIndex": "38",
+            "Cooldown": "10"
+          }
+        },
+        {
+          "type": 1650642276,
+          "fields": {
+            "AbilityIndex": "39",
+            "Cooldown": "3"
+          }
+        },
+        {
+          "type": 986346145,
+          "fields": {
+            "AbilityIndex": "40",
+            "Cooldown": "5"
+          }
+        },
+        {
+          "type": 1999763350,
+          "fields": {
+            "AbilityIndex": "41",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 137516688,
+          "fields": {
+            "AbilityIndex": "42",
+            "Cooldown": "2"
+          }
+        },
+        {
+          "type": 962772222,
+          "fields": {
+            "AbilityIndex": "43",
+            "Cooldown": "0.4"
+          }
+        },
+        {
+          "type": 2137643535,
+          "fields": {
+            "AbilityIndex": "44",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1196119986,
+          "fields": {
+            "AbilityIndex": "45",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1807520664,
+          "fields": {
+            "AbilityIndex": "46",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 571710541,
+          "fields": {
+            "AbilityIndex": "47",
+            "Cooldown": "0.5"
+          }
+        },
+        {
+          "type": 996635858,
+          "fields": {
+            "AbilityIndex": "48",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1443111587,
+          "fields": {
+            "AbilityIndex": "49",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 141776845,
+          "fields": {
+            "AbilityIndex": "50",
+            "Cooldown": "2.5"
+          }
+        },
+        {
+          "type": 2108381900,
+          "fields": {
+            "AbilityIndex": "51",
+            "Cooldown": "5"
+          }
+        },
+        {
+          "type": 1060000524,
+          "fields": {
+            "AbilityIndex": "52",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 1222222293,
+          "fields": {
+            "AbilityIndex": "53",
+            "Cooldown": "0.5"
+          }
+        },
+        {
+          "type": 688293722,
+          "fields": {
+            "AbilityIndex": "54",
+            "Cooldown": "8",
+            "IsDisabled": "True"
+          }
+        },
+        {
+          "type": 467383770,
+          "fields": {
+            "AbilityIndex": "55",
+            "Cooldown": "0.5"
+          }
+        }
+      ],
+      "slots": [
+        {
+          "type": 896554138,
+          "fields": {}
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "6"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "8"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "11"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "13"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "14"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "15"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "16"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1",
+            "Disabled": "True"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1",
+            "Disabled": "True"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1",
+            "Disabled": "True"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1",
+            "Disabled": "True"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "54"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "7"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "10"
+          }
+        }
+      ],
+      "boundTypes": [
+        924650616,
+        503632860,
+        1959850778,
+        1104790984,
+        571225273,
+        735405928,
+        1086483653,
+        null,
+        1298058293,
+        null,
+        null,
+        null,
+        null,
+        null,
+        688293722,
+        491882699,
+        97621559
+      ]
+    },
+    "f03bf6f999aa36e7748a328a6fce757f5f161aa95991925bc7a1c8f83f7a7a0b": {
+      "charged": "36",
+      "groups": [
+        {
+          "type": 564979068,
+          "fields": {
+            "Cooldown": "0.1",
+            "AbilitiesInGroup": "0,1,5",
+            "ShareCooldown": "True"
+          }
+        },
+        {
+          "type": 564979068,
+          "fields": {
+            "Cooldown": "0.1",
+            "AbilitiesInGroup": "2,3,4",
+            "ShareCooldown": "True"
+          }
+        },
+        {
+          "type": 564979068,
+          "fields": {
+            "Cooldown": "6",
+            "AbilitiesInGroup": "6,7",
+            "ShareCooldown": "True",
+            "ShareCharges": "True"
+          }
+        },
+        {
+          "type": 564979068,
+          "fields": {
+            "Cooldown": "8",
+            "AbilitiesInGroup": "8,10",
+            "ShareCooldown": "True",
+            "ShareCharges": "True"
+          }
+        },
+        {
+          "type": 564979068,
+          "fields": {
+            "AbilitiesInGroup": "19,20",
+            "ShareCooldown": "True"
+          }
+        }
+      ],
+      "abilities": [
+        {
+          "type": 924650616,
+          "fields": {
+            "AbilityGroupIndex": "0",
+            "Cooldown": "0.1",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 2085496928,
+          "fields": {
+            "AbilityIndex": "1",
+            "AbilityGroupIndex": "0",
+            "Cooldown": "0.1",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 1939205838,
+          "fields": {
+            "AbilityIndex": "2",
+            "AbilityGroupIndex": "1",
+            "Cooldown": "0.1",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 615128300,
+          "fields": {
+            "AbilityIndex": "3",
+            "AbilityGroupIndex": "1",
+            "Cooldown": "0.1",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 423680046,
+          "fields": {
+            "AbilityIndex": "4",
+            "AbilityGroupIndex": "1",
+            "Cooldown": "0.1",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 1861865761,
+          "fields": {
+            "AbilityIndex": "5",
+            "AbilityGroupIndex": "0",
+            "Cooldown": "0.1",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 503632860,
+          "fields": {
+            "AbilityIndex": "6",
+            "AbilityGroupIndex": "2",
+            "Cooldown": "6"
+          }
+        },
+        {
+          "type": 491882699,
+          "fields": {
+            "AbilityIndex": "7",
+            "AbilityGroupIndex": "2",
+            "Cooldown": "6",
+            "IsEXAbility": "True"
+          }
+        },
+        {
+          "type": 1959850778,
+          "fields": {
+            "AbilityIndex": "8",
+            "AbilityGroupIndex": "3",
+            "Cooldown": "8"
+          }
+        },
+        {
+          "type": 2105064273,
+          "fields": {
+            "AbilityIndex": "9"
+          }
+        },
+        {
+          "type": 97621559,
+          "fields": {
+            "AbilityIndex": "10",
+            "AbilityGroupIndex": "3",
+            "Cooldown": "8",
+            "IsEXAbility": "True"
+          }
+        },
+        {
+          "type": 1104790984,
+          "fields": {
+            "AbilityIndex": "11",
+            "Cooldown": "8"
+          }
+        },
+        {
+          "type": 967473878,
+          "fields": {
+            "AbilityIndex": "12",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 571225273,
+          "fields": {
+            "AbilityIndex": "13",
+            "Cooldown": "8.5"
+          }
+        },
+        {
+          "type": 735405928,
+          "fields": {
+            "AbilityIndex": "14",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 1086483653,
+          "fields": {
+            "AbilityIndex": "15",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1298058293,
+          "fields": {
+            "AbilityIndex": "16",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1028311787,
+          "fields": {
+            "AbilityIndex": "17",
+            "Cooldown": "10"
+          }
+        },
+        {
+          "type": 1329737337,
+          "fields": {
+            "AbilityIndex": "18",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 965269796,
+          "fields": {
+            "AbilityIndex": "19",
+            "AbilityGroupIndex": "4",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 1876264193,
+          "fields": {
+            "AbilityIndex": "20",
+            "AbilityGroupIndex": "4",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 602958072,
+          "fields": {
+            "AbilityIndex": "21",
+            "Cooldown": "6"
+          }
+        },
+        {
+          "type": 1649290346,
+          "fields": {
+            "AbilityIndex": "22",
+            "Cooldown": "7"
+          }
+        },
+        {
+          "type": 591132973,
+          "fields": {
+            "AbilityIndex": "23",
+            "Cooldown": "16"
+          }
+        },
+        {
+          "type": 1393303867,
+          "fields": {
+            "AbilityIndex": "24",
+            "Cooldown": "5"
+          }
+        },
+        {
+          "type": 37637017,
+          "fields": {
+            "AbilityIndex": "25",
+            "Cooldown": "0.1"
+          }
+        },
+        {
+          "type": 530368714,
+          "fields": {
+            "AbilityIndex": "26",
+            "Cooldown": "0.2"
+          }
+        },
+        {
+          "type": 870983357,
+          "fields": {
+            "AbilityIndex": "27",
+            "Cooldown": "0.2"
+          }
+        },
+        {
+          "type": 975130159,
+          "fields": {
+            "AbilityIndex": "28",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 1447341572,
+          "fields": {
+            "AbilityIndex": "29",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 433425556,
+          "fields": {
+            "AbilityIndex": "30",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 836168679,
+          "fields": {
+            "AbilityIndex": "31",
+            "Cooldown": "3"
+          }
+        },
+        {
+          "type": 1935901591,
+          "fields": {
+            "AbilityIndex": "32"
+          }
+        },
+        {
+          "type": 577791518,
+          "fields": {
+            "AbilityIndex": "33",
+            "Cooldown": "0.5"
+          }
+        },
+        {
+          "type": 620852958,
+          "fields": {
+            "AbilityIndex": "34",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1729744537,
+          "fields": {
+            "AbilityIndex": "35",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 770881663,
+          "fields": {
+            "AbilityIndex": "36",
+            "Charges": "3",
+            "MaxCharges": "3",
+            "Cooldown": "6"
+          }
+        },
+        {
+          "type": 1151396392,
+          "fields": {
+            "AbilityIndex": "37",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 1360928687,
+          "fields": {
+            "AbilityIndex": "38",
+            "Cooldown": "10"
+          }
+        },
+        {
+          "type": 1650642276,
+          "fields": {
+            "AbilityIndex": "39",
+            "Cooldown": "3"
+          }
+        },
+        {
+          "type": 986346145,
+          "fields": {
+            "AbilityIndex": "40",
+            "Cooldown": "5"
+          }
+        },
+        {
+          "type": 1999763350,
+          "fields": {
+            "AbilityIndex": "41",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 137516688,
+          "fields": {
+            "AbilityIndex": "42",
+            "Cooldown": "2"
+          }
+        },
+        {
+          "type": 962772222,
+          "fields": {
+            "AbilityIndex": "43",
+            "Cooldown": "0.4"
+          }
+        },
+        {
+          "type": 2137643535,
+          "fields": {
+            "AbilityIndex": "44",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1196119986,
+          "fields": {
+            "AbilityIndex": "45",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1807520664,
+          "fields": {
+            "AbilityIndex": "46",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 571710541,
+          "fields": {
+            "AbilityIndex": "47",
+            "Cooldown": "0.5"
+          }
+        },
+        {
+          "type": 996635858,
+          "fields": {
+            "AbilityIndex": "48",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1443111587,
+          "fields": {
+            "AbilityIndex": "49",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 141776845,
+          "fields": {
+            "AbilityIndex": "50",
+            "Cooldown": "2.5"
+          }
+        },
+        {
+          "type": 2108381900,
+          "fields": {
+            "AbilityIndex": "51",
+            "Cooldown": "5"
+          }
+        },
+        {
+          "type": 1060000524,
+          "fields": {
+            "AbilityIndex": "52",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 1222222293,
+          "fields": {
+            "AbilityIndex": "53",
+            "Cooldown": "0.5"
+          }
+        },
+        {
+          "type": 688293722,
+          "fields": {
+            "AbilityIndex": "54",
+            "Cooldown": "8",
+            "IsDisabled": "True"
+          }
+        },
+        {
+          "type": 467383770,
+          "fields": {
+            "AbilityIndex": "55",
+            "Cooldown": "0.5"
+          }
+        }
+      ],
+      "slots": [
+        {
+          "type": 896554138,
+          "fields": {}
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "6"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "8"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "11"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "13"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "14"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "15"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "16"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1",
+            "Disabled": "True"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1",
+            "Disabled": "True"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1",
+            "Disabled": "True"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1",
+            "Disabled": "True"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "54"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "7"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "10"
+          }
+        }
+      ],
+      "boundTypes": [
+        924650616,
+        503632860,
+        1959850778,
+        1104790984,
+        571225273,
+        735405928,
+        1086483653,
+        null,
+        1298058293,
+        null,
+        null,
+        null,
+        null,
+        null,
+        688293722,
+        491882699,
+        97621559
+      ]
+    },
+    "13237e72dcff04d3b9e0ef4916cbff136fa4680d050333e831855955ed106692": {
+      "charged": "21,42",
+      "groups": [
+        {
+          "type": 564979068,
+          "fields": {
+            "AbilitiesInGroup": "0,1",
+            "ShareCooldown": "True"
+          }
+        },
+        {
+          "type": 564979068,
+          "fields": {
+            "Cooldown": "7",
+            "AbilitiesInGroup": "2,40",
+            "ShareCooldown": "True",
+            "ShareCharges": "True"
+          }
+        },
+        {
+          "type": 564979068,
+          "fields": {
+            "AbilitiesInGroup": "4,5",
+            "ShareCooldown": "True"
+          }
+        },
+        {
+          "type": 564979068,
+          "fields": {
+            "Cooldown": "8",
+            "AbilitiesInGroup": "43,44",
+            "ShareCooldown": "True",
+            "ShareCharges": "True"
+          }
+        },
+        {
+          "type": 564979068,
+          "fields": {
+            "Cooldown": "0.2",
+            "AbilitiesInGroup": "47,48,49",
+            "ShareCooldown": "True"
+          }
+        }
+      ],
+      "abilities": [
+        {
+          "type": 2014529482,
+          "fields": {
+            "AbilityGroupIndex": "0",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 314427992,
+          "fields": {
+            "AbilityIndex": "1",
+            "AbilityGroupIndex": "0",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 716090704,
+          "fields": {
+            "AbilityIndex": "2",
+            "AbilityGroupIndex": "1",
+            "Cooldown": "7"
+          }
+        },
+        {
+          "type": 1329737337,
+          "fields": {
+            "AbilityIndex": "3",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 965269796,
+          "fields": {
+            "AbilityIndex": "4",
+            "AbilityGroupIndex": "2",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 1876264193,
+          "fields": {
+            "AbilityIndex": "5",
+            "AbilityGroupIndex": "2",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 602958072,
+          "fields": {
+            "AbilityIndex": "6",
+            "Cooldown": "6"
+          }
+        },
+        {
+          "type": 1649290346,
+          "fields": {
+            "AbilityIndex": "7",
+            "Cooldown": "7"
+          }
+        },
+        {
+          "type": 591132973,
+          "fields": {
+            "AbilityIndex": "8",
+            "Cooldown": "16"
+          }
+        },
+        {
+          "type": 1393303867,
+          "fields": {
+            "AbilityIndex": "9",
+            "Cooldown": "5"
+          }
+        },
+        {
+          "type": 37637017,
+          "fields": {
+            "AbilityIndex": "10",
+            "Cooldown": "0.1"
+          }
+        },
+        {
+          "type": 530368714,
+          "fields": {
+            "AbilityIndex": "11",
+            "Cooldown": "0.2"
+          }
+        },
+        {
+          "type": 870983357,
+          "fields": {
+            "AbilityIndex": "12",
+            "Cooldown": "0.2"
+          }
+        },
+        {
+          "type": 975130159,
+          "fields": {
+            "AbilityIndex": "13",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 1447341572,
+          "fields": {
+            "AbilityIndex": "14",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 433425556,
+          "fields": {
+            "AbilityIndex": "15",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 836168679,
+          "fields": {
+            "AbilityIndex": "16",
+            "Cooldown": "3"
+          }
+        },
+        {
+          "type": 1935901591,
+          "fields": {
+            "AbilityIndex": "17"
+          }
+        },
+        {
+          "type": 577791518,
+          "fields": {
+            "AbilityIndex": "18",
+            "Cooldown": "0.5"
+          }
+        },
+        {
+          "type": 620852958,
+          "fields": {
+            "AbilityIndex": "19",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1729744537,
+          "fields": {
+            "AbilityIndex": "20",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 770881663,
+          "fields": {
+            "AbilityIndex": "21",
+            "Charges": "3",
+            "MaxCharges": "3",
+            "Cooldown": "6"
+          }
+        },
+        {
+          "type": 1151396392,
+          "fields": {
+            "AbilityIndex": "22",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 1360928687,
+          "fields": {
+            "AbilityIndex": "23",
+            "Cooldown": "10"
+          }
+        },
+        {
+          "type": 1650642276,
+          "fields": {
+            "AbilityIndex": "24",
+            "Cooldown": "3"
+          }
+        },
+        {
+          "type": 986346145,
+          "fields": {
+            "AbilityIndex": "25",
+            "Cooldown": "5"
+          }
+        },
+        {
+          "type": 1999763350,
+          "fields": {
+            "AbilityIndex": "26",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 137516688,
+          "fields": {
+            "AbilityIndex": "27",
+            "Cooldown": "2"
+          }
+        },
+        {
+          "type": 962772222,
+          "fields": {
+            "AbilityIndex": "28",
+            "Cooldown": "0.4"
+          }
+        },
+        {
+          "type": 2137643535,
+          "fields": {
+            "AbilityIndex": "29",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1196119986,
+          "fields": {
+            "AbilityIndex": "30",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1807520664,
+          "fields": {
+            "AbilityIndex": "31",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 571710541,
+          "fields": {
+            "AbilityIndex": "32",
+            "Cooldown": "0.5"
+          }
+        },
+        {
+          "type": 996635858,
+          "fields": {
+            "AbilityIndex": "33",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1443111587,
+          "fields": {
+            "AbilityIndex": "34",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 141776845,
+          "fields": {
+            "AbilityIndex": "35",
+            "Cooldown": "2.5"
+          }
+        },
+        {
+          "type": 2108381900,
+          "fields": {
+            "AbilityIndex": "36",
+            "Cooldown": "5"
+          }
+        },
+        {
+          "type": 1060000524,
+          "fields": {
+            "AbilityIndex": "37",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 1222222293,
+          "fields": {
+            "AbilityIndex": "38",
+            "Cooldown": "0.5"
+          }
+        },
+        {
+          "type": 1028311787,
+          "fields": {
+            "AbilityIndex": "39",
+            "Cooldown": "10"
+          }
+        },
+        {
+          "type": 1779097781,
+          "fields": {
+            "AbilityIndex": "40",
+            "AbilityGroupIndex": "1",
+            "Cooldown": "7",
+            "IsEXAbility": "True"
+          }
+        },
+        {
+          "type": 1707581693,
+          "fields": {
+            "AbilityIndex": "41",
+            "AbilityGroupIndex": "1",
+            "Cooldown": "7"
+          }
+        },
+        {
+          "type": 1291185906,
+          "fields": {
+            "AbilityIndex": "42",
+            "Charges": "3",
+            "MaxCharges": "3",
+            "Cooldown": "4"
+          }
+        },
+        {
+          "type": 1389576316,
+          "fields": {
+            "AbilityIndex": "43",
+            "AbilityGroupIndex": "3",
+            "Cooldown": "8"
+          }
+        },
+        {
+          "type": 654589575,
+          "fields": {
+            "AbilityIndex": "44",
+            "AbilityGroupIndex": "3",
+            "Cooldown": "8",
+            "IsEXAbility": "True"
+          }
+        },
+        {
+          "type": 1007578494,
+          "fields": {
+            "AbilityIndex": "45",
+            "Cooldown": "9"
+          }
+        },
+        {
+          "type": 622538896,
+          "fields": {
+            "AbilityIndex": "46"
+          }
+        },
+        {
+          "type": 550064645,
+          "fields": {
+            "AbilityIndex": "47",
+            "AbilityGroupIndex": "4",
+            "Cooldown": "0.2",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 771796668,
+          "fields": {
+            "AbilityIndex": "48",
+            "AbilityGroupIndex": "4",
+            "Cooldown": "0.2",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 1665205519,
+          "fields": {
+            "AbilityIndex": "49",
+            "AbilityGroupIndex": "4",
+            "Cooldown": "0.2",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 353791176,
+          "fields": {
+            "AbilityIndex": "50",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 248314929,
+          "fields": {
+            "AbilityIndex": "51",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1298058293,
+          "fields": {
+            "AbilityIndex": "52",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1896416960,
+          "fields": {
+            "AbilityIndex": "53",
+            "Cooldown": "8",
+            "IsDisabled": "True"
+          }
+        },
+        {
+          "type": 467383770,
+          "fields": {
+            "AbilityIndex": "54",
+            "Cooldown": "0.5"
+          }
+        },
+        {
+          "type": 850881741,
+          "fields": {
+            "AbilityIndex": "55"
+          }
+        }
+      ],
+      "slots": [
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "55"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "42"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "2"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "43"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "45"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "50"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "51"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "52"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1",
+            "Disabled": "True"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1",
+            "Disabled": "True"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1",
+            "Disabled": "True"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1",
+            "Disabled": "True"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "53"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "40"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "44"
+          }
+        }
+      ],
+      "boundTypes": [
+        850881741,
+        1291185906,
+        716090704,
+        1389576316,
+        1007578494,
+        353791176,
+        248314929,
+        null,
+        1298058293,
+        null,
+        null,
+        null,
+        null,
+        null,
+        1896416960,
+        1779097781,
+        654589575
+      ]
+    },
+    "82ab714f061454800fb5986c6744b16607d6b669006d5fea5e8a6410427e8b91": {
+      "charged": "21,42",
+      "groups": [
+        {
+          "type": 564979068,
+          "fields": {
+            "AbilitiesInGroup": "0,1",
+            "ShareCooldown": "True"
+          }
+        },
+        {
+          "type": 564979068,
+          "fields": {
+            "Cooldown": "7",
+            "AbilitiesInGroup": "2,40",
+            "ShareCooldown": "True",
+            "ShareCharges": "True"
+          }
+        },
+        {
+          "type": 564979068,
+          "fields": {
+            "AbilitiesInGroup": "4,5",
+            "ShareCooldown": "True"
+          }
+        },
+        {
+          "type": 564979068,
+          "fields": {
+            "Cooldown": "8",
+            "AbilitiesInGroup": "43,44",
+            "ShareCooldown": "True",
+            "ShareCharges": "True"
+          }
+        },
+        {
+          "type": 564979068,
+          "fields": {
+            "Cooldown": "0.2",
+            "AbilitiesInGroup": "47,48,49",
+            "ShareCooldown": "True"
+          }
+        }
+      ],
+      "abilities": [
+        {
+          "type": 2014529482,
+          "fields": {
+            "AbilityGroupIndex": "0",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 314427992,
+          "fields": {
+            "AbilityIndex": "1",
+            "AbilityGroupIndex": "0",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 716090704,
+          "fields": {
+            "AbilityIndex": "2",
+            "AbilityGroupIndex": "1",
+            "Cooldown": "7"
+          }
+        },
+        {
+          "type": 1329737337,
+          "fields": {
+            "AbilityIndex": "3",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 965269796,
+          "fields": {
+            "AbilityIndex": "4",
+            "AbilityGroupIndex": "2",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 1876264193,
+          "fields": {
+            "AbilityIndex": "5",
+            "AbilityGroupIndex": "2",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 602958072,
+          "fields": {
+            "AbilityIndex": "6",
+            "Cooldown": "6"
+          }
+        },
+        {
+          "type": 1649290346,
+          "fields": {
+            "AbilityIndex": "7",
+            "Cooldown": "7"
+          }
+        },
+        {
+          "type": 591132973,
+          "fields": {
+            "AbilityIndex": "8",
+            "Cooldown": "16"
+          }
+        },
+        {
+          "type": 1393303867,
+          "fields": {
+            "AbilityIndex": "9",
+            "Cooldown": "5"
+          }
+        },
+        {
+          "type": 37637017,
+          "fields": {
+            "AbilityIndex": "10",
+            "Cooldown": "0.1"
+          }
+        },
+        {
+          "type": 530368714,
+          "fields": {
+            "AbilityIndex": "11",
+            "Cooldown": "0.2"
+          }
+        },
+        {
+          "type": 870983357,
+          "fields": {
+            "AbilityIndex": "12",
+            "Cooldown": "0.2"
+          }
+        },
+        {
+          "type": 975130159,
+          "fields": {
+            "AbilityIndex": "13",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 1447341572,
+          "fields": {
+            "AbilityIndex": "14",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 433425556,
+          "fields": {
+            "AbilityIndex": "15",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 836168679,
+          "fields": {
+            "AbilityIndex": "16",
+            "Cooldown": "3"
+          }
+        },
+        {
+          "type": 1935901591,
+          "fields": {
+            "AbilityIndex": "17"
+          }
+        },
+        {
+          "type": 577791518,
+          "fields": {
+            "AbilityIndex": "18",
+            "Cooldown": "0.5"
+          }
+        },
+        {
+          "type": 620852958,
+          "fields": {
+            "AbilityIndex": "19",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1729744537,
+          "fields": {
+            "AbilityIndex": "20",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 770881663,
+          "fields": {
+            "AbilityIndex": "21",
+            "Charges": "3",
+            "MaxCharges": "3",
+            "Cooldown": "6"
+          }
+        },
+        {
+          "type": 1151396392,
+          "fields": {
+            "AbilityIndex": "22",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 1360928687,
+          "fields": {
+            "AbilityIndex": "23",
+            "Cooldown": "10"
+          }
+        },
+        {
+          "type": 1650642276,
+          "fields": {
+            "AbilityIndex": "24",
+            "Cooldown": "3"
+          }
+        },
+        {
+          "type": 986346145,
+          "fields": {
+            "AbilityIndex": "25",
+            "Cooldown": "5"
+          }
+        },
+        {
+          "type": 1999763350,
+          "fields": {
+            "AbilityIndex": "26",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 137516688,
+          "fields": {
+            "AbilityIndex": "27",
+            "Cooldown": "2"
+          }
+        },
+        {
+          "type": 962772222,
+          "fields": {
+            "AbilityIndex": "28",
+            "Cooldown": "0.4"
+          }
+        },
+        {
+          "type": 2137643535,
+          "fields": {
+            "AbilityIndex": "29",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1196119986,
+          "fields": {
+            "AbilityIndex": "30",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1807520664,
+          "fields": {
+            "AbilityIndex": "31",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 571710541,
+          "fields": {
+            "AbilityIndex": "32",
+            "Cooldown": "0.5"
+          }
+        },
+        {
+          "type": 996635858,
+          "fields": {
+            "AbilityIndex": "33",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1443111587,
+          "fields": {
+            "AbilityIndex": "34",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 141776845,
+          "fields": {
+            "AbilityIndex": "35",
+            "Cooldown": "2.5"
+          }
+        },
+        {
+          "type": 2108381900,
+          "fields": {
+            "AbilityIndex": "36",
+            "Cooldown": "5"
+          }
+        },
+        {
+          "type": 1060000524,
+          "fields": {
+            "AbilityIndex": "37",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 1222222293,
+          "fields": {
+            "AbilityIndex": "38",
+            "Cooldown": "0.5"
+          }
+        },
+        {
+          "type": 1028311787,
+          "fields": {
+            "AbilityIndex": "39",
+            "Cooldown": "10"
+          }
+        },
+        {
+          "type": 1779097781,
+          "fields": {
+            "AbilityIndex": "40",
+            "AbilityGroupIndex": "1",
+            "Cooldown": "7",
+            "IsEXAbility": "True"
+          }
+        },
+        {
+          "type": 1707581693,
+          "fields": {
+            "AbilityIndex": "41",
+            "AbilityGroupIndex": "1",
+            "Cooldown": "7"
+          }
+        },
+        {
+          "type": 1291185906,
+          "fields": {
+            "AbilityIndex": "42",
+            "Charges": "3",
+            "MaxCharges": "3",
+            "Cooldown": "5.5"
+          }
+        },
+        {
+          "type": 1389576316,
+          "fields": {
+            "AbilityIndex": "43",
+            "AbilityGroupIndex": "3",
+            "Cooldown": "8"
+          }
+        },
+        {
+          "type": 654589575,
+          "fields": {
+            "AbilityIndex": "44",
+            "AbilityGroupIndex": "3",
+            "Cooldown": "8",
+            "IsEXAbility": "True"
+          }
+        },
+        {
+          "type": 1007578494,
+          "fields": {
+            "AbilityIndex": "45",
+            "Cooldown": "9"
+          }
+        },
+        {
+          "type": 622538896,
+          "fields": {
+            "AbilityIndex": "46"
+          }
+        },
+        {
+          "type": 550064645,
+          "fields": {
+            "AbilityIndex": "47",
+            "AbilityGroupIndex": "4",
+            "Cooldown": "0.2",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 771796668,
+          "fields": {
+            "AbilityIndex": "48",
+            "AbilityGroupIndex": "4",
+            "Cooldown": "0.2",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 1665205519,
+          "fields": {
+            "AbilityIndex": "49",
+            "AbilityGroupIndex": "4",
+            "Cooldown": "0.2",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 353791176,
+          "fields": {
+            "AbilityIndex": "50",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 248314929,
+          "fields": {
+            "AbilityIndex": "51",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1298058293,
+          "fields": {
+            "AbilityIndex": "52",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1896416960,
+          "fields": {
+            "AbilityIndex": "53",
+            "hash:-625296199": "1",
+            "Cooldown": "8",
+            "IsDisabled": "False"
+          }
+        },
+        {
+          "type": 850881741,
+          "fields": {
+            "AbilityIndex": "54"
+          }
+        }
+      ],
+      "slots": [
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "54"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "42"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "2"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "43"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "45"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "50"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "51"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "52"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1",
+            "Disabled": "False"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1",
+            "Disabled": "False"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1",
+            "Disabled": "False"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1",
+            "Disabled": "False"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "53"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "40"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "44"
+          }
+        }
+      ],
+      "boundTypes": [
+        850881741,
+        1291185906,
+        716090704,
+        1389576316,
+        1007578494,
+        353791176,
+        248314929,
+        null,
+        1298058293,
+        null,
+        null,
+        null,
+        null,
+        null,
+        1896416960,
+        1779097781,
+        654589575
+      ]
+    },
+    "49e80d0ce8681b2981c90416a1c5a17affe0bc25553037552aca4c72f2efb2ae": {
+      "charged": "31",
+      "groups": [
+        {
+          "type": 564979068,
+          "fields": {
+            "Cooldown": "0.3",
+            "AbilitiesInGroup": "0,1",
+            "ShareCooldown": "True"
+          }
+        },
+        {
+          "type": 564979068,
+          "fields": {
+            "Cooldown": "9",
+            "AbilitiesInGroup": "3,6",
+            "ShareCooldown": "True",
+            "ShareCharges": "True"
+          }
+        },
+        {
+          "type": 564979068,
+          "fields": {
+            "Cooldown": "0.3",
+            "AbilitiesInGroup": "7,8",
+            "ShareCooldown": "True"
+          }
+        },
+        {
+          "type": 564979068,
+          "fields": {
+            "Cooldown": "8",
+            "AbilitiesInGroup": "9,10",
+            "ShareCooldown": "True",
+            "ShareCharges": "True"
+          }
+        },
+        {
+          "type": 564979068,
+          "fields": {
+            "AbilitiesInGroup": "14,15",
+            "ShareCooldown": "True"
+          }
+        },
+        {
+          "type": 564979068,
+          "fields": {
+            "Cooldown": "0.3",
+            "AbilitiesInGroup": "52,53",
+            "ShareCooldown": "True"
+          }
+        }
+      ],
+      "abilities": [
+        {
+          "type": 2031258179,
+          "fields": {
+            "AbilityGroupIndex": "0",
+            "Cooldown": "0.3",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 436368160,
+          "fields": {
+            "AbilityIndex": "1",
+            "AbilityGroupIndex": "0",
+            "Cooldown": "0.3",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 5,
+          "fields": {
+            "AbilityIndex": "2",
+            "Cooldown": "7"
+          }
+        },
+        {
+          "type": 47,
+          "fields": {
+            "AbilityIndex": "3",
+            "AbilityGroupIndex": "1",
+            "Cooldown": "9"
+          }
+        },
+        {
+          "type": 324128599,
+          "fields": {
+            "AbilityIndex": "4",
+            "Cooldown": "0.3"
+          }
+        },
+        {
+          "type": 457292249,
+          "fields": {
+            "AbilityIndex": "5",
+            "Cooldown": "0.3"
+          }
+        },
+        {
+          "type": 7984539,
+          "fields": {
+            "AbilityIndex": "6",
+            "AbilityGroupIndex": "1",
+            "Cooldown": "9",
+            "IsEXAbility": "True"
+          }
+        },
+        {
+          "type": 1927513947,
+          "fields": {
+            "AbilityIndex": "7",
+            "AbilityGroupIndex": "2",
+            "Cooldown": "0.3",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 1652116917,
+          "fields": {
+            "AbilityIndex": "8",
+            "AbilityGroupIndex": "2",
+            "Cooldown": "0.3",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 776026463,
+          "fields": {
+            "AbilityIndex": "9",
+            "AbilityGroupIndex": "3",
+            "Cooldown": "8"
+          }
+        },
+        {
+          "type": 1149962309,
+          "fields": {
+            "AbilityIndex": "10",
+            "AbilityGroupIndex": "3",
+            "Cooldown": "8",
+            "IsEXAbility": "True"
+          }
+        },
+        {
+          "type": 64240820,
+          "fields": {
+            "AbilityIndex": "11",
+            "Cooldown": "9"
+          }
+        },
+        {
+          "type": 957908127,
+          "fields": {
+            "AbilityIndex": "12",
+            "Cooldown": "9"
+          }
+        },
+        {
+          "type": 1329737337,
+          "fields": {
+            "AbilityIndex": "13",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 965269796,
+          "fields": {
+            "AbilityIndex": "14",
+            "AbilityGroupIndex": "4",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 1876264193,
+          "fields": {
+            "AbilityIndex": "15",
+            "AbilityGroupIndex": "4",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 602958072,
+          "fields": {
+            "AbilityIndex": "16",
+            "Cooldown": "6"
+          }
+        },
+        {
+          "type": 1649290346,
+          "fields": {
+            "AbilityIndex": "17",
+            "Cooldown": "7"
+          }
+        },
+        {
+          "type": 591132973,
+          "fields": {
+            "AbilityIndex": "18",
+            "Cooldown": "16"
+          }
+        },
+        {
+          "type": 1393303867,
+          "fields": {
+            "AbilityIndex": "19",
+            "Cooldown": "5"
+          }
+        },
+        {
+          "type": 37637017,
+          "fields": {
+            "AbilityIndex": "20",
+            "Cooldown": "0.1"
+          }
+        },
+        {
+          "type": 530368714,
+          "fields": {
+            "AbilityIndex": "21",
+            "Cooldown": "0.2"
+          }
+        },
+        {
+          "type": 870983357,
+          "fields": {
+            "AbilityIndex": "22",
+            "Cooldown": "0.2"
+          }
+        },
+        {
+          "type": 975130159,
+          "fields": {
+            "AbilityIndex": "23",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 1447341572,
+          "fields": {
+            "AbilityIndex": "24",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 433425556,
+          "fields": {
+            "AbilityIndex": "25",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 836168679,
+          "fields": {
+            "AbilityIndex": "26",
+            "Cooldown": "3"
+          }
+        },
+        {
+          "type": 1935901591,
+          "fields": {
+            "AbilityIndex": "27"
+          }
+        },
+        {
+          "type": 577791518,
+          "fields": {
+            "AbilityIndex": "28",
+            "Cooldown": "0.5"
+          }
+        },
+        {
+          "type": 620852958,
+          "fields": {
+            "AbilityIndex": "29",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1729744537,
+          "fields": {
+            "AbilityIndex": "30",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 770881663,
+          "fields": {
+            "AbilityIndex": "31",
+            "Charges": "3",
+            "MaxCharges": "3",
+            "Cooldown": "6"
+          }
+        },
+        {
+          "type": 1151396392,
+          "fields": {
+            "AbilityIndex": "32",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 1360928687,
+          "fields": {
+            "AbilityIndex": "33",
+            "Cooldown": "10"
+          }
+        },
+        {
+          "type": 1650642276,
+          "fields": {
+            "AbilityIndex": "34",
+            "Cooldown": "3"
+          }
+        },
+        {
+          "type": 986346145,
+          "fields": {
+            "AbilityIndex": "35",
+            "Cooldown": "5"
+          }
+        },
+        {
+          "type": 1999763350,
+          "fields": {
+            "AbilityIndex": "36",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 137516688,
+          "fields": {
+            "AbilityIndex": "37",
+            "Cooldown": "2"
+          }
+        },
+        {
+          "type": 962772222,
+          "fields": {
+            "AbilityIndex": "38",
+            "Cooldown": "0.4"
+          }
+        },
+        {
+          "type": 2137643535,
+          "fields": {
+            "AbilityIndex": "39",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1196119986,
+          "fields": {
+            "AbilityIndex": "40",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1807520664,
+          "fields": {
+            "AbilityIndex": "41",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 571710541,
+          "fields": {
+            "AbilityIndex": "42",
+            "Cooldown": "0.5"
+          }
+        },
+        {
+          "type": 996635858,
+          "fields": {
+            "AbilityIndex": "43",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 1443111587,
+          "fields": {
+            "AbilityIndex": "44",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 141776845,
+          "fields": {
+            "AbilityIndex": "45",
+            "Cooldown": "2.5"
+          }
+        },
+        {
+          "type": 2108381900,
+          "fields": {
+            "AbilityIndex": "46",
+            "Cooldown": "5"
+          }
+        },
+        {
+          "type": 1060000524,
+          "fields": {
+            "AbilityIndex": "47",
+            "Cooldown": "15"
+          }
+        },
+        {
+          "type": 1222222293,
+          "fields": {
+            "AbilityIndex": "48",
+            "Cooldown": "0.5"
+          }
+        },
+        {
+          "type": 1028311787,
+          "fields": {
+            "AbilityIndex": "49",
+            "Cooldown": "10"
+          }
+        },
+        {
+          "type": 1639501394,
+          "fields": {
+            "AbilityIndex": "50",
+            "Cooldown": "20"
+          }
+        },
+        {
+          "type": 972014570,
+          "fields": {
+            "AbilityIndex": "51",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 316487578,
+          "fields": {
+            "AbilityIndex": "52",
+            "AbilityGroupIndex": "5",
+            "Cooldown": "0.3",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 223624760,
+          "fields": {
+            "AbilityIndex": "53",
+            "AbilityGroupIndex": "5",
+            "Cooldown": "0.3",
+            "IsComboAbility": "True"
+          }
+        },
+        {
+          "type": 1298058293,
+          "fields": {
+            "AbilityIndex": "54",
+            "Cooldown": "1"
+          }
+        },
+        {
+          "type": 430692619,
+          "fields": {
+            "AbilityIndex": "55",
+            "hash:-625296199": "1",
+            "Cooldown": "8",
+            "IsDisabled": "False"
+          }
+        },
+        {
+          "type": 1359088453,
+          "fields": {
+            "AbilityIndex": "56",
+            "Cooldown": "7"
+          }
+        },
+        {
+          "type": 1373406035,
+          "fields": {
+            "AbilityIndex": "57",
+            "Cooldown": "7"
+          }
+        },
+        {
+          "type": 1755790702,
+          "fields": {
+            "AbilityIndex": "58",
+            "Cooldown": "7"
+          }
+        },
+        {
+          "type": 1322177529,
+          "fields": {
+            "AbilityIndex": "59",
+            "AbilityGroupIndex": "3",
+            "Cooldown": "8"
+          }
+        }
+      ],
+      "slots": [
+        {
+          "type": 896554138,
+          "fields": {}
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "2"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "3"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "9"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "11"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "50"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "51"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "54"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1",
+            "Disabled": "False"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1",
+            "Disabled": "False"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1",
+            "Disabled": "False"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "-1",
+            "Disabled": "False"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "55"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "6"
+          }
+        },
+        {
+          "type": 896554138,
+          "fields": {
+            "SlotId": "10"
+          }
+        }
+      ],
+      "boundTypes": [
+        2031258179,
+        5,
+        47,
+        776026463,
+        64240820,
+        1639501394,
+        972014570,
+        null,
+        1298058293,
+        null,
+        null,
+        null,
+        null,
+        null,
+        430692619,
+        7984539,
+        1149962309
+      ]
+    }
+  },
+  "layouts": [
+    {
+      "champion": "Ashka",
+      "championId": 1,
+      "table": "49e80d0ce8681b2981c90416a1c5a17affe0bc25553037552aca4c72f2efb2ae",
+      "primaryDifferencesFromInstalledV410": {}
+    },
+    {
+      "champion": "Poloma",
+      "championId": 1134478706,
+      "table": "278649bc99e9a1787978b371b0e051f8dfa72c0bffc58f9b0d2a3bac278ab559",
+      "primaryDifferencesFromInstalledV410": {}
+    },
+    {
+      "champion": "Poloma",
+      "championId": 1134478706,
+      "table": "8261b337ea7e0a7fc6e4ed9bb03d09a240abcef9b851d60d9dd475251bf1d470",
+      "primaryDifferencesFromInstalledV410": {}
+    },
+    {
+      "champion": "Ulric",
+      "championId": 1455985392,
+      "table": "13237e72dcff04d3b9e0ef4916cbff136fa4680d050333e831855955ed106692",
+      "primaryDifferencesFromInstalledV410": {
+        "M1": {
+          "declared": 2014529482,
+          "observed": 850881741
+        }
+      }
+    },
+    {
+      "champion": "Ulric",
+      "championId": 1455985392,
+      "table": "82ab714f061454800fb5986c6744b16607d6b669006d5fea5e8a6410427e8b91",
+      "primaryDifferencesFromInstalledV410": {
+        "M1": {
+          "declared": 2014529482,
+          "observed": 850881741
+        }
+      }
+    },
+    {
+      "champion": "Thorn",
+      "championId": 1463164578,
+      "table": "802b6f19ca448e91df08662e7edf8cdd370b56a035f88c85301e726a967acfc8",
+      "primaryDifferencesFromInstalledV410": {}
+    },
+    {
+      "champion": "Thorn",
+      "championId": 1463164578,
+      "table": "f03bf6f999aa36e7748a328a6fce757f5f161aa95991925bc7a1c8f83f7a7a0b",
+      "primaryDifferencesFromInstalledV410": {}
+    }
+  ],
+  "fieldNamesByHash": {
+    "-625296199": "Stacks"
+  }
+}

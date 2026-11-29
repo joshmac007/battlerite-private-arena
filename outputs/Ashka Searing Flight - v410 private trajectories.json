@@ -1,0 +1,5094 @@
+{
+  "scope": "v410. The original release pose and transmitted initial and locked endpoints drive private Arena inputs. The simulated caster equips Fire Ward when recorded. Other recorded battlerites, original mouse input, intervening actors and landing damage are outside this trajectory comparison. Endpoints in the recording have two decimal places.",
+  "clockDiagnostic": "For each transmitted original pose, interpolate between the private start and endpoint using the private wait and flight durations, sampled on the original world clock.",
+  "summary": {
+    "compared": 43,
+    "skipped": 1,
+    "landingTickErrors": {
+      "0": 33,
+      "-24": 1,
+      "1": 9
+    },
+    "exactTravelDurations": 27,
+    "comparableFinalPositions": 42,
+    "finalWithin0.08": 41,
+    "medianFinalPositionError": 0.007362443419199798
+  },
+  "cases": [
+    {
+      "recording": "261124-055058.clientreplay",
+      "release": 3047,
+      "owner": [
+        38,
+        1
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 23,
+      "retailDurationHundredths": 55,
+      "privateDurationHundredths": 54,
+      "privateWardStartAge": 23,
+      "privateLandingShield": 16,
+      "privateLandingAge": 23,
+      "finalPositionError": 0.01207505087618768,
+      "originalLandingElapsedMillis": 781,
+      "firstPositionErrorAbove0.1": {
+        "age": 12,
+        "error": 0.11017289207356565
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.053222503369463665
+        },
+        {
+          "age": 7,
+          "error": 0.06335553394140105
+        },
+        {
+          "age": 8,
+          "error": 0.07327091122401248
+        },
+        {
+          "age": 9,
+          "error": 0.08207851677852378
+        },
+        {
+          "age": 10,
+          "error": 0.09155242834590976
+        },
+        {
+          "age": 11,
+          "error": 0.09958758824743244
+        },
+        {
+          "age": 12,
+          "error": 0.11017289207356565
+        },
+        {
+          "age": 13,
+          "error": 0.11898473892146863
+        },
+        {
+          "age": 14,
+          "error": 0.12912939907695906
+        },
+        {
+          "age": 15,
+          "error": 0.13960529504912958
+        },
+        {
+          "age": 16,
+          "error": 0.14852925849468962
+        },
+        {
+          "age": 17,
+          "error": 0.1587844943309881
+        },
+        {
+          "age": 18,
+          "error": 0.16726666631471446
+        },
+        {
+          "age": 19,
+          "error": 0.176303146264828
+        },
+        {
+          "age": 20,
+          "error": 0.18555990201975792
+        },
+        {
+          "age": 21,
+          "error": 0.1944855838487771
+        },
+        {
+          "age": 22,
+          "error": 0.20341125185366712
+        },
+        {
+          "age": 23,
+          "error": 0.01207505087618768
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.01207505087618768
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "release": 3838,
+      "owner": [
+        38,
+        1
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 23,
+      "retailDurationHundredths": 55,
+      "privateDurationHundredths": 54,
+      "privateWardStartAge": 23,
+      "privateLandingShield": 16,
+      "privateLandingAge": 23,
+      "finalPositionError": 0.0018310660009129745,
+      "originalLandingElapsedMillis": 780,
+      "firstPositionErrorAbove0.1": {
+        "age": 11,
+        "error": 0.10002448821201375
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.054110471883406314
+        },
+        {
+          "age": 7,
+          "error": 0.06311567039506558
+        },
+        {
+          "age": 8,
+          "error": 0.07212063002572072
+        },
+        {
+          "age": 9,
+          "error": 0.08134766455917444
+        },
+        {
+          "age": 10,
+          "error": 0.08990893513620227
+        },
+        {
+          "age": 11,
+          "error": 0.10002448821201375
+        },
+        {
+          "age": 12,
+          "error": 0.10991680619193488
+        },
+        {
+          "age": 13,
+          "error": 0.11914456141757929
+        },
+        {
+          "age": 14,
+          "error": 0.12925962606571714
+        },
+        {
+          "age": 15,
+          "error": 0.13649005568779202
+        },
+        {
+          "age": 16,
+          "error": 0.14172304886943554
+        },
+        {
+          "age": 17,
+          "error": 0.1482869688837396
+        },
+        {
+          "age": 18,
+          "error": 0.1559603123271777
+        },
+        {
+          "age": 19,
+          "error": 0.1654095415920421
+        },
+        {
+          "age": 20,
+          "error": 0.17375010830238313
+        },
+        {
+          "age": 21,
+          "error": 0.18297704419104083
+        },
+        {
+          "age": 22,
+          "error": 0.1919822567857558
+        },
+        {
+          "age": 23,
+          "error": 0.0018310660009129745
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.009010859445059919
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "release": 4212,
+      "owner": [
+        38,
+        1
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 23,
+      "retailDurationHundredths": 55,
+      "privateDurationHundredths": 55,
+      "privateWardStartAge": 23,
+      "privateLandingShield": 16,
+      "privateLandingAge": 23,
+      "finalPositionError": 0.000852387348914268,
+      "originalLandingElapsedMillis": 781,
+      "firstPositionErrorAbove0.1": {
+        "age": 12,
+        "error": 0.10777702996823096
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.05344494801084213
+        },
+        {
+          "age": 7,
+          "error": 0.06375731659378452
+        },
+        {
+          "age": 8,
+          "error": 0.0727389790021826
+        },
+        {
+          "age": 9,
+          "error": 0.08083225675192425
+        },
+        {
+          "age": 10,
+          "error": 0.08981444556995453
+        },
+        {
+          "age": 11,
+          "error": 0.09790823284379994
+        },
+        {
+          "age": 12,
+          "error": 0.10777702996823096
+        },
+        {
+          "age": 13,
+          "error": 0.11720221336017198
+        },
+        {
+          "age": 14,
+          "error": 0.1228541316066653
+        },
+        {
+          "age": 15,
+          "error": 0.1313936901574368
+        },
+        {
+          "age": 16,
+          "error": 0.14059517048252368
+        },
+        {
+          "age": 17,
+          "error": 0.14957728258960307
+        },
+        {
+          "age": 18,
+          "error": 0.1585590335461011
+        },
+        {
+          "age": 19,
+          "error": 0.16776231393184632
+        },
+        {
+          "age": 20,
+          "error": 0.17741037403427506
+        },
+        {
+          "age": 21,
+          "error": 0.18505966095085136
+        },
+        {
+          "age": 22,
+          "error": 0.19337616417657533
+        },
+        {
+          "age": 23,
+          "error": 0.000852387348914268
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.0071589384558719904
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "release": 6778,
+      "owner": [
+        35,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 22,
+      "retailDurationHundredths": 52,
+      "privateDurationHundredths": 52,
+      "privateWardStartAge": 22,
+      "privateLandingShield": 16,
+      "privateLandingAge": 22,
+      "finalPositionError": 0.005450389431956906,
+      "originalLandingElapsedMillis": 747,
+      "firstPositionErrorAbove0.1": {
+        "age": 12,
+        "error": 0.10089644278788587
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.04770808058362361
+        },
+        {
+          "age": 7,
+          "error": 0.055554879965919256
+        },
+        {
+          "age": 8,
+          "error": 0.0650864996953469
+        },
+        {
+          "age": 9,
+          "error": 0.07377487484172583
+        },
+        {
+          "age": 10,
+          "error": 0.0833078090689596
+        },
+        {
+          "age": 11,
+          "error": 0.09157382719729966
+        },
+        {
+          "age": 12,
+          "error": 0.10089644278788587
+        },
+        {
+          "age": 13,
+          "error": 0.11106534869884573
+        },
+        {
+          "age": 14,
+          "error": 0.11975102794921329
+        },
+        {
+          "age": 15,
+          "error": 0.12886451919311367
+        },
+        {
+          "age": 16,
+          "error": 0.13818598970839754
+        },
+        {
+          "age": 17,
+          "error": 0.14687607649916554
+        },
+        {
+          "age": 18,
+          "error": 0.1555663260016165
+        },
+        {
+          "age": 19,
+          "error": 0.16509961751118038
+        },
+        {
+          "age": 20,
+          "error": 0.17399973586577414
+        },
+        {
+          "age": 21,
+          "error": 0.1803649009264887
+        },
+        {
+          "age": 22,
+          "error": 0.005450389431956906
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.011208315876792227
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "release": 7445,
+      "owner": [
+        35,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 19,
+      "retailDurationHundredths": 42,
+      "privateDurationHundredths": 42,
+      "privateWardStartAge": 19,
+      "privateLandingShield": 16,
+      "privateLandingAge": 19,
+      "finalPositionError": 0.003472196082740024,
+      "originalLandingElapsedMillis": 644,
+      "firstPositionErrorAbove0.1": null,
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.024169889565912112
+        },
+        {
+          "age": 7,
+          "error": 0.03709126894383712
+        },
+        {
+          "age": 8,
+          "error": 0.043767001974058084
+        },
+        {
+          "age": 9,
+          "error": 0.05116139948357123
+        },
+        {
+          "age": 10,
+          "error": 0.05525365900502795
+        },
+        {
+          "age": 11,
+          "error": 0.06063900290833663
+        },
+        {
+          "age": 12,
+          "error": 0.06444518480527174
+        },
+        {
+          "age": 13,
+          "error": 0.06853970285417434
+        },
+        {
+          "age": 14,
+          "error": 0.07306438403827473
+        },
+        {
+          "age": 15,
+          "error": 0.07888225393185086
+        },
+        {
+          "age": 16,
+          "error": 0.08469925080276267
+        },
+        {
+          "age": 17,
+          "error": 0.09166448064965017
+        },
+        {
+          "age": 18,
+          "error": 0.097625924595272
+        },
+        {
+          "age": 19,
+          "error": 0.003472196082740024
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.008130172623304769
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "release": 7860,
+      "owner": [
+        35,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 20,
+      "retailDurationHundredths": 45,
+      "privateDurationHundredths": 44,
+      "privateWardStartAge": 20,
+      "privateLandingShield": 16,
+      "privateLandingAge": 20,
+      "finalPositionError": 0.009632214927403656,
+      "originalLandingElapsedMillis": 678,
+      "firstPositionErrorAbove0.1": {
+        "age": 15,
+        "error": 0.10230294735346813
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.030777729145185208
+        },
+        {
+          "age": 7,
+          "error": 0.04478602143393929
+        },
+        {
+          "age": 8,
+          "error": 0.0519735500882131
+        },
+        {
+          "age": 9,
+          "error": 0.05916224612017526
+        },
+        {
+          "age": 10,
+          "error": 0.06635152966933107
+        },
+        {
+          "age": 11,
+          "error": 0.07288986246608646
+        },
+        {
+          "age": 12,
+          "error": 0.08040571862120574
+        },
+        {
+          "age": 13,
+          "error": 0.0872700707286352
+        },
+        {
+          "age": 14,
+          "error": 0.09446075460484207
+        },
+        {
+          "age": 15,
+          "error": 0.10230294735346813
+        },
+        {
+          "age": 16,
+          "error": 0.10949371150339647
+        },
+        {
+          "age": 17,
+          "error": 0.11505658103943478
+        },
+        {
+          "age": 18,
+          "error": 0.11964172060393724
+        },
+        {
+          "age": 19,
+          "error": 0.12520469549028934
+        },
+        {
+          "age": 20,
+          "error": 0.009632214927403656
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.011876952275326074
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "release": 8271,
+      "owner": [
+        35,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 19,
+      "retailDurationHundredths": 42,
+      "privateDurationHundredths": 42,
+      "privateWardStartAge": 19,
+      "privateLandingShield": 16,
+      "privateLandingAge": 19,
+      "finalPositionError": 0.00844318376848788,
+      "originalLandingElapsedMillis": 643,
+      "firstPositionErrorAbove0.1": null,
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.025834636898119837
+        },
+        {
+          "age": 7,
+          "error": 0.03719330520388897
+        },
+        {
+          "age": 8,
+          "error": 0.04124891196805675
+        },
+        {
+          "age": 9,
+          "error": 0.04502327527899386
+        },
+        {
+          "age": 10,
+          "error": 0.050523473023772025
+        },
+        {
+          "age": 11,
+          "error": 0.05459219556760256
+        },
+        {
+          "age": 12,
+          "error": 0.05981003899535967
+        },
+        {
+          "age": 13,
+          "error": 0.06474266955743793
+        },
+        {
+          "age": 14,
+          "error": 0.06910396191627519
+        },
+        {
+          "age": 15,
+          "error": 0.07289369504462839
+        },
+        {
+          "age": 16,
+          "error": 0.0792616525830853
+        },
+        {
+          "age": 17,
+          "error": 0.08477105125386569
+        },
+        {
+          "age": 18,
+          "error": 0.08913536606351077
+        },
+        {
+          "age": 19,
+          "error": 0.00844318376848788
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.009160074928305343
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "release": 8582,
+      "owner": [
+        35,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 47,
+      "retailDurationHundredths": 53,
+      "privateDurationHundredths": 53,
+      "privateWardStartAge": 23,
+      "privateLandingShield": 16,
+      "privateLandingAge": 23,
+      "finalPositionError": 0.004034251177120419,
+      "originalLandingElapsedMillis": 757,
+      "firstPositionErrorAbove0.1": {
+        "age": 10,
+        "error": 0.3523044639338876
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.05122878891073838
+        },
+        {
+          "age": 7,
+          "error": 0.05994294980987531
+        },
+        {
+          "age": 8,
+          "error": 0.06624844572420563
+        },
+        {
+          "age": 10,
+          "error": 0.3523044639338876
+        },
+        {
+          "age": 11,
+          "error": 0.7827178704240254
+        },
+        {
+          "age": 12,
+          "error": 1.2152704120454392
+        },
+        {
+          "age": 13,
+          "error": 1.6495339780325262
+        },
+        {
+          "age": 14,
+          "error": 2.0850808565855545
+        },
+        {
+          "age": 15,
+          "error": 2.521911428087934
+        },
+        {
+          "age": 16,
+          "error": 2.959169191467004
+        },
+        {
+          "age": 17,
+          "error": 3.39642695750341
+        },
+        {
+          "age": 18,
+          "error": 3.8332572336547375
+        },
+        {
+          "age": 19,
+          "error": 4.269659724850753
+        },
+        {
+          "age": 20,
+          "error": 4.705206486068568
+        },
+        {
+          "age": 21,
+          "error": 5.139042340408478
+        },
+        {
+          "age": 22,
+          "error": 5.571167452626217
+        },
+        {
+          "age": 23,
+          "error": 5.541024629671475
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.011971132455281027
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "release": 8879,
+      "owner": [
+        35,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 21,
+      "retailDurationHundredths": 49,
+      "privateDurationHundredths": 49,
+      "privateWardStartAge": 21,
+      "privateLandingShield": 16,
+      "privateLandingAge": 21,
+      "finalPositionError": 0.01012271774233054,
+      "originalLandingElapsedMillis": 712,
+      "firstPositionErrorAbove0.1": {
+        "age": 14,
+        "error": 0.10578808992429757
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.049730888836256454
+        },
+        {
+          "age": 7,
+          "error": 0.06100000803177734
+        },
+        {
+          "age": 8,
+          "error": 0.06739605199135713
+        },
+        {
+          "age": 9,
+          "error": 0.07340967920353367
+        },
+        {
+          "age": 10,
+          "error": 0.07904097577757116
+        },
+        {
+          "age": 11,
+          "error": 0.08390589210924644
+        },
+        {
+          "age": 12,
+          "error": 0.09107213844882796
+        },
+        {
+          "age": 13,
+          "error": 0.09900493080350735
+        },
+        {
+          "age": 14,
+          "error": 0.10578808992429757
+        },
+        {
+          "age": 15,
+          "error": 0.11448913868684706
+        },
+        {
+          "age": 16,
+          "error": 0.12088891354012117
+        },
+        {
+          "age": 17,
+          "error": 0.12882315191689192
+        },
+        {
+          "age": 18,
+          "error": 0.13637344895001352
+        },
+        {
+          "age": 19,
+          "error": 0.14200810066455682
+        },
+        {
+          "age": 20,
+          "error": 0.14840958353845085
+        },
+        {
+          "age": 21,
+          "error": 0.01012271774233054
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.013042162839492739
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "release": 9165,
+      "owner": [
+        35,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 23,
+      "retailDurationHundredths": 55,
+      "privateDurationHundredths": 54,
+      "privateWardStartAge": 23,
+      "privateLandingShield": 16,
+      "privateLandingAge": 23,
+      "finalPositionError": 0.005798070993011206,
+      "originalLandingElapsedMillis": 779,
+      "firstPositionErrorAbove0.1": {
+        "age": 12,
+        "error": 0.10362218261768517
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.04323497652877899
+        },
+        {
+          "age": 7,
+          "error": 0.05248368986392773
+        },
+        {
+          "age": 8,
+          "error": 0.06262137104553425
+        },
+        {
+          "age": 9,
+          "error": 0.07098406479723132
+        },
+        {
+          "age": 10,
+          "error": 0.08156783778469627
+        },
+        {
+          "age": 11,
+          "error": 0.0943699042917836
+        },
+        {
+          "age": 12,
+          "error": 0.10362218261768517
+        },
+        {
+          "age": 13,
+          "error": 0.11331865721192036
+        },
+        {
+          "age": 14,
+          "error": 0.11502710246545435
+        },
+        {
+          "age": 15,
+          "error": 0.12472340899346274
+        },
+        {
+          "age": 16,
+          "error": 0.13353311081143227
+        },
+        {
+          "age": 17,
+          "error": 0.14056779276273657
+        },
+        {
+          "age": 18,
+          "error": 0.14937667913359207
+        },
+        {
+          "age": 19,
+          "error": 0.15729975764554624
+        },
+        {
+          "age": 20,
+          "error": 0.1652222188230334
+        },
+        {
+          "age": 21,
+          "error": 0.17048157224551885
+        },
+        {
+          "age": 22,
+          "error": 0.17618570034635622
+        },
+        {
+          "age": 23,
+          "error": 0.005798070993011206
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.011663817364911342
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "release": 9450,
+      "owner": [
+        35,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 21,
+      "retailDurationHundredths": 48,
+      "privateDurationHundredths": 48,
+      "privateWardStartAge": 21,
+      "privateLandingShield": 16,
+      "privateLandingAge": 21,
+      "finalPositionError": 0.0014313950550430689,
+      "originalLandingElapsedMillis": 713,
+      "firstPositionErrorAbove0.1": {
+        "age": 14,
+        "error": 0.10542854749189164
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.03944648918839346
+        },
+        {
+          "age": 7,
+          "error": 0.05289847863795344
+        },
+        {
+          "age": 8,
+          "error": 0.0590286849186696
+        },
+        {
+          "age": 9,
+          "error": 0.06700770925374919
+        },
+        {
+          "age": 10,
+          "error": 0.07424889206026211
+        },
+        {
+          "age": 11,
+          "error": 0.08296758158708721
+        },
+        {
+          "age": 12,
+          "error": 0.08946861088085606
+        },
+        {
+          "age": 13,
+          "error": 0.09781924915112479
+        },
+        {
+          "age": 14,
+          "error": 0.10542854749189164
+        },
+        {
+          "age": 15,
+          "error": 0.11414926757238728
+        },
+        {
+          "age": 16,
+          "error": 0.12138893487315908
+        },
+        {
+          "age": 17,
+          "error": 0.12714906402638043
+        },
+        {
+          "age": 18,
+          "error": 0.13512904595672431
+        },
+        {
+          "age": 19,
+          "error": 0.14125949575161306
+        },
+        {
+          "age": 20,
+          "error": 0.1470188380161453
+        },
+        {
+          "age": 21,
+          "error": 0.0014313950550430689
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.009057662182499641
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "release": 11143,
+      "owner": [
+        616,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 23,
+      "retailDurationHundredths": 55,
+      "privateDurationHundredths": 54,
+      "privateWardStartAge": 23,
+      "privateLandingShield": 16,
+      "privateLandingAge": 23,
+      "finalPositionError": 0.007024094723845709,
+      "originalLandingElapsedMillis": 779,
+      "firstPositionErrorAbove0.1": {
+        "age": 13,
+        "error": 0.10406760511223134
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.039684051622106926
+        },
+        {
+          "age": 7,
+          "error": 0.04938486982751396
+        },
+        {
+          "age": 8,
+          "error": 0.05864456872342871
+        },
+        {
+          "age": 9,
+          "error": 0.06923676971400664
+        },
+        {
+          "age": 10,
+          "error": 0.078054409797131
+        },
+        {
+          "age": 11,
+          "error": 0.0873170310584057
+        },
+        {
+          "age": 12,
+          "error": 0.09613563610150194
+        },
+        {
+          "age": 13,
+          "error": 0.10406760511223134
+        },
+        {
+          "age": 14,
+          "error": 0.11333089264888115
+        },
+        {
+          "age": 15,
+          "error": 0.11860146335652032
+        },
+        {
+          "age": 16,
+          "error": 0.12431569858206394
+        },
+        {
+          "age": 17,
+          "error": 0.13047414638253654
+        },
+        {
+          "age": 18,
+          "error": 0.13752099540647097
+        },
+        {
+          "age": 19,
+          "error": 0.14722874189850046
+        },
+        {
+          "age": 20,
+          "error": 0.15737966821264424
+        },
+        {
+          "age": 21,
+          "error": 0.16664441901922236
+        },
+        {
+          "age": 22,
+          "error": 0.17590883587071882
+        },
+        {
+          "age": 23,
+          "error": 0.007024094723845709
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.013431625890103547
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "release": 12172,
+      "owner": [
+        616,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 19,
+      "retailDurationHundredths": 42,
+      "privateDurationHundredths": 42,
+      "privateWardStartAge": 19,
+      "privateLandingShield": 16,
+      "privateLandingAge": 19,
+      "finalPositionError": 0.00689467324262,
+      "originalLandingElapsedMillis": 644,
+      "firstPositionErrorAbove0.1": null,
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.025390700093577606
+        },
+        {
+          "age": 7,
+          "error": 0.03846047052972809
+        },
+        {
+          "age": 8,
+          "error": 0.044350054437362334
+        },
+        {
+          "age": 9,
+          "error": 0.04995235597835315
+        },
+        {
+          "age": 10,
+          "error": 0.055555493438186915
+        },
+        {
+          "age": 11,
+          "error": 0.061446259220644096
+        },
+        {
+          "age": 12,
+          "error": 0.06676350203565119
+        },
+        {
+          "age": 13,
+          "error": 0.07236667816382054
+        },
+        {
+          "age": 14,
+          "error": 0.07739690655217983
+        },
+        {
+          "age": 15,
+          "error": 0.08185247980416599
+        },
+        {
+          "age": 16,
+          "error": 0.08774367910227682
+        },
+        {
+          "age": 17,
+          "error": 0.09334800295217528
+        },
+        {
+          "age": 18,
+          "error": 0.09809080864193602
+        },
+        {
+          "age": 19,
+          "error": 0.00689467324262
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.00689467324262
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "release": 12455,
+      "owner": [
+        616,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 19,
+      "retailDurationHundredths": 42,
+      "privateDurationHundredths": 42,
+      "privateWardStartAge": 19,
+      "privateLandingShield": 16,
+      "privateLandingAge": 19,
+      "finalPositionError": 0.045681719507677375,
+      "originalLandingElapsedMillis": 646,
+      "firstPositionErrorAbove0.1": {
+        "age": 18,
+        "error": 0.10594240048859666
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.024946916288634952
+        },
+        {
+          "age": 7,
+          "error": 0.03824285530436872
+        },
+        {
+          "age": 8,
+          "error": 0.04506880098935756
+        },
+        {
+          "age": 9,
+          "error": 0.05160990110026962
+        },
+        {
+          "age": 10,
+          "error": 0.05700542869475278
+        },
+        {
+          "age": 11,
+          "error": 0.06240259121286464
+        },
+        {
+          "age": 12,
+          "error": 0.06952295772915569
+        },
+        {
+          "age": 13,
+          "error": 0.07578282152514958
+        },
+        {
+          "age": 14,
+          "error": 0.08204323023339563
+        },
+        {
+          "age": 15,
+          "error": 0.08830450830354168
+        },
+        {
+          "age": 16,
+          "error": 0.09456612886218085
+        },
+        {
+          "age": 17,
+          "error": 0.09968069122224343
+        },
+        {
+          "age": 18,
+          "error": 0.10594240048859666
+        },
+        {
+          "age": 19,
+          "error": 0.045681719507677375
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.045681719507677375
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "release": 13299,
+      "owner": [
+        616,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 21,
+      "retailDurationHundredths": 50,
+      "privateDurationHundredths": 50,
+      "privateWardStartAge": 22,
+      "privateLandingShield": 16,
+      "privateLandingAge": 22,
+      "finalPositionError": 0.009755389915507114,
+      "originalLandingElapsedMillis": 712,
+      "firstPositionErrorAbove0.1": {
+        "age": 14,
+        "error": 0.10044523026753263
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.04524655591931975
+        },
+        {
+          "age": 7,
+          "error": 0.053302032062201445
+        },
+        {
+          "age": 8,
+          "error": 0.05963469957340213
+        },
+        {
+          "age": 9,
+          "error": 0.06636995465677559
+        },
+        {
+          "age": 10,
+          "error": 0.07390489886947722
+        },
+        {
+          "age": 11,
+          "error": 0.08104008814933791
+        },
+        {
+          "age": 12,
+          "error": 0.08897427769876078
+        },
+        {
+          "age": 13,
+          "error": 0.09450915215856104
+        },
+        {
+          "age": 14,
+          "error": 0.10044523026753263
+        },
+        {
+          "age": 15,
+          "error": 0.10837965601877284
+        },
+        {
+          "age": 16,
+          "error": 0.11631583070340257
+        },
+        {
+          "age": 17,
+          "error": 0.12345029962597243
+        },
+        {
+          "age": 18,
+          "error": 0.1317865097679577
+        },
+        {
+          "age": 19,
+          "error": 0.13972196091309932
+        },
+        {
+          "age": 20,
+          "error": 0.1468574676418467
+        },
+        {
+          "age": 21,
+          "error": 0.1019947445714911
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.009866240159582308
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "release": 13942,
+      "owner": [
+        616,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 21,
+      "retailDurationHundredths": 51,
+      "privateDurationHundredths": 51,
+      "privateWardStartAge": 22,
+      "privateLandingShield": 16,
+      "privateLandingAge": 22,
+      "finalPositionError": 0.009377369635542407,
+      "originalLandingElapsedMillis": 713,
+      "firstPositionErrorAbove0.1": {
+        "age": 13,
+        "error": 0.10215847906659717
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.04455884406679886
+        },
+        {
+          "age": 7,
+          "error": 0.05741602661926463
+        },
+        {
+          "age": 8,
+          "error": 0.06615317871041196
+        },
+        {
+          "age": 9,
+          "error": 0.07327340668516799
+        },
+        {
+          "age": 10,
+          "error": 0.07877619864244595
+        },
+        {
+          "age": 11,
+          "error": 0.08630052564278554
+        },
+        {
+          "age": 12,
+          "error": 0.09544217502953856
+        },
+        {
+          "age": 13,
+          "error": 0.10215847906659717
+        },
+        {
+          "age": 14,
+          "error": 0.11049163077768974
+        },
+        {
+          "age": 15,
+          "error": 0.11842134496060563
+        },
+        {
+          "age": 16,
+          "error": 0.12675417350644677
+        },
+        {
+          "age": 17,
+          "error": 0.1358965364040484
+        },
+        {
+          "age": 18,
+          "error": 0.14463317395848646
+        },
+        {
+          "age": 19,
+          "error": 0.15337082612186892
+        },
+        {
+          "age": 20,
+          "error": 0.1625130764569357
+        },
+        {
+          "age": 21,
+          "error": 0.16371710955415492
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.009377369635543262
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "release": 14943,
+      "owner": [
+        656,
+        3
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 19,
+      "retailDurationHundredths": 42,
+      "privateDurationHundredths": 42,
+      "privateWardStartAge": 19,
+      "privateLandingShield": 16,
+      "privateLandingAge": 19,
+      "finalPositionError": 0.013982014870541444,
+      "originalLandingElapsedMillis": 645,
+      "firstPositionErrorAbove0.1": {
+        "age": 18,
+        "error": 0.10206219510370328
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.026723377420516524
+        },
+        {
+          "age": 7,
+          "error": 0.040872015389077754
+        },
+        {
+          "age": 8,
+          "error": 0.046322541848396494
+        },
+        {
+          "age": 9,
+          "error": 0.05149825800740731
+        },
+        {
+          "age": 10,
+          "error": 0.0572590262682295
+        },
+        {
+          "age": 11,
+          "error": 0.0627397974896682
+        },
+        {
+          "age": 12,
+          "error": 0.06879779546402354
+        },
+        {
+          "age": 13,
+          "error": 0.07457293830738576
+        },
+        {
+          "age": 14,
+          "error": 0.0803507369728066
+        },
+        {
+          "age": 15,
+          "error": 0.08613307053658172
+        },
+        {
+          "age": 16,
+          "error": 0.0913445223440731
+        },
+        {
+          "age": 17,
+          "error": 0.09655988223898665
+        },
+        {
+          "age": 18,
+          "error": 0.10206219510370328
+        },
+        {
+          "age": 19,
+          "error": 0.013982014870541444
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.013982014870541444
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "release": 15514,
+      "owner": [
+        656,
+        3
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 21,
+      "retailDurationHundredths": 50,
+      "privateDurationHundredths": 50,
+      "privateWardStartAge": 22,
+      "privateLandingShield": 16,
+      "privateLandingAge": 22,
+      "finalPositionError": 0.008289737947607132,
+      "originalLandingElapsedMillis": 712,
+      "firstPositionErrorAbove0.1": {
+        "age": 14,
+        "error": 0.10718248927585253
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.045175124274906824
+        },
+        {
+          "age": 7,
+          "error": 0.057379063113495464
+        },
+        {
+          "age": 8,
+          "error": 0.06313654645346468
+        },
+        {
+          "age": 9,
+          "error": 0.06968456960613101
+        },
+        {
+          "age": 10,
+          "error": 0.07781773293012244
+        },
+        {
+          "age": 11,
+          "error": 0.08595091234158256
+        },
+        {
+          "age": 12,
+          "error": 0.09249922658305407
+        },
+        {
+          "age": 13,
+          "error": 0.09904942977642803
+        },
+        {
+          "age": 14,
+          "error": 0.10718248927585253
+        },
+        {
+          "age": 15,
+          "error": 0.11531570423631929
+        },
+        {
+          "age": 16,
+          "error": 0.12107159826222634
+        },
+        {
+          "age": 17,
+          "error": 0.1276216397263237
+        },
+        {
+          "age": 18,
+          "error": 0.13575389673861593
+        },
+        {
+          "age": 19,
+          "error": 0.14309517309332445
+        },
+        {
+          "age": 20,
+          "error": 0.151228013755051
+        },
+        {
+          "age": 21,
+          "error": 0.06348707877620782
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.008788140958027994
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "release": 16374,
+      "owner": [
+        656,
+        3
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 21,
+      "retailDurationHundredths": 48,
+      "privateDurationHundredths": 49,
+      "privateWardStartAge": 21,
+      "privateLandingShield": 16,
+      "privateLandingAge": 21,
+      "finalPositionError": 0.028194324154222974,
+      "originalLandingElapsedMillis": 712,
+      "firstPositionErrorAbove0.1": {
+        "age": 14,
+        "error": 0.10598616651213315
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.04060298211000735
+        },
+        {
+          "age": 7,
+          "error": 0.052926602455264316
+        },
+        {
+          "age": 8,
+          "error": 0.06179391889204369
+        },
+        {
+          "age": 9,
+          "error": 0.07066610923823662
+        },
+        {
+          "age": 10,
+          "error": 0.07802715887259813
+        },
+        {
+          "age": 11,
+          "error": 0.08463599335800626
+        },
+        {
+          "age": 12,
+          "error": 0.09275876809342572
+        },
+        {
+          "age": 13,
+          "error": 0.09937150598420573
+        },
+        {
+          "age": 14,
+          "error": 0.10598616651213315
+        },
+        {
+          "age": 15,
+          "error": 0.11411297179892663
+        },
+        {
+          "age": 16,
+          "error": 0.12148511345561466
+        },
+        {
+          "age": 17,
+          "error": 0.1288574835098085
+        },
+        {
+          "age": 18,
+          "error": 0.1362306705133032
+        },
+        {
+          "age": 19,
+          "error": 0.14133917850730685
+        },
+        {
+          "age": 20,
+          "error": 0.1472023279191267
+        },
+        {
+          "age": 21,
+          "error": 0.028194324154222974
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.02819432415422302
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "release": 16702,
+      "owner": [
+        656,
+        3
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 23,
+      "retailDurationHundredths": 55,
+      "privateDurationHundredths": 55,
+      "privateWardStartAge": 23,
+      "privateLandingShield": 16,
+      "privateLandingAge": 23,
+      "finalPositionError": 0.0022415123615315705,
+      "originalLandingElapsedMillis": 781,
+      "firstPositionErrorAbove0.1": {
+        "age": 12,
+        "error": 0.10866743665537397
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.0543329634107777
+        },
+        {
+          "age": 7,
+          "error": 0.06397976624652506
+        },
+        {
+          "age": 8,
+          "error": 0.0727397818872176
+        },
+        {
+          "age": 9,
+          "error": 0.08238667212790264
+        },
+        {
+          "age": 10,
+          "error": 0.09114763488036756
+        },
+        {
+          "age": 11,
+          "error": 0.0990196608558112
+        },
+        {
+          "age": 12,
+          "error": 0.10866743665537397
+        },
+        {
+          "age": 13,
+          "error": 0.11476458726302328
+        },
+        {
+          "age": 14,
+          "error": 0.1253002289254479
+        },
+        {
+          "age": 15,
+          "error": 0.13406063824643547
+        },
+        {
+          "age": 16,
+          "error": 0.14282066057975332
+        },
+        {
+          "age": 17,
+          "error": 0.1515813136924475
+        },
+        {
+          "age": 18,
+          "error": 0.16034145512993322
+        },
+        {
+          "age": 19,
+          "error": 0.16910154526418272
+        },
+        {
+          "age": 20,
+          "error": 0.18318817718367733
+        },
+        {
+          "age": 21,
+          "error": 0.1901739466620805
+        },
+        {
+          "age": 22,
+          "error": 0.19538277910393373
+        },
+        {
+          "age": 23,
+          "error": 0.0022415123615315705
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.00693226884593481
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "release": 17630,
+      "owner": [
+        656,
+        3
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 22,
+      "retailDurationHundredths": 54,
+      "privateDurationHundredths": 54,
+      "privateWardStartAge": 23,
+      "privateLandingShield": 16,
+      "privateLandingAge": 23,
+      "finalPositionError": 0.0031054779085519166,
+      "originalLandingElapsedMillis": 747,
+      "firstPositionErrorAbove0.1": {
+        "age": 12,
+        "error": 0.10632751564062613
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.05349425536634846
+        },
+        {
+          "age": 7,
+          "error": 0.06381440933288111
+        },
+        {
+          "age": 8,
+          "error": 0.07161877985674198
+        },
+        {
+          "age": 9,
+          "error": 0.07942343567189011
+        },
+        {
+          "age": 10,
+          "error": 0.08897304979748434
+        },
+        {
+          "age": 11,
+          "error": 0.09765026597172476
+        },
+        {
+          "age": 12,
+          "error": 0.10632751564062613
+        },
+        {
+          "age": 13,
+          "error": 0.11500501791716482
+        },
+        {
+          "age": 14,
+          "error": 0.12281037753198089
+        },
+        {
+          "age": 15,
+          "error": 0.1323602992509011
+        },
+        {
+          "age": 16,
+          "error": 0.1419099106683899
+        },
+        {
+          "age": 17,
+          "error": 0.150587609043498
+        },
+        {
+          "age": 18,
+          "error": 0.16013714321885608
+        },
+        {
+          "age": 19,
+          "error": 0.16881499266913075
+        },
+        {
+          "age": 20,
+          "error": 0.17836475127713347
+        },
+        {
+          "age": 21,
+          "error": 0.18791474493396315
+        },
+        {
+          "age": 22,
+          "error": 0.12766425934958675
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.007172162191719265
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "release": 17930,
+      "owner": [
+        656,
+        3
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 18,
+      "retailDurationHundredths": 40,
+      "privateDurationHundredths": 41,
+      "privateWardStartAge": 19,
+      "privateLandingShield": 16,
+      "privateLandingAge": 19,
+      "finalPositionError": 0.13940092876603294,
+      "originalLandingElapsedMillis": 611,
+      "firstPositionErrorAbove0.1": null,
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.020401227519463272
+        },
+        {
+          "age": 7,
+          "error": 0.02328479756327084
+        },
+        {
+          "age": 8,
+          "error": 0.01958603376636018
+        },
+        {
+          "age": 9,
+          "error": 0.016924454736221284
+        },
+        {
+          "age": 10,
+          "error": 0.01426680849980121
+        },
+        {
+          "age": 11,
+          "error": 0.011616850266681548
+        },
+        {
+          "age": 12,
+          "error": 0.008980706021800318
+        },
+        {
+          "age": 13,
+          "error": 0.004867799441318463
+        },
+        {
+          "age": 14,
+          "error": 0.0025041095759576744
+        },
+        {
+          "age": 15,
+          "error": 0.0016591921058456607
+        },
+        {
+          "age": 16,
+          "error": 0.003342109266017034
+        },
+        {
+          "age": 17,
+          "error": 0.005339085187801354
+        },
+        {
+          "age": 18,
+          "error": 0.03183421261236161
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.1276813058056734
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "release": 3188,
+      "owner": [
+        38,
+        1
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 23,
+      "retailDurationHundredths": 55,
+      "privateDurationHundredths": 54,
+      "privateWardStartAge": 23,
+      "privateLandingShield": 16,
+      "privateLandingAge": 23,
+      "finalPositionError": 0.007271908908904375,
+      "originalLandingElapsedMillis": 780,
+      "firstPositionErrorAbove0.1": {
+        "age": 11,
+        "error": 0.10041879584516511
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.061989594086735544
+        },
+        {
+          "age": 7,
+          "error": 0.06821073097640169
+        },
+        {
+          "age": 8,
+          "error": 0.07443121573866732
+        },
+        {
+          "age": 9,
+          "error": 0.08265015918024116
+        },
+        {
+          "age": 10,
+          "error": 0.09142322969124271
+        },
+        {
+          "age": 11,
+          "error": 0.10041879584516511
+        },
+        {
+          "age": 12,
+          "error": 0.10941458848473333
+        },
+        {
+          "age": 13,
+          "error": 0.11752231971502287
+        },
+        {
+          "age": 14,
+          "error": 0.1267400611127895
+        },
+        {
+          "age": 15,
+          "error": 0.13395974176596484
+        },
+        {
+          "age": 16,
+          "error": 0.1430662689153894
+        },
+        {
+          "age": 17,
+          "error": 0.1529490034210214
+        },
+        {
+          "age": 18,
+          "error": 0.16072462420014175
+        },
+        {
+          "age": 19,
+          "error": 0.1691646630549166
+        },
+        {
+          "age": 20,
+          "error": 0.17882749079581745
+        },
+        {
+          "age": 21,
+          "error": 0.18571414053971894
+        },
+        {
+          "age": 22,
+          "error": 0.19348910783691178
+        },
+        {
+          "age": 23,
+          "error": 0.007271908908904375
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.010702328873555923
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "release": 3647,
+      "owner": [
+        38,
+        1
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 21,
+      "retailDurationHundredths": 51,
+      "privateDurationHundredths": 51,
+      "privateWardStartAge": 22,
+      "privateLandingShield": 16,
+      "privateLandingAge": 22,
+      "finalPositionError": 0.007558890448313842,
+      "originalLandingElapsedMillis": 713,
+      "firstPositionErrorAbove0.1": {
+        "age": 13,
+        "error": 0.10037968384299706
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.03964137160563572
+        },
+        {
+          "age": 7,
+          "error": 0.05065951394243836
+        },
+        {
+          "age": 8,
+          "error": 0.058118012114769656
+        },
+        {
+          "age": 9,
+          "error": 0.06648756744685455
+        },
+        {
+          "age": 10,
+          "error": 0.07536356055796728
+        },
+        {
+          "age": 11,
+          "error": 0.08484648334210225
+        },
+        {
+          "age": 12,
+          "error": 0.09342064971407578
+        },
+        {
+          "age": 13,
+          "error": 0.10037968384299706
+        },
+        {
+          "age": 14,
+          "error": 0.10875304715209506
+        },
+        {
+          "age": 15,
+          "error": 0.11833830835765008
+        },
+        {
+          "age": 16,
+          "error": 0.12701501226546807
+        },
+        {
+          "age": 17,
+          "error": 0.1349847054542199
+        },
+        {
+          "age": 18,
+          "error": 0.14245067778756063
+        },
+        {
+          "age": 19,
+          "error": 0.15213773150668425
+        },
+        {
+          "age": 20,
+          "error": 0.16010879510470735
+        },
+        {
+          "age": 21,
+          "error": 0.15798328596902175
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.007558890448313842
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "release": 3982,
+      "owner": [
+        38,
+        1
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 23,
+      "retailDurationHundredths": 55,
+      "privateDurationHundredths": 55,
+      "privateWardStartAge": 23,
+      "privateLandingShield": 16,
+      "privateLandingAge": 23,
+      "finalPositionError": 0.008523385418224397,
+      "originalLandingElapsedMillis": 779,
+      "firstPositionErrorAbove0.1": {
+        "age": 18,
+        "error": 0.1482585359513574
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 18,
+          "error": 0.1482585359513574
+        },
+        {
+          "age": 19,
+          "error": 0.1550369607020342
+        },
+        {
+          "age": 20,
+          "error": 0.16447620926785605
+        },
+        {
+          "age": 21,
+          "error": 0.1752453168485254
+        },
+        {
+          "age": 22,
+          "error": 0.1829107716068413
+        },
+        {
+          "age": 23,
+          "error": 0.008523385418224397
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.008596369485552155
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "release": 4390,
+      "owner": [
+        38,
+        1
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 19,
+      "retailDurationHundredths": 42,
+      "privateDurationHundredths": 42,
+      "privateWardStartAge": 19,
+      "privateLandingShield": 16,
+      "privateLandingAge": 19,
+      "finalPositionError": 0.0425380948519536,
+      "originalLandingElapsedMillis": 645,
+      "firstPositionErrorAbove0.1": null,
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.02336640892760569
+        },
+        {
+          "age": 7,
+          "error": 0.03419266990506885
+        },
+        {
+          "age": 8,
+          "error": 0.03834332328193366
+        },
+        {
+          "age": 9,
+          "error": 0.04292415989493315
+        },
+        {
+          "age": 10,
+          "error": 0.04651105415485671
+        },
+        {
+          "age": 11,
+          "error": 0.04924592731033608
+        },
+        {
+          "age": 12,
+          "error": 0.05141304557749912
+        },
+        {
+          "age": 13,
+          "error": 0.05372578222805364
+        },
+        {
+          "age": 14,
+          "error": 0.059880544923772844
+        },
+        {
+          "age": 15,
+          "error": 0.06447086600585222
+        },
+        {
+          "age": 16,
+          "error": 0.06835089196938114
+        },
+        {
+          "age": 17,
+          "error": 0.0723731256339049
+        },
+        {
+          "age": 18,
+          "error": 0.07639579949128238
+        },
+        {
+          "age": 19,
+          "error": 0.0425380948519536
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.04253809485195351
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "release": 5568,
+      "owner": [
+        38,
+        1
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 23,
+      "retailDurationHundredths": 55,
+      "privateDurationHundredths": 55,
+      "privateWardStartAge": 23,
+      "privateLandingShield": 16,
+      "privateLandingAge": 23,
+      "finalPositionError": 0.008325525841945604,
+      "originalLandingElapsedMillis": 780,
+      "firstPositionErrorAbove0.1": {
+        "age": 12,
+        "error": 0.10538069016123185
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.057661780617688715
+        },
+        {
+          "age": 7,
+          "error": 0.06708906517428849
+        },
+        {
+          "age": 8,
+          "error": 0.07496555640551353
+        },
+        {
+          "age": 9,
+          "error": 0.08262339556952558
+        },
+        {
+          "age": 10,
+          "error": 0.09183477713965568
+        },
+        {
+          "age": 11,
+          "error": 0.09527968107104423
+        },
+        {
+          "age": 12,
+          "error": 0.10538069016123185
+        },
+        {
+          "age": 13,
+          "error": 0.11481602295343632
+        },
+        {
+          "age": 21,
+          "error": 0.17878566243133348
+        },
+        {
+          "age": 22,
+          "error": 0.18755879857354663
+        },
+        {
+          "age": 23,
+          "error": 0.008325525841945604
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.008842472210005586
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "release": 5871,
+      "owner": [
+        38,
+        1
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 20,
+      "retailDurationHundredths": 46,
+      "privateDurationHundredths": 46,
+      "privateWardStartAge": 21,
+      "privateLandingShield": 16,
+      "privateLandingAge": 21,
+      "finalPositionError": 0.007452977929495222,
+      "originalLandingElapsedMillis": 678,
+      "firstPositionErrorAbove0.1": {
+        "age": 14,
+        "error": 0.10151811089935527
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.03848621773105401
+        },
+        {
+          "age": 7,
+          "error": 0.052254592531949785
+        },
+        {
+          "age": 8,
+          "error": 0.059888942650436136
+        },
+        {
+          "age": 9,
+          "error": 0.06735079181117604
+        },
+        {
+          "age": 10,
+          "error": 0.07516613327178918
+        },
+        {
+          "age": 11,
+          "error": 0.08227975020434938
+        },
+        {
+          "age": 12,
+          "error": 0.0885154068385979
+        },
+        {
+          "age": 13,
+          "error": 0.09440126849243687
+        },
+        {
+          "age": 14,
+          "error": 0.10151811089935527
+        },
+        {
+          "age": 15,
+          "error": 0.10635145840210644
+        },
+        {
+          "age": 16,
+          "error": 0.11118549163743853
+        },
+        {
+          "age": 17,
+          "error": 0.11865531901723611
+        },
+        {
+          "age": 18,
+          "error": 0.1250707595226968
+        },
+        {
+          "age": 19,
+          "error": 0.13113596972271588
+        },
+        {
+          "age": 20,
+          "error": 0.02560378775175768
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.008461698406806068
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "release": 6268,
+      "owner": [
+        38,
+        1
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 19,
+      "retailDurationHundredths": 42,
+      "privateDurationHundredths": 42,
+      "privateWardStartAge": 19,
+      "privateLandingShield": 16,
+      "privateLandingAge": 19,
+      "finalPositionError": 0.0013355786969324259,
+      "originalLandingElapsedMillis": 645,
+      "firstPositionErrorAbove0.1": {
+        "age": 17,
+        "error": 0.10052577227416384
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.027721069895008724
+        },
+        {
+          "age": 7,
+          "error": 0.04226044111331809
+        },
+        {
+          "age": 8,
+          "error": 0.047785032479997366
+        },
+        {
+          "age": 9,
+          "error": 0.05230442101350988
+        },
+        {
+          "age": 10,
+          "error": 0.0598398826630331
+        },
+        {
+          "age": 11,
+          "error": 0.06435955159051757
+        },
+        {
+          "age": 12,
+          "error": 0.0704587983914151
+        },
+        {
+          "age": 13,
+          "error": 0.07612731401021601
+        },
+        {
+          "age": 14,
+          "error": 0.08179579027494314
+        },
+        {
+          "age": 15,
+          "error": 0.08803888620345156
+        },
+        {
+          "age": 16,
+          "error": 0.09413905845894795
+        },
+        {
+          "age": 17,
+          "error": 0.10052577227416384
+        },
+        {
+          "age": 18,
+          "error": 0.1063379983459463
+        },
+        {
+          "age": 19,
+          "error": 0.0013355786969324259
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.00992599848843487
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "release": 7863,
+      "owner": [
+        212,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 22,
+      "retailDurationHundredths": 53,
+      "privateDurationHundredths": 53,
+      "privateWardStartAge": 23,
+      "privateLandingShield": 16,
+      "privateLandingAge": 23,
+      "finalPositionError": 0.009493446223495457,
+      "originalLandingElapsedMillis": 745,
+      "firstPositionErrorAbove0.1": {
+        "age": 12,
+        "error": 0.10016263901928511
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.05699896015582138
+        },
+        {
+          "age": 7,
+          "error": 0.06393338922197137
+        },
+        {
+          "age": 8,
+          "error": 0.06997833594529546
+        },
+        {
+          "age": 9,
+          "error": 0.07559883618158912
+        },
+        {
+          "age": 12,
+          "error": 0.10016263901928511
+        },
+        {
+          "age": 13,
+          "error": 0.10578816853917541
+        },
+        {
+          "age": 14,
+          "error": 0.11397879922908559
+        },
+        {
+          "age": 15,
+          "error": 0.12088775032909786
+        },
+        {
+          "age": 16,
+          "error": 0.12694365489198015
+        },
+        {
+          "age": 17,
+          "error": 0.1364168939414709
+        },
+        {
+          "age": 18,
+          "error": 0.1454630990820217
+        },
+        {
+          "age": 19,
+          "error": 0.1528000356747624
+        },
+        {
+          "age": 20,
+          "error": 0.1588559251047394
+        },
+        {
+          "age": 21,
+          "error": 0.16405917729002387
+        },
+        {
+          "age": 22,
+          "error": 0.010754354890675725
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.01257820709254066
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "release": 8955,
+      "owner": [
+        212,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 22,
+      "retailDurationHundredths": 52,
+      "privateDurationHundredths": 52,
+      "privateWardStartAge": 22,
+      "privateLandingShield": 16,
+      "privateLandingAge": 22,
+      "finalPositionError": 0.0024389886724627435,
+      "originalLandingElapsedMillis": 747,
+      "firstPositionErrorAbove0.1": {
+        "age": 12,
+        "error": 0.10421169370137918
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.05319767306792211
+        },
+        {
+          "age": 7,
+          "error": 0.06306682014965141
+        },
+        {
+          "age": 8,
+          "error": 0.07221927130965056
+        },
+        {
+          "age": 9,
+          "error": 0.0788527035804318
+        },
+        {
+          "age": 10,
+          "error": 0.08674556531023195
+        },
+        {
+          "age": 11,
+          "error": 0.09505889483855195
+        },
+        {
+          "age": 12,
+          "error": 0.10421169370137918
+        },
+        {
+          "age": 13,
+          "error": 0.11336521550777395
+        },
+        {
+          "age": 14,
+          "error": 0.12209841739779924
+        },
+        {
+          "age": 15,
+          "error": 0.13083187869439364
+        },
+        {
+          "age": 16,
+          "error": 0.1404045527722083
+        },
+        {
+          "age": 17,
+          "error": 0.14871794447030437
+        },
+        {
+          "age": 18,
+          "error": 0.15787063747957034
+        },
+        {
+          "age": 19,
+          "error": 0.1670245953024943
+        },
+        {
+          "age": 20,
+          "error": 0.1749184971462796
+        },
+        {
+          "age": 21,
+          "error": 0.1836515769166508
+        },
+        {
+          "age": 22,
+          "error": 0.0024389886724627435
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.012620511610490158
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "release": 11153,
+      "owner": [
+        794,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 23,
+      "retailDurationHundredths": 55,
+      "privateDurationHundredths": 54,
+      "privateWardStartAge": 23,
+      "privateLandingShield": 16,
+      "privateLandingAge": 23,
+      "finalPositionError": 0.010319737895896755,
+      "originalLandingElapsedMillis": 781,
+      "firstPositionErrorAbove0.1": {
+        "age": 12,
+        "error": 0.10707899210539622
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.057883197305045035
+        },
+        {
+          "age": 7,
+          "error": 0.06718553621323711
+        },
+        {
+          "age": 8,
+          "error": 0.07427145979814029
+        },
+        {
+          "age": 9,
+          "error": 0.08313582043754937
+        },
+        {
+          "age": 10,
+          "error": 0.08978421193116383
+        },
+        {
+          "age": 11,
+          "error": 0.097322259730353
+        },
+        {
+          "age": 12,
+          "error": 0.10707899210539622
+        },
+        {
+          "age": 13,
+          "error": 0.11639352546963276
+        },
+        {
+          "age": 14,
+          "error": 0.12482121970719738
+        },
+        {
+          "age": 15,
+          "error": 0.13458043124949445
+        },
+        {
+          "age": 16,
+          "error": 0.142565699066911
+        },
+        {
+          "age": 17,
+          "error": 0.15188160382096838
+        },
+        {
+          "age": 18,
+          "error": 0.15942400428357728
+        },
+        {
+          "age": 19,
+          "error": 0.1691844842182255
+        },
+        {
+          "age": 20,
+          "error": 0.17761514663625408
+        },
+        {
+          "age": 21,
+          "error": 0.18737481816786025
+        },
+        {
+          "age": 22,
+          "error": 0.19713508532645924
+        },
+        {
+          "age": 23,
+          "error": 0.010319737895896755
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.010319737895896755
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "release": 12956,
+      "owner": [
+        794,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 23,
+      "retailDurationHundredths": 55,
+      "privateDurationHundredths": 54,
+      "privateWardStartAge": 23,
+      "privateLandingShield": 16,
+      "privateLandingAge": 23,
+      "finalPositionError": 0.0021487011160466166,
+      "originalLandingElapsedMillis": 782,
+      "firstPositionErrorAbove0.1": {
+        "age": 11,
+        "error": 0.10231618858714495
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.05566415896156958
+        },
+        {
+          "age": 7,
+          "error": 0.06490578946605982
+        },
+        {
+          "age": 8,
+          "error": 0.0750351997561702
+        },
+        {
+          "age": 9,
+          "error": 0.08427652315407638
+        },
+        {
+          "age": 10,
+          "error": 0.09307500943595423
+        },
+        {
+          "age": 11,
+          "error": 0.10231618858714495
+        },
+        {
+          "age": 16,
+          "error": 0.1494139447474698
+        },
+        {
+          "age": 17,
+          "error": 0.15821314449382037
+        },
+        {
+          "age": 18,
+          "error": 0.16745401230057175
+        },
+        {
+          "age": 19,
+          "error": 0.1758096229548352
+        },
+        {
+          "age": 20,
+          "error": 0.18505079621253478
+        },
+        {
+          "age": 21,
+          "error": 0.19429286551982378
+        },
+        {
+          "age": 22,
+          "error": 0.2057539969903398
+        },
+        {
+          "age": 23,
+          "error": 0.0021487011160466166
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.009487282037502534
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "release": 13230,
+      "owner": [
+        794,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 23,
+      "retailDurationHundredths": 55,
+      "privateDurationHundredths": 54,
+      "privateWardStartAge": 23,
+      "privateLandingShield": 16,
+      "privateLandingAge": 23,
+      "finalPositionError": 0.0021068661427106586,
+      "originalLandingElapsedMillis": 781,
+      "firstPositionErrorAbove0.1": {
+        "age": 12,
+        "error": 0.10086387309880826
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.05211346084288089
+        },
+        {
+          "age": 7,
+          "error": 0.059571357189878694
+        },
+        {
+          "age": 8,
+          "error": 0.06569936170953258
+        },
+        {
+          "age": 9,
+          "error": 0.0727151394773442
+        },
+        {
+          "age": 10,
+          "error": 0.08194958529954466
+        },
+        {
+          "age": 11,
+          "error": 0.0916285661382852
+        },
+        {
+          "age": 12,
+          "error": 0.10086387309880826
+        },
+        {
+          "age": 13,
+          "error": 0.11009826185717587
+        },
+        {
+          "age": 14,
+          "error": 0.11933387297119787
+        },
+        {
+          "age": 15,
+          "error": 0.12901283895212104
+        },
+        {
+          "age": 16,
+          "error": 0.13869155922857587
+        },
+        {
+          "age": 17,
+          "error": 0.14792727338656794
+        },
+        {
+          "age": 18,
+          "error": 0.15805002535167825
+        },
+        {
+          "age": 19,
+          "error": 0.16595316828234702
+        },
+        {
+          "age": 20,
+          "error": 0.17696309882657363
+        },
+        {
+          "age": 21,
+          "error": 0.18486716869001352
+        },
+        {
+          "age": 22,
+          "error": 0.19454694174047044
+        },
+        {
+          "age": 23,
+          "error": 0.0021068661427106586
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.0062432478846885945
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "release": 16633,
+      "owner": [
+        558,
+        3
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 23,
+      "retailDurationHundredths": 55,
+      "privateDurationHundredths": 54,
+      "privateWardStartAge": 23,
+      "privateLandingShield": 16,
+      "privateLandingAge": 23,
+      "finalPositionError": 0.007266197079628275,
+      "originalLandingElapsedMillis": 781,
+      "firstPositionErrorAbove0.1": {
+        "age": 12,
+        "error": 0.10551244478840197
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.050781147981392626
+        },
+        {
+          "age": 7,
+          "error": 0.06064213873454675
+        },
+        {
+          "age": 8,
+          "error": 0.06872752450703053
+        },
+        {
+          "age": 9,
+          "error": 0.0830279382985488
+        },
+        {
+          "age": 10,
+          "error": 0.09111483503855175
+        },
+        {
+          "age": 11,
+          "error": 0.09742541704471175
+        },
+        {
+          "age": 12,
+          "error": 0.10551244478840197
+        },
+        {
+          "age": 13,
+          "error": 0.11537415911098316
+        },
+        {
+          "age": 14,
+          "error": 0.12434914994846621
+        },
+        {
+          "age": 15,
+          "error": 0.13154871581454558
+        },
+        {
+          "age": 16,
+          "error": 0.14496167863953738
+        },
+        {
+          "age": 17,
+          "error": 0.15571240902993325
+        },
+        {
+          "age": 18,
+          "error": 0.16557447508488785
+        },
+        {
+          "age": 19,
+          "error": 0.1736616148028185
+        },
+        {
+          "age": 20,
+          "error": 0.18263629237538734
+        },
+        {
+          "age": 21,
+          "error": 0.18983568802431436
+        },
+        {
+          "age": 22,
+          "error": 0.19792271724215588
+        },
+        {
+          "age": 23,
+          "error": 0.007266197079628275
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.009260457833426916
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "release": 16991,
+      "owner": [
+        558,
+        3
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 23,
+      "retailDurationHundredths": 55,
+      "privateDurationHundredths": 55,
+      "privateWardStartAge": 23,
+      "privateLandingShield": 16,
+      "privateLandingAge": 23,
+      "finalPositionError": 0.012626209550807574,
+      "originalLandingElapsedMillis": 781,
+      "firstPositionErrorAbove0.1": {
+        "age": 12,
+        "error": 0.10965185746632009
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.05433258443121273
+        },
+        {
+          "age": 7,
+          "error": 0.06398456710171448
+        },
+        {
+          "age": 8,
+          "error": 0.07275604624064283
+        },
+        {
+          "age": 9,
+          "error": 0.08153256714447298
+        },
+        {
+          "age": 10,
+          "error": 0.09119936771354618
+        },
+        {
+          "age": 11,
+          "error": 0.09998107253395527
+        },
+        {
+          "age": 12,
+          "error": 0.10965185746632009
+        },
+        {
+          "age": 13,
+          "error": 0.11754981476761933
+        },
+        {
+          "age": 14,
+          "error": 0.1272232904070866
+        },
+        {
+          "age": 15,
+          "error": 0.1368970455985251
+        },
+        {
+          "age": 16,
+          "error": 0.14568511902783768
+        },
+        {
+          "age": 17,
+          "error": 0.15535966745354005
+        },
+        {
+          "age": 18,
+          "error": 0.1641478326395098
+        },
+        {
+          "age": 19,
+          "error": 0.17382435769492116
+        },
+        {
+          "age": 20,
+          "error": 0.18261397794670595
+        },
+        {
+          "age": 21,
+          "error": 0.19317652199598023
+        },
+        {
+          "age": 22,
+          "error": 0.20107990032295336
+        },
+        {
+          "age": 23,
+          "error": 0.012626209550807574
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.012702995191607237
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "release": 17646,
+      "owner": [
+        558,
+        3
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 20,
+      "retailDurationHundredths": 46,
+      "privateDurationHundredths": 46,
+      "privateWardStartAge": 20,
+      "privateLandingShield": 16,
+      "privateLandingAge": 20,
+      "finalPositionError": null,
+      "originalLandingElapsedMillis": 680,
+      "firstPositionErrorAbove0.1": null,
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.03547345492283659
+        },
+        {
+          "age": 7,
+          "error": 0.04988246056524596
+        },
+        {
+          "age": 8,
+          "error": 0.05672597554526896
+        },
+        {
+          "age": 9,
+          "error": 0.06356865095662245
+        },
+        {
+          "age": 10,
+          "error": 0.0710934333703062
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.009142426642359001
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "release": 18429,
+      "owner": [
+        558,
+        3
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 21,
+      "retailDurationHundredths": 50,
+      "privateDurationHundredths": 50,
+      "privateWardStartAge": 22,
+      "privateLandingShield": 16,
+      "privateLandingAge": 22,
+      "finalPositionError": 0.00942226012551698,
+      "originalLandingElapsedMillis": 712,
+      "firstPositionErrorAbove0.1": {
+        "age": 13,
+        "error": 0.104618022962658
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.043243925048561685
+        },
+        {
+          "age": 7,
+          "error": 0.057776982772259386
+        },
+        {
+          "age": 8,
+          "error": 0.06505734178212608
+        },
+        {
+          "age": 9,
+          "error": 0.07312548131588277
+        },
+        {
+          "age": 10,
+          "error": 0.08119462650046719
+        },
+        {
+          "age": 11,
+          "error": 0.08926390226473982
+        },
+        {
+          "age": 12,
+          "error": 0.09733444509978774
+        },
+        {
+          "age": 13,
+          "error": 0.104618022962658
+        },
+        {
+          "age": 14,
+          "error": 0.1134754953632409
+        },
+        {
+          "age": 15,
+          "error": 0.12233266515062592
+        },
+        {
+          "age": 16,
+          "error": 0.1288307272838392
+        },
+        {
+          "age": 17,
+          "error": 0.13690212443170308
+        },
+        {
+          "age": 18,
+          "error": 0.1441880973405121
+        },
+        {
+          "age": 19,
+          "error": 0.15147330478388582
+        },
+        {
+          "age": 20,
+          "error": 0.16033053281114215
+        },
+        {
+          "age": 21,
+          "error": 0.03442150497565277
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.015227810568838835
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "release": 20987,
+      "owner": [
+        653,
+        4
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 19,
+      "retailDurationHundredths": 43,
+      "privateDurationHundredths": 43,
+      "privateWardStartAge": 19,
+      "privateLandingShield": 16,
+      "privateLandingAge": 19,
+      "finalPositionError": 0.006381625035052032,
+      "originalLandingElapsedMillis": 645,
+      "firstPositionErrorAbove0.1": {
+        "age": 16,
+        "error": 0.10247144223804418
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.028940813217713815
+        },
+        {
+          "age": 7,
+          "error": 0.04372077955124178
+        },
+        {
+          "age": 8,
+          "error": 0.04991865720379997
+        },
+        {
+          "age": 9,
+          "error": 0.0567101371971739
+        },
+        {
+          "age": 10,
+          "error": 0.06231475983015653
+        },
+        {
+          "age": 11,
+          "error": 0.06910627898155192
+        },
+        {
+          "age": 12,
+          "error": 0.07589800445888498
+        },
+        {
+          "age": 13,
+          "error": 0.08268939076957625
+        },
+        {
+          "age": 14,
+          "error": 0.08829450166412461
+        },
+        {
+          "age": 15,
+          "error": 0.09508586467261929
+        },
+        {
+          "age": 16,
+          "error": 0.10247144223804418
+        },
+        {
+          "age": 17,
+          "error": 0.10807611259098665
+        },
+        {
+          "age": 18,
+          "error": 0.1118993073393118
+        },
+        {
+          "age": 19,
+          "error": 0.006381625035052032
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.009928370746568889
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "release": 21259,
+      "owner": [
+        653,
+        4
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 23,
+      "retailDurationHundredths": 55,
+      "privateDurationHundredths": 54,
+      "privateWardStartAge": 23,
+      "privateLandingShield": 16,
+      "privateLandingAge": 23,
+      "finalPositionError": 0.00649413181240532,
+      "originalLandingElapsedMillis": 781,
+      "firstPositionErrorAbove0.1": {
+        "age": 11,
+        "error": 0.103546171336696
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.05788376810147679
+        },
+        {
+          "age": 7,
+          "error": 0.06595057661603923
+        },
+        {
+          "age": 8,
+          "error": 0.07490534112745308
+        },
+        {
+          "age": 9,
+          "error": 0.08474813402080324
+        },
+        {
+          "age": 10,
+          "error": 0.09281574656179052
+        },
+        {
+          "age": 11,
+          "error": 0.103546171336696
+        },
+        {
+          "age": 12,
+          "error": 0.11338922886228696
+        },
+        {
+          "age": 13,
+          "error": 0.12234545013159479
+        },
+        {
+          "age": 14,
+          "error": 0.13218841527970593
+        },
+        {
+          "age": 15,
+          "error": 0.140256417788431
+        },
+        {
+          "age": 16,
+          "error": 0.14832411794207387
+        },
+        {
+          "age": 18,
+          "error": 0.16534820526455668
+        },
+        {
+          "age": 19,
+          "error": 0.1760788451439642
+        },
+        {
+          "age": 20,
+          "error": 0.18237148230201158
+        },
+        {
+          "age": 21,
+          "error": 0.19043983588717156
+        },
+        {
+          "age": 22,
+          "error": 0.19850712937069112
+        },
+        {
+          "age": 23,
+          "error": 0.00649413181240532
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.0069857583317036774
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "release": 21595,
+      "owner": [
+        653,
+        4
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 23,
+      "retailDurationHundredths": 55,
+      "privateDurationHundredths": 54,
+      "privateWardStartAge": 23,
+      "privateLandingShield": 16,
+      "privateLandingAge": 23,
+      "finalPositionError": 0.0053725034684398735,
+      "originalLandingElapsedMillis": 778,
+      "firstPositionErrorAbove0.1": {
+        "age": 14,
+        "error": 0.10384439483864923
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.04634231918508737
+        },
+        {
+          "age": 7,
+          "error": 0.05252901312361504
+        },
+        {
+          "age": 8,
+          "error": 0.06138026442364422
+        },
+        {
+          "age": 9,
+          "error": 0.0693443144002852
+        },
+        {
+          "age": 10,
+          "error": 0.07464560784450572
+        },
+        {
+          "age": 11,
+          "error": 0.08172291445815655
+        },
+        {
+          "age": 12,
+          "error": 0.08968836778322149
+        },
+        {
+          "age": 13,
+          "error": 0.09765334116887649
+        },
+        {
+          "age": 14,
+          "error": 0.10384439483864923
+        },
+        {
+          "age": 15,
+          "error": 0.11269762915280965
+        },
+        {
+          "age": 16,
+          "error": 0.12243866380731223
+        },
+        {
+          "age": 17,
+          "error": 0.13040475637652185
+        },
+        {
+          "age": 18,
+          "error": 0.1374828672016411
+        },
+        {
+          "age": 19,
+          "error": 0.1436730099644273
+        },
+        {
+          "age": 20,
+          "error": 0.15252744130738427
+        },
+        {
+          "age": 21,
+          "error": 0.15960661026871506
+        },
+        {
+          "age": 22,
+          "error": 0.16490933541125916
+        },
+        {
+          "age": 23,
+          "error": 0.0053725034684398735
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.00870195189897223
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "release": 22079,
+      "owner": [
+        653,
+        4
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 23,
+      "retailDurationHundredths": 55,
+      "privateDurationHundredths": 54,
+      "privateWardStartAge": 23,
+      "privateLandingShield": 16,
+      "privateLandingAge": 23,
+      "finalPositionError": 0.004229923796571425,
+      "originalLandingElapsedMillis": 781,
+      "firstPositionErrorAbove0.1": {
+        "age": 11,
+        "error": 0.10047420433089446
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.05610785039199378
+        },
+        {
+          "age": 7,
+          "error": 0.0658684612933144
+        },
+        {
+          "age": 8,
+          "error": 0.07385388764987183
+        },
+        {
+          "age": 9,
+          "error": 0.08006354464150736
+        },
+        {
+          "age": 10,
+          "error": 0.09071301512283726
+        },
+        {
+          "age": 11,
+          "error": 0.10047420433089446
+        },
+        {
+          "age": 12,
+          "error": 0.10934701971346109
+        },
+        {
+          "age": 13,
+          "error": 0.11733296451217966
+        },
+        {
+          "age": 14,
+          "error": 0.12709474453683184
+        },
+        {
+          "age": 15,
+          "error": 0.13685650595682394
+        },
+        {
+          "age": 16,
+          "error": 0.14661832372145361
+        },
+        {
+          "age": 17,
+          "error": 0.15549149996708347
+        },
+        {
+          "age": 18,
+          "error": 0.1652520624875865
+        },
+        {
+          "age": 19,
+          "error": 0.1750149937393537
+        },
+        {
+          "age": 20,
+          "error": 0.18388872523810043
+        },
+        {
+          "age": 21,
+          "error": 0.19276201410479296
+        },
+        {
+          "age": 22,
+          "error": 0.2025234529093972
+        },
+        {
+          "age": 23,
+          "error": 0.004229923796571425
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.011086321263253337
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "release": 22413,
+      "owner": [
+        653,
+        4
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "originalLockAge": 6,
+      "privateLockAge": 6,
+      "originalLandingAge": 23,
+      "retailDurationHundredths": 54,
+      "privateDurationHundredths": 55,
+      "privateWardStartAge": 23,
+      "privateLandingShield": 16,
+      "privateLandingAge": 23,
+      "finalPositionError": 0.009925002142026148,
+      "originalLandingElapsedMillis": 780,
+      "firstPositionErrorAbove0.1": {
+        "age": 12,
+        "error": 0.1034030983413597
+      },
+      "positionErrors": [
+        {
+          "age": 0,
+          "error": 0.0
+        },
+        {
+          "age": 1,
+          "error": 0.0
+        },
+        {
+          "age": 2,
+          "error": 0.0
+        },
+        {
+          "age": 3,
+          "error": 0.0
+        },
+        {
+          "age": 4,
+          "error": 0.0
+        },
+        {
+          "age": 5,
+          "error": 0.0
+        },
+        {
+          "age": 6,
+          "error": 0.05078099097927325
+        },
+        {
+          "age": 7,
+          "error": 0.06220731814809689
+        },
+        {
+          "age": 8,
+          "error": 0.0709746342818987
+        },
+        {
+          "age": 9,
+          "error": 0.07885748160170082
+        },
+        {
+          "age": 10,
+          "error": 0.08762862961219066
+        },
+        {
+          "age": 11,
+          "error": 0.09374078767004203
+        },
+        {
+          "age": 12,
+          "error": 0.1034030983413597
+        },
+        {
+          "age": 14,
+          "error": 0.12006870697603125
+        },
+        {
+          "age": 15,
+          "error": 0.12973292837595238
+        },
+        {
+          "age": 16,
+          "error": 0.13850973367093328
+        },
+        {
+          "age": 17,
+          "error": 0.14728716298483177
+        },
+        {
+          "age": 18,
+          "error": 0.1542927007366208
+        },
+        {
+          "age": 19,
+          "error": 0.1586374066998328
+        },
+        {
+          "age": 20,
+          "error": 0.16652897492182184
+        },
+        {
+          "age": 21,
+          "error": 0.17530851001421976
+        },
+        {
+          "age": 22,
+          "error": 0.1849743894375112
+        },
+        {
+          "age": 23,
+          "error": 0.009925002142026148
+        }
+      ],
+      "maxPositionErrorUsingOriginalClock": 0.009925002142026382
+    }
+  ],
+  "skipped": [
+    {
+      "recording": "261124-055058.clientreplay",
+      "release": 3448,
+      "owner": [
+        38,
+        1
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ]
+    }
+  ]
+}

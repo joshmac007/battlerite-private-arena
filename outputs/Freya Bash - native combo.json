@@ -1,0 +1,259 @@
+{
+  "version": 410,
+  "run": "4-mixed-c45bc192",
+  "clients": 4,
+  "hostSha256": "b9f8184643d7b88d09004b2933211e8567f8df55715ec9e504d0e329022cf94f",
+  "swings": [
+    {
+      "tick": 915,
+      "ability": 1973670146,
+      "hits": [
+        {
+          "target": [
+            214,
+            1
+          ],
+          "damage": 13.8,
+          "marked": true,
+          "pushes": []
+        }
+      ],
+      "shielded": true
+    },
+    {
+      "tick": 930,
+      "ability": 164840349,
+      "hits": [
+        {
+          "target": [
+            214,
+            1
+          ],
+          "damage": 13.8,
+          "marked": true,
+          "pushes": []
+        }
+      ],
+      "shielded": true
+    },
+    {
+      "tick": 946,
+      "ability": 552896353,
+      "hits": [
+        {
+          "target": [
+            214,
+            1
+          ],
+          "damage": 18.4,
+          "marked": true,
+          "pushes": [
+            {
+              "duration": 0.15,
+              "endpoint": "{X:1.33 Y:1.9}"
+            }
+          ]
+        }
+      ],
+      "shielded": true
+    },
+    {
+      "tick": 980,
+      "ability": 1973670146,
+      "hits": [
+        {
+          "target": [
+            210,
+            1
+          ],
+          "damage": 10.0,
+          "marked": false,
+          "pushes": []
+        }
+      ],
+      "shielded": false
+    }
+  ],
+  "comparisons": [
+    {
+      "ability": 1973670146,
+      "marked": true,
+      "retailHealthObservations": [
+        {
+          "recording": "261124-055058.clientreplay",
+          "tick": 4551,
+          "healthLoss": 0.0
+        },
+        {
+          "recording": "261124-055058.clientreplay",
+          "tick": 4903,
+          "healthLoss": 13.8
+        },
+        {
+          "recording": "261124-055058.clientreplay",
+          "tick": 7578,
+          "healthLoss": 13.8
+        },
+        {
+          "recording": "261124-055058.clientreplay",
+          "tick": 7725,
+          "healthLoss": 13.8
+        },
+        {
+          "recording": "261124-055058.clientreplay",
+          "tick": 8395,
+          "healthLoss": 13.8
+        },
+        {
+          "recording": "261124-055058.clientreplay",
+          "tick": 8433,
+          "healthLoss": 13.8
+        },
+        {
+          "recording": "261124-055058.clientreplay",
+          "tick": 11750,
+          "healthLoss": 13.8
+        },
+        {
+          "recording": "261124-055058.clientreplay",
+          "tick": 12104,
+          "healthLoss": 13.8
+        },
+        {
+          "recording": "261124-055058.clientreplay",
+          "tick": 12168,
+          "healthLoss": 13.8
+        },
+        {
+          "recording": "261124-055058.clientreplay",
+          "tick": 13042,
+          "healthLoss": 13.8
+        },
+        {
+          "recording": "261124-055058.clientreplay",
+          "tick": 16030,
+          "healthLoss": 15.3
+        },
+        {
+          "recording": "261124-055058.clientreplay",
+          "tick": 18832,
+          "healthLoss": 13.8
+        },
+        {
+          "recording": "261124-055058.clientreplay",
+          "tick": 18898,
+          "healthLoss": 13.8
+        }
+      ]
+    },
+    {
+      "ability": 164840349,
+      "marked": true,
+      "retailHealthObservations": [
+        {
+          "recording": "261124-055058.clientreplay",
+          "tick": 5713,
+          "healthLoss": 13.8
+        },
+        {
+          "recording": "261124-055058.clientreplay",
+          "tick": 7679,
+          "healthLoss": 20.7
+        },
+        {
+          "recording": "261124-055058.clientreplay",
+          "tick": 8449,
+          "healthLoss": 15.2
+        },
+        {
+          "recording": "261124-055058.clientreplay",
+          "tick": 11953,
+          "healthLoss": 13.8
+        },
+        {
+          "recording": "261124-055058.clientreplay",
+          "tick": 18847,
+          "healthLoss": 13.8
+        },
+        {
+          "recording": "261124-055058.clientreplay",
+          "tick": 18913,
+          "healthLoss": 13.8
+        }
+      ]
+    },
+    {
+      "ability": 552896353,
+      "marked": true,
+      "retailHealthObservations": [
+        {
+          "recording": "261124-055058.clientreplay",
+          "tick": 18880,
+          "healthLoss": 18.4
+        }
+      ]
+    }
+  ],
+  "owner": {
+    "client": "client-1",
+    "samples": [
+      {
+        "tick": 380,
+        "ability": 1973670146
+      },
+      {
+        "tick": 440,
+        "ability": 1973670146
+      },
+      {
+        "tick": 500,
+        "ability": 1973670146
+      },
+      {
+        "tick": 560,
+        "ability": 1973670146
+      },
+      {
+        "tick": 620,
+        "ability": 1973670146
+      },
+      {
+        "tick": 680,
+        "ability": 1973670146
+      },
+      {
+        "tick": 740,
+        "ability": 1973670146
+      },
+      {
+        "tick": 800,
+        "ability": 1973670146
+      },
+      {
+        "tick": 860,
+        "ability": 1973670146
+      },
+      {
+        "tick": 920,
+        "ability": 164840349
+      },
+      {
+        "tick": 980,
+        "ability": 164840349
+      },
+      {
+        "tick": 1040,
+        "ability": 1973670146
+      },
+      {
+        "tick": 1100,
+        "ability": 1973670146
+      },
+      {
+        "tick": 1160,
+        "ability": 1973670146
+      }
+    ]
+  },
+  "scope": "Retail health deltas can include other simultaneous damage and shields. HUD slot samples are periodic."
+}

@@ -1,0 +1,4936 @@
+{
+  "scope": "Original v410 casts, with same-tick status spawns attributed by both owner and ability. Object counts include multiple targets. Empty lists mean no such spawn was observed.",
+  "effectCounts": {
+    "blaze": 50,
+    "knockback": 23,
+    "slow": 23,
+    "rebound": 25
+  },
+  "cases": [
+    {
+      "recording": "261124-055058.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        38,
+        1
+      ],
+      "release": 3106,
+      "end": 3115,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "105.36",
+        "TargetPosition": "{X:13.78 Y:0.09}",
+        "Target": "{ Id: 38 Gen: 1}",
+        "Owner": "{ Id: 38 Gen: 1}",
+        "AbilityType": "395"
+      },
+      "removal": null,
+      "effectsOnRemoval": [
+        {
+          "kind": "blaze",
+          "target": [
+            38,
+            1
+          ],
+          "entity": [
+            266,
+            1
+          ],
+          "end": 3175,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "105.66",
+            "Target": "{ Id: 38 Gen: 1}",
+            "Owner": "{ Id: 38 Gen: 1}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        38,
+        1
+      ],
+      "release": 3688,
+      "end": 3689,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "125.1",
+        "TargetPosition": "{X:0.78 Y:-8.98}",
+        "Target": "{ Id: 38 Gen: 1}",
+        "Owner": "{ Id: 38 Gen: 1}",
+        "AbilityType": "395"
+      },
+      "removal": {
+        "-462451296": [
+          1,
+          1
+        ]
+      },
+      "effectsOnRemoval": [
+        {
+          "kind": "knockback",
+          "target": [
+            32,
+            1
+          ],
+          "entity": [
+            411,
+            1
+          ],
+          "end": 3706,
+          "initial": {
+            "TargetPosition": "{X:2.28 Y:-10.58}",
+            "Duration": "0.55",
+            "Team": "1",
+            "ServerCreateTime": "125.13",
+            "Target": "{ Id: 32 Gen: 1}",
+            "Owner": "{ Id: 38 Gen: 1}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "slow",
+          "target": [
+            32,
+            1
+          ],
+          "entity": [
+            412,
+            1
+          ],
+          "end": 3734,
+          "initial": {
+            "SlowFactor": "0.25",
+            "Duration": "1.5",
+            "Team": "1",
+            "ServerCreateTime": "125.13",
+            "Target": "{ Id: 32 Gen: 1}",
+            "Owner": "{ Id: 38 Gen: 1}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "rebound",
+          "target": [
+            38,
+            1
+          ],
+          "entity": [
+            409,
+            1
+          ],
+          "end": 3698,
+          "initial": {
+            "TargetPosition": "{X:2.83 Y:-4.98}",
+            "Direction": "{X:0 Y:0}",
+            "Duration": "0.3",
+            "Team": "1",
+            "ServerCreateTime": "125.13",
+            "Target": "{ Id: 38 Gen: 1}",
+            "Owner": "{ Id: 38 Gen: 1}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "blaze",
+          "target": [
+            38,
+            1
+          ],
+          "entity": [
+            410,
+            1
+          ],
+          "end": 3737,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "125.13",
+            "Target": "{ Id: 38 Gen: 1}",
+            "Owner": "{ Id: 38 Gen: 1}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [
+        {
+          "Direction": "{X:-0.45 Y:-0.89}",
+          "Target": "{ Id: 32 Gen: 1}",
+          "Owner": "{ Id: 38 Gen: 1}",
+          "Effect": "bb601200c1c51544d824faa5a8e198cc",
+          "ServerCreateTime": "125.13"
+        },
+        {
+          "Direction": "{X:-0.45 Y:-0.89}",
+          "Target": "{ Id: 32 Gen: 1}",
+          "Owner": "{ Id: 38 Gen: 1}",
+          "Effect": "8638f62bb18ab54408ea1fd3c327edd6",
+          "ForceVisible": "True",
+          "ServerCreateTime": "125.13"
+        }
+      ],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        38,
+        1
+      ],
+      "release": 4072,
+      "end": 4074,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "138.13",
+        "TargetPosition": "{X:-2.87 Y:2.61}",
+        "Target": "{ Id: 38 Gen: 1}",
+        "Owner": "{ Id: 38 Gen: 1}",
+        "AbilityType": "395"
+      },
+      "removal": {
+        "-462451296": [
+          1,
+          1
+        ]
+      },
+      "effectsOnRemoval": [
+        {
+          "kind": "blaze",
+          "target": [
+            38,
+            1
+          ],
+          "entity": [
+            574,
+            1
+          ],
+          "end": 4122,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "138.19",
+            "Target": "{ Id: 38 Gen: 1}",
+            "Owner": "{ Id: 38 Gen: 1}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "rebound",
+          "target": [
+            38,
+            1
+          ],
+          "entity": [
+            573,
+            1
+          ],
+          "end": 4083,
+          "initial": {
+            "TargetPosition": "{X:-0.46 Y:6.41}",
+            "Direction": "{X:0.53 Y:0.84}",
+            "Duration": "0.3",
+            "Team": "1",
+            "ServerCreateTime": "138.19",
+            "Target": "{ Id: 38 Gen: 1}",
+            "Owner": "{ Id: 38 Gen: 1}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "slow",
+          "target": [
+            32,
+            1
+          ],
+          "entity": [
+            576,
+            1
+          ],
+          "end": 4140,
+          "initial": {
+            "SlowFactor": "0.25",
+            "Duration": "1.5",
+            "Team": "1",
+            "ServerCreateTime": "138.19",
+            "Target": "{ Id: 32 Gen: 1}",
+            "Owner": "{ Id: 38 Gen: 1}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "knockback",
+          "target": [
+            32,
+            1
+          ],
+          "entity": [
+            575,
+            1
+          ],
+          "end": 4091,
+          "initial": {
+            "TargetPosition": "{X:-5.18 Y:1.88}",
+            "Duration": "0.55",
+            "Team": "1",
+            "ServerCreateTime": "138.19",
+            "Target": "{ Id: 32 Gen: 1}",
+            "Owner": "{ Id: 38 Gen: 1}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [
+        {
+          "Direction": "{X:-0.53 Y:-0.84}",
+          "Target": "{ Id: 32 Gen: 1}",
+          "Owner": "{ Id: 38 Gen: 1}",
+          "Effect": "8638f62bb18ab54408ea1fd3c327edd6",
+          "ForceVisible": "True",
+          "ServerCreateTime": "138.19"
+        },
+        {
+          "Direction": "{X:-0.53 Y:-0.84}",
+          "Target": "{ Id: 32 Gen: 1}",
+          "Owner": "{ Id: 38 Gen: 1}",
+          "Effect": "bb601200c1c51544d824faa5a8e198cc",
+          "ServerCreateTime": "138.19"
+        }
+      ],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        35,
+        2
+      ],
+      "release": 6665,
+      "end": 6673,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "224.38",
+        "TargetPosition": "{X:-21.27 Y:4.07}",
+        "Target": "{ Id: 35 Gen: 2}",
+        "Owner": "{ Id: 35 Gen: 2}",
+        "AbilityType": "395"
+      },
+      "removal": {
+        "-462451296": [
+          1,
+          1
+        ]
+      },
+      "effectsOnRemoval": [
+        {
+          "kind": "rebound",
+          "target": [
+            35,
+            2
+          ],
+          "entity": [
+            123,
+            2
+          ],
+          "end": 6682,
+          "initial": {
+            "TargetPosition": "{X:-17.58 Y:1.5}",
+            "Direction": "{X:0.82 Y:-0.57}",
+            "Duration": "0.3",
+            "Team": "1",
+            "ServerCreateTime": "224.65",
+            "Target": "{ Id: 35 Gen: 2}",
+            "Owner": "{ Id: 35 Gen: 2}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "blaze",
+          "target": [
+            35,
+            2
+          ],
+          "entity": [
+            124,
+            2
+          ],
+          "end": 6732,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "224.65",
+            "Target": "{ Id: 35 Gen: 2}",
+            "Owner": "{ Id: 35 Gen: 2}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "knockback",
+          "target": [
+            17,
+            2
+          ],
+          "entity": [
+            127,
+            2
+          ],
+          "end": 6690,
+          "initial": {
+            "TargetPosition": "{X:-26.2 Y:7.47}",
+            "Duration": "0.55",
+            "Team": "1",
+            "ServerCreateTime": "224.65",
+            "Target": "{ Id: 17 Gen: 2}",
+            "Owner": "{ Id: 35 Gen: 2}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "slow",
+          "target": [
+            17,
+            2
+          ],
+          "entity": [
+            125,
+            2
+          ],
+          "end": 6718,
+          "initial": {
+            "SlowFactor": "0.25",
+            "Duration": "1.5",
+            "Team": "1",
+            "ServerCreateTime": "224.65",
+            "Target": "{ Id: 17 Gen: 2}",
+            "Owner": "{ Id: 35 Gen: 2}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [
+        {
+          "Direction": "{X:-0.82 Y:0.57}",
+          "Target": "{ Id: 17 Gen: 2}",
+          "Owner": "{ Id: 35 Gen: 2}",
+          "Effect": "bb601200c1c51544d824faa5a8e198cc",
+          "ServerCreateTime": "224.65"
+        },
+        {
+          "Direction": "{X:-0.82 Y:0.57}",
+          "Target": "{ Id: 17 Gen: 2}",
+          "Owner": "{ Id: 35 Gen: 2}",
+          "Effect": "7f54491e84862ba4a94c7b8e3687f70c",
+          "ForceVisible": "True",
+          "ServerCreateTime": "224.65"
+        }
+      ],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        35,
+        2
+      ],
+      "release": 7549,
+      "end": 7555,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "254.36",
+        "TargetPosition": "{X:2.53 Y:-2.63}",
+        "Target": "{ Id: 35 Gen: 2}",
+        "Owner": "{ Id: 35 Gen: 2}",
+        "AbilityType": "395"
+      },
+      "removal": {
+        "-462451296": [
+          1,
+          1
+        ]
+      },
+      "effectsOnRemoval": [
+        {
+          "kind": "blaze",
+          "target": [
+            35,
+            2
+          ],
+          "entity": [
+            200,
+            2
+          ],
+          "end": 7614,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "254.57",
+            "Target": "{ Id: 35 Gen: 2}",
+            "Owner": "{ Id: 35 Gen: 2}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [
+        {
+          "Target": "{ Id: 35 Gen: 2}",
+          "Owner": "{ Id: 59 Gen: 2}",
+          "Effect": "fe458f6428f6a2c4c954fe05cb1f0ea2",
+          "ServerCreateTime": "254.57"
+        }
+      ],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        35,
+        2
+      ],
+      "release": 8237,
+      "end": 8246,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "277.7",
+        "TargetPosition": "{X:-0.42 Y:-2.18}",
+        "Target": "{ Id: 35 Gen: 2}",
+        "Owner": "{ Id: 35 Gen: 2}",
+        "AbilityType": "395"
+      },
+      "removal": null,
+      "effectsOnRemoval": [
+        {
+          "kind": "blaze",
+          "target": [
+            35,
+            2
+          ],
+          "entity": [
+            341,
+            2
+          ],
+          "end": 8302,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "278.01",
+            "Target": "{ Id: 35 Gen: 2}",
+            "Owner": "{ Id: 35 Gen: 2}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        35,
+        2
+      ],
+      "release": 8777,
+      "end": 8786,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "295.19",
+        "TargetPosition": "{X:-6.99 Y:-0.81}",
+        "Target": "{ Id: 35 Gen: 2}",
+        "Owner": "{ Id: 35 Gen: 2}",
+        "AbilityType": "395"
+      },
+      "removal": null,
+      "effectsOnRemoval": [
+        {
+          "kind": "blaze",
+          "target": [
+            35,
+            2
+          ],
+          "entity": [
+            496,
+            2
+          ],
+          "end": 8843,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "295.49",
+            "Target": "{ Id: 35 Gen: 2}",
+            "Owner": "{ Id: 35 Gen: 2}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        35,
+        2
+      ],
+      "release": 9253,
+      "end": 9262,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "311.33",
+        "TargetPosition": "{X:4.01 Y:8.18}",
+        "Target": "{ Id: 35 Gen: 2}",
+        "Owner": "{ Id: 35 Gen: 2}",
+        "AbilityType": "395"
+      },
+      "removal": null,
+      "effectsOnRemoval": [
+        {
+          "kind": "blaze",
+          "target": [
+            35,
+            2
+          ],
+          "entity": [
+            560,
+            2
+          ],
+          "end": 9321,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "311.64",
+            "Target": "{ Id: 35 Gen: 2}",
+            "Owner": "{ Id: 35 Gen: 2}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        35,
+        2
+      ],
+      "release": 9586,
+      "end": 9591,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "322.63",
+        "TargetPosition": "{X:3.41 Y:3.58}",
+        "Target": "{ Id: 35 Gen: 2}",
+        "Owner": "{ Id: 35 Gen: 2}",
+        "AbilityType": "395"
+      },
+      "removal": {
+        "-462451296": [
+          1,
+          1
+        ]
+      },
+      "effectsOnRemoval": [
+        {
+          "kind": "rebound",
+          "target": [
+            35,
+            2
+          ],
+          "entity": [
+            584,
+            2
+          ],
+          "end": 9600,
+          "initial": {
+            "TargetPosition": "{X:1.59 Y:-0.53}",
+            "Direction": "{X:-0.4 Y:-0.91}",
+            "Duration": "0.3",
+            "Team": "1",
+            "ServerCreateTime": "322.8",
+            "Target": "{ Id: 35 Gen: 2}",
+            "Owner": "{ Id: 35 Gen: 2}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "blaze",
+          "target": [
+            35,
+            2
+          ],
+          "entity": [
+            513,
+            2
+          ],
+          "end": 9607,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "322.8",
+            "Target": "{ Id: 35 Gen: 2}",
+            "Owner": "{ Id: 35 Gen: 2}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "knockback",
+          "target": [
+            59,
+            2
+          ],
+          "entity": [
+            594,
+            2
+          ],
+          "end": 9608,
+          "initial": {
+            "TargetPosition": "{X:5.29 Y:5.14}",
+            "Duration": "0.55",
+            "Team": "1",
+            "ServerCreateTime": "322.8",
+            "Target": "{ Id: 59 Gen: 2}",
+            "Owner": "{ Id: 35 Gen: 2}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "slow",
+          "target": [
+            59,
+            2
+          ],
+          "entity": [
+            475,
+            2
+          ],
+          "end": 9660,
+          "initial": {
+            "SlowFactor": "0.25",
+            "Duration": "1.5",
+            "Team": "1",
+            "ServerCreateTime": "322.8",
+            "Target": "{ Id: 59 Gen: 2}",
+            "Owner": "{ Id: 35 Gen: 2}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [
+        {
+          "Direction": "{X:0.4 Y:0.91}",
+          "Target": "{ Id: 59 Gen: 2}",
+          "Owner": "{ Id: 35 Gen: 2}",
+          "Effect": "bb601200c1c51544d824faa5a8e198cc",
+          "ServerCreateTime": "322.8"
+        },
+        {
+          "Direction": "{X:0.4 Y:0.91}",
+          "Target": "{ Id: 59 Gen: 2}",
+          "Owner": "{ Id: 35 Gen: 2}",
+          "Effect": "8638f62bb18ab54408ea1fd3c327edd6",
+          "ForceVisible": "True",
+          "ServerCreateTime": "322.8"
+        }
+      ],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        616,
+        2
+      ],
+      "release": 10382,
+      "end": 10387,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "348.8",
+        "TargetPosition": "{X:-23.45 Y:4.9}",
+        "Target": "{ Id: 616 Gen: 2}",
+        "Owner": "{ Id: 616 Gen: 2}",
+        "AbilityType": "395"
+      },
+      "removal": {
+        "-462451296": [
+          1,
+          1
+        ]
+      },
+      "effectsOnRemoval": [
+        {
+          "kind": "rebound",
+          "target": [
+            616,
+            2
+          ],
+          "entity": [
+            714,
+            2
+          ],
+          "end": 10396,
+          "initial": {
+            "TargetPosition": "{X:-19.69 Y:2.43}",
+            "Direction": "{X:0.83 Y:-0.54}",
+            "Duration": "0.3",
+            "Team": "1",
+            "ServerCreateTime": "348.97",
+            "Target": "{ Id: 616 Gen: 2}",
+            "Owner": "{ Id: 616 Gen: 2}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "blaze",
+          "target": [
+            616,
+            2
+          ],
+          "entity": [
+            715,
+            2
+          ],
+          "end": 10446,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "348.97",
+            "Target": "{ Id: 616 Gen: 2}",
+            "Owner": "{ Id: 616 Gen: 2}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "knockback",
+          "target": [
+            693,
+            2
+          ],
+          "entity": [
+            707,
+            2
+          ],
+          "end": 10404,
+          "initial": {
+            "TargetPosition": "{X:-26.28 Y:7.34}",
+            "Duration": "0.55",
+            "Team": "1",
+            "ServerCreateTime": "348.97",
+            "Target": "{ Id: 693 Gen: 2}",
+            "Owner": "{ Id: 616 Gen: 2}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "slow",
+          "target": [
+            693,
+            2
+          ],
+          "entity": [
+            716,
+            2
+          ],
+          "end": 10432,
+          "initial": {
+            "SlowFactor": "0.25",
+            "Duration": "1.5",
+            "Team": "1",
+            "ServerCreateTime": "348.97",
+            "Target": "{ Id: 693 Gen: 2}",
+            "Owner": "{ Id: 616 Gen: 2}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [
+        {
+          "Direction": "{X:-0.83 Y:0.54}",
+          "Target": "{ Id: 693 Gen: 2}",
+          "Owner": "{ Id: 616 Gen: 2}",
+          "Effect": "bb601200c1c51544d824faa5a8e198cc",
+          "ServerCreateTime": "348.97"
+        },
+        {
+          "Direction": "{X:-0.83 Y:0.54}",
+          "Target": "{ Id: 693 Gen: 2}",
+          "Owner": "{ Id: 616 Gen: 2}",
+          "Effect": "7f54491e84862ba4a94c7b8e3687f70c",
+          "ForceVisible": "True",
+          "ServerCreateTime": "348.97"
+        }
+      ],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        616,
+        2
+      ],
+      "release": 11117,
+      "end": 11126,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "373.73",
+        "TargetPosition": "{X:6.52 Y:-0.99}",
+        "Target": "{ Id: 616 Gen: 2}",
+        "Owner": "{ Id: 616 Gen: 2}",
+        "AbilityType": "395"
+      },
+      "removal": null,
+      "effectsOnRemoval": [
+        {
+          "kind": "blaze",
+          "target": [
+            616,
+            2
+          ],
+          "entity": [
+            789,
+            2
+          ],
+          "end": 11185,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "374.03",
+            "Target": "{ Id: 616 Gen: 2}",
+            "Owner": "{ Id: 616 Gen: 2}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        616,
+        2
+      ],
+      "release": 11430,
+      "end": 11439,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "384.35",
+        "TargetPosition": "{X:-3.74 Y:-4.58}",
+        "Target": "{ Id: 616 Gen: 2}",
+        "Owner": "{ Id: 616 Gen: 2}",
+        "AbilityType": "395"
+      },
+      "removal": null,
+      "effectsOnRemoval": [
+        {
+          "kind": "blaze",
+          "target": [
+            616,
+            2
+          ],
+          "entity": [
+            852,
+            2
+          ],
+          "end": 11493,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "384.66",
+            "Target": "{ Id: 616 Gen: 2}",
+            "Owner": "{ Id: 616 Gen: 2}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        616,
+        2
+      ],
+      "release": 11764,
+      "end": 11765,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "395.69",
+        "TargetPosition": "{X:-0.24 Y:1.35}",
+        "Target": "{ Id: 616 Gen: 2}",
+        "Owner": "{ Id: 616 Gen: 2}",
+        "AbilityType": "395"
+      },
+      "removal": {
+        "-462451296": [
+          1,
+          1
+        ]
+      },
+      "effectsOnRemoval": [
+        {
+          "kind": "rebound",
+          "target": [
+            616,
+            2
+          ],
+          "entity": [
+            73,
+            3
+          ],
+          "end": 11774,
+          "initial": {
+            "TargetPosition": "{X:-4.48 Y:-0.15}",
+            "Direction": "{X:0 Y:0}",
+            "Duration": "0.3",
+            "Team": "1",
+            "ServerCreateTime": "395.72",
+            "Target": "{ Id: 616 Gen: 2}",
+            "Owner": "{ Id: 616 Gen: 2}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "blaze",
+          "target": [
+            616,
+            2
+          ],
+          "entity": [
+            77,
+            3
+          ],
+          "end": 11824,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "395.72",
+            "Target": "{ Id: 616 Gen: 2}",
+            "Owner": "{ Id: 616 Gen: 2}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "knockback",
+          "target": [
+            624,
+            2
+          ],
+          "entity": [
+            82,
+            3
+          ],
+          "end": 11782,
+          "initial": {
+            "TargetPosition": "{X:0.35 Y:-0.14}",
+            "Duration": "0.55",
+            "Team": "1",
+            "ServerCreateTime": "395.72",
+            "Target": "{ Id: 624 Gen: 2}",
+            "Owner": "{ Id: 616 Gen: 2}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "slow",
+          "target": [
+            624,
+            2
+          ],
+          "entity": [
+            84,
+            3
+          ],
+          "end": 11810,
+          "initial": {
+            "SlowFactor": "0.25",
+            "Duration": "1.5",
+            "Team": "1",
+            "ServerCreateTime": "395.72",
+            "Target": "{ Id: 624 Gen: 2}",
+            "Owner": "{ Id: 616 Gen: 2}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [
+        {
+          "Direction": "{X:0.94 Y:0.33}",
+          "Target": "{ Id: 624 Gen: 2}",
+          "Owner": "{ Id: 616 Gen: 2}",
+          "Effect": "bb601200c1c51544d824faa5a8e198cc",
+          "ServerCreateTime": "395.72"
+        },
+        {
+          "Direction": "{X:0.94 Y:0.33}",
+          "Target": "{ Id: 624 Gen: 2}",
+          "Owner": "{ Id: 616 Gen: 2}",
+          "Effect": "8638f62bb18ab54408ea1fd3c327edd6",
+          "ForceVisible": "True",
+          "ServerCreateTime": "395.72"
+        }
+      ],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        616,
+        2
+      ],
+      "release": 12279,
+      "end": 12283,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "413.19",
+        "TargetPosition": "{X:6.86 Y:-2.67}",
+        "Target": "{ Id: 616 Gen: 2}",
+        "Owner": "{ Id: 616 Gen: 2}",
+        "AbilityType": "395"
+      },
+      "removal": {
+        "-462451296": [
+          1,
+          1
+        ]
+      },
+      "effectsOnRemoval": [
+        {
+          "kind": "blaze",
+          "target": [
+            616,
+            2
+          ],
+          "entity": [
+            229,
+            3
+          ],
+          "end": 12323,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "413.32",
+            "Target": "{ Id: 616 Gen: 2}",
+            "Owner": "{ Id: 616 Gen: 2}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [
+        {
+          "Target": "{ Id: 616 Gen: 2}",
+          "Owner": "{ Id: 624 Gen: 2}",
+          "Effect": "fe458f6428f6a2c4c954fe05cb1f0ea2",
+          "ServerCreateTime": "413.32"
+        }
+      ],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        616,
+        2
+      ],
+      "release": 12788,
+      "end": 12797,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "430.45",
+        "TargetPosition": "{X:-3.4 Y:-0.44}",
+        "Target": "{ Id: 616 Gen: 2}",
+        "Owner": "{ Id: 616 Gen: 2}",
+        "AbilityType": "395"
+      },
+      "removal": null,
+      "effectsOnRemoval": [
+        {
+          "kind": "blaze",
+          "target": [
+            616,
+            2
+          ],
+          "entity": [
+            354,
+            3
+          ],
+          "end": 12856,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "430.76",
+            "Target": "{ Id: 616 Gen: 2}",
+            "Owner": "{ Id: 616 Gen: 2}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        616,
+        2
+      ],
+      "release": 13063,
+      "end": 13072,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "439.78",
+        "TargetPosition": "{X:-1.13 Y:10.27}",
+        "Target": "{ Id: 616 Gen: 2}",
+        "Owner": "{ Id: 616 Gen: 2}",
+        "AbilityType": "395"
+      },
+      "removal": null,
+      "effectsOnRemoval": [
+        {
+          "kind": "blaze",
+          "target": [
+            616,
+            2
+          ],
+          "entity": [
+            401,
+            3
+          ],
+          "end": 13131,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "440.08",
+            "Target": "{ Id: 616 Gen: 2}",
+            "Owner": "{ Id: 616 Gen: 2}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        616,
+        2
+      ],
+      "release": 13921,
+      "end": 13927,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "468.9",
+        "TargetPosition": "{X:2.73 Y:-1.85}",
+        "Target": "{ Id: 616 Gen: 2}",
+        "Owner": "{ Id: 616 Gen: 2}",
+        "AbilityType": "395"
+      },
+      "removal": {
+        "-462451296": [
+          1,
+          1
+        ]
+      },
+      "effectsOnRemoval": [
+        {
+          "kind": "blaze",
+          "target": [
+            616,
+            2
+          ],
+          "entity": [
+            567,
+            3
+          ],
+          "end": 13986,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "469.11",
+            "Target": "{ Id: 616 Gen: 2}",
+            "Owner": "{ Id: 616 Gen: 2}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [
+        {
+          "Target": "{ Id: 616 Gen: 2}",
+          "Owner": "{ Id: 624 Gen: 2}",
+          "Effect": "fe458f6428f6a2c4c954fe05cb1f0ea2",
+          "ServerCreateTime": "469.11"
+        }
+      ],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        656,
+        3
+      ],
+      "release": 14785,
+      "end": 14791,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "496.53",
+        "TargetPosition": "{X:-25.54 Y:-0.57}",
+        "Target": "{ Id: 656 Gen: 3}",
+        "Owner": "{ Id: 656 Gen: 3}",
+        "AbilityType": "395"
+      },
+      "removal": {
+        "-462451296": [
+          1,
+          1
+        ]
+      },
+      "effectsOnRemoval": [
+        {
+          "kind": "rebound",
+          "target": [
+            656,
+            3
+          ],
+          "entity": [
+            685,
+            3
+          ],
+          "end": 14800,
+          "initial": {
+            "TargetPosition": "{X:-22.12 Y:2.34}",
+            "Direction": "{X:0.76 Y:0.64}",
+            "Duration": "0.3",
+            "Team": "1",
+            "ServerCreateTime": "496.74",
+            "Target": "{ Id: 656 Gen: 3}",
+            "Owner": "{ Id: 656 Gen: 3}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "blaze",
+          "target": [
+            656,
+            3
+          ],
+          "entity": [
+            723,
+            3
+          ],
+          "end": 14850,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "496.74",
+            "Target": "{ Id: 656 Gen: 3}",
+            "Owner": "{ Id: 656 Gen: 3}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "knockback",
+          "target": [
+            678,
+            3
+          ],
+          "entity": [
+            705,
+            3
+          ],
+          "end": 14808,
+          "initial": {
+            "TargetPosition": "{X:-29 Y:-3.24}",
+            "Duration": "0.55",
+            "Team": "1",
+            "ServerCreateTime": "496.74",
+            "Target": "{ Id: 678 Gen: 3}",
+            "Owner": "{ Id: 656 Gen: 3}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "slow",
+          "target": [
+            678,
+            3
+          ],
+          "entity": [
+            736,
+            3
+          ],
+          "end": 14836,
+          "initial": {
+            "SlowFactor": "0.25",
+            "Duration": "1.5",
+            "Team": "1",
+            "ServerCreateTime": "496.74",
+            "Target": "{ Id: 678 Gen: 3}",
+            "Owner": "{ Id: 656 Gen: 3}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [
+        {
+          "Direction": "{X:-0.76 Y:-0.64}",
+          "Target": "{ Id: 678 Gen: 3}",
+          "Owner": "{ Id: 656 Gen: 3}",
+          "Effect": "bb601200c1c51544d824faa5a8e198cc",
+          "ServerCreateTime": "496.74"
+        },
+        {
+          "Direction": "{X:-0.76 Y:-0.64}",
+          "Target": "{ Id: 678 Gen: 3}",
+          "Owner": "{ Id: 656 Gen: 3}",
+          "Effect": "7f54491e84862ba4a94c7b8e3687f70c",
+          "ForceVisible": "True",
+          "ServerCreateTime": "496.74"
+        }
+      ],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        656,
+        3
+      ],
+      "release": 16158,
+      "end": 16161,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "543.1",
+        "TargetPosition": "{X:1.69 Y:-1.28}",
+        "Target": "{ Id: 656 Gen: 3}",
+        "Owner": "{ Id: 656 Gen: 3}",
+        "AbilityType": "395"
+      },
+      "removal": {
+        "-462451296": [
+          1,
+          1
+        ]
+      },
+      "effectsOnRemoval": [
+        {
+          "kind": "rebound",
+          "target": [
+            656,
+            3
+          ],
+          "entity": [
+            884,
+            3
+          ],
+          "end": 16170,
+          "initial": {
+            "TargetPosition": "{X:4.61 Y:-4.7}",
+            "Direction": "{X:0.64 Y:-0.76}",
+            "Duration": "0.3",
+            "Team": "1",
+            "ServerCreateTime": "543.2",
+            "Target": "{ Id: 656 Gen: 3}",
+            "Owner": "{ Id: 656 Gen: 3}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "blaze",
+          "target": [
+            656,
+            3
+          ],
+          "entity": [
+            892,
+            3
+          ],
+          "end": 16194,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "543.2",
+            "Target": "{ Id: 656 Gen: 3}",
+            "Owner": "{ Id: 656 Gen: 3}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "knockback",
+          "target": [
+            669,
+            3
+          ],
+          "entity": [
+            42,
+            3
+          ],
+          "end": 16178,
+          "initial": {
+            "TargetPosition": "{X:1.31 Y:-2.13}",
+            "Duration": "0.55",
+            "Team": "1",
+            "ServerCreateTime": "543.2",
+            "Target": "{ Id: 669 Gen: 3}",
+            "Owner": "{ Id: 656 Gen: 3}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "slow",
+          "target": [
+            669,
+            3
+          ],
+          "entity": [
+            868,
+            3
+          ],
+          "end": 16206,
+          "initial": {
+            "SlowFactor": "0.25",
+            "Duration": "1.5",
+            "Team": "1",
+            "ServerCreateTime": "543.2",
+            "Target": "{ Id: 669 Gen: 3}",
+            "Owner": "{ Id: 656 Gen: 3}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [
+        {
+          "Direction": "{X:-0.64 Y:0.76}",
+          "Target": "{ Id: 669 Gen: 3}",
+          "Owner": "{ Id: 656 Gen: 3}",
+          "Effect": "bb601200c1c51544d824faa5a8e198cc",
+          "ServerCreateTime": "543.2"
+        },
+        {
+          "Direction": "{X:-0.64 Y:0.76}",
+          "Target": "{ Id: 669 Gen: 3}",
+          "Owner": "{ Id: 656 Gen: 3}",
+          "Effect": "8638f62bb18ab54408ea1fd3c327edd6",
+          "ForceVisible": "True",
+          "ServerCreateTime": "543.2"
+        }
+      ],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        656,
+        3
+      ],
+      "release": 16490,
+      "end": 16499,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "554.36",
+        "TargetPosition": "{X:12.33 Y:-1.94}",
+        "Target": "{ Id: 656 Gen: 3}",
+        "Owner": "{ Id: 656 Gen: 3}",
+        "AbilityType": "395"
+      },
+      "removal": null,
+      "effectsOnRemoval": [
+        {
+          "kind": "blaze",
+          "target": [
+            656,
+            3
+          ],
+          "entity": [
+            150,
+            4
+          ],
+          "end": 16558,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "554.67",
+            "Target": "{ Id: 656 Gen: 3}",
+            "Owner": "{ Id: 656 Gen: 3}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        656,
+        3
+      ],
+      "release": 16790,
+      "end": 16791,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "564.55",
+        "TargetPosition": "{X:-0.11 Y:-6.6}",
+        "Target": "{ Id: 656 Gen: 3}",
+        "Owner": "{ Id: 656 Gen: 3}",
+        "AbilityType": "395"
+      },
+      "removal": {
+        "-462451296": [
+          1,
+          1
+        ]
+      },
+      "effectsOnRemoval": [
+        {
+          "kind": "rebound",
+          "target": [
+            656,
+            3
+          ],
+          "entity": [
+            171,
+            4
+          ],
+          "end": 16800,
+          "initial": {
+            "TargetPosition": "{X:-4.47 Y:-7.7}",
+            "Direction": "{X:0 Y:0}",
+            "Duration": "0.3",
+            "Team": "1",
+            "ServerCreateTime": "564.58",
+            "Target": "{ Id: 656 Gen: 3}",
+            "Owner": "{ Id: 656 Gen: 3}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "blaze",
+          "target": [
+            656,
+            3
+          ],
+          "entity": [
+            191,
+            4
+          ],
+          "end": 16851,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "564.58",
+            "Target": "{ Id: 656 Gen: 3}",
+            "Owner": "{ Id: 656 Gen: 3}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "knockback",
+          "target": [
+            669,
+            3
+          ],
+          "entity": [
+            175,
+            4
+          ],
+          "end": 16808,
+          "initial": {
+            "TargetPosition": "{X:0.06 Y:-6.41}",
+            "Duration": "0.55",
+            "Team": "1",
+            "ServerCreateTime": "564.58",
+            "Target": "{ Id: 669 Gen: 3}",
+            "Owner": "{ Id: 656 Gen: 3}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "slow",
+          "target": [
+            669,
+            3
+          ],
+          "entity": [
+            15,
+            4
+          ],
+          "end": 16836,
+          "initial": {
+            "SlowFactor": "0.25",
+            "Duration": "1.5",
+            "Team": "1",
+            "ServerCreateTime": "564.58",
+            "Target": "{ Id: 669 Gen: 3}",
+            "Owner": "{ Id: 656 Gen: 3}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [
+        {
+          "Direction": "{X:0.96 Y:0.24}",
+          "Target": "{ Id: 669 Gen: 3}",
+          "Owner": "{ Id: 656 Gen: 3}",
+          "Effect": "bb601200c1c51544d824faa5a8e198cc",
+          "ServerCreateTime": "564.58"
+        },
+        {
+          "Direction": "{X:0.96 Y:0.24}",
+          "Target": "{ Id: 669 Gen: 3}",
+          "Owner": "{ Id: 656 Gen: 3}",
+          "Effect": "8638f62bb18ab54408ea1fd3c327edd6",
+          "ForceVisible": "True",
+          "ServerCreateTime": "564.58"
+        }
+      ],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        656,
+        3
+      ],
+      "release": 17077,
+      "end": 17086,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "574.29",
+        "TargetPosition": "{X:6.72 Y:-5.57}",
+        "Target": "{ Id: 656 Gen: 3}",
+        "Owner": "{ Id: 656 Gen: 3}",
+        "AbilityType": "395"
+      },
+      "removal": null,
+      "effectsOnRemoval": [
+        {
+          "kind": "blaze",
+          "target": [
+            656,
+            3
+          ],
+          "entity": [
+            221,
+            4
+          ],
+          "end": 17146,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "574.59",
+            "Target": "{ Id: 656 Gen: 3}",
+            "Owner": "{ Id: 656 Gen: 3}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        656,
+        3
+      ],
+      "release": 17378,
+      "end": 17379,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "584.49",
+        "TargetPosition": "{X:4.6 Y:4.94}",
+        "Target": "{ Id: 656 Gen: 3}",
+        "Owner": "{ Id: 656 Gen: 3}",
+        "AbilityType": "395"
+      },
+      "removal": {
+        "-462451296": [
+          1,
+          1
+        ]
+      },
+      "effectsOnRemoval": [
+        {
+          "kind": "rebound",
+          "target": [
+            656,
+            3
+          ],
+          "entity": [
+            298,
+            4
+          ],
+          "end": 17388,
+          "initial": {
+            "TargetPosition": "{X:3.18 Y:0.67}",
+            "Direction": "{X:0 Y:0}",
+            "Duration": "0.3",
+            "Team": "1",
+            "ServerCreateTime": "584.52",
+            "Target": "{ Id: 656 Gen: 3}",
+            "Owner": "{ Id: 656 Gen: 3}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "blaze",
+          "target": [
+            656,
+            3
+          ],
+          "entity": [
+            275,
+            4
+          ],
+          "end": 17401,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "584.52",
+            "Target": "{ Id: 656 Gen: 3}",
+            "Owner": "{ Id: 656 Gen: 3}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "knockback",
+          "target": [
+            669,
+            3
+          ],
+          "entity": [
+            286,
+            4
+          ],
+          "end": 17396,
+          "initial": {
+            "TargetPosition": "{X:6.65 Y:5.22}",
+            "Duration": "0.55",
+            "Team": "1",
+            "ServerCreateTime": "584.52",
+            "Target": "{ Id: 669 Gen: 3}",
+            "Owner": "{ Id: 656 Gen: 3}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "slow",
+          "target": [
+            669,
+            3
+          ],
+          "entity": [
+            297,
+            4
+          ],
+          "end": 17424,
+          "initial": {
+            "SlowFactor": "0.25",
+            "Duration": "1.5",
+            "Team": "1",
+            "ServerCreateTime": "584.52",
+            "Target": "{ Id: 669 Gen: 3}",
+            "Owner": "{ Id: 656 Gen: 3}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [
+        {
+          "Direction": "{X:0.31 Y:0.94}",
+          "Target": "{ Id: 669 Gen: 3}",
+          "Owner": "{ Id: 656 Gen: 3}",
+          "Effect": "bb601200c1c51544d824faa5a8e198cc",
+          "ServerCreateTime": "584.52"
+        },
+        {
+          "Direction": "{X:0.31 Y:0.94}",
+          "Target": "{ Id: 669 Gen: 3}",
+          "Owner": "{ Id: 656 Gen: 3}",
+          "Effect": "8638f62bb18ab54408ea1fd3c327edd6",
+          "ForceVisible": "True",
+          "ServerCreateTime": "584.52"
+        }
+      ],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        656,
+        3
+      ],
+      "release": 17871,
+      "end": 17872,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "601.21",
+        "TargetPosition": "{X:2.49 Y:-1.06}",
+        "Target": "{ Id: 656 Gen: 3}",
+        "Owner": "{ Id: 656 Gen: 3}",
+        "AbilityType": "395"
+      },
+      "removal": {
+        "-462451296": [
+          1,
+          1
+        ]
+      },
+      "effectsOnRemoval": [
+        {
+          "kind": "rebound",
+          "target": [
+            656,
+            3
+          ],
+          "entity": [
+            420,
+            4
+          ],
+          "end": 17881,
+          "initial": {
+            "TargetPosition": "{X:0.17 Y:-4.92}",
+            "Direction": "{X:0 Y:0}",
+            "Duration": "0.3",
+            "Team": "1",
+            "ServerCreateTime": "601.25",
+            "Target": "{ Id: 656 Gen: 3}",
+            "Owner": "{ Id: 656 Gen: 3}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "blaze",
+          "target": [
+            656,
+            3
+          ],
+          "entity": [
+            407,
+            4
+          ],
+          "end": 17932,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "601.25",
+            "Target": "{ Id: 656 Gen: 3}",
+            "Owner": "{ Id: 656 Gen: 3}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "knockback",
+          "target": [
+            669,
+            3
+          ],
+          "entity": [
+            419,
+            4
+          ],
+          "end": 17889,
+          "initial": {
+            "TargetPosition": "{X:3.53 Y:-0.66}",
+            "Duration": "0.55",
+            "Team": "1",
+            "ServerCreateTime": "601.25",
+            "Target": "{ Id: 669 Gen: 3}",
+            "Owner": "{ Id: 656 Gen: 3}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "slow",
+          "target": [
+            669,
+            3
+          ],
+          "entity": [
+            251,
+            4
+          ],
+          "end": 17917,
+          "initial": {
+            "SlowFactor": "0.25",
+            "Duration": "1.5",
+            "Team": "1",
+            "ServerCreateTime": "601.25",
+            "Target": "{ Id: 669 Gen: 3}",
+            "Owner": "{ Id: 656 Gen: 3}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [
+        {
+          "Direction": "{X:0.51 Y:0.85}",
+          "Target": "{ Id: 669 Gen: 3}",
+          "Owner": "{ Id: 656 Gen: 3}",
+          "Effect": "bb601200c1c51544d824faa5a8e198cc",
+          "ServerCreateTime": "601.25"
+        },
+        {
+          "Direction": "{X:0.51 Y:0.85}",
+          "Target": "{ Id: 669 Gen: 3}",
+          "Owner": "{ Id: 656 Gen: 3}",
+          "Effect": "8638f62bb18ab54408ea1fd3c327edd6",
+          "ForceVisible": "True",
+          "ServerCreateTime": "601.25"
+        }
+      ],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [],
+      "owner": [
+        38,
+        1
+      ],
+      "release": 648,
+      "end": 657,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "21.96",
+        "TargetPosition": "{X:-23.41 Y:1.5}",
+        "Target": "{ Id: 38 Gen: 1}",
+        "Owner": "{ Id: 38 Gen: 1}",
+        "AbilityType": "395"
+      },
+      "removal": {
+        "-462451296": [
+          1,
+          1
+        ]
+      },
+      "effectsOnRemoval": [
+        {
+          "kind": "rebound",
+          "target": [
+            38,
+            1
+          ],
+          "entity": [
+            84,
+            1
+          ],
+          "end": 666,
+          "initial": {
+            "TargetPosition": "{X:-19.25 Y:-0.18}",
+            "Direction": "{X:0.92 Y:-0.37}",
+            "Duration": "0.3",
+            "Team": "1",
+            "ServerCreateTime": "22.26",
+            "Target": "{ Id: 38 Gen: 1}",
+            "Owner": "{ Id: 38 Gen: 1}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [
+        {
+          "Position": "{X:-14 Y:0}",
+          "Direction": "{X:-0.92 Y:0.37}",
+          "Target": "{ Id: 16 Gen: 1}",
+          "Owner": "{ Id: 38 Gen: 1}",
+          "Effect": "bb601200c1c51544d824faa5a8e198cc",
+          "ServerCreateTime": "22.26"
+        },
+        {
+          "Position": "{X:-14 Y:0}",
+          "Direction": "{X:-0.92 Y:0.37}",
+          "Target": "{ Id: 16 Gen: 1}",
+          "Owner": "{ Id: 38 Gen: 1}",
+          "Effect": "7f54491e84862ba4a94c7b8e3687f70c",
+          "ForceVisible": "True",
+          "ServerCreateTime": "22.26"
+        }
+      ],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        38,
+        1
+      ],
+      "release": 2015,
+      "end": 2024,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "68.31",
+        "TargetPosition": "{X:-20.28 Y:-0.54}",
+        "Target": "{ Id: 38 Gen: 1}",
+        "Owner": "{ Id: 38 Gen: 1}",
+        "AbilityType": "395"
+      },
+      "removal": null,
+      "effectsOnRemoval": [
+        {
+          "kind": "blaze",
+          "target": [
+            38,
+            1
+          ],
+          "entity": [
+            220,
+            1
+          ],
+          "end": 2051,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "68.62",
+            "Target": "{ Id: 38 Gen: 1}",
+            "Owner": "{ Id: 38 Gen: 1}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        38,
+        1
+      ],
+      "release": 3154,
+      "end": 3163,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "106.93",
+        "TargetPosition": "{X:-5.78 Y:1.23}",
+        "Target": "{ Id: 38 Gen: 1}",
+        "Owner": "{ Id: 38 Gen: 1}",
+        "AbilityType": "395"
+      },
+      "removal": null,
+      "effectsOnRemoval": [
+        {
+          "kind": "blaze",
+          "target": [
+            38,
+            1
+          ],
+          "entity": [
+            350,
+            1
+          ],
+          "end": 3222,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "107.24",
+            "Target": "{ Id: 38 Gen: 1}",
+            "Owner": "{ Id: 38 Gen: 1}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        38,
+        1
+      ],
+      "release": 4266,
+      "end": 4273,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "144.64",
+        "TargetPosition": "{X:-0.93 Y:-2.85}",
+        "Target": "{ Id: 38 Gen: 1}",
+        "Owner": "{ Id: 38 Gen: 1}",
+        "AbilityType": "395"
+      },
+      "removal": {
+        "-462451296": [
+          1,
+          1
+        ]
+      },
+      "effectsOnRemoval": [
+        {
+          "kind": "knockback",
+          "target": [
+            20,
+            1
+          ],
+          "entity": [
+            599,
+            1
+          ],
+          "end": 4290,
+          "initial": {
+            "TargetPosition": "{X:-1.78 Y:3.84}",
+            "Duration": "0.55",
+            "Team": "1",
+            "ServerCreateTime": "144.88",
+            "Target": "{ Id: 20 Gen: 1}",
+            "Owner": "{ Id: 38 Gen: 1}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "slow",
+          "target": [
+            20,
+            1
+          ],
+          "entity": [
+            600,
+            1
+          ],
+          "end": 4318,
+          "initial": {
+            "SlowFactor": "0.25",
+            "Duration": "1.5",
+            "Team": "1",
+            "ServerCreateTime": "144.88",
+            "Target": "{ Id: 20 Gen: 1}",
+            "Owner": "{ Id: 38 Gen: 1}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "rebound",
+          "target": [
+            38,
+            1
+          ],
+          "entity": [
+            597,
+            1
+          ],
+          "end": 4282,
+          "initial": {
+            "TargetPosition": "{X:-1.74 Y:-7.27}",
+            "Direction": "{X:-0.17 Y:-0.98}",
+            "Duration": "0.3",
+            "Team": "1",
+            "ServerCreateTime": "144.88",
+            "Target": "{ Id: 38 Gen: 1}",
+            "Owner": "{ Id: 38 Gen: 1}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "blaze",
+          "target": [
+            38,
+            1
+          ],
+          "entity": [
+            598,
+            1
+          ],
+          "end": 4333,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "144.88",
+            "Target": "{ Id: 38 Gen: 1}",
+            "Owner": "{ Id: 38 Gen: 1}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [
+        {
+          "Direction": "{X:0.17 Y:0.98}",
+          "Target": "{ Id: 20 Gen: 1}",
+          "Owner": "{ Id: 38 Gen: 1}",
+          "Effect": "bb601200c1c51544d824faa5a8e198cc",
+          "ServerCreateTime": "144.88"
+        },
+        {
+          "Direction": "{X:0.17 Y:0.98}",
+          "Target": "{ Id: 20 Gen: 1}",
+          "Owner": "{ Id: 38 Gen: 1}",
+          "Effect": "8638f62bb18ab54408ea1fd3c327edd6",
+          "ForceVisible": "True",
+          "ServerCreateTime": "144.88"
+        }
+      ],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        38,
+        1
+      ],
+      "release": 5192,
+      "end": 5198,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "176.04",
+        "TargetPosition": "{X:-0.65 Y:-3.41}",
+        "Target": "{ Id: 38 Gen: 1}",
+        "Owner": "{ Id: 38 Gen: 1}",
+        "AbilityType": "395"
+      },
+      "removal": {
+        "-462451296": [
+          1,
+          1
+        ]
+      },
+      "effectsOnRemoval": [
+        {
+          "kind": "knockback",
+          "target": [
+            26,
+            1
+          ],
+          "entity": [
+            780,
+            1
+          ],
+          "end": 5215,
+          "initial": {
+            "TargetPosition": "{X:-2.74 Y:-1.14}",
+            "Duration": "0.55",
+            "Team": "1",
+            "ServerCreateTime": "176.24",
+            "Target": "{ Id: 26 Gen: 1}",
+            "Owner": "{ Id: 38 Gen: 1}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "slow",
+          "target": [
+            26,
+            1
+          ],
+          "entity": [
+            781,
+            1
+          ],
+          "end": 5243,
+          "initial": {
+            "SlowFactor": "0.25",
+            "Duration": "1.5",
+            "Team": "1",
+            "ServerCreateTime": "176.24",
+            "Target": "{ Id: 26 Gen: 1}",
+            "Owner": "{ Id: 38 Gen: 1}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "rebound",
+          "target": [
+            38,
+            1
+          ],
+          "entity": [
+            778,
+            1
+          ],
+          "end": 5207,
+          "initial": {
+            "TargetPosition": "{X:2.69 Y:-6.43}",
+            "Direction": "{X:0.74 Y:-0.66}",
+            "Duration": "0.3",
+            "Team": "1",
+            "ServerCreateTime": "176.24",
+            "Target": "{ Id: 38 Gen: 1}",
+            "Owner": "{ Id: 38 Gen: 1}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "blaze",
+          "target": [
+            38,
+            1
+          ],
+          "entity": [
+            779,
+            1
+          ],
+          "end": 5224,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "176.24",
+            "Target": "{ Id: 38 Gen: 1}",
+            "Owner": "{ Id: 38 Gen: 1}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [
+        {
+          "Direction": "{X:-0.74 Y:0.66}",
+          "Target": "{ Id: 26 Gen: 1}",
+          "Owner": "{ Id: 38 Gen: 1}",
+          "Effect": "bb601200c1c51544d824faa5a8e198cc",
+          "ServerCreateTime": "176.24"
+        },
+        {
+          "Direction": "{X:-0.74 Y:0.66}",
+          "Target": "{ Id: 26 Gen: 1}",
+          "Owner": "{ Id: 38 Gen: 1}",
+          "Effect": "8638f62bb18ab54408ea1fd3c327edd6",
+          "ForceVisible": "True",
+          "ServerCreateTime": "176.24"
+        }
+      ],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        38,
+        1
+      ],
+      "release": 5704,
+      "end": 5711,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "193.42",
+        "TargetPosition": "{X:-1.17 Y:-4.34}",
+        "Target": "{ Id: 38 Gen: 1}",
+        "Owner": "{ Id: 38 Gen: 1}",
+        "AbilityType": "395"
+      },
+      "removal": {
+        "-462451296": [
+          1,
+          1
+        ]
+      },
+      "effectsOnRemoval": [
+        {
+          "kind": "knockback",
+          "target": [
+            20,
+            1
+          ],
+          "entity": [
+            894,
+            1
+          ],
+          "end": 5728,
+          "initial": {
+            "TargetPosition": "{X:2.69 Y:-3.82}",
+            "Duration": "0.55",
+            "Team": "1",
+            "ServerCreateTime": "193.65",
+            "Target": "{ Id: 20 Gen: 1}",
+            "Owner": "{ Id: 38 Gen: 1}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "slow",
+          "target": [
+            20,
+            1
+          ],
+          "entity": [
+            18,
+            2
+          ],
+          "end": 5756,
+          "initial": {
+            "SlowFactor": "0.25",
+            "Duration": "1.5",
+            "Team": "1",
+            "ServerCreateTime": "193.65",
+            "Target": "{ Id: 20 Gen: 1}",
+            "Owner": "{ Id: 38 Gen: 1}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "rebound",
+          "target": [
+            38,
+            1
+          ],
+          "entity": [
+            892,
+            1
+          ],
+          "end": 5720,
+          "initial": {
+            "TargetPosition": "{X:-5.48 Y:-3.05}",
+            "Direction": "{X:-0.95 Y:0.28}",
+            "Duration": "0.3",
+            "Team": "1",
+            "ServerCreateTime": "193.65",
+            "Target": "{ Id: 38 Gen: 1}",
+            "Owner": "{ Id: 38 Gen: 1}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "blaze",
+          "target": [
+            38,
+            1
+          ],
+          "entity": [
+            893,
+            1
+          ],
+          "end": 5770,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "193.65",
+            "Target": "{ Id: 38 Gen: 1}",
+            "Owner": "{ Id: 38 Gen: 1}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [
+        {
+          "Direction": "{X:0.95 Y:-0.28}",
+          "Target": "{ Id: 20 Gen: 1}",
+          "Owner": "{ Id: 38 Gen: 1}",
+          "Effect": "bb601200c1c51544d824faa5a8e198cc",
+          "ServerCreateTime": "193.65"
+        },
+        {
+          "Direction": "{X:0.95 Y:-0.28}",
+          "Target": "{ Id: 20 Gen: 1}",
+          "Owner": "{ Id: 38 Gen: 1}",
+          "Effect": "8638f62bb18ab54408ea1fd3c327edd6",
+          "ForceVisible": "True",
+          "ServerCreateTime": "193.65"
+        }
+      ],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        38,
+        1
+      ],
+      "release": 6234,
+      "end": 6243,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "210.56",
+        "TargetPosition": "{X:-1.53 Y:-0.43}",
+        "Target": "{ Id: 38 Gen: 1}",
+        "Owner": "{ Id: 38 Gen: 1}",
+        "AbilityType": "395"
+      },
+      "removal": null,
+      "effectsOnRemoval": [
+        {
+          "kind": "blaze",
+          "target": [
+            38,
+            1
+          ],
+          "entity": [
+            146,
+            2
+          ],
+          "end": 6261,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "210.87",
+            "Target": "{ Id: 38 Gen: 1}",
+            "Owner": "{ Id: 38 Gen: 1}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        212,
+        2
+      ],
+      "release": 7339,
+      "end": 7348,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "247.21",
+        "TargetPosition": "{X:-24.18 Y:0.01}",
+        "Target": "{ Id: 212 Gen: 2}",
+        "Owner": "{ Id: 212 Gen: 2}",
+        "AbilityType": "395"
+      },
+      "removal": {
+        "-462451296": [
+          1,
+          1
+        ]
+      },
+      "effectsOnRemoval": [
+        {
+          "kind": "rebound",
+          "target": [
+            212,
+            2
+          ],
+          "entity": [
+            278,
+            2
+          ],
+          "end": 7357,
+          "initial": {
+            "TargetPosition": "{X:-20.04 Y:1.76}",
+            "Direction": "{X:0.92 Y:0.38}",
+            "Duration": "0.3",
+            "Team": "1",
+            "ServerCreateTime": "247.51",
+            "Target": "{ Id: 212 Gen: 2}",
+            "Owner": "{ Id: 212 Gen: 2}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "blaze",
+          "target": [
+            212,
+            2
+          ],
+          "entity": [
+            269,
+            2
+          ],
+          "end": 7376,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "247.51",
+            "Target": "{ Id: 212 Gen: 2}",
+            "Owner": "{ Id: 212 Gen: 2}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [
+        {
+          "Direction": "{X:-0.92 Y:-0.38}",
+          "Target": "{ Id: 237 Gen: 2}",
+          "Owner": "{ Id: 212 Gen: 2}",
+          "Effect": "bb601200c1c51544d824faa5a8e198cc",
+          "ServerCreateTime": "247.51"
+        },
+        {
+          "Direction": "{X:-0.92 Y:-0.38}",
+          "Target": "{ Id: 237 Gen: 2}",
+          "Owner": "{ Id: 212 Gen: 2}",
+          "Effect": "7f54491e84862ba4a94c7b8e3687f70c",
+          "ForceVisible": "True",
+          "ServerCreateTime": "247.51"
+        }
+      ],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        212,
+        2
+      ],
+      "release": 7929,
+      "end": 7933,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "267.21",
+        "TargetPosition": "{X:2.69 Y:-5.25}",
+        "Target": "{ Id: 212 Gen: 2}",
+        "Owner": "{ Id: 212 Gen: 2}",
+        "AbilityType": "395"
+      },
+      "removal": null,
+      "effectsOnRemoval": [
+        {
+          "kind": "blaze",
+          "target": [
+            212,
+            2
+          ],
+          "entity": [
+            344,
+            2
+          ],
+          "end": 7961,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "267.35",
+            "Target": "{ Id: 212 Gen: 2}",
+            "Owner": "{ Id: 212 Gen: 2}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [],
+      "sameTickDivineShieldImpacts": [
+        {
+          "target": [
+            219,
+            2
+          ],
+          "shieldOwner": [
+            219,
+            2
+          ],
+          "shieldEntity": [
+            337,
+            2
+          ],
+          "start": 7923,
+          "end": 7936,
+          "effect": "5da690ffc13ae9f44b232547a3c0e235"
+        }
+      ],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        212,
+        2
+      ],
+      "release": 8548,
+      "end": 8555,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "288.21",
+        "TargetPosition": "{X:-4.81 Y:-7.41}",
+        "Target": "{ Id: 212 Gen: 2}",
+        "Owner": "{ Id: 212 Gen: 2}",
+        "AbilityType": "395"
+      },
+      "removal": {
+        "-462451296": [
+          1,
+          1
+        ]
+      },
+      "effectsOnRemoval": [
+        {
+          "kind": "knockback",
+          "target": [
+            219,
+            2
+          ],
+          "entity": [
+            494,
+            2
+          ],
+          "end": 8572,
+          "initial": {
+            "TargetPosition": "{X:-4.53 Y:-1.49}",
+            "Duration": "0.55",
+            "Team": "1",
+            "ServerCreateTime": "288.45",
+            "Target": "{ Id: 219 Gen: 2}",
+            "Owner": "{ Id: 212 Gen: 2}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "slow",
+          "target": [
+            219,
+            2
+          ],
+          "entity": [
+            499,
+            2
+          ],
+          "end": 8600,
+          "initial": {
+            "SlowFactor": "0.25",
+            "Duration": "1.5",
+            "Team": "1",
+            "ServerCreateTime": "288.45",
+            "Target": "{ Id: 219 Gen: 2}",
+            "Owner": "{ Id: 212 Gen: 2}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "rebound",
+          "target": [
+            212,
+            2
+          ],
+          "entity": [
+            498,
+            2
+          ],
+          "end": 8564,
+          "initial": {
+            "TargetPosition": "{X:-5.29 Y:-11.89}",
+            "Direction": "{X:-0.1 Y:-0.99}",
+            "Duration": "0.3",
+            "Team": "1",
+            "ServerCreateTime": "288.45",
+            "Target": "{ Id: 212 Gen: 2}",
+            "Owner": "{ Id: 212 Gen: 2}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "blaze",
+          "target": [
+            212,
+            2
+          ],
+          "entity": [
+            504,
+            2
+          ],
+          "end": 8583,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "288.45",
+            "Target": "{ Id: 212 Gen: 2}",
+            "Owner": "{ Id: 212 Gen: 2}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [
+        {
+          "Direction": "{X:0.1 Y:0.99}",
+          "Target": "{ Id: 219 Gen: 2}",
+          "Owner": "{ Id: 212 Gen: 2}",
+          "Effect": "bb601200c1c51544d824faa5a8e198cc",
+          "ServerCreateTime": "288.45"
+        },
+        {
+          "Direction": "{X:0.1 Y:0.99}",
+          "Target": "{ Id: 219 Gen: 2}",
+          "Owner": "{ Id: 212 Gen: 2}",
+          "Effect": "8638f62bb18ab54408ea1fd3c327edd6",
+          "ForceVisible": "True",
+          "ServerCreateTime": "288.45"
+        }
+      ],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        212,
+        2
+      ],
+      "release": 8915,
+      "end": 8918,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "300.66",
+        "TargetPosition": "{X:0.45 Y:-4.06}",
+        "Target": "{ Id: 212 Gen: 2}",
+        "Owner": "{ Id: 212 Gen: 2}",
+        "AbilityType": "395"
+      },
+      "removal": null,
+      "effectsOnRemoval": [
+        {
+          "kind": "blaze",
+          "target": [
+            212,
+            2
+          ],
+          "entity": [
+            567,
+            2
+          ],
+          "end": 8977,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "300.77",
+            "Target": "{ Id: 212 Gen: 2}",
+            "Owner": "{ Id: 212 Gen: 2}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [],
+      "sameTickDivineShieldImpacts": [
+        {
+          "target": [
+            219,
+            2
+          ],
+          "shieldOwner": [
+            219,
+            2
+          ],
+          "shieldEntity": [
+            554,
+            2
+          ],
+          "start": 8884,
+          "end": 8929,
+          "effect": "5da690ffc13ae9f44b232547a3c0e235"
+        }
+      ],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        212,
+        2
+      ],
+      "release": 9470,
+      "end": 9477,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "319.49",
+        "TargetPosition": "{X:4.38 Y:-8.54}",
+        "Target": "{ Id: 212 Gen: 2}",
+        "Owner": "{ Id: 212 Gen: 2}",
+        "AbilityType": "395"
+      },
+      "removal": {
+        "-462451296": [
+          1,
+          1
+        ]
+      },
+      "effectsOnRemoval": [
+        {
+          "kind": "knockback",
+          "target": [
+            219,
+            2
+          ],
+          "entity": [
+            723,
+            2
+          ],
+          "end": 9494,
+          "initial": {
+            "TargetPosition": "{X:3.89 Y:-12.26}",
+            "Duration": "0.55",
+            "Team": "1",
+            "ServerCreateTime": "319.73",
+            "Target": "{ Id: 219 Gen: 2}",
+            "Owner": "{ Id: 212 Gen: 2}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "slow",
+          "target": [
+            219,
+            2
+          ],
+          "entity": [
+            724,
+            2
+          ],
+          "end": 9522,
+          "initial": {
+            "SlowFactor": "0.25",
+            "Duration": "1.5",
+            "Team": "1",
+            "ServerCreateTime": "319.73",
+            "Target": "{ Id: 219 Gen: 2}",
+            "Owner": "{ Id: 212 Gen: 2}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "rebound",
+          "target": [
+            212,
+            2
+          ],
+          "entity": [
+            722,
+            2
+          ],
+          "end": 9486,
+          "initial": {
+            "TargetPosition": "{X:4.52 Y:-4.04}",
+            "Direction": "{X:0.02 Y:0.99}",
+            "Duration": "0.3",
+            "Team": "1",
+            "ServerCreateTime": "319.73",
+            "Target": "{ Id: 212 Gen: 2}",
+            "Owner": "{ Id: 212 Gen: 2}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "blaze",
+          "target": [
+            212,
+            2
+          ],
+          "entity": [
+            721,
+            2
+          ],
+          "end": 9530,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "319.73",
+            "Target": "{ Id: 212 Gen: 2}",
+            "Owner": "{ Id: 212 Gen: 2}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [
+        {
+          "Direction": "{X:-0.02 Y:-0.99}",
+          "Target": "{ Id: 219 Gen: 2}",
+          "Owner": "{ Id: 212 Gen: 2}",
+          "Effect": "bb601200c1c51544d824faa5a8e198cc",
+          "ServerCreateTime": "319.73"
+        },
+        {
+          "Direction": "{X:-0.02 Y:-0.99}",
+          "Target": "{ Id: 219 Gen: 2}",
+          "Owner": "{ Id: 212 Gen: 2}",
+          "Effect": "8638f62bb18ab54408ea1fd3c327edd6",
+          "ForceVisible": "True",
+          "ServerCreateTime": "319.73"
+        }
+      ],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        794,
+        2
+      ],
+      "release": 12886,
+      "end": 12887,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "433.71",
+        "TargetPosition": "{X:5.05 Y:-6.46}",
+        "Target": "{ Id: 794 Gen: 2}",
+        "Owner": "{ Id: 794 Gen: 2}",
+        "AbilityType": "395"
+      },
+      "removal": {
+        "-462451296": [
+          1,
+          1
+        ]
+      },
+      "effectsOnRemoval": [
+        {
+          "kind": "knockback",
+          "target": [
+            806,
+            2
+          ],
+          "entity": [
+            346,
+            3
+          ],
+          "end": 12904,
+          "initial": {
+            "TargetPosition": "{X:4.83 Y:-5.72}",
+            "Duration": "0.55",
+            "Team": "1",
+            "ServerCreateTime": "433.74",
+            "Target": "{ Id: 806 Gen: 2}",
+            "Owner": "{ Id: 794 Gen: 2}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "slow",
+          "target": [
+            806,
+            2
+          ],
+          "entity": [
+            342,
+            3
+          ],
+          "end": 12932,
+          "initial": {
+            "SlowFactor": "0.25",
+            "Duration": "1.5",
+            "Team": "1",
+            "ServerCreateTime": "433.74",
+            "Target": "{ Id: 806 Gen: 2}",
+            "Owner": "{ Id: 794 Gen: 2}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "rebound",
+          "target": [
+            794,
+            2
+          ],
+          "entity": [
+            330,
+            3
+          ],
+          "end": 12896,
+          "initial": {
+            "TargetPosition": "{X:9.32 Y:-7.89}",
+            "Direction": "{X:0 Y:0}",
+            "Duration": "0.3",
+            "Team": "1",
+            "ServerCreateTime": "433.74",
+            "Target": "{ Id: 794 Gen: 2}",
+            "Owner": "{ Id: 794 Gen: 2}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "blaze",
+          "target": [
+            794,
+            2
+          ],
+          "entity": [
+            332,
+            3
+          ],
+          "end": 12946,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "433.74",
+            "Target": "{ Id: 794 Gen: 2}",
+            "Owner": "{ Id: 794 Gen: 2}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [
+        {
+          "Direction": "{X:-0.94 Y:0.31}",
+          "Target": "{ Id: 806 Gen: 2}",
+          "Owner": "{ Id: 794 Gen: 2}",
+          "Effect": "bb601200c1c51544d824faa5a8e198cc",
+          "ServerCreateTime": "433.74"
+        },
+        {
+          "Direction": "{X:-0.94 Y:0.31}",
+          "Target": "{ Id: 806 Gen: 2}",
+          "Owner": "{ Id: 794 Gen: 2}",
+          "Effect": "8638f62bb18ab54408ea1fd3c327edd6",
+          "ForceVisible": "True",
+          "ServerCreateTime": "433.74"
+        }
+      ],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        794,
+        2
+      ],
+      "release": 13170,
+      "end": 13179,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "443.35",
+        "TargetPosition": "{X:3.08 Y:0.43}",
+        "Target": "{ Id: 794 Gen: 2}",
+        "Owner": "{ Id: 794 Gen: 2}",
+        "AbilityType": "395"
+      },
+      "removal": null,
+      "effectsOnRemoval": [
+        {
+          "kind": "blaze",
+          "target": [
+            794,
+            2
+          ],
+          "entity": [
+            408,
+            3
+          ],
+          "end": 13238,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "443.65",
+            "Target": "{ Id: 794 Gen: 2}",
+            "Owner": "{ Id: 794 Gen: 2}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        558,
+        3
+      ],
+      "release": 15470,
+      "end": 15479,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "518.87",
+        "TargetPosition": "{X:-23.16 Y:-2}",
+        "Target": "{ Id: 558 Gen: 3}",
+        "Owner": "{ Id: 558 Gen: 3}",
+        "AbilityType": "395"
+      },
+      "removal": null,
+      "effectsOnRemoval": [
+        {
+          "kind": "blaze",
+          "target": [
+            558,
+            3
+          ],
+          "entity": [
+            220,
+            3
+          ],
+          "end": 15502,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "519.17",
+            "Target": "{ Id: 558 Gen: 3}",
+            "Owner": "{ Id: 558 Gen: 3}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        558,
+        3
+      ],
+      "release": 16612,
+      "end": 16616,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "557.61",
+        "TargetPosition": "{X:-0.02 Y:-2.76}",
+        "Target": "{ Id: 558 Gen: 3}",
+        "Owner": "{ Id: 558 Gen: 3}",
+        "AbilityType": "395"
+      },
+      "removal": {
+        "-462451296": [
+          1,
+          1
+        ]
+      },
+      "effectsOnRemoval": [
+        {
+          "kind": "knockback",
+          "target": [
+            716,
+            3
+          ],
+          "entity": [
+            111,
+            4
+          ],
+          "end": 16633,
+          "initial": {
+            "TargetPosition": "{X:-2.69 Y:-3.3}",
+            "Duration": "0.55",
+            "Team": "1",
+            "ServerCreateTime": "557.74",
+            "Target": "{ Id: 716 Gen: 3}",
+            "Owner": "{ Id: 558 Gen: 3}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "slow",
+          "target": [
+            716,
+            3
+          ],
+          "entity": [
+            104,
+            4
+          ],
+          "end": 16661,
+          "initial": {
+            "SlowFactor": "0.25",
+            "Duration": "1.5",
+            "Team": "1",
+            "ServerCreateTime": "557.74",
+            "Target": "{ Id: 716 Gen: 3}",
+            "Owner": "{ Id: 558 Gen: 3}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "blaze",
+          "target": [
+            558,
+            3
+          ],
+          "entity": [
+            76,
+            4
+          ],
+          "end": 16675,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "557.74",
+            "Target": "{ Id: 558 Gen: 3}",
+            "Owner": "{ Id: 558 Gen: 3}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "rebound",
+          "target": [
+            558,
+            3
+          ],
+          "entity": [
+            103,
+            4
+          ],
+          "end": 16625,
+          "initial": {
+            "TargetPosition": "{X:4.13 Y:-4.47}",
+            "Direction": "{X:0.97 Y:-0.21}",
+            "Duration": "0.3",
+            "Team": "1",
+            "ServerCreateTime": "557.74",
+            "Target": "{ Id: 558 Gen: 3}",
+            "Owner": "{ Id: 558 Gen: 3}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [
+        {
+          "Direction": "{X:-0.92 Y:0.38}",
+          "Target": "{ Id: 716 Gen: 3}",
+          "Owner": "{ Id: 558 Gen: 3}",
+          "Effect": "bb601200c1c51544d824faa5a8e198cc",
+          "ServerCreateTime": "557.74"
+        },
+        {
+          "Direction": "{X:-0.92 Y:0.38}",
+          "Target": "{ Id: 716 Gen: 3}",
+          "Owner": "{ Id: 558 Gen: 3}",
+          "Effect": "8638f62bb18ab54408ea1fd3c327edd6",
+          "ForceVisible": "True",
+          "ServerCreateTime": "557.74"
+        }
+      ],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        558,
+        3
+      ],
+      "release": 16969,
+      "end": 16974,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "569.73",
+        "TargetPosition": "{X:2.81 Y:-2.46}",
+        "Target": "{ Id: 558 Gen: 3}",
+        "Owner": "{ Id: 558 Gen: 3}",
+        "AbilityType": "395"
+      },
+      "removal": {
+        "-462451296": [
+          1,
+          1
+        ]
+      },
+      "effectsOnRemoval": [
+        {
+          "kind": "knockback",
+          "target": [
+            716,
+            3
+          ],
+          "entity": [
+            192,
+            4
+          ],
+          "end": 16991,
+          "initial": {
+            "TargetPosition": "{X:0.61 Y:-2.13}",
+            "Duration": "0.55",
+            "Team": "1",
+            "ServerCreateTime": "569.9",
+            "Target": "{ Id: 716 Gen: 3}",
+            "Owner": "{ Id: 558 Gen: 3}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "slow",
+          "target": [
+            716,
+            3
+          ],
+          "entity": [
+            200,
+            4
+          ],
+          "end": 17019,
+          "initial": {
+            "SlowFactor": "0.25",
+            "Duration": "1.5",
+            "Team": "1",
+            "ServerCreateTime": "569.9",
+            "Target": "{ Id: 716 Gen: 3}",
+            "Owner": "{ Id: 558 Gen: 3}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "rebound",
+          "target": [
+            558,
+            3
+          ],
+          "entity": [
+            37,
+            3
+          ],
+          "end": 16983,
+          "initial": {
+            "TargetPosition": "{X:7.3 Y:-2.64}",
+            "Direction": "{X:0.99 Y:-0.03}",
+            "Duration": "0.3",
+            "Team": "1",
+            "ServerCreateTime": "569.9",
+            "Target": "{ Id: 558 Gen: 3}",
+            "Owner": "{ Id: 558 Gen: 3}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "blaze",
+          "target": [
+            558,
+            3
+          ],
+          "entity": [
+            42,
+            3
+          ],
+          "end": 17033,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "569.9",
+            "Target": "{ Id: 558 Gen: 3}",
+            "Owner": "{ Id: 558 Gen: 3}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [
+        {
+          "Direction": "{X:-0.99 Y:0.03}",
+          "Target": "{ Id: 716 Gen: 3}",
+          "Owner": "{ Id: 558 Gen: 3}",
+          "Effect": "bb601200c1c51544d824faa5a8e198cc",
+          "ServerCreateTime": "569.9"
+        },
+        {
+          "Direction": "{X:-0.99 Y:0.03}",
+          "Target": "{ Id: 716 Gen: 3}",
+          "Owner": "{ Id: 558 Gen: 3}",
+          "Effect": "8638f62bb18ab54408ea1fd3c327edd6",
+          "ForceVisible": "True",
+          "ServerCreateTime": "569.9"
+        }
+      ],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        558,
+        3
+      ],
+      "release": 17530,
+      "end": 17534,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "588.77",
+        "TargetPosition": "{X:0.31 Y:2.25}",
+        "Target": "{ Id: 558 Gen: 3}",
+        "Owner": "{ Id: 558 Gen: 3}",
+        "AbilityType": "395"
+      },
+      "removal": {
+        "-462451296": [
+          1,
+          1
+        ]
+      },
+      "effectsOnRemoval": [
+        {
+          "kind": "slow",
+          "target": [
+            716,
+            3
+          ],
+          "entity": [
+            304,
+            4
+          ],
+          "end": 17579,
+          "initial": {
+            "SlowFactor": "0.25",
+            "Duration": "1.5",
+            "Team": "1",
+            "ServerCreateTime": "588.91",
+            "Target": "{ Id: 716 Gen: 3}",
+            "Owner": "{ Id: 558 Gen: 3}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "knockback",
+          "target": [
+            716,
+            3
+          ],
+          "entity": [
+            312,
+            4
+          ],
+          "end": 17551,
+          "initial": {
+            "TargetPosition": "{X:-2.65 Y:0.62}",
+            "Duration": "0.55",
+            "Team": "1",
+            "ServerCreateTime": "588.91",
+            "Target": "{ Id: 716 Gen: 3}",
+            "Owner": "{ Id: 558 Gen: 3}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "rebound",
+          "target": [
+            558,
+            3
+          ],
+          "entity": [
+            320,
+            4
+          ],
+          "end": 17543,
+          "initial": {
+            "TargetPosition": "{X:4.15 Y:4.6}",
+            "Direction": "{X:0.85 Y:0.52}",
+            "Duration": "0.3",
+            "Team": "1",
+            "ServerCreateTime": "588.91",
+            "Target": "{ Id: 558 Gen: 3}",
+            "Owner": "{ Id: 558 Gen: 3}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "blaze",
+          "target": [
+            558,
+            3
+          ],
+          "entity": [
+            315,
+            4
+          ],
+          "end": 17593,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "588.91",
+            "Target": "{ Id: 558 Gen: 3}",
+            "Owner": "{ Id: 558 Gen: 3}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [
+        {
+          "Direction": "{X:-0.85 Y:-0.52}",
+          "Target": "{ Id: 716 Gen: 3}",
+          "Owner": "{ Id: 558 Gen: 3}",
+          "Effect": "8638f62bb18ab54408ea1fd3c327edd6",
+          "ForceVisible": "True",
+          "ServerCreateTime": "588.91"
+        },
+        {
+          "Direction": "{X:-0.85 Y:-0.52}",
+          "Target": "{ Id: 716 Gen: 3}",
+          "Owner": "{ Id: 558 Gen: 3}",
+          "Effect": "bb601200c1c51544d824faa5a8e198cc",
+          "ServerCreateTime": "588.91"
+        }
+      ],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        558,
+        3
+      ],
+      "release": 17960,
+      "end": 17961,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "603.37",
+        "TargetPosition": "{X:6.48 Y:0.69}",
+        "Target": "{ Id: 558 Gen: 3}",
+        "Owner": "{ Id: 558 Gen: 3}",
+        "AbilityType": "395"
+      },
+      "removal": null,
+      "effectsOnRemoval": [
+        {
+          "kind": "blaze",
+          "target": [
+            558,
+            3
+          ],
+          "entity": [
+            406,
+            4
+          ],
+          "end": 18045,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "603.4",
+            "Target": "{ Id: 558 Gen: 3}",
+            "Owner": "{ Id: 558 Gen: 3}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [],
+      "sameTickDivineShieldImpacts": [
+        {
+          "target": [
+            716,
+            3
+          ],
+          "shieldOwner": [
+            716,
+            3
+          ],
+          "shieldEntity": [
+            412,
+            4
+          ],
+          "start": 17961,
+          "end": 18006,
+          "effect": "5da690ffc13ae9f44b232547a3c0e235"
+        }
+      ],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        558,
+        3
+      ],
+      "release": 18360,
+      "end": 18369,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "616.1",
+        "TargetPosition": "{X:-4.25 Y:0}",
+        "Target": "{ Id: 558 Gen: 3}",
+        "Owner": "{ Id: 558 Gen: 3}",
+        "AbilityType": "395"
+      },
+      "removal": null,
+      "effectsOnRemoval": [
+        {
+          "kind": "blaze",
+          "target": [
+            558,
+            3
+          ],
+          "entity": [
+            504,
+            4
+          ],
+          "end": 18428,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "616.41",
+            "Target": "{ Id: 558 Gen: 3}",
+            "Owner": "{ Id: 558 Gen: 3}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        558,
+        3
+      ],
+      "release": 18799,
+      "end": 18808,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "630.99",
+        "TargetPosition": "{X:0.39 Y:2.77}",
+        "Target": "{ Id: 558 Gen: 3}",
+        "Owner": "{ Id: 558 Gen: 3}",
+        "AbilityType": "395"
+      },
+      "removal": null,
+      "effectsOnRemoval": [
+        {
+          "kind": "blaze",
+          "target": [
+            558,
+            3
+          ],
+          "entity": [
+            555,
+            4
+          ],
+          "end": 18827,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "631.3",
+            "Target": "{ Id: 558 Gen: 3}",
+            "Owner": "{ Id: 558 Gen: 3}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        653,
+        4
+      ],
+      "release": 20706,
+      "end": 20711,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "694.87",
+        "TargetPosition": "{X:5.08 Y:1.53}",
+        "Target": "{ Id: 653 Gen: 4}",
+        "Owner": "{ Id: 653 Gen: 4}",
+        "AbilityType": "395"
+      },
+      "removal": {
+        "-462451296": [
+          1,
+          1
+        ]
+      },
+      "effectsOnRemoval": [
+        {
+          "kind": "knockback",
+          "target": [
+            651,
+            4
+          ],
+          "entity": [
+            750,
+            4
+          ],
+          "end": 20728,
+          "initial": {
+            "TargetPosition": "{X:4.97 Y:6.46}",
+            "Duration": "0.55",
+            "Team": "1",
+            "ServerCreateTime": "695.04",
+            "Target": "{ Id: 651 Gen: 4}",
+            "Owner": "{ Id: 653 Gen: 4}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "slow",
+          "target": [
+            651,
+            4
+          ],
+          "entity": [
+            852,
+            4
+          ],
+          "end": 20756,
+          "initial": {
+            "SlowFactor": "0.25",
+            "Duration": "1.5",
+            "Team": "1",
+            "ServerCreateTime": "695.04",
+            "Target": "{ Id: 651 Gen: 4}",
+            "Owner": "{ Id: 653 Gen: 4}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "rebound",
+          "target": [
+            653,
+            4
+          ],
+          "entity": [
+            838,
+            4
+          ],
+          "end": 20720,
+          "initial": {
+            "TargetPosition": "{X:2.7 Y:-2.28}",
+            "Direction": "{X:-0.52 Y:-0.84}",
+            "Duration": "0.3",
+            "Team": "1",
+            "ServerCreateTime": "695.04",
+            "Target": "{ Id: 653 Gen: 4}",
+            "Owner": "{ Id: 653 Gen: 4}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "blaze",
+          "target": [
+            653,
+            4
+          ],
+          "entity": [
+            840,
+            4
+          ],
+          "end": 20770,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "695.04",
+            "Target": "{ Id: 653 Gen: 4}",
+            "Owner": "{ Id: 653 Gen: 4}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [
+        {
+          "Direction": "{X:0.52 Y:0.84}",
+          "Target": "{ Id: 651 Gen: 4}",
+          "Owner": "{ Id: 653 Gen: 4}",
+          "Effect": "bb601200c1c51544d824faa5a8e198cc",
+          "ServerCreateTime": "695.04"
+        },
+        {
+          "Direction": "{X:0.52 Y:0.84}",
+          "Target": "{ Id: 651 Gen: 4}",
+          "Owner": "{ Id: 653 Gen: 4}",
+          "Effect": "8638f62bb18ab54408ea1fd3c327edd6",
+          "ForceVisible": "True",
+          "ServerCreateTime": "695.04"
+        }
+      ],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        653,
+        4
+      ],
+      "release": 21079,
+      "end": 21088,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "707.54",
+        "TargetPosition": "{X:-1.57 Y:7.81}",
+        "Target": "{ Id: 653 Gen: 4}",
+        "Owner": "{ Id: 653 Gen: 4}",
+        "AbilityType": "395"
+      },
+      "removal": null,
+      "effectsOnRemoval": [
+        {
+          "kind": "blaze",
+          "target": [
+            653,
+            4
+          ],
+          "entity": [
+            17,
+            5
+          ],
+          "end": 21147,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "707.85",
+            "Target": "{ Id: 653 Gen: 4}",
+            "Owner": "{ Id: 653 Gen: 4}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        653,
+        4
+      ],
+      "release": 21493,
+      "end": 21494,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "721.59",
+        "TargetPosition": "{X:-0.91 Y:1.05}",
+        "Target": "{ Id: 653 Gen: 4}",
+        "Owner": "{ Id: 653 Gen: 4}",
+        "AbilityType": "395"
+      },
+      "removal": {
+        "-462451296": [
+          1,
+          1
+        ]
+      },
+      "effectsOnRemoval": [
+        {
+          "kind": "knockback",
+          "target": [
+            651,
+            4
+          ],
+          "entity": [
+            173,
+            5
+          ],
+          "end": 21511,
+          "initial": {
+            "TargetPosition": "{X:1.03 Y:2.47}",
+            "Duration": "0.55",
+            "Team": "1",
+            "ServerCreateTime": "721.62",
+            "Target": "{ Id: 651 Gen: 4}",
+            "Owner": "{ Id: 653 Gen: 4}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "slow",
+          "target": [
+            651,
+            4
+          ],
+          "entity": [
+            169,
+            5
+          ],
+          "end": 21539,
+          "initial": {
+            "SlowFactor": "0.25",
+            "Duration": "1.5",
+            "Team": "1",
+            "ServerCreateTime": "721.62",
+            "Target": "{ Id: 651 Gen: 4}",
+            "Owner": "{ Id: 653 Gen: 4}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "rebound",
+          "target": [
+            653,
+            4
+          ],
+          "entity": [
+            43,
+            4
+          ],
+          "end": 21503,
+          "initial": {
+            "TargetPosition": "{X:-4.71 Y:3.47}",
+            "Direction": "{X:0 Y:0}",
+            "Duration": "0.3",
+            "Team": "1",
+            "ServerCreateTime": "721.62",
+            "Target": "{ Id: 653 Gen: 4}",
+            "Owner": "{ Id: 653 Gen: 4}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "blaze",
+          "target": [
+            653,
+            4
+          ],
+          "entity": [
+            170,
+            5
+          ],
+          "end": 21554,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "721.62",
+            "Target": "{ Id: 653 Gen: 4}",
+            "Owner": "{ Id: 653 Gen: 4}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [
+        {
+          "Direction": "{X:0.84 Y:-0.53}",
+          "Target": "{ Id: 651 Gen: 4}",
+          "Owner": "{ Id: 653 Gen: 4}",
+          "Effect": "bb601200c1c51544d824faa5a8e198cc",
+          "ServerCreateTime": "721.62"
+        },
+        {
+          "Direction": "{X:0.84 Y:-0.53}",
+          "Target": "{ Id: 651 Gen: 4}",
+          "Owner": "{ Id: 653 Gen: 4}",
+          "Effect": "8638f62bb18ab54408ea1fd3c327edd6",
+          "ForceVisible": "True",
+          "ServerCreateTime": "721.62"
+        }
+      ],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        653,
+        4
+      ],
+      "release": 21961,
+      "end": 21962,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "737.45",
+        "TargetPosition": "{X:3.02 Y:-2.86}",
+        "Target": "{ Id: 653 Gen: 4}",
+        "Owner": "{ Id: 653 Gen: 4}",
+        "AbilityType": "395"
+      },
+      "removal": null,
+      "effectsOnRemoval": [
+        {
+          "kind": "blaze",
+          "target": [
+            653,
+            4
+          ],
+          "entity": [
+            285,
+            5
+          ],
+          "end": 22021,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "737.48",
+            "Target": "{ Id: 653 Gen: 4}",
+            "Owner": "{ Id: 653 Gen: 4}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [],
+      "sameTickDivineShieldImpacts": [
+        {
+          "target": [
+            651,
+            4
+          ],
+          "shieldOwner": [
+            651,
+            4
+          ],
+          "shieldEntity": [
+            208,
+            5
+          ],
+          "start": 21948,
+          "end": 21993,
+          "effect": "5da690ffc13ae9f44b232547a3c0e235"
+        }
+      ],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        653,
+        4
+      ],
+      "release": 23059,
+      "end": 23068,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "774.7",
+        "TargetPosition": "{X:10.69 Y:3.93}",
+        "Target": "{ Id: 653 Gen: 4}",
+        "Owner": "{ Id: 653 Gen: 4}",
+        "AbilityType": "395"
+      },
+      "removal": null,
+      "effectsOnRemoval": [
+        {
+          "kind": "blaze",
+          "target": [
+            653,
+            4
+          ],
+          "entity": [
+            500,
+            5
+          ],
+          "end": 23127,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "775.01",
+            "Target": "{ Id: 653 Gen: 4}",
+            "Owner": "{ Id: 653 Gen: 4}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "version": 410,
+      "matchType": "PRIVATE",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "owner": [
+        653,
+        4
+      ],
+      "release": 23601,
+      "end": 23607,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "793.12",
+        "TargetPosition": "{X:-0.89 Y:3.59}",
+        "Target": "{ Id: 653 Gen: 4}",
+        "Owner": "{ Id: 653 Gen: 4}",
+        "AbilityType": "395"
+      },
+      "removal": null,
+      "effectsOnRemoval": [
+        {
+          "kind": "blaze",
+          "target": [
+            653,
+            4
+          ],
+          "entity": [
+            583,
+            5
+          ],
+          "end": 23662,
+          "initial": {
+            "Duration": "2",
+            "Team": "1",
+            "ServerCreateTime": "793.32",
+            "Target": "{ Id: 653 Gen: 4}",
+            "Owner": "{ Id: 653 Gen: 4}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [],
+      "sameTickDivineShieldImpacts": [
+        {
+          "target": [
+            651,
+            4
+          ],
+          "shieldOwner": [
+            651,
+            4
+          ],
+          "shieldEntity": [
+            559,
+            5
+          ],
+          "start": 23605,
+          "end": 23650,
+          "effect": "5da690ffc13ae9f44b232547a3c0e235"
+        }
+      ],
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "260623-093850.clientreplay",
+      "version": 410,
+      "matchType": "TRAINING",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [],
+      "owner": [
+        21,
+        1
+      ],
+      "release": 359,
+      "end": 364,
+      "dash": {
+        "Duration": "0.3",
+        "Team": "1",
+        "ServerCreateTime": "12.34",
+        "TargetPosition": "{X:-11.56 Y:-5.99}",
+        "Target": "{ Id: 21 Gen: 1}",
+        "Owner": "{ Id: 21 Gen: 1}",
+        "AbilityType": "395"
+      },
+      "removal": {
+        "-462451296": [
+          1,
+          1
+        ]
+      },
+      "effectsOnRemoval": [
+        {
+          "kind": "rebound",
+          "target": [
+            21,
+            1
+          ],
+          "entity": [
+            39,
+            1
+          ],
+          "end": 373,
+          "initial": {
+            "TargetPosition": "{X:-14.16 Y:-2.31}",
+            "Direction": "{X:-0.57 Y:0.81}",
+            "Duration": "0.3",
+            "Team": "1",
+            "ServerCreateTime": "12.51",
+            "Target": "{ Id: 21 Gen: 1}",
+            "Owner": "{ Id: 21 Gen: 1}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "knockback",
+          "target": [
+            11,
+            1
+          ],
+          "entity": [
+            40,
+            1
+          ],
+          "end": 381,
+          "initial": {
+            "TargetPosition": "{X:-9.29 Y:-9.1}",
+            "Duration": "0.55",
+            "Team": "1",
+            "ServerCreateTime": "12.51",
+            "Target": "{ Id: 11 Gen: 1}",
+            "Owner": "{ Id: 21 Gen: 1}",
+            "AbilityType": "395"
+          }
+        },
+        {
+          "kind": "slow",
+          "target": [
+            11,
+            1
+          ],
+          "entity": [
+            41,
+            1
+          ],
+          "end": 408,
+          "initial": {
+            "SlowFactor": "0.25",
+            "Duration": "1.5",
+            "Team": "1",
+            "ServerCreateTime": "12.51",
+            "Target": "{ Id: 11 Gen: 1}",
+            "Owner": "{ Id: 21 Gen: 1}",
+            "AbilityType": "395"
+          }
+        }
+      ],
+      "sameTickContactEvents": [
+        {
+          "Direction": "{X:0.57 Y:-0.81}",
+          "Target": "{ Id: 11 Gen: 1}",
+          "Owner": "{ Id: 21 Gen: 1}",
+          "Effect": "bb601200c1c51544d824faa5a8e198cc",
+          "ServerCreateTime": "12.51"
+        },
+        {
+          "Direction": "{X:0.57 Y:-0.81}",
+          "Target": "{ Id: 11 Gen: 1}",
+          "Owner": "{ Id: 21 Gen: 1}",
+          "Effect": "7f54491e84862ba4a94c7b8e3687f70c",
+          "ForceVisible": "True",
+          "ServerCreateTime": "12.51"
+        }
+      ],
+      "sameTickDivineShieldImpacts": [],
+      "unparsedSnapshots": {}
+    }
+  ]
+}

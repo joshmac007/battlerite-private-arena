@@ -1,0 +1,502 @@
+{
+  "gameplayVersion": 409,
+  "recording": "250728-060024.clientreplay",
+  "events": [
+    {
+      "tick": 1409,
+      "kind": 2036877811,
+      "entity": [
+        368,
+        1
+      ],
+      "target": [
+        40,
+        1
+      ],
+      "owner": [
+        40,
+        1
+      ],
+      "seconds": 0.5,
+      "endpoint": [
+        -22.51,
+        6.97
+      ]
+    },
+    {
+      "tick": 1413,
+      "kind": 2046833332,
+      "entity": [
+        370,
+        1
+      ],
+      "target": [
+        16,
+        1
+      ],
+      "owner": [
+        40,
+        1
+      ],
+      "seconds": 2.5,
+      "endpoint": null
+    },
+    {
+      "tick": 1413,
+      "kind": 245740170,
+      "entity": [
+        369,
+        1
+      ],
+      "target": [
+        16,
+        1
+      ],
+      "owner": [
+        40,
+        1
+      ],
+      "seconds": 0.6,
+      "endpoint": [
+        -23.01,
+        10.53
+      ]
+    },
+    {
+      "tick": 1414,
+      "kind": 34,
+      "entity": [
+        374,
+        1
+      ],
+      "target": [
+        16,
+        1
+      ],
+      "owner": [
+        40,
+        1
+      ],
+      "seconds": 0.45,
+      "endpoint": null
+    }
+  ],
+  "energyBefore": {
+    "tick": 1196,
+    "value": 57.0
+  },
+  "energyAtRelease": {
+    "tick": 1409,
+    "value": 32.0
+  },
+  "hpBefore": {
+    "tick": 352,
+    "value": 60.0
+  },
+  "hpAtImpact": {
+    "tick": 1413,
+    "value": 48.0
+  },
+  "samples": [
+    {
+      "tick": 1405,
+      "actor": 40,
+      "generation": 1,
+      "type": 1422481252,
+      "fields": {
+        "CastingAbilityCastTime": "0.04",
+        "AimDirection": "{X:-0.15 Y:0.98}",
+        "AimDirectionOffset": "{X:-0.16 Y:0.98}",
+        "CastingAbilityType": "2314",
+        "IsCasting": "True",
+        "x": "-21.5981522",
+        "y": "1.04222763"
+      },
+      "error": null,
+      "worldMillis": 47613,
+      "equippedBattlerites": [
+        1988118460,
+        864889084,
+        1864097346,
+        1945460476,
+        1649637372
+      ]
+    },
+    {
+      "tick": 1406,
+      "actor": 40,
+      "generation": 1,
+      "type": 1422481252,
+      "fields": {
+        "CastingAbilityCastTime": "0.08",
+        "AimDirection": "{X:-0.15 Y:0.98}",
+        "AimDirectionOffset": "{X:-0.16 Y:0.98}",
+        "CastingAbilityType": "2314",
+        "IsCasting": "True",
+        "x": "-21.5981522",
+        "y": "1.04222763"
+      },
+      "error": null,
+      "worldMillis": 47647,
+      "equippedBattlerites": [
+        1988118460,
+        864889084,
+        1864097346,
+        1945460476,
+        1649637372
+      ]
+    },
+    {
+      "tick": 1407,
+      "actor": 40,
+      "generation": 1,
+      "type": 1422481252,
+      "fields": {
+        "CastingAbilityCastTime": "0.12",
+        "AimDirection": "{X:-0.15 Y:0.98}",
+        "AimDirectionOffset": "{X:-0.16 Y:0.98}",
+        "CastingAbilityType": "2314",
+        "IsCasting": "True",
+        "x": "-21.5981522",
+        "y": "1.04222763"
+      },
+      "error": null,
+      "worldMillis": 47681,
+      "equippedBattlerites": [
+        1988118460,
+        864889084,
+        1864097346,
+        1945460476,
+        1649637372
+      ]
+    },
+    {
+      "tick": 1408,
+      "actor": 40,
+      "generation": 1,
+      "type": 1422481252,
+      "fields": {
+        "CastingAbilityCastTime": "0.16",
+        "AimDirection": "{X:-0.15 Y:0.98}",
+        "AimDirectionOffset": "{X:-0.16 Y:0.98}",
+        "x": "-21.5981522",
+        "y": "1.04222763"
+      },
+      "error": null,
+      "worldMillis": 47715,
+      "equippedBattlerites": [
+        1988118460,
+        864889084,
+        1864097346,
+        1945460476,
+        1649637372
+      ]
+    },
+    {
+      "tick": 1409,
+      "actor": 40,
+      "generation": 1,
+      "type": 1422481252,
+      "fields": {
+        "CastingAbilityCastTime": "0",
+        "AimDirection": "{X:-0.15 Y:0.98}",
+        "AimDirectionOffset": "{X:-0.16 Y:0.98}",
+        "Energy": "32",
+        "x": "-21.5981522",
+        "y": "1.04222763"
+      },
+      "error": null,
+      "worldMillis": 47749,
+      "equippedBattlerites": [
+        1988118460,
+        864889084,
+        1864097346,
+        1945460476,
+        1649637372
+      ]
+    },
+    {
+      "tick": 1410,
+      "actor": 40,
+      "generation": 1,
+      "type": 1422481252,
+      "fields": {
+        "CastingAbilityCastTime": "0",
+        "AimDirection": "{X:-0.15 Y:0.98}",
+        "AimDirectionOffset": "{X:-0.16 Y:0.98}",
+        "Energy": "32",
+        "x": "-21.72055",
+        "y": "1.8333838"
+      },
+      "error": null,
+      "worldMillis": 47783,
+      "equippedBattlerites": [
+        1988118460,
+        864889084,
+        1864097346,
+        1945460476,
+        1649637372
+      ]
+    },
+    {
+      "tick": 1411,
+      "actor": 16,
+      "generation": 1,
+      "type": 402645651,
+      "fields": {},
+      "error": null,
+      "worldMillis": 47817,
+      "equippedBattlerites": null
+    },
+    {
+      "tick": 1411,
+      "actor": 40,
+      "generation": 1,
+      "type": 1422481252,
+      "fields": {
+        "AimDirection": "{X:-0.15 Y:0.98}",
+        "AimDirectionOffset": "{X:-0.17 Y:0.98}",
+        "x": "-21.8382244",
+        "y": "2.59399271"
+      },
+      "error": null,
+      "worldMillis": 47817,
+      "equippedBattlerites": [
+        1988118460,
+        864889084,
+        1864097346,
+        1945460476,
+        1649637372
+      ]
+    },
+    {
+      "tick": 1412,
+      "actor": 40,
+      "generation": 1,
+      "type": 1422481252,
+      "fields": {
+        "AimDirection": "{X:-0.15 Y:0.98}",
+        "AimDirectionOffset": "{X:-0.17 Y:0.98}",
+        "x": "-21.949604",
+        "y": "3.31392813"
+      },
+      "error": null,
+      "worldMillis": 47851,
+      "equippedBattlerites": [
+        1988118460,
+        864889084,
+        1864097346,
+        1945460476,
+        1649637372
+      ]
+    },
+    {
+      "tick": 1413,
+      "actor": 40,
+      "generation": 1,
+      "type": 1422481252,
+      "fields": {
+        "AimDirection": "{X:-0.14 Y:0.98}",
+        "AimDirectionOffset": "{X:-0.16 Y:0.98}",
+        "x": "-22.0537338",
+        "y": "3.986999"
+      },
+      "error": null,
+      "worldMillis": 47884,
+      "equippedBattlerites": [
+        1988118460,
+        864889084,
+        1864097346,
+        1945460476,
+        1649637372
+      ]
+    },
+    {
+      "tick": 1413,
+      "actor": 16,
+      "generation": 1,
+      "type": 402645651,
+      "fields": {
+        "Health": "48"
+      },
+      "error": null,
+      "worldMillis": 47884,
+      "equippedBattlerites": null
+    },
+    {
+      "tick": 1414,
+      "actor": 16,
+      "generation": 1,
+      "type": 402645651,
+      "fields": {
+        "Health": "48",
+        "Position": "{X:-22.06 Y:5.08}",
+        "x": "-22.06",
+        "y": "5.08"
+      },
+      "error": null,
+      "worldMillis": 47918,
+      "equippedBattlerites": null
+    },
+    {
+      "tick": 1414,
+      "actor": 40,
+      "generation": 1,
+      "type": 1422481252,
+      "fields": {
+        "AimDirection": "{X:-0.14 Y:0.98}",
+        "AimDirectionOffset": "{X:-0.17 Y:0.98}",
+        "x": "-22.0537338",
+        "y": "3.986999"
+      },
+      "error": null,
+      "worldMillis": 47918,
+      "equippedBattlerites": [
+        1988118460,
+        864889084,
+        1864097346,
+        1945460476,
+        1649637372
+      ]
+    },
+    {
+      "tick": 1415,
+      "actor": 16,
+      "generation": 1,
+      "type": 402645651,
+      "fields": {
+        "Health": "48",
+        "Position": "{X:-22.06 Y:5.08}",
+        "x": "-22.06",
+        "y": "5.08"
+      },
+      "error": null,
+      "worldMillis": 47952,
+      "equippedBattlerites": null
+    },
+    {
+      "tick": 1415,
+      "actor": 40,
+      "generation": 1,
+      "type": 1422481252,
+      "fields": {
+        "AimDirection": "{X:-0.15 Y:0.98}",
+        "AimDirectionOffset": "{X:-0.19 Y:0.98}",
+        "CastingAbilityType": "0",
+        "IsCasting": "False",
+        "x": "-22.0537338",
+        "y": "3.986999"
+      },
+      "error": null,
+      "worldMillis": 47952,
+      "equippedBattlerites": [
+        1988118460,
+        864889084,
+        1864097346,
+        1945460476,
+        1649637372
+      ]
+    },
+    {
+      "tick": 1416,
+      "actor": 16,
+      "generation": 1,
+      "type": 402645651,
+      "fields": {
+        "Position": "{X:-22.06 Y:5.08}",
+        "x": "-22.06",
+        "y": "5.08"
+      },
+      "error": null,
+      "worldMillis": 47986,
+      "equippedBattlerites": null
+    },
+    {
+      "tick": 1416,
+      "actor": 40,
+      "generation": 1,
+      "type": 1422481252,
+      "fields": {
+        "AimDirection": "{X:-0.11 Y:0.99}",
+        "AimDirectionOffset": "{X:-0.13 Y:0.99}",
+        "CastingAbilityType": "0",
+        "IsCasting": "False",
+        "x": "-22.0533924",
+        "y": "3.93625522"
+      },
+      "error": null,
+      "worldMillis": 47986,
+      "equippedBattlerites": [
+        1988118460,
+        864889084,
+        1864097346,
+        1945460476,
+        1649637372
+      ]
+    },
+    {
+      "tick": 1417,
+      "actor": 16,
+      "generation": 1,
+      "type": 402645651,
+      "fields": {},
+      "error": null,
+      "worldMillis": 48020,
+      "equippedBattlerites": null
+    },
+    {
+      "tick": 1417,
+      "actor": 40,
+      "generation": 1,
+      "type": 1422481252,
+      "fields": {
+        "AimDirection": "{X:-0.14 Y:0.98}",
+        "AimDirectionOffset": "{X:-0.17 Y:0.98}",
+        "CastingAbilityType": "0",
+        "IsCasting": "False",
+        "x": "-22.0530548",
+        "y": "3.8862946"
+      },
+      "error": null,
+      "worldMillis": 48020,
+      "equippedBattlerites": [
+        1988118460,
+        864889084,
+        1864097346,
+        1945460476,
+        1649637372
+      ]
+    }
+  ],
+  "casterFirstActionableTick": null,
+  "reconstruction": {
+    "setup": "Archived v409 definitions and terrain, same cast origin and aim endpoint. A stationary private player uses the original dummy's 0.6 radii. The private loadout is empty and other map actors are omitted. Spawn-block geometry is enabled to represent the original loadout phase.",
+    "impactFromRelease": 4,
+    "originalImpactFromRelease": 4,
+    "casterPositionErrorAtImpact": 0.0028344352541544546,
+    "privateStunFromRelease": 5,
+    "originalStunFromRelease": 5,
+    "originalStunEndPoint": [
+      -22.06,
+      5.08
+    ],
+    "privateStunEndPoint": [
+      -22.1491718,
+      4.9296484
+    ],
+    "privateDamage": 12,
+    "privateEnergySpent": 25,
+    "openGateControl": {
+      "stunFromRelease": 9,
+      "targetAtStun": [
+        -22.3168125,
+        6.01945257
+      ]
+    },
+    "targetPositionErrorAtStun": 0.17480621710282676,
+    "originalPhaseObjectAtRelease": {
+      "id": 734228704,
+      "name": "BattleriteLoadoutPhase"
+    }
+  }
+}

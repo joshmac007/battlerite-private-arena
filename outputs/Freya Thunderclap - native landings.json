@@ -1,0 +1,54 @@
+{
+  "version": 410,
+  "run": "4-mixed-232e4657",
+  "clients": 4,
+  "owner": {
+    "client": "client-1",
+    "deadlines": [
+      0.0,
+      36.1,
+      31.1,
+      39.5
+    ]
+  },
+  "casts": [
+    {
+      "release": 842,
+      "impact": 854,
+      "travelEnd": 857,
+      "targets": [
+        [
+          214,
+          1
+        ]
+      ],
+      "damage": [
+        10.0
+      ],
+      "shieldGained": 8.0,
+      "energyGained": 5.0
+    },
+    {
+      "release": 946,
+      "impact": 958,
+      "travelEnd": 961,
+      "targets": [
+        [
+          210,
+          1
+        ],
+        [
+          214,
+          1
+        ]
+      ],
+      "damage": [
+        18.4,
+        18.4
+      ],
+      "shieldGained": 15.0,
+      "energyGained": 10.0
+    }
+  ],
+  "hostSha256": "99d08924eb66ddc5c346aa3a651d58eb9aca10ad3f12db157cce2d8232b065ec"
+}

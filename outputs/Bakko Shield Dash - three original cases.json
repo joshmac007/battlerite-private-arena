@@ -1,0 +1,6007 @@
+{
+  "scope": "Private ability simulation initialized at original release coordinates using archived geometry and definitions. The private target starts stationary. The private loadout is empty. Original player inputs and other combatants are unavailable. The original endpoint is quantized to a hundredth of a unit. Cast flags are first observed network updates. Missing positions remain unknown. casterPositionUsedFromTick identifies the original sample used to initialize the simulation.",
+  "cases": [
+    {
+      "case": "full travel without observed contact",
+      "originalRecording": "250728-063437.clientreplay",
+      "gameplayDefinitions": 409,
+      "geometry": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "scenario": {
+        "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "caster": [
+          12.67483,
+          6.873425
+        ],
+        "target": null,
+        "endpoint": [
+          10.20999999999998,
+          10.990000000000009
+        ],
+        "targetSpellRadius": 0,
+        "targetMapRadius": 0,
+        "spawnGatesOpen": true
+      },
+      "originalRelease": 6424,
+      "originalFirstObservedCastFlag": 6420,
+      "originalCarry": null,
+      "originalStun": null,
+      "originalSnare": null,
+      "originalTargetHealthAtWallStun": null,
+      "originalEquippedBattlerites": [
+        1988118460,
+        864889084,
+        1864097346,
+        2052646879,
+        1649637372
+      ],
+      "privateEquippedBattlerites": [],
+      "lastReportedDummyStateAtRelease": null,
+      "originalFirstActionableTick": {
+        "caster": null,
+        "target": null
+      },
+      "originalDamageAttributableToThisAbility": null,
+      "originalCasterCouldActByTick": 6441,
+      "casterPositionUsedFromTick": 6424,
+      "privatePress": 0,
+      "privateRelease": 6,
+      "matchedAgainstRetail": false,
+      "samplesAlignedAtObservedCastStart": [
+        {
+          "fromFirstObservedCastFlag": 0,
+          "originalTick": 6420,
+          "privateTickFromPress": 0,
+          "originalCaster": [
+            12.8302345,
+            7.02880526
+          ],
+          "privateCaster": [
+            12.674830436706543,
+            6.873425006866455
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 1,
+          "originalTick": 6421,
+          "privateTickFromPress": 1,
+          "originalCaster": [
+            12.7573051,
+            6.95588636
+          ],
+          "privateCaster": [
+            12.674830436706543,
+            6.873425006866455
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 2,
+          "originalTick": 6422,
+          "privateTickFromPress": 2,
+          "originalCaster": [
+            12.7047777,
+            6.903367
+          ],
+          "privateCaster": [
+            12.674830436706543,
+            6.873425006866455
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 3,
+          "originalTick": 6423,
+          "privateTickFromPress": 3,
+          "originalCaster": [
+            12.6795387,
+            6.878132
+          ],
+          "privateCaster": [
+            12.674830436706543,
+            6.873425006866455
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 4,
+          "originalTick": 6424,
+          "privateTickFromPress": 4,
+          "originalCaster": [
+            12.67483,
+            6.873425
+          ],
+          "privateCaster": [
+            12.674830436706543,
+            6.873425006866455
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 5,
+          "originalTick": 6425,
+          "privateTickFromPress": 5,
+          "originalCaster": [
+            12.34713,
+            7.42361069
+          ],
+          "privateCaster": [
+            12.674830436706543,
+            6.873425006866455
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 6,
+          "originalTick": 6426,
+          "privateTickFromPress": 6,
+          "originalCaster": [
+            12.0318384,
+            7.952963
+          ],
+          "privateCaster": [
+            12.674830436706543,
+            6.873425006866455
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 7,
+          "originalTick": 6427,
+          "privateTickFromPress": 7,
+          "originalCaster": [
+            11.7329311,
+            8.454806
+          ],
+          "privateCaster": [
+            12.346055030822754,
+            7.422521114349365
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 8,
+          "originalTick": 6428,
+          "privateTickFromPress": 8,
+          "originalCaster": [
+            11.4540854,
+            8.922969
+          ],
+          "privateCaster": [
+            12.029916763305664,
+            7.950511455535889
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 9,
+          "originalTick": 6429,
+          "privateTickFromPress": 9,
+          "originalCaster": [
+            11.1990852,
+            9.351095
+          ],
+          "privateCaster": [
+            11.72990894317627,
+            8.45156192779541
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 10,
+          "originalTick": 6430,
+          "privateTickFromPress": 10,
+          "originalCaster": [
+            10.9715681,
+            9.733081
+          ],
+          "privateCaster": [
+            11.44973087310791,
+            8.91949462890625
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 11,
+          "originalTick": 6431,
+          "privateTickFromPress": 11,
+          "originalCaster": [
+            10.77508,
+            10.0629711
+          ],
+          "privateCaster": [
+            11.193440437316895,
+            9.347532272338867
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 12,
+          "originalTick": 6432,
+          "privateTickFromPress": 12,
+          "originalCaster": [
+            10.6129255,
+            10.3352165
+          ],
+          "privateCaster": [
+            10.964787483215332,
+            9.729412078857422
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 13,
+          "originalTick": 6433,
+          "privateTickFromPress": 13,
+          "originalCaster": [
+            10.48468,
+            10.5505314
+          ],
+          "privateCaster": [
+            10.767521858215332,
+            10.058870315551758
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 14,
+          "originalTick": 6434,
+          "privateTickFromPress": 14,
+          "originalCaster": [
+            10.3863955,
+            10.7155447
+          ],
+          "privateCaster": [
+            10.604778289794922,
+            10.330672264099121
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 15,
+          "originalTick": 6435,
+          "privateTickFromPress": 15,
+          "originalCaster": [
+            10.3145952,
+            10.836092
+          ],
+          "privateCaster": [
+            10.475990295410156,
+            10.545763969421387
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 16,
+          "originalTick": 6436,
+          "privateTickFromPress": 16,
+          "originalCaster": [
+            10.265625,
+            10.91831
+          ],
+          "privateCaster": [
+            10.377408981323242,
+            10.710406303405762
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 17,
+          "originalTick": 6437,
+          "privateTickFromPress": 17,
+          "originalCaster": [
+            10.2357721,
+            10.9684305
+          ],
+          "privateCaster": [
+            10.305386543273926,
+            10.830693244934082
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 18,
+          "originalTick": 6438,
+          "privateTickFromPress": 18,
+          "originalCaster": [
+            10.2213917,
+            10.9925747
+          ],
+          "privateCaster": [
+            10.25627613067627,
+            10.912714004516602
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 19,
+          "originalTick": 6439,
+          "privateTickFromPress": 19,
+          "originalCaster": [
+            10.2185516,
+            10.9973431
+          ],
+          "privateCaster": [
+            10.226275444030762,
+            10.96281909942627
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 20,
+          "originalTick": 6440,
+          "privateTickFromPress": 20,
+          "originalCaster": [
+            10.2185516,
+            10.9973431
+          ],
+          "privateCaster": [
+            10.21183967590332,
+            10.98692798614502
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 21,
+          "originalTick": 6441,
+          "privateTickFromPress": 21,
+          "originalCaster": [
+            10.2130394,
+            10.9918308
+          ],
+          "privateCaster": [
+            10.209013938903809,
+            10.991646766662598
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 22,
+          "originalTick": 6442,
+          "privateTickFromPress": 22,
+          "originalCaster": [
+            10.1738281,
+            10.9070492
+          ],
+          "privateCaster": [
+            10.209013938903809,
+            10.991646766662598
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 23,
+          "originalTick": 6443,
+          "privateTickFromPress": 23,
+          "originalCaster": [
+            10.15494,
+            10.7628736
+          ],
+          "privateCaster": [
+            10.209013938903809,
+            10.991646766662598
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 24,
+          "originalTick": 6444,
+          "privateTickFromPress": 24,
+          "originalCaster": [
+            10.1505289,
+            10.6501083
+          ],
+          "privateCaster": [
+            10.209013938903809,
+            10.991646766662598
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 25,
+          "originalTick": 6445,
+          "privateTickFromPress": 25,
+          "originalCaster": [
+            10.1489954,
+            10.5372181
+          ],
+          "privateCaster": [
+            10.209013938903809,
+            10.991646766662598
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 26,
+          "originalTick": 6446,
+          "privateTickFromPress": 26,
+          "originalCaster": [
+            10.1484957,
+            10.4333229
+          ],
+          "privateCaster": [
+            10.209013938903809,
+            10.991646766662598
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 27,
+          "originalTick": 6447,
+          "privateTickFromPress": 27,
+          "originalCaster": [
+            10.1482973,
+            10.3083677
+          ],
+          "privateCaster": [
+            10.209013938903809,
+            10.991646766662598
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 28,
+          "originalTick": 6448,
+          "privateTickFromPress": 28,
+          "originalCaster": [
+            10.1482487,
+            10.209507
+          ],
+          "privateCaster": [
+            10.209013938903809,
+            10.991646766662598
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 29,
+          "originalTick": 6449,
+          "privateTickFromPress": 29,
+          "originalCaster": [
+            10.1482286,
+            10.0859013
+          ],
+          "privateCaster": [
+            10.209013938903809,
+            10.991646766662598
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 30,
+          "originalTick": 6450,
+          "privateTickFromPress": 30,
+          "originalCaster": [
+            10.1482239,
+            9.988807
+          ],
+          "privateCaster": [
+            10.209013938903809,
+            10.991646766662598
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 31,
+          "originalTick": 6451,
+          "privateTickFromPress": 31,
+          "originalCaster": [
+            10.1482229,
+            9.888172
+          ],
+          "privateCaster": [
+            10.209013938903809,
+            10.991646766662598
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 32,
+          "originalTick": 6452,
+          "privateTickFromPress": 32,
+          "originalCaster": [
+            10.1267481,
+            9.768174
+          ],
+          "privateCaster": [
+            10.209013938903809,
+            10.991646766662598
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 33,
+          "originalTick": 6453,
+          "privateTickFromPress": 33,
+          "originalCaster": [
+            10.0651979,
+            9.676186
+          ],
+          "privateCaster": [
+            10.209013938903809,
+            10.991646766662598
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        },
+        {
+          "fromFirstObservedCastFlag": 34,
+          "originalTick": 6454,
+          "privateTickFromPress": 34,
+          "originalCaster": [
+            10.0061283,
+            9.608677
+          ],
+          "privateCaster": [
+            10.209013938903809,
+            10.991646766662598
+          ],
+          "originalTarget": null,
+          "privateTarget": null
+        }
+      ],
+      "samples": [
+        {
+          "fromRelease": -4,
+          "original": {
+            "tick": 6420,
+            "fromCastFlag": 0,
+            "fromRelease": -4,
+            "worldMillis": 215041,
+            "caster": [
+              12.8302345,
+              7.02880526
+            ],
+            "target": null,
+            "casterTravel": 0.2197580119538706,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 2,
+            "release": 0,
+            "caster": [
+              12.674830436706543,
+              6.873425006866455
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": null
+          },
+          "casterPositionError": 0.2197576982769006,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": -3,
+          "original": {
+            "tick": 6421,
+            "fromCastFlag": 1,
+            "fromRelease": -3,
+            "worldMillis": 215075,
+            "caster": [
+              12.7573051,
+              6.95588636
+            ],
+            "target": null,
+            "casterTravel": 0.1166276897355837,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 3,
+            "release": 0,
+            "caster": [
+              12.674830436706543,
+              6.873425006866455
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": null
+          },
+          "casterPositionError": 0.11662737605718611,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": -2,
+          "original": {
+            "tick": 6422,
+            "fromCastFlag": 2,
+            "fromRelease": -2,
+            "worldMillis": 215109,
+            "caster": [
+              12.7047777,
+              6.903367
+            ],
+            "target": null,
+            "casterTravel": 0.04234841318502929,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 4,
+            "release": 0,
+            "caster": [
+              12.674830436706543,
+              6.873425006866455
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": null
+          },
+          "casterPositionError": 0.04234809950371873,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": -1,
+          "original": {
+            "tick": 6423,
+            "fromCastFlag": 3,
+            "fromRelease": -1,
+            "worldMillis": 215143,
+            "caster": [
+              12.6795387,
+              6.878132
+            ],
+            "target": null,
+            "casterTravel": 0.0066579054281357295,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 5,
+            "release": 0,
+            "caster": [
+              12.674830436706543,
+              6.873425006866455
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": null
+          },
+          "casterPositionError": 0.006657591726724807,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 0,
+          "original": {
+            "tick": 6424,
+            "fromCastFlag": 4,
+            "fromRelease": 0,
+            "worldMillis": 215177,
+            "caster": [
+              12.67483,
+              6.873425
+            ],
+            "target": null,
+            "casterTravel": 0.0,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 6,
+            "release": 6,
+            "caster": [
+              12.674830436706543,
+              6.873425006866455
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": null
+          },
+          "casterPositionError": 4.3676052115511813e-07,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 1,
+          "original": {
+            "tick": 6425,
+            "fromCastFlag": 5,
+            "fromRelease": 1,
+            "worldMillis": 215211,
+            "caster": [
+              12.34713,
+              7.42361069
+            ],
+            "target": null,
+            "casterTravel": 0.6403839344336929,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 7,
+            "release": 6,
+            "caster": [
+              12.346055030822754,
+              7.422521114349365
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": null
+          },
+          "casterPositionError": 0.0015305991736851996,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 2,
+          "original": {
+            "tick": 6426,
+            "fromCastFlag": 6,
+            "fromRelease": 2,
+            "worldMillis": 215245,
+            "caster": [
+              12.0318384,
+              7.952963
+            ],
+            "target": null,
+            "casterTravel": 1.2565191964767426,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 8,
+            "release": 6,
+            "caster": [
+              12.029916763305664,
+              7.950511455535889
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": null
+          },
+          "casterPositionError": 0.003114925014270875,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 3,
+          "original": {
+            "tick": 6427,
+            "fromCastFlag": 7,
+            "fromRelease": 3,
+            "worldMillis": 215279,
+            "caster": [
+              11.7329311,
+              8.454806
+            ],
+            "target": null,
+            "casterTravel": 1.8406355980970834,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 9,
+            "release": 6,
+            "caster": [
+              11.72990894317627,
+              8.45156192779541
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": null
+          },
+          "casterPositionError": 0.004433670751850073,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 4,
+          "original": {
+            "tick": 6428,
+            "fromCastFlag": 8,
+            "fromRelease": 4,
+            "worldMillis": 215313,
+            "caster": [
+              11.4540854,
+              8.922969
+            ],
+            "target": null,
+            "casterTravel": 2.3855498289419903,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 10,
+            "release": 6,
+            "caster": [
+              11.44973087310791,
+              8.91949462890625
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": null
+          },
+          "casterPositionError": 0.0055707413286763645,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 5,
+          "original": {
+            "tick": 6429,
+            "fromCastFlag": 9,
+            "fromRelease": 5,
+            "worldMillis": 215346,
+            "caster": [
+              11.1990852,
+              9.351095
+            ],
+            "target": null,
+            "casterTravel": 2.883863960665801,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 11,
+            "release": 6,
+            "caster": [
+              11.193440437316895,
+              9.347532272338867
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": null
+          },
+          "casterPositionError": 0.006675056114819946,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 6,
+          "original": {
+            "tick": 6430,
+            "fromCastFlag": 10,
+            "fromRelease": 6,
+            "worldMillis": 215380,
+            "caster": [
+              10.9715681,
+              9.733081
+            ],
+            "target": null,
+            "casterTravel": 3.328473154214648,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 12,
+            "release": 6,
+            "caster": [
+              10.964787483215332,
+              9.729412078857422
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": null
+          },
+          "casterPositionError": 0.007709587948197344,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 7,
+          "original": {
+            "tick": 6431,
+            "fromCastFlag": 11,
+            "fromRelease": 7,
+            "worldMillis": 215414,
+            "caster": [
+              10.77508,
+              10.0629711
+            ],
+            "target": null,
+            "casterTravel": 3.7124458765785677,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 13,
+            "release": 6,
+            "caster": [
+              10.767521858215332,
+              10.058870315551758
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": null
+          },
+          "casterPositionError": 0.00859894995497156,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 8,
+          "original": {
+            "tick": 6432,
+            "fromCastFlag": 12,
+            "fromRelease": 8,
+            "worldMillis": 215448,
+            "caster": [
+              10.6129255,
+              10.3352165
+            ],
+            "target": null,
+            "casterTravel": 4.0293238336714134,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 14,
+            "release": 6,
+            "caster": [
+              10.604778289794922,
+              10.330672264099121
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": null
+          },
+          "casterPositionError": 0.00932883240542735,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 9,
+          "original": {
+            "tick": 6433,
+            "fromCastFlag": 13,
+            "fromRelease": 9,
+            "worldMillis": 215482,
+            "caster": [
+              10.48468,
+              10.5505314
+            ],
+            "target": null,
+            "casterTravel": 4.279937908360466,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 15,
+            "release": 6,
+            "caster": [
+              10.475990295410156,
+              10.545763969421387
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": null
+          },
+          "casterPositionError": 0.009911577078380073,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 10,
+          "original": {
+            "tick": 6434,
+            "fromCastFlag": 14,
+            "fromRelease": 10,
+            "worldMillis": 215516,
+            "caster": [
+              10.3863955,
+              10.7155447
+            ],
+            "target": null,
+            "casterTravel": 4.472003605758647,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 16,
+            "release": 6,
+            "caster": [
+              10.377408981323242,
+              10.710406303405762
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": null
+          },
+          "casterPositionError": 0.010351842226744795,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 11,
+          "original": {
+            "tick": 6435,
+            "fromCastFlag": 15,
+            "fromRelease": 11,
+            "worldMillis": 215550,
+            "caster": [
+              10.3145952,
+              10.836092
+            ],
+            "target": null,
+            "casterTravel": 4.612313743016627,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 17,
+            "release": 6,
+            "caster": [
+              10.305386543273926,
+              10.830693244934082
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": null
+          },
+          "casterPositionError": 0.010674545187521752,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 12,
+          "original": {
+            "tick": 6436,
+            "fromCastFlag": 16,
+            "fromRelease": 12,
+            "worldMillis": 215584,
+            "caster": [
+              10.265625,
+              10.91831
+            ],
+            "target": null,
+            "casterTravel": 4.7080105559832806,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 18,
+            "release": 6,
+            "caster": [
+              10.25627613067627,
+              10.912714004516602
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": null
+          },
+          "casterPositionError": 0.010895711224257178,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 13,
+          "original": {
+            "tick": 6437,
+            "fromCastFlag": 17,
+            "fromRelease": 13,
+            "worldMillis": 215618,
+            "caster": [
+              10.2357721,
+              10.9684305
+            ],
+            "target": null,
+            "casterTravel": 4.766348023862993,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 19,
+            "release": 6,
+            "caster": [
+              10.226275444030762,
+              10.96281909942627
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": null
+          },
+          "casterPositionError": 0.011030607009450421,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 14,
+          "original": {
+            "tick": 6438,
+            "fromCastFlag": 18,
+            "fromRelease": 14,
+            "worldMillis": 215651,
+            "caster": [
+              10.2213917,
+              10.9925747
+            ],
+            "target": null,
+            "casterTravel": 4.794450306647987,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 20,
+            "release": 6,
+            "caster": [
+              10.21183967590332,
+              10.98692798614502
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": null
+          },
+          "casterPositionError": 0.011096239980442945,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 15,
+          "original": {
+            "tick": 6439,
+            "fromCastFlag": 19,
+            "fromRelease": 15,
+            "worldMillis": 215685,
+            "caster": [
+              10.2185516,
+              10.9973431
+            ],
+            "target": null,
+            "casterTravel": 4.800000424355624,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 21,
+            "release": 6,
+            "caster": [
+              10.209013938903809,
+              10.991646766662598
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": null
+          },
+          "casterPositionError": 0.011109239068298013,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 16,
+          "original": {
+            "tick": 6440,
+            "fromCastFlag": 20,
+            "fromRelease": 16,
+            "worldMillis": 215719,
+            "caster": [
+              10.2185516,
+              10.9973431
+            ],
+            "target": null,
+            "casterTravel": 4.800000424355624,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 22,
+            "release": 6,
+            "caster": [
+              10.209013938903809,
+              10.991646766662598
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": null
+          },
+          "casterPositionError": 0.011109239068298013,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 17,
+          "original": {
+            "tick": 6441,
+            "fromCastFlag": 21,
+            "fromRelease": 17,
+            "worldMillis": 215753,
+            "caster": [
+              10.2130394,
+              10.9918308
+            ],
+            "target": null,
+            "casterTravel": 4.798091213359955,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 23,
+            "release": 6,
+            "caster": [
+              10.209013938903809,
+              10.991646766662598
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": null
+          },
+          "casterPositionError": 0.004029665656878068,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 18,
+          "original": {
+            "tick": 6442,
+            "fromCastFlag": 22,
+            "fromRelease": 18,
+            "worldMillis": 215787,
+            "caster": [
+              10.1738281,
+              10.9070492
+            ],
+            "target": null,
+            "casterTravel": 4.746065179770421,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 24,
+            "release": 6,
+            "caster": [
+              10.209013938903809,
+              10.991646766662598
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": null
+          },
+          "casterPositionError": 0.09162309503939244,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 19,
+          "original": {
+            "tick": 6443,
+            "fromCastFlag": 23,
+            "fromRelease": 19,
+            "worldMillis": 215821,
+            "caster": [
+              10.15494,
+              10.7628736
+            ],
+            "target": null,
+            "casterTravel": 4.634399208542782,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 25,
+            "release": 6,
+            "caster": [
+              10.209013938903809,
+              10.991646766662598
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": null
+          },
+          "casterPositionError": 0.23507690795440797,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 20,
+          "original": {
+            "tick": 6444,
+            "fromCastFlag": 24,
+            "fromRelease": 20,
+            "worldMillis": 215855,
+            "caster": [
+              10.1505289,
+              10.6501083
+            ],
+            "target": null,
+            "casterTravel": 4.542623998523331,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 26,
+            "release": 6,
+            "caster": [
+              10.209013938903809,
+              10.991646766662598
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": null
+          },
+          "casterPositionError": 0.34650977473343925,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 21,
+          "original": {
+            "tick": 6445,
+            "fromCastFlag": 25,
+            "fromRelease": 21,
+            "worldMillis": 215889,
+            "caster": [
+              10.1489954,
+              10.5372181
+            ],
+            "target": null,
+            "casterTravel": 4.450080932540977,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 27,
+            "release": 6,
+            "caster": [
+              10.209013938903809,
+              10.991646766662598
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": null
+          },
+          "casterPositionError": 0.4583749972423167,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 22,
+          "original": {
+            "tick": 6446,
+            "fromCastFlag": 26,
+            "fromRelease": 22,
+            "worldMillis": 215923,
+            "caster": [
+              10.1484957,
+              10.4333229
+            ],
+            "target": null,
+            "casterTravel": 4.3652305842625205,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 28,
+            "release": 6,
+            "caster": [
+              10.209013938903809,
+              10.991646766662598
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": null
+          },
+          "casterPositionError": 0.5615941571322589,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 23,
+          "original": {
+            "tick": 6447,
+            "fromCastFlag": 27,
+            "fromRelease": 23,
+            "worldMillis": 215956,
+            "caster": [
+              10.1482973,
+              10.3083677
+            ],
+            "target": null,
+            "casterTravel": 4.264058962590994,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 29,
+            "release": 6,
+            "caster": [
+              10.209013938903809,
+              10.991646766662598
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": null
+          },
+          "casterPositionError": 0.6859714230046952,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 24,
+          "original": {
+            "tick": 6448,
+            "fromCastFlag": 28,
+            "fromRelease": 24,
+            "worldMillis": 215990,
+            "caster": [
+              10.1482487,
+              10.209507
+            ],
+            "target": null,
+            "casterTravel": 4.1848603532535815,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 30,
+            "release": 6,
+            "caster": [
+              10.209013938903809,
+              10.991646766662598
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": null
+          },
+          "casterPositionError": 0.7844966723027313,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 25,
+          "original": {
+            "tick": 6449,
+            "fromCastFlag": 29,
+            "fromRelease": 25,
+            "worldMillis": 216024,
+            "caster": [
+              10.1482286,
+              10.0859013
+            ],
+            "target": null,
+            "casterTravel": 4.087018303426552,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 31,
+            "release": 6,
+            "caster": [
+              10.209013938903809,
+              10.991646766662598
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": null
+          },
+          "casterPositionError": 0.9077828527822599,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 26,
+          "original": {
+            "tick": 6450,
+            "fromCastFlag": 30,
+            "fromRelease": 26,
+            "worldMillis": 216058,
+            "caster": [
+              10.1482239,
+              9.988807
+            ],
+            "target": null,
+            "casterTravel": 4.011152376871416,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 32,
+            "release": 6,
+            "caster": [
+              10.209013938903809,
+              10.991646766662598
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": null
+          },
+          "casterPositionError": 1.0046805593967771,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 27,
+          "original": {
+            "tick": 6451,
+            "fromCastFlag": 31,
+            "fromRelease": 27,
+            "worldMillis": 216092,
+            "caster": [
+              10.1482229,
+              9.888172
+            ],
+            "target": null,
+            "casterTravel": 3.9335026263852186,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 33,
+            "release": 6,
+            "caster": [
+              10.209013938903809,
+              10.991646766662598
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": null
+          },
+          "casterPositionError": 1.1051480041478954,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 28,
+          "original": {
+            "tick": 6452,
+            "fromCastFlag": 32,
+            "fromRelease": 28,
+            "worldMillis": 216126,
+            "caster": [
+              10.1267481,
+              9.768174
+            ],
+            "target": null,
+            "casterTravel": 3.8564612200965547,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 34,
+            "release": 6,
+            "caster": [
+              10.209013938903809,
+              10.991646766662598
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": null
+          },
+          "casterPositionError": 1.2262354092977328,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 29,
+          "original": {
+            "tick": 6453,
+            "fromCastFlag": 33,
+            "fromRelease": 29,
+            "worldMillis": 216160,
+            "caster": [
+              10.0651979,
+              9.676186
+            ],
+            "target": null,
+            "casterTravel": 3.82957555356614,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 35,
+            "release": 6,
+            "caster": [
+              10.209013938903809,
+              10.991646766662598
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": null
+          },
+          "casterPositionError": 1.323298938892695,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 30,
+          "original": {
+            "tick": 6454,
+            "fromCastFlag": 34,
+            "fromRelease": 30,
+            "worldMillis": 216194,
+            "caster": [
+              10.0061283,
+              9.608677
+            ],
+            "target": null,
+            "casterTravel": 3.8214620588312647,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 36,
+            "release": 6,
+            "caster": [
+              10.209013938903809,
+              10.991646766662598
+            ],
+            "target": null,
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": null
+          },
+          "casterPositionError": 1.3977724986478328,
+          "targetPositionError": null
+        }
+      ]
+    },
+    {
+      "case": "open carry",
+      "originalRecording": "250728-063437.clientreplay",
+      "gameplayDefinitions": 409,
+      "geometry": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "scenario": {
+        "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "caster": [
+          7.02191973,
+          0.509940147
+        ],
+        "target": [
+          4.27422,
+          -1.93217206
+        ],
+        "endpoint": [
+          3.1899999999999977,
+          -2.3799999999999955
+        ],
+        "targetSpellRadius": 0.5,
+        "targetMapRadius": 0.6,
+        "spawnGatesOpen": true
+      },
+      "originalRelease": 2745,
+      "originalFirstObservedCastFlag": 2741,
+      "originalCarry": {
+        "tick": 2749,
+        "target": [
+          52,
+          1
+        ]
+      },
+      "originalStun": null,
+      "originalSnare": {
+        "tick": 2760,
+        "target": [
+          52,
+          1
+        ],
+        "sourceType": 1546404495,
+        "durationSeconds": 2.5,
+        "factor": 0.25
+      },
+      "originalTargetHealthAtWallStun": null,
+      "originalEquippedBattlerites": [
+        1988118460,
+        864889084,
+        1864097346,
+        2052646879,
+        1649637372
+      ],
+      "privateEquippedBattlerites": [],
+      "lastReportedDummyStateAtRelease": null,
+      "originalFirstActionableTick": {
+        "caster": null,
+        "target": null
+      },
+      "originalDamageAttributableToThisAbility": null,
+      "originalCasterCouldActByTick": 2764,
+      "casterPositionUsedFromTick": 2745,
+      "privatePress": 0,
+      "privateRelease": 6,
+      "matchedAgainstRetail": false,
+      "samplesAlignedAtObservedCastStart": [
+        {
+          "fromFirstObservedCastFlag": 0,
+          "originalTick": 2741,
+          "privateTickFromPress": 0,
+          "originalCaster": [
+            7.24323273,
+            0.509940147
+          ],
+          "privateCaster": [
+            7.0219197273254395,
+            0.5099401473999023
+          ],
+          "originalTarget": [
+            3.708641,
+            -1.83217287
+          ],
+          "privateTarget": [
+            4.274219989776611,
+            -1.9321720600128174
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 1,
+          "originalTick": 2742,
+          "privateTickFromPress": 1,
+          "originalCaster": [
+            7.142091,
+            0.509940147
+          ],
+          "privateCaster": [
+            7.0219197273254395,
+            0.5099401473999023
+          ],
+          "originalTarget": [
+            3.84469748,
+            -1.89301193
+          ],
+          "privateTarget": [
+            4.274219989776611,
+            -1.9321720600128174
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 2,
+          "originalTick": 2743,
+          "privateTickFromPress": 2,
+          "originalCaster": [
+            7.06491852,
+            0.509940147
+          ],
+          "privateCaster": [
+            7.0219197273254395,
+            0.5099401473999023
+          ],
+          "originalTarget": [
+            3.9847374,
+            -1.9179846
+          ],
+          "privateTarget": [
+            4.274219989776611,
+            -1.9321720600128174
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 3,
+          "originalTick": 2744,
+          "privateTickFromPress": 3,
+          "originalCaster": [
+            7.02951765,
+            0.509940147
+          ],
+          "privateCaster": [
+            7.0219197273254395,
+            0.5099401473999023
+          ],
+          "originalTarget": [
+            4.133437,
+            -1.92826033
+          ],
+          "privateTarget": [
+            4.274219989776611,
+            -1.9321720600128174
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 4,
+          "originalTick": 2745,
+          "privateTickFromPress": 4,
+          "originalCaster": [
+            7.02191973,
+            0.509940147
+          ],
+          "privateCaster": [
+            7.0219197273254395,
+            0.5099401473999023
+          ],
+          "originalTarget": [
+            4.27422,
+            -1.93217206
+          ],
+          "privateTarget": [
+            4.274219989776611,
+            -1.9321720600128174
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 5,
+          "originalTick": 2746,
+          "privateTickFromPress": 5,
+          "originalCaster": [
+            6.51119757,
+            0.123370945
+          ],
+          "privateCaster": [
+            7.0219197273254395,
+            0.5099401473999023
+          ],
+          "originalTarget": [
+            4.572384,
+            -1.93457425
+          ],
+          "privateTarget": [
+            4.274219989776611,
+            -1.9321720600128174
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 6,
+          "originalTick": 2747,
+          "privateTickFromPress": 6,
+          "originalCaster": [
+            6.02046728,
+            -0.248066127
+          ],
+          "privateCaster": [
+            7.0219197273254395,
+            0.5099401473999023
+          ],
+          "originalTarget": null,
+          "privateTarget": [
+            4.274219989776611,
+            -1.9321720600128174
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 7,
+          "originalTick": 2748,
+          "privateTickFromPress": 7,
+          "originalCaster": [
+            5.555306,
+            -0.600149751
+          ],
+          "privateCaster": [
+            6.510945796966553,
+            0.12457600980997086
+          ],
+          "originalTarget": [
+            4.854349,
+            -1.93497229
+          ],
+          "privateTarget": [
+            4.274219989776611,
+            -1.9321720600128174
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 8,
+          "originalTick": 2749,
+          "privateTickFromPress": 8,
+          "originalCaster": [
+            5.121306,
+            -0.9286475
+          ],
+          "privateCaster": [
+            6.0196123123168945,
+            -0.24597574770450592
+          ],
+          "originalTarget": [
+            3.92528272,
+            -1.83392572
+          ],
+          "privateTarget": [
+            4.274219989776611,
+            -1.9321720600128174
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 9,
+          "originalTick": 2750,
+          "privateTickFromPress": 9,
+          "originalCaster": null,
+          "privateCaster": [
+            5.553348541259766,
+            -0.5976205468177795
+          ],
+          "originalTarget": [
+            3.52814841,
+            -2.13451958
+          ],
+          "privateTarget": [
+            4.274219989776611,
+            -1.9321720600128174
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 10,
+          "originalTick": 2751,
+          "privateTickFromPress": 10,
+          "originalCaster": [
+            4.369384,
+            -1.49778247
+          ],
+          "privateCaster": [
+            5.117902755737305,
+            -0.9260231256484985
+          ],
+          "originalTarget": [
+            3.17336059,
+            -2.40306067
+          ],
+          "privateTarget": [
+            4.274219989776611,
+            -1.9321720600128174
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 11,
+          "originalTick": 2752,
+          "privateTickFromPress": 11,
+          "originalCaster": [
+            4.062878,
+            -1.72977853
+          ],
+          "privateCaster": [
+            4.719582557678223,
+            -1.2264264822006226
+          ],
+          "originalTarget": [
+            2.866855,
+            -2.63505673
+          ],
+          "privateTarget": [
+            3.521987199783325,
+            -2.1296236515045166
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 12,
+          "originalTick": 2753,
+          "privateTickFromPress": 12,
+          "originalCaster": [
+            3.81010842,
+            -1.92110181
+          ],
+          "privateCaster": [
+            4.364215850830078,
+            -1.49443519115448
+          ],
+          "originalTarget": [
+            2.6140852,
+            -2.82638
+          ],
+          "privateTarget": [
+            3.1666204929351807,
+            -2.397632360458374
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 13,
+          "originalTick": 2754,
+          "privateTickFromPress": 13,
+          "originalCaster": [
+            3.6099503,
+            -2.072603
+          ],
+          "privateCaster": [
+            4.057631492614746,
+            -1.7256535291671753
+          ],
+          "originalTarget": [
+            2.413927,
+            -2.97788119
+          ],
+          "privateTarget": [
+            2.8600361347198486,
+            -2.6288506984710693
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 14,
+          "originalTick": 2755,
+          "privateTickFromPress": 14,
+          "originalCaster": [
+            3.45641041,
+            -2.18881845
+          ],
+          "privateCaster": [
+            3.804699420928955,
+            -1.9164087772369385
+          ],
+          "originalTarget": [
+            2.26038718,
+            -3.09409666
+          ],
+          "privateTarget": [
+            2.6071038246154785,
+            -2.819606065750122
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 15,
+          "originalTick": 2756,
+          "privateTickFromPress": 15,
+          "originalCaster": [
+            3.3444016,
+            -2.27359867
+          ],
+          "privateCaster": [
+            3.604541301727295,
+            -2.0673632621765137
+          ],
+          "originalTarget": null,
+          "privateTarget": [
+            2.4069457054138184,
+            -2.970560312271118
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 16,
+          "originalTick": 2757,
+          "privateTickFromPress": 16,
+          "originalCaster": [
+            3.267926,
+            -2.3314836
+          ],
+          "privateCaster": [
+            3.451328992843628,
+            -2.1829123497009277
+          ],
+          "originalTarget": [
+            2.07190275,
+            -3.23676181
+          ],
+          "privateTarget": [
+            2.2537333965301514,
+            -3.0861093997955322
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 17,
+          "originalTick": 2758,
+          "privateTickFromPress": 17,
+          "originalCaster": [
+            3.22138786,
+            -2.36670852
+          ],
+          "privateCaster": [
+            3.3393936157226562,
+            -2.267331123352051
+          ],
+          "originalTarget": [
+            2.02536464,
+            -3.27198672
+          ],
+          "privateTarget": [
+            2.141798257827759,
+            -3.1705284118652344
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 18,
+          "originalTick": 2759,
+          "privateTickFromPress": 18,
+          "originalCaster": [
+            3.19901872,
+            -2.38363981
+          ],
+          "privateCaster": [
+            3.2630670070648193,
+            -2.324894905090332
+          ],
+          "originalTarget": [
+            2.00299549,
+            -3.288918
+          ],
+          "privateTarget": [
+            2.0654714107513428,
+            -3.2280919551849365
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 19,
+          "originalTick": 2760,
+          "privateTickFromPress": 19,
+          "originalCaster": [
+            3.1946454,
+            -2.38695
+          ],
+          "privateCaster": [
+            3.2164406776428223,
+            -2.3600594997406006
+          ],
+          "originalTarget": [
+            2.00299549,
+            -3.288918
+          ],
+          "privateTarget": [
+            2.0188450813293457,
+            -3.263256549835205
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 20,
+          "originalTick": 2761,
+          "privateTickFromPress": 20,
+          "originalCaster": [
+            3.1946454,
+            -2.38695
+          ],
+          "privateCaster": [
+            3.1940057277679443,
+            -2.376979351043701
+          ],
+          "originalTarget": [
+            2.00299549,
+            -3.288918
+          ],
+          "privateTarget": [
+            1.9964102506637573,
+            -3.2801766395568848
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 21,
+          "originalTick": 2762,
+          "privateTickFromPress": 21,
+          "originalCaster": [
+            3.1946454,
+            -2.38695
+          ],
+          "privateCaster": [
+            3.1896145343780518,
+            -2.380290985107422
+          ],
+          "originalTarget": [
+            2.03760624,
+            -3.288918
+          ],
+          "privateTarget": [
+            1.9920190572738647,
+            -3.2834882736206055
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 22,
+          "originalTick": 2763,
+          "privateTickFromPress": 22,
+          "originalCaster": [
+            3.13093781,
+            -2.45065761
+          ],
+          "privateCaster": [
+            3.1896145343780518,
+            -2.380290985107422
+          ],
+          "originalTarget": [
+            2.1220324,
+            -3.288918
+          ],
+          "privateTarget": [
+            1.9920190572738647,
+            -3.2834882736206055
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 23,
+          "originalTick": 2764,
+          "privateTickFromPress": 23,
+          "originalCaster": [
+            3.09735513,
+            -2.49530363
+          ],
+          "privateCaster": [
+            3.1896145343780518,
+            -2.380290985107422
+          ],
+          "originalTarget": [
+            2.149075,
+            -3.31101966
+          ],
+          "privateTarget": [
+            1.9920190572738647,
+            -3.2834882736206055
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 24,
+          "originalTick": 2765,
+          "privateTickFromPress": 24,
+          "originalCaster": [
+            3.10752368,
+            -2.50942254
+          ],
+          "privateCaster": [
+            3.1896145343780518,
+            -2.380290985107422
+          ],
+          "originalTarget": [
+            2.13323331,
+            -3.34202266
+          ],
+          "privateTarget": [
+            1.9920190572738647,
+            -3.2834882736206055
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 25,
+          "originalTick": 2766,
+          "privateTickFromPress": 25,
+          "originalCaster": [
+            3.095698,
+            -2.53041482
+          ],
+          "privateCaster": [
+            3.1896145343780518,
+            -2.380290985107422
+          ],
+          "originalTarget": [
+            2.11667514,
+            -3.35609
+          ],
+          "privateTarget": [
+            1.9920190572738647,
+            -3.2834882736206055
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 26,
+          "originalTick": 2767,
+          "privateTickFromPress": 26,
+          "originalCaster": [
+            3.096965,
+            -2.52934623
+          ],
+          "privateCaster": [
+            3.1896145343780518,
+            -2.380290985107422
+          ],
+          "originalTarget": [
+            2.10573268,
+            -3.36531878
+          ],
+          "privateTarget": [
+            1.9920190572738647,
+            -3.2834882736206055
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 27,
+          "originalTick": 2768,
+          "privateTickFromPress": 27,
+          "originalCaster": [
+            3.07899714,
+            -2.556221
+          ],
+          "privateCaster": [
+            3.1896145343780518,
+            -2.380290985107422
+          ],
+          "originalTarget": [
+            2.09582376,
+            -3.37357616
+          ],
+          "privateTarget": [
+            1.9920190572738647,
+            -3.2834882736206055
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 28,
+          "originalTick": 2769,
+          "privateTickFromPress": 28,
+          "originalCaster": [
+            3.07781315,
+            -2.56539965
+          ],
+          "privateCaster": [
+            3.1896145343780518,
+            -2.380290985107422
+          ],
+          "originalTarget": [
+            2.08136344,
+            -3.38556767
+          ],
+          "privateTarget": [
+            1.9920190572738647,
+            -3.2834882736206055
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 29,
+          "originalTick": 2770,
+          "privateTickFromPress": 29,
+          "originalCaster": [
+            3.070018,
+            -2.572699
+          ],
+          "privateCaster": [
+            3.1896145343780518,
+            -2.380290985107422
+          ],
+          "originalTarget": [
+            2.07301068,
+            -3.39243937
+          ],
+          "privateTarget": [
+            1.9920190572738647,
+            -3.2834882736206055
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 30,
+          "originalTick": 2771,
+          "privateTickFromPress": 30,
+          "originalCaster": [
+            3.070633,
+            -2.57219338
+          ],
+          "privateCaster": [
+            3.1896145343780518,
+            -2.380290985107422
+          ],
+          "originalTarget": [
+            2.06769943,
+            -3.39680624
+          ],
+          "privateTarget": [
+            1.9920190572738647,
+            -3.2834882736206055
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 31,
+          "originalTick": 2772,
+          "privateTickFromPress": 31,
+          "originalCaster": [
+            3.077765,
+            -2.5714
+          ],
+          "privateCaster": [
+            3.1896145343780518,
+            -2.380290985107422
+          ],
+          "originalTarget": [
+            2.06689215,
+            -3.39747
+          ],
+          "privateTarget": [
+            1.9920190572738647,
+            -3.2834882736206055
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 32,
+          "originalTick": 2773,
+          "privateTickFromPress": 32,
+          "originalCaster": [
+            3.11606979,
+            -2.5714
+          ],
+          "privateCaster": [
+            3.1896145343780518,
+            -2.380290985107422
+          ],
+          "originalTarget": [
+            2.06689215,
+            -3.39747
+          ],
+          "privateTarget": [
+            1.9920190572738647,
+            -3.2834882736206055
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 33,
+          "originalTick": 2774,
+          "privateTickFromPress": 33,
+          "originalCaster": [
+            3.17035437,
+            -2.5714
+          ],
+          "privateCaster": [
+            3.1896145343780518,
+            -2.380290985107422
+          ],
+          "originalTarget": [
+            2.06689215,
+            -3.39747
+          ],
+          "privateTarget": [
+            1.9920190572738647,
+            -3.2834882736206055
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 34,
+          "originalTick": 2775,
+          "privateTickFromPress": 34,
+          "originalCaster": [
+            3.22611618,
+            -2.5714
+          ],
+          "privateCaster": [
+            3.1896145343780518,
+            -2.380290985107422
+          ],
+          "originalTarget": [
+            2.06689215,
+            -3.39747
+          ],
+          "privateTarget": [
+            1.9920190572738647,
+            -3.2834882736206055
+          ]
+        }
+      ],
+      "samples": [
+        {
+          "fromRelease": -4,
+          "original": {
+            "tick": 2741,
+            "fromCastFlag": 0,
+            "fromRelease": -4,
+            "worldMillis": 92886,
+            "caster": [
+              7.24323273,
+              0.509940147
+            ],
+            "target": [
+              3.708641,
+              -1.83217287
+            ],
+            "casterTravel": 0.22131300000000032,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 2,
+            "release": 0,
+            "caster": [
+              7.0219197273254395,
+              0.5099401473999023
+            ],
+            "target": [
+              4.274219989776611,
+              -1.9321720600128174
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.22131300267456044,
+          "targetPositionError": 0.5743513138140729
+        },
+        {
+          "fromRelease": -3,
+          "original": {
+            "tick": 2742,
+            "fromCastFlag": 1,
+            "fromRelease": -3,
+            "worldMillis": 92920,
+            "caster": [
+              7.142091,
+              0.509940147
+            ],
+            "target": [
+              3.84469748,
+              -1.89301193
+            ],
+            "casterTravel": 0.12017127000000016,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 3,
+            "release": 0,
+            "caster": [
+              7.0219197273254395,
+              0.5099401473999023
+            ],
+            "target": [
+              4.274219989776611,
+              -1.9321720600128174
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.12017127267456029,
+          "targetPositionError": 0.43130395568255586
+        },
+        {
+          "fromRelease": -2,
+          "original": {
+            "tick": 2743,
+            "fromCastFlag": 2,
+            "fromRelease": -2,
+            "worldMillis": 92954,
+            "caster": [
+              7.06491852,
+              0.509940147
+            ],
+            "target": [
+              3.9847374,
+              -1.9179846
+            ],
+            "casterTravel": 0.0429987900000004,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 4,
+            "release": 0,
+            "caster": [
+              7.0219197273254395,
+              0.5099401473999023
+            ],
+            "target": [
+              4.274219989776611,
+              -1.9321720600128174
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.042998792674560526,
+          "targetPositionError": 0.28983004296550935
+        },
+        {
+          "fromRelease": -1,
+          "original": {
+            "tick": 2744,
+            "fromCastFlag": 3,
+            "fromRelease": -1,
+            "worldMillis": 92988,
+            "caster": [
+              7.02951765,
+              0.509940147
+            ],
+            "target": [
+              4.133437,
+              -1.92826033
+            ],
+            "casterTravel": 0.007597920000000258,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 5,
+            "release": 0,
+            "caster": [
+              7.0219197273254395,
+              0.5099401473999023
+            ],
+            "target": [
+              4.274219989776611,
+              -1.9321720600128174
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.007597922674560397,
+          "targetPositionError": 0.14083732403782273
+        },
+        {
+          "fromRelease": 0,
+          "original": {
+            "tick": 2745,
+            "fromCastFlag": 4,
+            "fromRelease": 0,
+            "worldMillis": 93022,
+            "caster": [
+              7.02191973,
+              0.509940147
+            ],
+            "target": [
+              4.27422,
+              -1.93217206
+            ],
+            "casterTravel": 0.0,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 6,
+            "release": 6,
+            "caster": [
+              7.0219197273254395,
+              0.5099401473999023
+            ],
+            "target": [
+              4.274219989776611,
+              -1.9321720600128174
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": true
+          },
+          "casterPositionError": 2.7042917297403753e-09,
+          "targetPositionError": 1.0223396392773357e-08
+        },
+        {
+          "fromRelease": 1,
+          "original": {
+            "tick": 2746,
+            "fromCastFlag": 5,
+            "fromRelease": 1,
+            "worldMillis": 93056,
+            "caster": [
+              6.51119757,
+              0.123370945
+            ],
+            "target": [
+              4.572384,
+              -1.93457425
+            ],
+            "casterTravel": 0.6405254660432962,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 7,
+            "release": 6,
+            "caster": [
+              6.510945796966553,
+              0.12457600980997086
+            ],
+            "target": [
+              4.274219989776611,
+              -1.9321720600128174
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.001231085235311288,
+          "targetPositionError": 0.29817368681563317
+        },
+        {
+          "fromRelease": 2,
+          "original": {
+            "tick": 2747,
+            "fromCastFlag": 6,
+            "fromRelease": 2,
+            "worldMillis": 93090,
+            "caster": [
+              6.02046728,
+              -0.248066127
+            ],
+            "target": null,
+            "casterTravel": 1.2559779142303278,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 8,
+            "release": 6,
+            "caster": [
+              6.0196123123168945,
+              -0.24597574770450592
+            ],
+            "target": [
+              4.274219989776611,
+              -1.9321720600128174
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.0022584630477794397,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 3,
+          "original": {
+            "tick": 2748,
+            "fromCastFlag": 7,
+            "fromRelease": 3,
+            "worldMillis": 93124,
+            "caster": [
+              5.555306,
+              -0.600149751
+            ],
+            "target": [
+              4.854349,
+              -1.93497229
+            ],
+            "casterTravel": 1.8393627740786107,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 9,
+            "release": 6,
+            "caster": [
+              5.553348541259766,
+              -0.5976205468177795
+            ],
+            "target": [
+              4.274219989776611,
+              -1.9321720600128174
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.0031982055148287274,
+          "targetPositionError": 0.5801357684118
+        },
+        {
+          "fromRelease": 4,
+          "original": {
+            "tick": 2749,
+            "fromCastFlag": 8,
+            "fromRelease": 4,
+            "worldMillis": 93157,
+            "caster": [
+              5.121306,
+              -0.9286475
+            ],
+            "target": [
+              3.92528272,
+              -1.83392572
+            ],
+            "casterTravel": 2.3836667067284196,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 10,
+            "release": 6,
+            "caster": [
+              5.117902755737305,
+              -0.9260231256484985
+            ],
+            "target": [
+              4.274219989776611,
+              -1.9321720600128174
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.004297605408641536,
+          "targetPositionError": 0.36250456764718136
+        },
+        {
+          "fromRelease": 5,
+          "original": {
+            "tick": 2750,
+            "fromCastFlag": 9,
+            "fromRelease": 5,
+            "worldMillis": 93191,
+            "caster": null,
+            "target": [
+              3.52814841,
+              -2.13451958
+            ],
+            "casterTravel": null,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 11,
+            "release": 6,
+            "caster": [
+              4.719582557678223,
+              -1.2264264822006226
+            ],
+            "target": [
+              3.521987199783325,
+              -2.1296236515045166
+            ],
+            "carried": true,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": false
+          },
+          "casterPositionError": null,
+          "targetPositionError": 0.007869601461760646
+        },
+        {
+          "fromRelease": 6,
+          "original": {
+            "tick": 2751,
+            "fromCastFlag": 10,
+            "fromRelease": 6,
+            "worldMillis": 93225,
+            "caster": [
+              4.369384,
+              -1.49778247
+            ],
+            "target": [
+              3.17336059,
+              -2.40306067
+            ],
+            "casterTravel": 3.326694441294535,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 12,
+            "release": 6,
+            "caster": [
+              4.364215850830078,
+              -1.49443519115448
+            ],
+            "target": [
+              3.1666204929351807,
+              -2.397632360458374
+            ],
+            "carried": true,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": false
+          },
+          "casterPositionError": 0.006157437901613906,
+          "targetPositionError": 0.008654215904568982
+        },
+        {
+          "fromRelease": 7,
+          "original": {
+            "tick": 2752,
+            "fromCastFlag": 11,
+            "fromRelease": 7,
+            "worldMillis": 93259,
+            "caster": [
+              4.062878,
+              -1.72977853
+            ],
+            "target": [
+              2.866855,
+              -2.63505673
+            ],
+            "casterTravel": 3.7111006065564993,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 13,
+            "release": 6,
+            "caster": [
+              4.057631492614746,
+              -1.7256535291671753
+            ],
+            "target": [
+              2.8600361347198486,
+              -2.6288506984710693
+            ],
+            "carried": true,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": false
+          },
+          "casterPositionError": 0.0066739397370917455,
+          "targetPositionError": 0.009220181725266494
+        },
+        {
+          "fromRelease": 8,
+          "original": {
+            "tick": 2753,
+            "fromCastFlag": 12,
+            "fromRelease": 8,
+            "worldMillis": 93293,
+            "caster": [
+              3.81010842,
+              -1.92110181
+            ],
+            "target": [
+              2.6140852,
+              -2.82638
+            ],
+            "casterTravel": 4.028113316149175,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 14,
+            "release": 6,
+            "caster": [
+              3.804699420928955,
+              -1.9164087772369385
+            ],
+            "target": [
+              2.6071038246154785,
+              -2.819606065750122
+            ],
+            "carried": true,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": false
+          },
+          "casterPositionError": 0.00716113311325342,
+          "targetPositionError": 0.009727578705991986
+        },
+        {
+          "fromRelease": 9,
+          "original": {
+            "tick": 2754,
+            "fromCastFlag": 13,
+            "fromRelease": 9,
+            "worldMillis": 93327,
+            "caster": [
+              3.6099503,
+              -2.072603
+            ],
+            "target": [
+              2.413927,
+              -2.97788119
+            ],
+            "casterTravel": 4.279142962950781,
+            "targetHealthSample": "181.5"
+          },
+          "private": {
+            "tick": 15,
+            "release": 6,
+            "caster": [
+              3.604541301727295,
+              -2.0673632621765137
+            ],
+            "target": [
+              2.4069457054138184,
+              -2.970560312271118
+            ],
+            "carried": true,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": false
+          },
+          "casterPositionError": 0.007530744636023644,
+          "targetPositionError": 0.010116013286877985
+        },
+        {
+          "fromRelease": 10,
+          "original": {
+            "tick": 2755,
+            "fromCastFlag": 14,
+            "fromRelease": 10,
+            "worldMillis": 93361,
+            "caster": [
+              3.45641041,
+              -2.18881845
+            ],
+            "target": [
+              2.26038718,
+              -3.09409666
+            ],
+            "casterTravel": 4.471706014027339,
+            "targetHealthSample": "181.5"
+          },
+          "private": {
+            "tick": 16,
+            "release": 6,
+            "caster": [
+              3.451328992843628,
+              -2.1829123497009277
+            ],
+            "target": [
+              2.2537333965301514,
+              -3.0861093997955322
+            ],
+            "carried": true,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": false
+          },
+          "casterPositionError": 0.007791201515798051,
+          "targetPositionError": 0.010395631776736986
+        },
+        {
+          "fromRelease": 11,
+          "original": {
+            "tick": 2756,
+            "fromCastFlag": 15,
+            "fromRelease": 11,
+            "worldMillis": 93395,
+            "caster": [
+              3.3444016,
+              -2.27359867
+            ],
+            "target": null,
+            "casterTravel": 4.612182557339254,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 17,
+            "release": 6,
+            "caster": [
+              3.3393936157226562,
+              -2.267331123352051
+            ],
+            "target": [
+              2.141798257827759,
+              -3.1705284118652344
+            ],
+            "carried": true,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": false
+          },
+          "casterPositionError": 0.008022596057782185,
+          "targetPositionError": null
+        },
+        {
+          "fromRelease": 12,
+          "original": {
+            "tick": 2757,
+            "fromCastFlag": 16,
+            "fromRelease": 12,
+            "worldMillis": 93429,
+            "caster": [
+              3.267926,
+              -2.3314836
+            ],
+            "target": [
+              2.07190275,
+              -3.23676181
+            ],
+            "casterTravel": 4.708094926283329,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 18,
+            "release": 6,
+            "caster": [
+              3.2630670070648193,
+              -2.324894905090332
+            ],
+            "target": [
+              2.0654714107513428,
+              -3.2280919551849365
+            ],
+            "carried": true,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": false
+          },
+          "casterPositionError": 0.00818661791931318,
+          "targetPositionError": 0.010794837055073957
+        },
+        {
+          "fromRelease": 13,
+          "original": {
+            "tick": 2758,
+            "fromCastFlag": 17,
+            "fromRelease": 13,
+            "worldMillis": 93463,
+            "caster": [
+              3.22138786,
+              -2.36670852
+            ],
+            "target": [
+              2.02536464,
+              -3.27198672
+            ],
+            "casterTravel": 4.766460956332127,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 19,
+            "release": 6,
+            "caster": [
+              3.2164406776428223,
+              -2.3600594997406006
+            ],
+            "target": [
+              2.0188450813293457,
+              -3.263256549835205
+            ],
+            "carried": true,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": false
+          },
+          "casterPositionError": 0.008287586119315762,
+          "targetPositionError": 0.010895894472982885
+        },
+        {
+          "fromRelease": 14,
+          "original": {
+            "tick": 2759,
+            "fromCastFlag": 18,
+            "fromRelease": 14,
+            "worldMillis": 93497,
+            "caster": [
+              3.19901872,
+              -2.38363981
+            ],
+            "target": [
+              2.00299549,
+              -3.288918
+            ],
+            "casterTravel": 4.794515314378622,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 20,
+            "release": 6,
+            "caster": [
+              3.1940057277679443,
+              -2.376979351043701
+            ],
+            "target": [
+              1.9964102506637573,
+              -3.2801766395568848
+            ],
+            "carried": true,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": false
+          },
+          "casterPositionError": 0.008336174459978276,
+          "targetPositionError": 0.010944256919135888
+        },
+        {
+          "fromRelease": 15,
+          "original": {
+            "tick": 2760,
+            "fromCastFlag": 19,
+            "fromRelease": 15,
+            "worldMillis": 93530,
+            "caster": [
+              3.1946454,
+              -2.38695
+            ],
+            "target": [
+              2.00299549,
+              -3.288918
+            ],
+            "casterTravel": 4.800000137589855,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 21,
+            "release": 6,
+            "caster": [
+              3.1896145343780518,
+              -2.380290985107422
+            ],
+            "target": [
+              1.9920190572738647,
+              -3.2834882736206055
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.008345782662260116,
+          "targetPositionError": 0.012245979093011032
+        },
+        {
+          "fromRelease": 16,
+          "original": {
+            "tick": 2761,
+            "fromCastFlag": 20,
+            "fromRelease": 16,
+            "worldMillis": 93564,
+            "caster": [
+              3.1946454,
+              -2.38695
+            ],
+            "target": [
+              2.00299549,
+              -3.288918
+            ],
+            "casterTravel": 4.800000137589855,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 22,
+            "release": 6,
+            "caster": [
+              3.1896145343780518,
+              -2.380290985107422
+            ],
+            "target": [
+              1.9920190572738647,
+              -3.2834882736206055
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.008345782662260116,
+          "targetPositionError": 0.012245979093011032
+        },
+        {
+          "fromRelease": 17,
+          "original": {
+            "tick": 2762,
+            "fromCastFlag": 21,
+            "fromRelease": 17,
+            "worldMillis": 93598,
+            "caster": [
+              3.1946454,
+              -2.38695
+            ],
+            "target": [
+              2.03760624,
+              -3.288918
+            ],
+            "casterTravel": 4.800000137589855,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 23,
+            "release": 6,
+            "caster": [
+              3.1896145343780518,
+              -2.380290985107422
+            ],
+            "target": [
+              1.9920190572738647,
+              -3.2834882736206055
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.008345782662260116,
+          "targetPositionError": 0.04590940162386291
+        },
+        {
+          "fromRelease": 18,
+          "original": {
+            "tick": 2763,
+            "fromCastFlag": 22,
+            "fromRelease": 18,
+            "worldMillis": 93632,
+            "caster": [
+              3.13093781,
+              -2.45065761
+            ],
+            "target": [
+              2.1220324,
+              -3.288918
+            ],
+            "casterTravel": 4.889261639605751,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 24,
+            "release": 6,
+            "caster": [
+              3.1896145343780518,
+              -2.380290985107422
+            ],
+            "target": [
+              1.9920190572738647,
+              -3.2834882736206055
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.09162106680513309,
+          "targetPositionError": 0.13012667372748232
+        },
+        {
+          "fromRelease": 19,
+          "original": {
+            "tick": 2764,
+            "fromCastFlag": 23,
+            "fromRelease": 19,
+            "worldMillis": 93666,
+            "caster": [
+              3.09735513,
+              -2.49530363
+            ],
+            "target": [
+              2.149075,
+              -3.31101966
+            ],
+            "casterTravel": 4.943045362807263,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 25,
+            "release": 6,
+            "caster": [
+              3.1896145343780518,
+              -2.380290985107422
+            ],
+            "target": [
+              1.9920190572738647,
+              -3.2834882736206055
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.14744390859367218,
+          "targetPositionError": 0.15945076475691966
+        },
+        {
+          "fromRelease": 20,
+          "original": {
+            "tick": 2765,
+            "fromCastFlag": 24,
+            "fromRelease": 20,
+            "worldMillis": 93700,
+            "caster": [
+              3.10752368,
+              -2.50942254
+            ],
+            "target": [
+              2.13323331,
+              -3.34202266
+            ],
+            "casterTravel": 4.943586498879479,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 26,
+            "release": 6,
+            "caster": [
+              3.1896145343780518,
+              -2.380290985107422
+            ],
+            "target": [
+              1.9920190572738647,
+              -3.2834882736206055
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.15301590388418276,
+          "targetPositionError": 0.15286510249829116
+        },
+        {
+          "fromRelease": 21,
+          "original": {
+            "tick": 2766,
+            "fromCastFlag": 25,
+            "fromRelease": 21,
+            "worldMillis": 93734,
+            "caster": [
+              3.095698,
+              -2.53041482
+            ],
+            "target": [
+              2.11667514,
+              -3.35609
+            ],
+            "casterTravel": 4.965780442033836,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 27,
+            "release": 6,
+            "caster": [
+              3.1896145343780518,
+              -2.380290985107422
+            ],
+            "target": [
+              1.9920190572738647,
+              -3.2834882736206055
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.1770804371816316,
+          "targetPositionError": 0.14425723425150477
+        },
+        {
+          "fromRelease": 22,
+          "original": {
+            "tick": 2767,
+            "fromCastFlag": 26,
+            "fromRelease": 22,
+            "worldMillis": 93767,
+            "caster": [
+              3.096965,
+              -2.52934623
+            ],
+            "target": [
+              2.10573268,
+              -3.36531878
+            ],
+            "casterTravel": 4.9641244257136785,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 28,
+            "release": 6,
+            "caster": [
+              3.1896145343780518,
+              -2.380290985107422
+            ],
+            "target": [
+              1.9920190572738647,
+              -3.2834882736206055
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.1755032827341306,
+          "targetPositionError": 0.14009646593618966
+        },
+        {
+          "fromRelease": 23,
+          "original": {
+            "tick": 2768,
+            "fromCastFlag": 27,
+            "fromRelease": 23,
+            "worldMillis": 93801,
+            "caster": [
+              3.07899714,
+              -2.556221
+            ],
+            "target": [
+              2.09582376,
+              -3.37357616
+            ],
+            "casterTravel": 4.99479556439547,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 29,
+            "release": 6,
+            "caster": [
+              3.1896145343780518,
+              -2.380290985107422
+            ],
+            "target": [
+              1.9920190572738647,
+              -3.2834882736206055
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.20781621226240313,
+          "targetPositionError": 0.13744542036884308
+        },
+        {
+          "fromRelease": 24,
+          "original": {
+            "tick": 2769,
+            "fromCastFlag": 28,
+            "fromRelease": 24,
+            "worldMillis": 93835,
+            "caster": [
+              3.07781315,
+              -2.56539965
+            ],
+            "target": [
+              2.08136344,
+              -3.38556767
+            ],
+            "casterTravel": 5.001368970733043,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 30,
+            "release": 6,
+            "caster": [
+              3.1896145343780518,
+              -2.380290985107422
+            ],
+            "target": [
+              1.9920190572738647,
+              -3.2834882736206055
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.2162516297445215,
+          "targetPositionError": 0.13565626373262563
+        },
+        {
+          "fromRelease": 25,
+          "original": {
+            "tick": 2770,
+            "fromCastFlag": 29,
+            "fromRelease": 25,
+            "worldMillis": 93869,
+            "caster": [
+              3.070018,
+              -2.572699
+            ],
+            "target": [
+              2.07301068,
+              -3.39243937
+            ],
+            "casterTravel": 5.012004728069785,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 31,
+            "release": 6,
+            "caster": [
+              3.1896145343780518,
+              -2.380290985107422
+            ],
+            "target": [
+              1.9920190572738647,
+              -3.2834882736206055
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.2265483948964174,
+          "targetPositionError": 0.13575707846769802
+        },
+        {
+          "fromRelease": 26,
+          "original": {
+            "tick": 2771,
+            "fromCastFlag": 30,
+            "fromRelease": 26,
+            "worldMillis": 93903,
+            "caster": [
+              3.070633,
+              -2.57219338
+            ],
+            "target": [
+              2.06769943,
+              -3.39680624
+            ],
+            "casterTravel": 5.01120882631442,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 32,
+            "release": 6,
+            "caster": [
+              3.1896145343780518,
+              -2.380290985107422
+            ],
+            "target": [
+              1.9920190572738647,
+              -3.2834882736206055
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.22579445229779777,
+          "targetPositionError": 0.13626621122027402
+        },
+        {
+          "fromRelease": 27,
+          "original": {
+            "tick": 2772,
+            "fromCastFlag": 31,
+            "fromRelease": 27,
+            "worldMillis": 93937,
+            "caster": [
+              3.077765,
+              -2.5714
+            ],
+            "target": [
+              2.06689215,
+              -3.39747
+            ],
+            "casterTravel": 5.005098763830276,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 33,
+            "release": 6,
+            "caster": [
+              3.1896145343780518,
+              -2.380290985107422
+            ],
+            "target": [
+              1.9920190572738647,
+              -3.2834882736206055
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.22143390416510003,
+          "targetPositionError": 0.13637380233315957
+        },
+        {
+          "fromRelease": 28,
+          "original": {
+            "tick": 2773,
+            "fromCastFlag": 32,
+            "fromRelease": 28,
+            "worldMillis": 93971,
+            "caster": [
+              3.11606979,
+              -2.5714
+            ],
+            "target": [
+              2.06689215,
+              -3.39747
+            ],
+            "casterTravel": 4.974969432600766,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 34,
+            "release": 6,
+            "caster": [
+              3.1896145343780518,
+              -2.380290985107422
+            ],
+            "target": [
+              1.9920190572738647,
+              -3.2834882736206055
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.20477178760474957,
+          "targetPositionError": 0.13637380233315957
+        },
+        {
+          "fromRelease": 29,
+          "original": {
+            "tick": 2774,
+            "fromCastFlag": 33,
+            "fromRelease": 29,
+            "worldMillis": 94005,
+            "caster": [
+              3.17035437,
+              -2.5714
+            ],
+            "target": [
+              2.06689215,
+              -3.39747
+            ],
+            "casterTravel": 4.932465187293865,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 35,
+            "release": 6,
+            "caster": [
+              3.1896145343780518,
+              -2.380290985107422
+            ],
+            "target": [
+              1.9920190572738647,
+              -3.2834882736206055
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.19207709260888262,
+          "targetPositionError": 0.13637380233315957
+        },
+        {
+          "fromRelease": 30,
+          "original": {
+            "tick": 2775,
+            "fromCastFlag": 34,
+            "fromRelease": 30,
+            "worldMillis": 94038,
+            "caster": [
+              3.22611618,
+              -2.5714
+            ],
+            "target": [
+              2.06689215,
+              -3.39747
+            ],
+            "casterTravel": 4.889047114899444,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 36,
+            "release": 6,
+            "caster": [
+              3.1896145343780518,
+              -2.380290985107422
+            ],
+            "target": [
+              1.9920190572738647,
+              -3.2834882736206055
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.19456368033711222,
+          "targetPositionError": 0.13637380233315957
+        }
+      ]
+    },
+    {
+      "case": "wall stun after carry",
+      "originalRecording": "250728-063437.clientreplay",
+      "gameplayDefinitions": 409,
+      "geometry": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "scenario": {
+        "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "caster": [
+          4.41187859,
+          9.511952
+        ],
+        "target": [
+          4.485469,
+          11.3627119
+        ],
+        "endpoint": [
+          3.9399999999999977,
+          14.279999999999973
+        ],
+        "targetSpellRadius": 0.6,
+        "targetMapRadius": 0.6,
+        "spawnGatesOpen": true
+      },
+      "originalRelease": 6049,
+      "originalFirstObservedCastFlag": 6044,
+      "originalCarry": {
+        "tick": 6050,
+        "target": [
+          187,
+          2
+        ]
+      },
+      "originalStun": {
+        "tick": 6051,
+        "target": [
+          187,
+          2
+        ]
+      },
+      "originalSnare": {
+        "tick": 6051,
+        "target": [
+          187,
+          2
+        ],
+        "sourceType": 1546404495,
+        "durationSeconds": 2.5,
+        "factor": 0.25
+      },
+      "originalTargetHealthAtWallStun": {
+        "previousTick": 6042,
+        "previousHealth": 139.2,
+        "atTick": 6051,
+        "health": 123.9,
+        "lossSincePreviousSample": 15.3
+      },
+      "originalEquippedBattlerites": [
+        1988118460,
+        864889084,
+        1864097346,
+        2052646879,
+        1649637372
+      ],
+      "privateEquippedBattlerites": [],
+      "lastReportedDummyStateAtRelease": null,
+      "originalFirstActionableTick": {
+        "caster": null,
+        "target": null
+      },
+      "originalDamageAttributableToThisAbility": null,
+      "originalCasterCouldActByTick": 6057,
+      "casterPositionUsedFromTick": 6049,
+      "privatePress": 0,
+      "privateRelease": 6,
+      "matchedAgainstRetail": false,
+      "samplesAlignedAtObservedCastStart": [
+        {
+          "fromFirstObservedCastFlag": 0,
+          "originalTick": 6044,
+          "privateTickFromPress": 0,
+          "originalCaster": [
+            4.41187859,
+            9.511952
+          ],
+          "privateCaster": [
+            4.41187858581543,
+            9.51195240020752
+          ],
+          "originalTarget": [
+            4.135581,
+            11.0128231
+          ],
+          "privateTarget": [
+            4.485468864440918,
+            11.362711906433105
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 1,
+          "originalTick": 6045,
+          "privateTickFromPress": 1,
+          "originalCaster": [
+            4.41187859,
+            9.511952
+          ],
+          "privateCaster": [
+            4.41187858581543,
+            9.51195240020752
+          ],
+          "originalTarget": [
+            4.21326971,
+            11.0905123
+          ],
+          "privateTarget": [
+            4.485468864440918,
+            11.362711906433105
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 2,
+          "originalTick": 6046,
+          "privateTickFromPress": 2,
+          "originalCaster": [
+            4.41187859,
+            9.511952
+          ],
+          "privateCaster": [
+            4.41187858581543,
+            9.51195240020752
+          ],
+          "originalTarget": [
+            4.290579,
+            11.1678219
+          ],
+          "privateTarget": [
+            4.485468864440918,
+            11.362711906433105
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 3,
+          "originalTick": 6047,
+          "privateTickFromPress": 3,
+          "originalCaster": [
+            4.41187859,
+            9.511952
+          ],
+          "privateCaster": [
+            4.41187858581543,
+            9.51195240020752
+          ],
+          "originalTarget": [
+            4.369672,
+            11.2469149
+          ],
+          "privateTarget": [
+            4.485468864440918,
+            11.362711906433105
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 4,
+          "originalTick": 6048,
+          "privateTickFromPress": 4,
+          "originalCaster": [
+            4.41187859,
+            9.511952
+          ],
+          "privateCaster": [
+            4.41187858581543,
+            9.51195240020752
+          ],
+          "originalTarget": [
+            4.432156,
+            11.3093987
+          ],
+          "privateTarget": [
+            4.485468864440918,
+            11.362711906433105
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 5,
+          "originalTick": 6049,
+          "privateTickFromPress": 5,
+          "originalCaster": [
+            4.41187859,
+            9.511952
+          ],
+          "privateCaster": [
+            4.41187858581543,
+            9.51195240020752
+          ],
+          "originalTarget": [
+            4.485469,
+            11.3627119
+          ],
+          "privateTarget": [
+            4.485468864440918,
+            11.362711906433105
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 6,
+          "originalTick": 6050,
+          "privateTickFromPress": 6,
+          "originalCaster": [
+            4.34968042,
+            10.1493092
+          ],
+          "privateCaster": [
+            4.41187858581543,
+            9.51195240020752
+          ],
+          "originalTarget": [
+            4.203991,
+            11.6422176
+          ],
+          "privateTarget": [
+            4.485468864440918,
+            11.362711906433105
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 7,
+          "originalTick": 6051,
+          "privateTickFromPress": 7,
+          "originalCaster": null,
+          "privateCaster": [
+            4.34884786605835,
+            10.14884090423584
+          ],
+          "originalTarget": [
+            4.21782875,
+            12.0330868
+          ],
+          "privateTarget": [
+            4.485468864440918,
+            11.362711906433105
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 8,
+          "originalTick": 6052,
+          "privateTickFromPress": 8,
+          "originalCaster": [
+            4.29019451,
+            10.7558937
+          ],
+          "privateCaster": [
+            4.304652214050293,
+            10.595410346984863
+          ],
+          "originalTarget": [
+            4.2264986,
+            12.0359564
+          ],
+          "privateTarget": [
+            4.412720680236816,
+            12.097783088684082
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 9,
+          "originalTick": 6053,
+          "privateTickFromPress": 9,
+          "originalCaster": [
+            4.290705,
+            10.74553
+          ],
+          "privateCaster": [
+            4.304652214050293,
+            10.595410346984863
+          ],
+          "originalTarget": [
+            4.22970963,
+            12.0370226
+          ],
+          "privateTarget": [
+            4.412720680236816,
+            12.097783088684082
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 10,
+          "originalTick": 6054,
+          "privateTickFromPress": 10,
+          "originalCaster": [
+            4.29092932,
+            10.7407846
+          ],
+          "privateCaster": [
+            4.304652214050293,
+            10.595410346984863
+          ],
+          "originalTarget": [
+            4.23103476,
+            12.0374622
+          ],
+          "privateTarget": [
+            4.412720680236816,
+            12.097783088684082
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 11,
+          "originalTick": 6055,
+          "privateTickFromPress": 11,
+          "originalCaster": [
+            4.290989,
+            10.739502
+          ],
+          "privateCaster": [
+            4.304652214050293,
+            10.595410346984863
+          ],
+          "originalTarget": [
+            4.23166752,
+            12.0378447
+          ],
+          "privateTarget": [
+            4.412720680236816,
+            12.097783088684082
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 12,
+          "originalTick": 6056,
+          "privateTickFromPress": 12,
+          "originalCaster": [
+            4.291003,
+            10.739192
+          ],
+          "privateCaster": [
+            4.304652214050293,
+            10.595410346984863
+          ],
+          "originalTarget": [
+            4.23165846,
+            12.038043
+          ],
+          "privateTarget": [
+            4.412720680236816,
+            12.097783088684082
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 13,
+          "originalTick": 6057,
+          "privateTickFromPress": 13,
+          "originalCaster": [
+            4.291003,
+            10.739192
+          ],
+          "privateCaster": [
+            4.304652214050293,
+            10.595410346984863
+          ],
+          "originalTarget": [
+            4.23165846,
+            12.038043
+          ],
+          "privateTarget": [
+            4.412720680236816,
+            12.097783088684082
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 14,
+          "originalTick": 6058,
+          "privateTickFromPress": 14,
+          "originalCaster": [
+            4.291003,
+            10.739192
+          ],
+          "privateCaster": [
+            4.304652214050293,
+            10.595410346984863
+          ],
+          "originalTarget": [
+            4.23165846,
+            12.038043
+          ],
+          "privateTarget": [
+            4.412720680236816,
+            12.097783088684082
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 15,
+          "originalTick": 6059,
+          "privateTickFromPress": 15,
+          "originalCaster": [
+            4.291003,
+            10.739192
+          ],
+          "privateCaster": [
+            4.304652214050293,
+            10.595410346984863
+          ],
+          "originalTarget": [
+            4.23165846,
+            12.038043
+          ],
+          "privateTarget": [
+            4.412720680236816,
+            12.097783088684082
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 16,
+          "originalTick": 6060,
+          "privateTickFromPress": 16,
+          "originalCaster": [
+            4.291003,
+            10.739192
+          ],
+          "privateCaster": [
+            4.304652214050293,
+            10.595410346984863
+          ],
+          "originalTarget": [
+            4.23165846,
+            12.038043
+          ],
+          "privateTarget": [
+            4.412720680236816,
+            12.097783088684082
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 17,
+          "originalTick": 6061,
+          "privateTickFromPress": 17,
+          "originalCaster": [
+            4.291003,
+            10.739192
+          ],
+          "privateCaster": [
+            4.304652214050293,
+            10.595410346984863
+          ],
+          "originalTarget": [
+            4.23165846,
+            12.038043
+          ],
+          "privateTarget": [
+            4.412720680236816,
+            12.097783088684082
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 18,
+          "originalTick": 6062,
+          "privateTickFromPress": 18,
+          "originalCaster": [
+            4.291003,
+            10.739192
+          ],
+          "privateCaster": [
+            4.304652214050293,
+            10.595410346984863
+          ],
+          "originalTarget": [
+            4.23165846,
+            12.038043
+          ],
+          "privateTarget": [
+            4.412720680236816,
+            12.097783088684082
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 19,
+          "originalTick": 6063,
+          "privateTickFromPress": 19,
+          "originalCaster": [
+            4.291003,
+            10.739192
+          ],
+          "privateCaster": [
+            4.304652214050293,
+            10.595410346984863
+          ],
+          "originalTarget": [
+            4.23165846,
+            12.038043
+          ],
+          "privateTarget": [
+            4.412720680236816,
+            12.097783088684082
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 20,
+          "originalTick": 6064,
+          "privateTickFromPress": 20,
+          "originalCaster": [
+            4.291003,
+            10.739192
+          ],
+          "privateCaster": [
+            4.304652214050293,
+            10.595410346984863
+          ],
+          "originalTarget": [
+            4.23165846,
+            12.038043
+          ],
+          "privateTarget": [
+            4.412720680236816,
+            12.097783088684082
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 21,
+          "originalTick": 6065,
+          "privateTickFromPress": 21,
+          "originalCaster": [
+            4.291003,
+            10.739192
+          ],
+          "privateCaster": [
+            4.304652214050293,
+            10.595410346984863
+          ],
+          "originalTarget": [
+            4.23165846,
+            12.038043
+          ],
+          "privateTarget": [
+            4.412720680236816,
+            12.097783088684082
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 22,
+          "originalTick": 6066,
+          "privateTickFromPress": 22,
+          "originalCaster": [
+            4.291003,
+            10.739192
+          ],
+          "privateCaster": [
+            4.304652214050293,
+            10.595410346984863
+          ],
+          "originalTarget": [
+            4.23165846,
+            12.038043
+          ],
+          "privateTarget": [
+            4.412720680236816,
+            12.097783088684082
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 23,
+          "originalTick": 6067,
+          "privateTickFromPress": 23,
+          "originalCaster": [
+            4.291222,
+            10.735673
+          ],
+          "privateCaster": [
+            4.304652214050293,
+            10.595410346984863
+          ],
+          "originalTarget": [
+            4.211027,
+            12.0261335
+          ],
+          "privateTarget": [
+            4.412720680236816,
+            12.097783088684082
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 24,
+          "originalTick": 6068,
+          "privateTickFromPress": 24,
+          "originalCaster": [
+            4.292031,
+            10.724988
+          ],
+          "privateCaster": [
+            4.304652214050293,
+            10.595410346984863
+          ],
+          "originalTarget": [
+            4.171583,
+            12.0101509
+          ],
+          "privateTarget": [
+            4.412720680236816,
+            12.097783088684082
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 25,
+          "originalTick": 6069,
+          "privateTickFromPress": 25,
+          "originalCaster": [
+            4.29293871,
+            10.7154264
+          ],
+          "privateCaster": [
+            4.304652214050293,
+            10.595410346984863
+          ],
+          "originalTarget": [
+            4.16293859,
+            12.0056505
+          ],
+          "privateTarget": [
+            4.412720680236816,
+            12.097783088684082
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 26,
+          "originalTick": 6070,
+          "privateTickFromPress": 26,
+          "originalCaster": [
+            4.35559225,
+            10.7401333
+          ],
+          "privateCaster": [
+            4.304652214050293,
+            10.595410346984863
+          ],
+          "originalTarget": [
+            4.16021442,
+            12.0081091
+          ],
+          "privateTarget": [
+            4.412720680236816,
+            12.097783088684082
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 27,
+          "originalTick": 6071,
+          "privateTickFromPress": 27,
+          "originalCaster": [
+            4.44808054,
+            10.7666454
+          ],
+          "privateCaster": [
+            4.304652214050293,
+            10.595410346984863
+          ],
+          "originalTarget": [
+            4.162946,
+            12.0148621
+          ],
+          "privateTarget": [
+            4.412720680236816,
+            12.097783088684082
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 28,
+          "originalTick": 6072,
+          "privateTickFromPress": 28,
+          "originalCaster": [
+            4.50087357,
+            10.8138247
+          ],
+          "privateCaster": [
+            4.304652214050293,
+            10.595410346984863
+          ],
+          "originalTarget": [
+            4.16841269,
+            12.0166759
+          ],
+          "privateTarget": [
+            4.412720680236816,
+            12.097783088684082
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 29,
+          "originalTick": 6073,
+          "privateTickFromPress": 29,
+          "originalCaster": [
+            4.511911,
+            10.832736
+          ],
+          "privateCaster": [
+            4.304652214050293,
+            10.595410346984863
+          ],
+          "originalTarget": [
+            4.174147,
+            12.0185795
+          ],
+          "privateTarget": [
+            4.412720680236816,
+            12.097783088684082
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 30,
+          "originalTick": 6074,
+          "privateTickFromPress": 30,
+          "originalCaster": [
+            4.510254,
+            10.8249369
+          ],
+          "privateCaster": [
+            4.304652214050293,
+            10.595410346984863
+          ],
+          "originalTarget": [
+            4.179293,
+            12.0202875
+          ],
+          "privateTarget": [
+            4.412720680236816,
+            12.097783088684082
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 31,
+          "originalTick": 6075,
+          "privateTickFromPress": 31,
+          "originalCaster": [
+            4.52246475,
+            10.8353472
+          ],
+          "privateCaster": [
+            4.304652214050293,
+            10.595410346984863
+          ],
+          "originalTarget": [
+            4.18489027,
+            12.0221443
+          ],
+          "privateTarget": [
+            4.412720680236816,
+            12.097783088684082
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 32,
+          "originalTick": 6076,
+          "privateTickFromPress": 32,
+          "originalCaster": [
+            4.54842,
+            10.8617878
+          ],
+          "privateCaster": [
+            4.304652214050293,
+            10.595410346984863
+          ],
+          "originalTarget": [
+            4.19055,
+            12.0240231
+          ],
+          "privateTarget": [
+            4.412720680236816,
+            12.097783088684082
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 33,
+          "originalTick": 6077,
+          "privateTickFromPress": 33,
+          "originalCaster": null,
+          "privateCaster": [
+            4.304652214050293,
+            10.595410346984863
+          ],
+          "originalTarget": [
+            3.72492337,
+            11.8694973
+          ],
+          "privateTarget": [
+            4.412720680236816,
+            12.097783088684082
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 34,
+          "originalTick": 6078,
+          "privateTickFromPress": 34,
+          "originalCaster": [
+            4.64548,
+            10.9904718
+          ],
+          "privateCaster": [
+            4.304652214050293,
+            10.595410346984863
+          ],
+          "originalTarget": [
+            3.30521679,
+            11.73015
+          ],
+          "privateTarget": [
+            4.412720680236816,
+            12.097783088684082
+          ]
+        },
+        {
+          "fromFirstObservedCastFlag": 35,
+          "originalTick": 6079,
+          "privateTickFromPress": 35,
+          "originalCaster": [
+            4.713984,
+            11.0589752
+          ],
+          "privateCaster": [
+            4.304652214050293,
+            10.595410346984863
+          ],
+          "originalTarget": [
+            2.92910862,
+            11.6053066
+          ],
+          "privateTarget": [
+            4.412720680236816,
+            12.097783088684082
+          ]
+        }
+      ],
+      "samples": [
+        {
+          "fromRelease": -5,
+          "original": {
+            "tick": 6044,
+            "fromCastFlag": 0,
+            "fromRelease": -5,
+            "worldMillis": 202298,
+            "caster": [
+              4.41187859,
+              9.511952
+            ],
+            "target": [
+              4.135581,
+              11.0128231
+            ],
+            "casterTravel": 0.0,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 1,
+            "release": 0,
+            "caster": [
+              4.41187858581543,
+              9.51195240020752
+            ],
+            "target": [
+              4.485468864440918,
+              11.362711906433105
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": true
+          },
+          "casterPositionError": 4.0022939501568494e-07,
+          "targetPositionError": 0.49481682929161674
+        },
+        {
+          "fromRelease": -4,
+          "original": {
+            "tick": 6045,
+            "fromCastFlag": 1,
+            "fromRelease": -4,
+            "worldMillis": 202332,
+            "caster": [
+              4.41187859,
+              9.511952
+            ],
+            "target": [
+              4.21326971,
+              11.0905123
+            ],
+            "casterTravel": 0.0,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 2,
+            "release": 0,
+            "caster": [
+              4.41187858581543,
+              9.51195240020752
+            ],
+            "target": [
+              4.485468864440918,
+              11.362711906433105
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": true
+          },
+          "casterPositionError": 4.0022939501568494e-07,
+          "targetPositionError": 0.3849480554837084
+        },
+        {
+          "fromRelease": -3,
+          "original": {
+            "tick": 6046,
+            "fromCastFlag": 2,
+            "fromRelease": -3,
+            "worldMillis": 202365,
+            "caster": [
+              4.41187859,
+              9.511952
+            ],
+            "target": [
+              4.290579,
+              11.1678219
+            ],
+            "casterTravel": 0.0,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 3,
+            "release": 0,
+            "caster": [
+              4.41187858581543,
+              9.51195240020752
+            ],
+            "target": [
+              4.485468864440918,
+              11.362711906433105
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": true
+          },
+          "casterPositionError": 4.0022939501568494e-07,
+          "targetPositionError": 0.27561598986505714
+        },
+        {
+          "fromRelease": -2,
+          "original": {
+            "tick": 6047,
+            "fromCastFlag": 3,
+            "fromRelease": -2,
+            "worldMillis": 202399,
+            "caster": [
+              4.41187859,
+              9.511952
+            ],
+            "target": [
+              4.369672,
+              11.2469149
+            ],
+            "casterTravel": 0.0,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 4,
+            "release": 0,
+            "caster": [
+              4.41187858581543,
+              9.51195240020752
+            ],
+            "target": [
+              4.485468864440918,
+              11.362711906433105
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": true
+          },
+          "casterPositionError": 4.0022939501568494e-07,
+          "targetPositionError": 0.1637615965762946
+        },
+        {
+          "fromRelease": -1,
+          "original": {
+            "tick": 6048,
+            "fromCastFlag": 4,
+            "fromRelease": -1,
+            "worldMillis": 202433,
+            "caster": [
+              4.41187859,
+              9.511952
+            ],
+            "target": [
+              4.432156,
+              11.3093987
+            ],
+            "casterTravel": 0.0,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 5,
+            "release": 0,
+            "caster": [
+              4.41187858581543,
+              9.51195240020752
+            ],
+            "target": [
+              4.485468864440918,
+              11.362711906433105
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": true
+          },
+          "casterPositionError": 4.0022939501568494e-07,
+          "targetPositionError": 0.07539601776668783
+        },
+        {
+          "fromRelease": 0,
+          "original": {
+            "tick": 6049,
+            "fromCastFlag": 5,
+            "fromRelease": 0,
+            "worldMillis": 202467,
+            "caster": [
+              4.41187859,
+              9.511952
+            ],
+            "target": [
+              4.485469,
+              11.3627119
+            ],
+            "casterTravel": 0.0,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 6,
+            "release": 6,
+            "caster": [
+              4.41187858581543,
+              9.51195240020752
+            ],
+            "target": [
+              4.485468864440918,
+              11.362711906433105
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": true
+          },
+          "casterPositionError": 4.0022939501568494e-07,
+          "targetPositionError": 1.357116413511209e-07
+        },
+        {
+          "fromRelease": 1,
+          "original": {
+            "tick": 6050,
+            "fromCastFlag": 6,
+            "fromRelease": 1,
+            "worldMillis": 202501,
+            "caster": [
+              4.34968042,
+              10.1493092
+            ],
+            "target": [
+              4.203991,
+              11.6422176
+            ],
+            "casterTravel": 0.640384894218459,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 7,
+            "release": 6,
+            "caster": [
+              4.34884786605835,
+              10.14884090423584
+            ],
+            "target": [
+              4.485468864440918,
+              11.362711906433105
+            ],
+            "carried": false,
+            "damage": 0,
+            "stunned": false,
+            "casterCanCast": false,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.0009552209108305223,
+          "targetPositionError": 0.3966777292797399
+        },
+        {
+          "fromRelease": 2,
+          "original": {
+            "tick": 6051,
+            "fromCastFlag": 7,
+            "fromRelease": 2,
+            "worldMillis": 202535,
+            "caster": null,
+            "target": [
+              4.21782875,
+              12.0330868
+            ],
+            "casterTravel": null,
+            "targetHealthSample": "123.9"
+          },
+          "private": {
+            "tick": 8,
+            "release": 6,
+            "caster": [
+              4.304652214050293,
+              10.595410346984863
+            ],
+            "target": [
+              4.412720680236816,
+              12.097783088684082
+            ],
+            "carried": false,
+            "damage": 12,
+            "stunned": true,
+            "casterCanCast": true,
+            "targetCanCast": false
+          },
+          "casterPositionError": null,
+          "targetPositionError": 0.20534963900851236
+        },
+        {
+          "fromRelease": 3,
+          "original": {
+            "tick": 6052,
+            "fromCastFlag": 8,
+            "fromRelease": 3,
+            "worldMillis": 202569,
+            "caster": [
+              4.29019451,
+              10.7558937
+            ],
+            "target": [
+              4.2264986,
+              12.0359564
+            ],
+            "casterTravel": 1.2498791814908885,
+            "targetHealthSample": "123.9"
+          },
+          "private": {
+            "tick": 9,
+            "release": 6,
+            "caster": [
+              4.304652214050293,
+              10.595410346984863
+            ],
+            "target": [
+              4.412720680236816,
+              12.097783088684082
+            ],
+            "carried": false,
+            "damage": 12,
+            "stunned": true,
+            "casterCanCast": true,
+            "targetCanCast": false
+          },
+          "casterPositionError": 0.161133273414856,
+          "targetPositionError": 0.19621723319159715
+        },
+        {
+          "fromRelease": 4,
+          "original": {
+            "tick": 6053,
+            "fromCastFlag": 9,
+            "fromRelease": 4,
+            "worldMillis": 202603,
+            "caster": [
+              4.290705,
+              10.74553
+            ],
+            "target": [
+              4.22970963,
+              12.0370226
+            ],
+            "casterTravel": 1.239515115275924,
+            "targetHealthSample": "123.9"
+          },
+          "private": {
+            "tick": 10,
+            "release": 6,
+            "caster": [
+              4.304652214050293,
+              10.595410346984863
+            ],
+            "target": [
+              4.412720680236816,
+              12.097783088684082
+            ],
+            "carried": false,
+            "damage": 12,
+            "stunned": true,
+            "casterCanCast": true,
+            "targetCanCast": false
+          },
+          "casterPositionError": 0.1507661600000142,
+          "targetPositionError": 0.19283381833566135
+        },
+        {
+          "fromRelease": 5,
+          "original": {
+            "tick": 6054,
+            "fromCastFlag": 10,
+            "fromRelease": 5,
+            "worldMillis": 202637,
+            "caster": [
+              4.29092932,
+              10.7407846
+            ],
+            "target": [
+              4.23103476,
+              12.0374622
+            ],
+            "casterTravel": 1.2347705393052952,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 11,
+            "release": 6,
+            "caster": [
+              4.304652214050293,
+              10.595410346984863
+            ],
+            "target": [
+              4.412720680236816,
+              12.097783088684082
+            ],
+            "carried": false,
+            "damage": 12,
+            "stunned": true,
+            "casterCanCast": true,
+            "targetCanCast": false
+          },
+          "casterPositionError": 0.14602051657498144,
+          "targetPositionError": 0.19143767451558796
+        },
+        {
+          "fromRelease": 6,
+          "original": {
+            "tick": 6055,
+            "fromCastFlag": 11,
+            "fromRelease": 6,
+            "worldMillis": 202670,
+            "caster": [
+              4.290989,
+              10.739502
+            ],
+            "target": [
+              4.23166752,
+              12.0378447
+            ],
+            "casterTravel": 1.233488263207383,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 12,
+            "release": 6,
+            "caster": [
+              4.304652214050293,
+              10.595410346984863
+            ],
+            "target": [
+              4.412720680236816,
+              12.097783088684082
+            ],
+            "carried": false,
+            "damage": 12,
+            "stunned": true,
+            "casterCanCast": true,
+            "targetCanCast": false
+          },
+          "casterPositionError": 0.14473799738430354,
+          "targetPositionError": 0.19071669373650074
+        },
+        {
+          "fromRelease": 7,
+          "original": {
+            "tick": 6056,
+            "fromCastFlag": 12,
+            "fromRelease": 7,
+            "worldMillis": 202704,
+            "caster": [
+              4.291003,
+              10.739192
+            ],
+            "target": [
+              4.23165846,
+              12.038043
+            ],
+            "casterTravel": 1.233178383632248,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 13,
+            "release": 6,
+            "caster": [
+              4.304652214050293,
+              10.595410346984863
+            ],
+            "target": [
+              4.412720680236816,
+              12.097783088684082
+            ],
+            "carried": false,
+            "damage": 12,
+            "stunned": true,
+            "casterCanCast": true,
+            "targetCanCast": false
+          },
+          "casterPositionError": 0.14442806094369492,
+          "targetPositionError": 0.19066306877071737
+        },
+        {
+          "fromRelease": 8,
+          "original": {
+            "tick": 6057,
+            "fromCastFlag": 13,
+            "fromRelease": 8,
+            "worldMillis": 202738,
+            "caster": [
+              4.291003,
+              10.739192
+            ],
+            "target": [
+              4.23165846,
+              12.038043
+            ],
+            "casterTravel": 1.233178383632248,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 14,
+            "release": 6,
+            "caster": [
+              4.304652214050293,
+              10.595410346984863
+            ],
+            "target": [
+              4.412720680236816,
+              12.097783088684082
+            ],
+            "carried": false,
+            "damage": 12,
+            "stunned": true,
+            "casterCanCast": true,
+            "targetCanCast": false
+          },
+          "casterPositionError": 0.14442806094369492,
+          "targetPositionError": 0.19066306877071737
+        },
+        {
+          "fromRelease": 9,
+          "original": {
+            "tick": 6058,
+            "fromCastFlag": 14,
+            "fromRelease": 9,
+            "worldMillis": 202772,
+            "caster": [
+              4.291003,
+              10.739192
+            ],
+            "target": [
+              4.23165846,
+              12.038043
+            ],
+            "casterTravel": 1.233178383632248,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 15,
+            "release": 6,
+            "caster": [
+              4.304652214050293,
+              10.595410346984863
+            ],
+            "target": [
+              4.412720680236816,
+              12.097783088684082
+            ],
+            "carried": false,
+            "damage": 12,
+            "stunned": true,
+            "casterCanCast": true,
+            "targetCanCast": false
+          },
+          "casterPositionError": 0.14442806094369492,
+          "targetPositionError": 0.19066306877071737
+        },
+        {
+          "fromRelease": 10,
+          "original": {
+            "tick": 6059,
+            "fromCastFlag": 15,
+            "fromRelease": 10,
+            "worldMillis": 202806,
+            "caster": [
+              4.291003,
+              10.739192
+            ],
+            "target": [
+              4.23165846,
+              12.038043
+            ],
+            "casterTravel": 1.233178383632248,
+            "targetHealthSample": "126.9"
+          },
+          "private": {
+            "tick": 16,
+            "release": 6,
+            "caster": [
+              4.304652214050293,
+              10.595410346984863
+            ],
+            "target": [
+              4.412720680236816,
+              12.097783088684082
+            ],
+            "carried": false,
+            "damage": 12,
+            "stunned": true,
+            "casterCanCast": true,
+            "targetCanCast": false
+          },
+          "casterPositionError": 0.14442806094369492,
+          "targetPositionError": 0.19066306877071737
+        },
+        {
+          "fromRelease": 11,
+          "original": {
+            "tick": 6060,
+            "fromCastFlag": 16,
+            "fromRelease": 11,
+            "worldMillis": 202840,
+            "caster": [
+              4.291003,
+              10.739192
+            ],
+            "target": [
+              4.23165846,
+              12.038043
+            ],
+            "casterTravel": 1.233178383632248,
+            "targetHealthSample": "126.9"
+          },
+          "private": {
+            "tick": 17,
+            "release": 6,
+            "caster": [
+              4.304652214050293,
+              10.595410346984863
+            ],
+            "target": [
+              4.412720680236816,
+              12.097783088684082
+            ],
+            "carried": false,
+            "damage": 12,
+            "stunned": true,
+            "casterCanCast": true,
+            "targetCanCast": false
+          },
+          "casterPositionError": 0.14442806094369492,
+          "targetPositionError": 0.19066306877071737
+        },
+        {
+          "fromRelease": 12,
+          "original": {
+            "tick": 6061,
+            "fromCastFlag": 17,
+            "fromRelease": 12,
+            "worldMillis": 202874,
+            "caster": [
+              4.291003,
+              10.739192
+            ],
+            "target": [
+              4.23165846,
+              12.038043
+            ],
+            "casterTravel": 1.233178383632248,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 18,
+            "release": 6,
+            "caster": [
+              4.304652214050293,
+              10.595410346984863
+            ],
+            "target": [
+              4.412720680236816,
+              12.097783088684082
+            ],
+            "carried": false,
+            "damage": 12,
+            "stunned": true,
+            "casterCanCast": true,
+            "targetCanCast": false
+          },
+          "casterPositionError": 0.14442806094369492,
+          "targetPositionError": 0.19066306877071737
+        },
+        {
+          "fromRelease": 13,
+          "original": {
+            "tick": 6062,
+            "fromCastFlag": 18,
+            "fromRelease": 13,
+            "worldMillis": 202907,
+            "caster": [
+              4.291003,
+              10.739192
+            ],
+            "target": [
+              4.23165846,
+              12.038043
+            ],
+            "casterTravel": 1.233178383632248,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 19,
+            "release": 6,
+            "caster": [
+              4.304652214050293,
+              10.595410346984863
+            ],
+            "target": [
+              4.412720680236816,
+              12.097783088684082
+            ],
+            "carried": false,
+            "damage": 12,
+            "stunned": true,
+            "casterCanCast": true,
+            "targetCanCast": false
+          },
+          "casterPositionError": 0.14442806094369492,
+          "targetPositionError": 0.19066306877071737
+        },
+        {
+          "fromRelease": 14,
+          "original": {
+            "tick": 6063,
+            "fromCastFlag": 19,
+            "fromRelease": 14,
+            "worldMillis": 202941,
+            "caster": [
+              4.291003,
+              10.739192
+            ],
+            "target": [
+              4.23165846,
+              12.038043
+            ],
+            "casterTravel": 1.233178383632248,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 20,
+            "release": 6,
+            "caster": [
+              4.304652214050293,
+              10.595410346984863
+            ],
+            "target": [
+              4.412720680236816,
+              12.097783088684082
+            ],
+            "carried": false,
+            "damage": 12,
+            "stunned": true,
+            "casterCanCast": true,
+            "targetCanCast": false
+          },
+          "casterPositionError": 0.14442806094369492,
+          "targetPositionError": 0.19066306877071737
+        },
+        {
+          "fromRelease": 15,
+          "original": {
+            "tick": 6064,
+            "fromCastFlag": 20,
+            "fromRelease": 15,
+            "worldMillis": 202975,
+            "caster": [
+              4.291003,
+              10.739192
+            ],
+            "target": [
+              4.23165846,
+              12.038043
+            ],
+            "casterTravel": 1.233178383632248,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 21,
+            "release": 6,
+            "caster": [
+              4.304652214050293,
+              10.595410346984863
+            ],
+            "target": [
+              4.412720680236816,
+              12.097783088684082
+            ],
+            "carried": false,
+            "damage": 12,
+            "stunned": true,
+            "casterCanCast": true,
+            "targetCanCast": false
+          },
+          "casterPositionError": 0.14442806094369492,
+          "targetPositionError": 0.19066306877071737
+        },
+        {
+          "fromRelease": 16,
+          "original": {
+            "tick": 6065,
+            "fromCastFlag": 21,
+            "fromRelease": 16,
+            "worldMillis": 203009,
+            "caster": [
+              4.291003,
+              10.739192
+            ],
+            "target": [
+              4.23165846,
+              12.038043
+            ],
+            "casterTravel": 1.233178383632248,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 22,
+            "release": 6,
+            "caster": [
+              4.304652214050293,
+              10.595410346984863
+            ],
+            "target": [
+              4.412720680236816,
+              12.097783088684082
+            ],
+            "carried": false,
+            "damage": 12,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.14442806094369492,
+          "targetPositionError": 0.19066306877071737
+        },
+        {
+          "fromRelease": 17,
+          "original": {
+            "tick": 6066,
+            "fromCastFlag": 22,
+            "fromRelease": 17,
+            "worldMillis": 203043,
+            "caster": [
+              4.291003,
+              10.739192
+            ],
+            "target": [
+              4.23165846,
+              12.038043
+            ],
+            "casterTravel": 1.233178383632248,
+            "targetHealthSample": "119.3"
+          },
+          "private": {
+            "tick": 23,
+            "release": 6,
+            "caster": [
+              4.304652214050293,
+              10.595410346984863
+            ],
+            "target": [
+              4.412720680236816,
+              12.097783088684082
+            ],
+            "carried": false,
+            "damage": 12,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.14442806094369492,
+          "targetPositionError": 0.19066306877071737
+        },
+        {
+          "fromRelease": 18,
+          "original": {
+            "tick": 6067,
+            "fromCastFlag": 23,
+            "fromRelease": 18,
+            "worldMillis": 203077,
+            "caster": [
+              4.291222,
+              10.735673
+            ],
+            "target": [
+              4.211027,
+              12.0261335
+            ],
+            "casterTravel": 1.2296548696896323,
+            "targetHealthSample": "133.2"
+          },
+          "private": {
+            "tick": 24,
+            "release": 6,
+            "caster": [
+              4.304652214050293,
+              10.595410346984863
+            ],
+            "target": [
+              4.412720680236816,
+              12.097783088684082
+            ],
+            "carried": false,
+            "damage": 12,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.14090416062090355,
+          "targetPositionError": 0.2140420617684043
+        },
+        {
+          "fromRelease": 19,
+          "original": {
+            "tick": 6068,
+            "fromCastFlag": 24,
+            "fromRelease": 19,
+            "worldMillis": 203110,
+            "caster": [
+              4.292031,
+              10.724988
+            ],
+            "target": [
+              4.171583,
+              12.0101509
+            ],
+            "casterTravel": 1.2189420749669795,
+            "targetHealthSample": "133.2"
+          },
+          "private": {
+            "tick": 25,
+            "release": 6,
+            "caster": [
+              4.304652214050293,
+              10.595410346984863
+            ],
+            "target": [
+              4.412720680236816,
+              12.097783088684082
+            ],
+            "carried": false,
+            "damage": 12,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.13019087220314035,
+          "targetPositionError": 0.2565673036915573
+        },
+        {
+          "fromRelease": 20,
+          "original": {
+            "tick": 6069,
+            "fromCastFlag": 25,
+            "fromRelease": 20,
+            "worldMillis": 203144,
+            "caster": [
+              4.29293871,
+              10.7154264
+            ],
+            "target": [
+              4.16293859,
+              12.0056505
+            ],
+            "casterTravel": 1.209337556892108,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 26,
+            "release": 6,
+            "caster": [
+              4.304652214050293,
+              10.595410346984863
+            ],
+            "target": [
+              4.412720680236816,
+              12.097783088684082
+            ],
+            "carried": false,
+            "damage": 12,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.12058631414247795,
+          "targetPositionError": 0.26623205385659926
+        },
+        {
+          "fromRelease": 21,
+          "original": {
+            "tick": 6070,
+            "fromCastFlag": 26,
+            "fromRelease": 21,
+            "worldMillis": 203178,
+            "caster": [
+              4.35559225,
+              10.7401333
+            ],
+            "target": [
+              4.16021442,
+              12.0081091
+            ],
+            "casterTravel": 1.2294703972606595,
+            "targetHealthSample": "139.2"
+          },
+          "private": {
+            "tick": 27,
+            "release": 6,
+            "caster": [
+              4.304652214050293,
+              10.595410346984863
+            ],
+            "target": [
+              4.412720680236816,
+              12.097783088684082
+            ],
+            "carried": false,
+            "damage": 12,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.15342627021465047,
+          "targetPositionError": 0.26795677954717934
+        },
+        {
+          "fromRelease": 22,
+          "original": {
+            "tick": 6071,
+            "fromCastFlag": 27,
+            "fromRelease": 22,
+            "worldMillis": 203212,
+            "caster": [
+              4.44808054,
+              10.7666454
+            ],
+            "target": [
+              4.162946,
+              12.0148621
+            ],
+            "casterTravel": 1.2552155628366628,
+            "targetHealthSample": "139.2"
+          },
+          "private": {
+            "tick": 28,
+            "release": 6,
+            "caster": [
+              4.304652214050293,
+              10.595410346984863
+            ],
+            "target": [
+              4.412720680236816,
+              12.097783088684082
+            ],
+            "carried": false,
+            "damage": 12,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.22336769700615197,
+          "targetPositionError": 0.263179180885855
+        },
+        {
+          "fromRelease": 23,
+          "original": {
+            "tick": 6072,
+            "fromCastFlag": 28,
+            "fromRelease": 23,
+            "worldMillis": 203246,
+            "caster": [
+              4.50087357,
+              10.8138247
+            ],
+            "target": [
+              4.16841269,
+              12.0166759
+            ],
+            "casterTravel": 1.3049109676412745,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 29,
+            "release": 6,
+            "caster": [
+              4.304652214050293,
+              10.595410346984863
+            ],
+            "target": [
+              4.412720680236816,
+              12.097783088684082
+            ],
+            "carried": false,
+            "damage": 12,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.293611393058516,
+          "targetPositionError": 0.2574194440010072
+        },
+        {
+          "fromRelease": 24,
+          "original": {
+            "tick": 6073,
+            "fromCastFlag": 29,
+            "fromRelease": 24,
+            "worldMillis": 203280,
+            "caster": [
+              4.511911,
+              10.832736
+            ],
+            "target": [
+              4.174147,
+              12.0185795
+            ],
+            "casterTravel": 1.3245666678979988,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 30,
+            "release": 6,
+            "caster": [
+              4.304652214050293,
+              10.595410346984863
+            ],
+            "target": [
+              4.412720680236816,
+              12.097783088684082
+            ],
+            "carried": false,
+            "damage": 12,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.31508676572082117,
+          "targetPositionError": 0.2513774241298853
+        },
+        {
+          "fromRelease": 25,
+          "original": {
+            "tick": 6074,
+            "fromCastFlag": 30,
+            "fromRelease": 25,
+            "worldMillis": 203313,
+            "caster": [
+              4.510254,
+              10.8249369
+            ],
+            "target": [
+              4.179293,
+              12.0202875
+            ],
+            "casterTravel": 1.3166651316567468,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 31,
+            "release": 6,
+            "caster": [
+              4.304652214050293,
+              10.595410346984863
+            ],
+            "target": [
+              4.412720680236816,
+              12.097783088684082
+            ],
+            "carried": false,
+            "damage": 12,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.3081469339855904,
+          "targetPositionError": 0.24595537840477005
+        },
+        {
+          "fromRelease": 26,
+          "original": {
+            "tick": 6075,
+            "fromCastFlag": 31,
+            "fromRelease": 26,
+            "worldMillis": 203347,
+            "caster": [
+              4.52246475,
+              10.8353472
+            ],
+            "target": [
+              4.18489027,
+              12.0221443
+            ],
+            "casterTravel": 1.3280075881434494,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 32,
+            "release": 6,
+            "caster": [
+              4.304652214050293,
+              10.595410346984863
+            ],
+            "target": [
+              4.412720680236816,
+              12.097783088684082
+            ],
+            "carried": false,
+            "damage": 12,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.3240555419239879,
+          "targetPositionError": 0.2400581641650019
+        },
+        {
+          "fromRelease": 27,
+          "original": {
+            "tick": 6076,
+            "fromCastFlag": 32,
+            "fromRelease": 27,
+            "worldMillis": 203381,
+            "caster": [
+              4.54842,
+              10.8617878
+            ],
+            "target": [
+              4.19055,
+              12.0240231
+            ],
+            "casterTravel": 1.3567240852901619,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 33,
+            "release": 6,
+            "caster": [
+              4.304652214050293,
+              10.595410346984863
+            ],
+            "target": [
+              4.412720680236816,
+              12.097783088684082
+            ],
+            "carried": false,
+            "damage": 12,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.3610812663953278,
+          "targetPositionError": 0.23409473955551738
+        },
+        {
+          "fromRelease": 28,
+          "original": {
+            "tick": 6077,
+            "fromCastFlag": 33,
+            "fromRelease": 28,
+            "worldMillis": 203415,
+            "caster": null,
+            "target": [
+              3.72492337,
+              11.8694973
+            ],
+            "casterTravel": null,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 34,
+            "release": 6,
+            "caster": [
+              4.304652214050293,
+              10.595410346984863
+            ],
+            "target": [
+              4.412720680236816,
+              12.097783088684082
+            ],
+            "carried": false,
+            "damage": 12,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": true
+          },
+          "casterPositionError": null,
+          "targetPositionError": 0.7246927219753987
+        },
+        {
+          "fromRelease": 29,
+          "original": {
+            "tick": 6078,
+            "fromCastFlag": 34,
+            "fromRelease": 29,
+            "worldMillis": 203449,
+            "caster": [
+              4.64548,
+              10.9904718
+            ],
+            "target": [
+              3.30521679,
+              11.73015
+            ],
+            "casterTravel": 1.4968601864389424,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 35,
+            "release": 6,
+            "caster": [
+              4.304652214050293,
+              10.595410346984863
+            ],
+            "target": [
+              4.412720680236816,
+              12.097783088684082
+            ],
+            "carried": false,
+            "damage": 12,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.5217634821773275,
+          "targetPositionError": 1.1669271420209064
+        },
+        {
+          "fromRelease": 30,
+          "original": {
+            "tick": 6079,
+            "fromCastFlag": 35,
+            "fromRelease": 30,
+            "worldMillis": 203483,
+            "caster": [
+              4.713984,
+              11.0589752
+            ],
+            "target": [
+              2.92910862,
+              11.6053066
+            ],
+            "casterTravel": 1.5762450507739931,
+            "targetHealthSample": null
+          },
+          "private": {
+            "tick": 36,
+            "release": 6,
+            "caster": [
+              4.304652214050293,
+              10.595410346984863
+            ],
+            "target": [
+              4.412720680236816,
+              12.097783088684082
+            ],
+            "carried": false,
+            "damage": 12,
+            "stunned": false,
+            "casterCanCast": true,
+            "targetCanCast": true
+          },
+          "casterPositionError": 0.6184212835436074,
+          "targetPositionError": 1.5632139447902622
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "version": 410,
+  "run": "4-mixed-f8443223",
+  "clients": 4,
+  "owner": {
+    "client": "client-3",
+    "charges": [
+      3,
+      2,
+      1,
+      2,
+      3
+    ],
+    "observedTicks": [
+      335,
+      830,
+      905,
+      1010,
+      1190
+    ],
+    "deadlines": [
+      0.0,
+      33.3,
+      39.3,
+      0.0
+    ]
+  },
+  "throws": [
+    {
+      "release": 819,
+      "landing": 828,
+      "recipient": 1606711539,
+      "statusEnd": 947,
+      "travelSeconds": 0.28
+    },
+    {
+      "release": 903,
+      "landing": 906,
+      "recipient": 467463015,
+      "statusEnd": 1025,
+      "travelSeconds": 0.0
+    }
+  ],
+  "thunderclaps": [
+    {
+      "release": 842,
+      "impact": 854,
+      "targets": [
+        [
+          214,
+          1
+        ]
+      ],
+      "damage": [
+        11.2
+      ]
+    },
+    {
+      "release": 945,
+      "impact": 957,
+      "targets": [
+        [
+          210,
+          1
+        ],
+        [
+          214,
+          1
+        ]
+      ],
+      "damage": [
+        18.4,
+        18.4
+      ]
+    }
+  ],
+  "hostSha256": "c1f7093e4041c5bab01f243af90b8b8e10c52d211d1d125346278f88b3a8fb24"
+}

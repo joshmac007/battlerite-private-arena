@@ -1,0 +1,67 @@
+{
+  "release": 859,
+  "opens": 862,
+  "closes": 982,
+  "trips": [
+    {
+      "target": [
+        214,
+        1
+      ],
+      "entry": 863,
+      "exit": 903,
+      "shieldEnd": 947,
+      "start": [
+        -0.04444909,
+        0.019848533
+      ],
+      "landing": [
+        1.99407,
+        0.00108570978
+      ]
+    },
+    {
+      "target": [
+        210,
+        1
+      ],
+      "entry": 918,
+      "exit": 959,
+      "shieldEnd": 1050,
+      "start": [
+        -0.04444909,
+        0.019848533
+      ],
+      "landing": [
+        -0.00171805918,
+        3.99917221
+      ]
+    }
+  ],
+  "hits": [
+    {
+      "tick": 928,
+      "before": 210.0,
+      "after": 210.0,
+      "shieldBefore": 12.0,
+      "shieldAfter": 2.0
+    },
+    {
+      "tick": 946,
+      "before": 210.0,
+      "after": 202.0,
+      "shieldBefore": 2.0,
+      "shieldAfter": 0.0
+    }
+  ],
+  "gameplayVersion": 410,
+  "clients": [
+    "client-1",
+    "client-2",
+    "client-3",
+    "client-4"
+  ],
+  "run": "4-mixed-a02475a8",
+  "hostSha256": "d115d23c0f7dafe243c25a2d8ae5e93fa5eca259490393753287ae5139a16479",
+  "ownerCooldown": 12
+}

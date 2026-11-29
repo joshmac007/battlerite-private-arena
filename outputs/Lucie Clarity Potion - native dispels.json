@@ -1,0 +1,66 @@
+{
+  "run": "4-mixed-a490930e",
+  "hostSha256": "bcb5d972ddde277b0992a18d490b7356cbdee63cb8bd6fcb0f9ddf3f39d21267",
+  "roster": "Lucie+Potency,Ashka+MoltenCore,Freya,Thorn",
+  "clients": [
+    {
+      "client": "client-1",
+      "recording": "261129-135114.clientreplay",
+      "decodedSnapshots": 1196
+    },
+    {
+      "client": "client-2",
+      "recording": "261129-135114.clientreplay",
+      "decodedSnapshots": 1196
+    },
+    {
+      "client": "client-3",
+      "recording": "261129-135116.clientreplay",
+      "decodedSnapshots": 1196
+    },
+    {
+      "client": "client-4",
+      "recording": "261129-135117.clientreplay",
+      "decodedSnapshots": 1196
+    }
+  ],
+  "ownerCooldownEnds": [
+    37.7,
+    47.1
+  ],
+  "events": [
+    {
+      "release": 890,
+      "impact": 907,
+      "target": [
+        210,
+        1
+      ],
+      "type": 1749434834,
+      "dispelMode": 2,
+      "serverCastSeconds": 29.67,
+      "healthDelta": -10.0,
+      "landedAt": [
+        4.49945068,
+        1.96910572
+      ],
+      "announcedEndpoint": [
+        4.5,
+        1.97
+      ]
+    },
+    {
+      "release": 1174,
+      "impact": 1191,
+      "target": [
+        212,
+        1
+      ],
+      "type": 322727625,
+      "dispelMode": 1,
+      "serverCastSeconds": 39.13,
+      "healthDelta": 10.0
+    }
+  ],
+  "nextFireball": 944
+}

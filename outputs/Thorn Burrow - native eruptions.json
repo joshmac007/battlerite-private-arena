@@ -1,0 +1,185 @@
+{
+  "base": {
+    "run": "4-mixed-69ef4e35",
+    "hostSha256": "f7f1b0d310ba24603c9f3d46fe0834879cd9f1315c9c84944d79f316948868e3",
+    "clients": [
+      {
+        "client": "client-1",
+        "recording": "261129-163519.clientreplay",
+        "decodedSnapshots": 1099
+      },
+      {
+        "client": "client-2",
+        "recording": "261129-163522.clientreplay",
+        "decodedSnapshots": 1099
+      },
+      {
+        "client": "client-3",
+        "recording": "261129-163526.clientreplay",
+        "decodedSnapshots": 1099
+      },
+      {
+        "client": "client-4",
+        "recording": "261129-163528.clientreplay",
+        "decodedSnapshots": 1099
+      }
+    ],
+    "cases": [
+      {
+        "start": 839,
+        "end": 892,
+        "recast": null,
+        "travel": 5.234,
+        "targets": [
+          210,
+          214
+        ],
+        "damageEach": 14,
+        "losses": [
+          {
+            "target": 210,
+            "health": 14.0,
+            "shield": 0.0
+          },
+          {
+            "target": 214,
+            "health": 14.0,
+            "shield": 0.0
+          }
+        ],
+        "energyGained": 12
+      },
+      {
+        "start": 1097,
+        "end": 1135,
+        "recast": 1121,
+        "travel": 5.644,
+        "targets": [
+          210,
+          214
+        ],
+        "damageEach": 14,
+        "losses": [
+          {
+            "target": 210,
+            "health": 14.0,
+            "shield": 0.0
+          },
+          {
+            "target": 214,
+            "health": 14.0,
+            "shield": 0.0
+          }
+        ],
+        "energyGained": 12
+      }
+    ]
+  },
+  "lurker": {
+    "run": "4-mixed-43909e91",
+    "hostSha256": "ffc9acd4b267517b2affc7e02dca8f89dadbca3df20b62d946fbfcf5580c6707",
+    "clients": [
+      {
+        "client": "client-1",
+        "recording": "261129-165549.clientreplay",
+        "decodedSnapshots": 1368
+      },
+      {
+        "client": "client-2",
+        "recording": "261129-165551.clientreplay",
+        "decodedSnapshots": 1368
+      },
+      {
+        "client": "client-3",
+        "recording": "261129-165552.clientreplay",
+        "decodedSnapshots": 1368
+      },
+      {
+        "client": "client-4",
+        "recording": "261129-165553.clientreplay",
+        "decodedSnapshots": 1368
+      }
+    ],
+    "cases": [
+      {
+        "start": 838,
+        "end": 906,
+        "recast": null,
+        "travel": 4.627,
+        "targets": [
+          210,
+          214
+        ],
+        "damageEach": 14,
+        "losses": [
+          {
+            "target": 210,
+            "health": 14.0,
+            "shield": 0.0
+          },
+          {
+            "target": 214,
+            "health": 14.0,
+            "shield": 0.0
+          }
+        ],
+        "energyGained": 12
+      },
+      {
+        "start": 1096,
+        "end": 1136,
+        "recast": 1122,
+        "travel": 4.824,
+        "targets": [
+          210,
+          214
+        ],
+        "damageEach": 14,
+        "losses": [
+          {
+            "target": 210,
+            "health": 14.0,
+            "shield": 0.0
+          },
+          {
+            "target": 214,
+            "health": 14.0,
+            "shield": 0.0
+          }
+        ],
+        "energyGained": 12
+      },
+      {
+        "start": 1360,
+        "end": 1428,
+        "recast": null,
+        "travel": 1.336,
+        "targets": [
+          210,
+          214
+        ],
+        "damageEach": 14,
+        "losses": [
+          {
+            "target": 210,
+            "health": 14.0,
+            "shield": 0.0
+          },
+          {
+            "target": 214,
+            "health": 0.0,
+            "shield": 14.0
+          }
+        ],
+        "energyGained": 12,
+        "snareApplied": 1341,
+        "snareRemoved": 1360,
+        "staticRemoved": 1431,
+        "dispelLevel": 4,
+        "dispelMode": 0,
+        "slowSpeedSamples": 19,
+        "maxSlowSpeedError": 0.0118
+      }
+    ]
+  }
+}

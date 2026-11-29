@@ -1,0 +1,756 @@
+{
+  "scope": "First observed casting flag aligned to private M2. The private solver receives the latest observed caster and target poses each tick and the recorded headings at each launch. For a center orb with no transmitted position yet, the sole Rune spawner in the installed map supplies its starting point from the object spawn tick. Original removals end its availability after the removal tick. Travel is tested against those targets in open space. Original health changes can include other sources. Knockback motion, input latency, and arena geometry are outside this comparison.",
+  "cases": [
+    {
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "version": 410,
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "ability": 1359088453,
+      "mapSpawnerStarts": [],
+      "targetTypes": [
+        1606711539
+      ],
+      "originalFirstObservedCast": 7712,
+      "originalChannel": 7739,
+      "privateChannelOnOriginalTimeline": 7739,
+      "originalChannelEnd": 7783,
+      "privateChannelEndOnOriginalTimeline": 7783,
+      "bolts": [
+        {
+          "originalLaunch": 7740,
+          "privateLaunchOnOriginalTimeline": 7740,
+          "launchPositionError": 0.009412915245601035,
+          "originalImpact": 7741,
+          "privateImpactOnOriginalTimeline": 7741,
+          "originalTarget": [
+            59,
+            2
+          ],
+          "privateTarget": [
+            59,
+            2
+          ],
+          "sameGeometryWithRecordedClock": {
+            "impact": 7741,
+            "target": [
+              59,
+              2
+            ]
+          },
+          "firstReportedTargetPoseTick": 6364,
+          "startingPoseSource": "replay",
+          "originalHealth": null,
+          "privateDamage": 16
+        },
+        {
+          "originalLaunch": 7753,
+          "privateLaunchOnOriginalTimeline": 7753,
+          "launchPositionError": 0.012824847703786548,
+          "originalImpact": 7754,
+          "privateImpactOnOriginalTimeline": 7754,
+          "originalTarget": [
+            59,
+            2
+          ],
+          "privateTarget": [
+            59,
+            2
+          ],
+          "sameGeometryWithRecordedClock": {
+            "impact": 7754,
+            "target": [
+              59,
+              2
+            ]
+          },
+          "firstReportedTargetPoseTick": 6364,
+          "startingPoseSource": "replay",
+          "originalHealth": null,
+          "privateDamage": 16
+        },
+        {
+          "originalLaunch": 7768,
+          "privateLaunchOnOriginalTimeline": 7768,
+          "launchPositionError": 0.001837184633867423,
+          "originalImpact": 7770,
+          "privateImpactOnOriginalTimeline": 7770,
+          "originalTarget": [
+            59,
+            2
+          ],
+          "privateTarget": [
+            59,
+            2
+          ],
+          "sameGeometryWithRecordedClock": {
+            "impact": 7770,
+            "target": [
+              59,
+              2
+            ]
+          },
+          "firstReportedTargetPoseTick": 6364,
+          "startingPoseSource": "replay",
+          "originalHealth": null,
+          "privateDamage": 16
+        },
+        {
+          "originalLaunch": 7783,
+          "privateLaunchOnOriginalTimeline": 7783,
+          "launchPositionError": 0.0017088107451763415,
+          "originalImpact": 7785,
+          "privateImpactOnOriginalTimeline": 7785,
+          "originalTarget": [
+            59,
+            2
+          ],
+          "privateTarget": [
+            59,
+            2
+          ],
+          "sameGeometryWithRecordedClock": {
+            "impact": 7785,
+            "target": [
+              59,
+              2
+            ]
+          },
+          "firstReportedTargetPoseTick": 6364,
+          "startingPoseSource": "replay",
+          "originalHealth": {
+            "priorObservationTick": 6366,
+            "priorHealth": 240.0,
+            "health": 236.3,
+            "lossSincePriorObservation": 3.6999999999999886
+          },
+          "privateDamage": 16
+        }
+      ]
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "version": 410,
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "ability": 1359088453,
+      "mapSpawnerStarts": [],
+      "targetTypes": [
+        402645651
+      ],
+      "originalFirstObservedCast": 10171,
+      "originalChannel": 10198,
+      "privateChannelOnOriginalTimeline": 10198,
+      "originalChannelEnd": 10242,
+      "privateChannelEndOnOriginalTimeline": 10242,
+      "bolts": [
+        {
+          "originalLaunch": 10199,
+          "privateLaunchOnOriginalTimeline": 10199,
+          "launchPositionError": 0.009344423714343216,
+          "originalImpact": 10205,
+          "privateImpactOnOriginalTimeline": 10205,
+          "originalTarget": [
+            641,
+            2
+          ],
+          "privateTarget": [
+            641,
+            2
+          ],
+          "sameGeometryWithRecordedClock": {
+            "impact": 10205,
+            "target": [
+              641,
+              2
+            ]
+          },
+          "firstReportedTargetPoseTick": 9990,
+          "startingPoseSource": "replay",
+          "originalHealth": {
+            "priorObservationTick": 9990,
+            "priorHealth": 60.0,
+            "health": 44.0,
+            "lossSincePriorObservation": 16.0
+          },
+          "privateDamage": 16
+        },
+        {
+          "originalLaunch": 10212,
+          "privateLaunchOnOriginalTimeline": 10212,
+          "launchPositionError": 0.007303868640409927,
+          "originalImpact": 10218,
+          "privateImpactOnOriginalTimeline": 10218,
+          "originalTarget": [
+            641,
+            2
+          ],
+          "privateTarget": [
+            641,
+            2
+          ],
+          "sameGeometryWithRecordedClock": {
+            "impact": 10218,
+            "target": [
+              641,
+              2
+            ]
+          },
+          "firstReportedTargetPoseTick": 9990,
+          "startingPoseSource": "replay",
+          "originalHealth": {
+            "priorObservationTick": 10207,
+            "priorHealth": 40.0,
+            "health": 24.0,
+            "lossSincePriorObservation": 16.0
+          },
+          "privateDamage": 16
+        },
+        {
+          "originalLaunch": 10227,
+          "privateLaunchOnOriginalTimeline": 10227,
+          "launchPositionError": 0.007303868640409927,
+          "originalImpact": 10233,
+          "privateImpactOnOriginalTimeline": 10233,
+          "originalTarget": [
+            641,
+            2
+          ],
+          "privateTarget": [
+            641,
+            2
+          ],
+          "sameGeometryWithRecordedClock": {
+            "impact": 10233,
+            "target": [
+              641,
+              2
+            ]
+          },
+          "firstReportedTargetPoseTick": 9990,
+          "startingPoseSource": "replay",
+          "originalHealth": {
+            "priorObservationTick": 10220,
+            "priorHealth": 22.0,
+            "health": 6.0,
+            "lossSincePriorObservation": 16.0
+          },
+          "privateDamage": 16
+        },
+        {
+          "originalLaunch": 10242,
+          "privateLaunchOnOriginalTimeline": 10242,
+          "launchPositionError": 0.010198971353291675,
+          "originalImpact": 10249,
+          "privateImpactOnOriginalTimeline": 10249,
+          "originalTarget": [
+            641,
+            2
+          ],
+          "privateTarget": [
+            641,
+            2
+          ],
+          "sameGeometryWithRecordedClock": {
+            "impact": 10249,
+            "target": [
+              641,
+              2
+            ]
+          },
+          "firstReportedTargetPoseTick": 9990,
+          "startingPoseSource": "replay",
+          "originalHealth": {
+            "priorObservationTick": 10235,
+            "priorHealth": 4.0,
+            "health": -12.0,
+            "lossSincePriorObservation": 16.0
+          },
+          "privateDamage": 16
+        }
+      ]
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "version": 410,
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "ability": 1359088453,
+      "mapSpawnerStarts": [],
+      "targetTypes": [
+        1455985392
+      ],
+      "originalFirstObservedCast": 9332,
+      "originalChannel": 9359,
+      "privateChannelOnOriginalTimeline": 9359,
+      "originalChannelEnd": 9403,
+      "privateChannelEndOnOriginalTimeline": 9403,
+      "bolts": [
+        {
+          "originalLaunch": 9360,
+          "privateLaunchOnOriginalTimeline": 9360,
+          "launchPositionError": 0.001863410142235967,
+          "originalImpact": 9366,
+          "privateImpactOnOriginalTimeline": 9366,
+          "originalTarget": [
+            219,
+            2
+          ],
+          "privateTarget": [
+            219,
+            2
+          ],
+          "sameGeometryWithRecordedClock": {
+            "impact": 9366,
+            "target": [
+              219,
+              2
+            ]
+          },
+          "firstReportedTargetPoseTick": 6818,
+          "startingPoseSource": "replay",
+          "originalHealth": {
+            "priorObservationTick": 9348,
+            "priorHealth": 89.8,
+            "health": 73.8,
+            "lossSincePriorObservation": 16.0
+          },
+          "privateDamage": 16
+        },
+        {
+          "originalLaunch": 9373,
+          "privateLaunchOnOriginalTimeline": 9373,
+          "launchPositionError": 0.001863410142235967,
+          "originalImpact": 9381,
+          "privateImpactOnOriginalTimeline": 9381,
+          "originalTarget": [
+            219,
+            2
+          ],
+          "privateTarget": [
+            219,
+            2
+          ],
+          "sameGeometryWithRecordedClock": {
+            "impact": 9381,
+            "target": [
+              219,
+              2
+            ]
+          },
+          "firstReportedTargetPoseTick": 6818,
+          "startingPoseSource": "replay",
+          "originalHealth": {
+            "priorObservationTick": 9374,
+            "priorHealth": 85.9,
+            "health": 69.9,
+            "lossSincePriorObservation": 16.0
+          },
+          "privateDamage": 16
+        },
+        {
+          "originalLaunch": 9388,
+          "privateLaunchOnOriginalTimeline": 9388,
+          "launchPositionError": 0.009199970435726488,
+          "originalImpact": 9397,
+          "privateImpactOnOriginalTimeline": 9397,
+          "originalTarget": [
+            219,
+            2
+          ],
+          "privateTarget": [
+            219,
+            2
+          ],
+          "sameGeometryWithRecordedClock": {
+            "impact": 9397,
+            "target": [
+              219,
+              2
+            ]
+          },
+          "firstReportedTargetPoseTick": 6818,
+          "startingPoseSource": "replay",
+          "originalHealth": {
+            "priorObservationTick": 9383,
+            "priorHealth": 67.9,
+            "health": 51.9,
+            "lossSincePriorObservation": 16.000000000000007
+          },
+          "privateDamage": 16
+        },
+        {
+          "originalLaunch": 9403,
+          "privateLaunchOnOriginalTimeline": 9403,
+          "launchPositionError": 0.004524730299341619,
+          "originalImpact": 9413,
+          "privateImpactOnOriginalTimeline": 9414,
+          "originalTarget": [
+            219,
+            2
+          ],
+          "privateTarget": [
+            219,
+            2
+          ],
+          "sameGeometryWithRecordedClock": {
+            "impact": 9413,
+            "target": [
+              219,
+              2
+            ]
+          },
+          "firstReportedTargetPoseTick": 6818,
+          "startingPoseSource": "replay",
+          "originalHealth": {
+            "priorObservationTick": 9399,
+            "priorHealth": 49.9,
+            "health": 33.9,
+            "lossSincePriorObservation": 16.0
+          },
+          "privateDamage": 16
+        }
+      ]
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "version": 410,
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "ability": 1359088453,
+      "mapSpawnerStarts": [
+        {
+          "tick": 20755,
+          "mapObject": {
+            "objectIndex": 65,
+            "group": "Rune",
+            "position": [
+              0,
+              0
+            ],
+            "type": "1033884664"
+          },
+          "actor": [
+            853,
+            4
+          ]
+        }
+      ],
+      "targetTypes": [
+        1626604741,
+        1455985392
+      ],
+      "originalFirstObservedCast": 20731,
+      "originalChannel": 20758,
+      "privateChannelOnOriginalTimeline": 20758,
+      "originalChannelEnd": 20802,
+      "privateChannelEndOnOriginalTimeline": 20802,
+      "bolts": [
+        {
+          "originalLaunch": 20759,
+          "privateLaunchOnOriginalTimeline": 20759,
+          "launchPositionError": 0.0060985119847503134,
+          "originalImpact": 20763,
+          "privateImpactOnOriginalTimeline": 20763,
+          "originalTarget": [
+            853,
+            4
+          ],
+          "privateTarget": [
+            853,
+            4
+          ],
+          "sameGeometryWithRecordedClock": {
+            "impact": 20763,
+            "target": [
+              853,
+              4
+            ]
+          },
+          "firstReportedTargetPoseTick": 20764,
+          "startingPoseSource": "map spawner",
+          "originalHealth": {
+            "priorObservationTick": 20756,
+            "priorHealth": 38.0,
+            "health": 22.0,
+            "lossSincePriorObservation": 16.0
+          },
+          "privateDamage": 16
+        },
+        {
+          "originalLaunch": 20772,
+          "privateLaunchOnOriginalTimeline": 20772,
+          "launchPositionError": 0.007853053255794946,
+          "originalImpact": 20777,
+          "privateImpactOnOriginalTimeline": 20777,
+          "originalTarget": [
+            853,
+            4
+          ],
+          "privateTarget": [
+            853,
+            4
+          ],
+          "sameGeometryWithRecordedClock": {
+            "impact": 20777,
+            "target": [
+              853,
+              4
+            ]
+          },
+          "firstReportedTargetPoseTick": 20764,
+          "startingPoseSource": "replay",
+          "originalHealth": {
+            "priorObservationTick": 20769,
+            "priorHealth": 20.0,
+            "health": 4.0,
+            "lossSincePriorObservation": 16.0
+          },
+          "privateDamage": 16
+        },
+        {
+          "originalLaunch": 20787,
+          "privateLaunchOnOriginalTimeline": 20787,
+          "launchPositionError": 0.011911464913572443,
+          "originalImpact": 20793,
+          "privateImpactOnOriginalTimeline": 20793,
+          "originalTarget": [
+            853,
+            4
+          ],
+          "privateTarget": [
+            853,
+            4
+          ],
+          "sameGeometryWithRecordedClock": {
+            "impact": 20793,
+            "target": [
+              853,
+              4
+            ]
+          },
+          "firstReportedTargetPoseTick": 20764,
+          "startingPoseSource": "replay",
+          "originalHealth": {
+            "priorObservationTick": 20779,
+            "priorHealth": 4.0,
+            "health": -12.0,
+            "lossSincePriorObservation": 16.0
+          },
+          "privateDamage": 16
+        },
+        {
+          "originalLaunch": 20802,
+          "privateLaunchOnOriginalTimeline": 20802,
+          "launchPositionError": 0.013738367100482358,
+          "originalImpact": 20810,
+          "privateImpactOnOriginalTimeline": 20811,
+          "originalTarget": [
+            651,
+            4
+          ],
+          "privateTarget": [
+            651,
+            4
+          ],
+          "sameGeometryWithRecordedClock": {
+            "impact": 20810,
+            "target": [
+              651,
+              4
+            ]
+          },
+          "firstReportedTargetPoseTick": 19339,
+          "startingPoseSource": "replay",
+          "originalHealth": null,
+          "privateDamage": 16
+        }
+      ]
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "version": 410,
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "ability": 1359088453,
+      "mapSpawnerStarts": [
+        {
+          "tick": 21384,
+          "mapObject": {
+            "objectIndex": 65,
+            "group": "Rune",
+            "position": [
+              0,
+              0
+            ],
+            "type": "1033884664"
+          },
+          "actor": [
+            127,
+            5
+          ]
+        }
+      ],
+      "targetTypes": [
+        1626604741
+      ],
+      "originalFirstObservedCast": 21353,
+      "originalChannel": 21380,
+      "privateChannelOnOriginalTimeline": 21380,
+      "originalChannelEnd": 21424,
+      "privateChannelEndOnOriginalTimeline": 21424,
+      "bolts": [
+        {
+          "originalLaunch": 21381,
+          "privateLaunchOnOriginalTimeline": 21381,
+          "launchPositionError": 0.0032892377032616455,
+          "originalImpact": 21387,
+          "privateImpactOnOriginalTimeline": 21388,
+          "originalTarget": [
+            127,
+            5
+          ],
+          "privateTarget": [
+            127,
+            5
+          ],
+          "sameGeometryWithRecordedClock": {
+            "impact": 21387,
+            "target": [
+              127,
+              5
+            ]
+          },
+          "firstReportedTargetPoseTick": 21388,
+          "startingPoseSource": null,
+          "originalHealth": null,
+          "privateDamage": 16
+        },
+        {
+          "originalLaunch": 21394,
+          "privateLaunchOnOriginalTimeline": 21394,
+          "launchPositionError": 0.0032892377032616455,
+          "originalImpact": 21402,
+          "privateImpactOnOriginalTimeline": 21402,
+          "originalTarget": [
+            127,
+            5
+          ],
+          "privateTarget": [
+            127,
+            5
+          ],
+          "sameGeometryWithRecordedClock": {
+            "impact": 21402,
+            "target": [
+              127,
+              5
+            ]
+          },
+          "firstReportedTargetPoseTick": 21388,
+          "startingPoseSource": "replay",
+          "originalHealth": {
+            "priorObservationTick": 21389,
+            "priorHealth": 44.0,
+            "health": 28.0,
+            "lossSincePriorObservation": 16.0
+          },
+          "privateDamage": 16
+        },
+        {
+          "originalLaunch": 21409,
+          "privateLaunchOnOriginalTimeline": 21409,
+          "launchPositionError": 0.011636084975460583,
+          "originalImpact": 21418,
+          "privateImpactOnOriginalTimeline": 21418,
+          "originalTarget": [
+            127,
+            5
+          ],
+          "privateTarget": [
+            127,
+            5
+          ],
+          "sameGeometryWithRecordedClock": {
+            "impact": 21418,
+            "target": [
+              127,
+              5
+            ]
+          },
+          "firstReportedTargetPoseTick": 21388,
+          "startingPoseSource": "replay",
+          "originalHealth": {
+            "priorObservationTick": 21403,
+            "priorHealth": 28.0,
+            "health": 12.0,
+            "lossSincePriorObservation": 16.0
+          },
+          "privateDamage": 16
+        },
+        {
+          "originalLaunch": 21424,
+          "privateLaunchOnOriginalTimeline": 21424,
+          "launchPositionError": 0.011636084975460583,
+          "originalImpact": 21434,
+          "privateImpactOnOriginalTimeline": 21434,
+          "originalTarget": [
+            127,
+            5
+          ],
+          "privateTarget": [
+            127,
+            5
+          ],
+          "sameGeometryWithRecordedClock": {
+            "impact": 21434,
+            "target": [
+              127,
+              5
+            ]
+          },
+          "firstReportedTargetPoseTick": 21388,
+          "startingPoseSource": "replay",
+          "originalHealth": {
+            "priorObservationTick": 21420,
+            "priorHealth": 12.0,
+            "health": -4.0,
+            "lossSincePriorObservation": 16.0
+          },
+          "privateDamage": 16
+        }
+      ]
+    }
+  ],
+  "unmodeled": []
+}

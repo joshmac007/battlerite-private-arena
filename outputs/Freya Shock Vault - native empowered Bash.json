@@ -1,0 +1,176 @@
+{
+  "run": "4-mixed-3b5abc1d",
+  "hostSha256": "36328f6d51ada15f7ca02c058a9bf85d6733325b574aa52aae29e9750156cc58",
+  "clients": [
+    {
+      "client": "client-1",
+      "replay": "261129-154214.clientreplay",
+      "decodedSnapshots": 1196
+    },
+    {
+      "client": "client-2",
+      "replay": "261129-154216.clientreplay",
+      "decodedSnapshots": 1196
+    },
+    {
+      "client": "client-3",
+      "replay": "261129-154217.clientreplay",
+      "decodedSnapshots": 1196
+    },
+    {
+      "client": "client-4",
+      "replay": "261129-154218.clientreplay",
+      "decodedSnapshots": 1196
+    }
+  ],
+  "ownerSlot": 2,
+  "cooldown": 8,
+  "release": 947,
+  "landing": 962,
+  "destination": [
+    4.07,
+    -2.01
+  ],
+  "hasteInitial": 7.79,
+  "bash": 974,
+  "damage": 26.0,
+  "pushEnd": 980,
+  "energyCost": 25,
+  "shield": 12,
+  "statuses": [
+    {
+      "type": 39,
+      "target": 214,
+      "start": 974,
+      "end": 980
+    },
+    {
+      "type": 2046833332,
+      "target": 214,
+      "start": 974,
+      "end": 1034
+    },
+    {
+      "type": 1714635524,
+      "target": 214,
+      "start": 974,
+      "end": 1064
+    },
+    {
+      "type": 879400155,
+      "target": 212,
+      "start": 974,
+      "end": 1064
+    }
+  ],
+  "targetSpeeds": [
+    0.0,
+    0.06,
+    0.12,
+    0.19,
+    0.25,
+    0.31,
+    0.37,
+    0.44,
+    0.5,
+    0.56,
+    0.62,
+    0.69,
+    0.75,
+    0.81,
+    0.87,
+    0.94,
+    1.0,
+    1.06,
+    1.13,
+    1.19,
+    1.25,
+    1.31,
+    1.38,
+    1.44,
+    1.5,
+    1.56,
+    1.63,
+    1.69,
+    1.75,
+    1.81,
+    1.88,
+    1.94,
+    2.0,
+    2.06,
+    2.12,
+    2.19,
+    2.25,
+    2.31,
+    2.37,
+    2.44,
+    2.5,
+    2.56,
+    2.62,
+    2.69,
+    2.75,
+    2.81,
+    2.87,
+    2.94,
+    3.0,
+    3.06,
+    3.12,
+    3.19,
+    3.25,
+    3.31,
+    3.37,
+    3.44,
+    3.5,
+    3.56,
+    3.62,
+    3.69,
+    3.75
+  ],
+  "exInputTicks": [
+    835,
+    945
+  ],
+  "baseInputTicks": [
+    984
+  ],
+  "exSlot": 15,
+  "retailComparison": {
+    "recording": "261124-055058.clientreplay",
+    "version": 410,
+    "originalMap": "37bc7bd5353c26b4e93cb844b3c67c12",
+    "originalRelease": 12123,
+    "originalImpact": 12150,
+    "originalRites": [
+      63336457,
+      191073251,
+      507002134,
+      1259138549,
+      1552462404
+    ],
+    "comparedSpeedSamples": 60,
+    "maximumSpeedError": 0.012399999999999967,
+    "statusLifetimes": [
+      {
+        "type": 39,
+        "retailMillis": 203,
+        "privateMillis": 200
+      },
+      {
+        "type": 2046833332,
+        "retailMillis": 2003,
+        "privateMillis": 2000
+      },
+      {
+        "type": 1714635524,
+        "retailMillis": 3021,
+        "privateMillis": 3000
+      },
+      {
+        "type": 879400155,
+        "retailMillis": 3021,
+        "privateMillis": 3000
+      }
+    ],
+    "scope": "Freya against Ashka, aligned on empowered third Bash impact. Slow samples compared in elapsed milliseconds. Encounter setups and opponent starting health differ."
+  }
+}

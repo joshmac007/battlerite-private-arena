@@ -1,0 +1,114 @@
+{
+  "scope": "Stun attribution requires the original caster, ability and detonation tick. Health and energy are contemporaneous observations and may include other sources. Prior values retain their last transmitted tick.",
+  "cases": [
+    {
+      "recording": "261124-055058.clientreplay",
+      "version": 410,
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "matchType": "PRIVATE",
+      "rites": [],
+      "owner": [
+        38,
+        1
+      ],
+      "area": [
+        52,
+        1
+      ],
+      "firstObservedCast": 451,
+      "release": 460,
+      "firstObservedPostCastClear": 472,
+      "impactTick": 490,
+      "impactMillis": 16617,
+      "releaseMillis": 15600,
+      "launch": {
+        "Duration": "1",
+        "StartPosition": "{X:-19.25 Y:1.5}",
+        "TargetPosition": "{X:-21.19 Y:2.92}",
+        "Team": "1",
+        "ServerCreateTime": "15.6",
+        "Owner": "{ Id: 38 Gen: 1}",
+        "AbilityType": "4318"
+      },
+      "attributedStuns": [
+        {
+          "target": [
+            14,
+            1
+          ],
+          "entity": [
+            54,
+            1
+          ],
+          "start": 490,
+          "end": 497,
+          "durationField": "0.6"
+        }
+      ],
+      "sameTickHealthChanges": [
+        {
+          "actor": [
+            14,
+            1
+          ],
+          "type": 402645651,
+          "before": {
+            "tick": 474,
+            "value": "34"
+          },
+          "after": {
+            "tick": 490,
+            "value": "14"
+          }
+        }
+      ],
+      "lastEnergyBeforeImpact": null,
+      "lastEnergyAtImpact": {
+        "tick": 490,
+        "value": "5"
+      },
+      "unparsedSnapshots": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "version": 410,
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "matchType": "PRIVATE",
+      "rites": [],
+      "owner": [
+        38,
+        1
+      ],
+      "area": [
+        75,
+        1
+      ],
+      "firstObservedCast": 620,
+      "release": 629,
+      "firstObservedPostCastClear": 641,
+      "impactTick": 659,
+      "impactMillis": 22334,
+      "releaseMillis": 21315,
+      "launch": {
+        "Duration": "1",
+        "StartPosition": "{X:-19.25 Y:-0.18}",
+        "TargetPosition": "{X:-24.75 Y:-2.02}",
+        "Team": "1",
+        "ServerCreateTime": "21.31",
+        "Owner": "{ Id: 38 Gen: 1}",
+        "AbilityType": "4318"
+      },
+      "attributedStuns": [],
+      "sameTickHealthChanges": [],
+      "lastEnergyBeforeImpact": {
+        "tick": 658,
+        "value": "48"
+      },
+      "lastEnergyAtImpact": {
+        "tick": 659,
+        "value": "58"
+      },
+      "unparsedSnapshots": {}
+    }
+  ]
+}

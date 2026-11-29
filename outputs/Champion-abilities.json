@@ -1,0 +1,4103 @@
+[
+  {
+    "id": 613085868,
+    "internal_name": "FrostMage",
+    "english_name": "Alysia",
+    "path": "Characters\\Frost",
+    "slots": {
+      "Ability1": {
+        "id": 1529787171,
+        "internal_name": "SplinterAbility",
+        "english_name": "Frost Bolt",
+        "path": "Characters\\Frost\\Splinter",
+        "ability_values": {
+          "CastTime": "0.35",
+          "Cooldown": "0.3",
+          "GlobalCooldown": "0"
+        },
+        "cast_object": {
+          "id": 205791846,
+          "internal_name": "Splinter",
+          "english_name": null,
+          "path": "Characters\\Frost\\Splinter",
+          "values": {
+            "Damage": "15",
+            "Range": "7.8",
+            "Speed": "18"
+          }
+        }
+      },
+      "Ability2": {
+        "id": 1497250588,
+        "internal_name": "IceLanceAbility",
+        "english_name": "Ice Lance",
+        "path": "Characters\\Frost\\IceLance",
+        "ability_values": {
+          "CastTime": "0.7",
+          "Cooldown": "4",
+          "GlobalCooldown": "0"
+        },
+        "cast_object": {
+          "id": 1093610073,
+          "internal_name": "IceLance",
+          "english_name": null,
+          "path": "Characters\\Frost\\IceLance",
+          "values": {
+            "Damage": "22",
+            "Range": "9.5",
+            "Speed": "26"
+          }
+        }
+      },
+      "Ability3": {
+        "id": 2022133500,
+        "internal_name": "SnowboardAbility",
+        "english_name": "Arctic Wind",
+        "path": "Characters\\Frost\\Snowboard",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "7"
+        },
+        "cast_object": {
+          "id": 1158667068,
+          "internal_name": "Snowboard",
+          "english_name": null,
+          "path": "Characters\\Frost\\Snowboard",
+          "values": {
+            "Damage": "0"
+          }
+        }
+      },
+      "Ability4": {
+        "id": 1086412191,
+        "internal_name": "GlacialPrismAbility",
+        "english_name": "Glacial Prism",
+        "path": "Characters\\Frost\\GlacialPrism",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 1240111090,
+          "internal_name": "GlacialPrismSingleTarget",
+          "english_name": null,
+          "path": "Characters\\Frost\\GlacialPrism",
+          "values": {}
+        }
+      },
+      "Ability5": {
+        "id": 1136590280,
+        "internal_name": "ColdSnapAbility",
+        "english_name": "Flash Freeze",
+        "path": "Characters\\Frost\\ColdSnap",
+        "ability_values": {
+          "CastTime": "0.3",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 716903160,
+          "internal_name": "ColdSnapThrow",
+          "english_name": null,
+          "path": "Characters\\Frost\\ColdSnap",
+          "values": {
+            "Damage": "18"
+          }
+        }
+      },
+      "Ability6": {
+        "id": 612469406,
+        "internal_name": "PolarBarrierAbilityAlt",
+        "english_name": null,
+        "path": "Characters\\Frost\\PolarBarrier",
+        "ability_values": {},
+        "cast_object": {
+          "id": 1210338477,
+          "internal_name": "PolarBarrierHelper",
+          "english_name": null,
+          "path": "Characters\\Frost\\PolarBarrier",
+          "values": {}
+        }
+      },
+      "Ability7": {
+        "id": 2128671887,
+        "internal_name": "AvalancheAbility",
+        "english_name": "Frozen Gallery",
+        "path": "Characters\\Frost\\Avalanche",
+        "ability_values": {
+          "CastTime": "0.35",
+          "Cooldown": "1"
+        },
+        "cast_object": {
+          "id": 271075928,
+          "internal_name": "Avalanche",
+          "english_name": null,
+          "path": "Characters\\Frost\\Avalanche",
+          "values": {
+            "Range": "14",
+            "Damage": "35"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": 1,
+    "internal_name": "Igniter",
+    "english_name": "Ashka",
+    "path": "Characters\\Igniter",
+    "slots": {
+      "Ability1": {
+        "id": 2031258179,
+        "internal_name": "FireballAbility",
+        "english_name": "Fireball",
+        "path": "Characters\\Igniter\\Fireball",
+        "ability_values": {
+          "CastTime": "0.4",
+          "Cooldown": "0.3",
+          "GlobalCooldown": "0.2"
+        },
+        "cast_object": {
+          "id": 645237674,
+          "internal_name": "Fireball",
+          "english_name": null,
+          "path": "Characters\\Igniter\\Fireball",
+          "values": {
+            "Damage": "15",
+            "Range": "7.6",
+            "Speed": "18"
+          }
+        }
+      },
+      "Ability2": {
+        "id": 5,
+        "internal_name": "FireStormAbility",
+        "english_name": "Fire Storm",
+        "path": "Characters\\Igniter\\FireStorm",
+        "ability_values": {
+          "CastTime": "1",
+          "Cooldown": "7"
+        },
+        "cast_object": {
+          "id": 30,
+          "internal_name": "FireStormChannel",
+          "english_name": null,
+          "path": "Characters\\Igniter\\FireStorm",
+          "values": {}
+        }
+      },
+      "Ability3": {
+        "id": 47,
+        "internal_name": "SearingDisplacementAbility",
+        "english_name": "Searing Flight",
+        "path": "Characters\\Igniter\\SearingDisplacement",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "9"
+        },
+        "cast_object": {
+          "id": 46,
+          "internal_name": "SearingDisplacement",
+          "english_name": null,
+          "path": "Characters\\Igniter\\SearingDisplacement",
+          "values": {
+            "Damage": "10"
+          }
+        }
+      },
+      "Ability4": {
+        "id": 776026463,
+        "internal_name": "VolcanoAbility",
+        "english_name": "Flamestrike",
+        "path": "Characters\\Igniter\\Volcano",
+        "ability_values": {
+          "CastTime": "0.4",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 555071340,
+          "internal_name": "Volcano",
+          "english_name": null,
+          "path": "Characters\\Igniter\\Volcano",
+          "values": {
+            "Damage": "20"
+          }
+        }
+      },
+      "Ability5": {
+        "id": 64240820,
+        "internal_name": "MoltenFistAbility",
+        "english_name": "Molten Fist",
+        "path": "Characters\\Igniter\\MoltenFist",
+        "ability_values": {
+          "CastTime": "0.2",
+          "Cooldown": "9"
+        },
+        "cast_object": {
+          "id": 1979824997,
+          "internal_name": "MoltenFist",
+          "english_name": null,
+          "path": "Characters\\Igniter\\MoltenFist",
+          "values": {
+            "Range": "4.5"
+          }
+        }
+      },
+      "Ability6": {
+        "id": 1639501394,
+        "internal_name": "FireWallAbility",
+        "english_name": "Firewall",
+        "path": "Characters\\Igniter\\FireWall",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "20"
+        },
+        "cast_object": {
+          "id": 777188908,
+          "internal_name": "FireWall",
+          "english_name": null,
+          "path": "Characters\\Igniter\\FireWall",
+          "values": {
+            "Range": "2.5"
+          }
+        }
+      },
+      "Ability7": {
+        "id": 972014570,
+        "internal_name": "InfernalDisplacementAbility",
+        "english_name": "Infernal Scorch",
+        "path": "Characters\\Igniter\\InfernalDisplacement",
+        "ability_values": {
+          "CastTime": "0.7",
+          "Cooldown": "1"
+        },
+        "cast_object": {
+          "id": 925232732,
+          "internal_name": "InfernalDisplacement",
+          "english_name": null,
+          "path": "Characters\\Igniter\\InfernalDisplacement",
+          "values": {
+            "Damage": "36"
+          }
+        }
+      },
+      "LimitBreakAbility": {
+        "id": 430692619,
+        "internal_name": "WeakLimitBreakAbility",
+        "english_name": null,
+        "path": "Characters\\General\\LimitBreak\\TemoporaryCustomLimitBreak\\Weak",
+        "ability_values": {},
+        "cast_object": {
+          "id": 1752786780,
+          "internal_name": "WeakLimitBreak",
+          "english_name": null,
+          "path": "Characters\\General\\LimitBreak\\TemoporaryCustomLimitBreak\\Weak",
+          "values": {}
+        }
+      }
+    }
+  },
+  {
+    "id": 1422481252,
+    "internal_name": "Vanguard",
+    "english_name": "Bakko",
+    "path": "Characters\\Vanguard",
+    "slots": {
+      "Ability1": {
+        "id": 713928362,
+        "internal_name": "WarAxeAbility",
+        "english_name": "War Axe",
+        "path": "Characters\\Vanguard\\WarAxe",
+        "ability_values": {
+          "CastTime": "0.35",
+          "Cooldown": "0",
+          "GlobalCooldown": "0"
+        },
+        "cast_object": {
+          "id": 1640974659,
+          "internal_name": "WarAxe",
+          "english_name": null,
+          "path": "Characters\\Vanguard\\WarAxe",
+          "values": {
+            "Damage": "9"
+          }
+        }
+      },
+      "Ability2": {
+        "id": 375275413,
+        "internal_name": "BloodAxeAbility",
+        "english_name": "Blood Axe",
+        "path": "Characters\\Vanguard\\BloodAxe",
+        "ability_values": {
+          "CastTime": "0.5",
+          "Cooldown": "3.5"
+        },
+        "cast_object": {
+          "id": 143096614,
+          "internal_name": "BloodAxe",
+          "english_name": null,
+          "path": "Characters\\Vanguard\\BloodAxe",
+          "values": {
+            "Damage": "16",
+            "Range": "9.5",
+            "Speed": "28"
+          }
+        }
+      },
+      "Ability3": {
+        "id": 1353508382,
+        "internal_name": "ValiantLeapAbility",
+        "english_name": "Valiant Leap",
+        "path": "Characters\\Vanguard\\ValiantLeap",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "9"
+        },
+        "cast_object": {
+          "id": 2145666059,
+          "internal_name": "ValiantLeap",
+          "english_name": null,
+          "path": "Characters\\Vanguard\\ValiantLeap",
+          "values": {
+            "Damage": "22"
+          }
+        }
+      },
+      "Ability4": {
+        "id": 1445018825,
+        "internal_name": "BulwarkAbility",
+        "english_name": "Bulwark",
+        "path": "Characters\\Vanguard\\Bulwark",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 1447505334,
+          "internal_name": "BulwarkBuff",
+          "english_name": null,
+          "path": "Characters\\Vanguard\\Bulwark",
+          "values": {}
+        }
+      },
+      "Ability5": {
+        "id": 1546404495,
+        "internal_name": "ShieldDashAbility",
+        "english_name": "Shield Dash",
+        "path": "Characters\\Vanguard\\ShieldDash",
+        "ability_values": {
+          "CastTime": "0.2",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 1029498819,
+          "internal_name": "ShieldDash",
+          "english_name": null,
+          "path": "Characters\\Vanguard\\ShieldDash",
+          "values": {
+            "Damage": "12",
+            "Range": "4.8"
+          }
+        }
+      },
+      "Ability6": {
+        "id": 1283963825,
+        "internal_name": "WarShoutAbility",
+        "english_name": "War Shout",
+        "path": "Characters\\Vanguard\\WarShout",
+        "ability_values": {
+          "CastTime": "0.15",
+          "Cooldown": "15"
+        },
+        "cast_object": {
+          "id": 2075099371,
+          "internal_name": "WarShout",
+          "english_name": null,
+          "path": "Characters\\Vanguard\\WarShout",
+          "values": {}
+        }
+      },
+      "Ability7": {
+        "id": 16920816,
+        "internal_name": "HeroicChargeAbility",
+        "english_name": "Heroic Charge",
+        "path": "Characters\\Vanguard\\HeroicCharge",
+        "ability_values": {
+          "CastTime": "0.8",
+          "Cooldown": "1"
+        },
+        "cast_object": {
+          "id": 1629871224,
+          "internal_name": "HeroicCharge",
+          "english_name": null,
+          "path": "Characters\\Vanguard\\HeroicCharge",
+          "values": {
+            "Damage": "35",
+            "Range": "14"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": 543520739,
+    "internal_name": "Druid",
+    "english_name": "Blossom",
+    "path": "Characters\\Druid",
+    "slots": {
+      "Ability3": {
+        "id": 2594802,
+        "internal_name": "InstinctAbility",
+        "english_name": "Hop",
+        "path": "Characters\\Druid\\Instinct",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "9"
+        },
+        "cast_object": {
+          "id": 1143712416,
+          "internal_name": "Instinct",
+          "english_name": null,
+          "path": "Characters\\Druid\\Instinct",
+          "values": {
+            "Range": "5"
+          }
+        }
+      },
+      "Ability4": {
+        "id": 1594360014,
+        "internal_name": "MrStumpyAbility",
+        "english_name": "Tree of Life",
+        "path": "Characters\\Druid\\MRStumpy",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "10",
+          "GlobalCooldown": "0.1"
+        },
+        "cast_object": {
+          "id": 1914614159,
+          "internal_name": "MrStumpyThrow",
+          "english_name": null,
+          "path": "Characters\\Druid\\MRStumpy",
+          "values": {}
+        }
+      },
+      "Ability5": {
+        "id": 1414049618,
+        "internal_name": "BoomBloomAbility",
+        "english_name": "Boom Bloom",
+        "path": "Characters\\Druid\\BoomBloom",
+        "ability_values": {
+          "CastTime": "0.7",
+          "Cooldown": "7"
+        },
+        "cast_object": {
+          "id": 1183308595,
+          "internal_name": "BoomBloomProjectile",
+          "english_name": null,
+          "path": "Characters\\Druid\\BoomBloom",
+          "values": {
+            "Damage": "15",
+            "Range": "9",
+            "Speed": "27"
+          }
+        }
+      },
+      "Ability6": {
+        "id": 908088907,
+        "internal_name": "GustAbility",
+        "english_name": "Gust",
+        "path": "Characters\\Druid\\Gust",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "15"
+        },
+        "cast_object": {
+          "id": 952101036,
+          "internal_name": "GustBuff",
+          "english_name": "Gust",
+          "path": "Characters\\Druid\\Gust",
+          "values": {}
+        }
+      },
+      "Ability7": {
+        "id": 6683886,
+        "internal_name": "ForceOfNatureAbility",
+        "english_name": "Dance of the Dryads",
+        "path": "Characters\\Druid\\ForceOfNature",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "1"
+        },
+        "cast_object": {
+          "id": 263862754,
+          "internal_name": "ForceOfNatureChannel",
+          "english_name": null,
+          "path": "Characters\\Druid\\ForceOfNature",
+          "values": {}
+        }
+      },
+      "Ability2": {
+        "id": 1044812542,
+        "internal_name": "NourishAbility",
+        "english_name": "Nourish",
+        "path": "Characters\\Druid\\Nourish",
+        "ability_values": {
+          "CastTime": "0.45",
+          "Cooldown": "4",
+          "GlobalCooldown": "0.4"
+        },
+        "cast_object": {
+          "id": 236574125,
+          "internal_name": "Nourish",
+          "english_name": null,
+          "path": "Characters\\Druid\\Nourish",
+          "values": {
+            "Range": "10",
+            "Speed": "22"
+          }
+        }
+      },
+      "Ability1": {
+        "id": 659588529,
+        "internal_name": "ThwackAbility",
+        "english_name": "Thwack!",
+        "path": "Characters\\Druid\\Thwack",
+        "ability_values": {
+          "CastTime": "0.3",
+          "Cooldown": "0.6",
+          "GlobalCooldown": "0"
+        },
+        "cast_object": {
+          "id": 3152314,
+          "internal_name": "Thwack",
+          "english_name": null,
+          "path": "Characters\\Druid\\Thwack",
+          "values": {
+            "Damage": "10",
+            "Range": "7.6",
+            "Speed": "18"
+          }
+        }
+      },
+      "LimitBreakAbility": {
+        "id": 1809092962,
+        "internal_name": "VeryStrongLimitBreakAbility",
+        "english_name": null,
+        "path": "Characters\\General\\LimitBreak\\TemoporaryCustomLimitBreak\\VeryStrong",
+        "ability_values": {},
+        "cast_object": {
+          "id": 829027896,
+          "internal_name": "VeryStrongLimitBreak",
+          "english_name": null,
+          "path": "Characters\\General\\LimitBreak\\TemoporaryCustomLimitBreak\\VeryStrong",
+          "values": {}
+        }
+      }
+    }
+  },
+  {
+    "id": 1208445212,
+    "internal_name": "Ranid",
+    "english_name": "Croak",
+    "path": "Characters\\Ranid",
+    "slots": {
+      "Ability1": {
+        "id": 682418927,
+        "internal_name": "BladeStrikeAbility",
+        "english_name": "Blade Flurry",
+        "path": "Characters\\Ranid\\BladeStrike",
+        "ability_values": {
+          "CastTime": "0.3",
+          "Cooldown": "0",
+          "GlobalCooldown": "0"
+        },
+        "cast_object": {
+          "id": 1800867870,
+          "internal_name": "BladeStrike",
+          "english_name": null,
+          "path": "Characters\\Ranid\\BladeStrike",
+          "values": {
+            "Damage": "6"
+          }
+        }
+      },
+      "Ability2": {
+        "id": 1203276857,
+        "internal_name": "ToxinMuckAbility",
+        "english_name": "Toxin Muck",
+        "path": "Characters\\Ranid\\ToxinMuck",
+        "ability_values": {
+          "CastTime": "0.2",
+          "Cooldown": "5"
+        },
+        "cast_object": {
+          "id": 1003213595,
+          "internal_name": "ToxinMuck",
+          "english_name": null,
+          "path": "Characters\\Ranid\\ToxinMuck",
+          "values": {
+            "Damage": "6"
+          }
+        }
+      },
+      "Ability3": {
+        "id": 31909461,
+        "internal_name": "FrogLeapAbility",
+        "english_name": "Frog Leap",
+        "path": "Characters\\Ranid\\FrogLeap",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "10"
+        },
+        "cast_object": {
+          "id": 197424631,
+          "internal_name": "FrogLeap",
+          "english_name": null,
+          "path": "Characters\\Ranid\\FrogLeap",
+          "values": {
+            "Damage": "16"
+          }
+        }
+      },
+      "Ability4": {
+        "id": 2071193318,
+        "internal_name": "NewCamouflageAbility",
+        "english_name": "Camouflage",
+        "path": "Characters\\Ranid\\NewCamouflage",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "8",
+          "GlobalCooldown": "0.2"
+        },
+        "cast_object": {
+          "id": 1832300743,
+          "internal_name": "NewCamouflage",
+          "english_name": "Camouflage",
+          "path": "Characters\\Ranid\\NewCamouflage",
+          "values": {}
+        }
+      },
+      "Ability5": {
+        "id": 885884722,
+        "internal_name": "NoxiousLungeAbility",
+        "english_name": "Noxious Lunge",
+        "path": "Characters\\Ranid\\NoxiousLunge",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "9"
+        },
+        "cast_object": {
+          "id": 1719246391,
+          "internal_name": "NoxiousLunge",
+          "english_name": null,
+          "path": "Characters\\Ranid\\NoxiousLunge",
+          "values": {
+            "Damage": "14",
+            "Range": "5.5"
+          }
+        }
+      },
+      "Ability6": {
+        "id": 1113164067,
+        "internal_name": "ToxinBladesAbility",
+        "english_name": "Toxin Blades",
+        "path": "Characters\\Ranid\\ToxinBlades",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "15"
+        },
+        "cast_object": {
+          "id": 1006312234,
+          "internal_name": "ToxinBlades",
+          "english_name": "Toxin Blades",
+          "path": "Characters\\Ranid\\ToxinBlades",
+          "values": {}
+        }
+      },
+      "Ability7": {
+        "id": 934578362,
+        "internal_name": "VenomWindAbility",
+        "english_name": "Venom Wind",
+        "path": "Characters\\Ranid\\VenomWind",
+        "ability_values": {
+          "CastTime": "0.8",
+          "Cooldown": "1"
+        },
+        "cast_object": {
+          "id": 1533269464,
+          "internal_name": "VenomWind",
+          "english_name": null,
+          "path": "Characters\\Ranid\\VenomWind",
+          "values": {
+            "Range": "10"
+          }
+        }
+      },
+      "LimitBreakAbility": {
+        "id": 1898143873,
+        "internal_name": "VeryWeakLimitBreakAbility",
+        "english_name": null,
+        "path": "Characters\\General\\LimitBreak\\TemoporaryCustomLimitBreak\\VeryWeak",
+        "ability_values": {},
+        "cast_object": {
+          "id": 1504940351,
+          "internal_name": "VeryWeakLimitBreak",
+          "english_name": null,
+          "path": "Characters\\General\\LimitBreak\\TemoporaryCustomLimitBreak\\VeryWeak",
+          "values": {}
+        }
+      }
+    }
+  },
+  {
+    "id": 870711570,
+    "internal_name": "MetalWarden",
+    "english_name": "Destiny",
+    "path": "Characters\\MetalWarden",
+    "slots": {
+      "Ability1": {
+        "id": 1983687638,
+        "internal_name": "BlasterAbility",
+        "english_name": "Power Blaster",
+        "path": "Characters\\MetalWarden\\Blaster",
+        "ability_values": {
+          "CastTime": "0.3",
+          "Cooldown": "0.35",
+          "GlobalCooldown": "0"
+        },
+        "cast_object": {
+          "id": 1650937514,
+          "internal_name": "Blaster",
+          "english_name": null,
+          "path": "Characters\\MetalWarden\\Blaster",
+          "values": {
+            "Damage": "16",
+            "Range": "7.6",
+            "Speed": "18"
+          }
+        }
+      },
+      "Ability2": {
+        "id": 1247213693,
+        "internal_name": "ChargedBoltAbility",
+        "english_name": "Charged Bolt",
+        "path": "Characters\\MetalWarden\\ChargedBolt",
+        "ability_values": {
+          "CastTime": "1.2",
+          "Cooldown": "7",
+          "GlobalCooldown": "0"
+        },
+        "cast_object": {
+          "id": 2066931354,
+          "internal_name": "ChargedBolt",
+          "english_name": null,
+          "path": "Characters\\MetalWarden\\ChargedBolt",
+          "values": {
+            "Range": "6",
+            "Speed": "24"
+          }
+        }
+      },
+      "Ability3": {
+        "id": 678770142,
+        "internal_name": "MagneticOrbAlternateAbility",
+        "english_name": "Magnetic Orb",
+        "path": "Characters\\MetalWarden\\MagneticOrbAlternate",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 2050673085,
+          "internal_name": "MagneticOrbAlternate",
+          "english_name": "Magnetic Orb",
+          "path": "Characters\\MetalWarden\\MagneticOrbAlternate",
+          "values": {
+            "Damage": "14"
+          }
+        }
+      },
+      "Ability4": {
+        "id": 1574749481,
+        "internal_name": "SkyStrikeCounterAbility",
+        "english_name": "Sky Strike",
+        "path": "Characters\\MetalWarden\\SkyStrike",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 1012152588,
+          "internal_name": "SkyStrikeCounter",
+          "english_name": "Sky Strike",
+          "path": "Characters\\MetalWarden\\SkyStrike",
+          "values": {}
+        }
+      },
+      "Ability5": {
+        "id": 2029650450,
+        "internal_name": "PlasmaWallAbility",
+        "english_name": "Plasma Wall",
+        "path": "Characters\\MetalWarden\\PlasmaWall",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "10"
+        },
+        "cast_object": {
+          "id": 1754874731,
+          "internal_name": "PlasmaWall",
+          "english_name": null,
+          "path": "Characters\\MetalWarden\\PlasmaWall",
+          "values": {
+            "Range": "2.5"
+          }
+        }
+      },
+      "Ability6": {
+        "id": 346144262,
+        "internal_name": "MegaSphereAbility",
+        "english_name": "Mega Sphere",
+        "path": "Characters\\MetalWarden\\PowerDischargeAlternateAbility",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "15",
+          "GlobalCooldown": "0.2"
+        },
+        "cast_object": {
+          "id": 1217992332,
+          "internal_name": "MegaSphereProjectile",
+          "english_name": null,
+          "path": "Characters\\MetalWarden\\PowerDischargeAlternateAbility",
+          "values": {
+            "Damage": "14",
+            "Range": "14",
+            "Speed": "4"
+          }
+        }
+      },
+      "Ability7": {
+        "id": 1516031719,
+        "internal_name": "PinballAbility",
+        "english_name": "Pinball",
+        "path": "Characters\\MetalWarden\\Pinball",
+        "ability_values": {
+          "CastTime": "0.8",
+          "Cooldown": "1"
+        },
+        "cast_object": {
+          "id": 833398736,
+          "internal_name": "Pinball",
+          "english_name": null,
+          "path": "Characters\\MetalWarden\\Pinball",
+          "values": {
+            "Range": "13.5"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": 1377055301,
+    "internal_name": "Stormcaller",
+    "english_name": "Ezmo",
+    "path": "Characters\\Stormcaller",
+    "slots": {
+      "Ability2": {
+        "id": 1087070488,
+        "internal_name": "ChaosGripAbility",
+        "english_name": "Chaos Grip",
+        "path": "Characters\\Stormcaller\\ChaosGrip",
+        "ability_values": {
+          "CastTime": "1.3",
+          "Cooldown": "8",
+          "GlobalCooldown": "0"
+        },
+        "cast_object": {
+          "id": 860402920,
+          "internal_name": "ChaosGrip",
+          "english_name": null,
+          "path": "Characters\\Stormcaller\\ChaosGrip",
+          "values": {
+            "Range": "6",
+            "Speed": "24"
+          }
+        }
+      },
+      "Ability3": {
+        "id": 181252060,
+        "internal_name": "DisplaceAbility",
+        "english_name": "Displace",
+        "path": "Characters\\Stormcaller\\Displace",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 34007261,
+          "internal_name": "Displace",
+          "english_name": null,
+          "path": "Characters\\Stormcaller\\Displace",
+          "values": {}
+        }
+      },
+      "Ability4": {
+        "id": 110685516,
+        "internal_name": "ArcaneBarrierAbility",
+        "english_name": "Arcane Barrier",
+        "path": "Characters\\Stormcaller\\ArcaneBarrier",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 1060501417,
+          "internal_name": "ArcaneBarrierBuff",
+          "english_name": null,
+          "path": "Characters\\Stormcaller\\ArcaneBarrier",
+          "values": {}
+        }
+      },
+      "Ability5": {
+        "id": 461675303,
+        "internal_name": "ShackleAbility",
+        "english_name": "Shackle",
+        "path": "Characters\\Stormcaller\\Shackle",
+        "ability_values": {
+          "CastTime": "1",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 2086015415,
+          "internal_name": "Shackle",
+          "english_name": null,
+          "path": "Characters\\Stormcaller\\Shackle",
+          "values": {
+            "Damage": "10"
+          }
+        }
+      },
+      "Ability6": {
+        "id": 1257680118,
+        "internal_name": "TomeOfDestructionAbility",
+        "english_name": "Tome of Destruction",
+        "path": "Characters\\Stormcaller\\TomeOfDestruction",
+        "ability_values": {
+          "CastTime": "0.3",
+          "Cooldown": "15"
+        },
+        "cast_object": {
+          "id": 667404538,
+          "internal_name": "TomeOfDestruction",
+          "english_name": "Tome of Destruction",
+          "path": "Characters\\Stormcaller\\TomeOfDestruction",
+          "values": {
+            "Range": "5"
+          }
+        }
+      },
+      "Ability7": {
+        "id": 1627711587,
+        "internal_name": "GrimoireOfChaosAbility",
+        "english_name": "Grimoire of Chaos",
+        "path": "Characters\\Stormcaller\\GrimoireOfChaos",
+        "ability_values": {
+          "CastTime": "0.3",
+          "Cooldown": "1"
+        },
+        "cast_object": {
+          "id": 639536935,
+          "internal_name": "GrimoireOfChaosThrow",
+          "english_name": null,
+          "path": "Characters\\Stormcaller\\GrimoireOfChaos",
+          "values": {}
+        }
+      },
+      "Ability1": {
+        "id": 1090264556,
+        "internal_name": "ArcaneFireAbility",
+        "english_name": "Arcane Fire",
+        "path": "Characters\\Stormcaller\\ArcaneFire",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "0",
+          "GlobalCooldown": "0"
+        },
+        "cast_object": {
+          "id": 941517599,
+          "internal_name": "ArcaneFire",
+          "english_name": null,
+          "path": "Characters\\Stormcaller\\ArcaneFire",
+          "values": {
+            "Damage": "8",
+            "Range": "6.3",
+            "Speed": "20"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": 1606711539,
+    "internal_name": "Ravener",
+    "english_name": "Freya",
+    "path": "Characters\\Ravener",
+    "slots": {
+      "Ability1": {
+        "id": 1973670146,
+        "internal_name": "BashComboAbility",
+        "english_name": "Bash",
+        "path": "Characters\\Ravener\\BashCombo",
+        "ability_values": {
+          "CastTime": "0.3",
+          "Cooldown": "0",
+          "GlobalCooldown": "0"
+        },
+        "cast_object": {
+          "id": 1287632814,
+          "internal_name": "BashCombo",
+          "english_name": null,
+          "path": "Characters\\Ravener\\BashCombo",
+          "values": {
+            "Damage": "10"
+          }
+        }
+      },
+      "Ability2": {
+        "id": 578492749,
+        "internal_name": "StormMaceAbility",
+        "english_name": "Storm Mace",
+        "path": "Characters\\Ravener\\StormMace",
+        "ability_values": {
+          "CastTime": "0.3",
+          "Cooldown": "3"
+        },
+        "cast_object": {
+          "id": 1241403055,
+          "internal_name": "StormMace",
+          "english_name": null,
+          "path": "Characters\\Ravener\\StormMace",
+          "values": {
+            "Damage": "12",
+            "Range": "9",
+            "Speed": "24"
+          }
+        }
+      },
+      "Ability3": {
+        "id": 717638893,
+        "internal_name": "SpringAbility",
+        "english_name": "Spring",
+        "path": "Characters\\Ravener\\Spring",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 859341576,
+          "internal_name": "Spring",
+          "english_name": null,
+          "path": "Characters\\Ravener\\Spring",
+          "values": {}
+        }
+      },
+      "Ability4": {
+        "id": 98085269,
+        "internal_name": "ElectricShieldAbility",
+        "english_name": "Electric Shield",
+        "path": "Characters\\Ravener\\ElectricShield",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 1010504468,
+          "internal_name": "ElectricShield",
+          "english_name": "Electric Shield",
+          "path": "Characters\\Ravener\\ElectricShield",
+          "values": {}
+        }
+      },
+      "Ability5": {
+        "id": 645715500,
+        "internal_name": "ThunderClapAbility",
+        "english_name": "Thunderclap",
+        "path": "Characters\\Ravener\\ThunderClap",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 988283489,
+          "internal_name": "ThunderClap",
+          "english_name": null,
+          "path": "Characters\\Ravener\\ThunderClap",
+          "values": {
+            "Damage": "10"
+          }
+        }
+      },
+      "Ability6": {
+        "id": 1729583804,
+        "internal_name": "ChargedStrikeAbility",
+        "english_name": "Charged Strike",
+        "path": "Characters\\Ravener\\ChargedStrike",
+        "ability_values": {
+          "CastTime": "0.25",
+          "Cooldown": "15"
+        },
+        "cast_object": {
+          "id": 1543069697,
+          "internal_name": "ChargedStrike",
+          "english_name": null,
+          "path": "Characters\\Ravener\\ChargedStrike",
+          "values": {
+            "Damage": "14"
+          }
+        }
+      },
+      "Ability7": {
+        "id": 773505836,
+        "internal_name": "LightningStrikeAbility",
+        "english_name": "Lightning Strike",
+        "path": "Characters\\Ravener\\LightningStrike",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "1"
+        },
+        "cast_object": {
+          "id": 1569691730,
+          "internal_name": "LightningStrikeLeap",
+          "english_name": null,
+          "path": "Characters\\Ravener\\LightningStrike",
+          "values": {
+            "Damage": "45"
+          }
+        }
+      },
+      "LimitBreakAbility": {
+        "id": 430692619,
+        "internal_name": "WeakLimitBreakAbility",
+        "english_name": null,
+        "path": "Characters\\General\\LimitBreak\\TemoporaryCustomLimitBreak\\Weak",
+        "ability_values": {},
+        "cast_object": {
+          "id": 1752786780,
+          "internal_name": "WeakLimitBreak",
+          "english_name": null,
+          "path": "Characters\\General\\LimitBreak\\TemoporaryCustomLimitBreak\\Weak",
+          "values": {}
+        }
+      }
+    }
+  },
+  {
+    "id": 842211418,
+    "internal_name": "Engineer",
+    "english_name": "Iva",
+    "path": "Characters\\Engineer",
+    "slots": {
+      "Ability1": {
+        "id": 834018229,
+        "internal_name": "BoomstickAbility",
+        "english_name": "Boomstick",
+        "path": "Characters\\Engineer\\Boomstick",
+        "ability_values": {
+          "CastTime": "0.2",
+          "Cooldown": "0.25",
+          "GlobalCooldown": "0"
+        },
+        "cast_object": {
+          "id": 1334780546,
+          "internal_name": "BoomstickFireHelper",
+          "english_name": null,
+          "path": "Characters\\Engineer\\Boomstick",
+          "values": {}
+        }
+      },
+      "Ability2": {
+        "id": 1240421213,
+        "internal_name": "RocketLauncherAbility",
+        "english_name": "ROCKET X-67",
+        "path": "Characters\\Engineer\\RocketLauncher",
+        "ability_values": {
+          "CastTime": "0.7",
+          "Cooldown": "4"
+        },
+        "cast_object": {
+          "id": 358987156,
+          "internal_name": "RocketLauncher",
+          "english_name": null,
+          "path": "Characters\\Engineer\\RocketLauncher",
+          "values": {
+            "Damage": "26",
+            "Range": "9",
+            "Speed": "22"
+          }
+        }
+      },
+      "Ability3": {
+        "id": 2142661479,
+        "internal_name": "JetPackAbility",
+        "english_name": "Jet Pack",
+        "path": "Characters\\Engineer\\JetPack",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 273118230,
+          "internal_name": "JetPack",
+          "english_name": null,
+          "path": "Characters\\Engineer\\JetPack",
+          "values": {}
+        }
+      },
+      "Ability4": {
+        "id": 1818763883,
+        "internal_name": "ZapAbility",
+        "english_name": "ZAP",
+        "path": "Characters\\Engineer\\Zap",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "12"
+        },
+        "cast_object": {
+          "id": 761523814,
+          "internal_name": "ZapSingleTarget",
+          "english_name": null,
+          "path": "Characters\\Engineer\\Zap",
+          "values": {}
+        }
+      },
+      "Ability5": {
+        "id": 1274383882,
+        "internal_name": "TazerAbility",
+        "english_name": "Tazer",
+        "path": "Characters\\Engineer\\Tazer",
+        "ability_values": {
+          "CastTime": "0.3",
+          "Cooldown": "7"
+        },
+        "cast_object": {
+          "id": 1345028108,
+          "internal_name": "TazerProjectile",
+          "english_name": null,
+          "path": "Characters\\Engineer\\Tazer",
+          "values": {
+            "Range": "10.5",
+            "Speed": "30"
+          }
+        }
+      },
+      "Ability6": {
+        "id": 559054880,
+        "internal_name": "TractorBeamAbility",
+        "english_name": "Tractor Beam",
+        "path": "Characters\\Engineer\\TractorBeam",
+        "ability_values": {
+          "CastTime": "0.2",
+          "Cooldown": "15"
+        },
+        "cast_object": {
+          "id": 1698398922,
+          "internal_name": "TractorBeam",
+          "english_name": "Astral Beam",
+          "path": "Characters\\Engineer\\TractorBeam",
+          "values": {}
+        }
+      },
+      "Ability7": {
+        "id": 1648407536,
+        "internal_name": "MachineGunAbility",
+        "english_name": "Machine Gun",
+        "path": "Characters\\Engineer\\MachineGun",
+        "ability_values": {
+          "CastTime": "0.5",
+          "Cooldown": "1"
+        },
+        "cast_object": {
+          "id": 2138449964,
+          "internal_name": "MachineGunChannel",
+          "english_name": null,
+          "path": "Characters\\Engineer\\MachineGun",
+          "values": {}
+        }
+      },
+      "LimitBreakAbility": {
+        "id": 688293722,
+        "internal_name": "StrongLimitBreakAbility",
+        "english_name": null,
+        "path": "Characters\\General\\LimitBreak\\TemoporaryCustomLimitBreak\\Strong",
+        "ability_values": {},
+        "cast_object": {
+          "id": 1352086607,
+          "internal_name": "StrongLimitBreak",
+          "english_name": null,
+          "path": "Characters\\General\\LimitBreak\\TemoporaryCustomLimitBreak\\Strong",
+          "values": {}
+        }
+      }
+    }
+  },
+  {
+    "id": 65687534,
+    "internal_name": "Gunner",
+    "english_name": "Jade",
+    "path": "Characters\\Gunner",
+    "slots": {
+      "Ability1": {
+        "id": 56844512,
+        "internal_name": "RevolverShotAbility",
+        "english_name": "Revolver Shot",
+        "path": "Characters\\Gunner\\RevolverShot",
+        "ability_values": {
+          "CastTime": "0.07",
+          "Cooldown": "0",
+          "GlobalCooldown": "0"
+        },
+        "cast_object": {
+          "id": 837961717,
+          "internal_name": "RevolverShot",
+          "english_name": null,
+          "path": "Characters\\Gunner\\RevolverShot",
+          "values": {
+            "Speed": "20",
+            "Damage": "6",
+            "Range": "7.6"
+          }
+        }
+      },
+      "Ability2": {
+        "id": 830935979,
+        "internal_name": "SnipeAbility",
+        "english_name": "Snipe",
+        "path": "Characters\\Gunner\\Snipe",
+        "ability_values": {
+          "CastTime": "1.6",
+          "Cooldown": "6"
+        },
+        "cast_object": {
+          "id": 1688919347,
+          "internal_name": "Snipe",
+          "english_name": null,
+          "path": "Characters\\Gunner\\Snipe",
+          "values": {
+            "Damage": "38",
+            "Range": "11.5",
+            "Speed": "30"
+          }
+        }
+      },
+      "Ability3": {
+        "id": 512745910,
+        "internal_name": "BlastVaultAbility",
+        "english_name": "Blast Vault",
+        "path": "Characters\\Gunner\\BlastVault",
+        "ability_values": {
+          "CastTime": "0.2",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 2145340242,
+          "internal_name": "BlastVault",
+          "english_name": null,
+          "path": "Characters\\Gunner\\BlastVault",
+          "values": {
+            "Damage": "8"
+          }
+        }
+      },
+      "Ability4": {
+        "id": 308288579,
+        "internal_name": "StealthAbility",
+        "english_name": "Stealth",
+        "path": "Characters\\Gunner\\Stealth",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 401897520,
+          "internal_name": "Stealth",
+          "english_name": null,
+          "path": "Characters\\Gunner\\Stealth",
+          "values": {}
+        }
+      },
+      "Ability5": {
+        "id": 1632681037,
+        "internal_name": "DisablingShotAbility",
+        "english_name": "Disabling Shot",
+        "path": "Characters\\Gunner\\DisablingShot",
+        "ability_values": {
+          "CastTime": "0.2",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 857483839,
+          "internal_name": "DisablingShot",
+          "english_name": null,
+          "path": "Characters\\Gunner\\DisablingShot",
+          "values": {
+            "Speed": "32",
+            "Range": "10.5"
+          }
+        }
+      },
+      "Ability6": {
+        "id": 833520584,
+        "internal_name": "JunkShotAbility",
+        "english_name": "Junk Shot",
+        "path": "Characters\\Gunner\\JunkShot",
+        "ability_values": {
+          "CastTime": "0.35",
+          "Cooldown": "15"
+        },
+        "cast_object": {
+          "id": 192373853,
+          "internal_name": "JunkShotFireHelper",
+          "english_name": null,
+          "path": "Characters\\Gunner\\JunkShot",
+          "values": {
+            "Range": "5"
+          }
+        }
+      },
+      "Ability7": {
+        "id": 1014869658,
+        "internal_name": "ExplosiveShellsAbility",
+        "english_name": "Explosive Shells",
+        "path": "Characters\\Gunner\\ExplosiveShells",
+        "ability_values": {
+          "CastTime": "0.6",
+          "Cooldown": "1"
+        },
+        "cast_object": {
+          "id": 1945538136,
+          "internal_name": "ExplosiveShellsChannel",
+          "english_name": null,
+          "path": "Characters\\Gunner\\ExplosiveShells",
+          "values": {}
+        }
+      },
+      "LimitBreakAbility": {
+        "id": 1898143873,
+        "internal_name": "VeryWeakLimitBreakAbility",
+        "english_name": null,
+        "path": "Characters\\General\\LimitBreak\\TemoporaryCustomLimitBreak\\VeryWeak",
+        "ability_values": {},
+        "cast_object": {
+          "id": 1504940351,
+          "internal_name": "VeryWeakLimitBreak",
+          "english_name": null,
+          "path": "Characters\\General\\LimitBreak\\TemoporaryCustomLimitBreak\\VeryWeak",
+          "values": {}
+        }
+      }
+    }
+  },
+  {
+    "id": 1661996559,
+    "internal_name": "Stalker",
+    "english_name": "Jamila",
+    "path": "Characters\\Stalker",
+    "slots": {
+      "Ability1": {
+        "id": 1380906106,
+        "internal_name": "AssassinsCutAbility",
+        "english_name": "Assassin's Cut",
+        "path": "Characters\\Stalker\\AssassinsCut",
+        "ability_values": {
+          "CastTime": "0.15",
+          "Cooldown": "0",
+          "GlobalCooldown": "0"
+        },
+        "cast_object": {
+          "id": 538231934,
+          "internal_name": "AssassinsCut",
+          "english_name": null,
+          "path": "Characters\\Stalker\\AssassinsCut",
+          "values": {
+            "Damage": "6",
+            "Range": "1.7"
+          }
+        }
+      },
+      "Ability2": {
+        "id": 127314570,
+        "internal_name": "ShadowStarAbility",
+        "english_name": "Shuriken",
+        "path": "Characters\\Stalker\\ShadowStar",
+        "ability_values": {
+          "CastTime": "0.5",
+          "Cooldown": "5"
+        },
+        "cast_object": {
+          "id": 1342395989,
+          "internal_name": "ShadowStar",
+          "english_name": null,
+          "path": "Characters\\Stalker\\ShadowStar",
+          "values": {
+            "Range": "8",
+            "Speed": "22"
+          }
+        }
+      },
+      "Ability3": {
+        "id": 1759789601,
+        "internal_name": "ElusiveStrikeChargedAbility",
+        "english_name": "Elusive Strike",
+        "path": "Characters\\Stalker\\ElusiveStrike",
+        "ability_values": {
+          "CastTime": "0.8",
+          "Cooldown": "9"
+        },
+        "cast_object": {
+          "id": 497019426,
+          "internal_name": "ElusiveStrikeCharged",
+          "english_name": null,
+          "path": "Characters\\Stalker\\ElusiveStrike",
+          "values": {
+            "Range": "8.5"
+          }
+        }
+      },
+      "Ability4": {
+        "id": 1080213051,
+        "internal_name": "ShadowStalkAbility",
+        "english_name": "Shadow Dance",
+        "path": "Characters\\Stalker\\ShadowStalk",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 1537904446,
+          "internal_name": "ShadowStalkTrance",
+          "english_name": "Shadow Dance",
+          "path": "Characters\\Stalker\\ShadowStalk",
+          "values": {}
+        }
+      },
+      "Ability5": {
+        "id": 600764760,
+        "internal_name": "HookShotAbility",
+        "english_name": "Hook Shot",
+        "path": "Characters\\Stalker\\HookShot",
+        "ability_values": {
+          "CastTime": "0.4",
+          "Cooldown": "9",
+          "GlobalCooldown": "0.2"
+        },
+        "cast_object": {
+          "id": 1511407016,
+          "internal_name": "HookShotProjectile",
+          "english_name": null,
+          "path": "Characters\\Stalker\\HookShot",
+          "values": {
+            "Damage": "8",
+            "Range": "9",
+            "Speed": "24"
+          }
+        }
+      },
+      "Ability6": {
+        "id": 1468254365,
+        "internal_name": "DeadlyBlowAbility",
+        "english_name": "Deadly Blow",
+        "path": "Characters\\Stalker\\DeadlyBlow",
+        "ability_values": {
+          "CastTime": "0.6",
+          "Cooldown": "15",
+          "GlobalCooldown": "0"
+        },
+        "cast_object": {
+          "id": 1642166731,
+          "internal_name": "DeadlyBlow",
+          "english_name": null,
+          "path": "Characters\\Stalker\\DeadlyBlow",
+          "values": {
+            "Damage": "20"
+          }
+        }
+      },
+      "Ability7": {
+        "id": 710696263,
+        "internal_name": "PhantomShadowAbility",
+        "english_name": "Stalking Phantom",
+        "path": "Characters\\Stalker\\PhantomShadow",
+        "ability_values": {
+          "CastTime": "0.5",
+          "Cooldown": "1"
+        },
+        "cast_object": {
+          "id": 1469722587,
+          "internal_name": "PhantomShadow",
+          "english_name": "Phantasm",
+          "path": "Characters\\Stalker\\PhantomShadow",
+          "values": {}
+        }
+      }
+    }
+  },
+  {
+    "id": 39373466,
+    "internal_name": "Seeker",
+    "english_name": "Jumong",
+    "path": "Characters\\Seeker",
+    "slots": {
+      "Ability1": {
+        "id": 1702843065,
+        "internal_name": "HuntingArrowAbility",
+        "english_name": "Hunting Arrow",
+        "path": "Characters\\Seeker\\HuntingArrow",
+        "ability_values": {
+          "CastTime": "0.45",
+          "Cooldown": "0.25"
+        },
+        "cast_object": {
+          "id": 2132140508,
+          "internal_name": "HuntingArrow",
+          "english_name": null,
+          "path": "Characters\\Seeker\\HuntingArrow",
+          "values": {
+            "Damage": "16",
+            "Range": "8.5",
+            "Speed": "21"
+          }
+        }
+      },
+      "Ability2": {
+        "id": 1845720173,
+        "internal_name": "SteadyShotAbility",
+        "english_name": "Steady Shot",
+        "path": "Characters\\Seeker\\SteadyShot",
+        "ability_values": {
+          "CastTime": "1",
+          "Cooldown": "6"
+        },
+        "cast_object": {
+          "id": 1328017166,
+          "internal_name": "SteadyShotRecast",
+          "english_name": null,
+          "path": "Characters\\Seeker\\SteadyShot",
+          "values": {}
+        }
+      },
+      "Ability3": {
+        "id": 131957505,
+        "internal_name": "BlackArrowAbility",
+        "english_name": "Black Arrow",
+        "path": "Characters\\Seeker\\BlackArrow",
+        "ability_values": {
+          "CastTime": "0.2",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 1708552484,
+          "internal_name": "BlackArrowRecast",
+          "english_name": null,
+          "path": "Characters\\Seeker\\BlackArrow",
+          "values": {}
+        }
+      },
+      "Ability4": {
+        "id": 1338599461,
+        "internal_name": "RainOfArrowsAbility",
+        "english_name": "Rain of Arrows",
+        "path": "Characters\\Seeker\\RainOfArrows",
+        "ability_values": {
+          "CastTime": "0.3",
+          "Cooldown": "9"
+        },
+        "cast_object": {
+          "id": 812722435,
+          "internal_name": "RainOfArrowsRecast",
+          "english_name": null,
+          "path": "Characters\\Seeker\\RainOfArrows",
+          "values": {}
+        }
+      },
+      "Ability5": {
+        "id": 508323608,
+        "internal_name": "BearTrapAbility",
+        "english_name": "Bear Trap",
+        "path": "Characters\\Seeker\\BearTrap",
+        "ability_values": {
+          "CastTime": "0.25",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 477049528,
+          "internal_name": "BearTrapThrow",
+          "english_name": null,
+          "path": "Characters\\Seeker\\BearTrap",
+          "values": {}
+        }
+      },
+      "Ability6": {
+        "id": 895907877,
+        "internal_name": "ProwlAbility",
+        "english_name": "Prowl",
+        "path": "Characters\\Seeker\\Prowl",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "15"
+        },
+        "cast_object": {
+          "id": 1641658923,
+          "internal_name": "ProwlBuff",
+          "english_name": "Prowl",
+          "path": "Characters\\Seeker\\Prowl",
+          "values": {}
+        }
+      },
+      "Ability7": {
+        "id": 478592007,
+        "internal_name": "DragonSlayerAbility",
+        "english_name": "Dragon Slayer",
+        "path": "Characters\\Seeker\\DragonSlayer",
+        "ability_values": {
+          "CastTime": "2",
+          "Cooldown": "1",
+          "GlobalCooldown": "0"
+        },
+        "cast_object": {
+          "id": 1668662915,
+          "internal_name": "DragonSlayer",
+          "english_name": null,
+          "path": "Characters\\Seeker\\DragonSlayer",
+          "values": {
+            "Range": "30",
+            "Speed": "28"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": 467463015,
+    "internal_name": "Alchemist",
+    "english_name": "Lucie",
+    "path": "Characters\\Alchemist",
+    "slots": {
+      "Ability1": {
+        "id": 417414898,
+        "internal_name": "ToxicBoltAbility",
+        "english_name": "Toxic Bolt",
+        "path": "Characters\\Alchemist\\ToxicBolt",
+        "ability_values": {
+          "CastTime": "0.4",
+          "Cooldown": "0.55",
+          "GlobalCooldown": "0.2"
+        },
+        "cast_object": {
+          "id": 1708536024,
+          "internal_name": "ToxicBolt",
+          "english_name": null,
+          "path": "Characters\\Alchemist\\ToxicBolt",
+          "values": {
+            "Damage": "12",
+            "Range": "7.6",
+            "Speed": "20"
+          }
+        }
+      },
+      "Ability2": {
+        "id": 1672526758,
+        "internal_name": "HealingPotionAbility",
+        "english_name": "Healing Potion",
+        "path": "Characters\\Alchemist\\HealingPotion",
+        "ability_values": {
+          "CastTime": "0.5",
+          "Cooldown": "6"
+        },
+        "cast_object": {
+          "id": 1559217305,
+          "internal_name": "HealingPotion",
+          "english_name": null,
+          "path": "Characters\\Alchemist\\HealingPotion",
+          "values": {
+            "Range": "10",
+            "Speed": "28"
+          }
+        }
+      },
+      "Ability3": {
+        "id": 1140590804,
+        "internal_name": "BarrierAbility",
+        "english_name": "Barrier",
+        "path": "Characters\\Alchemist\\Barrier",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "10"
+        },
+        "cast_object": {
+          "id": 1398886460,
+          "internal_name": "BarrierSingleTarget",
+          "english_name": null,
+          "path": "Characters\\Alchemist\\Barrier",
+          "values": {}
+        }
+      },
+      "Ability4": {
+        "id": 1390214444,
+        "internal_name": "ClarityPotionAbility",
+        "english_name": "Clarity Potion",
+        "path": "Characters\\Alchemist\\ClarityPotion",
+        "ability_values": {
+          "CastTime": "0.15",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 815068150,
+          "internal_name": "ClarityPotion",
+          "english_name": null,
+          "path": "Characters\\Alchemist\\ClarityPotion",
+          "values": {}
+        }
+      },
+      "Ability5": {
+        "id": 713746381,
+        "internal_name": "PanicFlaskAbility",
+        "english_name": "Panic Flask",
+        "path": "Characters\\Alchemist\\PanicFlask",
+        "ability_values": {
+          "CastTime": "0.7",
+          "Cooldown": "10"
+        },
+        "cast_object": {
+          "id": 541112097,
+          "internal_name": "PanicFlask",
+          "english_name": null,
+          "path": "Characters\\Alchemist\\PanicFlask",
+          "values": {
+            "Damage": "12",
+            "Range": "7.5",
+            "Speed": "24"
+          }
+        }
+      },
+      "Ability6": {
+        "id": 1272186046,
+        "internal_name": "RollAbility",
+        "english_name": "Roll",
+        "path": "Characters\\Alchemist\\Roll",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "15"
+        },
+        "cast_object": {
+          "id": 37720752,
+          "internal_name": "Roll",
+          "english_name": null,
+          "path": "Characters\\Alchemist\\Roll",
+          "values": {
+            "Range": "5"
+          }
+        }
+      },
+      "Ability7": {
+        "id": 295907239,
+        "internal_name": "CripplingGooAbility",
+        "english_name": "Crippling Goo",
+        "path": "Characters\\Alchemist\\CripplingGoo",
+        "ability_values": {
+          "CastTime": "0.3",
+          "Cooldown": "1"
+        },
+        "cast_object": {
+          "id": 1254357273,
+          "internal_name": "CripplingGooThrow",
+          "english_name": null,
+          "path": "Characters\\Alchemist\\CripplingGoo",
+          "values": {}
+        }
+      },
+      "LimitBreakAbility": {
+        "id": 1447288145,
+        "internal_name": "SuperStrongLimitBreakAbility",
+        "english_name": null,
+        "path": "Characters\\General\\LimitBreak\\TemoporaryCustomLimitBreak\\SuperStrong",
+        "ability_values": {},
+        "cast_object": {
+          "id": 70565328,
+          "internal_name": "SuperStrongLimitBreak",
+          "english_name": null,
+          "path": "Characters\\General\\LimitBreak\\TemoporaryCustomLimitBreak\\SuperStrong",
+          "values": {}
+        }
+      }
+    }
+  },
+  {
+    "id": 1908945514,
+    "internal_name": "Herald",
+    "english_name": "Oldur",
+    "path": "Characters\\Herald",
+    "slots": {
+      "Ability1": {
+        "id": 1866135133,
+        "internal_name": "SandsOfTimeAbility",
+        "english_name": "Sands of Time",
+        "path": "Characters\\Herald\\SandsOfTime",
+        "ability_values": {
+          "CastTime": "0.4",
+          "Cooldown": "0.45",
+          "GlobalCooldown": "0.2"
+        },
+        "cast_object": {
+          "id": 1189396713,
+          "internal_name": "SandsOfTime",
+          "english_name": null,
+          "path": "Characters\\Herald\\SandsOfTime",
+          "values": {
+            "Damage": "10",
+            "Range": "7.6",
+            "Speed": "18"
+          }
+        }
+      },
+      "Ability2": {
+        "id": 939588370,
+        "internal_name": "RejuvenatingSandsAbility",
+        "english_name": "Rejuvenating Sand",
+        "path": "Characters\\Herald\\RejuvenatingSands",
+        "ability_values": {
+          "CastTime": "0.5",
+          "Cooldown": "6"
+        },
+        "cast_object": {
+          "id": 746415566,
+          "internal_name": "RejuvenatingSands",
+          "english_name": null,
+          "path": "Characters\\Herald\\RejuvenatingSands",
+          "values": {
+            "Range": "10",
+            "Speed": "28"
+          }
+        }
+      },
+      "Ability3": {
+        "id": 994495680,
+        "internal_name": "ShiftingSandsAbility",
+        "english_name": "Shifting Sands",
+        "path": "Characters\\Herald\\ShiftingSands",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "9"
+        },
+        "cast_object": {
+          "id": 1940704154,
+          "internal_name": "ShiftingSands",
+          "english_name": "Shifting Sands",
+          "path": "Characters\\Herald\\ShiftingSands",
+          "values": {
+            "Damage": "8"
+          }
+        }
+      },
+      "Ability4": {
+        "id": 2045535040,
+        "internal_name": "TimeBenderAbility",
+        "english_name": "Time Bender",
+        "path": "Characters\\Herald\\TimeBender",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 593834068,
+          "internal_name": "TimeBenderBuff",
+          "english_name": null,
+          "path": "Characters\\Herald\\TimeBender",
+          "values": {}
+        }
+      },
+      "Ability5": {
+        "id": 756563159,
+        "internal_name": "QuicksandAbility",
+        "english_name": "Quicksand",
+        "path": "Characters\\Herald\\Quicksand",
+        "ability_values": {
+          "CastTime": "0.3",
+          "Cooldown": "7"
+        },
+        "cast_object": {
+          "id": 1486272462,
+          "internal_name": "Quicksand",
+          "english_name": null,
+          "path": "Characters\\Herald\\Quicksand",
+          "values": {
+            "Damage": "18"
+          }
+        }
+      },
+      "Ability6": {
+        "id": 3981858,
+        "internal_name": "StoneGlassAbility",
+        "english_name": "Stone Glass",
+        "path": "Characters\\Herald\\StoneGlass",
+        "ability_values": {
+          "CastTime": "0.4",
+          "Cooldown": "15",
+          "GlobalCooldown": "0"
+        },
+        "cast_object": {
+          "id": 334163133,
+          "internal_name": "StoneGlass",
+          "english_name": null,
+          "path": "Characters\\Herald\\StoneGlass",
+          "values": {}
+        }
+      },
+      "Ability7": {
+        "id": 1759337751,
+        "internal_name": "TimeTravelAbility",
+        "english_name": "Time Travel",
+        "path": "Characters\\Herald\\TimeTravel",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "1"
+        },
+        "cast_object": {
+          "id": 2002218342,
+          "internal_name": "TimeTravelSingleTarget",
+          "english_name": null,
+          "path": "Characters\\Herald\\TimeTravel",
+          "values": {}
+        }
+      }
+    }
+  },
+  {
+    "id": 44962063,
+    "internal_name": "Inquisitor",
+    "english_name": "Pearl",
+    "path": "Characters\\Inquisitor",
+    "slots": {
+      "Ability1": {
+        "id": 168381495,
+        "internal_name": "VolatileWaterAbility",
+        "english_name": "Volatile Water",
+        "path": "Characters\\Inquisitor\\VolatileWater",
+        "ability_values": {
+          "CastTime": "0.35",
+          "Cooldown": "0.6"
+        },
+        "cast_object": {
+          "id": 623735440,
+          "internal_name": "VolatileWaterHeavy",
+          "english_name": null,
+          "path": "Characters\\Inquisitor\\VolatileWater",
+          "values": {
+            "Damage": "15",
+            "Range": "7.6",
+            "Speed": "20"
+          }
+        }
+      },
+      "Ability2": {
+        "id": 1666698899,
+        "internal_name": "HealingWaveAbility",
+        "english_name": "Healing Wave",
+        "path": "Characters\\Inquisitor\\HealingWave",
+        "ability_values": {
+          "CastTime": "0.4",
+          "Cooldown": "7"
+        },
+        "cast_object": {
+          "id": 1545378204,
+          "internal_name": "HealingWaveChannel",
+          "english_name": null,
+          "path": "Characters\\Inquisitor\\HealingWave",
+          "values": {}
+        }
+      },
+      "Ability3": {
+        "id": 1180614181,
+        "internal_name": "DiveAbility",
+        "english_name": "Dive",
+        "path": "Characters\\Inquisitor\\Dive",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "10"
+        },
+        "cast_object": {
+          "id": 1555470377,
+          "internal_name": "Dive",
+          "english_name": null,
+          "path": "Characters\\Inquisitor\\Dive",
+          "values": {}
+        }
+      },
+      "Ability4": {
+        "id": 1032123680,
+        "internal_name": "TidalWaveAbility",
+        "english_name": "Tidal Wave",
+        "path": "Characters\\Inquisitor\\TidalWave",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 127145758,
+          "internal_name": "TidalWaveTrance",
+          "english_name": "Tidal Wave",
+          "path": "Characters\\Inquisitor\\TidalWave",
+          "values": {
+            "Damage": "15"
+          }
+        }
+      },
+      "Ability5": {
+        "id": 1957843087,
+        "internal_name": "BubbleBarrierAbility",
+        "english_name": "Bubble Barrier",
+        "path": "Characters\\Inquisitor\\BubbleBarrier",
+        "ability_values": {
+          "CastTime": "0.2",
+          "Cooldown": "10"
+        },
+        "cast_object": {
+          "id": 789783572,
+          "internal_name": "BubbleBarrierThrow",
+          "english_name": null,
+          "path": "Characters\\Inquisitor\\BubbleBarrier",
+          "values": {}
+        }
+      },
+      "Ability6": {
+        "id": 1069119398,
+        "internal_name": "BubbleShieldAbility",
+        "english_name": "Bubble Shield",
+        "path": "Characters\\Inquisitor\\BubbleShield",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "15"
+        },
+        "cast_object": {
+          "id": 196959172,
+          "internal_name": "BubbleShieldSingleTarget",
+          "english_name": null,
+          "path": "Characters\\Inquisitor\\BubbleShield",
+          "values": {}
+        }
+      },
+      "Ability7": {
+        "id": 798948001,
+        "internal_name": "JawsAbility",
+        "english_name": "Jaws",
+        "path": "Characters\\Inquisitor\\Jaws",
+        "ability_values": {
+          "CastTime": "0.4",
+          "Cooldown": "1",
+          "GlobalCooldown": "0.3"
+        },
+        "cast_object": {
+          "id": 2136337560,
+          "internal_name": "Jaws",
+          "english_name": null,
+          "path": "Characters\\Inquisitor\\Jaws",
+          "values": {}
+        }
+      }
+    }
+  },
+  {
+    "id": 1649551456,
+    "internal_name": "BloodPriest",
+    "english_name": "Pestilus",
+    "path": "Characters\\BloodPriest",
+    "slots": {
+      "Ability1": {
+        "id": 1046839413,
+        "internal_name": "MothAbility",
+        "english_name": "Moth Command",
+        "path": "Characters\\BloodPriest\\Moth",
+        "ability_values": {
+          "CastTime": "0.3",
+          "Cooldown": "0.25",
+          "GlobalCooldown": "0.25"
+        },
+        "cast_object": {
+          "id": 669707345,
+          "internal_name": "MothProjectile",
+          "english_name": null,
+          "path": "Characters\\BloodPriest\\Moth",
+          "values": {
+            "Damage": "10",
+            "Range": "8",
+            "Speed": "18"
+          }
+        }
+      },
+      "Ability2": {
+        "id": 1185187021,
+        "internal_name": "BloodsuckerAbility",
+        "english_name": "Bloodsucker",
+        "path": "Characters\\BloodPriest\\Bloodsucker",
+        "ability_values": {
+          "CastTime": "0.7",
+          "Cooldown": "4"
+        },
+        "cast_object": {
+          "id": 68438929,
+          "internal_name": "Bloodsucker",
+          "english_name": null,
+          "path": "Characters\\BloodPriest\\Bloodsucker",
+          "values": {
+            "Damage": "30",
+            "Range": "9",
+            "Speed": "30"
+          }
+        }
+      },
+      "Ability3": {
+        "id": 685365641,
+        "internal_name": "InfestAbility",
+        "english_name": "Infest",
+        "path": "Characters\\BloodPriest\\Infest",
+        "ability_values": {
+          "CastTime": "0.2",
+          "Cooldown": "6"
+        },
+        "cast_object": {
+          "id": 1127847863,
+          "internal_name": "Infest",
+          "english_name": null,
+          "path": "Characters\\BloodPriest\\Infest",
+          "values": {}
+        }
+      },
+      "Ability4": {
+        "id": 260783093,
+        "internal_name": "QueenAbility",
+        "english_name": "Queen",
+        "path": "Characters\\BloodPriest\\Queen",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "10"
+        },
+        "cast_object": {
+          "id": 660775646,
+          "internal_name": "QueenThrow",
+          "english_name": null,
+          "path": "Characters\\BloodPriest\\Queen",
+          "values": {}
+        }
+      },
+      "Ability5": {
+        "id": 1406234245,
+        "internal_name": "ArachnophobiaAbility",
+        "english_name": "Arachnophobia",
+        "path": "Characters\\BloodPriest\\Arachnophobia",
+        "ability_values": {
+          "CastTime": "0.4",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 888133632,
+          "internal_name": "Arachnophobia",
+          "english_name": null,
+          "path": "Characters\\BloodPriest\\Arachnophobia",
+          "values": {}
+        }
+      },
+      "Ability6": {
+        "id": 684915595,
+        "internal_name": "SwarmAbility",
+        "english_name": "Swarm",
+        "path": "Characters\\BloodPriest\\Swarm",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "15"
+        },
+        "cast_object": {
+          "id": 285064437,
+          "internal_name": "SwarmSingleTarget",
+          "english_name": null,
+          "path": "Characters\\BloodPriest\\Swarm",
+          "values": {}
+        }
+      },
+      "Ability7": {
+        "id": 832041460,
+        "internal_name": "ScarabPackAbility",
+        "english_name": "Scarab Pack",
+        "path": "Characters\\BloodPriest\\ScarabPack",
+        "ability_values": {
+          "CastTime": "0.6",
+          "Cooldown": "1"
+        },
+        "cast_object": {
+          "id": 479718289,
+          "internal_name": "ScarabPackBuff",
+          "english_name": null,
+          "path": "Characters\\BloodPriest\\ScarabPack",
+          "values": {}
+        }
+      },
+      "LimitBreakAbility": {
+        "id": 688293722,
+        "internal_name": "StrongLimitBreakAbility",
+        "english_name": null,
+        "path": "Characters\\General\\LimitBreak\\TemoporaryCustomLimitBreak\\Strong",
+        "ability_values": {},
+        "cast_object": {
+          "id": 1352086607,
+          "internal_name": "StrongLimitBreak",
+          "english_name": null,
+          "path": "Characters\\General\\LimitBreak\\TemoporaryCustomLimitBreak\\Strong",
+          "values": {}
+        }
+      }
+    }
+  },
+  {
+    "id": 1134478706,
+    "internal_name": "Psychopomp",
+    "english_name": "Poloma",
+    "path": "Characters\\Psychopomp",
+    "slots": {
+      "Ability1": {
+        "id": 540689967,
+        "internal_name": "SoulBoltAbility",
+        "english_name": "Soul Bolt",
+        "path": "Characters\\Psychopomp\\SoulBolt",
+        "ability_values": {
+          "CastTime": "0.3",
+          "Cooldown": "0.2",
+          "GlobalCooldown": "0"
+        },
+        "cast_object": {
+          "id": 574221259,
+          "internal_name": "SoulBolt",
+          "english_name": null,
+          "path": "Characters\\Psychopomp\\SoulBolt",
+          "values": {
+            "Damage": "10",
+            "Range": "7.8",
+            "Speed": "18"
+          }
+        }
+      },
+      "Ability2": {
+        "id": 887586317,
+        "internal_name": "OtherSideAbility",
+        "english_name": "Other Side",
+        "path": "Characters\\Psychopomp\\OtherSide",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "12"
+        },
+        "cast_object": {
+          "id": 1404689900,
+          "internal_name": "OtherSideSingleTarget",
+          "english_name": null,
+          "path": "Characters\\Psychopomp\\OtherSide",
+          "values": {}
+        }
+      },
+      "Ability3": {
+        "id": 920831585,
+        "internal_name": "SpiritGuideAbility",
+        "english_name": "Spirit Guide",
+        "path": "Characters\\Psychopomp\\SpiritGuide",
+        "ability_values": {
+          "CastTime": "0.2",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 618024029,
+          "internal_name": "SpiritGuide",
+          "english_name": null,
+          "path": "Characters\\Psychopomp\\SpiritGuide",
+          "values": {
+            "Damage": "12",
+            "Range": "8.5",
+            "Speed": "27"
+          }
+        }
+      },
+      "Ability4": {
+        "id": 502476848,
+        "internal_name": "SpiritRiftAbility",
+        "english_name": "Spirit Rift",
+        "path": "Characters\\Psychopomp\\SpiritRift",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "10"
+        },
+        "cast_object": {
+          "id": 2092495072,
+          "internal_name": "SpiritRift",
+          "english_name": null,
+          "path": "Characters\\Psychopomp\\SpiritRift",
+          "values": {}
+        }
+      },
+      "Ability5": {
+        "id": 7667133,
+        "internal_name": "MalevolentSpiritAbility",
+        "english_name": "Ghost Wolf",
+        "path": "Characters\\Psychopomp\\MalevolentSpirit",
+        "ability_values": {
+          "CastTime": "0.7",
+          "Cooldown": "6"
+        },
+        "cast_object": {
+          "id": 621307373,
+          "internal_name": "MalevolentSpirit",
+          "english_name": null,
+          "path": "Characters\\Psychopomp\\MalevolentSpirit",
+          "values": {
+            "Speed": "22",
+            "Range": "9"
+          }
+        }
+      },
+      "Ability6": {
+        "id": 1294678396,
+        "internal_name": "PixieAbility",
+        "english_name": "Pixie",
+        "path": "Characters\\Psychopomp\\Pixie",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "15"
+        },
+        "cast_object": {
+          "id": 1112644163,
+          "internal_name": "Pixie",
+          "english_name": "Ancestral Spirit",
+          "path": "Characters\\Psychopomp\\Pixie",
+          "values": {
+            "Range": "3"
+          }
+        }
+      },
+      "Ability7": {
+        "id": 1363812572,
+        "internal_name": "AncestralSpiritAbility",
+        "english_name": "Ancestral Spirit",
+        "path": "Characters\\Psychopomp\\AncestralSpirit",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "1"
+        },
+        "cast_object": {
+          "id": 1014407920,
+          "internal_name": "AncestralSpiritTrigger",
+          "english_name": null,
+          "path": "Characters\\Psychopomp\\AncestralSpirit",
+          "values": {
+            "Range": "7"
+          }
+        }
+      },
+      "LimitBreakAbility": {
+        "id": 1809092962,
+        "internal_name": "VeryStrongLimitBreakAbility",
+        "english_name": null,
+        "path": "Characters\\General\\LimitBreak\\TemoporaryCustomLimitBreak\\VeryStrong",
+        "ability_values": {},
+        "cast_object": {
+          "id": 829027896,
+          "internal_name": "VeryStrongLimitBreak",
+          "english_name": null,
+          "path": "Characters\\General\\LimitBreak\\TemoporaryCustomLimitBreak\\VeryStrong",
+          "values": {}
+        }
+      }
+    }
+  },
+  {
+    "id": 1749055646,
+    "internal_name": "Swordmaster",
+    "english_name": "Raigon",
+    "path": "Characters\\Swordmaster",
+    "slots": {
+      "Ability1": {
+        "id": 718188854,
+        "internal_name": "SwordSlashAbility",
+        "english_name": "Sword Slash",
+        "path": "Characters\\Swordmaster\\SwordSlash",
+        "ability_values": {
+          "CastTime": "0.35",
+          "Cooldown": "0",
+          "GlobalCooldown": "0"
+        },
+        "cast_object": {
+          "id": 149552258,
+          "internal_name": "SwordSlash",
+          "english_name": null,
+          "path": "Characters\\Swordmaster\\SwordSlash",
+          "values": {
+            "Damage": "10"
+          }
+        }
+      },
+      "Ability2": {
+        "id": 565246006,
+        "internal_name": "RetributionAbility",
+        "english_name": "Retribution",
+        "path": "Characters\\Swordmaster\\Retribution",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "5"
+        },
+        "cast_object": {
+          "id": 511296024,
+          "internal_name": "Retribution",
+          "english_name": null,
+          "path": "Characters\\Swordmaster\\Retribution",
+          "values": {
+            "Range": "3.25"
+          }
+        }
+      },
+      "Ability3": {
+        "id": 1900368609,
+        "internal_name": "HeavenlyStrikeAbility",
+        "english_name": "Heavenly Strike",
+        "path": "Characters\\Swordmaster\\HeavenlyStrike",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 1211004004,
+          "internal_name": "HeavenlyStrike",
+          "english_name": null,
+          "path": "Characters\\Swordmaster\\HeavenlyStrike",
+          "values": {
+            "Damage": "20",
+            "Range": "2.25"
+          }
+        }
+      },
+      "Ability4": {
+        "id": 690503554,
+        "internal_name": "ParryAbility",
+        "english_name": "Parry",
+        "path": "Characters\\Swordmaster\\Parry",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 946779441,
+          "internal_name": "Parry",
+          "english_name": "Parry",
+          "path": "Characters\\Swordmaster\\Parry",
+          "values": {}
+        }
+      },
+      "Ability5": {
+        "id": 2039596325,
+        "internal_name": "SeismicShockAbility",
+        "english_name": "Seismic Shock",
+        "path": "Characters\\Swordmaster\\SeismicShock",
+        "ability_values": {
+          "CastTime": "0.8",
+          "Cooldown": "9"
+        },
+        "cast_object": {
+          "id": 1289574040,
+          "internal_name": "SeismicShock",
+          "english_name": null,
+          "path": "Characters\\Swordmaster\\SeismicShock",
+          "values": {
+            "Range": "10",
+            "Speed": "18",
+            "Damage": "10"
+          }
+        }
+      },
+      "Ability6": {
+        "id": 664746763,
+        "internal_name": "DragonPalmAbility",
+        "english_name": "Dragon Palm",
+        "path": "Characters\\Swordmaster\\DragonPalm",
+        "ability_values": {
+          "CastTime": "0.2",
+          "Cooldown": "15"
+        },
+        "cast_object": {
+          "id": 250218368,
+          "internal_name": "DragonPalm",
+          "english_name": null,
+          "path": "Characters\\Swordmaster\\DragonPalm",
+          "values": {
+            "Range": "4",
+            "Damage": "10"
+          }
+        }
+      },
+      "Ability7": {
+        "id": 1319449529,
+        "internal_name": "WrathOfTheTigerAbility",
+        "english_name": "Wrath of the Tiger",
+        "path": "Characters\\Swordmaster\\WrathOfTheTiger",
+        "ability_values": {
+          "CastTime": "0.8",
+          "Cooldown": "1"
+        },
+        "cast_object": {
+          "id": 1630823643,
+          "internal_name": "WrathOfTheTigerDash",
+          "english_name": null,
+          "path": "Characters\\Swordmaster\\WrathOfTheTiger",
+          "values": {
+            "Range": "9.5",
+            "Damage": "20"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": 1318732017,
+    "internal_name": "Glutton",
+    "english_name": "Rook",
+    "path": "Characters\\Glutton",
+    "slots": {
+      "Ability1": {
+        "id": 340641571,
+        "internal_name": "PummelAbility",
+        "english_name": "Pummel",
+        "path": "Characters\\Glutton\\Pummel",
+        "ability_values": {
+          "CastTime": "0.35",
+          "Cooldown": "0",
+          "GlobalCooldown": "0"
+        },
+        "cast_object": {
+          "id": 1174776961,
+          "internal_name": "Pummel",
+          "english_name": null,
+          "path": "Characters\\Glutton\\Pummel",
+          "values": {
+            "Damage": "10"
+          }
+        }
+      },
+      "Ability2": {
+        "id": 1397275147,
+        "internal_name": "CrushingBlowAbility",
+        "english_name": "Crushing Blow",
+        "path": "Characters\\Glutton\\CrushingBlow",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "7"
+        },
+        "cast_object": {
+          "id": 274138105,
+          "internal_name": "CrushingBlow",
+          "english_name": null,
+          "path": "Characters\\Glutton\\CrushingBlow",
+          "values": {
+            "Damage": "18"
+          }
+        }
+      },
+      "Ability3": {
+        "id": 1077458428,
+        "internal_name": "RushAbility",
+        "english_name": "Rush",
+        "path": "Characters\\Glutton\\Rush",
+        "ability_values": {
+          "CastTime": "0.7",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 881921403,
+          "internal_name": "Rush",
+          "english_name": null,
+          "path": "Characters\\Glutton\\Rush",
+          "values": {
+            "Damage": "14",
+            "Range": "11.5"
+          }
+        }
+      },
+      "Ability4": {
+        "id": 1413535840,
+        "internal_name": "BerserkAbility",
+        "english_name": "Berserk",
+        "path": "Characters\\Glutton\\Berserk",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 2040307167,
+          "internal_name": "BerserkTrance",
+          "english_name": "Berserk",
+          "path": "Characters\\Glutton\\Berserk",
+          "values": {}
+        }
+      },
+      "Ability5": {
+        "id": 2054544101,
+        "internal_name": "BoulderTossAbility",
+        "english_name": "Boulder Toss",
+        "path": "Characters\\Glutton\\BoulderToss",
+        "ability_values": {
+          "CastTime": "0.4",
+          "Cooldown": "6"
+        },
+        "cast_object": {
+          "id": 199276129,
+          "internal_name": "BoulderTossThrow",
+          "english_name": null,
+          "path": "Characters\\Glutton\\BoulderToss",
+          "values": {
+            "Damage": "16"
+          }
+        }
+      },
+      "Ability6": {
+        "id": 1264792448,
+        "internal_name": "SmackAbility",
+        "english_name": "Smack",
+        "path": "Characters\\Glutton\\Smack",
+        "ability_values": {
+          "CastTime": "0.35",
+          "Cooldown": "15"
+        },
+        "cast_object": {
+          "id": 1948880851,
+          "internal_name": "Smack",
+          "english_name": null,
+          "path": "Characters\\Glutton\\Smack",
+          "values": {
+            "Damage": "6"
+          }
+        }
+      },
+      "Ability7": {
+        "id": 744233813,
+        "internal_name": "TremorAbility",
+        "english_name": "Tremor",
+        "path": "Characters\\Glutton\\Tremor",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "1"
+        },
+        "cast_object": {
+          "id": 2062340178,
+          "internal_name": "TremorChannel",
+          "english_name": null,
+          "path": "Characters\\Glutton\\Tremor",
+          "values": {}
+        }
+      },
+      "LimitBreakAbility": {
+        "id": 1898143873,
+        "internal_name": "VeryWeakLimitBreakAbility",
+        "english_name": null,
+        "path": "Characters\\General\\LimitBreak\\TemoporaryCustomLimitBreak\\VeryWeak",
+        "ability_values": {},
+        "cast_object": {
+          "id": 1504940351,
+          "internal_name": "VeryWeakLimitBreak",
+          "english_name": null,
+          "path": "Characters\\General\\LimitBreak\\TemoporaryCustomLimitBreak\\VeryWeak",
+          "values": {}
+        }
+      }
+    }
+  },
+  {
+    "id": 550061327,
+    "internal_name": "Harbinger",
+    "english_name": "Ruh Kaan",
+    "path": "Characters\\Harbinger",
+    "slots": {
+      "Ability3": {
+        "id": 1599533417,
+        "internal_name": "SinisterStrikeAbility",
+        "english_name": "Sinister Strike",
+        "path": "Characters\\Harbinger\\SinisterStrike",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 1841960396,
+          "internal_name": "SinisterStrike",
+          "english_name": null,
+          "path": "Characters\\Harbinger\\SinisterStrike",
+          "values": {
+            "Damage": "12"
+          }
+        }
+      },
+      "Ability4": {
+        "id": 1697456501,
+        "internal_name": "ConsumeAbility",
+        "english_name": "Consume",
+        "path": "Characters\\Harbinger\\Consume",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 1404139472,
+          "internal_name": "ConsumeBuff",
+          "english_name": null,
+          "path": "Characters\\Harbinger\\Consume",
+          "values": {}
+        }
+      },
+      "Ability5": {
+        "id": 1703342344,
+        "internal_name": "ClawOfTheWickedAbility",
+        "english_name": "Claw of the Wicked",
+        "path": "Characters\\Harbinger\\ClawOfTheWicked",
+        "ability_values": {
+          "CastTime": "0.5",
+          "Cooldown": "7",
+          "GlobalCooldown": "0"
+        },
+        "cast_object": {
+          "id": 47724403,
+          "internal_name": "ClawOfTheWicked",
+          "english_name": null,
+          "path": "Characters\\Harbinger\\ClawOfTheWicked",
+          "values": {
+            "Damage": "12",
+            "Range": "7.5",
+            "Speed": "24"
+          }
+        }
+      },
+      "Ability6": {
+        "id": 676298304,
+        "internal_name": "NetherVoidAbility",
+        "english_name": "Nether Void",
+        "path": "Characters\\Harbinger\\NetherVoid",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "15"
+        },
+        "cast_object": {
+          "id": 332685482,
+          "internal_name": "NetherVoidTravelBuff",
+          "english_name": null,
+          "path": "Characters\\Harbinger\\NetherVoid",
+          "values": {}
+        }
+      },
+      "Ability7": {
+        "id": 2112537315,
+        "internal_name": "ShadowBeastAbility",
+        "english_name": "Shadow Beast",
+        "path": "Characters\\Harbinger\\ShadowBeast",
+        "ability_values": {
+          "CastTime": "0.6",
+          "Cooldown": "1"
+        },
+        "cast_object": {
+          "id": 603779099,
+          "internal_name": "ShadowBeastBuff",
+          "english_name": null,
+          "path": "Characters\\Harbinger\\ShadowBeast",
+          "values": {}
+        }
+      },
+      "Ability1": {
+        "id": 2003546873,
+        "internal_name": "DefiledBladeAbility",
+        "english_name": "Defiled Blade",
+        "path": "Characters\\Harbinger\\DefiledBlade",
+        "ability_values": {
+          "CastTime": "0.35",
+          "Cooldown": "0",
+          "GlobalCooldown": "0"
+        },
+        "cast_object": {
+          "id": 1329449167,
+          "internal_name": "DefiledBlade",
+          "english_name": null,
+          "path": "Characters\\Harbinger\\DefiledBlade",
+          "values": {
+            "Damage": "8"
+          }
+        }
+      },
+      "Ability2": {
+        "id": 921344682,
+        "internal_name": "ShadowBoltAbility",
+        "english_name": "Shadow Bolt",
+        "path": "Characters\\Harbinger\\ShadowBolt",
+        "ability_values": {
+          "CastTime": "1",
+          "Cooldown": "5"
+        },
+        "cast_object": {
+          "id": 1190323419,
+          "internal_name": "ShadowBolt",
+          "english_name": null,
+          "path": "Characters\\Harbinger\\ShadowBolt",
+          "values": {
+            "Damage": "30",
+            "Range": "11",
+            "Speed": "26"
+          }
+        }
+      },
+      "LimitBreakAbility": {
+        "id": 430692619,
+        "internal_name": "WeakLimitBreakAbility",
+        "english_name": null,
+        "path": "Characters\\General\\LimitBreak\\TemoporaryCustomLimitBreak\\Weak",
+        "ability_values": {},
+        "cast_object": {
+          "id": 1752786780,
+          "internal_name": "WeakLimitBreak",
+          "english_name": null,
+          "path": "Characters\\General\\LimitBreak\\TemoporaryCustomLimitBreak\\Weak",
+          "values": {}
+        }
+      }
+    }
+  },
+  {
+    "id": 2139904082,
+    "internal_name": "DragonLord",
+    "english_name": "Shen Rao",
+    "path": "Characters\\DragonLord",
+    "slots": {
+      "Ability3": {
+        "id": 1005284505,
+        "internal_name": "AscensionAbility",
+        "english_name": "Ascension",
+        "path": "Characters\\DragonLord\\Ascension",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "9"
+        },
+        "cast_object": {
+          "id": 720091076,
+          "internal_name": "AscensionTravelBuff",
+          "english_name": null,
+          "path": "Characters\\DragonLord\\Ascension",
+          "values": {}
+        }
+      },
+      "Ability4": {
+        "id": 585173162,
+        "internal_name": "DismissalAbility",
+        "english_name": "Dismissal",
+        "path": "Characters\\DragonLord\\Dismissal",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "6"
+        },
+        "cast_object": {
+          "id": 1997322,
+          "internal_name": "DismissalDirectional",
+          "english_name": "Dismissal",
+          "path": "Characters\\DragonLord\\Dismissal",
+          "values": {}
+        }
+      },
+      "Ability5": {
+        "id": 1292620944,
+        "internal_name": "DragonRoarAbility",
+        "english_name": "Dragon Roar",
+        "path": "Characters\\DragonLord\\DragonRoar",
+        "ability_values": {
+          "CastTime": "0.35",
+          "Cooldown": "7"
+        },
+        "cast_object": {
+          "id": 2111901242,
+          "internal_name": "DragonRoar",
+          "english_name": null,
+          "path": "Characters\\DragonLord\\DragonRoar",
+          "values": {
+            "Damage": "12"
+          }
+        }
+      },
+      "Ability6": {
+        "id": 970314054,
+        "internal_name": "DominionAbility",
+        "english_name": "Dominion",
+        "path": "Characters\\DragonLord\\Dominion",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "15",
+          "GlobalCooldown": "0.1"
+        },
+        "cast_object": {
+          "id": 1449167981,
+          "internal_name": "Dominion",
+          "english_name": null,
+          "path": "Characters\\DragonLord\\Dominion",
+          "values": {}
+        }
+      },
+      "Ability7": {
+        "id": 1796617267,
+        "internal_name": "DragonStormAbility",
+        "english_name": "Dragon Storm",
+        "path": "Characters\\DragonLord\\DragonStorm",
+        "ability_values": {
+          "CastTime": "0.4",
+          "Cooldown": "1"
+        },
+        "cast_object": {
+          "id": 1514435189,
+          "internal_name": "DragonStormBuff",
+          "english_name": null,
+          "path": "Characters\\DragonLord\\DragonStorm",
+          "values": {
+            "Damage": "20"
+          }
+        }
+      },
+      "Ability1": {
+        "id": 2012528078,
+        "internal_name": "ShockBlastAbility",
+        "english_name": "Shock Blast",
+        "path": "Characters\\DragonLord\\ShockBlast",
+        "ability_values": {
+          "CastTime": "0.4",
+          "Cooldown": "0.35"
+        },
+        "cast_object": {
+          "id": 1792660937,
+          "internal_name": "ShockBlast",
+          "english_name": null,
+          "path": "Characters\\DragonLord\\ShockBlast",
+          "values": {
+            "Damage": "16",
+            "Range": "8.75",
+            "Speed": "17"
+          }
+        }
+      },
+      "Ability2": {
+        "id": 1807739183,
+        "internal_name": "StormBoltAbility",
+        "english_name": "Storm Bolt",
+        "path": "Characters\\DragonLord\\StormBolt",
+        "ability_values": {
+          "CastTime": "0.75",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 748657014,
+          "internal_name": "StormBolt",
+          "english_name": null,
+          "path": "Characters\\DragonLord\\StormBolt",
+          "values": {
+            "Damage": "10",
+            "Range": "8.5",
+            "Speed": "24"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": 763360732,
+    "internal_name": "Spearmaster",
+    "english_name": "Shifu",
+    "path": "Characters\\Spearmaster",
+    "slots": {
+      "Ability1": {
+        "id": 760884262,
+        "internal_name": "SpearSlashAbility",
+        "english_name": "Spear Slash",
+        "path": "Characters\\Spearmaster\\SpearSlash",
+        "ability_values": {
+          "CastTime": "0.35",
+          "Cooldown": "0",
+          "GlobalCooldown": "0"
+        },
+        "cast_object": {
+          "id": 79450627,
+          "internal_name": "SpearSlash",
+          "english_name": null,
+          "path": "Characters\\Spearmaster\\SpearSlash",
+          "values": {
+            "Damage": "10"
+          }
+        }
+      },
+      "Ability2": {
+        "id": 1176812756,
+        "internal_name": "ImpaleAbility",
+        "english_name": "Impale",
+        "path": "Characters\\Spearmaster\\Impale",
+        "ability_values": {
+          "CastTime": "0.3",
+          "Cooldown": "2"
+        },
+        "cast_object": {
+          "id": 50759577,
+          "internal_name": "Impale",
+          "english_name": null,
+          "path": "Characters\\Spearmaster\\Impale",
+          "values": {
+            "Damage": "10",
+            "Range": "1.5"
+          }
+        }
+      },
+      "Ability3": {
+        "id": 1493003740,
+        "internal_name": "FleetfootAbility",
+        "english_name": "Fleetfoot",
+        "path": "Characters\\Spearmaster\\Fleetfoot",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "11",
+          "GlobalCooldown": "0"
+        },
+        "cast_object": {
+          "id": 103020883,
+          "internal_name": "Fleetfoot",
+          "english_name": "Immaterial",
+          "path": "Characters\\Spearmaster\\Fleetfoot",
+          "values": {}
+        }
+      },
+      "Ability4": {
+        "id": 1750205777,
+        "internal_name": "KunjuAbility",
+        "english_name": "Kunju",
+        "path": "Characters\\Spearmaster\\Kunju",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 1029486089,
+          "internal_name": "KunjuBuff",
+          "english_name": "Kunju",
+          "path": "Characters\\Spearmaster\\Kunju",
+          "values": {}
+        }
+      },
+      "Ability5": {
+        "id": 467552288,
+        "internal_name": "JavelinAbility",
+        "english_name": "Javelin",
+        "path": "Characters\\Spearmaster\\Javelin",
+        "ability_values": {
+          "CastTime": "0.25",
+          "Cooldown": "10"
+        },
+        "cast_object": {
+          "id": 1127912632,
+          "internal_name": "Javelin",
+          "english_name": null,
+          "path": "Characters\\Spearmaster\\Javelin",
+          "values": {
+            "Damage": "12",
+            "Range": "9",
+            "Speed": "22"
+          }
+        }
+      },
+      "Ability6": {
+        "id": 1724894578,
+        "internal_name": "TendonSwingAbility",
+        "english_name": "Tendon Swing",
+        "path": "Characters\\Spearmaster\\TendonSwing",
+        "ability_values": {
+          "CastTime": "0.5",
+          "Cooldown": "15"
+        },
+        "cast_object": {
+          "id": 1941221575,
+          "internal_name": "TendonSwing",
+          "english_name": null,
+          "path": "Characters\\Spearmaster\\TendonSwing",
+          "values": {
+            "Damage": "12"
+          }
+        }
+      },
+      "Ability7": {
+        "id": 500738102,
+        "internal_name": "WhirlwindAbility",
+        "english_name": "Whirlwind",
+        "path": "Characters\\Spearmaster\\Whirlwind",
+        "ability_values": {
+          "CastTime": "0.2",
+          "Cooldown": "1"
+        },
+        "cast_object": {
+          "id": 678955262,
+          "internal_name": "WhirlwindBuff",
+          "english_name": "Whirlwind",
+          "path": "Characters\\Spearmaster\\Whirlwind",
+          "values": {
+            "Damage": "112"
+          }
+        }
+      },
+      "LimitBreakAbility": {
+        "id": 1898143873,
+        "internal_name": "VeryWeakLimitBreakAbility",
+        "english_name": null,
+        "path": "Characters\\General\\LimitBreak\\TemoporaryCustomLimitBreak\\VeryWeak",
+        "ability_values": {},
+        "cast_object": {
+          "id": 1504940351,
+          "internal_name": "VeryWeakLimitBreak",
+          "english_name": null,
+          "path": "Characters\\General\\LimitBreak\\TemoporaryCustomLimitBreak\\VeryWeak",
+          "values": {}
+        }
+      }
+    }
+  },
+  {
+    "id": 259914044,
+    "internal_name": "Astronomer",
+    "english_name": "Sirius",
+    "path": "Characters\\Astronomer",
+    "slots": {
+      "Ability2": {
+        "id": 1142987923,
+        "internal_name": "SunlightAbility",
+        "english_name": "Sunlight",
+        "path": "Characters\\Astronomer\\Sunlight",
+        "ability_values": {
+          "CastTime": "0.5",
+          "Cooldown": "5.5"
+        },
+        "cast_object": {
+          "id": 668413932,
+          "internal_name": "Sunlight",
+          "english_name": null,
+          "path": "Characters\\Astronomer\\Sunlight",
+          "values": {}
+        }
+      },
+      "Ability3": {
+        "id": 190593303,
+        "internal_name": "CelestialSplitAbility",
+        "english_name": "Celestial Split",
+        "path": "Characters\\Astronomer\\CelestialSplit",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "9"
+        },
+        "cast_object": {
+          "id": 363608803,
+          "internal_name": "CelestialSplit",
+          "english_name": "Celestial Split",
+          "path": "Characters\\Astronomer\\CelestialSplit",
+          "values": {
+            "Damage": "10"
+          }
+        }
+      },
+      "Ability4": {
+        "id": 812246817,
+        "internal_name": "SunriseAbility",
+        "english_name": "Sunrise",
+        "path": "Characters\\Astronomer\\Sunrise",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "9"
+        },
+        "cast_object": {
+          "id": 614983830,
+          "internal_name": "SunriseTrance",
+          "english_name": "Sunrise",
+          "path": "Characters\\Astronomer\\Sunrise",
+          "values": {}
+        }
+      },
+      "Ability5": {
+        "id": 1273702386,
+        "internal_name": "LunarStrikeAbility",
+        "english_name": "Lunar Strike",
+        "path": "Characters\\Astronomer\\LunarStrike",
+        "ability_values": {
+          "CastTime": "0.3",
+          "Cooldown": "12"
+        },
+        "cast_object": {
+          "id": 310784994,
+          "internal_name": "LunarStrike",
+          "english_name": null,
+          "path": "Characters\\Astronomer\\LunarStrike",
+          "values": {}
+        }
+      },
+      "Ability6": {
+        "id": 573257066,
+        "internal_name": "PrismaticStrikeAbility",
+        "english_name": "Prismatic Strike",
+        "path": "Characters\\Astronomer\\PrismaticStrike",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "15"
+        },
+        "cast_object": {
+          "id": 1604881438,
+          "internal_name": "PrismaticStrike",
+          "english_name": null,
+          "path": "Characters\\Astronomer\\PrismaticStrike",
+          "values": {
+            "Range": "4.5"
+          }
+        }
+      },
+      "Ability7": {
+        "id": 1720994662,
+        "internal_name": "AstralBeamAbility",
+        "english_name": "Astral Beam",
+        "path": "Characters\\Astronomer\\AstralBeam",
+        "ability_values": {
+          "CastTime": "0.4",
+          "Cooldown": "1"
+        },
+        "cast_object": {
+          "id": 1155532040,
+          "internal_name": "AstralBeamBuff",
+          "english_name": "Astral Beam",
+          "path": "Characters\\Astronomer\\AstralBeam",
+          "values": {}
+        }
+      },
+      "Ability1": {
+        "id": 359156696,
+        "internal_name": "CrescentStrikeAbility",
+        "english_name": "Crescent Strike",
+        "path": "Characters\\Astronomer\\CrescentStrike",
+        "ability_values": {
+          "CastTime": "0.3",
+          "Cooldown": "0",
+          "GlobalCooldown": "0"
+        },
+        "cast_object": {
+          "id": 1576996439,
+          "internal_name": "CrescentStrike",
+          "english_name": null,
+          "path": "Characters\\Astronomer\\CrescentStrike",
+          "values": {
+            "Damage": "8"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": 154382530,
+    "internal_name": "Nomad",
+    "english_name": "Taya",
+    "path": "Characters\\Nomad",
+    "slots": {
+      "Ability1": {
+        "id": 1604073547,
+        "internal_name": "RazorBoomerangAbility",
+        "english_name": "Razor Boomerang",
+        "path": "Characters\\Nomad\\RazorBoomerang",
+        "ability_values": {
+          "CastTime": "0.3",
+          "Cooldown": "0"
+        },
+        "cast_object": {
+          "id": 594295844,
+          "internal_name": "RazorBoomerang",
+          "english_name": null,
+          "path": "Characters\\Nomad\\RazorBoomerang",
+          "values": {
+            "Damage": "14"
+          }
+        }
+      },
+      "Ability2": {
+        "id": 373835089,
+        "internal_name": "XStrikeAbility",
+        "english_name": "X-Strike",
+        "path": "Characters\\Nomad\\X-Strike",
+        "ability_values": {
+          "CastTime": "0.7",
+          "Cooldown": "6"
+        },
+        "cast_object": {
+          "id": 1461198611,
+          "internal_name": "XStrikeSpawn",
+          "english_name": null,
+          "path": "Characters\\Nomad\\X-Strike",
+          "values": {}
+        }
+      },
+      "Ability3": {
+        "id": 1700786828,
+        "internal_name": "HasteAbility",
+        "english_name": "Haste",
+        "path": "Characters\\Nomad\\Haste",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "9"
+        },
+        "cast_object": {
+          "id": 431222351,
+          "internal_name": "HasteBuff",
+          "english_name": "Haste",
+          "path": "Characters\\Nomad\\Haste",
+          "values": {}
+        }
+      },
+      "Ability4": {
+        "id": 1600053270,
+        "internal_name": "WindStrikeAbility",
+        "english_name": "Wind Strike",
+        "path": "Characters\\Nomad\\WindStrike",
+        "ability_values": {
+          "CastTime": "0.2",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 1375395636,
+          "internal_name": "WindStrike",
+          "english_name": null,
+          "path": "Characters\\Nomad\\WindStrike",
+          "values": {
+            "Damage": "10"
+          }
+        }
+      },
+      "Ability5": {
+        "id": 1000029612,
+        "internal_name": "WindBombAbility",
+        "english_name": "Wind Bomb",
+        "path": "Characters\\Nomad\\WindBomb",
+        "ability_values": {
+          "CastTime": "0.2",
+          "Cooldown": "10"
+        },
+        "cast_object": {
+          "id": 2072731432,
+          "internal_name": "WindBombThrow",
+          "english_name": null,
+          "path": "Characters\\Nomad\\WindBomb",
+          "values": {}
+        }
+      },
+      "Ability6": {
+        "id": 386203254,
+        "internal_name": "TornadoAbility",
+        "english_name": "Tornado",
+        "path": "Characters\\Nomad\\Tornado",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "15"
+        },
+        "cast_object": {
+          "id": 1053516866,
+          "internal_name": "TornadoSingleTarget",
+          "english_name": null,
+          "path": "Characters\\Nomad\\Tornado",
+          "values": {}
+        }
+      },
+      "Ability7": {
+        "id": 1020294001,
+        "internal_name": "CompanionCallAbility",
+        "english_name": "Companion Call",
+        "path": "Characters\\Nomad\\CompanionCall",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "1"
+        },
+        "cast_object": {
+          "id": 977762899,
+          "internal_name": "CompanionCall",
+          "english_name": null,
+          "path": "Characters\\Nomad\\CompanionCall",
+          "values": {}
+        }
+      },
+      "LimitBreakAbility": {
+        "id": 1860721938,
+        "internal_name": "SlowLimitBreakAbility",
+        "english_name": null,
+        "path": "Characters\\General\\LimitBreak\\TemoporaryCustomLimitBreak\\Slow",
+        "ability_values": {},
+        "cast_object": {
+          "id": 1382956564,
+          "internal_name": "SlowLimitBreak",
+          "english_name": null,
+          "path": "Characters\\General\\LimitBreak\\TemoporaryCustomLimitBreak\\Slow",
+          "values": {}
+        }
+      }
+    }
+  },
+  {
+    "id": 1463164578,
+    "internal_name": "Thorn",
+    "english_name": "Thorn",
+    "path": "Characters\\Thorn",
+    "slots": {
+      "Ability1": {
+        "id": 924650616,
+        "internal_name": "RootClawAbility",
+        "english_name": "Root Claw",
+        "path": "Characters\\Thorn\\RootClaw",
+        "ability_values": {
+          "CastTime": "0.4",
+          "Cooldown": "0.15",
+          "GlobalCooldown": "0"
+        },
+        "cast_object": {
+          "id": 1385003140,
+          "internal_name": "RootClaw",
+          "english_name": null,
+          "path": "Characters\\Thorn\\RootClaw",
+          "values": {
+            "Range": "2.2"
+          }
+        }
+      },
+      "Ability3": {
+        "id": 1959850778,
+        "internal_name": "BurrowAlternateAbility",
+        "english_name": "Burrow",
+        "path": "Characters\\Thorn\\BurrowAlternate",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 1718959440,
+          "internal_name": "BurrowAlternate",
+          "english_name": "Burrow",
+          "path": "Characters\\Thorn\\BurrowAlternate",
+          "values": {
+            "Damage": "14"
+          }
+        }
+      },
+      "Ability4": {
+        "id": 1104790984,
+        "internal_name": "EvilClutchAbility",
+        "english_name": "Evil Clutch",
+        "path": "Characters\\Thorn\\EvilClutch",
+        "ability_values": {
+          "CastTime": "0.3",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 1326854118,
+          "internal_name": "EvilClutch",
+          "english_name": "Evil Clutch",
+          "path": "Characters\\Thorn\\EvilClutch",
+          "values": {
+            "Range": "9.5",
+            "Speed": "22",
+            "Damage": "12"
+          }
+        }
+      },
+      "Ability5": {
+        "id": 571225273,
+        "internal_name": "EntanglingRootsAbility",
+        "english_name": "Entangling Roots",
+        "path": "Characters\\Thorn\\EntanglingRoots",
+        "ability_values": {
+          "CastTime": "0.7",
+          "Cooldown": "10"
+        },
+        "cast_object": {
+          "id": 78542358,
+          "internal_name": "EntanglingRootsProjectile",
+          "english_name": null,
+          "path": "Characters\\Thorn\\EntanglingRoots",
+          "values": {
+            "Range": "9",
+            "Speed": "23",
+            "Damage": "8"
+          }
+        }
+      },
+      "Ability6": {
+        "id": 735405928,
+        "internal_name": "BarbedHuskAbility",
+        "english_name": "Barbed Husk",
+        "path": "Characters\\Thorn\\BarbedHusk",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "15"
+        },
+        "cast_object": {
+          "id": 495371144,
+          "internal_name": "BarbedHuskSingleTarget",
+          "english_name": null,
+          "path": "Characters\\Thorn\\BarbedHusk",
+          "values": {}
+        }
+      },
+      "Ability7": {
+        "id": 1086483653,
+        "internal_name": "DeadRootsAbility",
+        "english_name": "Dead Roots",
+        "path": "Characters\\Thorn\\DeadRoots",
+        "ability_values": {
+          "CastTime": "0.7",
+          "Cooldown": "1"
+        },
+        "cast_object": {
+          "id": 1198274961,
+          "internal_name": "DeadRoots",
+          "english_name": null,
+          "path": "Characters\\Thorn\\DeadRoots",
+          "values": {
+            "Damage": "16"
+          }
+        }
+      },
+      "Ability2": {
+        "id": 503632860,
+        "internal_name": "DireThornsAbility",
+        "english_name": "Leeching Thorns",
+        "path": "Characters\\Thorn\\DireThorns",
+        "ability_values": {
+          "CastTime": "0.6",
+          "Cooldown": "6"
+        },
+        "cast_object": {
+          "id": 111315539,
+          "internal_name": "DireThornsChannel",
+          "english_name": null,
+          "path": "Characters\\Thorn\\DireThorns",
+          "values": {}
+        }
+      },
+      "LimitBreakAbility": {
+        "id": 688293722,
+        "internal_name": "StrongLimitBreakAbility",
+        "english_name": null,
+        "path": "Characters\\General\\LimitBreak\\TemoporaryCustomLimitBreak\\Strong",
+        "ability_values": {},
+        "cast_object": {
+          "id": 1352086607,
+          "internal_name": "StrongLimitBreak",
+          "english_name": null,
+          "path": "Characters\\General\\LimitBreak\\TemoporaryCustomLimitBreak\\Strong",
+          "values": {}
+        }
+      }
+    }
+  },
+  {
+    "id": 1455985392,
+    "internal_name": "Paladin",
+    "english_name": "Ulric",
+    "path": "Characters\\Paladin",
+    "slots": {
+      "Ability1": {
+        "id": 2014529482,
+        "internal_name": "HammerOfJusticeAbility",
+        "english_name": "Hammer of Justice",
+        "path": "Characters\\Paladin\\HammerOfJustice",
+        "ability_values": {
+          "CastTime": "0.35",
+          "Cooldown": "0",
+          "GlobalCooldown": "0"
+        },
+        "cast_object": {
+          "id": 1712573697,
+          "internal_name": "HammerOfJustice",
+          "english_name": null,
+          "path": "Characters\\Paladin\\HammerOfJustice",
+          "values": {
+            "Damage": "10"
+          }
+        }
+      },
+      "Ability2": {
+        "id": 1291185906,
+        "internal_name": "HolyLightAbility",
+        "english_name": "Holy Light",
+        "path": "Characters\\Paladin\\HolyLight",
+        "ability_values": {
+          "CastTime": "0.5",
+          "Cooldown": "5.5"
+        },
+        "cast_object": {
+          "id": 455841885,
+          "internal_name": "HolyLight",
+          "english_name": null,
+          "path": "Characters\\Paladin\\HolyLight",
+          "values": {}
+        }
+      },
+      "Ability3": {
+        "id": 716090704,
+        "internal_name": "InterveneAbility",
+        "english_name": "Intervene",
+        "path": "Characters\\Paladin\\Intervene",
+        "ability_values": {
+          "CastTime": "0.2",
+          "Cooldown": "7",
+          "GlobalCooldown": "0"
+        },
+        "cast_object": {
+          "id": 1883293537,
+          "internal_name": "Intervene",
+          "english_name": null,
+          "path": "Characters\\Paladin\\Intervene",
+          "values": {
+            "Range": "6",
+            "Damage": "12"
+          }
+        }
+      },
+      "Ability4": {
+        "id": 1389576316,
+        "internal_name": "DivineShieldAbility",
+        "english_name": "Radiant Shield",
+        "path": "Characters\\Paladin\\DivineShield",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 1313325511,
+          "internal_name": "DivineShieldBuff",
+          "english_name": "Radiant Shield",
+          "path": "Characters\\Paladin\\DivineShield",
+          "values": {}
+        }
+      },
+      "Ability5": {
+        "id": 1007578494,
+        "internal_name": "SmiteAbility",
+        "english_name": "Smite",
+        "path": "Characters\\Paladin\\Smite",
+        "ability_values": {
+          "CastTime": "0.2",
+          "Cooldown": "9"
+        },
+        "cast_object": {
+          "id": 1989744011,
+          "internal_name": "SmiteBuff",
+          "english_name": null,
+          "path": "Characters\\Paladin\\Smite",
+          "values": {}
+        }
+      },
+      "Ability6": {
+        "id": 353791176,
+        "internal_name": "LawBringerAbility",
+        "english_name": "Condemn",
+        "path": "Characters\\Paladin\\LawBringer",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "15"
+        },
+        "cast_object": {
+          "id": 1191564783,
+          "internal_name": "LawBringerLeap",
+          "english_name": null,
+          "path": "Characters\\Paladin\\LawBringer",
+          "values": {}
+        }
+      },
+      "Ability7": {
+        "id": 248314929,
+        "internal_name": "AegisOfValorAbility",
+        "english_name": "Aegis of Valor",
+        "path": "Characters\\Paladin\\AegisOfValor",
+        "ability_values": {
+          "CastTime": "0.8",
+          "Cooldown": "1"
+        },
+        "cast_object": {
+          "id": 705462423,
+          "internal_name": "AegisOfValor",
+          "english_name": null,
+          "path": "Characters\\Paladin\\AegisOfValor",
+          "values": {}
+        }
+      }
+    }
+  },
+  {
+    "id": 369797039,
+    "internal_name": "Inhibitor",
+    "english_name": "Varesh",
+    "path": "Characters\\Inhibitor",
+    "slots": {
+      "Ability1": {
+        "id": 2026099356,
+        "internal_name": "HandOfCorruptionAbility",
+        "english_name": "Hand of Corruption",
+        "path": "Characters\\Inhibitor\\HandOfCorruption",
+        "ability_values": {
+          "CastTime": "0.35",
+          "Cooldown": "0.5"
+        },
+        "cast_object": {
+          "id": 115731650,
+          "internal_name": "HandOfCorruption",
+          "english_name": null,
+          "path": "Characters\\Inhibitor\\HandOfCorruption",
+          "values": {
+            "Speed": "18",
+            "Damage": "14",
+            "Range": "7.4"
+          }
+        }
+      },
+      "Ability2": {
+        "id": 538043106,
+        "internal_name": "HandOfJudgementAbility",
+        "english_name": "Hand of Judgement",
+        "path": "Characters\\Inhibitor\\HandOfJudgement",
+        "ability_values": {
+          "CastTime": "0.9",
+          "Cooldown": "2",
+          "GlobalCooldown": "0"
+        },
+        "cast_object": {
+          "id": 1429146188,
+          "internal_name": "HandOfJudgement",
+          "english_name": null,
+          "path": "Characters\\Inhibitor\\HandOfJudgement",
+          "values": {
+            "Damage": "22",
+            "Range": "9.5",
+            "Speed": "21"
+          }
+        }
+      },
+      "Ability3": {
+        "id": 238454699,
+        "internal_name": "InhibitorsGuardAbility",
+        "english_name": "Inhibitor's Guard",
+        "path": "Characters\\Inhibitor\\InhibitorsGuard",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "11"
+        },
+        "cast_object": {
+          "id": 9769788,
+          "internal_name": "InhibitorsGuardSingleTarget",
+          "english_name": null,
+          "path": "Characters\\Inhibitor\\InhibitorsGuard",
+          "values": {}
+        }
+      },
+      "Ability4": {
+        "id": 1729824531,
+        "internal_name": "WujuReformAbility",
+        "english_name": "Wuju",
+        "path": "Characters\\Inhibitor\\WujuReform",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "8"
+        },
+        "cast_object": {
+          "id": 1112703069,
+          "internal_name": "WujuReformTrance",
+          "english_name": "Wuju",
+          "path": "Characters\\Inhibitor\\WujuReform",
+          "values": {}
+        }
+      },
+      "Ability5": {
+        "id": 792310466,
+        "internal_name": "ShatterAbility",
+        "english_name": "Shatter",
+        "path": "Characters\\Inhibitor\\Shatter",
+        "ability_values": {
+          "CastTime": "0.3",
+          "Cooldown": "6"
+        },
+        "cast_object": {
+          "id": 801388389,
+          "internal_name": "Shatter",
+          "english_name": null,
+          "path": "Characters\\Inhibitor\\Shatter",
+          "values": {
+            "Damage": "12"
+          }
+        }
+      },
+      "Ability6": {
+        "id": 1939428505,
+        "internal_name": "KineticEnergyAbility",
+        "english_name": "Kinetic Energy",
+        "path": "Characters\\Inhibitor\\KineticEnergy",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "15"
+        },
+        "cast_object": {
+          "id": 619401015,
+          "internal_name": "KineticEnergyTravel",
+          "english_name": null,
+          "path": "Characters\\Inhibitor\\KineticEnergy",
+          "values": {}
+        }
+      },
+      "Ability7": {
+        "id": 1633833490,
+        "internal_name": "PowersCombinedAbility",
+        "english_name": "Powers Combined",
+        "path": "Characters\\Inhibitor\\PowersCombined",
+        "ability_values": {
+          "CastTime": "0.8",
+          "Cooldown": "1"
+        },
+        "cast_object": {
+          "id": 467607758,
+          "internal_name": "PowersCombinedFly1",
+          "english_name": null,
+          "path": "Characters\\Inhibitor\\PowersCombined",
+          "values": {
+            "Damage": "24"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": 1496688063,
+    "internal_name": "MirrorMage",
+    "english_name": "Zander",
+    "path": "Characters\\MirrorMage",
+    "slots": {
+      "Ability1": {
+        "id": 1987108759,
+        "internal_name": "TrickShotAbility",
+        "english_name": "Trick Shot",
+        "path": "Characters\\MirrorMage\\TrickShot",
+        "ability_values": {
+          "CastTime": "0.35",
+          "Cooldown": "0.45"
+        },
+        "cast_object": {
+          "id": 891995199,
+          "internal_name": "TrickShotSpawn",
+          "english_name": null,
+          "path": "Characters\\MirrorMage\\TrickShot",
+          "values": {}
+        }
+      },
+      "Ability2": {
+        "id": 1501923214,
+        "internal_name": "GrandConjurationAbility",
+        "english_name": "Grand Conjuration",
+        "path": "Characters\\MirrorMage\\GrandConjuration",
+        "ability_values": {
+          "CastTime": "1",
+          "Cooldown": "6"
+        },
+        "cast_object": {
+          "id": 1782236708,
+          "internal_name": "GrandConjuration",
+          "english_name": null,
+          "path": "Characters\\MirrorMage\\GrandConjuration",
+          "values": {
+            "Damage": "28",
+            "Range": "10.5",
+            "Speed": "28"
+          }
+        }
+      },
+      "Ability3": {
+        "id": 646180756,
+        "internal_name": "MirrorImageAbility",
+        "english_name": "Mirror Image",
+        "path": "Characters\\MirrorMage\\MirrorImage",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "9"
+        },
+        "cast_object": {
+          "id": 629318720,
+          "internal_name": "MirrorImageMoveBuff",
+          "english_name": null,
+          "path": "Characters\\MirrorMage\\MirrorImage",
+          "values": {}
+        }
+      },
+      "Ability4": {
+        "id": 450000284,
+        "internal_name": "PortalAbility",
+        "english_name": "Portal",
+        "path": "Characters\\MirrorMage\\Portal",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "12"
+        },
+        "cast_object": {
+          "id": 54369833,
+          "internal_name": "PortalThrow",
+          "english_name": null,
+          "path": "Characters\\MirrorMage\\Portal",
+          "values": {}
+        }
+      },
+      "Ability5": {
+        "id": 1554784212,
+        "internal_name": "SheepTrickAbility",
+        "english_name": "Sheep Trick",
+        "path": "Characters\\MirrorMage\\SheepTrick",
+        "ability_values": {
+          "CastTime": "0.3",
+          "Cooldown": "10"
+        },
+        "cast_object": {
+          "id": 1277317045,
+          "internal_name": "SheepTrick",
+          "english_name": null,
+          "path": "Characters\\MirrorMage\\SheepTrick",
+          "values": {}
+        }
+      },
+      "Ability6": {
+        "id": 1669070614,
+        "internal_name": "RabbitFormAbility",
+        "english_name": "Rabbit Form",
+        "path": "Characters\\MirrorMage\\RabbitForm",
+        "ability_values": {
+          "CastTime": "0.1",
+          "Cooldown": "15"
+        },
+        "cast_object": {
+          "id": 1339936481,
+          "internal_name": "RabbitFormBuff",
+          "english_name": "Rabbit Form",
+          "path": "Characters\\MirrorMage\\RabbitForm",
+          "values": {}
+        }
+      },
+      "Ability7": {
+        "id": 1749310323,
+        "internal_name": "ThePrestigeAbility",
+        "english_name": "The Prestige",
+        "path": "Characters\\MirrorMage\\ThePrestige",
+        "ability_values": {
+          "CastTime": "0.4",
+          "Cooldown": "1"
+        },
+        "cast_object": {
+          "id": 1254354767,
+          "internal_name": "ThePrestigeThrow",
+          "english_name": null,
+          "path": "Characters\\MirrorMage\\ThePrestige",
+          "values": {}
+        }
+      }
+    }
+  }
+]

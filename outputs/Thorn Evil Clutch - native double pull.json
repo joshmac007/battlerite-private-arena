@@ -1,0 +1,78 @@
+{
+  "run": "4-mixed-669fbf6c",
+  "hostSha256": "18bdf5e55bdb06ad16ed3a642f992ff0e855a98b1c863265daa3b3eeea01c2a6",
+  "roster": "Lucie+Potency,Ashka,Freya,Thorn",
+  "clients": [
+    {
+      "client": "client-1",
+      "replay": "261129-143002.clientreplay",
+      "decodedSnapshots": 1163
+    },
+    {
+      "client": "client-2",
+      "replay": "261129-143002.clientreplay",
+      "decodedSnapshots": 1164
+    },
+    {
+      "client": "client-3",
+      "replay": "261129-143003.clientreplay",
+      "decodedSnapshots": 1164
+    },
+    {
+      "client": "client-4",
+      "replay": "261129-143004.clientreplay",
+      "decodedSnapshots": 1164
+    }
+  ],
+  "casts": [
+    {
+      "release": 863,
+      "firstMove": 890,
+      "end": 900,
+      "start": [
+        -4.45,
+        -1.99
+      ],
+      "contacts": [
+        {
+          "target": 200,
+          "hit": 890,
+          "end": 905,
+          "damage": 12.0,
+          "energy": 5.0,
+          "destination": [
+            2.8,
+            -1.89
+          ]
+        },
+        {
+          "target": 212,
+          "hit": 893,
+          "end": 901,
+          "damage": 12.0,
+          "energy": 5.0,
+          "destination": [
+            2.8,
+            -1.97
+          ]
+        }
+      ],
+      "serverCreateTime": 28.77
+    },
+    {
+      "release": 1127,
+      "firstMove": 1154,
+      "end": 1164,
+      "start": [
+        5.97,
+        2.55
+      ],
+      "contacts": [],
+      "serverCreateTime": 37.57
+    }
+  ],
+  "ownerCooldownEnds": [
+    36.8,
+    45.6
+  ]
+}

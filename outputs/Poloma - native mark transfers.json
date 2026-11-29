@@ -1,0 +1,76 @@
+{
+  "gameplayVersion": 410,
+  "damage": {
+    "run": "4-mixed-5ae0bd58",
+    "hostSha256": "6c76089b4bf20d4d234d73d4a6c54a0b0a71664f856eaf1774666a182ed2cd39",
+    "clients": [
+      "client-1",
+      "client-2",
+      "client-3",
+      "client-4"
+    ],
+    "boltHits": [
+      854,
+      895,
+      925,
+      971,
+      1014
+    ],
+    "bindObject": [
+      506,
+      1
+    ],
+    "bindDuration": 8.36,
+    "damageTick": 925,
+    "damage": 10.0,
+    "sharedTick": 926,
+    "sharedHealthLoss": 2.5,
+    "recipientHadHearts": true,
+    "linkReplacements": [
+      {
+        "target": [
+          212,
+          1
+        ],
+        "old": [
+          511,
+          1
+        ],
+        "successor": [
+          514,
+          1
+        ]
+      },
+      {
+        "target": [
+          200,
+          1
+        ],
+        "old": [
+          512,
+          1
+        ],
+        "successor": [
+          515,
+          1
+        ]
+      }
+    ]
+  },
+  "healing": {
+    "run": "4-mixed-3f233f91",
+    "hostSha256": "6c76089b4bf20d4d234d73d4a6c54a0b0a71664f856eaf1774666a182ed2cd39",
+    "clients": [
+      "client-1",
+      "client-2",
+      "client-3",
+      "client-4"
+    ],
+    "linkTick": 950,
+    "cardImpactTick": 1002,
+    "enemyDamage": 12.0,
+    "zanderHealing": 4.0,
+    "polomaHealing": 2.0,
+    "transferDelay": 0
+  }
+}

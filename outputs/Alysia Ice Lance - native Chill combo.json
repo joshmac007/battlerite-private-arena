@@ -1,0 +1,89 @@
+{
+  "run": "4-mixed-7d0e3f29",
+  "hostSha256": "4e4e1a29617e88b1c76a20bf4d0266d1dc8866f3219a8707cbd2ffd31ef9f189",
+  "clients": [
+    {
+      "client": "client-1",
+      "replay": "261129-181048.clientreplay",
+      "decoded": 1184
+    },
+    {
+      "client": "client-2",
+      "replay": "261129-181050.clientreplay",
+      "decoded": 1184
+    },
+    {
+      "client": "client-3",
+      "replay": "261129-181051.clientreplay",
+      "decoded": 1184
+    },
+    {
+      "client": "client-4",
+      "replay": "261129-181052.clientreplay",
+      "decoded": 1184
+    }
+  ],
+  "encounter": {
+    "shots": [
+      {
+        "ability": 1497250588,
+        "release": 864,
+        "hit": 869,
+        "damage": 22.0,
+        "energy": 8.0
+      },
+      {
+        "ability": 1529787171,
+        "release": 889,
+        "hit": 896,
+        "damage": 17.0,
+        "energy": 7.0
+      },
+      {
+        "ability": 385747261,
+        "release": 920,
+        "hit": 927,
+        "damage": 17.0,
+        "energy": 7.0
+      },
+      {
+        "ability": 1529787171,
+        "release": 979,
+        "hit": 986,
+        "damage": 17.0,
+        "energy": 7.0
+      },
+      {
+        "ability": 1497250588,
+        "release": 1019,
+        "hit": 1024,
+        "damage": 28.0,
+        "energy": 8.0
+      },
+      {
+        "ability": 1529787171,
+        "release": 1228,
+        "hit": 1235,
+        "damage": 15.0,
+        "energy": 7.0
+      }
+    ],
+    "start": 869,
+    "end": 1106,
+    "samples": 237,
+    "maxFactorError": 6.666666818588851e-08,
+    "initialSpeed": 3.59,
+    "minimumSpeed": 3.44,
+    "recoveredSpeed": 3.75
+  },
+  "ownerCooldowns": [
+    [
+      864,
+      32.9
+    ],
+    [
+      1019,
+      38.1
+    ]
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "version": 410,
+  "run": "4-mixed-c03a15a5",
+  "clients": 4,
+  "hostSha256": "8a64ecfb62e89f8fa2b0efa0890334f032886e5165060db5035fb0dd5e5f92a9",
+  "qPresses": [
+    910,
+    952,
+    1171,
+    1183
+  ],
+  "owner": {
+    "client": "client-3",
+    "castTicks": [
+      953,
+      954
+    ],
+    "slotIndex": 52,
+    "parryCooldownDeadline": 38.4
+  },
+  "encounter": {
+    "guard": [
+      913,
+      955
+    ],
+    "windows": [
+      {
+        "start": 921,
+        "end": 955,
+        "elapsedMs": 267,
+        "duration": 1.73,
+        "slot": 3
+      },
+      {
+        "start": 949,
+        "end": 955,
+        "elapsedMs": 1200,
+        "duration": 0.8,
+        "slot": 3
+      },
+      {
+        "start": 949,
+        "end": 955,
+        "elapsedMs": 1200,
+        "duration": 0.8,
+        "slot": 3
+      }
+    ],
+    "spin": [
+      955,
+      963
+    ],
+    "hits": [
+      {
+        "tick": 956,
+        "target": [
+          210,
+          1
+        ],
+        "damage": 2.5,
+        "stun": 0.3
+      },
+      {
+        "tick": 956,
+        "target": [
+          214,
+          1
+        ],
+        "damage": 2.5,
+        "stun": 0.3
+      },
+      {
+        "tick": 963,
+        "target": [
+          210,
+          1
+        ],
+        "damage": 2.5,
+        "stun": 0.3
+      },
+      {
+        "tick": 963,
+        "target": [
+          214,
+          1
+        ],
+        "damage": 2.5,
+        "stun": 0.3
+      }
+    ],
+    "weaken": [
+      [
+        879,
+        969
+      ],
+      [
+        1137,
+        1227
+      ]
+    ],
+    "emptyGuard": [
+      1174,
+      1192
+    ]
+  }
+}

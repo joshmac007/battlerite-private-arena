@@ -1,0 +1,73 @@
+{
+  "version": 410,
+  "run": "4-mixed-031c571a",
+  "clients": [
+    "client-1",
+    "client-2",
+    "client-3",
+    "client-4"
+  ],
+  "hostSha256": "ed03aed7edd1c0be57ce84504f9ea6887a36caf60325d743f6c9a1430a0b2a84",
+  "ordinaryRmbPresses": [
+    963,
+    996,
+    1072
+  ],
+  "ownerDeadlines": [
+    0.0,
+    36.2,
+    37.2,
+    40.8
+  ],
+  "casts": [
+    {
+      "release": 966,
+      "weaken": true,
+      "dashTicks": 1,
+      "channelTicks": 4,
+      "rageBefore": 3.0,
+      "rageAfter": 0.0,
+      "energyGain": 7.0,
+      "selfHealthChange": 6.5,
+      "damage": {
+        "1937802518": 10.0,
+        "259914044": 0.0
+      },
+      "statuses": [
+        [
+          39,
+          [
+            200,
+            1
+          ],
+          0.15,
+          3
+        ],
+        [
+          2046833332,
+          [
+            200,
+            1
+          ],
+          1.4,
+          3
+        ]
+      ]
+    },
+    {
+      "release": 1075,
+      "weaken": false,
+      "dashTicks": 6,
+      "channelTicks": 4,
+      "rageBefore": 2.0,
+      "rageAfter": 0.0,
+      "energyGain": 0.0,
+      "selfHealthChange": 0.0,
+      "damage": {
+        "1937802518": 0.0,
+        "259914044": 0.0
+      },
+      "statuses": []
+    }
+  ]
+}

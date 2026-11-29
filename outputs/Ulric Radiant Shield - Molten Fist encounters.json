@@ -1,0 +1,1690 @@
+{
+  "gameplayVersion": 410,
+  "scope": "Original shield start and end are aligned. The room receives Q and E inputs and the defender follows the recorded positions and aim. Charge comparisons use the increment on contact. Other casts and equipped battlerite effects are excluded from the private fixture. Facing reversal and the projectile tests are private controls. Original discharge counts use same-owner, same-tick wave spawns; opposing Fireball removals are timing candidates only.",
+  "cases": [
+    {
+      "recording": "261124-060238.clientreplay",
+      "release": 7929,
+      "shieldStacks": [
+        0,
+        1
+      ],
+      "casterRites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "defenderRites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "expected": {
+        "block": 4,
+        "land": 4,
+        "charges": 1,
+        "pushes": 0,
+        "rebounds": 0,
+        "slows": 0
+      },
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Origin": [
+          6.42241764,
+          -7.77338648
+        ],
+        "Endpoint": [
+          2.69,
+          -5.25
+        ],
+        "Defender": [
+          [
+            5.007033,
+            -5.86824036
+          ],
+          [
+            4.945381,
+            -5.86831236
+          ],
+          [
+            4.88551474,
+            -5.8684
+          ],
+          [
+            4.8290925,
+            -5.8684864
+          ],
+          [
+            4.735403,
+            -5.762317
+          ],
+          [
+            4.64878,
+            -5.58182335
+          ],
+          [
+            4.58516455,
+            -5.581921
+          ],
+          [
+            4.535058,
+            -5.581998
+          ],
+          [
+            4.47052526,
+            -5.58209658
+          ],
+          [
+            4.41061068,
+            -5.58218861
+          ],
+          [
+            4.38290739,
+            -5.582231
+          ],
+          [
+            4.37929153,
+            -5.582237
+          ],
+          [
+            4.37929153,
+            -5.582237
+          ],
+          [
+            4.37929153,
+            -5.582237
+          ],
+          [
+            4.37929153,
+            -5.582237
+          ],
+          [
+            4.37929153,
+            -5.582237
+          ]
+        ],
+        "Facing": [
+          [
+            0.86,
+            -0.51
+          ],
+          [
+            0.86,
+            -0.5
+          ],
+          [
+            0.86,
+            -0.5
+          ],
+          [
+            0.86,
+            -0.49
+          ],
+          [
+            0.87,
+            -0.48
+          ],
+          [
+            0.87,
+            -0.48
+          ],
+          [
+            0.85,
+            -0.51
+          ],
+          [
+            0.79,
+            -0.6
+          ],
+          [
+            0.66,
+            -0.74
+          ],
+          [
+            0.55,
+            -0.83
+          ],
+          [
+            0.47,
+            -0.88
+          ],
+          [
+            0.42,
+            -0.9
+          ],
+          [
+            0.4,
+            -0.91
+          ],
+          [
+            0.41,
+            -0.91
+          ],
+          [
+            0.4,
+            -0.91
+          ],
+          [
+            0.36,
+            -0.92
+          ]
+        ],
+        "Raise": -6,
+        "Lower": 7
+      },
+      "private": {
+        "block": 4,
+        "land": 4,
+        "charges": 1,
+        "pushes": 0,
+        "rebounds": 0,
+        "slows": 0,
+        "energy": 0
+      },
+      "reverseFacing": {
+        "block": null,
+        "land": 9,
+        "charges": 0,
+        "pushes": 0,
+        "rebounds": 0,
+        "slows": 0,
+        "energy": 0
+      },
+      "differences": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "release": 8915,
+      "shieldStacks": [
+        2,
+        3
+      ],
+      "casterRites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "defenderRites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "expected": {
+        "block": 3,
+        "land": 3,
+        "charges": 1,
+        "pushes": 0,
+        "rebounds": 0,
+        "slows": 0
+      },
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Origin": [
+          4.442225,
+          -6.152293
+        ],
+        "Endpoint": [
+          0.45,
+          -4.06
+        ],
+        "Defender": [
+          [
+            2.13720632,
+            -6.1236763
+          ],
+          [
+            2.24145031,
+            -6.123706
+          ],
+          [
+            2.29761147,
+            -6.1237216
+          ],
+          [
+            2.30577254,
+            -6.131833
+          ],
+          [
+            2.27804661,
+            -6.14588928
+          ],
+          [
+            2.27804661,
+            -6.14588928
+          ],
+          [
+            2.27804661,
+            -6.14588928
+          ],
+          [
+            2.27804661,
+            -6.14588928
+          ],
+          [
+            2.27804661,
+            -6.14588928
+          ],
+          [
+            2.27804661,
+            -6.14588928
+          ],
+          [
+            2.27804661,
+            -6.14588928
+          ],
+          [
+            2.27804661,
+            -6.14588928
+          ],
+          [
+            2.27804661,
+            -6.14588928
+          ],
+          [
+            2.27804661,
+            -6.14588928
+          ],
+          [
+            2.27804661,
+            -6.14588928
+          ],
+          [
+            2.27804661,
+            -6.14588928
+          ]
+        ],
+        "Facing": [
+          [
+            0.99,
+            -0.13
+          ],
+          [
+            0.99,
+            -0.13
+          ],
+          [
+            0.99,
+            -0.14
+          ],
+          [
+            0.98,
+            -0.18
+          ],
+          [
+            0.97,
+            -0.2
+          ],
+          [
+            0.97,
+            -0.2
+          ],
+          [
+            0.97,
+            -0.2
+          ],
+          [
+            0.97,
+            -0.2
+          ],
+          [
+            0.97,
+            -0.2
+          ],
+          [
+            0.97,
+            -0.2
+          ],
+          [
+            0.97,
+            -0.2
+          ],
+          [
+            0.97,
+            -0.2
+          ],
+          [
+            0.97,
+            -0.21
+          ],
+          [
+            0.97,
+            -0.21
+          ],
+          [
+            0.98,
+            -0.19
+          ],
+          [
+            0.98,
+            -0.16
+          ]
+        ],
+        "Raise": -31,
+        "Lower": 14
+      },
+      "private": {
+        "block": 3,
+        "land": 3,
+        "charges": 1,
+        "pushes": 0,
+        "rebounds": 0,
+        "slows": 0,
+        "energy": 0
+      },
+      "reverseFacing": {
+        "block": null,
+        "land": 9,
+        "charges": 0,
+        "pushes": 0,
+        "rebounds": 0,
+        "slows": 0,
+        "energy": 0
+      },
+      "differences": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "release": 17960,
+      "shieldStacks": [
+        0,
+        1
+      ],
+      "casterRites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "defenderRites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "expected": {
+        "block": 1,
+        "land": 1,
+        "charges": 1,
+        "pushes": 0,
+        "rebounds": 0,
+        "slows": 0
+      },
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Origin": [
+          3.30322123,
+          3.88191319
+        ],
+        "Endpoint": [
+          6.48,
+          0.69
+        ],
+        "Defender": [
+          [
+            4.462335,
+            3.58089924
+          ],
+          [
+            4.447084,
+            3.56813622
+          ],
+          [
+            4.489821,
+            3.53417158
+          ],
+          [
+            4.425833,
+            3.51779675
+          ],
+          [
+            4.38597775,
+            3.49159718
+          ],
+          [
+            4.35385132,
+            3.47421074
+          ],
+          [
+            4.28362274,
+            3.421469
+          ],
+          [
+            4.2867837,
+            3.42032766
+          ],
+          [
+            4.19315863,
+            3.36082363
+          ],
+          [
+            4.196657,
+            3.359258
+          ],
+          [
+            4.13308668,
+            3.327657
+          ],
+          [
+            4.08213139,
+            3.285754
+          ],
+          [
+            3.9890883,
+            3.20941758
+          ],
+          [
+            3.928555,
+            3.1610918
+          ],
+          [
+            3.85889077,
+            3.11710072
+          ],
+          [
+            3.783753,
+            3.04322481
+          ]
+        ],
+        "Facing": [
+          [
+            -0.73,
+            0.67
+          ],
+          [
+            -0.69,
+            0.72
+          ],
+          [
+            -0.57,
+            0.81
+          ],
+          [
+            -0.47,
+            0.88
+          ],
+          [
+            -0.3,
+            0.95
+          ],
+          [
+            -0.3,
+            0.95
+          ],
+          [
+            -0.14,
+            0.98
+          ],
+          [
+            -0.14,
+            0.98
+          ],
+          [
+            -0.11,
+            0.99
+          ],
+          [
+            -0.11,
+            0.99
+          ],
+          [
+            -0.11,
+            0.99
+          ],
+          [
+            -0.11,
+            0.99
+          ],
+          [
+            -0.11,
+            0.99
+          ],
+          [
+            -0.09,
+            0.99
+          ],
+          [
+            -0.09,
+            0.99
+          ],
+          [
+            -0.08,
+            0.99
+          ]
+        ],
+        "Raise": 1,
+        "Lower": 46
+      },
+      "private": {
+        "block": 1,
+        "land": 1,
+        "charges": 1,
+        "pushes": 0,
+        "rebounds": 0,
+        "slows": 0,
+        "energy": 0
+      },
+      "reverseFacing": {
+        "block": null,
+        "land": 10,
+        "charges": 0,
+        "pushes": 1,
+        "rebounds": 1,
+        "slows": 1,
+        "energy": 6
+      },
+      "differences": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "release": 21961,
+      "shieldStacks": [
+        1,
+        2
+      ],
+      "casterRites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "defenderRites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "expected": {
+        "block": 1,
+        "land": 1,
+        "charges": 1,
+        "pushes": 0,
+        "rebounds": 0,
+        "slows": 0
+      },
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Origin": [
+          -1.09281945,
+          -4.667566
+        ],
+        "Endpoint": [
+          3.02,
+          -2.86
+        ],
+        "Defender": [
+          [
+            0.04224059,
+            -4.35138
+          ],
+          [
+            0.00516282767,
+            -4.32968473
+          ],
+          [
+            0.07193589,
+            -4.270754
+          ],
+          [
+            0.0006852932,
+            -4.2501626
+          ],
+          [
+            -0.05664458,
+            -4.17076969
+          ],
+          [
+            -0.10687574,
+            -4.09342051
+          ],
+          [
+            -0.166403756,
+            -4.009571
+          ],
+          [
+            -0.247697666,
+            -3.90146327
+          ],
+          [
+            -0.344498038,
+            -3.79293418
+          ],
+          [
+            -0.416093349,
+            -3.72144914
+          ],
+          [
+            -0.511553943,
+            -3.62617445
+          ],
+          [
+            -0.609545648,
+            -3.5282445
+          ],
+          [
+            -0.704655,
+            -3.43315482
+          ],
+          [
+            -0.79458636,
+            -3.34322977
+          ],
+          [
+            -0.885554433,
+            -3.25226378
+          ],
+          [
+            -0.979057252,
+            -3.15876174
+          ]
+        ],
+        "Facing": [
+          [
+            -0.97,
+            -0.21
+          ],
+          [
+            -0.97,
+            -0.22
+          ],
+          [
+            -0.97,
+            -0.23
+          ],
+          [
+            -0.96,
+            -0.25
+          ],
+          [
+            -0.96,
+            -0.25
+          ],
+          [
+            -0.93,
+            -0.34
+          ],
+          [
+            -0.87,
+            -0.48
+          ],
+          [
+            -0.83,
+            -0.55
+          ],
+          [
+            -0.77,
+            -0.62
+          ],
+          [
+            -0.73,
+            -0.67
+          ],
+          [
+            -0.71,
+            -0.69
+          ],
+          [
+            -0.69,
+            -0.71
+          ],
+          [
+            -0.65,
+            -0.75
+          ],
+          [
+            -0.57,
+            -0.82
+          ],
+          [
+            -0.45,
+            -0.88
+          ],
+          [
+            -0.3,
+            -0.95
+          ]
+        ],
+        "Raise": -13,
+        "Lower": 32
+      },
+      "private": {
+        "block": 1,
+        "land": 1,
+        "charges": 1,
+        "pushes": 0,
+        "rebounds": 0,
+        "slows": 0,
+        "energy": 0
+      },
+      "reverseFacing": {
+        "block": null,
+        "land": 10,
+        "charges": 0,
+        "pushes": 1,
+        "rebounds": 1,
+        "slows": 1,
+        "energy": 6
+      },
+      "differences": {}
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "release": 23601,
+      "shieldStacks": [
+        0,
+        1
+      ],
+      "casterRites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "defenderRites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "expected": {
+        "block": 6,
+        "land": 6,
+        "charges": 1,
+        "pushes": 0,
+        "rebounds": 0,
+        "slows": 0
+      },
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Origin": [
+          2.41807246,
+          6.637237
+        ],
+        "Endpoint": [
+          -0.89,
+          3.59
+        ],
+        "Defender": [
+          [
+            -0.333656,
+            3.35625863
+          ],
+          [
+            -0.31121555,
+            3.465901
+          ],
+          [
+            -0.304726541,
+            3.567852
+          ],
+          [
+            -0.303062528,
+            3.63777423
+          ],
+          [
+            -0.302041978,
+            3.74417329
+          ],
+          [
+            -0.3017417,
+            3.841147
+          ],
+          [
+            -0.399537534,
+            3.76740432
+          ],
+          [
+            -0.608993232,
+            3.5012598
+          ],
+          [
+            -0.6405565,
+            3.49968553
+          ],
+          [
+            -0.640548,
+            3.51264763
+          ],
+          [
+            -0.606591761,
+            3.50851059
+          ],
+          [
+            -0.513195753,
+            3.478735
+          ],
+          [
+            -0.417928338,
+            3.44511843
+          ],
+          [
+            -0.314613938,
+            3.421805
+          ],
+          [
+            -0.209514484,
+            3.41758871
+          ],
+          [
+            -0.1339139,
+            3.41758871
+          ]
+        ],
+        "Facing": [
+          [
+            0.74,
+            0.67
+          ],
+          [
+            0.67,
+            0.74
+          ],
+          [
+            0.65,
+            0.75
+          ],
+          [
+            0.65,
+            0.75
+          ],
+          [
+            0.64,
+            0.76
+          ],
+          [
+            0.64,
+            0.76
+          ],
+          [
+            0.63,
+            0.77
+          ],
+          [
+            0.63,
+            0.77
+          ],
+          [
+            0.62,
+            0.77
+          ],
+          [
+            0.59,
+            0.8
+          ],
+          [
+            0.57,
+            0.82
+          ],
+          [
+            0.53,
+            0.84
+          ],
+          [
+            0.49,
+            0.86
+          ],
+          [
+            0.52,
+            0.85
+          ],
+          [
+            0.59,
+            0.8
+          ],
+          [
+            0.62,
+            0.77
+          ]
+        ],
+        "Raise": 4,
+        "Lower": 49
+      },
+      "private": {
+        "block": 6,
+        "land": 6,
+        "charges": 1,
+        "pushes": 0,
+        "rebounds": 0,
+        "slows": 0,
+        "energy": 0
+      },
+      "reverseFacing": {
+        "block": null,
+        "land": 15,
+        "charges": 0,
+        "pushes": 1,
+        "rebounds": 1,
+        "slows": 1,
+        "energy": 6
+      },
+      "differences": {}
+    }
+  ],
+  "privateProjectileControls": [
+    {
+      "attacker": "Ashka",
+      "front": true,
+      "charges": 1,
+      "damageToUlric": 0,
+      "rays": 1,
+      "waveDamage": 12,
+      "blindTick": 353
+    },
+    {
+      "attacker": "Ashka",
+      "front": false,
+      "charges": 0,
+      "damageToUlric": 15,
+      "rays": 0,
+      "waveDamage": 0,
+      "blindTick": -1
+    },
+    {
+      "attacker": "Bakko",
+      "front": true,
+      "charges": 1,
+      "damageToUlric": 0,
+      "rays": 1,
+      "waveDamage": 12,
+      "blindTick": 353
+    },
+    {
+      "attacker": "Bakko",
+      "front": false,
+      "charges": 0,
+      "damageToUlric": 16,
+      "rays": 0,
+      "waveDamage": 0,
+      "blindTick": -1
+    },
+    {
+      "attacker": "Thorn",
+      "front": true,
+      "charges": 2,
+      "damageToUlric": 0,
+      "rays": 3,
+      "waveDamage": 12,
+      "blindTick": 353
+    },
+    {
+      "attacker": "Thorn",
+      "front": false,
+      "charges": 0,
+      "damageToUlric": 27,
+      "rays": 0,
+      "waveDamage": 0,
+      "blindTick": -1
+    }
+  ],
+  "originalShieldLifetimes": [
+    {
+      "recording": "261124-060238.clientreplay",
+      "owner": [
+        20,
+        1
+      ],
+      "start": 3862,
+      "end": 3907,
+      "chargesAtEnd": 1,
+      "chargeIncreases": [
+        {
+          "tick": 3892,
+          "charges": 1,
+          "opposingFireballsEndingSameTick": [
+            {
+              "entity": [
+                497,
+                1
+              ],
+              "projectile": 645237674,
+              "release": 3886
+            }
+          ]
+        }
+      ],
+      "projectilesOnEnd": 1,
+      "headingsDegrees": [
+        -148.54317664244476
+      ]
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "owner": [
+        20,
+        1
+      ],
+      "start": 4221,
+      "end": 4266,
+      "chargesAtEnd": 2,
+      "chargeIncreases": [
+        {
+          "tick": 4227,
+          "charges": 1,
+          "opposingFireballsEndingSameTick": [
+            {
+              "entity": [
+                570,
+                1
+              ],
+              "projectile": 645237674,
+              "release": 4223
+            }
+          ]
+        },
+        {
+          "tick": 4247,
+          "charges": 2,
+          "opposingFireballsEndingSameTick": [
+            {
+              "entity": [
+                577,
+                1
+              ],
+              "projectile": 417957450,
+              "release": 4244
+            }
+          ]
+        }
+      ],
+      "projectilesOnEnd": 3,
+      "headingsDegrees": [
+        -54.86580694308437,
+        -45.818455461688615,
+        -37.216440473534604
+      ]
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "owner": [
+        20,
+        1
+      ],
+      "start": 5245,
+      "end": 5290,
+      "chargesAtEnd": 2,
+      "chargeIncreases": [
+        {
+          "tick": 5253,
+          "charges": 1,
+          "opposingFireballsEndingSameTick": [
+            {
+              "entity": [
+                787,
+                1
+              ],
+              "projectile": 645237674,
+              "release": 5241
+            }
+          ]
+        },
+        {
+          "tick": 5285,
+          "charges": 2,
+          "opposingFireballsEndingSameTick": []
+        }
+      ],
+      "projectilesOnEnd": 3,
+      "headingsDegrees": [
+        -52.32640666016955,
+        -43.36342295838329,
+        -34.33021719550333
+      ]
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "owner": [
+        20,
+        1
+      ],
+      "start": 5658,
+      "end": 5703,
+      "chargesAtEnd": 1,
+      "chargeIncreases": [
+        {
+          "tick": 5671,
+          "charges": 1,
+          "opposingFireballsEndingSameTick": [
+            {
+              "entity": [
+                872,
+                1
+              ],
+              "projectile": 645237674,
+              "release": 5664
+            }
+          ]
+        }
+      ],
+      "projectilesOnEnd": 1,
+      "headingsDegrees": [
+        166.6607510966366
+      ]
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "owner": [
+        20,
+        1
+      ],
+      "start": 6144,
+      "end": 6169,
+      "chargesAtEnd": 0,
+      "chargeIncreases": [],
+      "projectilesOnEnd": 0,
+      "headingsDegrees": []
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "owner": [
+        219,
+        2
+      ],
+      "start": 7923,
+      "end": 7936,
+      "chargesAtEnd": 1,
+      "chargeIncreases": [
+        {
+          "tick": 7933,
+          "charges": 1,
+          "opposingFireballsEndingSameTick": []
+        }
+      ],
+      "projectilesOnEnd": 1,
+      "headingsDegrees": [
+        -32.24997416418363
+      ]
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "owner": [
+        219,
+        2
+      ],
+      "start": 8237,
+      "end": 8282,
+      "chargesAtEnd": 1,
+      "chargeIncreases": [
+        {
+          "tick": 8274,
+          "charges": 1,
+          "opposingFireballsEndingSameTick": [
+            {
+              "entity": [
+                407,
+                2
+              ],
+              "projectile": 645237674,
+              "release": 8262
+            }
+          ]
+        }
+      ],
+      "projectilesOnEnd": 1,
+      "headingsDegrees": [
+        -145.66978280449666
+      ]
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "owner": [
+        219,
+        2
+      ],
+      "start": 8528,
+      "end": 8535,
+      "chargesAtEnd": 0,
+      "chargeIncreases": [],
+      "projectilesOnEnd": 0,
+      "headingsDegrees": []
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "owner": [
+        219,
+        2
+      ],
+      "start": 8884,
+      "end": 8929,
+      "chargesAtEnd": 3,
+      "chargeIncreases": [
+        {
+          "tick": 8890,
+          "charges": 1,
+          "opposingFireballsEndingSameTick": []
+        },
+        {
+          "tick": 8905,
+          "charges": 2,
+          "opposingFireballsEndingSameTick": []
+        },
+        {
+          "tick": 8918,
+          "charges": 3,
+          "opposingFireballsEndingSameTick": []
+        }
+      ],
+      "projectilesOnEnd": 5,
+      "headingsDegrees": [
+        1.7357045889283889,
+        -5.194428907734806,
+        -12.778733188406038,
+        9.2726017772003,
+        -20.081977484180754
+      ]
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "owner": [
+        219,
+        2
+      ],
+      "start": 9229,
+      "end": 9274,
+      "chargesAtEnd": 0,
+      "chargeIncreases": [],
+      "projectilesOnEnd": 0,
+      "headingsDegrees": []
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "owner": [
+        806,
+        2
+      ],
+      "start": 11139,
+      "end": 11184,
+      "chargesAtEnd": 0,
+      "chargeIncreases": [],
+      "projectilesOnEnd": 0,
+      "headingsDegrees": []
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "owner": [
+        806,
+        2
+      ],
+      "start": 12911,
+      "end": 12955,
+      "chargesAtEnd": 0,
+      "chargeIncreases": [],
+      "projectilesOnEnd": 0,
+      "headingsDegrees": []
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "owner": [
+        806,
+        2
+      ],
+      "start": 13375,
+      "end": 13420,
+      "chargesAtEnd": 2,
+      "chargeIncreases": [
+        {
+          "tick": 13377,
+          "charges": 1,
+          "opposingFireballsEndingSameTick": [
+            {
+              "entity": [
+                439,
+                3
+              ],
+              "projectile": 645237674,
+              "release": 13370
+            }
+          ]
+        },
+        {
+          "tick": 13395,
+          "charges": 2,
+          "opposingFireballsEndingSameTick": [
+            {
+              "entity": [
+                450,
+                3
+              ],
+              "projectile": 417957450,
+              "release": 13391
+            }
+          ]
+        }
+      ],
+      "projectilesOnEnd": 3,
+      "headingsDegrees": [
+        -61.620756913892066,
+        -52.32640666016955,
+        -43.36342295838329
+      ]
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "owner": [
+        806,
+        2
+      ],
+      "start": 13723,
+      "end": 13768,
+      "chargesAtEnd": 1,
+      "chargeIncreases": [
+        {
+          "tick": 13737,
+          "charges": 1,
+          "opposingFireballsEndingSameTick": []
+        }
+      ],
+      "projectilesOnEnd": 1,
+      "headingsDegrees": [
+        18.072322148959497
+      ]
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "owner": [
+        806,
+        2
+      ],
+      "start": 14018,
+      "end": 14063,
+      "chargesAtEnd": 0,
+      "chargeIncreases": [],
+      "projectilesOnEnd": 0,
+      "headingsDegrees": []
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "owner": [
+        716,
+        3
+      ],
+      "start": 16563,
+      "end": 16608,
+      "chargesAtEnd": 2,
+      "chargeIncreases": [
+        {
+          "tick": 16572,
+          "charges": 1,
+          "opposingFireballsEndingSameTick": [
+            {
+              "entity": [
+                77,
+                4
+              ],
+              "projectile": 417957450,
+              "release": 16566
+            }
+          ]
+        },
+        {
+          "tick": 16592,
+          "charges": 2,
+          "opposingFireballsEndingSameTick": [
+            {
+              "entity": [
+                60,
+                4
+              ],
+              "projectile": 645237674,
+              "release": 16587
+            }
+          ]
+        }
+      ],
+      "projectilesOnEnd": 3,
+      "headingsDegrees": [
+        -32.7352262721076,
+        -23.728391075952537,
+        -14.596575525494176
+      ]
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "owner": [
+        716,
+        3
+      ],
+      "start": 16925,
+      "end": 16970,
+      "chargesAtEnd": 2,
+      "chargeIncreases": [
+        {
+          "tick": 16939,
+          "charges": 1,
+          "opposingFireballsEndingSameTick": [
+            {
+              "entity": [
+                193,
+                4
+              ],
+              "projectile": 417957450,
+              "release": 16930
+            }
+          ]
+        },
+        {
+          "tick": 16958,
+          "charges": 2,
+          "opposingFireballsEndingSameTick": [
+            {
+              "entity": [
+                9,
+                4
+              ],
+              "projectile": 645237674,
+              "release": 16952
+            }
+          ]
+        }
+      ],
+      "projectilesOnEnd": 3,
+      "headingsDegrees": [
+        -6.911227119024681,
+        1.1573330681295173,
+        10.407711312490056
+      ]
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "owner": [
+        716,
+        3
+      ],
+      "start": 17961,
+      "end": 18006,
+      "chargesAtEnd": 1,
+      "chargeIncreases": [
+        {
+          "tick": 17961,
+          "charges": 1,
+          "opposingFireballsEndingSameTick": []
+        }
+      ],
+      "projectilesOnEnd": 1,
+      "headingsDegrees": [
+        35.60453398043311
+      ]
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "owner": [
+        716,
+        3
+      ],
+      "start": 18303,
+      "end": 18348,
+      "chargesAtEnd": 4,
+      "chargeIncreases": [
+        {
+          "tick": 18305,
+          "charges": 1,
+          "opposingFireballsEndingSameTick": []
+        },
+        {
+          "tick": 18318,
+          "charges": 2,
+          "opposingFireballsEndingSameTick": []
+        },
+        {
+          "tick": 18332,
+          "charges": 3,
+          "opposingFireballsEndingSameTick": []
+        },
+        {
+          "tick": 18345,
+          "charges": 4,
+          "opposingFireballsEndingSameTick": []
+        }
+      ],
+      "projectilesOnEnd": 5,
+      "headingsDegrees": [
+        -26.306963825741803,
+        -18.79988515865266,
+        -11.650299437537667,
+        -4.0444855741811025,
+        2.8912695962205643
+      ]
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "owner": [
+        716,
+        3
+      ],
+      "start": 18767,
+      "end": 18812,
+      "chargesAtEnd": 2,
+      "chargeIncreases": [
+        {
+          "tick": 18780,
+          "charges": 1,
+          "opposingFireballsEndingSameTick": []
+        },
+        {
+          "tick": 18797,
+          "charges": 2,
+          "opposingFireballsEndingSameTick": []
+        }
+      ],
+      "projectilesOnEnd": 3,
+      "headingsDegrees": [
+        -61.1134182330893,
+        -51.97276928602646,
+        -42.96908576314689
+      ]
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "owner": [
+        651,
+        4
+      ],
+      "start": 20401,
+      "end": 20446,
+      "chargesAtEnd": 0,
+      "chargeIncreases": [],
+      "projectilesOnEnd": 0,
+      "headingsDegrees": []
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "owner": [
+        651,
+        4
+      ],
+      "start": 20721,
+      "end": 20766,
+      "chargesAtEnd": 0,
+      "chargeIncreases": [],
+      "projectilesOnEnd": 0,
+      "headingsDegrees": []
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "owner": [
+        651,
+        4
+      ],
+      "start": 21110,
+      "end": 21155,
+      "chargesAtEnd": 0,
+      "chargeIncreases": [],
+      "projectilesOnEnd": 0,
+      "headingsDegrees": []
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "owner": [
+        651,
+        4
+      ],
+      "start": 21948,
+      "end": 21993,
+      "chargesAtEnd": 2,
+      "chargeIncreases": [
+        {
+          "tick": 21961,
+          "charges": 1,
+          "opposingFireballsEndingSameTick": []
+        },
+        {
+          "tick": 21962,
+          "charges": 2,
+          "opposingFireballsEndingSameTick": []
+        }
+      ],
+      "projectilesOnEnd": 3,
+      "headingsDegrees": [
+        -59.03624346792648,
+        -68.09129517181809,
+        -77.22126681159396
+      ]
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "owner": [
+        651,
+        4
+      ],
+      "start": 22890,
+      "end": 22935,
+      "chargesAtEnd": 0,
+      "chargeIncreases": [],
+      "projectilesOnEnd": 0,
+      "headingsDegrees": []
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "owner": [
+        651,
+        4
+      ],
+      "start": 23605,
+      "end": 23650,
+      "chargesAtEnd": 1,
+      "chargeIncreases": [
+        {
+          "tick": 23607,
+          "charges": 1,
+          "opposingFireballsEndingSameTick": []
+        }
+      ],
+      "projectilesOnEnd": 1,
+      "headingsDegrees": [
+        128.48019824834302
+      ]
+    }
+  ]
+}

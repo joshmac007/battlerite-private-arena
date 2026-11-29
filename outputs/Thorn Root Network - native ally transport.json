@@ -1,0 +1,63 @@
+{
+  "run": "4-mixed-92e5ba7b",
+  "hostSha256": "22e558c945f2df19233f5e57571362f9418b6537026cbf393f3ac39e2383f852",
+  "clients": [
+    {
+      "client": "client-1",
+      "recording": "261129-170916.clientreplay",
+      "decoded": 1102
+    },
+    {
+      "client": "client-2",
+      "recording": "261129-170918.clientreplay",
+      "decoded": 1102
+    },
+    {
+      "client": "client-3",
+      "recording": "261129-170919.clientreplay",
+      "decoded": 1103
+    },
+    {
+      "client": "client-4",
+      "recording": "261129-170921.clientreplay",
+      "decoded": 1103
+    }
+  ],
+  "case": {
+    "start": 1098,
+    "end": 1131,
+    "impact": 1125,
+    "energyCost": 25,
+    "paths": [
+      {
+        "actor": 200,
+        "distance": 6.563,
+        "endpoint": [
+          2.02,
+          -1.19
+        ]
+      },
+      {
+        "actor": 212,
+        "distance": 6.563,
+        "endpoint": [
+          2.35,
+          -0.53
+        ]
+      }
+    ],
+    "damage": [
+      {
+        "target": 210,
+        "healthLost": 16.0,
+        "landing": 1140
+      },
+      {
+        "target": 214,
+        "healthLost": 16.0,
+        "landing": 1140
+      }
+    ]
+  },
+  "passengerReferenceVersion": 409
+}

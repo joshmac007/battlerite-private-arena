@@ -1,0 +1,781 @@
+{
+  "scope": "Archived v409 player contacts with target and caster transforms at release or up to two ticks earlier. Prior observed target motion is applied strictly before either first contact. Private tests use open gates and static map geometry. Other heroes, temporary obstacles, player inputs and unrelated rites are unavailable. Casts with no reported target are excluded.",
+  "totals": {
+    "previousRay": {
+      "compared": 48,
+      "exactContact": 42,
+      "pinnedInOriginal": 13,
+      "missedWallStun": 11,
+      "exactWallStun": 1,
+      "wallStunOnOtherTick": 1,
+      "openInOriginal": 35,
+      "falseWallStun": 0
+    },
+    "sweptBody": {
+      "compared": 48,
+      "exactContact": 42,
+      "pinnedInOriginal": 13,
+      "missedWallStun": 2,
+      "exactWallStun": 9,
+      "wallStunOnOtherTick": 2,
+      "openInOriginal": 35,
+      "falseWallStun": 0
+    }
+  },
+  "recordings": [
+    {
+      "recording": "240325-064701.clientreplay",
+      "map": "9638b5b7e0572aa4d9e417338df8c6f7",
+      "skipped": [],
+      "cases": [
+        {
+          "release": 2722,
+          "originalContact": 5,
+          "originalStun": 7,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 5,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 5,
+            "stun": 7
+          }
+        },
+        {
+          "release": 2953,
+          "originalContact": 4,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 4,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 4,
+            "stun": null
+          }
+        },
+        {
+          "release": 3206,
+          "originalContact": 4,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 4,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 4,
+            "stun": null
+          }
+        },
+        {
+          "release": 5906,
+          "originalContact": 3,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 3,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 3,
+            "stun": null
+          }
+        },
+        {
+          "release": 6188,
+          "originalContact": 1,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 1,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 1,
+            "stun": null
+          }
+        },
+        {
+          "release": 6442,
+          "originalContact": 1,
+          "originalStun": 1,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 1,
+            "stun": 7
+          },
+          "sweptBody": {
+            "contact": 1,
+            "stun": 1
+          }
+        },
+        {
+          "release": 6737,
+          "originalContact": 1,
+          "originalStun": 5,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 1,
+            "stun": 5
+          },
+          "sweptBody": {
+            "contact": 1,
+            "stun": 5
+          }
+        },
+        {
+          "release": 9311,
+          "originalContact": 1,
+          "originalStun": 14,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 1,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 1,
+            "stun": 15
+          }
+        },
+        {
+          "release": 9534,
+          "originalContact": 6,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 2,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 2,
+            "stun": null
+          }
+        },
+        {
+          "release": 9777,
+          "originalContact": 2,
+          "originalStun": null,
+          "casterPositionAgeTicks": 1,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 2,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 2,
+            "stun": null
+          }
+        }
+      ]
+    },
+    {
+      "recording": "250729-183454.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "skipped": [
+        1955,
+        2333,
+        5416,
+        8078,
+        11110
+      ],
+      "cases": [
+        {
+          "release": 3572,
+          "originalContact": 1,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 1,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 1,
+            "stun": null
+          }
+        },
+        {
+          "release": 3790,
+          "originalContact": 9,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 9,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 9,
+            "stun": null
+          }
+        },
+        {
+          "release": 4031,
+          "originalContact": 1,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 1,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 1,
+            "stun": null
+          }
+        },
+        {
+          "release": 6275,
+          "originalContact": 6,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 6,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 6,
+            "stun": null
+          }
+        },
+        {
+          "release": 7453,
+          "originalContact": 1,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 1,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 1,
+            "stun": null
+          }
+        },
+        {
+          "release": 9009,
+          "originalContact": 2,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 2,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 2,
+            "stun": null
+          }
+        },
+        {
+          "release": 9272,
+          "originalContact": 8,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 8,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 8,
+            "stun": null
+          }
+        },
+        {
+          "release": 9619,
+          "originalContact": 6,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 6,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 6,
+            "stun": null
+          }
+        },
+        {
+          "release": 9876,
+          "originalContact": 4,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 4,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 4,
+            "stun": null
+          }
+        },
+        {
+          "release": 10513,
+          "originalContact": 3,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": null,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": null,
+            "stun": null
+          }
+        },
+        {
+          "release": 12519,
+          "originalContact": 1,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 1,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 1,
+            "stun": null
+          }
+        },
+        {
+          "release": 13123,
+          "originalContact": 1,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 1,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 1,
+            "stun": null
+          }
+        }
+      ]
+    },
+    {
+      "recording": "251029-045443.clientreplay",
+      "map": "77e4ffff61451d1449b46892b5cbacfa",
+      "skipped": [
+        1213,
+        4377,
+        4673,
+        10728,
+        13426,
+        15951
+      ],
+      "cases": [
+        {
+          "release": 2153,
+          "originalContact": 1,
+          "originalStun": 10,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 1,
+          "previousRay": {
+            "contact": null,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": null,
+            "stun": null
+          }
+        },
+        {
+          "release": 2660,
+          "originalContact": 1,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 1,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 1,
+            "stun": null
+          }
+        },
+        {
+          "release": 2921,
+          "originalContact": 1,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 1,
+          "previousRay": {
+            "contact": 1,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 1,
+            "stun": null
+          }
+        },
+        {
+          "release": 3438,
+          "originalContact": 1,
+          "originalStun": 1,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 1,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 1,
+            "stun": 1
+          }
+        },
+        {
+          "release": 5503,
+          "originalContact": 10,
+          "originalStun": 10,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 7,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 7,
+            "stun": 7
+          }
+        },
+        {
+          "release": 5775,
+          "originalContact": 1,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 1,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 1,
+            "stun": null
+          }
+        },
+        {
+          "release": 6010,
+          "originalContact": 6,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 5,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 5,
+            "stun": null
+          }
+        },
+        {
+          "release": 6257,
+          "originalContact": 1,
+          "originalStun": 5,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 1,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 1,
+            "stun": 5
+          }
+        },
+        {
+          "release": 7211,
+          "originalContact": 1,
+          "originalStun": 3,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 1,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 1,
+            "stun": 3
+          }
+        },
+        {
+          "release": 7703,
+          "originalContact": 1,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 1,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 1,
+            "stun": null
+          }
+        },
+        {
+          "release": 8679,
+          "originalContact": 1,
+          "originalStun": 6,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 1,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 1,
+            "stun": 6
+          }
+        },
+        {
+          "release": 11272,
+          "originalContact": 2,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 2,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 2,
+            "stun": null
+          }
+        },
+        {
+          "release": 11567,
+          "originalContact": 1,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 1,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 1,
+            "stun": null
+          }
+        },
+        {
+          "release": 11804,
+          "originalContact": 9,
+          "originalStun": 9,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 9,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 9,
+            "stun": 9
+          }
+        },
+        {
+          "release": 14775,
+          "originalContact": 2,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 2,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 2,
+            "stun": null
+          }
+        },
+        {
+          "release": 14992,
+          "originalContact": 2,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 2,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 2,
+            "stun": null
+          }
+        },
+        {
+          "release": 15394,
+          "originalContact": 9,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 8,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 8,
+            "stun": null
+          }
+        },
+        {
+          "release": 15705,
+          "originalContact": 6,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 6,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 6,
+            "stun": null
+          }
+        },
+        {
+          "release": 16600,
+          "originalContact": 7,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 7,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 7,
+            "stun": null
+          }
+        },
+        {
+          "release": 16825,
+          "originalContact": 6,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 6,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 6,
+            "stun": null
+          }
+        },
+        {
+          "release": 17123,
+          "originalContact": 1,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 1,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 1,
+            "stun": null
+          }
+        },
+        {
+          "release": 18748,
+          "originalContact": 2,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 2,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 2,
+            "stun": null
+          }
+        },
+        {
+          "release": 18996,
+          "originalContact": 1,
+          "originalStun": 5,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 1,
+          "previousRay": {
+            "contact": 1,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 1,
+            "stun": 5
+          }
+        },
+        {
+          "release": 19215,
+          "originalContact": 3,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 3,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 3,
+            "stun": null
+          }
+        },
+        {
+          "release": 19801,
+          "originalContact": 1,
+          "originalStun": 6,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 1,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 1,
+            "stun": null
+          }
+        },
+        {
+          "release": 20083,
+          "originalContact": 5,
+          "originalStun": null,
+          "casterPositionAgeTicks": 0,
+          "targetPositionAgeTicks": 0,
+          "previousRay": {
+            "contact": 5,
+            "stun": null
+          },
+          "sweptBody": {
+            "contact": 5,
+            "stun": null
+          }
+        }
+      ]
+    }
+  ]
+}

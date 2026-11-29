@@ -1,0 +1,166 @@
+{
+  "gameplayVersion": 410,
+  "run": "4-mixed-6467a4eb",
+  "hostSha256": "9f6ce7f4a186c7c2f7158041fa81994c999d733c065a3e6d1de2b2b084b0dafc",
+  "clients": [
+    "client-1",
+    "client-2",
+    "client-3",
+    "client-4"
+  ],
+  "polomaHudSlot": 0,
+  "polomaCooldown": 0.2,
+  "spawn": 1262,
+  "entity": [
+    535,
+    1
+  ],
+  "healthSamples": [
+    [
+      1262,
+      50.0
+    ],
+    [
+      1282,
+      40.0
+    ],
+    [
+      1299,
+      30.0
+    ],
+    [
+      1326,
+      35.0
+    ],
+    [
+      1326,
+      40.0
+    ],
+    [
+      1350,
+      45.0
+    ],
+    [
+      1350,
+      50.0
+    ],
+    [
+      1365,
+      40.0
+    ],
+    [
+      1380,
+      30.0
+    ],
+    [
+      1395,
+      20.0
+    ],
+    [
+      1410,
+      10.0
+    ]
+  ],
+  "death": 1425,
+  "contacts": [
+    {
+      "tick": 1282,
+      "launch": 1279,
+      "type": 574221259
+    },
+    {
+      "tick": 1299,
+      "launch": 1296,
+      "type": 574221259
+    },
+    {
+      "tick": 1326,
+      "launch": 1323,
+      "type": 100153
+    },
+    {
+      "tick": 1326,
+      "launch": 1323,
+      "type": 524050210
+    },
+    {
+      "tick": 1350,
+      "launch": 1347,
+      "type": 100153
+    },
+    {
+      "tick": 1350,
+      "launch": 1347,
+      "type": 524050210
+    },
+    {
+      "tick": 1365,
+      "launch": 1362,
+      "type": 574221259
+    },
+    {
+      "tick": 1380,
+      "launch": 1377,
+      "type": 574221259
+    },
+    {
+      "tick": 1395,
+      "launch": 1392,
+      "type": 574221259
+    },
+    {
+      "tick": 1410,
+      "launch": 1407,
+      "type": 574221259
+    },
+    {
+      "tick": 1425,
+      "launch": 1422,
+      "type": 574221259
+    }
+  ],
+  "championContacts": [
+    {
+      "tick": 1492,
+      "target": [
+        214,
+        1
+      ],
+      "ally": false,
+      "targetHealthChange": -10.0,
+      "ownerHealthChange": 0.0,
+      "ownerEnergyChange": 6.0,
+      "status": 1178645011,
+      "statusRecipients": [
+        [
+          214,
+          1
+        ]
+      ],
+      "statusTicks": 180
+    },
+    {
+      "tick": 1586,
+      "target": [
+        200,
+        1
+      ],
+      "ally": true,
+      "targetHealthChange": 8.0,
+      "ownerHealthChange": 4.0,
+      "ownerEnergyChange": 6.0,
+      "status": 941011687,
+      "statusRecipients": [
+        [
+          200,
+          1
+        ],
+        [
+          212,
+          1
+        ]
+      ],
+      "statusTicks": 180
+    }
+  ]
+}

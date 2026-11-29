@@ -1,0 +1,852 @@
+{
+  "scope": "Speeds in map units per second. Original intervals require consecutive poses, a positive world clock step and unchanged nonzero reported input for at least three updates. Private speeds use the 30 Hz host clock. Each original median pools encounters at the same channel age. The players, map positions and movement inputs differ across encounters.",
+  "comparisons": [
+    {
+      "ability": 1755790702,
+      "originalVersions": [
+        409
+      ],
+      "privateVersion": 410,
+      "match": "4-mixed-0d15450c",
+      "zipSha256": "58b974d13564c94295292dd52e6f48a26c0ba66f8a65105297df75fea71d31e8",
+      "phases": {
+        "lateWindup": {
+          "comparedTicks": 19,
+          "meanAbsoluteSpeedDifference": 0.07515675257873226
+        },
+        "releaseTransition": {
+          "comparedTicks": 6,
+          "meanAbsoluteSpeedDifference": 0.02425234952918266
+        },
+        "steadyChannel": {
+          "comparedTicks": 21,
+          "meanAbsoluteSpeedDifference": 0.028986762320067565
+        }
+      },
+      "rows": [
+        {
+          "ticksFromRelease": -18,
+          "originalIntervals": 67,
+          "originalMedianSpeed": 1.7952001606973038,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.07979983930269618
+        },
+        {
+          "ticksFromRelease": -17,
+          "originalIntervals": 64,
+          "originalMedianSpeed": 1.7910823027994316,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.08391769720056841
+        },
+        {
+          "ticksFromRelease": -16,
+          "originalIntervals": 68,
+          "originalMedianSpeed": 1.7618830560854857,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.11311694391451432
+        },
+        {
+          "ticksFromRelease": -15,
+          "originalIntervals": 72,
+          "originalMedianSpeed": 1.8106203128382745,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.06437968716172549
+        },
+        {
+          "ticksFromRelease": -14,
+          "originalIntervals": 80,
+          "originalMedianSpeed": 1.8011777950432908,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.07382220495670921
+        },
+        {
+          "ticksFromRelease": -13,
+          "originalIntervals": 74,
+          "originalMedianSpeed": 1.801130347856056,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.07386965214394392
+        },
+        {
+          "ticksFromRelease": -12,
+          "originalIntervals": 77,
+          "originalMedianSpeed": 1.8150730205464531,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.05992697945354686
+        },
+        {
+          "ticksFromRelease": -11,
+          "originalIntervals": 74,
+          "originalMedianSpeed": 1.7862711906537214,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.08872880934627858
+        },
+        {
+          "ticksFromRelease": -10,
+          "originalIntervals": 80,
+          "originalMedianSpeed": 1.7741579205657514,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.10084207943424861
+        },
+        {
+          "ticksFromRelease": -9,
+          "originalIntervals": 76,
+          "originalMedianSpeed": 1.7971988222218578,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.07780117777814222
+        },
+        {
+          "ticksFromRelease": -8,
+          "originalIntervals": 77,
+          "originalMedianSpeed": 1.783931971472743,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.09106802852725693
+        },
+        {
+          "ticksFromRelease": -7,
+          "originalIntervals": 78,
+          "originalMedianSpeed": 1.8074880664065693,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.06751193359343066
+        },
+        {
+          "ticksFromRelease": -6,
+          "originalIntervals": 79,
+          "originalMedianSpeed": 1.8159176388233513,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.05908236117664867
+        },
+        {
+          "ticksFromRelease": -5,
+          "originalIntervals": 75,
+          "originalMedianSpeed": 1.8150618832235919,
+          "privateSpeed": 1.875003599999998,
+          "privateMinusOriginalMedian": 0.05994171677640625
+        },
+        {
+          "ticksFromRelease": -4,
+          "originalIntervals": 75,
+          "originalMedianSpeed": 1.8091761768148429,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.06582382318515712
+        },
+        {
+          "ticksFromRelease": -3,
+          "originalIntervals": 77,
+          "originalMedianSpeed": 1.816331470672821,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.05866852932717892
+        },
+        {
+          "ticksFromRelease": -2,
+          "originalIntervals": 77,
+          "originalMedianSpeed": 1.7851942589731198,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.08980574102688021
+        },
+        {
+          "ticksFromRelease": -1,
+          "originalIntervals": 81,
+          "originalMedianSpeed": 1.8142250000000057,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.06077499999999425
+        },
+        {
+          "ticksFromRelease": 0,
+          "originalIntervals": 81,
+          "originalMedianSpeed": 1.815903905309414,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.059096094690586076
+        },
+        {
+          "ticksFromRelease": 1,
+          "originalIntervals": 78,
+          "originalMedianSpeed": 1.103028645836015,
+          "privateSpeed": 1.125000599999999,
+          "privateMinusOriginalMedian": 0.02197195416398401
+        },
+        {
+          "ticksFromRelease": 2,
+          "originalIntervals": 76,
+          "originalMedianSpeed": 0.49833623773001096,
+          "privateSpeed": 0.562498800000002,
+          "privateMinusOriginalMedian": 0.06416256226999101
+        },
+        {
+          "ticksFromRelease": 3,
+          "originalIntervals": 73,
+          "originalMedianSpeed": 0.5480541176470625,
+          "privateSpeed": 0.5624984999999971,
+          "privateMinusOriginalMedian": 0.01444438235293466
+        },
+        {
+          "ticksFromRelease": 4,
+          "originalIntervals": 77,
+          "originalMedianSpeed": 0.5503261764989604,
+          "privateSpeed": 0.5624984999999971,
+          "privateMinusOriginalMedian": 0.012172323501036697
+        },
+        {
+          "ticksFromRelease": 5,
+          "originalIntervals": 77,
+          "originalMedianSpeed": 0.8403856957010891,
+          "privateSpeed": 0.8437515000000029,
+          "privateMinusOriginalMedian": 0.003365804298913755
+        },
+        {
+          "ticksFromRelease": 6,
+          "originalIntervals": 79,
+          "originalMedianSpeed": 1.0956035294117632,
+          "privateSpeed": 1.125000599999999,
+          "privateMinusOriginalMedian": 0.02939707058823582
+        },
+        {
+          "ticksFromRelease": 7,
+          "originalIntervals": 77,
+          "originalMedianSpeed": 1.0963358242567502,
+          "privateSpeed": 1.1250009000000039,
+          "privateMinusOriginalMedian": 0.02866507574325361
+        },
+        {
+          "ticksFromRelease": 8,
+          "originalIntervals": 74,
+          "originalMedianSpeed": 1.0966098529411654,
+          "privateSpeed": 1.125000599999999,
+          "privateMinusOriginalMedian": 0.0283907470588336
+        },
+        {
+          "ticksFromRelease": 9,
+          "originalIntervals": 73,
+          "originalMedianSpeed": 1.0963690644269843,
+          "privateSpeed": 1.125000599999999,
+          "privateMinusOriginalMedian": 0.028631535573014677
+        },
+        {
+          "ticksFromRelease": 10,
+          "originalIntervals": 76,
+          "originalMedianSpeed": 1.0961022354232053,
+          "privateSpeed": 1.1250008999999972,
+          "privateMinusOriginalMedian": 0.02889866457679191
+        },
+        {
+          "ticksFromRelease": 11,
+          "originalIntervals": 79,
+          "originalMedianSpeed": 1.0976194162021773,
+          "privateSpeed": 1.125000599999999,
+          "privateMinusOriginalMedian": 0.02738118379782173
+        },
+        {
+          "ticksFromRelease": 12,
+          "originalIntervals": 78,
+          "originalMedianSpeed": 1.0966087582669304,
+          "privateSpeed": 1.1250006000000057,
+          "privateMinusOriginalMedian": 0.028391841733075296
+        },
+        {
+          "ticksFromRelease": 13,
+          "originalIntervals": 72,
+          "originalMedianSpeed": 1.0969920588235271,
+          "privateSpeed": 1.1250008999999972,
+          "privateMinusOriginalMedian": 0.028008841176470067
+        },
+        {
+          "ticksFromRelease": 14,
+          "originalIntervals": 72,
+          "originalMedianSpeed": 1.0963424192769606,
+          "privateSpeed": 1.125000599999999,
+          "privateMinusOriginalMedian": 0.028658180723038384
+        },
+        {
+          "ticksFromRelease": 15,
+          "originalIntervals": 76,
+          "originalMedianSpeed": 1.0951058557662852,
+          "privateSpeed": 1.1250009000000039,
+          "privateMinusOriginalMedian": 0.029895044233718693
+        },
+        {
+          "ticksFromRelease": 16,
+          "originalIntervals": 82,
+          "originalMedianSpeed": 1.0945960866793216,
+          "privateSpeed": 1.125000599999999,
+          "privateMinusOriginalMedian": 0.030404513320677395
+        },
+        {
+          "ticksFromRelease": 17,
+          "originalIntervals": 78,
+          "originalMedianSpeed": 1.0971194467065077,
+          "privateSpeed": 1.125000599999999,
+          "privateMinusOriginalMedian": 0.02788115329349128
+        },
+        {
+          "ticksFromRelease": 18,
+          "originalIntervals": 73,
+          "originalMedianSpeed": 1.0920742249482307,
+          "privateSpeed": 1.1250008999999972,
+          "privateMinusOriginalMedian": 0.032926675051766496
+        },
+        {
+          "ticksFromRelease": 19,
+          "originalIntervals": 64,
+          "originalMedianSpeed": 1.0950970548590369,
+          "privateSpeed": 1.125000599999999,
+          "privateMinusOriginalMedian": 0.029903545140962162
+        },
+        {
+          "ticksFromRelease": 20,
+          "originalIntervals": 70,
+          "originalMedianSpeed": 1.0924380808651208,
+          "privateSpeed": 1.1250009000000039,
+          "privateMinusOriginalMedian": 0.032562819134883014
+        },
+        {
+          "ticksFromRelease": 21,
+          "originalIntervals": 76,
+          "originalMedianSpeed": 1.0990730593998776,
+          "privateSpeed": 1.125000599999999,
+          "privateMinusOriginalMedian": 0.025927540600121368
+        },
+        {
+          "ticksFromRelease": 22,
+          "originalIntervals": 74,
+          "originalMedianSpeed": 1.0962457180666143,
+          "privateSpeed": 1.125000599999999,
+          "privateMinusOriginalMedian": 0.028754881933384713
+        },
+        {
+          "ticksFromRelease": 23,
+          "originalIntervals": 76,
+          "originalMedianSpeed": 1.0963392827423566,
+          "privateSpeed": 1.1250009000000039,
+          "privateMinusOriginalMedian": 0.028661617257647265
+        },
+        {
+          "ticksFromRelease": 24,
+          "originalIntervals": 74,
+          "originalMedianSpeed": 1.0966310058862376,
+          "privateSpeed": 1.1250009000000039,
+          "privateMinusOriginalMedian": 0.028369894113766225
+        },
+        {
+          "ticksFromRelease": 25,
+          "originalIntervals": 72,
+          "originalMedianSpeed": 1.0965082259270473,
+          "privateSpeed": 1.125000599999999,
+          "privateMinusOriginalMedian": 0.028492374072951687
+        },
+        {
+          "ticksFromRelease": 26,
+          "originalIntervals": 70,
+          "originalMedianSpeed": 1.097493930865874,
+          "privateSpeed": 1.125000599999999,
+          "privateMinusOriginalMedian": 0.027506669134125028
+        },
+        {
+          "ticksFromRelease": 27,
+          "originalIntervals": 69,
+          "originalMedianSpeed": 1.0945916889483795,
+          "privateSpeed": 1.1250009000000039,
+          "privateMinusOriginalMedian": 0.030409211051624307
+        }
+      ]
+    },
+    {
+      "ability": 1373406035,
+      "originalVersions": [
+        409
+      ],
+      "privateVersion": 410,
+      "match": "6-mixed-f1876226",
+      "zipSha256": "58b974d13564c94295292dd52e6f48a26c0ba66f8a65105297df75fea71d31e8",
+      "phases": {
+        "lateWindup": {
+          "comparedTicks": 19,
+          "meanAbsoluteSpeedDifference": 0.07649809254813533
+        },
+        "releaseTransition": {
+          "comparedTicks": 6,
+          "meanAbsoluteSpeedDifference": 0.029213801902461256
+        },
+        "steadyChannel": {
+          "comparedTicks": 36,
+          "meanAbsoluteSpeedDifference": 0.026803251985499574
+        }
+      },
+      "rows": [
+        {
+          "ticksFromRelease": -18,
+          "originalIntervals": 65,
+          "originalMedianSpeed": 1.842828562461779,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.03217143753822094
+        },
+        {
+          "ticksFromRelease": -17,
+          "originalIntervals": 68,
+          "originalMedianSpeed": 1.8239440486552616,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.05105595134473839
+        },
+        {
+          "ticksFromRelease": -16,
+          "originalIntervals": 73,
+          "originalMedianSpeed": 1.8667996126939985,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.008200387306001478
+        },
+        {
+          "ticksFromRelease": -15,
+          "originalIntervals": 73,
+          "originalMedianSpeed": 1.7637364518887975,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.11126354811120254
+        },
+        {
+          "ticksFromRelease": -14,
+          "originalIntervals": 70,
+          "originalMedianSpeed": 1.7990623629424596,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.07593763705754042
+        },
+        {
+          "ticksFromRelease": -13,
+          "originalIntervals": 70,
+          "originalMedianSpeed": 1.8026088375699958,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.07239116243000421
+        },
+        {
+          "ticksFromRelease": -12,
+          "originalIntervals": 81,
+          "originalMedianSpeed": 1.8440727534469414,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.030927246553058563
+        },
+        {
+          "ticksFromRelease": -11,
+          "originalIntervals": 86,
+          "originalMedianSpeed": 1.7429013068070054,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.1320986931929946
+        },
+        {
+          "ticksFromRelease": -10,
+          "originalIntervals": 92,
+          "originalMedianSpeed": 1.727311659153787,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.14768834084621307
+        },
+        {
+          "ticksFromRelease": -9,
+          "originalIntervals": 86,
+          "originalMedianSpeed": 1.8058921011455293,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.06910789885447066
+        },
+        {
+          "ticksFromRelease": -8,
+          "originalIntervals": 84,
+          "originalMedianSpeed": 1.8099192843085974,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.06508071569140261
+        },
+        {
+          "ticksFromRelease": -7,
+          "originalIntervals": 89,
+          "originalMedianSpeed": 1.7577293642366099,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.11727063576339014
+        },
+        {
+          "ticksFromRelease": -6,
+          "originalIntervals": 86,
+          "originalMedianSpeed": 1.7480646704279392,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.12693532957206077
+        },
+        {
+          "ticksFromRelease": -5,
+          "originalIntervals": 85,
+          "originalMedianSpeed": 1.857689514363438,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.017310485636562012
+        },
+        {
+          "ticksFromRelease": -4,
+          "originalIntervals": 85,
+          "originalMedianSpeed": 1.7754438459149666,
+          "privateSpeed": 1.875003599999998,
+          "privateMinusOriginalMedian": 0.09955975408503148
+        },
+        {
+          "ticksFromRelease": -3,
+          "originalIntervals": 84,
+          "originalMedianSpeed": 1.8746830810882427,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.00031691891175733566
+        },
+        {
+          "ticksFromRelease": -2,
+          "originalIntervals": 84,
+          "originalMedianSpeed": 1.7695613361379796,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.10543866386202039
+        },
+        {
+          "ticksFromRelease": -1,
+          "originalIntervals": 84,
+          "originalMedianSpeed": 1.8216799767578835,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.05332002324211649
+        },
+        {
+          "ticksFromRelease": 0,
+          "originalIntervals": 84,
+          "originalMedianSpeed": 1.7376110715842148,
+          "privateSpeed": 1.875,
+          "privateMinusOriginalMedian": 0.1373889284157852
+        },
+        {
+          "ticksFromRelease": 1,
+          "originalIntervals": 83,
+          "originalMedianSpeed": 1.1989158823529322,
+          "privateSpeed": 1.1250008999999972,
+          "privateMinusOriginalMedian": -0.07391498235293503
+        },
+        {
+          "ticksFromRelease": 2,
+          "originalIntervals": 82,
+          "originalMedianSpeed": 0.5228378704421428,
+          "privateSpeed": 0.5624985000000038,
+          "privateMinusOriginalMedian": 0.03966062955786098
+        },
+        {
+          "ticksFromRelease": 3,
+          "originalIntervals": 91,
+          "originalMedianSpeed": 0.5644656033807192,
+          "privateSpeed": 0.5624984999999971,
+          "privateMinusOriginalMedian": -0.001967103380722035
+        },
+        {
+          "ticksFromRelease": 4,
+          "originalIntervals": 90,
+          "originalMedianSpeed": 0.5498149999999993,
+          "privateSpeed": 0.5624984999999971,
+          "privateMinusOriginalMedian": 0.01268349999999785
+        },
+        {
+          "ticksFromRelease": 5,
+          "originalIntervals": 88,
+          "originalMedianSpeed": 0.8503056012871906,
+          "privateSpeed": 0.8437515000000029,
+          "privateMinusOriginalMedian": -0.006554101287187697
+        },
+        {
+          "ticksFromRelease": 6,
+          "originalIntervals": 87,
+          "originalMedianSpeed": 1.0844984051639333,
+          "privateSpeed": 1.1250008999999972,
+          "privateMinusOriginalMedian": 0.04050249483606394
+        },
+        {
+          "ticksFromRelease": 7,
+          "originalIntervals": 85,
+          "originalMedianSpeed": 1.1248823529412026,
+          "privateSpeed": 1.1250006000000057,
+          "privateMinusOriginalMedian": 0.00011824705880303377
+        },
+        {
+          "ticksFromRelease": 8,
+          "originalIntervals": 86,
+          "originalMedianSpeed": 1.1171131035767983,
+          "privateSpeed": 1.125000599999999,
+          "privateMinusOriginalMedian": 0.007887496423200746
+        },
+        {
+          "ticksFromRelease": 9,
+          "originalIntervals": 79,
+          "originalMedianSpeed": 1.0756953417322965,
+          "privateSpeed": 1.1250008999999972,
+          "privateMinusOriginalMedian": 0.049305558267700667
+        },
+        {
+          "ticksFromRelease": 10,
+          "originalIntervals": 78,
+          "originalMedianSpeed": 1.0862609000097132,
+          "privateSpeed": 1.125000599999999,
+          "privateMinusOriginalMedian": 0.038739699990285814
+        },
+        {
+          "ticksFromRelease": 11,
+          "originalIntervals": 80,
+          "originalMedianSpeed": 1.147106163353543,
+          "privateSpeed": 1.1250009000000039,
+          "privateMinusOriginalMedian": -0.02210526335353924
+        },
+        {
+          "ticksFromRelease": 12,
+          "originalIntervals": 83,
+          "originalMedianSpeed": 1.1208478531589918,
+          "privateSpeed": 1.125000599999999,
+          "privateMinusOriginalMedian": 0.004152746841007193
+        },
+        {
+          "ticksFromRelease": 13,
+          "originalIntervals": 79,
+          "originalMedianSpeed": 1.1253804076706,
+          "privateSpeed": 1.125000599999999,
+          "privateMinusOriginalMedian": -0.0003798076706009734
+        },
+        {
+          "ticksFromRelease": 14,
+          "originalIntervals": 83,
+          "originalMedianSpeed": 1.0815730856985393,
+          "privateSpeed": 1.1250008999999972,
+          "privateMinusOriginalMedian": 0.04342781430145792
+        },
+        {
+          "ticksFromRelease": 15,
+          "originalIntervals": 81,
+          "originalMedianSpeed": 1.0878151519032073,
+          "privateSpeed": 1.1250006000000057,
+          "privateMinusOriginalMedian": 0.03718544809679836
+        },
+        {
+          "ticksFromRelease": 16,
+          "originalIntervals": 81,
+          "originalMedianSpeed": 1.1491119511039865,
+          "privateSpeed": 1.125000599999999,
+          "privateMinusOriginalMedian": -0.024111351103987433
+        },
+        {
+          "ticksFromRelease": 17,
+          "originalIntervals": 84,
+          "originalMedianSpeed": 1.135992071821851,
+          "privateSpeed": 1.1250008999999972,
+          "privateMinusOriginalMedian": -0.010991171821853829
+        },
+        {
+          "ticksFromRelease": 18,
+          "originalIntervals": 88,
+          "originalMedianSpeed": 1.0895470588235274,
+          "privateSpeed": 1.125000599999999,
+          "privateMinusOriginalMedian": 0.03545354117647159
+        },
+        {
+          "ticksFromRelease": 19,
+          "originalIntervals": 91,
+          "originalMedianSpeed": 1.1649099999999635,
+          "privateSpeed": 1.1250009000000039,
+          "privateMinusOriginalMedian": -0.03990909999995962
+        },
+        {
+          "ticksFromRelease": 20,
+          "originalIntervals": 83,
+          "originalMedianSpeed": 1.0728808487426353,
+          "privateSpeed": 1.125000599999999,
+          "privateMinusOriginalMedian": 0.05211975125736368
+        },
+        {
+          "ticksFromRelease": 21,
+          "originalIntervals": 83,
+          "originalMedianSpeed": 1.097622558823529,
+          "privateSpeed": 1.125000599999999,
+          "privateMinusOriginalMedian": 0.027378041176469914
+        },
+        {
+          "ticksFromRelease": 22,
+          "originalIntervals": 84,
+          "originalMedianSpeed": 1.1010345588235309,
+          "privateSpeed": 1.1250008999999972,
+          "privateMinusOriginalMedian": 0.023966341176466344
+        },
+        {
+          "ticksFromRelease": 23,
+          "originalIntervals": 78,
+          "originalMedianSpeed": 1.1269086323529378,
+          "privateSpeed": 1.1250006000000057,
+          "privateMinusOriginalMedian": -0.001908032352932132
+        },
+        {
+          "ticksFromRelease": 24,
+          "originalIntervals": 82,
+          "originalMedianSpeed": 1.1362518601900498,
+          "privateSpeed": 1.1250008999999972,
+          "privateMinusOriginalMedian": -0.011250960190052561
+        },
+        {
+          "ticksFromRelease": 25,
+          "originalIntervals": 79,
+          "originalMedianSpeed": 1.0945938235294015,
+          "privateSpeed": 1.125000599999999,
+          "privateMinusOriginalMedian": 0.03040677647059753
+        },
+        {
+          "ticksFromRelease": 26,
+          "originalIntervals": 81,
+          "originalMedianSpeed": 1.1410429411764773,
+          "privateSpeed": 1.125000599999999,
+          "privateMinusOriginalMedian": -0.016042341176478292
+        },
+        {
+          "ticksFromRelease": 27,
+          "originalIntervals": 80,
+          "originalMedianSpeed": 1.1156746628360583,
+          "privateSpeed": 1.1250008999999972,
+          "privateMinusOriginalMedian": 0.009326237163938877
+        },
+        {
+          "ticksFromRelease": 28,
+          "originalIntervals": 77,
+          "originalMedianSpeed": 1.1057032896928936,
+          "privateSpeed": 1.1250006000000057,
+          "privateMinusOriginalMedian": 0.019297310307112125
+        },
+        {
+          "ticksFromRelease": 29,
+          "originalIntervals": 80,
+          "originalMedianSpeed": 1.1106238235294115,
+          "privateSpeed": 1.1250008999999972,
+          "privateMinusOriginalMedian": 0.014377076470585726
+        },
+        {
+          "ticksFromRelease": 30,
+          "originalIntervals": 68,
+          "originalMedianSpeed": 1.1289264961465337,
+          "privateSpeed": 1.125000599999999,
+          "privateMinusOriginalMedian": -0.003925896146534713
+        },
+        {
+          "ticksFromRelease": 31,
+          "originalIntervals": 69,
+          "originalMedianSpeed": 1.1268994395623388,
+          "privateSpeed": 1.125000599999999,
+          "privateMinusOriginalMedian": -0.0018988395623398269
+        },
+        {
+          "ticksFromRelease": 32,
+          "originalIntervals": 70,
+          "originalMedianSpeed": 1.0605147058823357,
+          "privateSpeed": 1.1250009000000039,
+          "privateMinusOriginalMedian": 0.0644861941176682
+        },
+        {
+          "ticksFromRelease": 33,
+          "originalIntervals": 79,
+          "originalMedianSpeed": 1.1163296173005668,
+          "privateSpeed": 1.125000599999999,
+          "privateMinusOriginalMedian": 0.008670982699432228
+        },
+        {
+          "ticksFromRelease": 34,
+          "originalIntervals": 74,
+          "originalMedianSpeed": 1.0657350196645123,
+          "privateSpeed": 1.1250008999999972,
+          "privateMinusOriginalMedian": 0.059265880335484855
+        },
+        {
+          "ticksFromRelease": 35,
+          "originalIntervals": 74,
+          "originalMedianSpeed": 1.0645351169726514,
+          "privateSpeed": 1.125000599999999,
+          "privateMinusOriginalMedian": 0.060465483027347666
+        },
+        {
+          "ticksFromRelease": 36,
+          "originalIntervals": 72,
+          "originalMedianSpeed": 1.1519028135232978,
+          "privateSpeed": 1.1250006000000057,
+          "privateMinusOriginalMedian": -0.02690221352329214
+        },
+        {
+          "ticksFromRelease": 37,
+          "originalIntervals": 74,
+          "originalMedianSpeed": 1.0755521308927385,
+          "privateSpeed": 1.1250008999999972,
+          "privateMinusOriginalMedian": 0.049448769107258705
+        },
+        {
+          "ticksFromRelease": 38,
+          "originalIntervals": 69,
+          "originalMedianSpeed": 1.107047058823539,
+          "privateSpeed": 1.125000599999999,
+          "privateMinusOriginalMedian": 0.017953541176459975
+        },
+        {
+          "ticksFromRelease": 39,
+          "originalIntervals": 68,
+          "originalMedianSpeed": 1.052042314635555,
+          "privateSpeed": 1.125000599999999,
+          "privateMinusOriginalMedian": 0.07295828536444393
+        },
+        {
+          "ticksFromRelease": 40,
+          "originalIntervals": 65,
+          "originalMedianSpeed": 1.122867370588235,
+          "privateSpeed": 1.1250009000000039,
+          "privateMinusOriginalMedian": 0.0021335294117688086
+        },
+        {
+          "ticksFromRelease": 41,
+          "originalIntervals": 70,
+          "originalMedianSpeed": 1.0875261487563685,
+          "privateSpeed": 1.125000599999999,
+          "privateMinusOriginalMedian": 0.03747445124363047
+        },
+        {
+          "ticksFromRelease": 42,
+          "originalIntervals": 68,
+          "originalMedianSpeed": 1.0855080080853377,
+          "privateSpeed": 1.1250008999999972,
+          "privateMinusOriginalMedian": 0.039492891914659545
+        }
+      ]
+    }
+  ],
+  "priorMatches": [
+    {
+      "ability": 1755790702,
+      "originalVersions": [
+        409
+      ],
+      "privateVersion": 410,
+      "match": "4-mixed-26ff9c00",
+      "zipSha256": "71bca07f07aedd856f766a32df96a730c163ca685328ca97f0a5ae7532f37424",
+      "phases": {
+        "lateWindup": {
+          "comparedTicks": 19,
+          "meanAbsoluteSpeedDifference": 0.07515656310504815
+        },
+        "releaseTransition": {
+          "comparedTicks": 6,
+          "meanAbsoluteSpeedDifference": 0.35237759952918246
+        },
+        "steadyChannel": {
+          "comparedTicks": 21,
+          "meanAbsoluteSpeedDifference": 0.028986776605781132
+        }
+      }
+    },
+    {
+      "ability": 1373406035,
+      "originalVersions": [
+        409
+      ],
+      "privateVersion": 410,
+      "match": "6-mixed-74022190",
+      "zipSha256": "71bca07f07aedd856f766a32df96a730c163ca685328ca97f0a5ae7532f37424",
+      "phases": {
+        "lateWindup": {
+          "comparedTicks": 19,
+          "meanAbsoluteSpeedDifference": 0.07649790307445122
+        },
+        "releaseTransition": {
+          "comparedTicks": 6,
+          "meanAbsoluteSpeedDifference": 0.354499600346492
+        },
+        "steadyChannel": {
+          "comparedTicks": 36,
+          "meanAbsoluteSpeedDifference": 0.026802983652165872
+        }
+      }
+    }
+  ]
+}

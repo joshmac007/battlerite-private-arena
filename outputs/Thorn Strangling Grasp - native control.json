@@ -1,0 +1,62 @@
+{
+  "run": "4-mixed-5bfee3e2",
+  "hostSha256": "64e4839f23d049d5125edfc27ae08606559efe88cf495d1e2fec34d9e3e5b4aa",
+  "clients": [
+    {
+      "client": "client-1",
+      "recording": "261129-144026.clientreplay",
+      "decodedSnapshots": 1162
+    },
+    {
+      "client": "client-2",
+      "recording": "261129-144028.clientreplay",
+      "decodedSnapshots": 1162
+    },
+    {
+      "client": "client-3",
+      "recording": "261129-144029.clientreplay",
+      "decodedSnapshots": 1162
+    },
+    {
+      "client": "client-4",
+      "recording": "261129-144030.clientreplay",
+      "decodedSnapshots": 1162
+    }
+  ],
+  "roster": "Lucie+Potency,Ashka,Freya,Thorn+StranglingGrasp",
+  "casts": [
+    {
+      "release": 864,
+      "returnStart": 891,
+      "roots": [
+        {
+          "target": 200,
+          "start": 891,
+          "end": 936,
+          "removal": "natural"
+        },
+        {
+          "target": 212,
+          "start": 891,
+          "end": 936,
+          "removal": "natural"
+        }
+      ]
+    },
+    {
+      "release": 1127,
+      "returnStart": 1154,
+      "roots": [
+        {
+          "target": 200,
+          "start": 1154,
+          "end": 1194,
+          "removal": "Lucie Clarity"
+        }
+      ]
+    }
+  ],
+  "toxicRelease": 913,
+  "toxicHit": 923,
+  "clarityRelease": 1177
+}

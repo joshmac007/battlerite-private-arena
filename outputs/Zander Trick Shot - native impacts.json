@@ -1,0 +1,142 @@
+{
+  "run": "4-mixed-64cb4264",
+  "hostSha256": "62cd8746a8f49990183cb2adc77f8fd0fae72e2bedfa983ec5a8aa1b0c46112d",
+  "gameplayVersion": 410,
+  "clients": [
+    "client-1",
+    "client-2",
+    "client-3",
+    "client-4"
+  ],
+  "imageSpawn": 977,
+  "imagePosition": [
+    0.11,
+    3.97
+  ],
+  "volleys": [
+    {
+      "tick": 1056,
+      "cards": [
+        [
+          100153,
+          [
+            4.31,
+            3.96
+          ],
+          1061
+        ],
+        [
+          342726782,
+          [
+            0.91,
+            3.92
+          ],
+          1057
+        ],
+        [
+          524050210,
+          [
+            4.31,
+            3.96
+          ],
+          1061
+        ],
+        [
+          1344667619,
+          [
+            0.91,
+            3.92
+          ],
+          1057
+        ],
+        [
+          1736058159,
+          [
+            4.31,
+            3.96
+          ],
+          1061
+        ]
+      ],
+      "castStart": 1046,
+      "observedWindupSeconds": [
+        0.03,
+        0.07,
+        0.1,
+        0.13,
+        0.17,
+        0.2,
+        0.23,
+        0.27,
+        0.3,
+        0.33
+      ],
+      "impacts": [
+        {
+          "tick": 1057,
+          "siriusHealthLost": 12.0,
+          "zanderEnergyGained": 6.0
+        },
+        {
+          "tick": 1061,
+          "siriusHealthLost": 18.0,
+          "zanderEnergyGained": 9.0
+        }
+      ]
+    },
+    {
+      "tick": 1086,
+      "cards": [
+        [
+          100153,
+          [
+            4.31,
+            3.96
+          ],
+          1091
+        ],
+        [
+          524050210,
+          [
+            4.31,
+            3.96
+          ],
+          1091
+        ],
+        [
+          1610903509,
+          [
+            0.91,
+            3.92
+          ],
+          1087
+        ]
+      ],
+      "castStart": 1076,
+      "observedWindupSeconds": [
+        0.03,
+        0.07,
+        0.1,
+        0.13,
+        0.17,
+        0.2,
+        0.23,
+        0.27,
+        0.3,
+        0.33
+      ],
+      "impacts": [
+        {
+          "tick": 1087,
+          "siriusHealthLost": 6.0,
+          "zanderEnergyGained": 0.0
+        },
+        {
+          "tick": 1091,
+          "siriusHealthLost": 12.0,
+          "zanderEnergyGained": 6.0
+        }
+      ]
+    }
+  ]
+}

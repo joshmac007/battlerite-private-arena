@@ -1,0 +1,963 @@
+{
+  "gameplayVersion": 410,
+  "match": "4-mixed-9d71f589",
+  "hostSha256": "b2b92319cf9f0d72170f86fc301d79c71c87f6a2601482ee78f3743eae664fe9",
+  "clients": [
+    {
+      "client": "client-1",
+      "replay": "261128-225917.clientreplay",
+      "combat": {
+        "flightClocks": [
+          {
+            "release": 1192,
+            "end": 1193,
+            "recordedSeconds": 0.03333333507180214,
+            "elapsedSeconds": 0.033
+          },
+          {
+            "release": 1205,
+            "end": 1207,
+            "recordedSeconds": 0.06666667014360428,
+            "elapsedSeconds": 0.067
+          },
+          {
+            "release": 1220,
+            "end": 1224,
+            "recordedSeconds": 0.13333334028720856,
+            "elapsedSeconds": 0.134
+          },
+          {
+            "release": 1235,
+            "end": 1240,
+            "recordedSeconds": 0.1666666716337204,
+            "elapsedSeconds": 0.167
+          },
+          {
+            "release": 1263,
+            "end": 1272,
+            "recordedSeconds": 0.30000001192092896,
+            "elapsedSeconds": 0.3
+          }
+        ],
+        "ability": 1359088453,
+        "rites": [
+          1057094168
+        ],
+        "release": 1191,
+        "channelEnd": 1235,
+        "firstCastingFlag": 1164,
+        "postCastClear": 1197,
+        "nativeChannelProgressSamples": 44,
+        "boltOffsets": [
+          1,
+          14,
+          29,
+          44
+        ],
+        "impacts": [
+          {
+            "tick": 1193,
+            "directHealthLoss": 16.0,
+            "energyGain": 6.0
+          },
+          {
+            "tick": 1207,
+            "directHealthLoss": 16.0,
+            "energyGain": 6.0
+          },
+          {
+            "tick": 1224,
+            "directHealthLoss": 16.0,
+            "energyGain": 6.0
+          },
+          {
+            "tick": 1240,
+            "directHealthLoss": 16.0,
+            "energyGain": 6.0
+          },
+          {
+            "tick": 1272,
+            "directHealthLoss": 15.0,
+            "energyGain": 6.0
+          }
+        ],
+        "replacementLinks": [
+          {
+            "tick": 1207,
+            "old": [
+              502,
+              1
+            ],
+            "new": [
+              505,
+              1
+            ]
+          },
+          {
+            "tick": 1224,
+            "old": [
+              505,
+              1
+            ],
+            "new": [
+              508,
+              1
+            ]
+          },
+          {
+            "tick": 1240,
+            "old": [
+              508,
+              1
+            ],
+            "new": [
+              511,
+              1
+            ]
+          },
+          {
+            "tick": 1272,
+            "old": [
+              511,
+              1
+            ],
+            "new": [
+              514,
+              1
+            ]
+          }
+        ],
+        "lastIgnitePulses": [
+          {
+            "age": 1,
+            "elapsedMillis": 33,
+            "before": 173.0,
+            "after": 171.0,
+            "change": -2.0
+          },
+          {
+            "age": 45,
+            "elapsedMillis": 1500,
+            "before": 171.0,
+            "after": 169.0,
+            "change": -2.0
+          },
+          {
+            "age": 90,
+            "elapsedMillis": 3000,
+            "before": 169.0,
+            "after": 167.0,
+            "change": -2.0
+          },
+          {
+            "age": 135,
+            "elapsedMillis": 4500,
+            "before": 167.0,
+            "after": 165.0,
+            "change": -2.0
+          }
+        ],
+        "allProjectilesHitTarget": [
+          210,
+          1
+        ],
+        "knockbackMotion": [
+          {
+            "impact": 1193,
+            "origin": [
+              1.15743411,
+              0.9919729
+            ],
+            "endpoint": [
+              2.16,
+              0.99
+            ],
+            "positionErrorsByTick": [
+              0.0016423718899501246,
+              0.0024918301193642767,
+              0.002781382992152209,
+              0.0027940658230990382
+            ]
+          },
+          {
+            "impact": 1207,
+            "origin": [
+              2.15742946,
+              0.988904953
+            ],
+            "endpoint": [
+              3.16,
+              0.99
+            ],
+            "positionErrorsByTick": [
+              0.0028775178098012165,
+              0.004365729580805735,
+              0.00487304564554536,
+              0.004895180343572726
+            ]
+          },
+          {
+            "impact": 1224,
+            "origin": [
+              3.15742469,
+              0.985837
+            ],
+            "endpoint": [
+              4.16,
+              0.98
+            ],
+            "positionErrorsByTick": [
+              0.0022245925056210867,
+              0.003375314568237479,
+              0.0037677117129012757,
+              0.0037846744906266717
+            ]
+          },
+          {
+            "impact": 1240,
+            "origin": [
+              4.15742,
+              0.982769
+            ],
+            "endpoint": [
+              5.16,
+              0.98
+            ],
+            "positionErrorsByTick": [
+              0.0015293478386888973,
+              0.002320389200635172,
+              0.002590261503019787,
+              0.002601842565926355
+            ]
+          }
+        ]
+      },
+      "owner": null
+    },
+    {
+      "client": "client-2",
+      "replay": "261128-225932.clientreplay",
+      "combat": {
+        "flightClocks": [
+          {
+            "release": 1192,
+            "end": 1193,
+            "recordedSeconds": 0.03333333507180214,
+            "elapsedSeconds": 0.033
+          },
+          {
+            "release": 1205,
+            "end": 1207,
+            "recordedSeconds": 0.06666667014360428,
+            "elapsedSeconds": 0.067
+          },
+          {
+            "release": 1220,
+            "end": 1224,
+            "recordedSeconds": 0.13333334028720856,
+            "elapsedSeconds": 0.134
+          },
+          {
+            "release": 1235,
+            "end": 1240,
+            "recordedSeconds": 0.1666666716337204,
+            "elapsedSeconds": 0.167
+          },
+          {
+            "release": 1263,
+            "end": 1272,
+            "recordedSeconds": 0.30000001192092896,
+            "elapsedSeconds": 0.3
+          }
+        ],
+        "ability": 1359088453,
+        "rites": [
+          1057094168
+        ],
+        "release": 1191,
+        "channelEnd": 1235,
+        "firstCastingFlag": 1164,
+        "postCastClear": 1197,
+        "nativeChannelProgressSamples": 44,
+        "boltOffsets": [
+          1,
+          14,
+          29,
+          44
+        ],
+        "impacts": [
+          {
+            "tick": 1193,
+            "directHealthLoss": 16.0,
+            "energyGain": 6.0
+          },
+          {
+            "tick": 1207,
+            "directHealthLoss": 16.0,
+            "energyGain": 6.0
+          },
+          {
+            "tick": 1224,
+            "directHealthLoss": 16.0,
+            "energyGain": 6.0
+          },
+          {
+            "tick": 1240,
+            "directHealthLoss": 16.0,
+            "energyGain": 6.0
+          },
+          {
+            "tick": 1272,
+            "directHealthLoss": 15.0,
+            "energyGain": 6.0
+          }
+        ],
+        "replacementLinks": [
+          {
+            "tick": 1207,
+            "old": [
+              502,
+              1
+            ],
+            "new": [
+              505,
+              1
+            ]
+          },
+          {
+            "tick": 1224,
+            "old": [
+              505,
+              1
+            ],
+            "new": [
+              508,
+              1
+            ]
+          },
+          {
+            "tick": 1240,
+            "old": [
+              508,
+              1
+            ],
+            "new": [
+              511,
+              1
+            ]
+          },
+          {
+            "tick": 1272,
+            "old": [
+              511,
+              1
+            ],
+            "new": [
+              514,
+              1
+            ]
+          }
+        ],
+        "lastIgnitePulses": [
+          {
+            "age": 1,
+            "elapsedMillis": 33,
+            "before": 173.0,
+            "after": 171.0,
+            "change": -2.0
+          },
+          {
+            "age": 45,
+            "elapsedMillis": 1500,
+            "before": 171.0,
+            "after": 169.0,
+            "change": -2.0
+          },
+          {
+            "age": 90,
+            "elapsedMillis": 3000,
+            "before": 169.0,
+            "after": 167.0,
+            "change": -2.0
+          },
+          {
+            "age": 135,
+            "elapsedMillis": 4500,
+            "before": 167.0,
+            "after": 165.0,
+            "change": -2.0
+          }
+        ],
+        "allProjectilesHitTarget": [
+          210,
+          1
+        ],
+        "knockbackMotion": [
+          {
+            "impact": 1193,
+            "origin": [
+              1.15743411,
+              0.9919729
+            ],
+            "endpoint": [
+              2.16,
+              0.99
+            ],
+            "positionErrorsByTick": [
+              0.0016423718899501246,
+              0.0024918301193642767,
+              0.002781382992152209,
+              0.0027940658230990382
+            ]
+          },
+          {
+            "impact": 1207,
+            "origin": [
+              2.15742946,
+              0.988904953
+            ],
+            "endpoint": [
+              3.16,
+              0.99
+            ],
+            "positionErrorsByTick": [
+              0.0028775178098012165,
+              0.004365729580805735,
+              0.00487304564554536,
+              0.004895180343572726
+            ]
+          },
+          {
+            "impact": 1224,
+            "origin": [
+              3.15742469,
+              0.985837
+            ],
+            "endpoint": [
+              4.16,
+              0.98
+            ],
+            "positionErrorsByTick": [
+              0.0022245925056210867,
+              0.003375314568237479,
+              0.0037677117129012757,
+              0.0037846744906266717
+            ]
+          },
+          {
+            "impact": 1240,
+            "origin": [
+              4.15742,
+              0.982769
+            ],
+            "endpoint": [
+              5.16,
+              0.98
+            ],
+            "positionErrorsByTick": [
+              0.0015293478386888973,
+              0.002320389200635172,
+              0.002590261503019787,
+              0.002601842565926355
+            ]
+          }
+        ]
+      },
+      "owner": null
+    },
+    {
+      "client": "client-3",
+      "replay": "261128-225945.clientreplay",
+      "combat": {
+        "flightClocks": [
+          {
+            "release": 1192,
+            "end": 1193,
+            "recordedSeconds": 0.03333333507180214,
+            "elapsedSeconds": 0.033
+          },
+          {
+            "release": 1205,
+            "end": 1207,
+            "recordedSeconds": 0.06666667014360428,
+            "elapsedSeconds": 0.067
+          },
+          {
+            "release": 1220,
+            "end": 1224,
+            "recordedSeconds": 0.13333334028720856,
+            "elapsedSeconds": 0.134
+          },
+          {
+            "release": 1235,
+            "end": 1240,
+            "recordedSeconds": 0.1666666716337204,
+            "elapsedSeconds": 0.167
+          },
+          {
+            "release": 1263,
+            "end": 1272,
+            "recordedSeconds": 0.30000001192092896,
+            "elapsedSeconds": 0.3
+          }
+        ],
+        "ability": 1359088453,
+        "rites": [
+          1057094168
+        ],
+        "release": 1191,
+        "channelEnd": 1235,
+        "firstCastingFlag": 1164,
+        "postCastClear": 1197,
+        "nativeChannelProgressSamples": 44,
+        "boltOffsets": [
+          1,
+          14,
+          29,
+          44
+        ],
+        "impacts": [
+          {
+            "tick": 1193,
+            "directHealthLoss": 16.0,
+            "energyGain": 6.0
+          },
+          {
+            "tick": 1207,
+            "directHealthLoss": 16.0,
+            "energyGain": 6.0
+          },
+          {
+            "tick": 1224,
+            "directHealthLoss": 16.0,
+            "energyGain": 6.0
+          },
+          {
+            "tick": 1240,
+            "directHealthLoss": 16.0,
+            "energyGain": 6.0
+          },
+          {
+            "tick": 1272,
+            "directHealthLoss": 15.0,
+            "energyGain": 6.0
+          }
+        ],
+        "replacementLinks": [
+          {
+            "tick": 1207,
+            "old": [
+              502,
+              1
+            ],
+            "new": [
+              505,
+              1
+            ]
+          },
+          {
+            "tick": 1224,
+            "old": [
+              505,
+              1
+            ],
+            "new": [
+              508,
+              1
+            ]
+          },
+          {
+            "tick": 1240,
+            "old": [
+              508,
+              1
+            ],
+            "new": [
+              511,
+              1
+            ]
+          },
+          {
+            "tick": 1272,
+            "old": [
+              511,
+              1
+            ],
+            "new": [
+              514,
+              1
+            ]
+          }
+        ],
+        "lastIgnitePulses": [
+          {
+            "age": 1,
+            "elapsedMillis": 33,
+            "before": 173.0,
+            "after": 171.0,
+            "change": -2.0
+          },
+          {
+            "age": 45,
+            "elapsedMillis": 1500,
+            "before": 171.0,
+            "after": 169.0,
+            "change": -2.0
+          },
+          {
+            "age": 90,
+            "elapsedMillis": 3000,
+            "before": 169.0,
+            "after": 167.0,
+            "change": -2.0
+          },
+          {
+            "age": 135,
+            "elapsedMillis": 4500,
+            "before": 167.0,
+            "after": 165.0,
+            "change": -2.0
+          }
+        ],
+        "allProjectilesHitTarget": [
+          210,
+          1
+        ],
+        "knockbackMotion": [
+          {
+            "impact": 1193,
+            "origin": [
+              1.15743411,
+              0.9919729
+            ],
+            "endpoint": [
+              2.16,
+              0.99
+            ],
+            "positionErrorsByTick": [
+              0.0016423718899501246,
+              0.0024918301193642767,
+              0.002781382992152209,
+              0.0027940658230990382
+            ]
+          },
+          {
+            "impact": 1207,
+            "origin": [
+              2.15742946,
+              0.988904953
+            ],
+            "endpoint": [
+              3.16,
+              0.99
+            ],
+            "positionErrorsByTick": [
+              0.0028775178098012165,
+              0.004365729580805735,
+              0.00487304564554536,
+              0.004895180343572726
+            ]
+          },
+          {
+            "impact": 1224,
+            "origin": [
+              3.15742469,
+              0.985837
+            ],
+            "endpoint": [
+              4.16,
+              0.98
+            ],
+            "positionErrorsByTick": [
+              0.0022245925056210867,
+              0.003375314568237479,
+              0.0037677117129012757,
+              0.0037846744906266717
+            ]
+          },
+          {
+            "impact": 1240,
+            "origin": [
+              4.15742,
+              0.982769
+            ],
+            "endpoint": [
+              5.16,
+              0.98
+            ],
+            "positionErrorsByTick": [
+              0.0015293478386888973,
+              0.002320389200635172,
+              0.002590261503019787,
+              0.002601842565926355
+            ]
+          }
+        ]
+      },
+      "owner": {
+        "renderedClips": [
+          "Igniter_Firestorm_Base_Exec"
+        ],
+        "nativeM2Deadlines": [
+          46.9
+        ]
+      }
+    },
+    {
+      "client": "client-4",
+      "replay": "261128-230002.clientreplay",
+      "combat": {
+        "flightClocks": [
+          {
+            "release": 1192,
+            "end": 1193,
+            "recordedSeconds": 0.03333333507180214,
+            "elapsedSeconds": 0.033
+          },
+          {
+            "release": 1205,
+            "end": 1207,
+            "recordedSeconds": 0.06666667014360428,
+            "elapsedSeconds": 0.067
+          },
+          {
+            "release": 1220,
+            "end": 1224,
+            "recordedSeconds": 0.13333334028720856,
+            "elapsedSeconds": 0.134
+          },
+          {
+            "release": 1235,
+            "end": 1240,
+            "recordedSeconds": 0.1666666716337204,
+            "elapsedSeconds": 0.167
+          },
+          {
+            "release": 1263,
+            "end": 1272,
+            "recordedSeconds": 0.30000001192092896,
+            "elapsedSeconds": 0.3
+          }
+        ],
+        "ability": 1359088453,
+        "rites": [
+          1057094168
+        ],
+        "release": 1191,
+        "channelEnd": 1235,
+        "firstCastingFlag": 1164,
+        "postCastClear": 1197,
+        "nativeChannelProgressSamples": 44,
+        "boltOffsets": [
+          1,
+          14,
+          29,
+          44
+        ],
+        "impacts": [
+          {
+            "tick": 1193,
+            "directHealthLoss": 16.0,
+            "energyGain": 6.0
+          },
+          {
+            "tick": 1207,
+            "directHealthLoss": 16.0,
+            "energyGain": 6.0
+          },
+          {
+            "tick": 1224,
+            "directHealthLoss": 16.0,
+            "energyGain": 6.0
+          },
+          {
+            "tick": 1240,
+            "directHealthLoss": 16.0,
+            "energyGain": 6.0
+          },
+          {
+            "tick": 1272,
+            "directHealthLoss": 15.0,
+            "energyGain": 6.0
+          }
+        ],
+        "replacementLinks": [
+          {
+            "tick": 1207,
+            "old": [
+              502,
+              1
+            ],
+            "new": [
+              505,
+              1
+            ]
+          },
+          {
+            "tick": 1224,
+            "old": [
+              505,
+              1
+            ],
+            "new": [
+              508,
+              1
+            ]
+          },
+          {
+            "tick": 1240,
+            "old": [
+              508,
+              1
+            ],
+            "new": [
+              511,
+              1
+            ]
+          },
+          {
+            "tick": 1272,
+            "old": [
+              511,
+              1
+            ],
+            "new": [
+              514,
+              1
+            ]
+          }
+        ],
+        "lastIgnitePulses": [
+          {
+            "age": 1,
+            "elapsedMillis": 33,
+            "before": 173.0,
+            "after": 171.0,
+            "change": -2.0
+          },
+          {
+            "age": 45,
+            "elapsedMillis": 1500,
+            "before": 171.0,
+            "after": 169.0,
+            "change": -2.0
+          },
+          {
+            "age": 90,
+            "elapsedMillis": 3000,
+            "before": 169.0,
+            "after": 167.0,
+            "change": -2.0
+          },
+          {
+            "age": 135,
+            "elapsedMillis": 4500,
+            "before": 167.0,
+            "after": 165.0,
+            "change": -2.0
+          }
+        ],
+        "allProjectilesHitTarget": [
+          210,
+          1
+        ],
+        "knockbackMotion": [
+          {
+            "impact": 1193,
+            "origin": [
+              1.15743411,
+              0.9919729
+            ],
+            "endpoint": [
+              2.16,
+              0.99
+            ],
+            "positionErrorsByTick": [
+              0.0016423718899501246,
+              0.0024918301193642767,
+              0.002781382992152209,
+              0.0027940658230990382
+            ]
+          },
+          {
+            "impact": 1207,
+            "origin": [
+              2.15742946,
+              0.988904953
+            ],
+            "endpoint": [
+              3.16,
+              0.99
+            ],
+            "positionErrorsByTick": [
+              0.0028775178098012165,
+              0.004365729580805735,
+              0.00487304564554536,
+              0.004895180343572726
+            ]
+          },
+          {
+            "impact": 1224,
+            "origin": [
+              3.15742469,
+              0.985837
+            ],
+            "endpoint": [
+              4.16,
+              0.98
+            ],
+            "positionErrorsByTick": [
+              0.0022245925056210867,
+              0.003375314568237479,
+              0.0037677117129012757,
+              0.0037846744906266717
+            ]
+          },
+          {
+            "impact": 1240,
+            "origin": [
+              4.15742,
+              0.982769
+            ],
+            "endpoint": [
+              5.16,
+              0.98
+            ],
+            "positionErrorsByTick": [
+              0.0015293478386888973,
+              0.002320389200635172,
+              0.002590261503019787,
+              0.002601842565926355
+            ]
+          }
+        ]
+      },
+      "owner": null
+    }
+  ],
+  "originalChannel": {
+    "entity": [
+      222,
+      1
+    ],
+    "recording": "261124-055058.clientreplay",
+    "matchingCompleteSchedules": 42,
+    "ability": 1359088453,
+    "tick": 2958,
+    "end": 3002,
+    "boltOffsets": [
+      1,
+      14,
+      29,
+      44
+    ]
+  },
+  "scope": "One PC, independent native clients. Original v410 channel compared by release and removal tick. The private match reconstructs a separate encounter with Bakko and checks actor health, owner energy, status replacement and damage over time.",
+  "zipSha256": "cbbf58478364aad6a6c8dbae09bb3475666e79c4b4a7842fcf2c7349f37f8a5e",
+  "completeMatch": [
+    "client-1 saw owner 200, full roster, 3-0 score, three resets and all red deaths. All 12 system children verified. Native score indicator read four score states. Rendered clock 0.0..89.9s.",
+    "client-2 saw owner 210, full roster, 3-0 score, three resets and all red deaths. All 12 system children verified. Native score indicator read four score states. Rendered clock 0.0..89.9s.",
+    "client-3 saw owner 212, full roster, 3-0 score, three resets and all red deaths. All 12 system children verified. Native score indicator read four score states. Rendered clock 0.0..89.6s.",
+    "client-4 saw owner 214, full roster, 3-0 score, three resets and all red deaths. All 12 system children verified. Native score indicator read four score states. Rendered clock 0.0..89.6s."
+  ]
+}

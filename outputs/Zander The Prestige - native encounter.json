@@ -1,0 +1,137 @@
+{
+  "gameplayVersion": 410,
+  "run": "4-mixed-a4aa7e56",
+  "clients": [
+    "client-1",
+    "client-2",
+    "client-3",
+    "client-4"
+  ],
+  "hostSha256": "b7b24dee21e7c7192eb41520d8cfb23c8e930a1cfb3f0593bd63acea43622233",
+  "ownerHudSlot": 6,
+  "ownerCooldown": 1.0,
+  "release": 1264,
+  "energy": [
+    100.0,
+    0.0
+  ],
+  "spawn": 1265,
+  "position": [
+    0.31,
+    3.05
+  ],
+  "health": 50,
+  "expires": 1445,
+  "copySlots": [
+    1,
+    1,
+    0,
+    2,
+    2,
+    0,
+    1,
+    1,
+    0
+  ],
+  "shots": [
+    {
+      "tick": 1302,
+      "type": 840760244,
+      "origin": [
+        0.67,
+        2.34
+      ],
+      "direction": [
+        0.46,
+        -0.89
+      ],
+      "impactTarget": [
+        212,
+        1
+      ]
+    },
+    {
+      "tick": 1302,
+      "type": 624923570,
+      "origin": [
+        0.67,
+        2.34
+      ],
+      "direction": [
+        0.46,
+        -0.89
+      ],
+      "impactTarget": [
+        212,
+        1
+      ]
+    },
+    {
+      "tick": 1351,
+      "type": 465423928,
+      "origin": [
+        0.01,
+        2.65
+      ],
+      "direction": [
+        -0.6,
+        -0.8
+      ],
+      "impactTarget": null
+    },
+    {
+      "tick": 1388,
+      "type": 840760244,
+      "origin": [
+        0.31,
+        2.25
+      ],
+      "direction": [
+        0.0,
+        -1.0
+      ],
+      "impactTarget": [
+        214,
+        1
+      ]
+    },
+    {
+      "tick": 1388,
+      "type": 624923570,
+      "origin": [
+        0.31,
+        2.25
+      ],
+      "direction": [
+        0.0,
+        -1.0
+      ],
+      "impactTarget": [
+        214,
+        1
+      ]
+    }
+  ],
+  "grandImpacts": [
+    {
+      "tick": 1352,
+      "projectile": 1782236708,
+      "target": [
+        200,
+        1
+      ],
+      "damage": 28.0,
+      "energyGained": 10.0
+    },
+    {
+      "tick": 1354,
+      "projectile": 465423928,
+      "target": [
+        200,
+        1
+      ],
+      "damage": 32.2,
+      "energyGained": 0.0
+    }
+  ]
+}

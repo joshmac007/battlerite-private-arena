@@ -1,0 +1,46 @@
+{
+  "run": "4-mixed-bd8a2539",
+  "hostSha256": "5a9bb4ca2ee10098d322011e19c8a9f3f089cc0c476beaae628123ea9fa0c857",
+  "clients": [
+    "client-1",
+    "client-2",
+    "client-3",
+    "client-4"
+  ],
+  "ownerEmpoweredHotbar": true,
+  "heavenlyCooldownPublished": true,
+  "retailLandingOffset": 17,
+  "retailStatusRemovalOffset": 23,
+  "flights": [
+    {
+      "release": 865,
+      "landing": 17,
+      "recovery": 23,
+      "charge": 1,
+      "snares": [
+        [
+          212,
+          1
+        ]
+      ],
+      "losses": {
+        "1937802518": 0.0,
+        "259914044": 28.0
+      }
+    },
+    {
+      "release": 1151,
+      "landing": 17,
+      "recovery": 23,
+      "charge": 0,
+      "snares": [],
+      "losses": {
+        "1937802518": 0.0,
+        "259914044": 0.0
+      }
+    }
+  ],
+  "empoweredRelease": 921,
+  "wave": 922,
+  "empoweredTarget": "{ Id: 212 Gen: 1}"
+}

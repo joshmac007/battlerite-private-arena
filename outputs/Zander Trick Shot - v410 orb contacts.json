@@ -1,0 +1,4417 @@
+{
+  "gameplayVersion": 410,
+  "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+  "recording": "261124-053721.clientreplay",
+  "decodedSnapshots": 19556,
+  "scope": "Grouped by original emitter position, heading, owner and launch tick. Orb health and owner vitals are net changes including simultaneous interactions. Orb positions after removal are the last recorded position.",
+  "cases": [
+    {
+      "launch": 2598,
+      "origin": [
+        -0.33,
+        1.25
+      ],
+      "heading": [
+        -0.41,
+        -0.91
+      ],
+      "owner": [
+        26,
+        1
+      ],
+      "target": [
+        276,
+        1
+      ],
+      "blockerType": 259914044,
+      "blockerTeam": 2,
+      "ownerAtLaunch": {
+        "MaxRecoveryHealth": 200.0,
+        "Team": 2.0,
+        "Health": 197.0,
+        "x": -0.0594074577,
+        "y": 1.98798275,
+        "Energy": 37.0
+      },
+      "blockerAtLaunch": {
+        "MaxRecoveryHealth": 208.0,
+        "Team": 2.0,
+        "Health": 208.0,
+        "x": -1.30563521,
+        "y": -0.215417743,
+        "Energy": 33.0
+      },
+      "casterTeam": 2,
+      "orbEnd": 2639,
+      "cards": [
+        {
+          "type": 100153,
+          "end": 2600,
+          "target": [
+            32,
+            1
+          ]
+        },
+        {
+          "type": 524050210,
+          "end": 2599,
+          "target": [
+            276,
+            1
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "tick": 2599,
+          "cards": [
+            524050210
+          ],
+          "healthBefore": 36.0,
+          "healthAfter": 30.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": 208.0,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 200.0,
+            "Team": 2.0,
+            "Health": 197.0,
+            "x": -0.0594074577,
+            "y": 1.98798275,
+            "Energy": 37.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 200.0,
+            "Team": 2.0,
+            "Health": 199.0,
+            "x": -0.00231166161,
+            "y": 1.98799694,
+            "Energy": 37.0
+          }
+        }
+      ],
+      "path": [
+        {
+          "millis": 0,
+          "orb": [
+            0.0,
+            0.0
+          ],
+          "blocker": [
+            -1.30563521,
+            -0.215417743
+          ]
+        },
+        {
+          "millis": 34,
+          "orb": [
+            0.0,
+            0.0
+          ],
+          "blocker": [
+            -1.30563521,
+            -0.215417743
+          ]
+        },
+        {
+          "millis": 68,
+          "orb": [
+            0.0,
+            0.0
+          ],
+          "blocker": [
+            -1.30563521,
+            -0.215417743
+          ]
+        }
+      ],
+      "basePair": true,
+      "bodyPose": null
+    },
+    {
+      "launch": 2623,
+      "origin": [
+        0.38,
+        0.42
+      ],
+      "heading": [
+        -0.82,
+        -0.56
+      ],
+      "owner": [
+        26,
+        1
+      ],
+      "target": [
+        276,
+        1
+      ],
+      "blockerType": null,
+      "blockerTeam": null,
+      "ownerAtLaunch": {
+        "MaxRecoveryHealth": 200.0,
+        "Team": 2.0,
+        "Health": 200.0,
+        "x": 1.04671574,
+        "y": 0.882270157,
+        "Energy": 37.0
+      },
+      "blockerAtLaunch": null,
+      "casterTeam": 2,
+      "orbEnd": 2639,
+      "cards": [
+        {
+          "type": 100153,
+          "end": 2624,
+          "target": [
+            276,
+            1
+          ]
+        },
+        {
+          "type": 524050210,
+          "end": 2624,
+          "target": [
+            276,
+            1
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "tick": 2624,
+          "cards": [
+            100153,
+            524050210
+          ],
+          "healthBefore": 14.0,
+          "healthAfter": 2.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 200.0,
+            "Team": 2.0,
+            "Health": 200.0,
+            "x": 1.04671574,
+            "y": 0.882270157,
+            "Energy": 37.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 200.0,
+            "Team": 2.0,
+            "Health": 200.0,
+            "x": 1.04671574,
+            "y": 0.882270157,
+            "Energy": 37.0
+          }
+        }
+      ],
+      "path": [
+        {
+          "millis": 0,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 34,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "basePair": true,
+      "bodyPose": null
+    },
+    {
+      "launch": 4152,
+      "origin": [
+        -2.25,
+        2.3
+      ],
+      "heading": [
+        0.64,
+        -0.76
+      ],
+      "owner": [
+        26,
+        1
+      ],
+      "target": [
+        796,
+        1
+      ],
+      "blockerType": null,
+      "blockerTeam": null,
+      "ownerAtLaunch": {
+        "MaxRecoveryHealth": 182.0,
+        "Team": 2.0,
+        "Health": 167.9,
+        "x": 2.90394235,
+        "y": -1.09151733,
+        "Energy": 46.0
+      },
+      "blockerAtLaunch": null,
+      "casterTeam": 2,
+      "orbEnd": 4159,
+      "cards": [
+        {
+          "type": 1344667619,
+          "end": 4157,
+          "target": [
+            796,
+            1
+          ]
+        },
+        {
+          "type": 342726782,
+          "end": 4156,
+          "target": [
+            796,
+            1
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "tick": 4156,
+          "cards": [
+            342726782
+          ],
+          "healthBefore": 20.0,
+          "healthAfter": 14.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 182.0,
+            "Team": 2.0,
+            "Health": 173.9,
+            "x": 2.907532,
+            "y": -1.02764964,
+            "Energy": 55.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 182.0,
+            "Team": 2.0,
+            "Health": 175.9,
+            "x": 2.907664,
+            "y": -1.01136589,
+            "Energy": 55.0
+          }
+        },
+        {
+          "tick": 4157,
+          "cards": [
+            1344667619
+          ],
+          "healthBefore": 14.0,
+          "healthAfter": 8.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 182.0,
+            "Team": 2.0,
+            "Health": 175.9,
+            "x": 2.907664,
+            "y": -1.01136589,
+            "Energy": 55.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 182.0,
+            "Team": 2.0,
+            "Health": 177.9,
+            "x": 2.907687,
+            "y": -0.997214556,
+            "Energy": 55.0
+          }
+        }
+      ],
+      "path": [
+        {
+          "millis": 0,
+          "orb": [
+            0.05,
+            0.49
+          ]
+        },
+        {
+          "millis": 34,
+          "orb": [
+            0.05,
+            0.49
+          ]
+        },
+        {
+          "millis": 68,
+          "orb": [
+            0.05,
+            0.49
+          ]
+        },
+        {
+          "millis": 102,
+          "orb": [
+            0.05,
+            0.49
+          ]
+        },
+        {
+          "millis": 136,
+          "orb": [
+            0.05,
+            0.49
+          ]
+        },
+        {
+          "millis": 170,
+          "orb": [
+            0.05,
+            0.49
+          ]
+        }
+      ],
+      "basePair": false,
+      "bodyPose": null
+    },
+    {
+      "launch": 5193,
+      "origin": [
+        -1.25,
+        -1.02
+      ],
+      "heading": [
+        0.98,
+        0.15
+      ],
+      "owner": [
+        26,
+        1
+      ],
+      "target": [
+        123,
+        2
+      ],
+      "blockerType": null,
+      "blockerTeam": null,
+      "ownerAtLaunch": {
+        "MaxRecoveryHealth": 182.0,
+        "Team": 2.0,
+        "Health": 158.0,
+        "x": -2.04163361,
+        "y": -1.14351583,
+        "Energy": 100.0
+      },
+      "blockerAtLaunch": null,
+      "casterTeam": 2,
+      "orbEnd": 5220,
+      "cards": [
+        {
+          "type": 100153,
+          "end": 5196,
+          "target": [
+            123,
+            2
+          ]
+        },
+        {
+          "type": 524050210,
+          "end": 5195,
+          "target": [
+            123,
+            2
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "tick": 5195,
+          "cards": [
+            524050210
+          ],
+          "healthBefore": 22.0,
+          "healthAfter": 16.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 182.0,
+            "Team": 2.0,
+            "Health": 158.0,
+            "x": -2.04163361,
+            "y": -1.14351583,
+            "Energy": 100.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 182.0,
+            "Team": 2.0,
+            "Health": 160.0,
+            "x": -2.04163361,
+            "y": -1.14351583,
+            "Energy": 100.0
+          }
+        },
+        {
+          "tick": 5196,
+          "cards": [
+            100153
+          ],
+          "healthBefore": 16.0,
+          "healthAfter": 10.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 182.0,
+            "Team": 2.0,
+            "Health": 160.0,
+            "x": -2.04163361,
+            "y": -1.14351583,
+            "Energy": 100.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 182.0,
+            "Team": 2.0,
+            "Health": 162.0,
+            "x": -2.04163361,
+            "y": -1.14351583,
+            "Energy": 100.0
+          }
+        }
+      ],
+      "path": [
+        {
+          "millis": 0,
+          "orb": [
+            0.4,
+            -0.29
+          ]
+        },
+        {
+          "millis": 34,
+          "orb": [
+            0.4,
+            -0.29
+          ]
+        },
+        {
+          "millis": 68,
+          "orb": [
+            0.4,
+            -0.29
+          ]
+        },
+        {
+          "millis": 102,
+          "orb": [
+            0.4,
+            -0.29
+          ]
+        }
+      ],
+      "basePair": true,
+      "bodyPose": null
+    },
+    {
+      "launch": 5218,
+      "origin": [
+        0.05,
+        -0.8
+      ],
+      "heading": [
+        0.9,
+        0.42
+      ],
+      "owner": [
+        26,
+        1
+      ],
+      "target": [
+        123,
+        2
+      ],
+      "blockerType": null,
+      "blockerTeam": null,
+      "ownerAtLaunch": {
+        "MaxRecoveryHealth": 182.0,
+        "Team": 2.0,
+        "Health": 162.0,
+        "x": -0.670950234,
+        "y": -1.14351583,
+        "Energy": 100.0
+      },
+      "blockerAtLaunch": null,
+      "casterTeam": 2,
+      "orbEnd": 5220,
+      "cards": [
+        {
+          "type": 100153,
+          "end": 5219,
+          "target": [
+            123,
+            2
+          ]
+        },
+        {
+          "type": 524050210,
+          "end": 5219,
+          "target": [
+            123,
+            2
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "tick": 5219,
+          "cards": [
+            100153,
+            524050210
+          ],
+          "healthBefore": 10.0,
+          "healthAfter": -2.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 182.0,
+            "Team": 2.0,
+            "Health": 162.0,
+            "x": -0.670950234,
+            "y": -1.14351583,
+            "Energy": 100.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 182.0,
+            "Team": 2.0,
+            "Health": 166.0,
+            "x": -0.670950234,
+            "y": -1.14351583,
+            "Energy": 100.0
+          }
+        }
+      ],
+      "path": [
+        {
+          "millis": 0,
+          "orb": [
+            0.4,
+            -0.29
+          ]
+        },
+        {
+          "millis": 34,
+          "orb": [
+            0.4,
+            -0.29
+          ]
+        }
+      ],
+      "basePair": true,
+      "bodyPose": null
+    },
+    {
+      "launch": 7421,
+      "origin": [
+        -1.18,
+        2.44
+      ],
+      "heading": [
+        0.41,
+        -0.9
+      ],
+      "owner": [
+        385,
+        2
+      ],
+      "target": [
+        730,
+        2
+      ],
+      "blockerType": null,
+      "blockerTeam": null,
+      "ownerAtLaunch": {
+        "MaxRecoveryHealth": 200.0,
+        "Team": 2.0,
+        "Health": 200.0,
+        "x": -1.52345026,
+        "y": 3.17647362,
+        "Energy": 25.0
+      },
+      "blockerAtLaunch": null,
+      "casterTeam": 2,
+      "orbEnd": 7426,
+      "cards": [
+        {
+          "type": 100153,
+          "end": 7425,
+          "target": [
+            730,
+            2
+          ]
+        },
+        {
+          "type": 524050210,
+          "end": 7425,
+          "target": [
+            730,
+            2
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "tick": 7425,
+          "cards": [
+            100153,
+            524050210
+          ],
+          "healthBefore": 12.0,
+          "healthAfter": 0.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 200.0,
+            "Team": 2.0,
+            "Health": 200.0,
+            "x": -1.52345026,
+            "y": 3.17647362,
+            "Energy": 25.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 200.0,
+            "Team": 2.0,
+            "Health": 200.0,
+            "x": -1.52345026,
+            "y": 3.17647362,
+            "Energy": 25.0
+          }
+        }
+      ],
+      "path": [
+        {
+          "millis": 0,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 34,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 68,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 102,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 136,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "basePair": true,
+      "bodyPose": null
+    },
+    {
+      "launch": 8156,
+      "origin": [
+        4.27,
+        -2.07
+      ],
+      "heading": [
+        -0.77,
+        0.63
+      ],
+      "owner": [
+        385,
+        2
+      ],
+      "target": [
+        109,
+        3
+      ],
+      "blockerType": null,
+      "blockerTeam": null,
+      "ownerAtLaunch": {
+        "MaxRecoveryHealth": 192.0,
+        "Team": 2.0,
+        "Health": 192.0,
+        "x": 4.89060259,
+        "y": -2.58390355,
+        "Energy": 88.0
+      },
+      "blockerAtLaunch": null,
+      "casterTeam": 2,
+      "orbEnd": 8260,
+      "cards": [
+        {
+          "type": 100153,
+          "end": 8158,
+          "target": [
+            109,
+            3
+          ]
+        },
+        {
+          "type": 524050210,
+          "end": 8167,
+          "target": null
+        }
+      ],
+      "contacts": [
+        {
+          "tick": 8158,
+          "cards": [
+            100153
+          ],
+          "healthBefore": 40.0,
+          "healthAfter": 34.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 192.0,
+            "Team": 2.0,
+            "Health": 192.0,
+            "x": 4.89060259,
+            "y": -2.58390355,
+            "Energy": 88.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 192.0,
+            "Team": 2.0,
+            "Health": 192.0,
+            "x": 4.89060259,
+            "y": -2.58390355,
+            "Energy": 88.0
+          }
+        }
+      ],
+      "path": [
+        {
+          "millis": 0,
+          "orb": [
+            3.56,
+            -0.47
+          ]
+        },
+        {
+          "millis": 34,
+          "orb": [
+            3.56,
+            -0.47
+          ]
+        },
+        {
+          "millis": 68,
+          "orb": [
+            3.56,
+            -0.47
+          ]
+        },
+        {
+          "millis": 102,
+          "orb": [
+            3.56,
+            -0.47
+          ]
+        },
+        {
+          "millis": 136,
+          "orb": [
+            3.56,
+            -0.47
+          ]
+        },
+        {
+          "millis": 170,
+          "orb": [
+            3.56,
+            -0.47
+          ]
+        },
+        {
+          "millis": 204,
+          "orb": [
+            3.56,
+            -0.47
+          ]
+        },
+        {
+          "millis": 238,
+          "orb": [
+            3.56,
+            -0.47
+          ]
+        },
+        {
+          "millis": 272,
+          "orb": [
+            3.56,
+            -0.47
+          ]
+        },
+        {
+          "millis": 306,
+          "orb": [
+            3.56,
+            -0.47
+          ]
+        },
+        {
+          "millis": 339,
+          "orb": [
+            3.56,
+            -0.47
+          ]
+        },
+        {
+          "millis": 374,
+          "orb": [
+            3.56,
+            -0.47
+          ]
+        }
+      ],
+      "basePair": true,
+      "bodyPose": null
+    },
+    {
+      "launch": 8974,
+      "origin": [
+        4.54,
+        -4.52
+      ],
+      "heading": [
+        -0.74,
+        0.66
+      ],
+      "owner": [
+        385,
+        2
+      ],
+      "target": [
+        38,
+        2
+      ],
+      "blockerType": null,
+      "blockerTeam": null,
+      "ownerAtLaunch": {
+        "MaxRecoveryHealth": 167.0,
+        "Team": 2.0,
+        "Health": 133.0,
+        "x": 5.143396,
+        "y": -5.062327,
+        "Energy": 39.0
+      },
+      "blockerAtLaunch": null,
+      "casterTeam": 2,
+      "orbEnd": 9032,
+      "cards": [
+        {
+          "type": 100153,
+          "end": 8984,
+          "target": [
+            38,
+            2
+          ]
+        },
+        {
+          "type": 524050210,
+          "end": 8984,
+          "target": [
+            38,
+            2
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "tick": 8984,
+          "cards": [
+            100153,
+            524050210
+          ],
+          "healthBefore": 34.0,
+          "healthAfter": 22.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 167.0,
+            "Team": 2.0,
+            "Health": 133.0,
+            "x": 4.98574924,
+            "y": -4.49958467,
+            "Energy": 39.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 167.0,
+            "Team": 2.0,
+            "Health": 137.0,
+            "x": 4.899121,
+            "y": -4.408884,
+            "Energy": 39.0
+          }
+        }
+      ],
+      "path": [
+        {
+          "millis": 0,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 34,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 68,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 101,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 135,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 169,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 203,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 237,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 271,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 305,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 339,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "basePair": true,
+      "bodyPose": null
+    },
+    {
+      "launch": 8999,
+      "origin": [
+        3.55,
+        -3.01
+      ],
+      "heading": [
+        -0.68,
+        0.73
+      ],
+      "owner": [
+        385,
+        2
+      ],
+      "target": [
+        38,
+        2
+      ],
+      "blockerType": null,
+      "blockerTeam": null,
+      "ownerAtLaunch": {
+        "MaxRecoveryHealth": 167.0,
+        "Team": 2.0,
+        "Health": 137.0,
+        "x": 4.097032,
+        "y": -3.60503578,
+        "Energy": 39.0
+      },
+      "blockerAtLaunch": null,
+      "casterTeam": 2,
+      "orbEnd": 9032,
+      "cards": [
+        {
+          "type": 100153,
+          "end": 9006,
+          "target": [
+            38,
+            2
+          ]
+        },
+        {
+          "type": 524050210,
+          "end": 9010,
+          "target": null
+        }
+      ],
+      "contacts": [
+        {
+          "tick": 9006,
+          "cards": [
+            100153
+          ],
+          "healthBefore": 22.0,
+          "healthAfter": 16.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 167.0,
+            "Team": 2.0,
+            "Health": 137.0,
+            "x": 3.9668808,
+            "y": -3.60523534,
+            "Energy": 39.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 167.0,
+            "Team": 2.0,
+            "Health": 139.0,
+            "x": 3.849824,
+            "y": -3.605415,
+            "Energy": 39.0
+          }
+        }
+      ],
+      "path": [
+        {
+          "millis": 0,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 34,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 67,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 101,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 135,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 169,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 203,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 237,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 271,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 305,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 339,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 373,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "basePair": true,
+      "bodyPose": null
+    },
+    {
+      "launch": 9024,
+      "origin": [
+        2.5,
+        -3.63
+      ],
+      "heading": [
+        -0.46,
+        0.88
+      ],
+      "owner": [
+        385,
+        2
+      ],
+      "target": [
+        38,
+        2
+      ],
+      "blockerType": null,
+      "blockerTeam": null,
+      "ownerAtLaunch": {
+        "MaxRecoveryHealth": 167.0,
+        "Team": 2.0,
+        "Health": 139.0,
+        "x": 2.87640452,
+        "y": -4.34757376,
+        "Energy": 39.0
+      },
+      "blockerAtLaunch": null,
+      "casterTeam": 2,
+      "orbEnd": 9032,
+      "cards": [
+        {
+          "type": 100153,
+          "end": 9030,
+          "target": [
+            38,
+            2
+          ]
+        },
+        {
+          "type": 524050210,
+          "end": 9031,
+          "target": [
+            38,
+            2
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "tick": 9030,
+          "cards": [
+            100153
+          ],
+          "healthBefore": 8.0,
+          "healthAfter": 2.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 167.0,
+            "Team": 2.0,
+            "Health": 139.0,
+            "x": 2.763703,
+            "y": -4.34774637,
+            "Energy": 39.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 167.0,
+            "Team": 2.0,
+            "Health": 141.0,
+            "x": 2.64169455,
+            "y": -4.347934,
+            "Energy": 39.0
+          }
+        },
+        {
+          "tick": 9031,
+          "cards": [
+            524050210
+          ],
+          "healthBefore": 2.0,
+          "healthAfter": -4.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 167.0,
+            "Team": 2.0,
+            "Health": 141.0,
+            "x": 2.64169455,
+            "y": -4.347934,
+            "Energy": 39.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 167.0,
+            "Team": 2.0,
+            "Health": 143.0,
+            "x": 2.522195,
+            "y": -4.34811735,
+            "Energy": 39.0
+          }
+        }
+      ],
+      "path": [
+        {
+          "millis": 0,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 33,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 67,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 101,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 135,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 169,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 203,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 237,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "basePair": true,
+      "bodyPose": null
+    },
+    {
+      "launch": 9666,
+      "origin": [
+        2.9,
+        -1.53
+      ],
+      "heading": [
+        -0.9,
+        0.41
+      ],
+      "owner": [
+        385,
+        2
+      ],
+      "target": [
+        708,
+        3
+      ],
+      "blockerType": null,
+      "blockerTeam": null,
+      "ownerAtLaunch": {
+        "MaxRecoveryHealth": 166.0,
+        "Team": 2.0,
+        "Health": 128.0,
+        "x": -5.126406,
+        "y": 3.675822,
+        "Energy": 34.0
+      },
+      "blockerAtLaunch": null,
+      "casterTeam": 2,
+      "orbEnd": 9881,
+      "cards": [
+        {
+          "type": 840760244,
+          "end": 9670,
+          "target": [
+            708,
+            3
+          ]
+        },
+        {
+          "type": 624923570,
+          "end": 9671,
+          "target": [
+            708,
+            3
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "tick": 9670,
+          "cards": [
+            840760244
+          ],
+          "healthBefore": 60.0,
+          "healthAfter": 54.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 166.0,
+            "Team": 2.0,
+            "Health": 132.0,
+            "x": -5.12499142,
+            "y": 3.67723656,
+            "Energy": 40.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 166.0,
+            "Team": 2.0,
+            "Health": 134.0,
+            "x": -5.102381,
+            "y": 3.69984722,
+            "Energy": 40.0
+          }
+        },
+        {
+          "tick": 9671,
+          "cards": [
+            624923570
+          ],
+          "healthBefore": 54.0,
+          "healthAfter": 48.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 166.0,
+            "Team": 2.0,
+            "Health": 134.0,
+            "x": -5.102381,
+            "y": 3.69984722,
+            "Energy": 40.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 166.0,
+            "Team": 2.0,
+            "Health": 136.0,
+            "x": -5.034243,
+            "y": 3.767985,
+            "Energy": 40.0
+          }
+        }
+      ],
+      "path": [
+        {
+          "millis": 0,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 34,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 67,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 101,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 135,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 169,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "basePair": false,
+      "bodyPose": null
+    },
+    {
+      "launch": 9831,
+      "origin": [
+        -0.43,
+        1.86
+      ],
+      "heading": [
+        -0.02,
+        -0.99
+      ],
+      "owner": [
+        385,
+        2
+      ],
+      "target": [
+        708,
+        3
+      ],
+      "blockerType": null,
+      "blockerTeam": null,
+      "ownerAtLaunch": {
+        "MaxRecoveryHealth": 155.0,
+        "Team": 2.0,
+        "Health": 115.0,
+        "x": -0.4155869,
+        "y": 2.66546464,
+        "Energy": 46.0
+      },
+      "blockerAtLaunch": null,
+      "casterTeam": 2,
+      "orbEnd": 9881,
+      "cards": [
+        {
+          "type": 100153,
+          "end": 9834,
+          "target": [
+            708,
+            3
+          ]
+        },
+        {
+          "type": 524050210,
+          "end": 9833,
+          "target": [
+            708,
+            3
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "tick": 9833,
+          "cards": [
+            524050210
+          ],
+          "healthBefore": 28.0,
+          "healthAfter": 22.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 155.0,
+            "Team": 2.0,
+            "Health": 115.0,
+            "x": -0.4155869,
+            "y": 2.66546464,
+            "Energy": 46.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 155.0,
+            "Team": 2.0,
+            "Health": 117.0,
+            "x": -0.4155869,
+            "y": 2.66546464,
+            "Energy": 46.0
+          }
+        },
+        {
+          "tick": 9834,
+          "cards": [
+            100153
+          ],
+          "healthBefore": 22.0,
+          "healthAfter": 16.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 155.0,
+            "Team": 2.0,
+            "Health": 117.0,
+            "x": -0.4155869,
+            "y": 2.66546464,
+            "Energy": 46.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 155.0,
+            "Team": 2.0,
+            "Health": 119.0,
+            "x": -0.4155869,
+            "y": 2.66546464,
+            "Energy": 46.0
+          }
+        }
+      ],
+      "path": [
+        {
+          "millis": 0,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 34,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 68,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 102,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "basePair": true,
+      "bodyPose": null
+    },
+    {
+      "launch": 9857,
+      "origin": [
+        0.54,
+        1.3
+      ],
+      "heading": [
+        -0.43,
+        -0.9
+      ],
+      "owner": [
+        385,
+        2
+      ],
+      "target": [
+        708,
+        3
+      ],
+      "blockerType": null,
+      "blockerTeam": null,
+      "ownerAtLaunch": {
+        "MaxRecoveryHealth": 142.0,
+        "Team": 2.0,
+        "Health": 102.0,
+        "x": 0.889884531,
+        "y": 2.02729177,
+        "Energy": 46.0
+      },
+      "blockerAtLaunch": null,
+      "casterTeam": 2,
+      "orbEnd": 9881,
+      "cards": [
+        {
+          "type": 100153,
+          "end": 9859,
+          "target": [
+            708,
+            3
+          ]
+        },
+        {
+          "type": 524050210,
+          "end": 9858,
+          "target": [
+            708,
+            3
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "tick": 9858,
+          "cards": [
+            524050210
+          ],
+          "healthBefore": 16.0,
+          "healthAfter": 10.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 142.0,
+            "Team": 2.0,
+            "Health": 102.0,
+            "x": 0.889884531,
+            "y": 2.02729177,
+            "Energy": 46.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 142.0,
+            "Team": 2.0,
+            "Health": 104.0,
+            "x": 0.889884531,
+            "y": 2.02729177,
+            "Energy": 46.0
+          }
+        },
+        {
+          "tick": 9859,
+          "cards": [
+            100153
+          ],
+          "healthBefore": 10.0,
+          "healthAfter": 4.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 142.0,
+            "Team": 2.0,
+            "Health": 104.0,
+            "x": 0.889884531,
+            "y": 2.02729177,
+            "Energy": 46.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 142.0,
+            "Team": 2.0,
+            "Health": 106.0,
+            "x": 0.889884531,
+            "y": 2.02729177,
+            "Energy": 46.0
+          }
+        }
+      ],
+      "path": [
+        {
+          "millis": 0,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 34,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 68,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "basePair": true,
+      "bodyPose": null
+    },
+    {
+      "launch": 10513,
+      "origin": [
+        -0.79,
+        0.27
+      ],
+      "heading": [
+        0.99,
+        -0.02
+      ],
+      "owner": [
+        385,
+        2
+      ],
+      "target": [
+        160,
+        4
+      ],
+      "blockerType": null,
+      "blockerTeam": null,
+      "ownerAtLaunch": {
+        "MaxRecoveryHealth": 92.5,
+        "Team": 2.0,
+        "Health": 64.0,
+        "x": -0.54187,
+        "y": -3.416315,
+        "Energy": 25.0
+      },
+      "blockerAtLaunch": null,
+      "casterTeam": 2,
+      "orbEnd": 10541,
+      "cards": [
+        {
+          "type": 840760244,
+          "end": 10514,
+          "target": [
+            160,
+            4
+          ]
+        },
+        {
+          "type": 624923570,
+          "end": 10515,
+          "target": [
+            160,
+            4
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "tick": 10514,
+          "cards": [
+            840760244
+          ],
+          "healthBefore": 22.0,
+          "healthAfter": 16.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 92.5,
+            "Team": 2.0,
+            "Health": 64.0,
+            "x": -0.54187,
+            "y": -3.416315,
+            "Energy": 25.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 92.5,
+            "Team": 2.0,
+            "Health": 66.0,
+            "x": -0.54187,
+            "y": -3.416315,
+            "Energy": 25.0
+          }
+        },
+        {
+          "tick": 10515,
+          "cards": [
+            624923570
+          ],
+          "healthBefore": 16.0,
+          "healthAfter": 10.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 92.5,
+            "Team": 2.0,
+            "Health": 66.0,
+            "x": -0.54187,
+            "y": -3.416315,
+            "Energy": 25.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 92.5,
+            "Team": 2.0,
+            "Health": 68.0,
+            "x": -0.54187,
+            "y": -3.416315,
+            "Energy": 25.0
+          }
+        }
+      ],
+      "path": [
+        {
+          "millis": 0,
+          "orb": [
+            0.59,
+            -0.03
+          ]
+        },
+        {
+          "millis": 34,
+          "orb": [
+            0.59,
+            -0.03
+          ]
+        },
+        {
+          "millis": 68,
+          "orb": [
+            0.59,
+            -0.03
+          ]
+        }
+      ],
+      "basePair": false,
+      "bodyPose": null
+    },
+    {
+      "launch": 10538,
+      "origin": [
+        -0.79,
+        0.24
+      ],
+      "heading": [
+        0.99,
+        -0.06
+      ],
+      "owner": [
+        385,
+        2
+      ],
+      "target": [
+        160,
+        4
+      ],
+      "blockerType": null,
+      "blockerTeam": null,
+      "ownerAtLaunch": {
+        "MaxRecoveryHealth": 92.5,
+        "Team": 2.0,
+        "Health": 70.0,
+        "x": -1.36916327,
+        "y": -2.351866,
+        "Energy": 28.0
+      },
+      "blockerAtLaunch": null,
+      "casterTeam": 2,
+      "orbEnd": 10541,
+      "cards": [
+        {
+          "type": 840760244,
+          "end": 10539,
+          "target": [
+            160,
+            4
+          ]
+        },
+        {
+          "type": 624923570,
+          "end": 10540,
+          "target": [
+            160,
+            4
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "tick": 10539,
+          "cards": [
+            840760244
+          ],
+          "healthBefore": 10.0,
+          "healthAfter": 4.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 92.5,
+            "Team": 2.0,
+            "Health": 70.0,
+            "x": -1.36916327,
+            "y": -2.351866,
+            "Energy": 28.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 92.5,
+            "Team": 2.0,
+            "Health": 72.0,
+            "x": -1.36916327,
+            "y": -2.351866,
+            "Energy": 28.0
+          }
+        },
+        {
+          "tick": 10540,
+          "cards": [
+            624923570
+          ],
+          "healthBefore": 4.0,
+          "healthAfter": -2.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 92.5,
+            "Team": 2.0,
+            "Health": 72.0,
+            "x": -1.36916327,
+            "y": -2.351866,
+            "Energy": 28.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 92.5,
+            "Team": 2.0,
+            "Health": 74.0,
+            "x": -1.36916327,
+            "y": -2.351866,
+            "Energy": 28.0
+          }
+        }
+      ],
+      "path": [
+        {
+          "millis": 0,
+          "orb": [
+            0.59,
+            -0.03
+          ]
+        },
+        {
+          "millis": 34,
+          "orb": [
+            0.59,
+            -0.03
+          ]
+        },
+        {
+          "millis": 68,
+          "orb": [
+            0.59,
+            -0.03
+          ]
+        }
+      ],
+      "basePair": false,
+      "bodyPose": null
+    },
+    {
+      "launch": 13756,
+      "origin": [
+        2.95,
+        0.61
+      ],
+      "heading": [
+        -0.92,
+        -0.37
+      ],
+      "owner": [
+        395,
+        4
+      ],
+      "target": [
+        824,
+        4
+      ],
+      "blockerType": 259914044,
+      "blockerTeam": 2,
+      "ownerAtLaunch": {
+        "MaxRecoveryHealth": 200.0,
+        "Team": 2.0,
+        "Health": 200.0,
+        "x": 3.69434667,
+        "y": 0.91972363,
+        "Energy": 100.0
+      },
+      "blockerAtLaunch": {
+        "MaxRecoveryHealth": 207.2,
+        "Team": 2.0,
+        "Health": 193.2,
+        "x": 0.9488865,
+        "y": 0.59990114,
+        "Energy": 70.0
+      },
+      "casterTeam": 2,
+      "orbEnd": 13859,
+      "cards": [
+        {
+          "type": 100153,
+          "end": 13758,
+          "target": [
+            408,
+            4
+          ]
+        },
+        {
+          "type": 524050210,
+          "end": 13761,
+          "target": [
+            824,
+            4
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "tick": 13761,
+          "cards": [
+            524050210
+          ],
+          "healthBefore": 50.0,
+          "healthAfter": 44.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": 198.2,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 200.0,
+            "Team": 2.0,
+            "Health": 200.0,
+            "x": 3.67322874,
+            "y": 0.9408413,
+            "Energy": 100.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 200.0,
+            "Team": 2.0,
+            "Health": 200.0,
+            "x": 3.65507865,
+            "y": 0.958991468,
+            "Energy": 100.0
+          }
+        }
+      ],
+      "path": [
+        {
+          "millis": 0,
+          "orb": [
+            0.0,
+            0.0
+          ],
+          "blocker": [
+            0.9488865,
+            0.59990114
+          ]
+        },
+        {
+          "millis": 34,
+          "orb": [
+            0.0,
+            0.0
+          ],
+          "blocker": [
+            0.890944362,
+            0.760285437
+          ]
+        },
+        {
+          "millis": 68,
+          "orb": [
+            0.0,
+            0.0
+          ],
+          "blocker": [
+            0.890944362,
+            0.760285437
+          ]
+        },
+        {
+          "millis": 102,
+          "orb": [
+            0.0,
+            0.0
+          ],
+          "blocker": [
+            0.793597758,
+            1.02974176
+          ]
+        },
+        {
+          "millis": 136,
+          "orb": [
+            0.0,
+            0.0
+          ],
+          "blocker": [
+            0.73716,
+            1.18596208
+          ]
+        },
+        {
+          "millis": 170,
+          "orb": [
+            0.0,
+            0.0
+          ],
+          "blocker": [
+            0.6778592,
+            1.35010755
+          ]
+        }
+      ],
+      "basePair": true,
+      "bodyPose": null
+    },
+    {
+      "launch": 13781,
+      "origin": [
+        2.73,
+        0.82
+      ],
+      "heading": [
+        -0.97,
+        -0.22
+      ],
+      "owner": [
+        395,
+        4
+      ],
+      "target": [
+        824,
+        4
+      ],
+      "blockerType": null,
+      "blockerTeam": null,
+      "ownerAtLaunch": {
+        "MaxRecoveryHealth": 200.0,
+        "Team": 2.0,
+        "Health": 200.0,
+        "x": 3.51836514,
+        "y": 1.00776851,
+        "Energy": 100.0
+      },
+      "blockerAtLaunch": null,
+      "casterTeam": 2,
+      "orbEnd": 13859,
+      "cards": [
+        {
+          "type": 100153,
+          "end": 13785,
+          "target": [
+            824,
+            4
+          ]
+        },
+        {
+          "type": 524050210,
+          "end": 13785,
+          "target": [
+            824,
+            4
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "tick": 13785,
+          "cards": [
+            100153,
+            524050210
+          ],
+          "healthBefore": 44.0,
+          "healthAfter": 32.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 200.0,
+            "Team": 2.0,
+            "Health": 200.0,
+            "x": 3.51836514,
+            "y": 1.00776851,
+            "Energy": 100.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 200.0,
+            "Team": 2.0,
+            "Health": 200.0,
+            "x": 3.50606227,
+            "y": 1.0077498,
+            "Energy": 100.0
+          }
+        }
+      ],
+      "path": [
+        {
+          "millis": 0,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 34,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 68,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 102,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 136,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "basePair": true,
+      "bodyPose": null
+    },
+    {
+      "launch": 13806,
+      "origin": [
+        1.57,
+        1.5
+      ],
+      "heading": [
+        -0.69,
+        -0.71
+      ],
+      "owner": [
+        395,
+        4
+      ],
+      "target": [
+        824,
+        4
+      ],
+      "blockerType": null,
+      "blockerTeam": null,
+      "ownerAtLaunch": {
+        "MaxRecoveryHealth": 200.0,
+        "Team": 2.0,
+        "Health": 200.0,
+        "x": 2.13115454,
+        "y": 2.07710862,
+        "Energy": 100.0
+      },
+      "blockerAtLaunch": null,
+      "casterTeam": 2,
+      "orbEnd": 13859,
+      "cards": [
+        {
+          "type": 100153,
+          "end": 13809,
+          "target": [
+            824,
+            4
+          ]
+        },
+        {
+          "type": 524050210,
+          "end": 13809,
+          "target": [
+            824,
+            4
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "tick": 13809,
+          "cards": [
+            100153,
+            524050210
+          ],
+          "healthBefore": 32.0,
+          "healthAfter": 20.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 200.0,
+            "Team": 2.0,
+            "Health": 200.0,
+            "x": 2.13115454,
+            "y": 2.07710862,
+            "Energy": 100.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 200.0,
+            "Team": 2.0,
+            "Health": 200.0,
+            "x": 2.13115454,
+            "y": 2.07710862,
+            "Energy": 100.0
+          }
+        }
+      ],
+      "path": [
+        {
+          "millis": 0,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 34,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 68,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 102,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "basePair": true,
+      "bodyPose": null
+    },
+    {
+      "launch": 13831,
+      "origin": [
+        1.45,
+        1.38
+      ],
+      "heading": [
+        -0.51,
+        -0.85
+      ],
+      "owner": [
+        395,
+        4
+      ],
+      "target": [
+        824,
+        4
+      ],
+      "blockerType": null,
+      "blockerTeam": null,
+      "ownerAtLaunch": {
+        "MaxRecoveryHealth": 200.0,
+        "Team": 2.0,
+        "Health": 200.0,
+        "x": 1.88376141,
+        "y": 2.06611133,
+        "Energy": 100.0
+      },
+      "blockerAtLaunch": null,
+      "casterTeam": 2,
+      "orbEnd": 13859,
+      "cards": [
+        {
+          "type": 100153,
+          "end": 13833,
+          "target": [
+            824,
+            4
+          ]
+        },
+        {
+          "type": 524050210,
+          "end": 13842,
+          "target": null
+        }
+      ],
+      "contacts": [
+        {
+          "tick": 13833,
+          "cards": [
+            100153
+          ],
+          "healthBefore": 20.0,
+          "healthAfter": 14.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 200.0,
+            "Team": 2.0,
+            "Health": 200.0,
+            "x": 1.92382753,
+            "y": 2.04820752,
+            "Energy": 100.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 200.0,
+            "Team": 2.0,
+            "Health": 200.0,
+            "x": 1.9547199,
+            "y": 2.03624082,
+            "Energy": 100.0
+          }
+        }
+      ],
+      "path": [
+        {
+          "millis": 0,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 34,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 68,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 102,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 136,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 170,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 204,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 238,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 272,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 306,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 340,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 373,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "basePair": true,
+      "bodyPose": null
+    },
+    {
+      "launch": 13856,
+      "origin": [
+        0.53,
+        1.71
+      ],
+      "heading": [
+        -0.35,
+        -0.93
+      ],
+      "owner": [
+        395,
+        4
+      ],
+      "target": [
+        824,
+        4
+      ],
+      "blockerType": null,
+      "blockerTeam": null,
+      "ownerAtLaunch": {
+        "MaxRecoveryHealth": 200.0,
+        "Team": 2.0,
+        "Health": 200.0,
+        "x": 0.8198402,
+        "y": 2.45971155,
+        "Energy": 100.0
+      },
+      "blockerAtLaunch": null,
+      "casterTeam": 2,
+      "orbEnd": 13859,
+      "cards": [
+        {
+          "type": 100153,
+          "end": 13858,
+          "target": [
+            824,
+            4
+          ]
+        },
+        {
+          "type": 524050210,
+          "end": 13867,
+          "target": null
+        }
+      ],
+      "contacts": [
+        {
+          "tick": 13858,
+          "cards": [
+            100153
+          ],
+          "healthBefore": 4.0,
+          "healthAfter": -2.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 200.0,
+            "Team": 2.0,
+            "Health": 200.0,
+            "x": 0.8198402,
+            "y": 2.45971155,
+            "Energy": 100.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 200.0,
+            "Team": 2.0,
+            "Health": 200.0,
+            "x": 0.8198402,
+            "y": 2.45971155,
+            "Energy": 100.0
+          }
+        }
+      ],
+      "path": [
+        {
+          "millis": 0,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 34,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 68,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 102,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 135,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 169,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 203,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 237,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 271,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 305,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 339,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 373,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "basePair": true,
+      "bodyPose": null
+    },
+    {
+      "launch": 14500,
+      "origin": [
+        0.3,
+        1.06
+      ],
+      "heading": [
+        -0.95,
+        -0.3
+      ],
+      "owner": [
+        395,
+        4
+      ],
+      "target": [
+        245,
+        5
+      ],
+      "blockerType": null,
+      "blockerTeam": null,
+      "ownerAtLaunch": {
+        "MaxRecoveryHealth": 184.0,
+        "Team": 2.0,
+        "Health": 164.0,
+        "x": 1.06575143,
+        "y": 1.31301308,
+        "Energy": 100.0
+      },
+      "blockerAtLaunch": null,
+      "casterTeam": 2,
+      "orbEnd": 14658,
+      "cards": [
+        {
+          "type": 100153,
+          "end": 14511,
+          "target": null
+        },
+        {
+          "type": 524050210,
+          "end": 14501,
+          "target": [
+            245,
+            5
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "tick": 14501,
+          "cards": [
+            524050210
+          ],
+          "healthBefore": 60.0,
+          "healthAfter": 54.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 184.0,
+            "Team": 2.0,
+            "Health": 164.0,
+            "x": 1.06575143,
+            "y": 1.31301308,
+            "Energy": 100.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 184.0,
+            "Team": 2.0,
+            "Health": 166.0,
+            "x": 1.06575143,
+            "y": 1.31301308,
+            "Energy": 100.0
+          }
+        }
+      ],
+      "path": [
+        {
+          "millis": 0,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 34,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 67,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 101,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 135,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 169,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 203,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 237,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 271,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 305,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 339,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 373,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "basePair": true,
+      "bodyPose": null
+    },
+    {
+      "launch": 14531,
+      "origin": [
+        0.64,
+        0.28
+      ],
+      "heading": [
+        -0.58,
+        -0.81
+      ],
+      "owner": [
+        395,
+        4
+      ],
+      "target": [
+        245,
+        5
+      ],
+      "blockerType": null,
+      "blockerTeam": null,
+      "ownerAtLaunch": {
+        "MaxRecoveryHealth": 184.0,
+        "Team": 2.0,
+        "Health": 166.0,
+        "x": 1.11401808,
+        "y": 0.9390706,
+        "Energy": 0.0
+      },
+      "blockerAtLaunch": null,
+      "casterTeam": 2,
+      "orbEnd": 14658,
+      "cards": [
+        {
+          "type": 100153,
+          "end": 14532,
+          "target": [
+            245,
+            5
+          ]
+        },
+        {
+          "type": 524050210,
+          "end": 14532,
+          "target": [
+            245,
+            5
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "tick": 14532,
+          "cards": [
+            100153,
+            524050210
+          ],
+          "healthBefore": 54.0,
+          "healthAfter": 42.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 184.0,
+            "Team": 2.0,
+            "Health": 166.0,
+            "x": 1.11401808,
+            "y": 0.9390706,
+            "Energy": 0.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 184.0,
+            "Team": 2.0,
+            "Health": 170.0,
+            "x": 1.11401808,
+            "y": 0.9390706,
+            "Energy": 0.0
+          }
+        }
+      ],
+      "path": [
+        {
+          "millis": 0,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 34,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "basePair": true,
+      "bodyPose": null
+    },
+    {
+      "launch": 14617,
+      "origin": [
+        -2.8,
+        -1.28
+      ],
+      "heading": [
+        0.96,
+        0.25
+      ],
+      "owner": [
+        395,
+        4
+      ],
+      "target": [
+        245,
+        5
+      ],
+      "blockerType": 1749055646,
+      "blockerTeam": 1,
+      "ownerAtLaunch": {
+        "MaxRecoveryHealth": 184.0,
+        "Team": 2.0,
+        "Health": 168.0,
+        "x": 2.52824426,
+        "y": 0.940144062,
+        "Energy": 9.0
+      },
+      "blockerAtLaunch": {
+        "MaxRecoveryHealth": 70.7,
+        "Team": 1.0,
+        "Health": 38.7,
+        "x": 6.439525,
+        "y": 0.891559,
+        "Energy": 67.0
+      },
+      "casterTeam": 2,
+      "orbEnd": 14658,
+      "cards": [
+        {
+          "type": 840760244,
+          "end": 14622,
+          "target": [
+            245,
+            5
+          ]
+        },
+        {
+          "type": 624923570,
+          "end": 14621,
+          "target": [
+            245,
+            5
+          ]
+        },
+        {
+          "type": 100153,
+          "end": 14621,
+          "target": [
+            32,
+            3
+          ]
+        },
+        {
+          "type": 524050210,
+          "end": 14622,
+          "target": [
+            32,
+            3
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "tick": 14621,
+          "cards": [
+            624923570
+          ],
+          "healthBefore": 34.0,
+          "healthAfter": 28.0,
+          "otherCardTargets": [
+            {
+              "type": 100153,
+              "end": 14621,
+              "target": [
+                32,
+                3
+              ]
+            }
+          ],
+          "blockerHealthAfter": 32.7,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 184.0,
+            "Team": 2.0,
+            "Health": 168.0,
+            "x": 2.51315379,
+            "y": 0.955234468,
+            "Energy": 9.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 184.0,
+            "Team": 2.0,
+            "Health": 172.0,
+            "x": 2.45694137,
+            "y": 1.01144683,
+            "Energy": 12.0
+          }
+        },
+        {
+          "tick": 14622,
+          "cards": [
+            840760244
+          ],
+          "healthBefore": 28.0,
+          "healthAfter": 22.0,
+          "otherCardTargets": [
+            {
+              "type": 524050210,
+              "end": 14622,
+              "target": [
+                32,
+                3
+              ]
+            }
+          ],
+          "blockerHealthAfter": 26.7,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 184.0,
+            "Team": 2.0,
+            "Health": 172.0,
+            "x": 2.45694137,
+            "y": 1.01144683,
+            "Energy": 12.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 184.0,
+            "Team": 2.0,
+            "Health": 176.0,
+            "x": 2.39763069,
+            "y": 1.11548841,
+            "Energy": 15.0
+          }
+        }
+      ],
+      "path": [
+        {
+          "millis": 0,
+          "orb": [
+            0.0,
+            0.0
+          ],
+          "blocker": [
+            6.439525,
+            0.891559
+          ]
+        },
+        {
+          "millis": 33,
+          "orb": [
+            0.0,
+            0.0
+          ],
+          "blocker": [
+            6.49868727,
+            0.969464064
+          ]
+        },
+        {
+          "millis": 67,
+          "orb": [
+            0.0,
+            0.0
+          ],
+          "blocker": [
+            6.52398062,
+            1.07584536
+          ]
+        },
+        {
+          "millis": 101,
+          "orb": [
+            0.0,
+            0.0
+          ],
+          "blocker": [
+            6.51511955,
+            1.17405927
+          ]
+        },
+        {
+          "millis": 135,
+          "orb": [
+            0.0,
+            0.0
+          ],
+          "blocker": [
+            6.461676,
+            1.26803434
+          ]
+        },
+        {
+          "millis": 169,
+          "orb": [
+            0.0,
+            0.0
+          ],
+          "blocker": [
+            6.39149952,
+            1.3543911
+          ]
+        }
+      ],
+      "basePair": false,
+      "bodyPose": {
+        "origin": [
+          3.32,
+          1.02
+        ],
+        "heading": [
+          0.99,
+          0.11
+        ]
+      }
+    },
+    {
+      "launch": 14642,
+      "origin": [
+        -2.83,
+        -1.19
+      ],
+      "heading": [
+        0.92,
+        0.36
+      ],
+      "owner": [
+        395,
+        4
+      ],
+      "target": [
+        245,
+        5
+      ],
+      "blockerType": null,
+      "blockerTeam": null,
+      "ownerAtLaunch": {
+        "MaxRecoveryHealth": 184.0,
+        "Team": 2.0,
+        "Health": 176.0,
+        "x": 3.19799,
+        "y": 2.18097448,
+        "Energy": 15.0
+      },
+      "blockerAtLaunch": null,
+      "casterTeam": 2,
+      "orbEnd": 14658,
+      "cards": [
+        {
+          "type": 840760244,
+          "end": 14646,
+          "target": [
+            245,
+            5
+          ]
+        },
+        {
+          "type": 624923570,
+          "end": 14646,
+          "target": [
+            245,
+            5
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "tick": 14646,
+          "cards": [
+            840760244,
+            624923570
+          ],
+          "healthBefore": 22.0,
+          "healthAfter": 10.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 184.0,
+            "Team": 2.0,
+            "Health": 176.0,
+            "x": 3.19799,
+            "y": 2.18097448,
+            "Energy": 15.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 184.0,
+            "Team": 2.0,
+            "Health": 180.0,
+            "x": 3.197577,
+            "y": 2.18138742,
+            "Energy": 15.0
+          }
+        }
+      ],
+      "path": [
+        {
+          "millis": 0,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 34,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 68,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 102,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 136,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "basePair": false,
+      "bodyPose": null
+    },
+    {
+      "launch": 16714,
+      "origin": [
+        3.85,
+        2.28
+      ],
+      "heading": [
+        -0.94,
+        -0.31
+      ],
+      "owner": [
+        465,
+        5
+      ],
+      "target": [
+        613,
+        5
+      ],
+      "blockerType": null,
+      "blockerTeam": null,
+      "ownerAtLaunch": {
+        "MaxRecoveryHealth": 200.0,
+        "Team": 2.0,
+        "Health": 186.0,
+        "x": 4.616016,
+        "y": 2.54256988,
+        "Energy": 22.0
+      },
+      "blockerAtLaunch": null,
+      "casterTeam": 2,
+      "orbEnd": 16796,
+      "cards": [
+        {
+          "type": 100153,
+          "end": 16721,
+          "target": [
+            613,
+            5
+          ]
+        },
+        {
+          "type": 524050210,
+          "end": 16725,
+          "target": null
+        }
+      ],
+      "contacts": [
+        {
+          "tick": 16721,
+          "cards": [
+            100153
+          ],
+          "healthBefore": 60.0,
+          "healthAfter": 54.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 200.0,
+            "Team": 2.0,
+            "Health": 186.0,
+            "x": 4.632785,
+            "y": 2.52580118,
+            "Energy": 22.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 200.0,
+            "Team": 2.0,
+            "Health": 188.0,
+            "x": 4.69210339,
+            "y": 2.46648216,
+            "Energy": 22.0
+          }
+        }
+      ],
+      "path": [
+        {
+          "millis": 0,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 34,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 68,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 102,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 136,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 170,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 204,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 238,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 272,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 306,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 340,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 374,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "basePair": true,
+      "bodyPose": null
+    },
+    {
+      "launch": 16764,
+      "origin": [
+        5.83,
+        0.4
+      ],
+      "heading": [
+        -0.99,
+        0.06
+      ],
+      "owner": [
+        465,
+        5
+      ],
+      "target": [
+        613,
+        5
+      ],
+      "blockerType": null,
+      "blockerTeam": null,
+      "ownerAtLaunch": {
+        "MaxRecoveryHealth": 200.0,
+        "Team": 2.0,
+        "Health": 188.0,
+        "x": 6.63514376,
+        "y": 0.3512945,
+        "Energy": 22.0
+      },
+      "blockerAtLaunch": null,
+      "casterTeam": 2,
+      "orbEnd": 16796,
+      "cards": [
+        {
+          "type": 100153,
+          "end": 16773,
+          "target": [
+            613,
+            5
+          ]
+        },
+        {
+          "type": 524050210,
+          "end": 16775,
+          "target": null
+        }
+      ],
+      "contacts": [
+        {
+          "tick": 16773,
+          "cards": [
+            100153
+          ],
+          "healthBefore": 34.0,
+          "healthAfter": 28.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 200.0,
+            "Team": 2.0,
+            "Health": 188.0,
+            "x": 6.212032,
+            "y": 0.5489079,
+            "Energy": 22.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 200.0,
+            "Team": 2.0,
+            "Health": 190.0,
+            "x": 6.10427475,
+            "y": 0.654216051,
+            "Energy": 22.0
+          }
+        }
+      ],
+      "path": [
+        {
+          "millis": 0,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 34,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 68,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 102,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 136,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 170,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 204,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 238,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 272,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 306,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 340,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 374,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "basePair": true,
+      "bodyPose": null
+    },
+    {
+      "launch": 17400,
+      "origin": [
+        -1.34,
+        2.98
+      ],
+      "heading": [
+        0.64,
+        -0.76
+      ],
+      "owner": [
+        465,
+        5
+      ],
+      "target": [
+        46,
+        6
+      ],
+      "blockerType": null,
+      "blockerTeam": null,
+      "ownerAtLaunch": {
+        "MaxRecoveryHealth": 200.0,
+        "Team": 2.0,
+        "Health": 176.0,
+        "x": -1.8564409,
+        "y": 3.59933138,
+        "Energy": 99.0
+      },
+      "blockerAtLaunch": null,
+      "casterTeam": 2,
+      "orbEnd": 17592,
+      "cards": [
+        {
+          "type": 100153,
+          "end": 17405,
+          "target": [
+            46,
+            6
+          ]
+        },
+        {
+          "type": 524050210,
+          "end": 17411,
+          "target": null
+        }
+      ],
+      "contacts": [
+        {
+          "tick": 17405,
+          "cards": [
+            100153
+          ],
+          "healthBefore": 60.0,
+          "healthAfter": 54.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 200.0,
+            "Team": 2.0,
+            "Health": 176.0,
+            "x": -1.83756471,
+            "y": 3.580455,
+            "Energy": 99.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 200.0,
+            "Team": 2.0,
+            "Health": 178.0,
+            "x": -1.776857,
+            "y": 3.51974726,
+            "Energy": 99.0
+          }
+        }
+      ],
+      "path": [
+        {
+          "millis": 0,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 34,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 68,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 102,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 136,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 170,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 204,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 238,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 272,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 306,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 340,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 374,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "basePair": true,
+      "bodyPose": null
+    },
+    {
+      "launch": 17400,
+      "origin": [
+        -5.28,
+        3.71
+      ],
+      "heading": [
+        0.82,
+        -0.56
+      ],
+      "owner": [
+        465,
+        5
+      ],
+      "target": [
+        46,
+        6
+      ],
+      "blockerType": null,
+      "blockerTeam": null,
+      "ownerAtLaunch": {
+        "MaxRecoveryHealth": 200.0,
+        "Team": 2.0,
+        "Health": 176.0,
+        "x": -1.8564409,
+        "y": 3.59933138,
+        "Energy": 99.0
+      },
+      "blockerAtLaunch": null,
+      "casterTeam": 2,
+      "orbEnd": 17592,
+      "cards": [
+        {
+          "type": 1610903509,
+          "end": 17410,
+          "target": [
+            46,
+            6
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "tick": 17410,
+          "cards": [
+            1610903509
+          ],
+          "healthBefore": 54.0,
+          "healthAfter": 48.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 200.0,
+            "Team": 2.0,
+            "Health": 178.0,
+            "x": -1.43072128,
+            "y": 3.17361164,
+            "Energy": 99.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 200.0,
+            "Team": 2.0,
+            "Health": 178.0,
+            "x": -1.34429669,
+            "y": 3.08718681,
+            "Energy": 99.0
+          }
+        }
+      ],
+      "path": [
+        {
+          "millis": 0,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 34,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 68,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 102,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 136,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 170,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 204,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 238,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 272,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 306,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 340,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "basePair": false,
+      "bodyPose": null
+    },
+    {
+      "launch": 18967,
+      "origin": [
+        -2.5,
+        -0.94
+      ],
+      "heading": [
+        0.98,
+        0.17
+      ],
+      "owner": [
+        465,
+        5
+      ],
+      "target": [
+        571,
+        6
+      ],
+      "blockerType": 259914044,
+      "blockerTeam": 2,
+      "ownerAtLaunch": {
+        "MaxRecoveryHealth": 178.0,
+        "Team": 2.0,
+        "Health": 154.0,
+        "x": -3.2935183,
+        "y": -1.0864538,
+        "Energy": 28.0
+      },
+      "blockerAtLaunch": {
+        "MaxRecoveryHealth": 180.3,
+        "Team": 2.0,
+        "Health": 180.3,
+        "x": -0.627583,
+        "y": -0.942184865,
+        "Energy": 81.0
+      },
+      "casterTeam": 2,
+      "orbEnd": 19022,
+      "cards": [
+        {
+          "type": 100153,
+          "end": 18969,
+          "target": [
+            432,
+            5
+          ]
+        },
+        {
+          "type": 524050210,
+          "end": 18970,
+          "target": [
+            571,
+            6
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "tick": 18970,
+          "cards": [
+            524050210
+          ],
+          "healthBefore": 60.0,
+          "healthAfter": 54.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": 180.3,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 178.0,
+            "Team": 2.0,
+            "Health": 156.0,
+            "x": -3.2935183,
+            "y": -1.0864538,
+            "Energy": 28.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 178.0,
+            "Team": 2.0,
+            "Health": 158.0,
+            "x": -3.2935183,
+            "y": -1.0864538,
+            "Energy": 28.0
+          }
+        }
+      ],
+      "path": [
+        {
+          "millis": 0,
+          "orb": [
+            0.0,
+            0.0
+          ],
+          "blocker": [
+            -0.627583,
+            -0.942184865
+          ]
+        },
+        {
+          "millis": 34,
+          "orb": [
+            0.0,
+            0.0
+          ],
+          "blocker": [
+            -0.5478812,
+            -0.948851466
+          ]
+        },
+        {
+          "millis": 68,
+          "orb": [
+            0.0,
+            0.0
+          ],
+          "blocker": [
+            -0.4995452,
+            -0.9699695
+          ]
+        },
+        {
+          "millis": 101,
+          "orb": [
+            0.0,
+            0.0
+          ],
+          "blocker": [
+            -0.434045255,
+            -1.00090551
+          ]
+        }
+      ],
+      "basePair": true,
+      "bodyPose": null
+    },
+    {
+      "launch": 18993,
+      "origin": [
+        -1.65,
+        -0.74
+      ],
+      "heading": [
+        0.98,
+        0.19
+      ],
+      "owner": [
+        465,
+        5
+      ],
+      "target": [
+        571,
+        6
+      ],
+      "blockerType": null,
+      "blockerTeam": null,
+      "ownerAtLaunch": {
+        "MaxRecoveryHealth": 178.0,
+        "Team": 2.0,
+        "Health": 158.0,
+        "x": -2.43575716,
+        "y": -0.901232243,
+        "Energy": 28.0
+      },
+      "blockerAtLaunch": null,
+      "casterTeam": 2,
+      "orbEnd": 19022,
+      "cards": [
+        {
+          "type": 100153,
+          "end": 18996,
+          "target": [
+            571,
+            6
+          ]
+        },
+        {
+          "type": 524050210,
+          "end": 18995,
+          "target": [
+            571,
+            6
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "tick": 18995,
+          "cards": [
+            524050210
+          ],
+          "healthBefore": 22.0,
+          "healthAfter": 16.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 178.0,
+            "Team": 2.0,
+            "Health": 158.0,
+            "x": -2.43575716,
+            "y": -0.901232243,
+            "Energy": 28.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 178.0,
+            "Team": 2.0,
+            "Health": 160.0,
+            "x": -2.43575716,
+            "y": -0.900634646,
+            "Energy": 28.0
+          }
+        },
+        {
+          "tick": 18996,
+          "cards": [
+            100153
+          ],
+          "healthBefore": 16.0,
+          "healthAfter": 10.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": null,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 178.0,
+            "Team": 2.0,
+            "Health": 160.0,
+            "x": -2.43575716,
+            "y": -0.900634646,
+            "Energy": 28.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 178.0,
+            "Team": 2.0,
+            "Health": 162.0,
+            "x": -2.43575716,
+            "y": -0.898780942,
+            "Energy": 28.0
+          }
+        }
+      ],
+      "path": [
+        {
+          "millis": 0,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 34,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 68,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "millis": 102,
+          "orb": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "basePair": true,
+      "bodyPose": null
+    },
+    {
+      "launch": 19019,
+      "origin": [
+        -1.66,
+        -0.66
+      ],
+      "heading": [
+        0.95,
+        0.28
+      ],
+      "owner": [
+        465,
+        5
+      ],
+      "target": [
+        571,
+        6
+      ],
+      "blockerType": 259914044,
+      "blockerTeam": 2,
+      "ownerAtLaunch": {
+        "MaxRecoveryHealth": 178.0,
+        "Team": 2.0,
+        "Health": 162.0,
+        "x": -2.43575716,
+        "y": -0.898780942,
+        "Energy": 28.0
+      },
+      "blockerAtLaunch": {
+        "MaxRecoveryHealth": 180.3,
+        "Team": 2.0,
+        "Health": 180.3,
+        "x": 1.247693,
+        "y": -0.296109229,
+        "Energy": 81.0
+      },
+      "casterTeam": 2,
+      "orbEnd": 19022,
+      "cards": [
+        {
+          "type": 100153,
+          "end": 19021,
+          "target": [
+            571,
+            6
+          ]
+        },
+        {
+          "type": 524050210,
+          "end": 19023,
+          "target": [
+            432,
+            5
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "tick": 19021,
+          "cards": [
+            100153
+          ],
+          "healthBefore": 2.0,
+          "healthAfter": -4.0,
+          "otherCardTargets": [],
+          "blockerHealthAfter": 180.3,
+          "ownerBefore": {
+            "MaxRecoveryHealth": 178.0,
+            "Team": 2.0,
+            "Health": 162.0,
+            "x": -2.43575716,
+            "y": -0.898780942,
+            "Energy": 28.0
+          },
+          "ownerAfter": {
+            "MaxRecoveryHealth": 178.0,
+            "Team": 2.0,
+            "Health": 164.0,
+            "x": -2.436023,
+            "y": -0.898515,
+            "Energy": 28.0
+          }
+        }
+      ],
+      "path": [
+        {
+          "millis": 0,
+          "orb": [
+            0.0,
+            0.0
+          ],
+          "blocker": [
+            1.247693,
+            -0.296109229
+          ]
+        },
+        {
+          "millis": 34,
+          "orb": [
+            0.0,
+            0.0
+          ],
+          "blocker": [
+            1.247693,
+            -0.19046773
+          ]
+        },
+        {
+          "millis": 68,
+          "orb": [
+            0.0,
+            0.0
+          ],
+          "blocker": [
+            1.247693,
+            -0.11217986
+          ]
+        },
+        {
+          "millis": 101,
+          "orb": [
+            0.0,
+            0.0
+          ],
+          "blocker": [
+            1.247693,
+            -0.0679875538
+          ]
+        },
+        {
+          "millis": 135,
+          "orb": [
+            0.0,
+            0.0
+          ],
+          "blocker": [
+            1.247693,
+            -0.0616181381
+          ]
+        }
+      ],
+      "basePair": true,
+      "bodyPose": null
+    }
+  ]
+}

@@ -1,0 +1,590 @@
+{
+  "version": 410,
+  "match": "6-mixed-d2f2597f",
+  "launchAndInstalledHostSha256": "8adf76d4a9fcf6282528d86dc157f8655e813d066563f044dcbae24f7846268e",
+  "releaseZipSha256": "c9da497a54b07c7c41ae5fdae1227fd11648fc591e2ce9ead6db481c1c39f7b3",
+  "registrySha256": "d3b00469c0582aa2539d0145cd7ffd1a14efd0dea853ee0d10e1ff16285a16f0",
+  "acceptedInput": {
+    "seat": 2,
+    "hostTick": 1115,
+    "pressed": [
+      "Ability2",
+      "EX"
+    ]
+  },
+  "scope": "Independent Battlerite clients on one PC. Events, hit health, owner EX windup, energy and cooldown were checked. Retail reconstruction uses separate v409 casts.",
+  "clients": [
+    {
+      "client": "client-1",
+      "recording": "261128-210548.clientreplay",
+      "snapshotsScanned": 1431,
+      "unparsedSnapshots": {},
+      "unparsedActorEntries": {},
+      "ownerCooldownDeadlines": {},
+      "combat": {
+        "release": 1134,
+        "castWindupTicks": 18,
+        "energyBefore": 30.0,
+        "energyAfter": 5.0,
+        "energyAfterLastHit": 5.0,
+        "projectileSpawnOffsets": [
+          1,
+          9,
+          19,
+          29
+        ],
+        "impactOffsets": [
+          1,
+          9,
+          19,
+          29
+        ],
+        "projectileRemovalOffsets": [
+          2,
+          10,
+          20,
+          30
+        ],
+        "damageOnEachHit": 12,
+        "target": 210,
+        "periodicDamage": [
+          2.5,
+          2.5,
+          2.5,
+          2.5
+        ],
+        "channelLifetimeTicks": 29,
+        "equippedBattlerites": [
+          2096305174
+        ],
+        "casterHealthBeforePulses": 176.0,
+        "casterHealthAfterEachPulse": [
+          179.2,
+          182.5,
+          185.8,
+          189.0
+        ],
+        "barbsExpiresAt": 1283
+      },
+      "leechingThorns": {
+        "release": 1345,
+        "castWindupTicks": 18,
+        "energyBefore": 5.0,
+        "energyAfter": 5.0,
+        "energyAfterLastHit": 15.0,
+        "projectileSpawnOffsets": [
+          1,
+          20
+        ],
+        "impactOffsets": [
+          1,
+          20
+        ],
+        "projectileRemovalOffsets": [
+          2,
+          21
+        ],
+        "damageOnEachHit": 12,
+        "target": 210,
+        "periodicDamage": [
+          2.5,
+          2.5,
+          2.5,
+          2.5
+        ],
+        "channelLifetimeTicks": 20,
+        "equippedBattlerites": [
+          2096305174
+        ],
+        "casterHealthBeforePulses": 189.0,
+        "casterHealthAfterEachPulse": [
+          192.2,
+          195.5,
+          198.8,
+          202.0
+        ],
+        "barbsExpiresAt": 1485
+      },
+      "subsequentOwnerCooldownDeadlines": {}
+    },
+    {
+      "client": "client-2",
+      "recording": "261128-210552.clientreplay",
+      "snapshotsScanned": 1431,
+      "unparsedSnapshots": {},
+      "unparsedActorEntries": {},
+      "ownerCooldownDeadlines": {},
+      "combat": {
+        "release": 1134,
+        "castWindupTicks": 18,
+        "energyBefore": 30.0,
+        "energyAfter": 5.0,
+        "energyAfterLastHit": 5.0,
+        "projectileSpawnOffsets": [
+          1,
+          9,
+          19,
+          29
+        ],
+        "impactOffsets": [
+          1,
+          9,
+          19,
+          29
+        ],
+        "projectileRemovalOffsets": [
+          2,
+          10,
+          20,
+          30
+        ],
+        "damageOnEachHit": 12,
+        "target": 210,
+        "periodicDamage": [
+          2.5,
+          2.5,
+          2.5,
+          2.5
+        ],
+        "channelLifetimeTicks": 29,
+        "equippedBattlerites": [
+          2096305174
+        ],
+        "casterHealthBeforePulses": 176.0,
+        "casterHealthAfterEachPulse": [
+          179.2,
+          182.5,
+          185.8,
+          189.0
+        ],
+        "barbsExpiresAt": 1283
+      },
+      "leechingThorns": {
+        "release": 1345,
+        "castWindupTicks": 18,
+        "energyBefore": 5.0,
+        "energyAfter": 5.0,
+        "energyAfterLastHit": 15.0,
+        "projectileSpawnOffsets": [
+          1,
+          20
+        ],
+        "impactOffsets": [
+          1,
+          20
+        ],
+        "projectileRemovalOffsets": [
+          2,
+          21
+        ],
+        "damageOnEachHit": 12,
+        "target": 210,
+        "periodicDamage": [
+          2.5,
+          2.5,
+          2.5,
+          2.5
+        ],
+        "channelLifetimeTicks": 20,
+        "equippedBattlerites": [
+          2096305174
+        ],
+        "casterHealthBeforePulses": 189.0,
+        "casterHealthAfterEachPulse": [
+          192.2,
+          195.5,
+          198.8,
+          202.0
+        ],
+        "barbsExpiresAt": 1485
+      },
+      "subsequentOwnerCooldownDeadlines": {}
+    },
+    {
+      "client": "client-3",
+      "recording": "261128-210556.clientreplay",
+      "snapshotsScanned": 1431,
+      "unparsedSnapshots": {},
+      "unparsedActorEntries": {},
+      "ownerCooldownDeadlines": {
+        "503632860": 44.0,
+        "491882699": 44.0
+      },
+      "combat": {
+        "release": 1134,
+        "castWindupTicks": 18,
+        "energyBefore": 30.0,
+        "energyAfter": 5.0,
+        "energyAfterLastHit": 5.0,
+        "projectileSpawnOffsets": [
+          1,
+          9,
+          19,
+          29
+        ],
+        "impactOffsets": [
+          1,
+          9,
+          19,
+          29
+        ],
+        "projectileRemovalOffsets": [
+          2,
+          10,
+          20,
+          30
+        ],
+        "damageOnEachHit": 12,
+        "target": 210,
+        "periodicDamage": [
+          2.5,
+          2.5,
+          2.5,
+          2.5
+        ],
+        "channelLifetimeTicks": 29,
+        "equippedBattlerites": [
+          2096305174
+        ],
+        "casterHealthBeforePulses": 176.0,
+        "casterHealthAfterEachPulse": [
+          179.2,
+          182.5,
+          185.8,
+          189.0
+        ],
+        "barbsExpiresAt": 1283
+      },
+      "leechingThorns": {
+        "release": 1345,
+        "castWindupTicks": 18,
+        "energyBefore": 5.0,
+        "energyAfter": 5.0,
+        "energyAfterLastHit": 15.0,
+        "projectileSpawnOffsets": [
+          1,
+          20
+        ],
+        "impactOffsets": [
+          1,
+          20
+        ],
+        "projectileRemovalOffsets": [
+          2,
+          21
+        ],
+        "damageOnEachHit": 12,
+        "target": 210,
+        "periodicDamage": [
+          2.5,
+          2.5,
+          2.5,
+          2.5
+        ],
+        "channelLifetimeTicks": 20,
+        "equippedBattlerites": [
+          2096305174
+        ],
+        "casterHealthBeforePulses": 189.0,
+        "casterHealthAfterEachPulse": [
+          192.2,
+          195.5,
+          198.8,
+          202.0
+        ],
+        "barbsExpiresAt": 1485
+      },
+      "subsequentOwnerCooldownDeadlines": {
+        "503632860": 51.0,
+        "491882699": 51.0
+      }
+    },
+    {
+      "client": "client-4",
+      "recording": "261128-210559.clientreplay",
+      "snapshotsScanned": 1431,
+      "unparsedSnapshots": {},
+      "unparsedActorEntries": {},
+      "ownerCooldownDeadlines": {},
+      "combat": {
+        "release": 1134,
+        "castWindupTicks": 18,
+        "energyBefore": 30.0,
+        "energyAfter": 5.0,
+        "energyAfterLastHit": 5.0,
+        "projectileSpawnOffsets": [
+          1,
+          9,
+          19,
+          29
+        ],
+        "impactOffsets": [
+          1,
+          9,
+          19,
+          29
+        ],
+        "projectileRemovalOffsets": [
+          2,
+          10,
+          20,
+          30
+        ],
+        "damageOnEachHit": 12,
+        "target": 210,
+        "periodicDamage": [
+          2.5,
+          2.5,
+          2.5,
+          2.5
+        ],
+        "channelLifetimeTicks": 29,
+        "equippedBattlerites": [
+          2096305174
+        ],
+        "casterHealthBeforePulses": 176.0,
+        "casterHealthAfterEachPulse": [
+          179.2,
+          182.5,
+          185.8,
+          189.0
+        ],
+        "barbsExpiresAt": 1283
+      },
+      "leechingThorns": {
+        "release": 1345,
+        "castWindupTicks": 18,
+        "energyBefore": 5.0,
+        "energyAfter": 5.0,
+        "energyAfterLastHit": 15.0,
+        "projectileSpawnOffsets": [
+          1,
+          20
+        ],
+        "impactOffsets": [
+          1,
+          20
+        ],
+        "projectileRemovalOffsets": [
+          2,
+          21
+        ],
+        "damageOnEachHit": 12,
+        "target": 210,
+        "periodicDamage": [
+          2.5,
+          2.5,
+          2.5,
+          2.5
+        ],
+        "channelLifetimeTicks": 20,
+        "equippedBattlerites": [
+          2096305174
+        ],
+        "casterHealthBeforePulses": 189.0,
+        "casterHealthAfterEachPulse": [
+          192.2,
+          195.5,
+          198.8,
+          202.0
+        ],
+        "barbsExpiresAt": 1485
+      },
+      "subsequentOwnerCooldownDeadlines": {}
+    },
+    {
+      "client": "client-5",
+      "recording": "261128-210603.clientreplay",
+      "snapshotsScanned": 1431,
+      "unparsedSnapshots": {},
+      "unparsedActorEntries": {},
+      "ownerCooldownDeadlines": {},
+      "combat": {
+        "release": 1134,
+        "castWindupTicks": 18,
+        "energyBefore": 30.0,
+        "energyAfter": 5.0,
+        "energyAfterLastHit": 5.0,
+        "projectileSpawnOffsets": [
+          1,
+          9,
+          19,
+          29
+        ],
+        "impactOffsets": [
+          1,
+          9,
+          19,
+          29
+        ],
+        "projectileRemovalOffsets": [
+          2,
+          10,
+          20,
+          30
+        ],
+        "damageOnEachHit": 12,
+        "target": 210,
+        "periodicDamage": [
+          2.5,
+          2.5,
+          2.5,
+          2.5
+        ],
+        "channelLifetimeTicks": 29,
+        "equippedBattlerites": [
+          2096305174
+        ],
+        "casterHealthBeforePulses": 176.0,
+        "casterHealthAfterEachPulse": [
+          179.2,
+          182.5,
+          185.8,
+          189.0
+        ],
+        "barbsExpiresAt": 1283
+      },
+      "leechingThorns": {
+        "release": 1345,
+        "castWindupTicks": 18,
+        "energyBefore": 5.0,
+        "energyAfter": 5.0,
+        "energyAfterLastHit": 15.0,
+        "projectileSpawnOffsets": [
+          1,
+          20
+        ],
+        "impactOffsets": [
+          1,
+          20
+        ],
+        "projectileRemovalOffsets": [
+          2,
+          21
+        ],
+        "damageOnEachHit": 12,
+        "target": 210,
+        "periodicDamage": [
+          2.5,
+          2.5,
+          2.5,
+          2.5
+        ],
+        "channelLifetimeTicks": 20,
+        "equippedBattlerites": [
+          2096305174
+        ],
+        "casterHealthBeforePulses": 189.0,
+        "casterHealthAfterEachPulse": [
+          192.2,
+          195.5,
+          198.8,
+          202.0
+        ],
+        "barbsExpiresAt": 1485
+      },
+      "subsequentOwnerCooldownDeadlines": {}
+    },
+    {
+      "client": "client-6",
+      "recording": "261128-210603.clientreplay",
+      "snapshotsScanned": 1431,
+      "unparsedSnapshots": {},
+      "unparsedActorEntries": {},
+      "ownerCooldownDeadlines": {},
+      "combat": {
+        "release": 1134,
+        "castWindupTicks": 18,
+        "energyBefore": 30.0,
+        "energyAfter": 5.0,
+        "energyAfterLastHit": 5.0,
+        "projectileSpawnOffsets": [
+          1,
+          9,
+          19,
+          29
+        ],
+        "impactOffsets": [
+          1,
+          9,
+          19,
+          29
+        ],
+        "projectileRemovalOffsets": [
+          2,
+          10,
+          20,
+          30
+        ],
+        "damageOnEachHit": 12,
+        "target": 210,
+        "periodicDamage": [
+          2.5,
+          2.5,
+          2.5,
+          2.5
+        ],
+        "channelLifetimeTicks": 29,
+        "equippedBattlerites": [
+          2096305174
+        ],
+        "casterHealthBeforePulses": 176.0,
+        "casterHealthAfterEachPulse": [
+          179.2,
+          182.5,
+          185.8,
+          189.0
+        ],
+        "barbsExpiresAt": 1283
+      },
+      "leechingThorns": {
+        "release": 1345,
+        "castWindupTicks": 18,
+        "energyBefore": 5.0,
+        "energyAfter": 5.0,
+        "energyAfterLastHit": 15.0,
+        "projectileSpawnOffsets": [
+          1,
+          20
+        ],
+        "impactOffsets": [
+          1,
+          20
+        ],
+        "projectileRemovalOffsets": [
+          2,
+          21
+        ],
+        "damageOnEachHit": 12,
+        "target": 210,
+        "periodicDamage": [
+          2.5,
+          2.5,
+          2.5,
+          2.5
+        ],
+        "channelLifetimeTicks": 20,
+        "equippedBattlerites": [
+          2096305174
+        ],
+        "casterHealthBeforePulses": 189.0,
+        "casterHealthAfterEachPulse": [
+          192.2,
+          195.5,
+          198.8,
+          202.0
+        ],
+        "barbsExpiresAt": 1485
+      },
+      "subsequentOwnerCooldownDeadlines": {}
+    }
+  ],
+  "completeMatch": [
+    "client-1 saw owner 200, full roster, 3-0 score, three resets and all red deaths. All 18 system children verified. Native score indicator read four score states. Rendered clock 0.0..89.7s.",
+    "client-2 saw owner 210, full roster, 3-0 score, three resets and all red deaths. All 18 system children verified. Native score indicator read four score states. Rendered clock 0.0..89.6s.",
+    "client-3 saw owner 212, full roster, 3-0 score, three resets and all red deaths. All 18 system children verified. Native score indicator read four score states. Rendered clock 0.0..89.7s.",
+    "client-4 saw owner 214, full roster, 3-0 score, three resets and all red deaths. All 18 system children verified. Native score indicator read four score states. Rendered clock 0.0..89.8s.",
+    "client-5 saw owner 216, full roster, 3-0 score, three resets and all red deaths. All 18 system children verified. Native score indicator read four score states. Rendered clock 0.0..89.9s.",
+    "client-6 saw owner 218, full roster, 3-0 score, three resets and all red deaths. All 18 system children verified. Native score indicator read four score states. Rendered clock 0.0..89.6s."
+  ]
+}

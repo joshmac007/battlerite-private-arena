@@ -1,0 +1,42 @@
+{
+  "run": "4-mixed-37b947f8",
+  "hostSha256": "abcb7a959ce9d9dbfb326d9190317d1f48d3817f9c84e9c2b94bd5df184ac277",
+  "clients": [
+    {
+      "client": "client-1",
+      "decoded": 1176,
+      "replay": "261129-185731.clientreplay"
+    },
+    {
+      "client": "client-2",
+      "decoded": 1176,
+      "replay": "261129-185732.clientreplay"
+    },
+    {
+      "client": "client-3",
+      "decoded": 1176,
+      "replay": "261129-185733.clientreplay"
+    },
+    {
+      "client": "client-4",
+      "decoded": 1176,
+      "replay": "261129-185734.clientreplay"
+    }
+  ],
+  "encounter": {
+    "impactTicks": [
+      875,
+      1161
+    ],
+    "damagePerImpact": 18,
+    "alliedShield": 30,
+    "cleanHitChill": 0.625,
+    "frozenShield": 20,
+    "pulseThroughFrozen": 1175,
+    "boltHits": [
+      1190,
+      1216
+    ],
+    "damageOverflow": 10
+  }
+}

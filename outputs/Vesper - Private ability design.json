@@ -1,0 +1,228 @@
+{
+  "champion": "Vesper, the Bellkeeper",
+  "status": "Implemented in the private Battlerite Training kit for Steam build 25058153.",
+  "role": "Ranged support",
+  "verified": "Two retail Battlerite clients on one Windows PC controlled separate Vespers in cooperative Training and an opposing-team duel. Both clients saw the redirected Chime hit, the Discord push through Tollgate, an interrupted and retried Death Knell, and the same duel winner. The friend-host and join launchers are included. A match across two physical PCs is unverified.",
+  "resource_rules": {
+    "resonance": "Each caster tracks marks on the hostile dummy in Training or on the opposing champion in a duel. Chime, Ring the Echo, Backbeat and Tollgate add one mark when they deal health damage. A hit refreshes all remaining marks for 9 seconds, up to three stacks. Long Memory extends the lifetime to 11 seconds. An absorbed hit adds zero. Marks clear on death or dummy reset.",
+    "energy": "Champions start at 0 energy, capped at 100. A damaging Chime, Ring the Echo or Backbeat grants 8. Canticle, Discord and Sanctuary each spend 25 on cast. Death Knell spends three Resonance marks on a successful release.",
+    "timing": "The host runs at 30 ticks per second. Marks expire at the start of the expiry tick. Each duelist’s projectile impacts resolve before either finisher releases. Inputs come from the owning actor. Holding a button produces one press edge.",
+    "vitals": "Each champion starts at 190 HP. The shared hostile Training dummy starts at 60 HP. In a duel, Hush, Sanctuary and Canticle treat only the caster as friendly. A lethal hit ends the round."
+  },
+  "abilities": [
+    {
+      "binding": "M1",
+      "name": "Chime",
+      "cast_s": 0.4,
+      "reuse_s": 0.45,
+      "range": 8,
+      "speed": 24,
+      "damage": 8,
+      "effect": "Fire a straight bolt from the cast position. A wall or the hostile target stops it. A damaging hit grants one Resonance and 8 energy. A full guard absorption grants neither.",
+      "cast_ticks": 12,
+      "reuse_ticks": 14
+    },
+    {
+      "binding": "M2",
+      "name": "Undertone",
+      "range": 5,
+      "cast_s": 0.25,
+      "arm_s": 0.3,
+      "duration_s": 3.5,
+      "cooldown_s": 5,
+      "effect": "Place a fork at the cursor, capped at 5 units, pointing along the cast heading. It arms 17 ticks after the press and expires on tick 113. The first ordinary Chime from its owner to pass within 0.45 units spends the fork and turns along its arrow. Outgoing reach is the unused range plus 2 units, capped at 8. Both legs check walls. A banked miss still spends the fork.",
+      "tell": "The ground fork and its arrow identify the outgoing direction. A separate cue shows the bank.",
+      "cast_ticks": 8,
+      "arm_ticks_after_placement": 9,
+      "lifetime_ticks_after_placement": 105
+    },
+    {
+      "binding": "Space",
+      "name": "Echo Step",
+      "range": 5.5,
+      "cooldown_s": 3.5,
+      "duration_s": 4,
+      "effect": "Dash toward the cursor, stopping at the cursor, 5.5 units or obstructing terrain. Leave one echo at takeoff for 4 seconds. A later outward dash replaces the old echo. An outward dash deals zero damage.",
+      "tell": "The original Echo Step clip plays and a world marker remains at takeoff."
+    },
+    {
+      "binding": "M1 aimed at own echo",
+      "name": "Ring the Echo",
+      "effect": "Aim M1 within 0.65 units of your own echo to reserve it. After 12 ticks, fire from the echo toward your current position. The bolt stops at that release position, the enemy, terrain or 8 units. A damaging hit grants one mark and 8 energy. The cast shares Chime’s cooldown, ignores tuning forks, and spends the echo even if interrupted.",
+      "tell": "Reservation and projectile release have separate cues and the cast plays its own animation.",
+      "cast_s": 0.4,
+      "range": 8,
+      "speed": 24,
+      "damage": 8,
+      "cursor_radius": 0.65
+    },
+    {
+      "binding": "Space recast with Aftertone",
+      "name": "Backbeat",
+      "range": 5.5,
+      "damage": 12,
+      "effect": "Spend your echo to dash back. The hostile target takes 12 damage if crossed along the actual return path. A damaging crossing grants one mark and 8 energy. Walls clip the return. An echo beyond 5.5 units stays available until expiry. With Aftertone equipped, an in-range return has Space priority.",
+      "tell": "The visible echo marks the return destination."
+    },
+    {
+      "binding": "Q",
+      "name": "Tollgate",
+      "range": 6,
+      "width": 3,
+      "arm_s": 0.35,
+      "duration_s": 3,
+      "cooldown_s": 7,
+      "damage": 6,
+      "effect": "Place a 3-unit line perpendicular to your aim. After arming, the first vulnerable hostile target to cross between the posts takes 6 damage, consuming the gate. A damaging crossing grants one mark. Walking, dashing or being pushed across counts. Standing on the line, moving along it, blinking, crossing while invulnerable or passing outside an endpoint leaves it intact. In cooperative Training, allies can cross freely.",
+      "tell": "The two posts mark the endpoints. The line becomes active after 11 ticks.",
+      "arm_ticks": 11,
+      "armed_lifetime_ticks": 90
+    },
+    {
+      "binding": "E",
+      "name": "Hush",
+      "range": 7,
+      "cast_s": 0.15,
+      "guard_s": 1.4,
+      "cooldown_s": 8,
+      "effect": "Guard a targeted ally or self. The first direct enemy hit absorbs up to 16 incoming damage, passes excess through and ends the guard. Leave a cracked bell at the impact point for 3 seconds, holding healing equal to the amount absorbed, capped at 10. Periodic damage passes through. Guard expiry produces no bell.",
+      "pickup": "The first injured ally to enter the 1-unit pickup radius collects it. An ally already inside must leave and re-enter. At most one Hush bell per caster.",
+      "tell": "The shield and cracked bell have separate world cues.",
+      "cast_ticks": 5,
+      "guard_ticks": 42
+    },
+    {
+      "binding": "R",
+      "name": "Canticle",
+      "energy": 25,
+      "range": 7,
+      "cast_s": 0.2,
+      "speed": 12,
+      "cooldown_s": 6,
+      "effect": "A 0.6-unit-wide pulse travels to the aimed point and retraces its line to the cast origin. On the way out it heals each allied champion it crosses for 8 once. If the pulse touches the caster's Hush bell, it picks up its stored charge. The first injured ally crossed on the return receives that charge. An unclaimed charge expires when the pulse returns. Vesper can intercept the return.",
+      "tell": "The returning note carries the stored charge when it picks up the caster’s cracked bell."
+    },
+    {
+      "binding": "EX M2",
+      "name": "Discord",
+      "energy": 25,
+      "range": 7,
+      "cast_s": 0.3,
+      "cooldown_s": 6,
+      "damage": 12,
+      "effect": "Fire a line bolt for 12 damage. If it deals health damage to an enemy bearing your Resonance, spend one mark and leave a disc at the impact point. Eighteen ticks later the disc pushes a hostile target still inside its radius outward. The pulse deals zero damage and can push the target through an armed Tollgate. Discord shares the M2 cooldown group with Undertone.",
+      "speed": 24,
+      "delay_after_hit_s": 0.6,
+      "push_radius": 1.25,
+      "push_distance": 1.5
+    },
+    {
+      "binding": "EX E",
+      "name": "Sanctuary",
+      "energy": 25,
+      "cooldown_s": 8,
+      "effect": "Guard the selected ally and the nearest other living ally within 3 units. They share one 1.4-second guard. The first direct hit on either absorbs up to 20, ends both guards and drops one healing bell capped at 10. In a duel the caster can guard themself. Uses Hush’s cooldown group.",
+      "range": 7,
+      "cast_ticks": 5,
+      "guard_ticks": 42
+    },
+    {
+      "binding": "F",
+      "name": "Death Knell",
+      "marks_spent": 3,
+      "range": 9,
+      "damage": 36,
+      "effect": "Lock the hostile target bearing your three marks. The windup starts immediately and keeps the marks visible. At release the host rechecks both lives, marks, range, immunity and line of sight. A valid release spends all three marks and applies 36 damage through the target’s guard. An interrupt or failed release preserves surviving, unexpired marks and starts a 60-tick retry delay.",
+      "windup_s": 0.4,
+      "windup_ticks": 12,
+      "failed_release_retry_s": 2
+    }
+  ],
+  "battlerites": [
+    {
+      "name": "Aftertone",
+      "effect": "Unlock Backbeat for four seconds after Echo Step."
+    },
+    {
+      "name": "Quickstep",
+      "effect": "Outward Echo Step grants 25% movement speed for 2.5 seconds. Returning does not refresh it."
+    },
+    {
+      "name": "Long Memory",
+      "effect": "Increase Resonance lifetime from 9 to 11 seconds. Each caster uses their own duration."
+    },
+    {
+      "name": "Passing Note",
+      "effect": "An ally who collects a charged Canticle return gains 20% movement speed for 1 second. The outbound heal does not trigger it."
+    }
+  ],
+  "playtests": [
+    {
+      "case": "Independent control and native Collection",
+      "result": "The same match had controlled actors 200/1 and 202/1. Each client observed the other walking. The native data binder found Vesper at index 11825, seven authored ability slots and both EX links. The 17 private records round-tripped through indices 11825–11841.",
+      "evidence": "installed/health-check-d833747f4d494c0db507f59c428678fa/independent-players.txt",
+      "collection_evidence": "installed/health-check-d833747f4d494c0db507f59c428678fa/client-1/roster-result.txt"
+    },
+    {
+      "case": "Bank shot",
+      "result": "Both clients saw one fork redirect and a single hit. The dummy went from 60 to 52 HP. The next shot along the same incoming line missed.",
+      "evidence": "installed/health-check-10ae0b5f7a3c41df9297603e9c8bc82f/independent-players.txt"
+    },
+    {
+      "case": "Cursor placement and Knell interrupt",
+      "result": "The cursor placed a fork at 1.25 units. At tick 532 the first windup began. An interrupt at tick 538 preserved all three marks and set the earliest retry to tick 598. The second cast began at 611 and released at 623, taking the dummy from 36 HP to zero on both clients.",
+      "evidence": "installed/health-check-5ca177d4d3e546a6acf363c85faf6bae/host.txt",
+      "client_evidence": "installed/health-check-5ca177d4d3e546a6acf363c85faf6bae/independent-players.txt"
+    },
+    {
+      "case": "Discord into Tollgate",
+      "result": "Four Chimes took the dummy from 60 to 28 HP. Discord reduced it to 16 and spent a mark. Its delayed push crossed the armed gate for another 6 damage and restored a mark. Both clients saw 10 HP.",
+      "evidence": "installed/health-check-7a353685505f4649a4da25faa1836a4d/independent-players.txt"
+    },
+    {
+      "case": "Per-player battlerites",
+      "result": "Passing Note raised the recipient’s measured speed from 4.0 to 4.8 units/s until expiry. Quickstep raised its wearer to 5.0 units/s. Both clients reported mark lifetimes of 330 and 270 ticks, with only Long Memory surviving the nine-second probe.",
+      "evidence": "installed/health-check-c7fba8836cc14f038a07d2c834eeffba/independent-players.txt"
+    },
+    {
+      "case": "Opposing-team duel",
+      "result": "One champion absorbed a Chime with Hush, hit the opponent and dashed clear of a shot aimed at the old position. The opposing champion retargeted. Both clients observed actor 200 win at 182 HP and actor 202 reach zero. Each logged three Knell windups, three successful releases and one round-win cue.",
+      "evidence": "installed/health-check-0b42e3a5c1f0479c944f21917e97bd9a/independent-players.txt"
+    },
+    {
+      "case": "Echo choice",
+      "result": "Both native clients observed Echo Step, Ring the Echo, its release and an Aftertone Backbeat. Ring dealt 8 and Backbeat dealt 12, taking the dummy from 60 to 52 to 40 HP.",
+      "evidence": "installed/health-check-33eb7e43ce0846e2a17cf2aeb0c82532/independent-players.txt"
+    },
+    {
+      "case": "Support and sparring",
+      "result": "Both native clients observed Hush absorb 16, a charged Canticle return heal 10, a dodged dummy attack and linked Sanctuary absorb 20 for the struck ally.",
+      "evidence": "installed/health-check-9d3b7e33cdf94458b1a1feb146551e35/independent-players.txt"
+    }
+  ],
+  "animations": {
+    "status": "The native client binds Vesper’s original rig and mesh to the local and remote champion views. The verified runtime reported 15 meshes, 20 bones and 13 clips. The controlled champion loaded 12 HUD icons.",
+    "clips": [
+      "Idle",
+      "Run",
+      "Chime",
+      "Undertone",
+      "Echo Step",
+      "Ring the Echo",
+      "Backbeat",
+      "Tollgate",
+      "Hush",
+      "Canticle",
+      "Discord",
+      "Sanctuary",
+      "Death Knell"
+    ],
+    "death_knell": "Windup, failed cast and successful release are distinct network cues. The windup starts the animation while three marks remain."
+  },
+  "evidence_locations": {
+    "installed": "D:/Vesper Private Training/verification",
+    "workspace": "work/native-retail (earlier native QA runs)",
+    "host_rules": "Source/Host inside Vesper - Private Training Kit.zip",
+    "tuning": "kit/Vesper.json inside Vesper - Private Training Kit.zip"
+  }
+}

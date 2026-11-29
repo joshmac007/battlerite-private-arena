@@ -1,0 +1,1446 @@
+{
+  "recording": "261124-053721.clientreplay",
+  "gameplayVersion": 410,
+  "retailRelease": 17200,
+  "fixtures": [
+    {
+      "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "Bodies": [
+        [
+          -3,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          3.5,
+          0
+        ]
+      ],
+      "Heading": [
+        1,
+        0
+      ],
+      "Bounce": false,
+      "Guard": false
+    },
+    {
+      "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "Bodies": [
+        [
+          -3,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          3.5,
+          0
+        ]
+      ],
+      "Heading": [
+        1,
+        0
+      ],
+      "Bounce": false,
+      "Guard": true
+    },
+    {
+      "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "Bodies": [
+        [
+          -4.91275549,
+          6.39007
+        ],
+        [
+          4.62029552,
+          4.301343
+        ],
+        [
+          -1,
+          -5
+        ],
+        [
+          5.620424,
+          0.00212391838
+        ]
+      ],
+      "Heading": [
+        0.96,
+        -0.27
+      ],
+      "Bounce": true,
+      "Guard": false
+    }
+  ],
+  "openGround": {
+    "range": 10,
+    "hits": [
+      {
+        "age": 3,
+        "target": 1,
+        "damage": 28,
+        "owner": 0
+      },
+      {
+        "age": 6,
+        "target": 3,
+        "damage": 16.80000000000001,
+        "owner": 0
+      }
+    ],
+    "turns": [],
+    "ownerAtEnd": 0,
+    "endAge": 11,
+    "energy": [
+      16,
+      0,
+      0,
+      0
+    ]
+  },
+  "shieldReflect": {
+    "range": 10,
+    "hits": [
+      {
+        "age": 4,
+        "target": 0,
+        "damage": 28,
+        "owner": 1
+      }
+    ],
+    "turns": [
+      {
+        "age": 2,
+        "owner": 1,
+        "position": [
+          -0.6499999999999999,
+          0
+        ],
+        "heading": [
+          -1,
+          -2.4492127076447545e-16
+        ]
+      }
+    ],
+    "ownerAtEnd": 1,
+    "endAge": 13,
+    "energy": [
+      0,
+      10,
+      0,
+      0
+    ]
+  },
+  "flightComparisons": {
+    "summary": {
+      "fixed30Hz": {
+        "casts": 25,
+        "exactHitSequences": 21,
+        "exactRemovalTicks": 20,
+        "exactTurnTicks": 23,
+        "turnPositionsWithin0_1": 0,
+        "turnsObserved": 6
+      },
+      "recordedClock": {
+        "casts": 25,
+        "exactHitSequences": 24,
+        "exactRemovalTicks": 23,
+        "exactTurnTicks": 25,
+        "turnPositionsWithin0_1": 6,
+        "turnsObserved": 6
+      }
+    },
+    "cases": [
+      {
+        "release": 2187,
+        "expected": {
+          "hits": [
+            [
+              7,
+              1
+            ]
+          ],
+          "nearbyHealthChanges": [
+            {
+              "target": 1,
+              "age": 7,
+              "before": 200.0,
+              "after": 172.0
+            }
+          ],
+          "turns": [
+            [
+              12,
+              [
+                -5.67,
+                -5.32
+              ],
+              [
+                0.89,
+                0.43
+              ]
+            ]
+          ],
+          "endAge": 25
+        },
+        "fixed30Hz": {
+          "hits": [
+            [
+              8,
+              1
+            ]
+          ],
+          "turns": [
+            [
+              12,
+              [
+                -5.554996085166936,
+                -5.148813819885262
+              ],
+              [
+                0.8990012407302859,
+                0.437946081161499
+              ]
+            ]
+          ],
+          "endAge": 25
+        },
+        "recordedClock": {
+          "hits": [
+            [
+              7,
+              1
+            ]
+          ],
+          "turns": [
+            [
+              12,
+              [
+                -5.6530960073471,
+                -5.3501900978088255
+              ],
+              [
+                0.8990012407302859,
+                0.437946081161499
+              ]
+            ]
+          ],
+          "endAge": 25
+        }
+      },
+      {
+        "release": 3115,
+        "expected": {
+          "hits": [],
+          "nearbyHealthChanges": [],
+          "turns": [],
+          "endAge": 13
+        },
+        "fixed30Hz": {
+          "hits": [],
+          "turns": [],
+          "endAge": 13
+        },
+        "recordedClock": {
+          "hits": [],
+          "turns": [],
+          "endAge": 13
+        }
+      },
+      {
+        "release": 3496,
+        "expected": {
+          "hits": [],
+          "nearbyHealthChanges": [],
+          "turns": [],
+          "endAge": 13
+        },
+        "fixed30Hz": {
+          "hits": [],
+          "turns": [],
+          "endAge": 13
+        },
+        "recordedClock": {
+          "hits": [],
+          "turns": [],
+          "endAge": 13
+        }
+      },
+      {
+        "release": 3834,
+        "expected": {
+          "hits": [
+            [
+              8,
+              1
+            ]
+          ],
+          "nearbyHealthChanges": [
+            {
+              "target": 1,
+              "age": 7,
+              "before": 130.0,
+              "after": 102.0
+            },
+            {
+              "target": 1,
+              "age": 8,
+              "before": 102.0,
+              "after": 69.8
+            }
+          ],
+          "turns": [],
+          "endAge": 13
+        },
+        "fixed30Hz": {
+          "hits": [
+            [
+              9,
+              1
+            ]
+          ],
+          "turns": [],
+          "endAge": 13
+        },
+        "recordedClock": {
+          "hits": [
+            [
+              8,
+              1
+            ]
+          ],
+          "turns": [],
+          "endAge": 13
+        }
+      },
+      {
+        "release": 4188,
+        "expected": {
+          "hits": [],
+          "nearbyHealthChanges": [],
+          "turns": [
+            [
+              12,
+              [
+                2.11,
+                -12.5
+              ],
+              [
+                0.99,
+                0.09
+              ]
+            ]
+          ],
+          "endAge": 13
+        },
+        "fixed30Hz": {
+          "hits": [],
+          "turns": [
+            [
+              12,
+              [
+                2.135986626148223,
+                -12.299343943595897
+              ],
+              [
+                0.9954771399497986,
+                0.09500119835138299
+              ]
+            ]
+          ],
+          "endAge": 25
+        },
+        "recordedClock": {
+          "hits": [],
+          "turns": [
+            [
+              12,
+              [
+                2.114706357717515,
+                -12.522330822944626
+              ],
+              [
+                0.9954771399497986,
+                0.09500119835138299
+              ]
+            ]
+          ],
+          "endAge": 25
+        }
+      },
+      {
+        "release": 4663,
+        "expected": {
+          "hits": [],
+          "nearbyHealthChanges": [],
+          "turns": [],
+          "endAge": 13
+        },
+        "fixed30Hz": {
+          "hits": [],
+          "turns": [],
+          "endAge": 13
+        },
+        "recordedClock": {
+          "hits": [],
+          "turns": [],
+          "endAge": 13
+        }
+      },
+      {
+        "release": 5306,
+        "expected": {
+          "hits": [],
+          "nearbyHealthChanges": [],
+          "turns": [],
+          "endAge": 13
+        },
+        "fixed30Hz": {
+          "hits": [],
+          "turns": [],
+          "endAge": 13
+        },
+        "recordedClock": {
+          "hits": [],
+          "turns": [],
+          "endAge": 13
+        }
+      },
+      {
+        "release": 7223,
+        "expected": {
+          "hits": [],
+          "nearbyHealthChanges": [],
+          "turns": [],
+          "endAge": 13
+        },
+        "fixed30Hz": {
+          "hits": [],
+          "turns": [],
+          "endAge": 13
+        },
+        "recordedClock": {
+          "hits": [],
+          "turns": [],
+          "endAge": 13
+        }
+      },
+      {
+        "release": 7583,
+        "expected": {
+          "hits": [
+            [
+              1,
+              1
+            ]
+          ],
+          "nearbyHealthChanges": [
+            {
+              "target": 1,
+              "age": 1,
+              "before": 200.0,
+              "after": 172.0
+            }
+          ],
+          "turns": [],
+          "endAge": 13
+        },
+        "fixed30Hz": {
+          "hits": [
+            [
+              1,
+              1
+            ]
+          ],
+          "turns": [],
+          "endAge": 13
+        },
+        "recordedClock": {
+          "hits": [
+            [
+              1,
+              1
+            ]
+          ],
+          "turns": [],
+          "endAge": 13
+        }
+      },
+      {
+        "release": 8689,
+        "expected": {
+          "hits": [],
+          "nearbyHealthChanges": [],
+          "turns": [],
+          "endAge": 13
+        },
+        "fixed30Hz": {
+          "hits": [],
+          "turns": [],
+          "endAge": 13
+        },
+        "recordedClock": {
+          "hits": [],
+          "turns": [],
+          "endAge": 13
+        }
+      },
+      {
+        "release": 9381,
+        "expected": {
+          "hits": [
+            [
+              6,
+              1
+            ]
+          ],
+          "nearbyHealthChanges": [
+            {
+              "target": 1,
+              "age": 6,
+              "before": 200.0,
+              "after": 167.8
+            }
+          ],
+          "turns": [],
+          "endAge": 13
+        },
+        "fixed30Hz": {
+          "hits": [
+            [
+              6,
+              1
+            ]
+          ],
+          "turns": [],
+          "endAge": 13
+        },
+        "recordedClock": {
+          "hits": [
+            [
+              6,
+              1
+            ]
+          ],
+          "turns": [],
+          "endAge": 13
+        }
+      },
+      {
+        "release": 9594,
+        "expected": {
+          "hits": [
+            [
+              1,
+              3
+            ]
+          ],
+          "nearbyHealthChanges": [
+            {
+              "target": 3,
+              "age": 1,
+              "before": 149.8,
+              "after": 121.8
+            }
+          ],
+          "turns": [],
+          "endAge": 13
+        },
+        "fixed30Hz": {
+          "hits": [
+            [
+              1,
+              3
+            ]
+          ],
+          "turns": [],
+          "endAge": 13
+        },
+        "recordedClock": {
+          "hits": [
+            [
+              1,
+              3
+            ]
+          ],
+          "turns": [],
+          "endAge": 13
+        }
+      },
+      {
+        "release": 10041,
+        "expected": {
+          "hits": [
+            [
+              3,
+              3
+            ]
+          ],
+          "nearbyHealthChanges": [
+            {
+              "target": 3,
+              "age": 0,
+              "before": 104.0,
+              "after": 112.0
+            },
+            {
+              "target": 3,
+              "age": 3,
+              "before": 112.0,
+              "after": 84.0
+            }
+          ],
+          "turns": [],
+          "endAge": 13
+        },
+        "fixed30Hz": {
+          "hits": [
+            [
+              3,
+              3
+            ]
+          ],
+          "turns": [],
+          "endAge": 13
+        },
+        "recordedClock": {
+          "hits": [
+            [
+              3,
+              3
+            ]
+          ],
+          "turns": [],
+          "endAge": 13
+        }
+      },
+      {
+        "release": 10255,
+        "expected": {
+          "hits": [],
+          "nearbyHealthChanges": [],
+          "turns": [],
+          "endAge": 13
+        },
+        "fixed30Hz": {
+          "hits": [],
+          "turns": [],
+          "endAge": 13
+        },
+        "recordedClock": {
+          "hits": [],
+          "turns": [],
+          "endAge": 13
+        }
+      },
+      {
+        "release": 10490,
+        "expected": {
+          "hits": [
+            [
+              3,
+              3
+            ]
+          ],
+          "nearbyHealthChanges": [
+            {
+              "target": 3,
+              "age": 3,
+              "before": 30.8,
+              "after": 2.8
+            }
+          ],
+          "turns": [
+            [
+              10,
+              [
+                6.36,
+                3.73
+              ],
+              [
+                -0.99,
+                0.1
+              ]
+            ]
+          ],
+          "endAge": 23
+        },
+        "fixed30Hz": {
+          "hits": [
+            [
+              3,
+              3
+            ]
+          ],
+          "turns": [
+            [
+              10,
+              [
+                6.250326067209254,
+                3.624137242635104
+              ],
+              [
+                -0.9943282393347694,
+                0.10635474837839054
+              ]
+            ]
+          ],
+          "endAge": 23
+        },
+        "recordedClock": {
+          "hits": [
+            [
+              3,
+              3
+            ]
+          ],
+          "turns": [
+            [
+              10,
+              [
+                6.349951610088356,
+                3.747627573490152
+              ],
+              [
+                -0.9943282393347694,
+                0.10635474837839054
+              ]
+            ]
+          ],
+          "endAge": 23
+        }
+      },
+      {
+        "release": 13228,
+        "expected": {
+          "hits": [],
+          "nearbyHealthChanges": [],
+          "turns": [],
+          "endAge": 13
+        },
+        "fixed30Hz": {
+          "hits": [],
+          "turns": [],
+          "endAge": 13
+        },
+        "recordedClock": {
+          "hits": [],
+          "turns": [],
+          "endAge": 13
+        }
+      },
+      {
+        "release": 13679,
+        "expected": {
+          "hits": [
+            [
+              5,
+              1
+            ]
+          ],
+          "nearbyHealthChanges": [
+            {
+              "target": 1,
+              "age": 2,
+              "before": 158.0,
+              "after": 140.0
+            },
+            {
+              "target": 1,
+              "age": 5,
+              "before": 140.0,
+              "after": 112.0
+            }
+          ],
+          "turns": [
+            [
+              8,
+              [
+                0.24,
+                -7.39
+              ],
+              [
+                -0.27,
+                0.96
+              ]
+            ]
+          ],
+          "endAge": 21
+        },
+        "fixed30Hz": {
+          "hits": [
+            [
+              5,
+              1
+            ]
+          ],
+          "turns": [
+            [
+              9,
+              [
+                0.04996855258941091,
+                -8.18612277507784
+              ],
+              [
+                -0.27500373125076283,
+                0.9614431858062744
+              ]
+            ]
+          ],
+          "endAge": 22
+        },
+        "recordedClock": {
+          "hits": [
+            [
+              5,
+              1
+            ]
+          ],
+          "turns": [
+            [
+              8,
+              [
+                0.2732715823650298,
+                -7.405430908203146
+              ],
+              [
+                -0.27500373125076283,
+                0.9614431858062744
+              ]
+            ]
+          ],
+          "endAge": 21
+        }
+      },
+      {
+        "release": 13990,
+        "expected": {
+          "hits": [
+            [
+              9,
+              1
+            ]
+          ],
+          "nearbyHealthChanges": [
+            {
+              "target": 1,
+              "age": 7,
+              "before": 5.5,
+              "after": -22.4
+            }
+          ],
+          "turns": [],
+          "endAge": 37
+        },
+        "fixed30Hz": {
+          "hits": [
+            [
+              7,
+              1
+            ]
+          ],
+          "turns": [],
+          "endAge": 13
+        },
+        "recordedClock": {
+          "hits": [
+            [
+              7,
+              1
+            ]
+          ],
+          "turns": [],
+          "endAge": 37
+        }
+      },
+      {
+        "release": 16689,
+        "expected": {
+          "hits": [
+            [
+              7,
+              3
+            ]
+          ],
+          "nearbyHealthChanges": [
+            {
+              "target": 3,
+              "age": 7,
+              "before": 240.0,
+              "after": 212.0
+            }
+          ],
+          "turns": [],
+          "endAge": 13
+        },
+        "fixed30Hz": {
+          "hits": [
+            [
+              7,
+              3
+            ]
+          ],
+          "turns": [],
+          "endAge": 13
+        },
+        "recordedClock": {
+          "hits": [
+            [
+              7,
+              3
+            ]
+          ],
+          "turns": [],
+          "endAge": 13
+        }
+      },
+      {
+        "release": 17200,
+        "expected": {
+          "hits": [
+            [
+              9,
+              1
+            ],
+            [
+              15,
+              3
+            ]
+          ],
+          "nearbyHealthChanges": [
+            {
+              "target": 1,
+              "age": 9,
+              "before": 180.0,
+              "after": 152.0
+            },
+            {
+              "target": 3,
+              "age": 15,
+              "before": 234.0,
+              "after": 217.2
+            }
+          ],
+          "turns": [
+            [
+              12,
+              [
+                6.51,
+                3.13
+              ],
+              [
+                -0.48,
+                -0.87
+              ]
+            ]
+          ],
+          "endAge": 25
+        },
+        "fixed30Hz": {
+          "hits": [
+            [
+              10,
+              1
+            ],
+            [
+              16,
+              3
+            ]
+          ],
+          "turns": [
+            [
+              13,
+              [
+                6.6265963315963745,
+                3.087457090616226
+              ],
+              [
+                -0.48538599319019693,
+                -0.874299999628232
+              ]
+            ]
+          ],
+          "endAge": 26
+        },
+        "recordedClock": {
+          "hits": [
+            [
+              9,
+              1
+            ],
+            [
+              15,
+              3
+            ]
+          ],
+          "turns": [
+            [
+              12,
+              [
+                6.526606240272523,
+                3.1160574786663053
+              ],
+              [
+                -0.48538599319019693,
+                -0.874299999628232
+              ]
+            ]
+          ],
+          "endAge": 25
+        }
+      },
+      {
+        "release": 17879,
+        "expected": {
+          "hits": [],
+          "nearbyHealthChanges": [],
+          "turns": [],
+          "endAge": 13
+        },
+        "fixed30Hz": {
+          "hits": [],
+          "turns": [],
+          "endAge": 13
+        },
+        "recordedClock": {
+          "hits": [],
+          "turns": [],
+          "endAge": 13
+        }
+      },
+      {
+        "release": 18333,
+        "expected": {
+          "hits": [
+            [
+              6,
+              1
+            ]
+          ],
+          "nearbyHealthChanges": [
+            {
+              "target": 1,
+              "age": 6,
+              "before": 155.0,
+              "after": 147.0
+            }
+          ],
+          "turns": [],
+          "endAge": 13
+        },
+        "fixed30Hz": {
+          "hits": [
+            [
+              6,
+              1
+            ]
+          ],
+          "turns": [],
+          "endAge": 13
+        },
+        "recordedClock": {
+          "hits": [
+            [
+              6,
+              1
+            ]
+          ],
+          "turns": [],
+          "endAge": 13
+        }
+      },
+      {
+        "release": 18660,
+        "expected": {
+          "hits": [
+            [
+              7,
+              1
+            ]
+          ],
+          "nearbyHealthChanges": [
+            {
+              "target": 1,
+              "age": 6,
+              "before": 155.0,
+              "after": 127.0
+            },
+            {
+              "target": 1,
+              "age": 7,
+              "before": 127.0,
+              "after": 94.8
+            }
+          ],
+          "turns": [],
+          "endAge": 13
+        },
+        "fixed30Hz": {
+          "hits": [
+            [
+              7,
+              1
+            ]
+          ],
+          "turns": [],
+          "endAge": 13
+        },
+        "recordedClock": {
+          "hits": [
+            [
+              7,
+              1
+            ]
+          ],
+          "turns": [],
+          "endAge": 13
+        }
+      },
+      {
+        "release": 19175,
+        "expected": {
+          "hits": [
+            [
+              10,
+              3
+            ]
+          ],
+          "nearbyHealthChanges": [
+            {
+              "target": 3,
+              "age": 10,
+              "before": 142.6,
+              "after": 114.6
+            }
+          ],
+          "turns": [],
+          "endAge": 13
+        },
+        "fixed30Hz": {
+          "hits": [
+            [
+              10,
+              3
+            ]
+          ],
+          "turns": [],
+          "endAge": 13
+        },
+        "recordedClock": {
+          "hits": [
+            [
+              10,
+              3
+            ]
+          ],
+          "turns": [],
+          "endAge": 13
+        }
+      },
+      {
+        "release": 19394,
+        "expected": {
+          "hits": [
+            [
+              5,
+              3
+            ]
+          ],
+          "nearbyHealthChanges": [
+            {
+              "target": 3,
+              "age": 5,
+              "before": 72.8,
+              "after": 44.8
+            }
+          ],
+          "turns": [
+            [
+              10,
+              [
+                -7.19,
+                -3.37
+              ],
+              [
+                0.99,
+                0.1
+              ]
+            ]
+          ],
+          "endAge": 11
+        },
+        "fixed30Hz": {
+          "hits": [
+            [
+              5,
+              3
+            ]
+          ],
+          "turns": [
+            [
+              10,
+              [
+                -7.067541718482984,
+                -3.297618071238211
+              ],
+              [
+                0.9951386389379369,
+                0.09848407730007247
+              ]
+            ]
+          ],
+          "endAge": 23
+        },
+        "recordedClock": {
+          "hits": [
+            [
+              5,
+              3
+            ]
+          ],
+          "turns": [
+            [
+              10,
+              [
+                -7.21189255237579,
+                -3.4159704351425146
+              ],
+              [
+                0.9951386389379369,
+                0.09848407730007247
+              ]
+            ]
+          ],
+          "endAge": 27
+        }
+      }
+    ],
+    "skipped": [
+      {
+        "release": 3834,
+        "entity": [
+          725,
+          1
+        ],
+        "reason": "illusion copy"
+      },
+      {
+        "release": 8058,
+        "entity": [
+          118,
+          3
+        ],
+        "reason": "active opponent reflect required"
+      },
+      {
+        "release": 8327,
+        "entity": [
+          205,
+          3
+        ],
+        "reason": "active opponent reflect required"
+      },
+      {
+        "release": 9594,
+        "entity": [
+          681,
+          3
+        ],
+        "reason": "illusion copy"
+      },
+      {
+        "release": 10490,
+        "entity": [
+          54,
+          4
+        ],
+        "reason": "illusion copy"
+      },
+      {
+        "release": 13990,
+        "entity": [
+          10,
+          5
+        ],
+        "reason": "illusion copy"
+      },
+      {
+        "release": 14567,
+        "entity": [
+          324,
+          5
+        ],
+        "reason": "illusion copy"
+      },
+      {
+        "release": 14567,
+        "entity": [
+          333,
+          5
+        ],
+        "reason": "active opponent reflect required"
+      },
+      {
+        "release": 17879,
+        "entity": [
+          205,
+          6
+        ],
+        "reason": "illusion copy"
+      },
+      {
+        "release": 18660,
+        "entity": [
+          512,
+          6
+        ],
+        "reason": "illusion copy"
+      }
+    ],
+    "scope": "Host casts originate from the transmitted projectile start. Aim is the midpoint of the unit-vector directions consistent with both transmitted components. Opponent positions and hitability come from the previous retail snapshot. Bodies use the shared 0.6 spell collision radius. Other simultaneous casts, summons and effects are omitted."
+  },
+  "retailEncounter": {
+    "private": {
+      "range": 11.5,
+      "hits": [
+        {
+          "age": 10,
+          "target": 1,
+          "damage": 28,
+          "owner": 0
+        },
+        {
+          "age": 16,
+          "target": 3,
+          "damage": 16.80000000000001,
+          "owner": 0
+        }
+      ],
+      "turns": [
+        {
+          "age": 13,
+          "owner": 0,
+          "position": [
+            6.6390568017959595,
+            3.1411228626966476
+          ],
+          "heading": [
+            -0.4892510067126157,
+            -0.8721431135822627
+          ]
+        }
+      ],
+      "ownerAtEnd": 0,
+      "endAge": 26,
+      "energy": [
+        16,
+        0,
+        0,
+        0
+      ]
+    },
+    "expectedHits": [
+      {
+        "age": 9,
+        "target": 1,
+        "damage": 28.0
+      },
+      {
+        "age": 15,
+        "target": 3,
+        "damage": 16.8
+      }
+    ],
+    "expectedRedirect": {
+      "age": 12,
+      "heading": [
+        -0.48,
+        -0.87
+      ],
+      "position": [
+        6.51,
+        3.13
+      ]
+    },
+    "expectedRemoval": 25,
+    "differences": [
+      {
+        "age": 9,
+        "field": "hit",
+        "retail": {
+          "age": 9,
+          "target": 1,
+          "damage": 28.0
+        },
+        "private": {
+          "age": 10,
+          "target": 1,
+          "damage": 28,
+          "owner": 0
+        }
+      },
+      {
+        "age": 12,
+        "field": "wallRedirect",
+        "retail": {
+          "age": 12,
+          "heading": [
+            -0.48,
+            -0.87
+          ],
+          "position": [
+            6.51,
+            3.13
+          ]
+        },
+        "private": {
+          "age": 13,
+          "owner": 0,
+          "position": [
+            6.6390568017959595,
+            3.1411228626966476
+          ],
+          "heading": [
+            -0.4892510067126157,
+            -0.8721431135822627
+          ]
+        }
+      },
+      {
+        "age": 15,
+        "field": "hit",
+        "retail": {
+          "age": 15,
+          "target": 3,
+          "damage": 16.8
+        },
+        "private": {
+          "age": 16,
+          "target": 3,
+          "damage": 16.80000000000001,
+          "owner": 0
+        }
+      },
+      {
+        "age": 25,
+        "field": "removal",
+        "retail": 25,
+        "private": 26
+      }
+    ]
+  },
+  "scope": "Targets are stationary Bakko stand-ins at the original pre-hit positions. Only Arcane Shenanigans is equipped. Aim uses the rounded replay heading."
+}

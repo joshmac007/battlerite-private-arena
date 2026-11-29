@@ -1,0 +1,37 @@
+Team Arena test build for Windows
+
+This private Battlerite development build hosts four or six players on Mount Araz - Day. Each seat can play Ashka, Bakko, Poloma, Raigon, Sirius, Thorn, Ulric or Zander. The first seat can also play custom Illaoi. Each original champion has a partially implemented kit.
+
+Ulric can use Hammer of Justice, Intervene and Radiant Shield in the development host. Hold M1 to open with a charged swing and follow it with alternating hammer swings. The hammer recharges in eight seconds. Press Space to dash through a teammate who lacks Favor. This heals both players, recharges your hammer and resets Space. With Enchanted Weapon equipped, follow up with M1 for the empowered stun. Penitence adds damage and reduces healing on an enemy hit by the dash. Press Q and face an incoming attack to charge Radiant Shield. When the shield ends, it fires a wave toward your aim. Its projectiles can hit multiple enemies and inflict Blind.
+
+Install
+Extract the entire ZIP to its own folder outside Steam, then run Install Team Arena.cmd. Each player needs their own Steam installation of Battlerite build 25058153. Setup copies the game to a separate private client. Keep the extracted folder after installation.
+
+Host
+Open Host 2v2.cmd or Host 3v3.cmd. Choose the local IPv4 address your friends can reach. At the lineup prompt, enter all champions in join order or press Enter for the default lineup. For a 2v2 with Stacked Deck, enter Illaoi,Ulric,Sirius,Zander+StackedDeck. Enter the room first to play the first listed champion. Send the printed BRA@ invite to the other three or five players. Their seats alternate red and blue in order of arrival. The round starts when all seats connect. Keep the host game open.
+
+The host creates a new Mount Araz lobby from the installed game data. Seats use local player names. A clean Steam installation and this kit are sufficient for hosting or joining.
+
+Join
+Open Join Team Arena.cmd and paste the invite. The invite uses UDP 54373. Everyone needs a network route to the host's address, such as a LAN or existing private VPN. Each participating player controls a retail game client. Logs are stored under private/sessions.
+
+Combat
+In the development build, select Zander for a guest seat and press Space for Mirror Image. Adjust your aim before takeoff. Zander travels to the new point and leaves an image for four seconds. Press M1 for Trick Shot and the image fires toward the same cursor. Select Zander+StackedDeck to try the opening five-card volley. Later volleys have three cards while the image is active. The ordinary image card can damage or heal a target. Only the Stacked Deck image cards can also heal Zander and earn energy. The image occupies space. Damage to the image is still in development.
+For a development match with Sirius, enter Sirius for a guest seat. Press Q for Sunrise. If an enemy triggers the counter, aim again before takeoff to choose where to land. Landing on another champion pushes the two apart. Sirius can be hit as soon as he lands. He heals himself and nearby allies for 12 when teleport recovery ends. His remaining abilities are in development.
+To play Ashka, enter Ashka for a guest seat in the host roster. Hold M1 to alternate his two Fireballs. A hit deals 15 damage, grants 6 energy and refreshes an existing Ignite. Press M2 for Fire Storm. Aim during the channel to steer its three bolts. Each hit deals 16 damage, pushes the enemy and applies Ignite. A full Ignite deals four pulses of 2 damage over 4.5 seconds. Add +Wildfire to Ashka's seat to equip the fourth Fire Storm bolt and extend the channel to 1.5 seconds. Add +Heat to strafe during the windup and channel. Enter Ashka+Heat+Wildfire to use both battlerites together. Press Space for Searing Flight. Aim until takeoff to set the landing point. Ashka avoids direct hits in flight and deals 10 damage to enemies near his landing point. Add +FireWard to Ashka's seat to gain a 16-point shield for three seconds on landing. Use EX1 or hold EX and press Space to cast Searing Fire for 50 energy. It shares Space's cooldown, pushes nearby enemies on landing and grants four seconds of Pure Fire. During Pure Fire each M1 hit deals 15 damage and heals Ashka for 15. Press Q for Flamestrike. It marks a location and erupts one second later for 20 damage and a stun. Press E for Molten Fist. Ashka dashes forward, pushes and snares an enemy on contact, and rebounds to his starting position. Ashka's remaining abilities and battlerites are still in development.
+Thorn can spend 25 energy on Thorn Barrage using his first EX binding or the EX modifier with Leeching Thorns. Keep aiming during the channel. It fires four projectiles for 12 damage each and refreshes Thorns on hit. It shares the six-second cooldown with Leeching Thorns.
+Both volleys apply four Thorns pulses for 1.5 damage and 2.5 self-healing each. Add +ParasiticStems to Thorn's seat in the host roster to increase each pulse to 2.5 damage and 3.25 self-healing. A second hit refreshes the four-second effect on that enemy.
+Bakko's F casts Heroic Charge with 100 energy. Aim through an enemy to grab them for 35 damage. The charge stops at maximum range, a wall, or another enemy. Its delayed impact deals 28 area damage. Add +MammothStomp to Bakko's seat to use the one-second stun observed in original matches.
+Bakko can now use Space for Valiant Leap. Aim the cursor at the landing spot, up to eight units away. A landing hit deals 22 damage and knocks back and snares nearby enemies. With 25 energy, the first EX binding or EX plus Space casts War Stomp for 8 damage and Incapacitate. Both share a nine-second cooldown.
+Bakko's second EX binding casts Shield Slam. You can also hold the EX modifier and press Shield Dash. Land axe hits to earn at least 25 energy. Shield Slam spends that energy on release and shares Shield Dash's eight-second cooldown. A hit deals 12 damage, pushes the enemy and applies a fading snare. A wall can cut the push short and stun the target.
+Illaoi's private kit covers Idol Strike, Spirit Line, Breaker Step, Call and Response, Stone Brace, Undertow, Idol's Wake and her EX variants. Bakko has War Axe, Blood Axe, Bulwark, Shield Dash and War Shout. Thorn has his three-part Root Claw chain, Root Grip pull/heal and the two-projectile Dire Thorns channel with Barbs. The private server uses retail cast, damage and effect data for supported stock skills. Other stock skills are in development.
+
+Matches use a 90-second round clock and a shrinking sudden-death zone. Eliminate the enemy team to win a round. The first team to win three rounds takes the match. To play again, relaunch the host and have everyone join the new room.
+
+The stock hotbar shows its native icons. Bakko's defensive cooldowns are enforced by the server, but the hotbar can leave the cooldown overlay blank. In the MVP cinematic Illaoi uses her stock base model.
+
+The host can set a custom lineup by passing -Roster "Poloma,Sirius,Raigon+Invigorate+Duelist,Zander" to Host 2v2.cmd, or six comma-separated names to Host 3v3.cmd.
+
+To equip Dizzying Dash for one Bakko, use Bakko+DizzyingDash in that seat. For example, run Host 2v2.cmd -Roster "Illaoi,Bakko+DizzyingDash,Thorn,Bakko". At the end of a Shield Dash carry, the enemy receives a 25% snare for 2.5 seconds. Pinning the enemy into a wall deals 6 bonus damage.
+
+To equip Raging Ram, use Bakko+RagingRam. His regular Shield Dash travels up to 6 units and has a 7-second cooldown. Each Bakko uses the loadout selected for his own seat.

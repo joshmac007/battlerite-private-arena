@@ -1,0 +1,80 @@
+{
+  "run": "4-mixed-dba5578d",
+  "hostSha256": "12c9cc176ea14c6f31f70f1023768d892fbf03d2db241db227b9975eba9b4e94",
+  "clients": [
+    {
+      "client": "client-1",
+      "replay": "261129-152444.clientreplay",
+      "decodedSnapshots": 1174
+    },
+    {
+      "client": "client-2",
+      "replay": "261129-152446.clientreplay",
+      "decodedSnapshots": 1174
+    },
+    {
+      "client": "client-3",
+      "replay": "261129-152447.clientreplay",
+      "decodedSnapshots": 1174
+    },
+    {
+      "client": "client-4",
+      "replay": "261129-152448.clientreplay",
+      "decodedSnapshots": 1174
+    }
+  ],
+  "ownerSlotChanges": [
+    [
+      332,
+      1104790984
+    ],
+    [
+      890,
+      967473878
+    ],
+    [
+      920,
+      1104790984
+    ],
+    [
+      1163,
+      967473878
+    ],
+    [
+      1223,
+      1104790984
+    ]
+  ],
+  "hands": [
+    863,
+    1128
+  ],
+  "windows": [
+    [
+      890,
+      919
+    ],
+    [
+      1161,
+      1221
+    ]
+  ],
+  "spin": 916,
+  "impacts": [
+    917,
+    920,
+    924
+  ],
+  "damage": {
+    "200": {
+      "spin": 14.0,
+      "withBarbs": 20.0
+    },
+    "212": {
+      "spin": 14.0,
+      "withBarbs": 20.0
+    }
+  },
+  "movingFreya": true,
+  "maxPushEndpointError": 0.00561
+}

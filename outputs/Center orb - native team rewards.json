@@ -1,0 +1,87 @@
+{
+  "gameplayVersion": 410,
+  "run": "4-mixed-084658fb",
+  "clients": [
+    "client-1",
+    "client-2",
+    "client-3",
+    "client-4"
+  ],
+  "hostSha256": "12b97868f59ecc02ae16697edfbc5a12db156c0ddbf8548286a8057c622cb69c",
+  "spawn": 1231,
+  "impact": 1287,
+  "pushedPosition": [
+    3.6,
+    0.0
+  ],
+  "depart": 1324,
+  "land": 1341,
+  "polomaLanding": [
+    3.10000038,
+    -0.000155069632
+  ],
+  "soulBoltHits": [
+    1385,
+    1400,
+    1415,
+    1430
+  ],
+  "destroy": 1431,
+  "respawn": 2031,
+  "teamRewards": [
+    {
+      "actor": [
+        200,
+        1
+      ],
+      "winningTeam": false,
+      "energyBefore": 0.0,
+      "energyAfter": 0.0,
+      "healthBefore": 190.0,
+      "healthAfter": 190.0
+    },
+    {
+      "actor": [
+        210,
+        1
+      ],
+      "winningTeam": true,
+      "energyBefore": 0.0,
+      "energyAfter": 25.0,
+      "healthBefore": 200.0,
+      "healthAfter": 200.0
+    },
+    {
+      "actor": [
+        212,
+        1
+      ],
+      "winningTeam": false,
+      "energyBefore": 0.0,
+      "energyAfter": 0.0,
+      "healthBefore": 192.0,
+      "healthAfter": 192.0
+    },
+    {
+      "actor": [
+        214,
+        1
+      ],
+      "winningTeam": true,
+      "energyBefore": 6.0,
+      "energyAfter": 31.0,
+      "healthBefore": 200.0,
+      "healthAfter": 200.0
+    }
+  ],
+  "trickShot": {
+    "cards": [
+      100153
+    ],
+    "firstHit": 1312,
+    "lastHit": 1312,
+    "orbHealth": 34.0,
+    "selfHealing": 2.0,
+    "energyChange": 0.0
+  }
+}

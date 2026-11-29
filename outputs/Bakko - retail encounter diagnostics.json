@@ -1,0 +1,1638 @@
+{
+  "originalGameplayVersion": 409,
+  "privateDefinitionsVersion": 409,
+  "positionDiagnosticThreshold": 0.05,
+  "originalGateState": null,
+  "scope": "Current private combat code using archived definitions. Release-aligned position comparisons use reported samples only. Effect and health comparisons use exact values. No first divergence means the observed fields passed these diagnostics. Recovery inputs and presentation need separate native evidence.",
+  "castAlignmentScope": "Shield Dash also aligns the first observed original casting flag to the private input. The fixture starts at the observed release pose, so motion during the original windup can give an immediate position difference. Release timing can include delay before the original flag was transmitted. Damage attribution is recorded only when the source is established.",
+  "checks": [
+    {
+      "ability": "Shield Dash",
+      "recording": "260506-133736.clientreplay",
+      "release": 410,
+      "case": "no recorded contact with an empty loadout",
+      "scenario": {
+        "map": "960a7618e93c75a409682d4b43d3ff3b",
+        "caster": [
+          23.8733788,
+          -18.7839584
+        ],
+        "target": null,
+        "endpoint": [
+          26.49000000000001,
+          -22.80000000000001
+        ],
+        "targetSpellRadius": 0,
+        "targetMapRadius": 0,
+        "spawnGatesOpen": true,
+        "dizzyingDash": false,
+        "targetBeforeCarry": {}
+      },
+      "originalRites": [],
+      "originalFirstObservedCastFlag": 405,
+      "privateWindupTicks": 6,
+      "originalFirstObservedMotionAfterRelease": {
+        "caster": 426,
+        "target": null
+      },
+      "lastComparablePositions": {
+        "caster": {
+          "fromRelease": 18,
+          "original": [
+            26.4981461,
+            -22.80274
+          ],
+          "private": [
+            26.493680953979492,
+            -22.80565071105957
+          ],
+          "error": 0.005330081411832092
+        }
+      },
+      "privateFirstTickFreeOfDashLockFromRelease": {
+        "caster": 15,
+        "target": null
+      },
+      "originalFirstActionableTick": {
+        "caster": null,
+        "target": null
+      },
+      "originalCouldActByTick": {
+        "caster": 426,
+        "target": null
+      },
+      "originalAttributableDamage": null,
+      "originalHealthObservationAtWallStun": null,
+      "privateCumulativeDamage": 0,
+      "alignedAtFirstObservedCast": {
+        "originalObservedFlagToRelease": 5,
+        "privatePressToRelease": 6,
+        "firstDivergence": {
+          "fromObservedCastStart": 5,
+          "actor": "caster",
+          "field": "released",
+          "original": true,
+          "private": false
+        }
+      },
+      "firstDivergence": null,
+      "sampledDivergences": 0,
+      "maxSampledPositionDifference": 0.005330081411832092
+    },
+    {
+      "ability": "Shield Dash",
+      "recording": "250728-063437.clientreplay",
+      "release": 6424,
+      "case": "full travel without observed contact",
+      "scenario": {
+        "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "caster": [
+          12.67483,
+          6.873425
+        ],
+        "target": null,
+        "endpoint": [
+          10.20999999999998,
+          10.990000000000009
+        ],
+        "targetSpellRadius": 0,
+        "targetMapRadius": 0,
+        "spawnGatesOpen": true,
+        "dizzyingDash": true,
+        "targetBeforeCarry": {}
+      },
+      "originalRites": [
+        1988118460,
+        864889084,
+        1864097346,
+        2052646879,
+        1649637372
+      ],
+      "originalFirstObservedCastFlag": 6420,
+      "privateWindupTicks": 6,
+      "originalFirstObservedMotionAfterRelease": {
+        "caster": 6425,
+        "target": null
+      },
+      "lastComparablePositions": {
+        "caster": {
+          "fromRelease": 30,
+          "original": [
+            10.0061283,
+            9.608677
+          ],
+          "private": [
+            10.209013938903809,
+            10.991646766662598
+          ],
+          "error": 1.3977724986478328
+        }
+      },
+      "privateFirstTickFreeOfDashLockFromRelease": {
+        "caster": 15,
+        "target": null
+      },
+      "originalFirstActionableTick": {
+        "caster": null,
+        "target": null
+      },
+      "originalCouldActByTick": {
+        "caster": 6441,
+        "target": null
+      },
+      "originalAttributableDamage": null,
+      "originalHealthObservationAtWallStun": null,
+      "privateCumulativeDamage": 0,
+      "alignedAtFirstObservedCast": {
+        "originalObservedFlagToRelease": 4,
+        "privatePressToRelease": 6,
+        "firstDivergence": {
+          "fromObservedCastStart": 0,
+          "actor": "caster",
+          "field": "position",
+          "original": [
+            12.8302345,
+            7.02880526
+          ],
+          "private": [
+            12.674830436706543,
+            6.873425006866455
+          ]
+        }
+      },
+      "firstDivergence": {
+        "fromRelease": 18,
+        "actor": "caster",
+        "field": "position",
+        "original": [
+          10.1738281,
+          10.9070492
+        ],
+        "private": [
+          10.209013938903809,
+          10.991646766662598
+        ]
+      },
+      "sampledDivergences": 13,
+      "maxSampledPositionDifference": 1.3977724986478328
+    },
+    {
+      "ability": "Shield Dash",
+      "recording": "250728-063437.clientreplay",
+      "release": 2745,
+      "case": "open carry",
+      "scenario": {
+        "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "caster": [
+          7.02191973,
+          0.509940147
+        ],
+        "target": [
+          4.27422,
+          -1.93217206
+        ],
+        "endpoint": [
+          3.1899999999999977,
+          -2.3799999999999955
+        ],
+        "targetSpellRadius": 0.5,
+        "targetMapRadius": 0.6,
+        "spawnGatesOpen": true,
+        "dizzyingDash": true,
+        "targetBeforeCarry": {
+          "1": [
+            4.572384,
+            -1.93457425
+          ],
+          "3": [
+            4.854349,
+            -1.93497229
+          ]
+        }
+      },
+      "originalRites": [
+        1988118460,
+        864889084,
+        1864097346,
+        2052646879,
+        1649637372
+      ],
+      "originalFirstObservedCastFlag": 2741,
+      "privateWindupTicks": 6,
+      "originalFirstObservedMotionAfterRelease": {
+        "caster": 2746,
+        "target": 2746
+      },
+      "lastComparablePositions": {
+        "caster": {
+          "fromRelease": 30,
+          "original": [
+            3.22611618,
+            -2.5714
+          ],
+          "private": [
+            3.1896145343780518,
+            -2.380290985107422
+          ],
+          "error": 0.19456368033711222
+        },
+        "target": {
+          "fromRelease": 30,
+          "original": [
+            2.06689215,
+            -3.39747
+          ],
+          "private": [
+            1.9920190572738647,
+            -3.2834882736206055
+          ],
+          "error": 0.13637380233315957
+        }
+      },
+      "privateFirstTickFreeOfDashLockFromRelease": {
+        "caster": 15,
+        "target": 15
+      },
+      "originalFirstActionableTick": {
+        "caster": null,
+        "target": null
+      },
+      "originalCouldActByTick": {
+        "caster": 2764,
+        "target": null
+      },
+      "originalAttributableDamage": null,
+      "originalHealthObservationAtWallStun": null,
+      "privateCumulativeDamage": 0,
+      "alignedAtFirstObservedCast": {
+        "originalObservedFlagToRelease": 4,
+        "privatePressToRelease": 6,
+        "firstDivergence": {
+          "fromObservedCastStart": 0,
+          "actor": "caster",
+          "field": "position",
+          "original": [
+            7.24323273,
+            0.509940147
+          ],
+          "private": [
+            7.0219197273254395,
+            0.5099401473999023
+          ]
+        }
+      },
+      "firstDivergence": {
+        "fromRelease": 18,
+        "actor": "caster",
+        "field": "position",
+        "original": [
+          3.13093781,
+          -2.45065761
+        ],
+        "private": [
+          3.1896145343780518,
+          -2.380290985107422
+        ]
+      },
+      "sampledDivergences": 26,
+      "maxSampledPositionDifference": 0.2265483948964174
+    },
+    {
+      "ability": "Shield Dash",
+      "recording": "250728-063437.clientreplay",
+      "release": 6049,
+      "case": "wall stun after carry",
+      "scenario": {
+        "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "caster": [
+          4.41187859,
+          9.511952
+        ],
+        "target": [
+          4.485469,
+          11.3627119
+        ],
+        "endpoint": [
+          3.9399999999999977,
+          14.279999999999973
+        ],
+        "targetSpellRadius": 0.6,
+        "targetMapRadius": 0.6,
+        "spawnGatesOpen": true,
+        "dizzyingDash": true,
+        "targetBeforeCarry": {}
+      },
+      "originalRites": [
+        1988118460,
+        864889084,
+        1864097346,
+        2052646879,
+        1649637372
+      ],
+      "originalFirstObservedCastFlag": 6044,
+      "privateWindupTicks": 6,
+      "originalFirstObservedMotionAfterRelease": {
+        "caster": 6050,
+        "target": 6050
+      },
+      "lastComparablePositions": {
+        "caster": {
+          "fromRelease": 30,
+          "original": [
+            4.713984,
+            11.0589752
+          ],
+          "private": [
+            4.310328483581543,
+            10.538058280944824
+          ],
+          "error": 0.6590085071476609
+        },
+        "target": {
+          "fromRelease": 30,
+          "original": [
+            2.92910862,
+            11.6053066
+          ],
+          "private": [
+            4.164133548736572,
+            12.015267372131348
+          ],
+          "error": 1.3012895178580766
+        }
+      },
+      "privateFirstTickFreeOfDashLockFromRelease": {
+        "caster": 2,
+        "target": 16
+      },
+      "originalFirstActionableTick": {
+        "caster": null,
+        "target": null
+      },
+      "originalCouldActByTick": {
+        "caster": 6057,
+        "target": null
+      },
+      "originalAttributableDamage": null,
+      "originalHealthObservationAtWallStun": {
+        "previousTick": 6042,
+        "previousHealth": 139.2,
+        "atTick": 6051,
+        "health": 123.9,
+        "lossSincePreviousSample": 15.3
+      },
+      "privateCumulativeDamage": 18,
+      "alignedAtFirstObservedCast": {
+        "originalObservedFlagToRelease": 5,
+        "privatePressToRelease": 6,
+        "firstDivergence": {
+          "fromObservedCastStart": 0,
+          "actor": "target",
+          "field": "position",
+          "original": [
+            4.135581,
+            11.0128231
+          ],
+          "private": [
+            4.485468864440918,
+            11.362711906433105
+          ]
+        }
+      },
+      "firstDivergence": {
+        "fromRelease": 2,
+        "actor": "target",
+        "field": "position",
+        "original": [
+          4.21782875,
+          12.0330868
+        ],
+        "private": [
+          4.164133548736572,
+          12.015267372131348
+        ]
+      },
+      "sampledDivergences": 46,
+      "maxSampledPositionDifference": 1.3012895178580766
+    },
+    {
+      "ability": "Shield Dash",
+      "recording": "250728-063437.clientreplay",
+      "release": 3033,
+      "case": "open carry against Mirror Mage",
+      "scenario": {
+        "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "caster": [
+          5.923237,
+          0.24428606
+        ],
+        "target": [
+          7.579913,
+          0.4988845
+        ],
+        "endpoint": [
+          10.610000000000014,
+          1.2699999999999818
+        ],
+        "targetSpellRadius": 0.6,
+        "targetMapRadius": 0.6,
+        "spawnGatesOpen": true,
+        "dizzyingDash": true,
+        "targetBeforeCarry": {}
+      },
+      "originalRites": [
+        1988118460,
+        864889084,
+        1864097346,
+        2052646879,
+        1649637372
+      ],
+      "originalFirstObservedCastFlag": 3029,
+      "privateWindupTicks": 6,
+      "originalFirstObservedMotionAfterRelease": {
+        "caster": 3034,
+        "target": 3035
+      },
+      "lastComparablePositions": {
+        "caster": {
+          "fromRelease": 30,
+          "original": [
+            10.6119747,
+            1.26527655
+          ],
+          "private": [
+            10.612256050109863,
+            1.2704936265945435
+          ],
+          "error": 0.0052246575081676926
+        },
+        "target": {
+          "fromRelease": 30,
+          "original": [
+            12.4252863,
+            1.20767128
+          ],
+          "private": [
+            12.077573776245117,
+            1.5911834239959717
+          ],
+          "error": 0.5176732210269107
+        }
+      },
+      "privateFirstTickFreeOfDashLockFromRelease": {
+        "caster": 15,
+        "target": 15
+      },
+      "originalFirstActionableTick": {
+        "caster": null,
+        "target": null
+      },
+      "originalCouldActByTick": {
+        "caster": 3051,
+        "target": null
+      },
+      "originalAttributableDamage": null,
+      "originalHealthObservationAtWallStun": null,
+      "privateCumulativeDamage": 0,
+      "alignedAtFirstObservedCast": {
+        "originalObservedFlagToRelease": 4,
+        "privatePressToRelease": 6,
+        "firstDivergence": {
+          "fromObservedCastStart": 0,
+          "actor": "target",
+          "field": "position",
+          "original": [
+            7.416327,
+            0.4988845
+          ],
+          "private": [
+            7.579913139343262,
+            0.49888449907302856
+          ]
+        }
+      },
+      "firstDivergence": {
+        "fromRelease": 18,
+        "actor": "target",
+        "field": "position",
+        "original": [
+          12.0612965,
+          1.47095609
+        ],
+        "private": [
+          12.077573776245117,
+          1.5911834239959717
+        ]
+      },
+      "sampledDivergences": 13,
+      "maxSampledPositionDifference": 0.5176732210269107
+    },
+    {
+      "ability": "Shield Dash",
+      "recording": "250728-063437.clientreplay",
+      "release": 6718,
+      "case": "immediate wall impact against Druid",
+      "scenario": {
+        "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "caster": [
+          0.926209569,
+          6.0659585
+        ],
+        "target": [
+          1.14502287,
+          7.363718
+        ],
+        "endpoint": [
+          1.3600000000000136,
+          10.839999999999975
+        ],
+        "targetSpellRadius": 0.5,
+        "targetMapRadius": 0.6,
+        "spawnGatesOpen": true,
+        "dizzyingDash": true,
+        "targetBeforeCarry": {}
+      },
+      "originalRites": [
+        1988118460,
+        864889084,
+        1864097346,
+        2052646879,
+        1649637372
+      ],
+      "originalFirstObservedCastFlag": 6714,
+      "privateWindupTicks": 6,
+      "originalFirstObservedMotionAfterRelease": {
+        "caster": 6719,
+        "target": 6720
+      },
+      "lastComparablePositions": {
+        "caster": {
+          "fromRelease": 30,
+          "original": [
+            0.80237025,
+            6.80368853
+          ],
+          "private": [
+            0.9841241836547852,
+            6.703332901000977
+          ],
+          "error": 0.20761923001200447
+        },
+        "target": {
+          "fromRelease": 30,
+          "original": [
+            1.28910637,
+            8.025036
+          ],
+          "private": [
+            1.1449909210205078,
+            7.364789009094238
+          ],
+          "error": 0.6757923879673947
+        }
+      },
+      "privateFirstTickFreeOfDashLockFromRelease": {
+        "caster": 1,
+        "target": 15
+      },
+      "originalFirstActionableTick": {
+        "caster": null,
+        "target": null
+      },
+      "originalCouldActByTick": {
+        "caster": 6726,
+        "target": null
+      },
+      "originalAttributableDamage": null,
+      "originalHealthObservationAtWallStun": null,
+      "privateCumulativeDamage": 18,
+      "alignedAtFirstObservedCast": {
+        "originalObservedFlagToRelease": 4,
+        "privatePressToRelease": 6,
+        "firstDivergence": {
+          "fromObservedCastStart": 4,
+          "actor": "caster",
+          "field": "released",
+          "original": true,
+          "private": false
+        }
+      },
+      "firstDivergence": {
+        "fromRelease": 2,
+        "actor": "target",
+        "field": "position",
+        "original": [
+          1.33716047,
+          8.144607
+        ],
+        "private": [
+          1.1449909210205078,
+          7.364789009094238
+        ]
+      },
+      "sampledDivergences": 46,
+      "maxSampledPositionDifference": 0.8031470814833862
+    },
+    {
+      "ability": "Shield Dash",
+      "recording": "250728-063437.clientreplay",
+      "release": 8842,
+      "case": "carry into wall against Druid",
+      "scenario": {
+        "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "caster": [
+          5.98886061,
+          -2.830971
+        ],
+        "target": [
+          6.47888851,
+          -1.18429184
+        ],
+        "endpoint": [
+          7.6299999999999955,
+          1.670000000000016
+        ],
+        "targetSpellRadius": 0.5,
+        "targetMapRadius": 0.6,
+        "spawnGatesOpen": true,
+        "dizzyingDash": true,
+        "targetBeforeCarry": {}
+      },
+      "originalRites": [
+        1988118460,
+        864889084,
+        1864097346,
+        2052646879,
+        1649637372
+      ],
+      "originalFirstObservedCastFlag": 8838,
+      "privateWindupTicks": 6,
+      "originalFirstObservedMotionAfterRelease": {
+        "caster": 8843,
+        "target": 8843
+      },
+      "lastComparablePositions": {
+        "caster": {
+          "fromRelease": 30,
+          "original": [
+            6.673783,
+            1.15699625
+          ],
+          "private": [
+            7.260710716247559,
+            0.6571919322013855
+          ],
+          "error": 0.7709010962436834
+        },
+        "target": {
+          "fromRelease": 30,
+          "original": [
+            7.99067736,
+            1.98885512
+          ],
+          "private": [
+            7.700845241546631,
+            1.8642970323562622
+          ],
+          "error": 0.315463744485215
+        }
+      },
+      "privateFirstTickFreeOfDashLockFromRelease": {
+        "caster": 7,
+        "target": 21
+      },
+      "originalFirstActionableTick": {
+        "caster": null,
+        "target": null
+      },
+      "originalCouldActByTick": {
+        "caster": 8857,
+        "target": null
+      },
+      "originalAttributableDamage": null,
+      "originalHealthObservationAtWallStun": {
+        "previousTick": 8830,
+        "previousHealth": 171.3,
+        "atTick": 8849,
+        "health": 156.0,
+        "lossSincePreviousSample": 15.3
+      },
+      "privateCumulativeDamage": 18,
+      "alignedAtFirstObservedCast": {
+        "originalObservedFlagToRelease": 4,
+        "privatePressToRelease": 6,
+        "firstDivergence": {
+          "fromObservedCastStart": 0,
+          "actor": "caster",
+          "field": "position",
+          "original": [
+            5.98886061,
+            -2.99727964
+          ],
+          "private": [
+            5.988860607147217,
+            -2.8309710025787354
+          ]
+        }
+      },
+      "firstDivergence": {
+        "fromRelease": 7,
+        "actor": "target",
+        "field": "position",
+        "original": [
+          7.808427,
+          1.8844651
+        ],
+        "private": [
+          7.700845241546631,
+          1.8642970323562622
+        ]
+      },
+      "sampledDivergences": 45,
+      "maxSampledPositionDifference": 0.8978587418896273
+    },
+    {
+      "ability": "Shield Dash",
+      "recording": "250728-063437.clientreplay",
+      "release": 9545,
+      "case": "late open carry against Druid",
+      "scenario": {
+        "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "caster": [
+          4.58654976,
+          1.19948316
+        ],
+        "target": [
+          1.72852337,
+          4.63513136
+        ],
+        "endpoint": [
+          0.9499999999999886,
+          4.329999999999984
+        ],
+        "targetSpellRadius": 0.5,
+        "targetMapRadius": 0.6,
+        "spawnGatesOpen": true,
+        "dizzyingDash": true,
+        "targetBeforeCarry": {
+          "1": [
+            1.67487144,
+            4.688783
+          ],
+          "2": [
+            1.64431024,
+            4.719344
+          ],
+          "3": [
+            1.6380688,
+            4.72558546
+          ],
+          "4": [
+            1.6380688,
+            4.72558546
+          ],
+          "5": [
+            1.6380688,
+            4.72558546
+          ],
+          "6": [
+            1.6380688,
+            4.72558546
+          ]
+        }
+      },
+      "originalRites": [
+        1988118460,
+        864889084,
+        1864097346,
+        2052646879,
+        1649637372
+      ],
+      "originalFirstObservedCastFlag": 9541,
+      "privateWindupTicks": 6,
+      "originalFirstObservedMotionAfterRelease": {
+        "caster": 9546,
+        "target": 9546
+      },
+      "lastComparablePositions": {
+        "caster": {
+          "fromRelease": 30,
+          "original": [
+            0.142994508,
+            4.58785439
+          ],
+          "private": [
+            0.9487864971160889,
+            4.331044673919678
+          ],
+          "error": 0.8457257002107238
+        },
+        "target": {
+          "fromRelease": 30,
+          "original": [
+            -1.2388463,
+            5.73696327
+          ],
+          "private": [
+            -0.18801456689834595,
+            5.309657573699951
+          ],
+          "error": 1.134388597167609
+        }
+      },
+      "privateFirstTickFreeOfDashLockFromRelease": {
+        "caster": 15,
+        "target": 15
+      },
+      "originalFirstActionableTick": {
+        "caster": null,
+        "target": null
+      },
+      "originalCouldActByTick": {
+        "caster": 9562,
+        "target": null
+      },
+      "originalAttributableDamage": null,
+      "originalHealthObservationAtWallStun": null,
+      "privateCumulativeDamage": 0,
+      "alignedAtFirstObservedCast": {
+        "originalObservedFlagToRelease": 4,
+        "privatePressToRelease": 6,
+        "firstDivergence": {
+          "fromObservedCastStart": 0,
+          "actor": "caster",
+          "field": "position",
+          "original": [
+            4.688234,
+            1.19948316
+          ],
+          "private": [
+            4.586549758911133,
+            1.1994831562042236
+          ]
+        }
+      },
+      "firstDivergence": {
+        "fromRelease": 15,
+        "actor": "target",
+        "field": "position",
+        "original": [
+          -0.380301416,
+          5.19002533
+        ],
+        "private": [
+          -0.18801456689834595,
+          5.309657573699951
+        ]
+      },
+      "sampledDivergences": 29,
+      "maxSampledPositionDifference": 1.134388597167609
+    },
+    {
+      "ability": "Shield Dash",
+      "recording": "251029-050819.clientreplay",
+      "release": 430,
+      "case": "immediate wall stun on the arena dummy",
+      "scenario": {
+        "map": "0f4882342aed82c4aa7da471c1990591",
+        "caster": [
+          -26.7590637,
+          2.70373416
+        ],
+        "target": [
+          -26.95,
+          2.16
+        ],
+        "endpoint": [
+          -29.329999999999984,
+          -1.339999999999975
+        ],
+        "targetSpellRadius": 0.6,
+        "targetMapRadius": 0.6,
+        "spawnGatesOpen": true,
+        "dizzyingDash": false,
+        "targetBeforeCarry": {}
+      },
+      "originalRites": [],
+      "originalFirstObservedCastFlag": 426,
+      "privateWindupTicks": 6,
+      "originalFirstObservedMotionAfterRelease": {
+        "caster": 431,
+        "target": 431
+      },
+      "lastComparablePositions": {
+        "caster": {
+          "fromRelease": 30,
+          "original": [
+            -25.51106,
+            1.15593183
+          ],
+          "private": [
+            -27.90264320373535,
+            0.9050384759902954
+          ],
+          "error": 2.4047074032978077
+        },
+        "target": {
+          "fromRelease": 2,
+          "original": [
+            -27.63,
+            1.0
+          ],
+          "private": [
+            -28.237407684326172,
+            0.37849733233451843
+          ],
+          "error": 0.8690279977617485
+        }
+      },
+      "privateFirstTickFreeOfDashLockFromRelease": {
+        "caster": 4,
+        "target": 18
+      },
+      "originalFirstActionableTick": {
+        "caster": null,
+        "target": null
+      },
+      "originalCouldActByTick": {
+        "caster": 441,
+        "target": null
+      },
+      "originalAttributableDamage": null,
+      "originalHealthObservationAtWallStun": {
+        "previousTick": 419,
+        "previousHealth": 38.0,
+        "atTick": 431,
+        "health": 26.0,
+        "lossSincePreviousSample": 12.0
+      },
+      "privateCumulativeDamage": 12,
+      "alignedAtFirstObservedCast": {
+        "originalObservedFlagToRelease": 4,
+        "privatePressToRelease": 6,
+        "firstDivergence": {
+          "fromObservedCastStart": 4,
+          "actor": "caster",
+          "field": "released",
+          "original": true,
+          "private": false
+        }
+      },
+      "firstDivergence": {
+        "fromRelease": 1,
+        "actor": "caster",
+        "field": "position",
+        "original": [
+          -26.9851818,
+          2.337998
+        ],
+        "private": [
+          -27.102439880371094,
+          2.163648843765259
+        ]
+      },
+      "sampledDivergences": 41,
+      "maxSampledPositionDifference": 2.4047074032978077
+    },
+    {
+      "ability": "Shield Dash",
+      "recording": "251029-050819.clientreplay",
+      "release": 740,
+      "case": "carry into wall on the arena dummy",
+      "scenario": {
+        "map": "0f4882342aed82c4aa7da471c1990591",
+        "caster": [
+          -20.0619411,
+          1.91672683
+        ],
+        "target": [
+          -22.83,
+          4.57
+        ],
+        "endpoint": [
+          -24.319999999999993,
+          4.1200000000000045
+        ],
+        "targetSpellRadius": 0.6,
+        "targetMapRadius": 0.6,
+        "spawnGatesOpen": true,
+        "dizzyingDash": false,
+        "targetBeforeCarry": {}
+      },
+      "originalRites": [],
+      "originalFirstObservedCastFlag": 736,
+      "privateWindupTicks": 6,
+      "originalFirstObservedMotionAfterRelease": {
+        "caster": 741,
+        "target": 746
+      },
+      "lastComparablePositions": {
+        "caster": {
+          "fromRelease": 30,
+          "original": [
+            -23.0694542,
+            4.6714797
+          ],
+          "private": [
+            -24.32504653930664,
+            4.1226115226745605
+          ],
+          "error": 1.370316897146815
+        },
+        "target": {
+          "fromRelease": 9,
+          "original": [
+            -25.07,
+            4.4
+          ],
+          "private": [
+            -25.195697784423828,
+            4.573116779327393
+          ],
+          "error": 0.21393772994436513
+        }
+      },
+      "privateFirstTickFreeOfDashLockFromRelease": {
+        "caster": 15,
+        "target": 15
+      },
+      "originalFirstActionableTick": {
+        "caster": null,
+        "target": null
+      },
+      "originalCouldActByTick": {
+        "caster": 754,
+        "target": null
+      },
+      "originalAttributableDamage": null,
+      "originalHealthObservationAtWallStun": {
+        "previousTick": 686,
+        "previousHealth": 24.0,
+        "atTick": 749,
+        "health": 12.0,
+        "lossSincePreviousSample": 12.0
+      },
+      "privateCumulativeDamage": 0,
+      "alignedAtFirstObservedCast": {
+        "originalObservedFlagToRelease": 4,
+        "privatePressToRelease": 6,
+        "firstDivergence": {
+          "fromObservedCastStart": 4,
+          "actor": "caster",
+          "field": "released",
+          "original": true,
+          "private": false
+        }
+      },
+      "firstDivergence": {
+        "fromRelease": 9,
+        "actor": "target",
+        "field": "carried",
+        "original": false,
+        "private": true
+      },
+      "sampledDivergences": 42,
+      "maxSampledPositionDifference": 1.3753390554465383
+    },
+    {
+      "ability": "Shield Dash",
+      "recording": "251029-050819.clientreplay",
+      "release": 430,
+      "case": "immediate wall stun on the arena dummy",
+      "scenario": {
+        "map": "0f4882342aed82c4aa7da471c1990591",
+        "caster": [
+          -26.7590637,
+          2.70373416
+        ],
+        "target": [
+          -26.95,
+          2.16
+        ],
+        "endpoint": [
+          -29.329999999999984,
+          -1.339999999999975
+        ],
+        "targetSpellRadius": 0.6,
+        "targetMapRadius": 0.6,
+        "spawnGatesOpen": false,
+        "dizzyingDash": false,
+        "targetBeforeCarry": {}
+      },
+      "originalRites": [],
+      "originalFirstObservedCastFlag": 426,
+      "privateWindupTicks": 6,
+      "originalFirstObservedMotionAfterRelease": {
+        "caster": 431,
+        "target": 431
+      },
+      "lastComparablePositions": {
+        "caster": {
+          "fromRelease": 30,
+          "original": [
+            -25.51106,
+            1.15593183
+          ],
+          "private": [
+            -26.7783145904541,
+            2.6734533309936523
+          ],
+          "error": 1.9770699792888007
+        },
+        "target": {
+          "fromRelease": 2,
+          "original": [
+            -27.63,
+            1.0
+          ],
+          "private": [
+            -27.415916442871094,
+            1.5456575155258179
+          ],
+          "error": 0.5861517667658892
+        }
+      },
+      "privateFirstTickFreeOfDashLockFromRelease": {
+        "caster": 1,
+        "target": 15
+      },
+      "originalFirstActionableTick": {
+        "caster": null,
+        "target": null
+      },
+      "originalCouldActByTick": {
+        "caster": 441,
+        "target": null
+      },
+      "originalAttributableDamage": null,
+      "originalHealthObservationAtWallStun": {
+        "previousTick": 419,
+        "previousHealth": 38.0,
+        "atTick": 431,
+        "health": 26.0,
+        "lossSincePreviousSample": 12.0
+      },
+      "privateCumulativeDamage": 12,
+      "alignedAtFirstObservedCast": {
+        "originalObservedFlagToRelease": 4,
+        "privatePressToRelease": 6,
+        "firstDivergence": {
+          "fromObservedCastStart": 4,
+          "actor": "caster",
+          "field": "released",
+          "original": true,
+          "private": false
+        }
+      },
+      "firstDivergence": {
+        "fromRelease": 1,
+        "actor": "caster",
+        "field": "position",
+        "original": [
+          -26.9851818,
+          2.337998
+        ],
+        "private": [
+          -26.7783145904541,
+          2.6734533309936523
+        ]
+      },
+      "sampledDivergences": 32,
+      "maxSampledPositionDifference": 1.9770699792888007
+    },
+    {
+      "ability": "Shield Dash",
+      "recording": "251029-050819.clientreplay",
+      "release": 740,
+      "case": "carry into wall on the arena dummy",
+      "scenario": {
+        "map": "0f4882342aed82c4aa7da471c1990591",
+        "caster": [
+          -20.0619411,
+          1.91672683
+        ],
+        "target": [
+          -22.83,
+          4.57
+        ],
+        "endpoint": [
+          -24.319999999999993,
+          4.1200000000000045
+        ],
+        "targetSpellRadius": 0.6,
+        "targetMapRadius": 0.6,
+        "spawnGatesOpen": false,
+        "dizzyingDash": false,
+        "targetBeforeCarry": {}
+      },
+      "originalRites": [],
+      "originalFirstObservedCastFlag": 736,
+      "privateWindupTicks": 6,
+      "originalFirstObservedMotionAfterRelease": {
+        "caster": 741,
+        "target": 746
+      },
+      "lastComparablePositions": {
+        "caster": {
+          "fromRelease": 30,
+          "original": [
+            -23.0694542,
+            4.6714797
+          ],
+          "private": [
+            -23.72254180908203,
+            3.810852527618408
+          ],
+          "error": 1.0803714893396712
+        },
+        "target": {
+          "fromRelease": 9,
+          "original": [
+            -25.07,
+            4.4
+          ],
+          "private": [
+            -24.995973587036133,
+            4.469773292541504
+          ],
+          "error": 0.10172621180590223
+        }
+      },
+      "privateFirstTickFreeOfDashLockFromRelease": {
+        "caster": 9,
+        "target": 23
+      },
+      "originalFirstActionableTick": {
+        "caster": null,
+        "target": null
+      },
+      "originalCouldActByTick": {
+        "caster": 754,
+        "target": null
+      },
+      "originalAttributableDamage": null,
+      "originalHealthObservationAtWallStun": {
+        "previousTick": 686,
+        "previousHealth": 24.0,
+        "atTick": 749,
+        "health": 12.0,
+        "lossSincePreviousSample": 12.0
+      },
+      "privateCumulativeDamage": 12,
+      "alignedAtFirstObservedCast": {
+        "originalObservedFlagToRelease": 4,
+        "privatePressToRelease": 6,
+        "firstDivergence": {
+          "fromObservedCastStart": 4,
+          "actor": "caster",
+          "field": "released",
+          "original": true,
+          "private": false
+        }
+      },
+      "firstDivergence": {
+        "fromRelease": 9,
+        "actor": "caster",
+        "field": "position",
+        "original": [
+          -23.8670616,
+          3.884541
+        ],
+        "private": [
+          -23.72254180908203,
+          3.810852527618408
+        ]
+      },
+      "sampledDivergences": 23,
+      "maxSampledPositionDifference": 1.1362133197656699
+    },
+    {
+      "ability": "Heroic Charge",
+      "recording": "260506-133736.clientreplay",
+      "release": 549,
+      "case": "empty loadout, no recorded victim",
+      "scenario": {
+        "Map": "960a7618e93c75a409682d4b43d3ff3b",
+        "Closed": false,
+        "Mammoth": false,
+        "Endpoint": [
+          19.839999999999975,
+          -9.610000000000014
+        ],
+        "Positions": [
+          [
+            24.2443771,
+            -22.9100761
+          ]
+        ],
+        "Health": [
+          260
+        ]
+      },
+      "originalRites": [],
+      "originalFirstObservedCastFlag": 526,
+      "privateWindupTicks": 24,
+      "originalFirstActionableTick": null,
+      "firstDivergence": {
+        "fromRelease": 18,
+        "actor": [
+          38,
+          1
+        ],
+        "field": "position",
+        "original": [
+          23.58724,
+          -20.9254036
+        ],
+        "private": [
+          20.5360432,
+          -11.7118711
+        ]
+      },
+      "sampledDivergences": 2,
+      "maxSampledPositionDifference": 9.705616056741915
+    },
+    {
+      "ability": "Heroic Charge",
+      "recording": "260506-133736.clientreplay",
+      "release": 549,
+      "case": "empty loadout, no recorded victim",
+      "scenario": {
+        "Map": "960a7618e93c75a409682d4b43d3ff3b",
+        "Closed": true,
+        "Mammoth": false,
+        "Endpoint": [
+          19.839999999999975,
+          -9.610000000000014
+        ],
+        "Positions": [
+          [
+            24.2443771,
+            -22.9100761
+          ]
+        ],
+        "Health": [
+          260
+        ]
+      },
+      "originalRites": [],
+      "originalFirstObservedCastFlag": 526,
+      "privateWindupTicks": 24,
+      "originalFirstActionableTick": null,
+      "firstDivergence": {
+        "fromRelease": 18,
+        "actor": [
+          38,
+          1
+        ],
+        "field": "position",
+        "original": [
+          23.58724,
+          -20.9254036
+        ],
+        "private": [
+          23.2823486,
+          -20.0050011
+        ]
+      },
+      "sampledDivergences": 2,
+      "maxSampledPositionDifference": 0.9695872976685533
+    },
+    {
+      "ability": "Heroic Charge",
+      "recording": "251029-050819.clientreplay",
+      "release": 798,
+      "case": "empty loadout, one carried dummy",
+      "scenario": {
+        "Map": "0f4882342aed82c4aa7da471c1990591",
+        "Closed": false,
+        "Mammoth": false,
+        "Endpoint": [
+          -9.889999999999986,
+          -0.9499999999999886
+        ],
+        "Positions": [
+          [
+            -23.0512333,
+            3.83620119
+          ],
+          [
+            -18.86,
+            2.03
+          ]
+        ],
+        "Health": [
+          260,
+          38
+        ]
+      },
+      "originalRites": [],
+      "originalFirstObservedCastFlag": 776,
+      "privateWindupTicks": 24,
+      "originalFirstActionableTick": null,
+      "firstDivergence": {
+        "fromRelease": 5,
+        "actor": [
+          17,
+          1
+        ],
+        "field": "position",
+        "original": [
+          -18.47,
+          1.97
+        ],
+        "private": [
+          -18.2596378,
+          2.09369421
+        ]
+      },
+      "sampledDivergences": 23,
+      "maxSampledPositionDifference": 4.770279635757062
+    },
+    {
+      "ability": "Heroic Charge",
+      "recording": "251029-050819.clientreplay",
+      "release": 798,
+      "case": "empty loadout, one carried dummy",
+      "scenario": {
+        "Map": "0f4882342aed82c4aa7da471c1990591",
+        "Closed": true,
+        "Mammoth": false,
+        "Endpoint": [
+          -9.889999999999986,
+          -0.9499999999999886
+        ],
+        "Positions": [
+          [
+            -23.0512333,
+            3.83620119
+          ],
+          [
+            -18.86,
+            2.03
+          ]
+        ],
+        "Health": [
+          260,
+          38
+        ]
+      },
+      "originalRites": [],
+      "originalFirstObservedCastFlag": 776,
+      "privateWindupTicks": 24,
+      "originalFirstActionableTick": null,
+      "firstDivergence": {
+        "fromRelease": 5,
+        "actor": [
+          17,
+          1
+        ],
+        "field": "position",
+        "original": [
+          -18.47,
+          1.97
+        ],
+        "private": [
+          -18.6149845,
+          2.2229197
+        ]
+      },
+      "sampledDivergences": 3,
+      "maxSampledPositionDifference": 0.29152852328432605
+    },
+    {
+      "ability": "Heroic Charge",
+      "recording": "250728-060024.clientreplay",
+      "release": 2066,
+      "case": "carried dummy and two nearby dummies",
+      "scenario": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Closed": false,
+        "Mammoth": true,
+        "Endpoint": [
+          -30.920000000000016,
+          -6.269999999999982
+        ],
+        "Positions": [
+          [
+            -21.24827,
+            3.84304285
+          ],
+          [
+            -24.51,
+            -2.55
+          ],
+          [
+            -25.2,
+            0.0
+          ],
+          [
+            -24.51,
+            2.55
+          ]
+        ],
+        "Health": [
+          260,
+          30,
+          60,
+          60
+        ]
+      },
+      "originalRites": [
+        1988118460,
+        864889084,
+        1864097346,
+        1945460476,
+        1649637372
+      ],
+      "originalFirstObservedCastFlag": 2044,
+      "privateWindupTicks": 24,
+      "originalFirstActionableTick": null,
+      "firstDivergence": {
+        "fromRelease": 7,
+        "actor": [
+          549,
+          1
+        ],
+        "field": "position",
+        "original": [
+          -25.57,
+          -0.93
+        ],
+        "private": [
+          -25.86945,
+          -0.9889984
+        ]
+      },
+      "sampledDivergences": 53,
+      "maxSampledPositionDifference": 1.2527946131805514
+    },
+    {
+      "ability": "Heroic Charge",
+      "recording": "250728-060024.clientreplay",
+      "release": 2066,
+      "case": "carried dummy and two nearby dummies",
+      "scenario": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Closed": true,
+        "Mammoth": true,
+        "Endpoint": [
+          -30.920000000000016,
+          -6.269999999999982
+        ],
+        "Positions": [
+          [
+            -21.24827,
+            3.84304285
+          ],
+          [
+            -24.51,
+            -2.55
+          ],
+          [
+            -25.2,
+            0.0
+          ],
+          [
+            -24.51,
+            2.55
+          ]
+        ],
+        "Health": [
+          260,
+          30,
+          60,
+          60
+        ]
+      },
+      "originalRites": [
+        1988118460,
+        864889084,
+        1864097346,
+        1945460476,
+        1649637372
+      ],
+      "originalFirstObservedCastFlag": 2044,
+      "privateWindupTicks": 24,
+      "originalFirstActionableTick": null,
+      "firstDivergence": {
+        "fromRelease": 7,
+        "actor": [
+          549,
+          1
+        ],
+        "field": "position",
+        "original": [
+          -25.57,
+          -0.93
+        ],
+        "private": [
+          -25.6040115,
+          -0.711447239
+        ]
+      },
+      "sampledDivergences": 19,
+      "maxSampledPositionDifference": 0.5086907493553832
+    }
+  ]
+}

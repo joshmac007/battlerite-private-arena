@@ -1,0 +1,414 @@
+[
+  {
+    "recording": "261124-055058.clientreplay",
+    "version": 410,
+    "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+    "matchType": "PRIVATE",
+    "decodedSnapshots": 19195,
+    "cases": [
+      {
+        "start": 12039,
+        "end": 12087,
+        "firstPublicCastTick": 12039,
+        "owner": [
+          604,
+          2
+        ],
+        "target": [
+          604,
+          2
+        ],
+        "equippedRites": [
+          1967360634,
+          473718270,
+          366089384,
+          1569020024,
+          1884098191
+        ],
+        "authoredDuration": "1.6",
+        "removal": {
+          "-1194366619": [
+            1,
+            1
+          ]
+        },
+        "elapsedMillis": 1629,
+        "ownerBefore": {
+          "Team": 1.0,
+          "Health": 142.2,
+          "x": 8.007567,
+          "y": -3.20841,
+          "CastingAbilityType": 0.0,
+          "Energy": 62.0
+        },
+        "ownerAtRelease": {
+          "Team": 1.0,
+          "Health": 142.2,
+          "x": 8.007567,
+          "y": -3.20841,
+          "CastingAbilityType": 4088.0,
+          "Energy": 37.0,
+          "Shield": 50.0
+        },
+        "targetBefore": {
+          "Team": 1.0,
+          "Health": 142.2,
+          "x": 8.007567,
+          "y": -3.20841,
+          "CastingAbilityType": 0.0,
+          "Energy": 62.0
+        },
+        "targetChanges": [
+          {
+            "tick": 12039,
+            "Team": 1.0,
+            "Health": 142.2,
+            "x": 8.007567,
+            "y": -3.20841,
+            "CastingAbilityType": 4088.0,
+            "Energy": 37.0,
+            "Shield": 50.0
+          },
+          {
+            "tick": 12045,
+            "Team": 1.0,
+            "Health": 142.2,
+            "x": 7.79670334,
+            "y": -3.10920525,
+            "CastingAbilityType": 4088.0,
+            "Energy": 37.0,
+            "Shield": 34.3
+          },
+          {
+            "tick": 12057,
+            "Team": 1.0,
+            "Health": 142.2,
+            "x": 7.79670334,
+            "y": -3.10920525,
+            "CastingAbilityType": 0.0,
+            "Energy": 37.0,
+            "Shield": 18.6
+          },
+          {
+            "tick": 12072,
+            "Team": 1.0,
+            "Health": 142.2,
+            "x": 7.79670334,
+            "y": -3.10920525,
+            "CastingAbilityType": 0.0,
+            "Energy": 37.0,
+            "Shield": 7.4
+          },
+          {
+            "tick": 12087,
+            "Team": 1.0,
+            "Health": 142.2,
+            "x": 7.79670334,
+            "y": -3.10920525,
+            "CastingAbilityType": 0.0,
+            "Energy": 37.0,
+            "Shield": 0.0
+          }
+        ],
+        "impactEffects": [
+          {
+            "tick": 12045,
+            "effect": "d225e812f31f0a44b8e523e8a798b590",
+            "nearby": [
+              {
+                "actor": [
+                  616,
+                  2
+                ],
+                "champion": 1,
+                "team": 1.0,
+                "distance": 4.931237885751813,
+                "healthBefore": 125.2,
+                "healthAfter": 125.2,
+                "shieldBefore": 0.0,
+                "shieldAfter": 0.0
+              },
+              {
+                "actor": [
+                  623,
+                  2
+                ],
+                "champion": 467463015,
+                "team": 2.0,
+                "distance": 2.832621621015195,
+                "healthBefore": 170.9,
+                "healthAfter": 160.9,
+                "shieldBefore": 0.0,
+                "shieldAfter": 0.0
+              },
+              {
+                "actor": [
+                  624,
+                  2
+                ],
+                "champion": 1606711539,
+                "team": 2.0,
+                "distance": 2.576786940303917,
+                "healthBefore": 194.3,
+                "healthAfter": 184.3,
+                "shieldBefore": 0.0,
+                "shieldAfter": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 12057,
+            "effect": "d225e812f31f0a44b8e523e8a798b590",
+            "nearby": [
+              {
+                "actor": [
+                  616,
+                  2
+                ],
+                "champion": 1,
+                "team": 1.0,
+                "distance": 5.085713907514664,
+                "healthBefore": 125.2,
+                "healthAfter": 125.2,
+                "shieldBefore": 0.0,
+                "shieldAfter": 0.0
+              },
+              {
+                "actor": [
+                  623,
+                  2
+                ],
+                "champion": 467463015,
+                "team": 2.0,
+                "distance": 4.180406515227671,
+                "healthBefore": 162.9,
+                "healthAfter": 152.9,
+                "shieldBefore": 0.0,
+                "shieldAfter": 0.0
+              },
+              {
+                "actor": [
+                  624,
+                  2
+                ],
+                "champion": 1606711539,
+                "team": 2.0,
+                "distance": 2.0790833752014923,
+                "healthBefore": 180.3,
+                "healthAfter": 170.3,
+                "shieldBefore": 0.0,
+                "shieldAfter": 14.0
+              }
+            ]
+          },
+          {
+            "tick": 12072,
+            "effect": "d225e812f31f0a44b8e523e8a798b590",
+            "nearby": [
+              {
+                "actor": [
+                  616,
+                  2
+                ],
+                "champion": 1,
+                "team": 1.0,
+                "distance": 5.519228748763769,
+                "healthBefore": 125.2,
+                "healthAfter": 125.2,
+                "shieldBefore": 0.0,
+                "shieldAfter": 0.0
+              },
+              {
+                "actor": [
+                  623,
+                  2
+                ],
+                "champion": 467463015,
+                "team": 2.0,
+                "distance": 5.984212085931996,
+                "healthBefore": 152.9,
+                "healthAfter": 152.9,
+                "shieldBefore": 0.0,
+                "shieldAfter": 0.0
+              },
+              {
+                "actor": [
+                  624,
+                  2
+                ],
+                "champion": 1606711539,
+                "team": 2.0,
+                "distance": 2.0043195859614054,
+                "healthBefore": 169.3,
+                "healthAfter": 159.3,
+                "shieldBefore": 0.0,
+                "shieldAfter": 0.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "start": 18737,
+        "end": 18764,
+        "firstPublicCastTick": 18737,
+        "owner": [
+          650,
+          3
+        ],
+        "target": [
+          650,
+          3
+        ],
+        "equippedRites": [
+          1967360634,
+          473718270,
+          366089384,
+          1569020024,
+          1884098191
+        ],
+        "authoredDuration": "1.6",
+        "removal": {
+          "-194620140": [
+            1,
+            1
+          ]
+        },
+        "elapsedMillis": 919,
+        "ownerBefore": {
+          "Team": 1.0,
+          "Health": 233.6,
+          "x": -1.85678792,
+          "y": -1.20702231,
+          "CastingAbilityType": 5112.0,
+          "Energy": 41.0
+        },
+        "ownerAtRelease": {
+          "Team": 1.0,
+          "Health": 233.6,
+          "x": -1.8581152,
+          "y": -1.32615507,
+          "CastingAbilityType": 4088.0,
+          "Energy": 16.0,
+          "Shield": 50.0
+        },
+        "targetBefore": {
+          "Team": 1.0,
+          "Health": 233.6,
+          "x": -1.85678792,
+          "y": -1.20702231,
+          "CastingAbilityType": 5112.0,
+          "Energy": 41.0
+        },
+        "targetChanges": [
+          {
+            "tick": 18737,
+            "Team": 1.0,
+            "Health": 233.6,
+            "x": -1.8581152,
+            "y": -1.32615507,
+            "CastingAbilityType": 4088.0,
+            "Energy": 16.0,
+            "Shield": 50.0
+          },
+          {
+            "tick": 18743,
+            "Team": 1.0,
+            "Health": 233.6,
+            "x": -1.85970807,
+            "y": -1.61712289,
+            "CastingAbilityType": 4088.0,
+            "Energy": 16.0,
+            "Shield": 25.3
+          },
+          {
+            "tick": 18760,
+            "Team": 1.0,
+            "Health": 233.6,
+            "x": -1.85970807,
+            "y": -1.61712289,
+            "CastingAbilityType": 0.0,
+            "Energy": 16.0,
+            "Shield": 7.5
+          },
+          {
+            "tick": 18764,
+            "Team": 1.0,
+            "Health": 229.2,
+            "x": -1.85970807,
+            "y": -1.61712289,
+            "CastingAbilityType": 0.0,
+            "Energy": 16.0,
+            "Shield": 0.0
+          }
+        ],
+        "impactEffects": [
+          {
+            "tick": 18743,
+            "effect": "d225e812f31f0a44b8e523e8a798b590",
+            "nearby": [
+              {
+                "actor": [
+                  643,
+                  3
+                ],
+                "champion": 467463015,
+                "team": 2.0,
+                "distance": 2.9143260879898447,
+                "healthBefore": 105.1,
+                "healthAfter": 95.1,
+                "shieldBefore": 0.0,
+                "shieldAfter": 0.0
+              },
+              {
+                "actor": [
+                  669,
+                  3
+                ],
+                "champion": 1606711539,
+                "team": 2.0,
+                "distance": 2.278576005662037,
+                "healthBefore": 127.8,
+                "healthAfter": 117.8,
+                "shieldBefore": 0.0,
+                "shieldAfter": 12.0
+              }
+            ]
+          },
+          {
+            "tick": 18760,
+            "effect": "d225e812f31f0a44b8e523e8a798b590",
+            "nearby": [
+              {
+                "actor": [
+                  643,
+                  3
+                ],
+                "champion": 467463015,
+                "team": 2.0,
+                "distance": 3.815870104496283,
+                "healthBefore": 95.1,
+                "healthAfter": 85.1,
+                "shieldBefore": 0.0,
+                "shieldAfter": 0.0
+              },
+              {
+                "actor": [
+                  669,
+                  3
+                ],
+                "champion": 1606711539,
+                "team": 2.0,
+                "distance": 1.3287743631042201,
+                "healthBefore": 117.8,
+                "healthAfter": 117.8,
+                "shieldBefore": 12.0,
+                "shieldAfter": 2.0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

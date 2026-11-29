@@ -1,0 +1,5589 @@
+{
+  "scope": "Original v410 trajectories begin at the last transmitted target pose on or before impact. Summary requires a pose on the impact tick, a one-unit endpoint within 0.03, at most 0.05 units off axis, and a late pose within 10% of the endpoint. The previous linear and revised Hermite motions are evaluated at the private clock's 30 Hz. Other tracks remain available below.",
+  "tracks": [
+    {
+      "ability": 5,
+      "owner": [
+        38,
+        1
+      ],
+      "rites": [],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 573,
+      "end": 577,
+      "target": [
+        16,
+        1
+      ],
+      "endpoint": [
+        -24.81,
+        2.31
+      ],
+      "startObservation": 573,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            -24.38,
+            2.09
+          ],
+          "along": 0.5194753577106512,
+          "offAxis": 0.030303184467498096
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            -24.66,
+            2.21
+          ],
+          "along": 0.8231319554848977,
+          "offAxis": 0.03189808891315653
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            -24.75,
+            2.25
+          ],
+          "along": 0.9213036565977754,
+          "offAxis": 0.031100636690327546
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            -24.75,
+            2.25
+          ],
+          "along": 0.9213036565977754,
+          "offAxis": 0.031100636690327546
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            -24.75,
+            2.25
+          ],
+          "along": 0.9213036565977754,
+          "offAxis": 0.031100636690327546
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        -23.89,
+        1.91
+      ],
+      "distanceToEndpoint": 1.0031948963187545
+    },
+    {
+      "ability": 5,
+      "owner": [
+        38,
+        1
+      ],
+      "rites": [],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 602,
+      "end": 606,
+      "target": [
+        11,
+        1
+      ],
+      "endpoint": [
+        -26.19,
+        -0.08
+      ],
+      "startObservation": null,
+      "samples": [],
+      "duration": 0.11
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        38,
+        1
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 2960,
+      "end": 2964,
+      "target": [
+        32,
+        1
+      ],
+      "endpoint": [
+        5.08,
+        -1.64
+      ],
+      "startObservation": 2960,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            4.98134041,
+            -1.88201976
+          ],
+          "along": 0.5989864801443712,
+          "offAxis": 0.005094635319176603
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            5.06211042,
+            -1.70097256
+          ],
+          "along": 0.9031994672587703,
+          "offAxis": 0.0076815760833761565
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            5.088243,
+            -1.64239633
+          ],
+          "along": 1.0016249979866965,
+          "offAxis": 0.008518698830978465
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            5.06211042,
+            -1.70097256
+          ],
+          "along": 0.9031994672587703,
+          "offAxis": 0.0076815760833761565
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            5.06211042,
+            -1.70097256
+          ],
+          "along": 0.9031994672587703,
+          "offAxis": 0.0076815760833761565
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        4.82230568,
+        -2.238496
+      ],
+      "distanceToEndpoint": 0.6516163169966376
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        38,
+        1
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 2975,
+      "end": 2976,
+      "target": [
+        32,
+        1
+      ],
+      "endpoint": [
+        5.31,
+        -1.09
+      ],
+      "startObservation": 2975,
+      "samples": [
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            6.05447,
+            -1.91220737
+          ],
+          "along": 0.2689833257376963,
+          "offAxis": 0.9989712695983382
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        5.06211042,
+        -1.70097256
+      ],
+      "distanceToEndpoint": 0.6593456703016483
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        38,
+        1
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 4004,
+      "end": 4008,
+      "target": [
+        32,
+        1
+      ],
+      "endpoint": [
+        -5.19,
+        4.34
+      ],
+      "startObservation": 4004,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            -4.96076345,
+            4.53150654
+          ],
+          "along": 0.5960520051967593,
+          "offAxis": 0.001142975166409745
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            -5.133175,
+            4.389342
+          ],
+          "along": 0.8982523864630463,
+          "offAxis": 0.0017228740038385862
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            -5.18921661,
+            4.343132
+          ],
+          "along": 0.9964813208326815,
+          "offAxis": 0.0019113317422576593
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            -5.190916,
+            4.34173059
+          ],
+          "along": 0.9994601176729901,
+          "offAxis": 0.0019169302498776807
+        },
+        {
+          "age": 5,
+          "elapsed": 0.169,
+          "durationFraction": 1,
+          "position": [
+            -5.19056368,
+            4.34173059
+          ],
+          "along": 0.9990932999767684,
+          "offAxis": 0.0016920855139413396
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        -4.620704,
+        4.81190872
+      ],
+      "distanceToEndpoint": 0.7394564054953063
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        38,
+        1
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 4046,
+      "end": 4050,
+      "target": [
+        32,
+        1
+      ],
+      "endpoint": [
+        -2.33,
+        3.35
+      ],
+      "startObservation": 4046,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            -2.36652946,
+            3.62879014
+          ],
+          "along": 0.5929274893469084,
+          "offAxis": 0.0015791415121591762
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            -2.341291,
+            3.4209044
+          ],
+          "along": 0.8961095338498316,
+          "offAxis": 0.0023865962639605647
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            -2.33307552,
+            3.353235
+          ],
+          "along": 0.9947990773822817,
+          "offAxis": 0.0026493865817999447
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            -2.332824,
+            3.351164
+          ],
+          "along": 0.9978194546213067,
+          "offAxis": 0.0026573419723798287
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            -2.332824,
+            3.351164
+          ],
+          "along": 0.9978194546213067,
+          "offAxis": 0.0026573419723798287
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        -2.41588783,
+        4.03534842
+      ],
+      "distanceToEndpoint": 0.6907091834763783
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        35,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 7741,
+      "end": 7745,
+      "target": [
+        59,
+        2
+      ],
+      "endpoint": [
+        6.72,
+        0.17
+      ],
+      "startObservation": 7741,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            6.882174,
+            0.4301141
+          ],
+          "along": 0.6150992203268586,
+          "offAxis": 0.003523978674139077
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            6.75718451,
+            0.223037422
+          ],
+          "along": 0.9188337742107453,
+          "offAxis": 0.004237070960471203
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            6.716126,
+            0.15501368
+          ],
+          "along": 1.0186092086835121,
+          "offAxis": 0.004471289487196587
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            6.714862,
+            0.152919054
+          ],
+          "along": 1.0216813572108001,
+          "offAxis": 0.0044787556172634505
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            6.71932173,
+            0.152919054
+          ],
+          "along": 1.0187732304082215,
+          "offAxis": 0.008290070430975457
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        7.13351536,
+        0.850549459
+      ],
+      "distanceToEndpoint": 0.796330659400429
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        35,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 7754,
+      "end": 7758,
+      "target": [
+        59,
+        2
+      ],
+      "endpoint": [
+        7.54,
+        -0.86
+      ],
+      "startObservation": 7754,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            7.452001,
+            -0.5132687
+          ],
+          "along": 0.6375531363768773,
+          "offAxis": 0.029841369738371298
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            7.49937868,
+            -0.812692165
+          ],
+          "along": 0.9457682988418978,
+          "offAxis": 0.03229754239779537
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            7.515044,
+            -0.9116973
+          ],
+          "along": 1.0476803925000482,
+          "offAxis": 0.03310991017615241
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            7.515573,
+            -0.915040731
+          ],
+          "along": 1.0511219885922136,
+          "offAxis": 0.03313736598255399
+        },
+        {
+          "age": 5,
+          "elapsed": 0.169,
+          "durationFraction": 1,
+          "position": [
+            7.515573,
+            -0.915040731
+          ],
+          "along": 1.0511219885922136,
+          "offAxis": 0.03313736598255399
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        7.378423,
+        0.110166281
+      ],
+      "distanceToEndpoint": 0.9835292266721772
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        35,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 7770,
+      "end": 7774,
+      "target": [
+        59,
+        2
+      ],
+      "endpoint": [
+        7.63,
+        -1.1
+      ],
+      "startObservation": 7770,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            7.551969,
+            -0.8249812
+          ],
+          "along": 0.5984825098924934,
+          "offAxis": 0.0009513565345094533
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            7.612143,
+            -1.03265965
+          ],
+          "along": 0.9021701531594473,
+          "offAxis": 0.0014338157828565545
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            7.63174725,
+            -1.10031807
+          ],
+          "along": 1.0011070715977208,
+          "offAxis": 0.0015914678325631342
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            7.63235855,
+            -1.10242844
+          ],
+          "along": 1.004192993589285,
+          "offAxis": 0.0015962058434596084
+        },
+        {
+          "age": 5,
+          "elapsed": 0.169,
+          "durationFraction": 1,
+          "position": [
+            7.63235855,
+            -1.10242844
+          ],
+          "along": 1.004192993589285,
+          "offAxis": 0.0015962058434596084
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        7.43338251,
+        -0.41570583
+      ],
+      "distanceToEndpoint": 0.7119810028855327
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        35,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 7785,
+      "end": 7789,
+      "target": [
+        59,
+        2
+      ],
+      "endpoint": [
+        7.18,
+        -1.24
+      ],
+      "startObservation": 7785,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            7.1364646,
+            -0.955211639
+          ],
+          "along": 0.6002914698569033,
+          "offAxis": 0.004728642227051896
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            7.17574549,
+            -1.17226124
+          ],
+          "along": 0.9063431272640098,
+          "offAxis": 0.0071394040912551695
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            7.18854761,
+            -1.24300051
+          ],
+          "along": 1.0060893107678952,
+          "offAxis": 0.00792507326042123
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            7.18894863,
+            -1.24521685
+          ],
+          "along": 1.0092144499723825,
+          "offAxis": 0.00794960568551626
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            7.18894863,
+            -1.24521685
+          ],
+          "along": 1.0092144499723825,
+          "offAxis": 0.00794960568551626
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        7.05941868,
+        -0.529489338
+      ],
+      "distanceToEndpoint": 0.7206700046128051
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        35,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 8404,
+      "end": 8408,
+      "target": [
+        59,
+        2
+      ],
+      "endpoint": [
+        1.66,
+        -4.14
+      ],
+      "startObservation": 8404,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            1.93437934,
+            -3.8971293
+          ],
+          "along": 0.5959982122070581,
+          "offAxis": 0.03218941422933993
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            1.68649435,
+            -4.030459
+          ],
+          "along": 0.9043457919713971,
+          "offAxis": 0.07233449268110569
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            1.61502409,
+            -4.083002
+          ],
+          "along": 1.0025267901221697,
+          "offAxis": 0.07256991589928594
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            1.60259211,
+            -4.07860327
+          ],
+          "along": 1.0106972604093774,
+          "offAxis": 0.08349739040885293
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            1.58491266,
+            -4.0682354
+          ],
+          "along": 1.0196105989161928,
+          "offAxis": 0.1023442144620827
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        2.38651848,
+        -3.60290718
+      ],
+      "distanceToEndpoint": 0.9034920027742706
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        35,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 8437,
+      "end": 8441,
+      "target": [
+        251,
+        2
+      ],
+      "endpoint": [
+        -3.19,
+        -4.32
+      ],
+      "startObservation": null,
+      "samples": [],
+      "duration": 0.11
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        35,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 8449,
+      "end": 8453,
+      "target": [
+        59,
+        2
+      ],
+      "endpoint": [
+        0.08,
+        -6.03
+      ],
+      "startObservation": 8449,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            0.554400444,
+            -5.827798
+          ],
+          "along": 0.5963255841197883,
+          "offAxis": 0.005171533345154562
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            0.250655353,
+            -5.99903059
+          ],
+          "along": 0.8679081741770854,
+          "offAxis": 0.040117954524947264
+        },
+        {
+          "age": 3,
+          "elapsed": 0.101,
+          "durationFraction": 0.9181818181818182,
+          "position": [
+            0.200667083,
+            -6.0681777
+          ],
+          "along": 0.9254729103322119,
+          "offAxis": 0.08339260106610519
+        },
+        {
+          "age": 4,
+          "elapsed": 0.135,
+          "durationFraction": 1,
+          "position": [
+            0.197243631,
+            -6.06970549
+          ],
+          "along": 0.9284075347458852,
+          "offAxis": 0.08341813751714645
+        },
+        {
+          "age": 5,
+          "elapsed": 0.169,
+          "durationFraction": 1,
+          "position": [
+            0.197243631,
+            -6.06970549
+          ],
+          "along": 0.9284075347458852,
+          "offAxis": 0.08341813751714645
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        1.25006449,
+        -5.517362
+      ],
+      "distanceToEndpoint": 1.2774383076309241
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        616,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 10205,
+      "end": 10209,
+      "target": [
+        641,
+        2
+      ],
+      "endpoint": [
+        -25.5,
+        2.67
+      ],
+      "startObservation": null,
+      "samples": [],
+      "duration": 0.11
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        616,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 10218,
+      "end": 10222,
+      "target": [
+        641,
+        2
+      ],
+      "endpoint": [
+        -25.99,
+        2.55
+      ],
+      "startObservation": 10210,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            -25.08,
+            2.27
+          ],
+          "along": 0.060975609756095964,
+          "offAxis": 0.1777947569805027
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            -25.12,
+            2.18
+          ],
+          "along": 0.09090909090909205,
+          "offAxis": 0.27166155414412246
+        },
+        {
+          "age": 3,
+          "elapsed": 0.101,
+          "durationFraction": 0.9181818181818182,
+          "position": [
+            -25.13,
+            2.15
+          ],
+          "along": 0.09756097560975524,
+          "offAxis": 0.3025823814450795
+        },
+        {
+          "age": 4,
+          "elapsed": 0.135,
+          "durationFraction": 1,
+          "position": [
+            -25.13,
+            2.15
+          ],
+          "along": 0.09756097560975524,
+          "offAxis": 0.3025823814450795
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        -25.0,
+        2.44
+      ],
+      "distanceToEndpoint": 0.9960923651951142
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        616,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 10233,
+      "end": 10237,
+      "target": [
+        641,
+        2
+      ],
+      "endpoint": [
+        -26.13,
+        2.27
+      ],
+      "startObservation": 10224,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            -25.21,
+            1.98
+          ],
+          "along": 0.05875394321766743,
+          "offAxis": 0.17832068019225134
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            -25.25,
+            1.89
+          ],
+          "along": 0.0875394321766571,
+          "offAxis": 0.27244540448081156
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            -25.27,
+            1.87
+          ],
+          "along": 0.10488958990536333,
+          "offAxis": 0.2946858456629184
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            -25.27,
+            1.87
+          ],
+          "along": 0.10488958990536333,
+          "offAxis": 0.2946858456629184
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        -25.13,
+        2.15
+      ],
+      "distanceToEndpoint": 1.0071742649611337
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        616,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 11386,
+      "end": 11390,
+      "target": [
+        624,
+        2
+      ],
+      "endpoint": [
+        -2.24,
+        -5.86
+      ],
+      "startObservation": 11386,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            -2.249183,
+            -5.486873
+          ],
+          "along": 0.601567364505883,
+          "offAxis": 0.0006573824968203752
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            -2.243,
+            -5.77203751
+          ],
+          "along": 0.9060514906181355,
+          "offAxis": 0.0009899180301561228
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            -2.241001,
+            -5.8642416
+          ],
+          "along": 1.0045023127420258,
+          "offAxis": 0.0010976283308704246
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            -2.24094224,
+            -5.866946
+          ],
+          "along": 1.0073899361814782,
+          "offAxis": 0.0011006594121616801
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            -2.241793,
+            -5.86694765
+          ],
+          "along": 1.007370951706512,
+          "offAxis": 0.001951235115395091
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        -2.26139832,
+        -4.92347527
+      ],
+      "distanceToEndpoint": 0.9367691593986194
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        616,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 11402,
+      "end": 11406,
+      "target": [
+        624,
+        2
+      ],
+      "endpoint": [
+        -3.48,
+        -6.14
+      ],
+      "startObservation": 11402,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            -3.233477,
+            -5.86210775
+          ],
+          "along": 0.6008696871175138,
+          "offAxis": 0.0023175860060978127
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            -3.422823,
+            -6.07113457
+          ],
+          "along": 0.9039010375886608,
+          "offAxis": 0.003486528855901104
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            -3.48381376,
+            -6.138465
+          ],
+          "along": 1.001511479468515,
+          "offAxis": 0.0038629085303616742
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            -3.48552918,
+            -6.14035845
+          ],
+          "along": 1.0042566380265783,
+          "offAxis": 0.003873680945058082
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            -3.48552918,
+            -6.14035845
+          ],
+          "along": 1.0042566380265783,
+          "offAxis": 0.003873680945058082
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        -2.85803,
+        -5.447636
+      ],
+      "distanceToEndpoint": 0.930706500136321
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        616,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 11955,
+      "end": 11959,
+      "target": [
+        624,
+        2
+      ],
+      "endpoint": [
+        6.56,
+        -0.19
+      ],
+      "startObservation": 11955,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            6.1248765,
+            -0.296128452
+          ],
+          "along": 0.6004330211509662,
+          "offAxis": 0.002854712691333643
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            6.458238,
+            -0.218559876
+          ],
+          "along": 0.9057836739516463,
+          "offAxis": 0.0043063932362925935
+        },
+        {
+          "age": 3,
+          "elapsed": 0.101,
+          "durationFraction": 0.9181818181818182,
+          "position": [
+            6.56594372,
+            -0.193498284
+          ],
+          "along": 1.0044393674610033,
+          "offAxis": 0.004775444011053151
+        },
+        {
+          "age": 4,
+          "elapsed": 0.135,
+          "durationFraction": 1,
+          "position": [
+            6.56924772,
+            -0.192729563
+          ],
+          "along": 1.0074657322168228,
+          "offAxis": 0.004789903624196114
+        },
+        {
+          "age": 5,
+          "elapsed": 0.169,
+          "durationFraction": 1,
+          "position": [
+            6.570317,
+            -0.19379884
+          ],
+          "along": 1.008173807683735,
+          "offAxis": 0.006077069184804083
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        5.46936369,
+        -0.448656976
+      ],
+      "distanceToEndpoint": 1.1208884832684651
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        616,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 11970,
+      "end": 11974,
+      "target": [
+        624,
+        2
+      ],
+      "endpoint": [
+        8.12,
+        -0.75
+      ],
+      "startObservation": 11970,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            7.731792,
+            -0.723339558
+          ],
+          "along": 0.5985775099437592,
+          "offAxis": 0.0014376895972335844
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            8.025885,
+            -0.7453612
+          ],
+          "along": 0.9028172537763604,
+          "offAxis": 0.002168393696910761
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            8.121206,
+            -0.752498865
+          ],
+          "along": 1.0014270049219027,
+          "offAxis": 0.002405270429610639
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            8.124034,
+            -0.7527106
+          ],
+          "along": 1.004352574189897,
+          "offAxis": 0.002412271712686184
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            8.124034,
+            -0.7527106
+          ],
+          "along": 1.004352574189897,
+          "offAxis": 0.002412271712686184
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        7.15317774,
+        -0.680012941
+      ],
+      "distanceToEndpoint": 0.969352088180025
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        616,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 12003,
+      "end": 12007,
+      "target": [
+        624,
+        2
+      ],
+      "endpoint": [
+        11.16,
+        -2.35
+      ],
+      "startObservation": 12003,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            10.8985758,
+            -2.36654615
+          ],
+          "along": 0.6147041296878587,
+          "offAxis": 0.0021809540620661098
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            11.10674,
+            -2.35256982
+          ],
+          "along": 0.9215878269752684,
+          "offAxis": 0.0012434074639967863
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            11.1744452,
+            -2.348024
+          ],
+          "along": 1.0214014491681453,
+          "offAxis": 0.0009385037797571157
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            11.1764917,
+            -2.34788656
+          ],
+          "along": 1.0244184822505378,
+          "offAxis": 0.0009293226618542662
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            11.1764917,
+            -2.34788656
+          ],
+          "along": 1.0244184822505378,
+          "offAxis": 0.0009293226618542662
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        10.4819021,
+        -2.39859
+      ],
+      "distanceToEndpoint": 0.6798365613030909
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        616,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 12418,
+      "end": 12422,
+      "target": [
+        624,
+        2
+      ],
+      "endpoint": [
+        16.35,
+        4.51
+      ],
+      "startObservation": 12418,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            16.236269,
+            4.27921629
+          ],
+          "along": 0.5995971586195147,
+          "offAxis": 0.000650259689149138
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            16.3221645,
+            4.4553833
+          ],
+          "along": 0.9046118668003671,
+          "offAxis": 0.0009803319454132597
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            16.3500881,
+            4.51265335
+          ],
+          "along": 1.0037688668369027,
+          "offAxis": 0.0010877494780625783
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            16.35092,
+            4.51436
+          ],
+          "along": 1.0067235961326249,
+          "offAxis": 0.0010911521540897993
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            16.35092,
+            4.51436
+          ],
+          "along": 1.0067235961326249,
+          "offAxis": 0.0010911521540897993
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        16.0674171,
+        3.932907
+      ],
+      "distanceToEndpoint": 0.6425647251611392
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        616,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 13258,
+      "end": 13262,
+      "target": [
+        623,
+        2
+      ],
+      "endpoint": [
+        -4.6,
+        9.66
+      ],
+      "startObservation": 13258,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            -5.007382,
+            9.716914
+          ],
+          "along": 0.5919720002254126,
+          "offAxis": 0.003433981459119872
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            -4.70709133,
+            9.679271
+          ],
+          "along": 0.8921827048792075,
+          "offAxis": 0.005175714422102795
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            -4.6101,
+            9.667112
+          ],
+          "along": 0.989148288241485,
+          "offAxis": 0.005737653248285818
+        },
+        {
+          "age": 4,
+          "elapsed": 0.135,
+          "durationFraction": 1,
+          "position": [
+            -4.62166929,
+            9.656738
+          ],
+          "along": 0.979107973551634,
+          "offAxis": 0.006053240627166117
+        },
+        {
+          "age": 5,
+          "elapsed": 0.169,
+          "durationFraction": 1,
+          "position": [
+            -4.651184,
+            9.636188
+          ],
+          "along": 0.952730506013177,
+          "offAxis": 0.030268182464423546
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        -5.59951162,
+        9.791141
+      ],
+      "distanceToEndpoint": 1.0080780924095245
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        616,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 13275,
+      "end": 13279,
+      "target": [
+        623,
+        2
+      ],
+      "endpoint": [
+        -2.83,
+        8.9
+      ],
+      "startObservation": 13275,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            -3.320713,
+            9.055381
+          ],
+          "along": 0.5918715287602107,
+          "offAxis": 0.0022909405368923604
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            -2.95815229,
+            8.943571
+          ],
+          "along": 0.8927089088967327,
+          "offAxis": 0.0034551141760730815
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            -2.70722413,
+            8.680506
+          ],
+          "along": 1.144737476794124,
+          "offAxis": 0.17300592709287985
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            -2.5261178,
+            8.375543
+          ],
+          "along": 1.3537998570324916,
+          "offAxis": 0.4102470118499442
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            -2.31253052,
+            8.009595
+          ],
+          "along": 1.601841575068041,
+          "offAxis": 0.6960422707677116
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        -4.03402,
+        9.275357
+      ],
+      "distanceToEndpoint": 1.2611728818242958
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        616,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 13790,
+      "end": 13794,
+      "target": [
+        624,
+        2
+      ],
+      "endpoint": [
+        6.76,
+        0.25
+      ],
+      "startObservation": 13790,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            6.634207,
+            -0.0641050041
+          ],
+          "along": 0.5946419015091922,
+          "offAxis": 5.362830185907136e-05
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            6.728169,
+            0.170336545
+          ],
+          "along": 0.8972252766264065,
+          "offAxis": 8.106584374994056e-05
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            6.75923824,
+            0.247856438
+          ],
+          "along": 0.9972767795443639,
+          "offAxis": 9.012469167146238e-05
+        },
+        {
+          "age": 4,
+          "elapsed": 0.135,
+          "durationFraction": 1,
+          "position": [
+            6.7602,
+            0.2502566
+          ],
+          "along": 1.0003744725479815,
+          "offAxis": 9.021744696671095e-05
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            6.78889561,
+            0.221560985
+          ],
+          "along": 0.9812486609076886,
+          "offAxis": 0.03739985767974766
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        6.44955158,
+        -0.52483356
+      ],
+      "distanceToEndpoint": 0.8347126854090395
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        616,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 13806,
+      "end": 13810,
+      "target": [
+        624,
+        2
+      ],
+      "endpoint": [
+        8.43,
+        0.85
+      ],
+      "startObservation": 13806,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            8.23512,
+            0.55495
+          ],
+          "along": 0.6001236517434478,
+          "offAxis": 0.0015757276486909897
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            8.38644,
+            0.780392051
+          ],
+          "along": 0.9071774163170075,
+          "offAxis": 0.002381683948399682
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            8.434868,
+            0.852541745
+          ],
+          "along": 1.0054458851548875,
+          "offAxis": 0.002639678273767854
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            8.436259,
+            0.854614437
+          ],
+          "along": 1.0082687684317801,
+          "offAxis": 0.002646904155219815
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            8.445962,
+            0.844911754
+          ],
+          "along": 1.00522835431343,
+          "offAxis": 0.016102835346178054
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        7.939371,
+        0.114333294
+      ],
+      "distanceToEndpoint": 0.8842637151652722
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        656,
+        3
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 14668,
+      "end": 14672,
+      "target": [
+        680,
+        3
+      ],
+      "endpoint": [
+        -22.93,
+        4.06
+      ],
+      "startObservation": null,
+      "samples": [],
+      "duration": 0.11
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        656,
+        3
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 14682,
+      "end": 14685,
+      "target": [
+        680,
+        3
+      ],
+      "endpoint": [
+        -23.81,
+        3.58
+      ],
+      "startObservation": 14672,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            -23.45,
+            3.77
+          ],
+          "along": 0.5939490445859874,
+          "offAxis": 0.005586608191273189
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            -23.72,
+            3.62
+          ],
+          "along": 0.9020700636942677,
+          "offAxis": 0.007980868844676126
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            -23.72,
+            3.62
+          ],
+          "along": 0.9020700636942677,
+          "offAxis": 0.007980868844676126
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            -22.98,
+            2.94
+          ],
+          "along": 0.5788216560509566,
+          "offAxis": 0.9593004351300811
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        -22.93,
+        4.06
+      ],
+      "distanceToEndpoint": 1.0023971268913323
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        656,
+        3
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 16005,
+      "end": 16009,
+      "target": [
+        823,
+        3
+      ],
+      "endpoint": [
+        -1.28,
+        0.75
+      ],
+      "startObservation": null,
+      "samples": [],
+      "duration": 0.11
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        656,
+        3
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 16019,
+      "end": 16023,
+      "target": [
+        823,
+        3
+      ],
+      "endpoint": [
+        -1.73,
+        1.65
+      ],
+      "startObservation": null,
+      "samples": [],
+      "duration": 0.11
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        656,
+        3
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 16651,
+      "end": 16655,
+      "target": [
+        669,
+        3
+      ],
+      "endpoint": [
+        6.03,
+        -5.06
+      ],
+      "startObservation": 16651,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            6.21331358,
+            -5.30369473
+          ],
+          "along": 0.5878443096716803,
+          "offAxis": 0.003061096319641193
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            6.083354,
+            -5.12464333
+          ],
+          "along": 0.8868802856378889,
+          "offAxis": 0.004618364509293891
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            6.04110575,
+            -5.06643534
+          ],
+          "along": 0.9840938280780013,
+          "offAxis": 0.00512496735369435
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            6.039847,
+            -5.064701
+          ],
+          "along": 0.9869903120730525,
+          "offAxis": 0.0051401105956153555
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            6.039847,
+            -5.08603334
+          ],
+          "along": 0.9637751206009798,
+          "offAxis": 0.007511796246261957
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        6.468788,
+        -5.6556735
+      ],
+      "distanceToEndpoint": 0.7398390551641958
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        656,
+        3
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 16665,
+      "end": 16669,
+      "target": [
+        669,
+        3
+      ],
+      "endpoint": [
+        6.69,
+        -5.14
+      ],
+      "startObservation": 16665,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            6.63519573,
+            -5.4624114
+          ],
+          "along": 0.5899844380671664,
+          "offAxis": 0.002582320148834369
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            6.67844057,
+            -5.22711134
+          ],
+          "along": 0.8899332555577324,
+          "offAxis": 0.0038953474415393025
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            6.692353,
+            -5.151415
+          ],
+          "along": 0.9864272978664242,
+          "offAxis": 0.004318250055873965
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            6.69276476,
+            -5.14917231
+          ],
+          "along": 0.9892860763616202,
+          "offAxis": 0.004330356335288707
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            6.69734573,
+            -5.15375328
+          ],
+          "along": 0.9846387521866645,
+          "offAxis": 0.009643652330081399
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        6.55013561,
+        -5.925235
+      ],
+      "distanceToEndpoint": 0.7975939147304676
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        656,
+        3
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 16680,
+      "end": 16684,
+      "target": [
+        669,
+        3
+      ],
+      "endpoint": [
+        7.55,
+        -5.16
+      ],
+      "startObservation": 16680,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.033,
+          "durationFraction": 0.3,
+          "position": [
+            7.52756166,
+            -5.480889
+          ],
+          "along": 0.5880163021402259,
+          "offAxis": 0.005923824069466739
+        },
+        {
+          "age": 2,
+          "elapsed": 0.067,
+          "durationFraction": 0.6090909090909091,
+          "position": [
+            7.47695065,
+            -5.39646149
+          ],
+          "along": 0.6900323708479038,
+          "offAxis": 0.051929593255192946
+        },
+        {
+          "age": 3,
+          "elapsed": 0.101,
+          "durationFraction": 0.9181818181818182,
+          "position": [
+            7.45268774,
+            -5.38440657
+          ],
+          "along": 0.702675723767574,
+          "offAxis": 0.07716033967444177
+        },
+        {
+          "age": 4,
+          "elapsed": 0.135,
+          "durationFraction": 1,
+          "position": [
+            7.4518404,
+            -5.38398552
+          ],
+          "along": 0.7031173383520963,
+          "offAxis": 0.07804148433777879
+        },
+        {
+          "age": 5,
+          "elapsed": 0.169,
+          "durationFraction": 1,
+          "position": [
+            7.460263,
+            -5.392408
+          ],
+          "along": 0.6933210157616863,
+          "offAxis": 0.06890950473409156
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        7.481213,
+        -5.93762064
+      ],
+      "distanceToEndpoint": 0.7806571021408879
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        656,
+        3
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 17136,
+      "end": 17140,
+      "target": [
+        669,
+        3
+      ],
+      "endpoint": [
+        0.39,
+        -1.85
+      ],
+      "startObservation": 17136,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            0.855962455,
+            -1.94615746
+          ],
+          "along": 0.5905070726862776,
+          "offAxis": 0.0013245205841478148
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            0.511525154,
+            -1.87676966
+          ],
+          "along": 0.8929121230279865,
+          "offAxis": 0.002002835070817934
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            0.399678,
+            -1.85423779
+          ],
+          "along": 0.9911103790551125,
+          "offAxis": 0.0022231328652880743
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            0.396303177,
+            -1.853558
+          ],
+          "along": 0.9940733536430683,
+          "offAxis": 0.0022298544647766
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            0.383455157,
+            -1.866406
+          ],
+          "along": 1.0027046461142322,
+          "offAxis": 0.017381506770792338
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        1.528546,
+        -2.08165121
+      ],
+      "distanceToEndpoint": 1.1618731760439536
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        656,
+        3
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 17498,
+      "end": 17502,
+      "target": [
+        317,
+        4
+      ],
+      "endpoint": [
+        -0.79,
+        0.6
+      ],
+      "startObservation": null,
+      "samples": [],
+      "duration": 0.11
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        656,
+        3
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 17514,
+      "end": 17518,
+      "target": [
+        317,
+        4
+      ],
+      "endpoint": [
+        -1.58,
+        1.22
+      ],
+      "startObservation": null,
+      "samples": [],
+      "duration": 0.11
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        38,
+        1
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 3100,
+      "end": 3104,
+      "target": [
+        20,
+        1
+      ],
+      "endpoint": [
+        4.12,
+        5.29
+      ],
+      "startObservation": 3100,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            3.81560159,
+            4.90484762
+          ],
+          "along": 0.596393821285524,
+          "offAxis": 0.0006303753329444874
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            4.04530525,
+            5.19677925
+          ],
+          "along": 0.901793957179017,
+          "offAxis": 0.0009531360724292054
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            4.120031,
+            5.291748
+          ],
+          "along": 1.0011444135974321,
+          "offAxis": 0.0010577558114133105
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            4.12229061,
+            5.29462
+          ],
+          "along": 1.0041488158167453,
+          "offAxis": 0.0010610852024499316
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            4.12229061,
+            5.29462
+          ],
+          "along": 1.0041488158167453,
+          "offAxis": 0.0010610852024499316
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        3.36703,
+        4.33475542
+      ],
+      "distanceToEndpoint": 1.2163289146112481
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        38,
+        1
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 3536,
+      "end": 3540,
+      "target": [
+        20,
+        1
+      ],
+      "endpoint": [
+        1.04,
+        5.37
+      ],
+      "startObservation": 3536,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.033,
+          "durationFraction": 0.3,
+          "position": [
+            0.713188469,
+            5.272983
+          ],
+          "along": 0.6020057592221558,
+          "offAxis": 0.002817174508170864
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            0.964590132,
+            5.35138464
+          ],
+          "along": 0.9094528009290788,
+          "offAxis": 0.004255889582806036
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            1.04549074,
+            5.376614
+          ],
+          "along": 1.0083886614684072,
+          "offAxis": 0.004718723717095776
+        },
+        {
+          "age": 4,
+          "elapsed": 0.135,
+          "durationFraction": 1,
+          "position": [
+            1.04784286,
+            5.37734747
+          ],
+          "along": 1.0112651236991104,
+          "offAxis": 0.004732129262400895
+        },
+        {
+          "age": 5,
+          "elapsed": 0.169,
+          "durationFraction": 1,
+          "position": [
+            1.04784286,
+            5.353303
+          ],
+          "along": 1.003054220787452,
+          "offAxis": 0.01826079288138057
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        0.220924035,
+        5.1194663
+      ],
+      "distanceToEndpoint": 0.8565352130977286
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        38,
+        1
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 3925,
+      "end": 3929,
+      "target": [
+        20,
+        1
+      ],
+      "endpoint": [
+        -2.78,
+        -7.29
+      ],
+      "startObservation": 3925,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            -3.16849232,
+            -7.6552515
+          ],
+          "along": 0.5931258284562669,
+          "offAxis": 0.0004944642608146305
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            -2.88146353,
+            -7.384547
+          ],
+          "along": 0.8941785924265765,
+          "offAxis": 0.0007454520924801752
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            -2.78805923,
+            -7.29645538
+          ],
+          "along": 0.9921463014420202,
+          "offAxis": 0.0008267901342999233
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            -2.78514314,
+            -7.293705
+          ],
+          "along": 0.9952049411359916,
+          "offAxis": 0.0008294403858722507
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        -3.73398852,
+        -8.188586
+      ],
+      "distanceToEndpoint": 1.3105536599803125
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        38,
+        1
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 3941,
+      "end": 3945,
+      "target": [
+        20,
+        1
+      ],
+      "endpoint": [
+        -1.49,
+        -5.58
+      ],
+      "startObservation": 3941,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            -1.730751,
+            -5.925702
+          ],
+          "along": 0.5881331585308146,
+          "offAxis": 0.0015819630516906039
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            -1.55759609,
+            -5.673647
+          ],
+          "along": 0.8871074971543886,
+          "offAxis": 0.002386032062554545
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            -1.501385,
+            -5.59182262
+          ],
+          "along": 0.98416324323742,
+          "offAxis": 0.00264707864480814
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            -1.49965453,
+            -5.58930349
+          ],
+          "along": 0.9871512447235655,
+          "offAxis": 0.0026552000412149073
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            -1.51056921,
+            -5.578389
+          ],
+          "along": 0.9898653181060237,
+          "offAxis": 0.017839071372154073
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        -2.07137585,
+        -6.421537
+      ],
+      "distanceToEndpoint": 1.022830582908148
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        38,
+        1
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 4627,
+      "end": 4631,
+      "target": [
+        20,
+        1
+      ],
+      "endpoint": [
+        -1.67,
+        2.67
+      ],
+      "startObservation": 4627,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            -1.76219606,
+            2.22877073
+          ],
+          "along": 0.6009147657763221,
+          "offAxis": 0.0039654462338397254
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            -1.69664443,
+            2.56715631
+          ],
+          "along": 0.9060852319419048,
+          "offAxis": 0.005979344546551256
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            -1.67544651,
+            2.67658234
+          ],
+          "along": 1.0047702744028622,
+          "offAxis": 0.006630546588788015
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            -1.67483568,
+            2.67973566
+          ],
+          "along": 1.007614067386425,
+          "offAxis": 0.006649340207527322
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            -1.71076572,
+            2.71566558
+          ],
+          "along": 1.0325772780751175,
+          "offAxis": 0.048922329432551655
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        -1.89127469,
+        1.56245172
+      ],
+      "distanceToEndpoint": 1.1294360012703482
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        38,
+        1
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 5299,
+      "end": 5303,
+      "target": [
+        20,
+        1
+      ],
+      "endpoint": [
+        -1.0,
+        1.32
+      ],
+      "startObservation": 5299,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            -0.6714012,
+            0.9236276
+          ],
+          "along": 0.6011445887086809,
+          "offAxis": 0.0015005377721466504
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            -0.9248071,
+            1.2263
+          ],
+          "along": 0.9069463855181538,
+          "offAxis": 0.0022638169667079707
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            -1.00725281,
+            1.3247745
+          ],
+          "along": 1.0064390705620225,
+          "offAxis": 0.0025122047873735536
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            -1.00964117,
+            1.3276273
+          ],
+          "along": 1.0093213241658767,
+          "offAxis": 0.0025193337719595812
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            -1.02800262,
+            1.34598875
+          ],
+          "along": 1.0293554799659377,
+          "offAxis": 0.004860949078304473
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        -0.1732563,
+        0.328634828
+      ],
+      "distanceToEndpoint": 1.2908563242066406
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        38,
+        1
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 5332,
+      "end": 5336,
+      "target": [
+        26,
+        1
+      ],
+      "endpoint": [
+        -0.82,
+        3.78
+      ],
+      "startObservation": 5332,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.033,
+          "durationFraction": 0.3,
+          "position": [
+            -0.5129516,
+            3.355272
+          ],
+          "along": 0.5941496585700536,
+          "offAxis": 0.0007824507042927059
+        },
+        {
+          "age": 2,
+          "elapsed": 0.067,
+          "durationFraction": 0.6090909090909091,
+          "position": [
+            -0.744180262,
+            3.67343473
+          ],
+          "along": 0.8987255672757771,
+          "offAxis": 0.0011834931885145855
+        },
+        {
+          "age": 3,
+          "elapsed": 0.101,
+          "durationFraction": 0.9181818181818182,
+          "position": [
+            -0.8201129,
+            3.77791548
+          ],
+          "along": 0.9987445589795831,
+          "offAxis": 0.0013151686907446234
+        },
+        {
+          "age": 4,
+          "elapsed": 0.135,
+          "durationFraction": 1,
+          "position": [
+            -0.822477162,
+            3.78116846
+          ],
+          "along": 1.0018586777899825,
+          "offAxis": 0.0013193653337675974
+        },
+        {
+          "age": 5,
+          "elapsed": 0.169,
+          "durationFraction": 1,
+          "position": [
+            -0.822477162,
+            3.78116846
+          ],
+          "along": 1.0018586777899825,
+          "offAxis": 0.0013193653337675974
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        -0.0618835539,
+        2.734618
+      ],
+      "distanceToEndpoint": 1.29134196546511
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        38,
+        1
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 5793,
+      "end": 5797,
+      "target": [
+        20,
+        1
+      ],
+      "endpoint": [
+        1.18,
+        1.56
+      ],
+      "startObservation": 5793,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            0.9173857,
+            1.45434034
+          ],
+          "along": 0.5992131868234883,
+          "offAxis": 0.0035868162724727423
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            1.11531222,
+            1.53887916
+          ],
+          "along": 0.9039513331779739,
+          "offAxis": 0.0054109105494917
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            1.17999387,
+            1.56650615
+          ],
+          "along": 1.0035386350647957,
+          "offAxis": 0.00600703465924833
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            1.18207276,
+            1.56739414
+          ],
+          "along": 1.006739431307793,
+          "offAxis": 0.006026239736597642
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            1.18207276,
+            1.56739414
+          ],
+          "along": 1.006739431307793,
+          "offAxis": 0.006026239736597642
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        0.52819854,
+        1.28810978
+      ],
+      "distanceToEndpoint": 0.7062361042808417
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        212,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 8045,
+      "end": 8049,
+      "target": [
+        219,
+        2
+      ],
+      "endpoint": [
+        0.97,
+        0.85
+      ],
+      "startObservation": 8045,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            1.11511421,
+            0.433919
+          ],
+          "along": 0.5962994545657546,
+          "offAxis": 0.001404341047396698
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            1.006851,
+            0.7497572
+          ],
+          "along": 0.9021749652417286,
+          "offAxis": 0.002124782474328872
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            0.9719235,
+            0.8516518
+          ],
+          "along": 1.000855439875803,
+          "offAxis": 0.002357201990057917
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            0.9708726,
+            0.8547175
+          ],
+          "along": 1.0038244477187293,
+          "offAxis": 0.002364159552278328
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            0.9708726,
+            0.8547175
+          ],
+          "along": 1.0038244477187293,
+          "offAxis": 0.002364159552278328
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        1.32617176,
+        -0.181802511
+      ],
+      "distanceToEndpoint": 1.0915469501250978
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        212,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 8459,
+      "end": 8463,
+      "target": [
+        223,
+        2
+      ],
+      "endpoint": [
+        -1.19,
+        -0.29
+      ],
+      "startObservation": 8459,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            -1.08756721,
+            -0.7977477
+          ],
+          "along": 0.4745221490680724,
+          "offAxis": 0.08275256776046186
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            -0.9172781,
+            -0.729970157
+          ],
+          "along": 0.5373671355157802,
+          "offAxis": 0.2555315583716522
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            -0.921293557,
+            -0.634616137
+          ],
+          "along": 0.6354468929562433,
+          "offAxis": 0.25520065915075346
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            -0.9214167,
+            -0.631693065
+          ],
+          "along": 0.6384535242407089,
+          "offAxis": 0.2551904660944315
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            -0.9214167,
+            -0.631693065
+          ],
+          "along": 0.6384535242407089,
+          "offAxis": 0.2551904660944315
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        -1.15243053,
+        -1.26233923
+      ],
+      "distanceToEndpoint": 0.9730647682827047
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        212,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 8475,
+      "end": 8479,
+      "target": [
+        223,
+        2
+      ],
+      "endpoint": [
+        -1.59,
+        0.69
+      ],
+      "startObservation": 8475,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            -1.57100046,
+            0.2111283
+          ],
+          "along": 0.5988779323864766,
+          "offAxis": 0.00143377454109834
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            -1.587175,
+            0.5731368
+          ],
+          "along": 0.9021753602150272,
+          "offAxis": 0.002159871184551921
+        },
+        {
+          "age": 3,
+          "elapsed": 0.101,
+          "durationFraction": 0.9181818181818182,
+          "position": [
+            -1.59245,
+            0.6911979
+          ],
+          "along": 1.0010891380514277,
+          "offAxis": 0.0023967015674586085
+        },
+        {
+          "age": 4,
+          "elapsed": 0.135,
+          "durationFraction": 1,
+          "position": [
+            -1.59261584,
+            0.694909453
+          ],
+          "along": 1.0041987461933182,
+          "offAxis": 0.002404153797956299
+        },
+        {
+          "age": 5,
+          "elapsed": 0.169,
+          "durationFraction": 1,
+          "position": [
+            -1.61465085,
+            0.7169445
+          ],
+          "along": 1.0234112763291299,
+          "offAxis": 0.023479694903663955
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        -1.53906286,
+        -0.503677964
+      ],
+      "distanceToEndpoint": 1.1947642754830614
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        212,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 8866,
+      "end": 8870,
+      "target": [
+        219,
+        2
+      ],
+      "endpoint": [
+        0.63,
+        -1.12
+      ],
+      "startObservation": 8866,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            0.837705,
+            -1.32642531
+          ],
+          "along": 0.5865027835021226,
+          "offAxis": 0.0005307077443762923
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            0.6892935,
+            -1.1780138
+          ],
+          "along": 0.8828708610365658,
+          "offAxis": 0.0007988960238581597
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            0.6410036,
+            -1.12972391
+          ],
+          "along": 0.979302625865038,
+          "offAxis": 0.0008861493198111922
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            0.6395713,
+            -1.12829161
+          ],
+          "along": 0.9821628353715103,
+          "offAxis": 0.0008887375015348136
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            1.198466,
+            -1.79387414
+          ],
+          "along": -0.24030156058476299,
+          "offAxis": 0.0756572108340863
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        1.13140655,
+        -1.62012684
+      ],
+      "distanceToEndpoint": 0.7081916297664692
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        212,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 9366,
+      "end": 9370,
+      "target": [
+        219,
+        2
+      ],
+      "endpoint": [
+        4.05,
+        -8.72
+      ],
+      "startObservation": 9366,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            3.960552,
+            -8.23465
+          ],
+          "along": 0.5992889462987454,
+          "offAxis": 0.0026507887574514326
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            4.031632,
+            -8.601841
+          ],
+          "along": 0.9029626122249547,
+          "offAxis": 0.003993740791060998
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            4.051855,
+            -8.717903
+          ],
+          "along": 0.9986081555351485,
+          "offAxis": 0.0022135849013835153
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            4.04743958,
+            -8.715197
+          ],
+          "along": 0.9957808707322768,
+          "offAxis": 0.0016196152187880363
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            4.04743958,
+            -8.715197
+          ],
+          "along": 0.9957808707322768,
+          "offAxis": 0.0016196152187880363
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        3.82027769,
+        -7.510012
+      ],
+      "distanceToEndpoint": 1.23160192426601
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        212,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 9381,
+      "end": 9385,
+      "target": [
+        219,
+        2
+      ],
+      "endpoint": [
+        4.81,
+        -10.08
+      ],
+      "startObservation": 9381,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            4.68765736,
+            -9.679568
+          ],
+          "along": 0.5994600741775936,
+          "offAxis": 0.0034876999718379733
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            4.78467369,
+            -9.982002
+          ],
+          "along": 0.9033006394072552,
+          "offAxis": 0.005255463016009724
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            4.81608,
+            -10.0799065
+          ],
+          "along": 1.001660475977293,
+          "offAxis": 0.005827728712821631
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            4.81699228,
+            -10.08275
+          ],
+          "along": 1.0045172371809965,
+          "offAxis": 0.005844470916701425
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            4.81699228,
+            -10.08275
+          ],
+          "along": 1.0045172371809965,
+          "offAxis": 0.005844470916701425
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        4.49624968,
+        -9.082883
+      ],
+      "distanceToEndpoint": 1.0453141035062623
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        212,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 9397,
+      "end": 9401,
+      "target": [
+        219,
+        2
+      ],
+      "endpoint": [
+        6.0,
+        -11.06
+      ],
+      "startObservation": 9397,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            5.81108761,
+            -10.6677122
+          ],
+          "along": 0.598602668858391,
+          "offAxis": 5.128800067526081e-05
+        },
+        {
+          "age": 2,
+          "elapsed": 0.067,
+          "durationFraction": 0.6090909090909091,
+          "position": [
+            5.955063,
+            -10.9665337
+          ],
+          "along": 0.9043925434749738,
+          "offAxis": 7.814379414287513e-05
+        },
+        {
+          "age": 3,
+          "elapsed": 0.101,
+          "durationFraction": 0.9181818181818182,
+          "position": [
+            6.0024786,
+            -11.0649462
+          ],
+          "along": 1.0050997385032452,
+          "offAxis": 8.645365397612439e-05
+        },
+        {
+          "age": 4,
+          "elapsed": 0.135,
+          "durationFraction": 1,
+          "position": [
+            6.0040164,
+            -11.0681381
+          ],
+          "along": 1.0083660354750565,
+          "offAxis": 8.665807584573473e-05
+        },
+        {
+          "age": 5,
+          "elapsed": 0.169,
+          "durationFraction": 1,
+          "position": [
+            6.0040164,
+            -11.0681381
+          ],
+          "along": 1.0083660354750565,
+          "offAxis": 8.665807584573473e-05
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        5.529248,
+        -10.08275
+      ],
+      "distanceToEndpoint": 1.0847234707537214
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        212,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 9413,
+      "end": 9417,
+      "target": [
+        219,
+        2
+      ],
+      "endpoint": [
+        7.16,
+        -11.69
+      ],
+      "startObservation": 9413,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.035,
+          "durationFraction": 0.31818181818181823,
+          "position": [
+            6.9595294,
+            -11.39392
+          ],
+          "along": 0.5990322992314769,
+          "offAxis": 0.0011986442577472146
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            7.110074,
+            -11.6189642
+          ],
+          "along": 0.902655279480137,
+          "offAxis": 0.0018054258068225411
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            7.158808,
+            -11.6918163
+          ],
+          "along": 1.0009446609688972,
+          "offAxis": 0.002002541976727227
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            7.160224,
+            -11.6939325
+          ],
+          "along": 1.0037999981177228,
+          "offAxis": 0.0020079524267605036
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            7.160224,
+            -11.6939325
+          ],
+          "along": 1.0037999981177228,
+          "offAxis": 0.0020079524267605036
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        6.662514,
+        -10.9499187
+      ],
+      "distanceToEndpoint": 0.8917469656834781
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        794,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 11535,
+      "end": 11539,
+      "target": [
+        76,
+        3
+      ],
+      "endpoint": [
+        0.67,
+        -0.73
+      ],
+      "startObservation": null,
+      "samples": [],
+      "duration": 0.11
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        794,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 11549,
+      "end": 11553,
+      "target": [
+        76,
+        3
+      ],
+      "endpoint": [
+        1.35,
+        -1.46
+      ],
+      "startObservation": null,
+      "samples": [],
+      "duration": 0.11
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        794,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 11565,
+      "end": 11569,
+      "target": [
+        76,
+        3
+      ],
+      "endpoint": [
+        2.03,
+        -2.2
+      ],
+      "startObservation": null,
+      "samples": [],
+      "duration": 0.11
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        794,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 12850,
+      "end": 12854,
+      "target": [
+        806,
+        2
+      ],
+      "endpoint": [
+        6.72,
+        -6.92
+      ],
+      "startObservation": 12850,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            7.00225258,
+            -6.963422
+          ],
+          "along": 0.5910238544609617,
+          "offAxis": 0.00305611631072613
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            6.7915287,
+            -6.93489933
+          ],
+          "along": 0.8955676818303556,
+          "offAxis": 0.0046305972722899495
+        },
+        {
+          "age": 3,
+          "elapsed": 0.101,
+          "durationFraction": 0.9181818181818182,
+          "position": [
+            6.72229958,
+            -6.925529
+          ],
+          "along": 0.9956194255508143,
+          "offAxis": 0.005148082561196958
+        },
+        {
+          "age": 4,
+          "elapsed": 0.135,
+          "durationFraction": 1,
+          "position": [
+            6.72002745,
+            -6.92522144
+          ],
+          "along": 0.9989031719341592,
+          "offAxis": 0.005165045201961033
+        },
+        {
+          "age": 5,
+          "elapsed": 0.169,
+          "durationFraction": 1,
+          "position": [
+            6.72002745,
+            -6.92522144
+          ],
+          "along": 0.9989031719341592,
+          "offAxis": 0.005165045201961033
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        7.41120148,
+        -7.018775
+      ],
+      "distanceToEndpoint": 0.6982234503217366
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        794,
+        2
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 13105,
+      "end": 13109,
+      "target": [
+        806,
+        2
+      ],
+      "endpoint": [
+        5.32,
+        0.67
+      ],
+      "startObservation": 13105,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.033,
+          "durationFraction": 0.3,
+          "position": [
+            5.00060034,
+            1.02853751
+          ],
+          "along": 0.5933957900261816,
+          "offAxis": 0.005089787300870941
+        },
+        {
+          "age": 2,
+          "elapsed": 0.067,
+          "durationFraction": 0.6090909090909091,
+          "position": [
+            5.244733,
+            0.764153659
+          ],
+          "along": 0.8981305705651427,
+          "offAxis": 0.007703661034045851
+        },
+        {
+          "age": 3,
+          "elapsed": 0.101,
+          "durationFraction": 0.9181818181818182,
+          "position": [
+            5.32410526,
+            0.6781972
+          ],
+          "along": 0.997205845007298,
+          "offAxis": 0.008553384957054955
+        },
+        {
+          "age": 4,
+          "elapsed": 0.135,
+          "durationFraction": 1,
+          "position": [
+            5.32654953,
+            0.675550342
+          ],
+          "along": 1.000256761601437,
+          "offAxis": 0.008579668328832848
+        },
+        {
+          "age": 5,
+          "elapsed": 0.169,
+          "durationFraction": 1,
+          "position": [
+            5.32654953,
+            0.675550342
+          ],
+          "along": 1.000256761601437,
+          "offAxis": 0.008579668328832848
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        4.52521229,
+        1.54335988
+      ],
+      "distanceToEndpoint": 1.1808662007021198
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        558,
+        3
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 16294,
+      "end": 16298,
+      "target": [
+        716,
+        3
+      ],
+      "endpoint": [
+        -4.6,
+        -1.55
+      ],
+      "startObservation": 16294,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            -4.28770256,
+            -1.706125
+          ],
+          "along": 0.5928938231735206,
+          "offAxis": 0.00503879018128382
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            -4.522197,
+            -1.59594619
+          ],
+          "along": 0.8950072413321479,
+          "offAxis": 0.0076066011488325974
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            -4.59881163,
+            -1.559948
+          ],
+          "along": 0.993714662684587,
+          "offAxis": 0.008445306979744884
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            -4.601189,
+            -1.55883086
+          ],
+          "along": 0.9967776317279229,
+          "offAxis": 0.008471235208376556
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            -4.58912659,
+            -1.52969313
+          ],
+          "along": 0.9988600069375008,
+          "offAxis": 0.023014002689981525
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        -3.82751036,
+        -1.92235
+      ],
+      "distanceToEndpoint": 0.8575457809396122
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        558,
+        3
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 16709,
+      "end": 16713,
+      "target": [
+        102,
+        4
+      ],
+      "endpoint": [
+        -0.97,
+        -0.22
+      ],
+      "startObservation": null,
+      "samples": [],
+      "duration": 0.11
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        558,
+        3
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 16723,
+      "end": 16727,
+      "target": [
+        102,
+        4
+      ],
+      "endpoint": [
+        -1.95,
+        -0.43
+      ],
+      "startObservation": null,
+      "samples": [],
+      "duration": 0.11
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        558,
+        3
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 16738,
+      "end": 16742,
+      "target": [
+        716,
+        3
+      ],
+      "endpoint": [
+        -2.13,
+        -0.38
+      ],
+      "startObservation": 16738,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            -1.61254478,
+            -0.301102936
+          ],
+          "along": 0.5962252731006221,
+          "offAxis": 0.002930515380081815
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            -2.00131345,
+            -0.3641199
+          ],
+          "along": 0.9000357187818532,
+          "offAxis": 0.004423743013475868
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            -2.52989817,
+            -0.278705955
+          ],
+          "along": 1.2924841120087258,
+          "offAxis": 0.16253844970003892
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            -2.98693585,
+            -0.1560281
+          ],
+          "along": 1.6259268736731858,
+          "offAxis": 0.35512673600502714
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            -3.09406042,
+            -0.127022713
+          ],
+          "along": 1.7040519011308475,
+          "offAxis": 0.40051526971488344
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        -0.849589765,
+        -0.177432641
+      ],
+      "distanceToEndpoint": 1.2963347965803391
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        558,
+        3
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 17507,
+      "end": 17511,
+      "target": [
+        716,
+        3
+      ],
+      "endpoint": [
+        2.28,
+        3.28
+      ],
+      "startObservation": 17507,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.035,
+          "durationFraction": 0.31818181818181823,
+          "position": [
+            2.582398,
+            3.53777218
+          ],
+          "along": 0.5986964675126145,
+          "offAxis": 0.0018147831405374189
+        },
+        {
+          "age": 2,
+          "elapsed": 0.069,
+          "durationFraction": 0.6272727272727273,
+          "position": [
+            2.35806227,
+            3.34356785
+          ],
+          "along": 0.8983650976835781,
+          "offAxis": 0.0027233344128398816
+        },
+        {
+          "age": 3,
+          "elapsed": 0.103,
+          "durationFraction": 0.9363636363636363,
+          "position": [
+            2.28682327,
+            3.28189731
+          ],
+          "along": 0.993526410483979,
+          "offAxis": 0.003011793407112083
+        },
+        {
+          "age": 4,
+          "elapsed": 0.137,
+          "durationFraction": 1,
+          "position": [
+            2.28489757,
+            3.28023028
+          ],
+          "along": 0.9960987544553543,
+          "offAxis": 0.0030195759083419703
+        },
+        {
+          "age": 5,
+          "elapsed": 0.171,
+          "durationFraction": 1,
+          "position": [
+            2.28489757,
+            3.28023028
+          ],
+          "along": 0.9960987544553543,
+          "offAxis": 0.0030195759083419703
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        3.03059,
+        3.92576528
+      ],
+      "distanceToEndpoint": 0.9901505668096539
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        558,
+        3
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 17520,
+      "end": 17524,
+      "target": [
+        716,
+        3
+      ],
+      "endpoint": [
+        1.61,
+        3.22
+      ],
+      "startObservation": 17520,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            1.88263059,
+            3.42501378
+          ],
+          "along": 0.5934757914672739,
+          "offAxis": 0.0029143652177059777
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            1.68093479,
+            3.277839
+          ],
+          "along": 0.891043328504275,
+          "offAxis": 0.0043755654058020765
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            1.61504388,
+            3.22975922
+          ],
+          "along": 0.988254091120318,
+          "offAxis": 0.004852879076413416
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            1.61301017,
+            3.2282753
+          ],
+          "along": 0.9912544447127735,
+          "offAxis": 0.004867653874939033
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            1.61301017,
+            3.2282753
+          ],
+          "along": 0.9912544447127735,
+          "offAxis": 0.004867653874939033
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        2.28489757,
+        3.71854258
+      ],
+      "distanceToEndpoint": 0.8390658103301318
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        558,
+        3
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 17920,
+      "end": 17924,
+      "target": [
+        734,
+        3
+      ],
+      "endpoint": [
+        -0.43,
+        -2.76
+      ],
+      "startObservation": 17920,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            -0.141469359,
+            -2.338109
+          ],
+          "along": 0.6012112839104106,
+          "offAxis": 0.0009300690541094496
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            -0.3628617,
+            -2.65973663
+          ],
+          "along": 0.9058591923388299,
+          "offAxis": 0.0014013022457321166
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            -0.4349863,
+            -2.7645154
+          ],
+          "along": 1.0051064301389974,
+          "offAxis": 0.0015549394466713225
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            -0.437169969,
+            -2.7676878
+          ],
+          "along": 1.0081113262528827,
+          "offAxis": 0.001559544489153024
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            -0.442744583,
+            -2.77326226
+          ],
+          "along": 1.014158774289403,
+          "offAxis": 0.0030000511144729993
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        0.295440257,
+        -1.70338893
+      ],
+      "distanceToEndpoint": 1.2816748884653901
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        558,
+        3
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 17935,
+      "end": 17939,
+      "target": [
+        734,
+        3
+      ],
+      "endpoint": [
+        -1.36,
+        -3.71
+      ],
+      "startObservation": 17935,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            -1.03720152,
+            -3.36976051
+          ],
+          "along": 0.5999783684646629,
+          "offAxis": 0.001129037161694416
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            -1.28271687,
+            -3.63062954
+          ],
+          "along": 0.9055235307350146,
+          "offAxis": 0.0017039882350593602
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            -1.36220932,
+            -3.71509314
+          ],
+          "along": 1.0044522884214713,
+          "offAxis": 0.0018901223081378286
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            -1.36454821,
+            -3.71757841
+          ],
+          "along": 1.007363120146389,
+          "offAxis": 0.0018956777576347116
+        },
+        {
+          "age": 5,
+          "elapsed": 0.171,
+          "durationFraction": 1,
+          "position": [
+            -1.36454821,
+            -3.71757841
+          ],
+          "along": 1.007363120146389,
+          "offAxis": 0.0018956777576347116
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        -0.555099666,
+        -2.85750961
+      ],
+      "distanceToEndpoint": 1.172435248837079
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        558,
+        3
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 17943,
+      "end": 17947,
+      "target": [
+        716,
+        3
+      ],
+      "endpoint": [
+        5.19,
+        3.13
+      ],
+      "startObservation": 17943,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            5.00482035,
+            3.34527326
+          ],
+          "along": 0.5930927353062135,
+          "offAxis": 0.004920006811420654
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            5.147113,
+            3.18931317
+          ],
+          "along": 0.8956416496378677,
+          "offAxis": 0.0074296677818583
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            5.19345951,
+            3.138515
+          ],
+          "along": 0.994185647954261,
+          "offAxis": 0.008247094346174827
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            5.19483566,
+            3.13700652
+          ],
+          "along": 0.9971118378182424,
+          "offAxis": 0.008271267127415641
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            5.162964,
+            3.16887784
+          ],
+          "along": 0.9326213455426702,
+          "offAxis": 0.00567261826090177
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        4.725881,
+        3.65100479
+      ],
+      "distanceToEndpoint": 0.6977481188537482
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        653,
+        4
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 20476,
+      "end": 20480,
+      "target": [
+        651,
+        4
+      ],
+      "endpoint": [
+        -4.21,
+        3.44
+      ],
+      "startObservation": 20476,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            -4.65572739,
+            3.18266582
+          ],
+          "along": 0.5962693069171813,
+          "offAxis": 0.005227167983375297
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            -4.32327843,
+            3.38222647
+          ],
+          "along": 0.900438378990203,
+          "offAxis": 0.00789383109283594
+        },
+        {
+          "age": 3,
+          "elapsed": 0.101,
+          "durationFraction": 0.9181818181818182,
+          "position": [
+            -4.21525,
+            3.447073
+          ],
+          "along": 0.9992772577931758,
+          "offAxis": 0.008760195170203086
+        },
+        {
+          "age": 4,
+          "elapsed": 0.135,
+          "durationFraction": 1,
+          "position": [
+            -4.21177959,
+            3.44915628
+          ],
+          "along": 1.0024524885502981,
+          "offAxis": 0.008788102171929036
+        },
+        {
+          "age": 5,
+          "elapsed": 0.169,
+          "durationFraction": 1,
+          "position": [
+            -4.21177959,
+            3.44915628
+          ],
+          "along": 1.0024524885502981,
+          "offAxis": 0.008788102171929036
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        -5.30743456,
+        2.791463
+      ],
+      "distanceToEndpoint": 1.2747403083967312
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        653,
+        4
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 20493,
+      "end": 20497,
+      "target": [
+        651,
+        4
+      ],
+      "endpoint": [
+        -2.68,
+        5.58
+      ],
+      "startObservation": 20493,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            -2.997839,
+            5.197465
+          ],
+          "along": 0.5946089730474577,
+          "offAxis": 0.005067239567087416
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            -2.76652145,
+            5.485778
+          ],
+          "along": 0.8959114290314789,
+          "offAxis": 0.007635109876448405
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            -2.69116354,
+            5.57970333
+          ],
+          "along": 0.9940685632151819,
+          "offAxis": 0.008471422838203839
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            -2.68888187,
+            5.582547
+          ],
+          "along": 0.9970404291094253,
+          "offAxis": 0.008496630791358832
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            -2.68888187,
+            5.61254168
+          ],
+          "along": 1.0160044595057276,
+          "offAxis": 0.027429225540925226
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        -3.45433569,
+        4.62849045
+      ],
+      "distanceToEndpoint": 1.2267706324121794
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        653,
+        4
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 20763,
+      "end": 20767,
+      "target": [
+        853,
+        4
+      ],
+      "endpoint": [
+        -0.56,
+        0.82
+      ],
+      "startObservation": null,
+      "samples": [],
+      "duration": 0.11
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        653,
+        4
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 20777,
+      "end": 20781,
+      "target": [
+        853,
+        4
+      ],
+      "endpoint": [
+        -1.12,
+        1.65
+      ],
+      "startObservation": null,
+      "samples": [],
+      "duration": 0.11
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        653,
+        4
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 20810,
+      "end": 20814,
+      "target": [
+        651,
+        4
+      ],
+      "endpoint": [
+        -0.61,
+        5.19
+      ],
+      "startObservation": 20810,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            -0.558494568,
+            4.72589064
+          ],
+          "along": 0.596416515213866,
+          "offAxis": 0.0028645315807311763
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            -0.600800157,
+            5.07436752
+          ],
+          "along": 0.8998129417925204,
+          "offAxis": 0.004321699126083043
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            -0.6145404,
+            5.18754768
+          ],
+          "along": 0.9983516353027563,
+          "offAxis": 0.0047949761770316145
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            -0.614963055,
+            5.191029
+          ],
+          "along": 1.0013825987105966,
+          "offAxis": 0.004809551109460143
+        },
+        {
+          "age": 5,
+          "elapsed": 0.17,
+          "durationFraction": 1,
+          "position": [
+            -0.614963055,
+            5.191029
+          ],
+          "along": 1.0013825987105966,
+          "offAxis": 0.004809551109460143
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        -0.475330234,
+        4.040855
+      ],
+      "distanceToEndpoint": 1.1570091516057668
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        653,
+        4
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 21387,
+      "end": 21391,
+      "target": [
+        127,
+        5
+      ],
+      "endpoint": [
+        0.95,
+        -0.3
+      ],
+      "startObservation": null,
+      "samples": [],
+      "duration": 0.11
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        653,
+        4
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 21402,
+      "end": 21406,
+      "target": [
+        127,
+        5
+      ],
+      "endpoint": [
+        1.9,
+        -0.61
+      ],
+      "startObservation": null,
+      "samples": [],
+      "duration": 0.11
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        653,
+        4
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 21418,
+      "end": 21422,
+      "target": [
+        127,
+        5
+      ],
+      "endpoint": [
+        2.85,
+        -0.9
+      ],
+      "startObservation": null,
+      "samples": [],
+      "duration": 0.11
+    },
+    {
+      "ability": 1359088453,
+      "owner": [
+        653,
+        4
+      ],
+      "rites": [
+        1057094168,
+        1357081579,
+        622680583,
+        654421428,
+        763559277
+      ],
+      "recording": "261124-060238.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "impact": 22717,
+      "end": 22721,
+      "target": [
+        651,
+        4
+      ],
+      "endpoint": [
+        -3.83,
+        4.48
+      ],
+      "startObservation": 22717,
+      "samples": [
+        {
+          "age": 1,
+          "elapsed": 0.034,
+          "durationFraction": 0.30909090909090914,
+          "position": [
+            -3.54852223,
+            4.949008
+          ],
+          "along": 0.5585101226115462,
+          "offAxis": 0.11333215860955219
+        },
+        {
+          "age": 2,
+          "elapsed": 0.068,
+          "durationFraction": 0.6181818181818183,
+          "position": [
+            -3.88828826,
+            4.80438328
+          ],
+          "along": 0.8367952708953524,
+          "offAxis": 0.26361043039572685
+        },
+        {
+          "age": 3,
+          "elapsed": 0.102,
+          "durationFraction": 0.9272727272727272,
+          "position": [
+            -3.97028661,
+            4.718715
+          ],
+          "along": 0.9346226618061031,
+          "offAxis": 0.26530324289018814
+        },
+        {
+          "age": 4,
+          "elapsed": 0.136,
+          "durationFraction": 1,
+          "position": [
+            -3.97283149,
+            4.71605635
+          ],
+          "along": 0.9376587299681618,
+          "offAxis": 0.2653558684605669
+        }
+      ],
+      "duration": 0.11,
+      "origin": [
+        -3.004476,
+        5.367494
+      ],
+      "distanceToEndpoint": 1.2120789886026402
+    }
+  ],
+  "samplesByAge": {
+    "1": {
+      "n": 5,
+      "medianAlong": 0.5919720002254126,
+      "medianDurationFraction": 0.30909090909090914,
+      "previousLinearFraction": 0.25,
+      "privateCurvedFraction": 0.5878342655202159,
+      "medianErrorBefore": 0.34197200022541263,
+      "medianErrorAfter": 0.010862201992398623
+    },
+    "2": {
+      "n": 5,
+      "medianAlong": 0.8921827048792075,
+      "medianDurationFraction": 0.6181818181818183,
+      "previousLinearFraction": 0.5,
+      "privateCurvedFraction": 0.8918384951442803,
+      "medianErrorBefore": 0.3921827048792075,
+      "medianErrorAfter": 0.006526602539297821
+    },
+    "3": {
+      "n": 5,
+      "medianAlong": 0.989148288241485,
+      "medianDurationFraction": 0.9272727272727272,
+      "previousLinearFraction": 0.75,
+      "privateCurvedFraction": 0.9954921111945907,
+      "medianErrorBefore": 0.23914828824148504,
+      "medianErrorAfter": 0.011328867957170696
+    },
+    "4": {
+      "n": 5,
+      "medianAlong": 0.9871512447235655,
+      "medianDurationFraction": 1,
+      "previousLinearFraction": 1,
+      "privateCurvedFraction": 1.0,
+      "medianErrorBefore": 0.020892026448365963,
+      "medianErrorAfter": 0.020892026448365963
+    }
+  },
+  "selected": 5,
+  "selectedByAbility": {
+    "5": 1,
+    "1359088453": 4
+  }
+}

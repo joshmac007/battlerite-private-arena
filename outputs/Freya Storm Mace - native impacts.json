@@ -1,0 +1,98 @@
+{
+  "version": 410,
+  "run": "4-mixed-0718bf81",
+  "clients": 4,
+  "hostSha256": "77b768dcbc86d9672c147aac806ccfbdb5f38b695ff0d4053d7904de5729c55c",
+  "hits": [
+    {
+      "start": 918,
+      "impact": 919,
+      "target": [
+        210,
+        1
+      ],
+      "windup": 7,
+      "damage": 13.8,
+      "rites": [
+        1259138549
+      ],
+      "staticBefore": true,
+      "effects": [
+        {
+          "type": 1365266133,
+          "start": 919,
+          "end": 931,
+          "target": [
+            210,
+            1
+          ],
+          "owner": [
+            200,
+            1
+          ],
+          "ability": 578492749,
+          "duration": 0.4,
+          "endpoint": "{X:-5.94 Y:1.93}"
+        }
+      ],
+      "pins": []
+    },
+    {
+      "start": 1035,
+      "impact": 1036,
+      "target": [
+        214,
+        1
+      ],
+      "windup": 7,
+      "damage": 12.0,
+      "rites": [
+        1259138549
+      ],
+      "staticBefore": false,
+      "effects": [
+        {
+          "type": 1714635524,
+          "start": 1036,
+          "end": 1126,
+          "target": [
+            214,
+            1
+          ],
+          "owner": [
+            200,
+            1
+          ],
+          "ability": 578492749,
+          "duration": 3.0,
+          "endpoint": null
+        },
+        {
+          "type": 39,
+          "start": 1036,
+          "end": 1041,
+          "target": [
+            214,
+            1
+          ],
+          "owner": [
+            200,
+            1
+          ],
+          "ability": 578492749,
+          "duration": 0.15,
+          "endpoint": "{X:-0.16 Y:1.99}"
+        }
+      ],
+      "pins": []
+    }
+  ],
+  "owner": {
+    "client": "client-1",
+    "deadlines": [
+      0.0,
+      33.6,
+      37.5
+    ]
+  }
+}

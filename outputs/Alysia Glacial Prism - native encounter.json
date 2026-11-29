@@ -1,0 +1,56 @@
+{
+  "run": "4-mixed-848a73c7",
+  "hostSha256": "8836625910f3b69c84f883761f54df78e3445541aea7183a0905a488dbf7b12a",
+  "clients": [
+    {
+      "client": "client-1",
+      "decoded": 1119,
+      "replay": "261129-184717.clientreplay"
+    },
+    {
+      "client": "client-2",
+      "decoded": 1119,
+      "replay": "261129-184719.clientreplay"
+    },
+    {
+      "client": "client-3",
+      "decoded": 1119,
+      "replay": "261129-184720.clientreplay"
+    },
+    {
+      "client": "client-4",
+      "decoded": 1119,
+      "replay": "261129-184721.clientreplay"
+    }
+  ],
+  "encounter": {
+    "allyStart": 866,
+    "firstHit": 878,
+    "shieldAfterFirst": 16,
+    "breakTick": 898,
+    "healthLost": 1,
+    "chilled": [
+      210,
+      1
+    ],
+    "selfStart": 1130,
+    "selfEnd": 1172,
+    "firstSpeed": 5.62,
+    "lastSpeed": 3.75,
+    "speedSamples": 43
+  },
+  "deadlines": [
+    [
+      828,
+      28.1
+    ],
+    [
+      866,
+      36.9
+    ],
+    [
+      1130,
+      45.7
+    ]
+  ]
+}

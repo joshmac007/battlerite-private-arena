@@ -1,0 +1,3925 @@
+{
+  "scope": "Cases use archived v409 map and definitions, original aim endpoint and latest observed actor positions. Private players at dummy radii stand in for recorded dummies. Only the caster and confirmed victims are reconstructed. Both gate states are evaluated because the reference does not identify collision state. The multi-target fixture equips Mammoth Stomp. Other recorded rites and original inputs are listed or unknown. Samples are server states. Original dummy health can go below zero while a private champion stops at zero.",
+  "comparisons": [
+    {
+      "recording": "260506-133736.clientreplay",
+      "release": 549,
+      "case": "empty loadout, no recorded victim",
+      "referenceVersion": 409,
+      "fixture": {
+        "Map": "960a7618e93c75a409682d4b43d3ff3b",
+        "Closed": false,
+        "Mammoth": false,
+        "Endpoint": [
+          19.839999999999975,
+          -9.610000000000014
+        ],
+        "Positions": [
+          [
+            24.2443771,
+            -22.9100761
+          ]
+        ],
+        "Health": [
+          260
+        ]
+      },
+      "equippedInOriginal": [],
+      "actorsBySeat": [
+        [
+          38,
+          1
+        ]
+      ],
+      "datedStartObservations": [
+        {
+          "Health": {
+            "atTick": 285,
+            "value": 260.0
+          },
+          "Energy": {
+            "atTick": 549,
+            "value": "0"
+          },
+          "x": {
+            "atTick": 527,
+            "value": "24.2443771"
+          },
+          "y": {
+            "atTick": 527,
+            "value": "-22.9100761"
+          },
+          "IsCasting": {
+            "atTick": 527,
+            "value": "True"
+          },
+          "CastingAbilityType": {
+            "atTick": 527,
+            "value": "115"
+          }
+        }
+      ],
+      "originalEffects": [],
+      "privateEffects": [],
+      "samples": [
+        {
+          "actor": [
+            38,
+            1
+          ],
+          "fromRelease": 0,
+          "original": {
+            "Energy": "0"
+          },
+          "private": {
+            "x": 24.2443771,
+            "y": -22.9100761,
+            "hp": 260
+          },
+          "energyDelta": 0.0
+        },
+        {
+          "actor": [
+            38,
+            1
+          ],
+          "fromRelease": 1,
+          "original": {
+            "Energy": "0"
+          },
+          "private": {
+            "x": 24.0388451,
+            "y": -22.289423,
+            "hp": 260
+          },
+          "energyDelta": 0.0
+        },
+        {
+          "actor": [
+            38,
+            1
+          ],
+          "fromRelease": 18,
+          "original": {
+            "IsCasting": "True",
+            "CastingAbilityType": "5656",
+            "x": "23.58724",
+            "y": "-20.9254036"
+          },
+          "private": {
+            "x": 20.5360432,
+            "y": -11.7118711,
+            "hp": 260
+          },
+          "positionDistance": 9.705616056741915
+        },
+        {
+          "actor": [
+            38,
+            1
+          ],
+          "fromRelease": 19,
+          "original": {
+            "IsCasting": "True",
+            "CastingAbilityType": "5656",
+            "x": "23.58724",
+            "y": "-20.9254036"
+          },
+          "private": {
+            "x": 20.5360432,
+            "y": -11.7118711,
+            "hp": 260
+          },
+          "positionDistance": 9.705616056741915
+        }
+      ],
+      "releaseRelativeEffectOnsetsAndTargetsMatch": true,
+      "motionOnsetBySeat": {
+        "0": {
+          "originalFirstObservedMotion": 18,
+          "privateFirstMotion": 1
+        }
+      },
+      "firstOriginalCastFlag": 526,
+      "privateWindupTicks": 24,
+      "firstActionableOriginalTick": null,
+      "privateChargeLockClearsAfterRelease": 30,
+      "maxSampledPositionDifference": 9.705616056741915,
+      "abilityMatched": false
+    },
+    {
+      "recording": "260506-133736.clientreplay",
+      "release": 549,
+      "case": "empty loadout, no recorded victim",
+      "referenceVersion": 409,
+      "fixture": {
+        "Map": "960a7618e93c75a409682d4b43d3ff3b",
+        "Closed": true,
+        "Mammoth": false,
+        "Endpoint": [
+          19.839999999999975,
+          -9.610000000000014
+        ],
+        "Positions": [
+          [
+            24.2443771,
+            -22.9100761
+          ]
+        ],
+        "Health": [
+          260
+        ]
+      },
+      "equippedInOriginal": [],
+      "actorsBySeat": [
+        [
+          38,
+          1
+        ]
+      ],
+      "datedStartObservations": [
+        {
+          "Health": {
+            "atTick": 285,
+            "value": 260.0
+          },
+          "Energy": {
+            "atTick": 549,
+            "value": "0"
+          },
+          "x": {
+            "atTick": 527,
+            "value": "24.2443771"
+          },
+          "y": {
+            "atTick": 527,
+            "value": "-22.9100761"
+          },
+          "IsCasting": {
+            "atTick": 527,
+            "value": "True"
+          },
+          "CastingAbilityType": {
+            "atTick": 527,
+            "value": "115"
+          }
+        }
+      ],
+      "originalEffects": [],
+      "privateEffects": [],
+      "samples": [
+        {
+          "actor": [
+            38,
+            1
+          ],
+          "fromRelease": 0,
+          "original": {
+            "Energy": "0"
+          },
+          "private": {
+            "x": 24.2443771,
+            "y": -22.9100761,
+            "hp": 260
+          },
+          "energyDelta": 0.0
+        },
+        {
+          "actor": [
+            38,
+            1
+          ],
+          "fromRelease": 1,
+          "original": {
+            "Energy": "0"
+          },
+          "private": {
+            "x": 24.0388451,
+            "y": -22.289423,
+            "hp": 260
+          },
+          "energyDelta": 0.0
+        },
+        {
+          "actor": [
+            38,
+            1
+          ],
+          "fromRelease": 18,
+          "original": {
+            "IsCasting": "True",
+            "CastingAbilityType": "5656",
+            "x": "23.58724",
+            "y": "-20.9254036"
+          },
+          "private": {
+            "x": 23.2823486,
+            "y": -20.0050011,
+            "hp": 260
+          },
+          "positionDistance": 0.9695872976685533
+        },
+        {
+          "actor": [
+            38,
+            1
+          ],
+          "fromRelease": 19,
+          "original": {
+            "IsCasting": "True",
+            "CastingAbilityType": "5656",
+            "x": "23.58724",
+            "y": "-20.9254036"
+          },
+          "private": {
+            "x": 23.2823486,
+            "y": -20.0050011,
+            "hp": 260
+          },
+          "positionDistance": 0.9695872976685533
+        }
+      ],
+      "releaseRelativeEffectOnsetsAndTargetsMatch": true,
+      "motionOnsetBySeat": {
+        "0": {
+          "originalFirstObservedMotion": 18,
+          "privateFirstMotion": 1
+        }
+      },
+      "firstOriginalCastFlag": 526,
+      "privateWindupTicks": 24,
+      "firstActionableOriginalTick": null,
+      "privateChargeLockClearsAfterRelease": 19,
+      "maxSampledPositionDifference": 0.9695872976685533,
+      "abilityMatched": false
+    },
+    {
+      "recording": "251029-050819.clientreplay",
+      "release": 798,
+      "case": "empty loadout, one carried dummy",
+      "referenceVersion": 409,
+      "fixture": {
+        "Map": "0f4882342aed82c4aa7da471c1990591",
+        "Closed": false,
+        "Mammoth": false,
+        "Endpoint": [
+          -9.889999999999986,
+          -0.9499999999999886
+        ],
+        "Positions": [
+          [
+            -23.0512333,
+            3.83620119
+          ],
+          [
+            -18.86,
+            2.03
+          ]
+        ],
+        "Health": [
+          260,
+          38
+        ]
+      },
+      "equippedInOriginal": [],
+      "actorsBySeat": [
+        [
+          40,
+          1
+        ],
+        [
+          17,
+          1
+        ]
+      ],
+      "datedStartObservations": [
+        {
+          "Health": {
+            "atTick": 331,
+            "value": 260.0
+          },
+          "x": {
+            "atTick": 798,
+            "value": "-23.0512333"
+          },
+          "y": {
+            "atTick": 798,
+            "value": "3.83620119"
+          },
+          "Energy": {
+            "atTick": 798,
+            "value": "0"
+          },
+          "IsCasting": {
+            "atTick": 777,
+            "value": "True"
+          },
+          "CastingAbilityType": {
+            "atTick": 777,
+            "value": "115"
+          }
+        },
+        {
+          "Health": {
+            "atTick": 729,
+            "value": 38.0
+          },
+          "x": {
+            "atTick": 735,
+            "value": -18.86
+          },
+          "y": {
+            "atTick": 735,
+            "value": 2.03
+          }
+        }
+      ],
+      "originalEffects": [
+        {
+          "age": 4,
+          "object": 1902894321,
+          "seat": 1,
+          "lifetime": 9
+        }
+      ],
+      "privateEffects": [
+        {
+          "age": 4,
+          "object": 1902894321,
+          "seat": 1,
+          "declaredLifetime": 32
+        }
+      ],
+      "samples": [
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 0,
+          "original": {
+            "Energy": "0",
+            "x": "-23.0512333",
+            "y": "3.83620119"
+          },
+          "private": {
+            "x": -23.0512333,
+            "y": 3.83620119,
+            "hp": 260
+          },
+          "positionDistance": 0.0,
+          "energyDelta": 0.0
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 1,
+          "original": {
+            "Energy": "0",
+            "x": "-22.4359875",
+            "y": "3.61227846"
+          },
+          "private": {
+            "x": -22.4368,
+            "y": 3.61275721,
+            "hp": 260
+          },
+          "positionDistance": 0.0009430576930936263,
+          "energyDelta": 0.0
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 2,
+          "original": {
+            "Energy": "0",
+            "x": "-21.7846642",
+            "y": "3.375225"
+          },
+          "private": {
+            "x": -21.786,
+            "y": 3.37608719,
+            "hp": 260
+          },
+          "positionDistance": 0.0015898846612565603,
+          "energyDelta": 0.0
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 3,
+          "original": {
+            "x": "-21.1028118",
+            "y": "3.12706041"
+          },
+          "private": {
+            "x": -21.10409,
+            "y": 3.12810469,
+            "hp": 260
+          },
+          "positionDistance": 0.0016505501986897265
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 4,
+          "original": {
+            "x": "-20.395586",
+            "y": "2.869661"
+          },
+          "private": {
+            "x": -20.3967113,
+            "y": 2.87086058,
+            "hp": 260
+          },
+          "positionDistance": 0.0016447772695403083
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 5,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -19.6693172,
+            "y": 2.606337,
+            "hp": 260
+          },
+          "positionDistance": 0.0017911523741986552
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 6,
+          "original": {
+            "IsCasting": "False",
+            "CastingAbilityType": "0",
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -18.9284821,
+            "y": 2.336926,
+            "hp": 260
+          },
+          "positionDistance": 0.7867808188182503
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 7,
+          "original": {
+            "IsCasting": "False",
+            "CastingAbilityType": "0",
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -18.1774063,
+            "y": 2.06378984,
+            "hp": 260
+          },
+          "positionDistance": 1.585979017245241
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 8,
+          "original": {
+            "IsCasting": "False",
+            "CastingAbilityType": "0",
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -17.4226627,
+            "y": 1.789321,
+            "hp": 260
+          },
+          "positionDistance": 2.389079816623462
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 9,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -16.6682968,
+            "y": 1.51498866,
+            "hp": 260
+          },
+          "positionDistance": 3.1917790554814087
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 10,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -15.9208832,
+            "y": 1.24318528,
+            "hp": 260
+          },
+          "positionDistance": 3.987080333305577
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 11,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -15.1848431,
+            "y": 0.9755173,
+            "hp": 260
+          },
+          "positionDistance": 4.770279635757062
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 12,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -15.1848431,
+            "y": 0.9755173,
+            "hp": 260
+          },
+          "positionDistance": 4.770279635757062
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 13,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -15.1848431,
+            "y": 0.9755173,
+            "hp": 260
+          },
+          "positionDistance": 4.770279635757062
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 14,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -15.1848431,
+            "y": 0.9755173,
+            "hp": 260
+          },
+          "positionDistance": 4.770279635757062
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 15,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -15.1848431,
+            "y": 0.9755173,
+            "hp": 260
+          },
+          "positionDistance": 4.770279635757062
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 16,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -15.1848431,
+            "y": 0.9755173,
+            "hp": 260
+          },
+          "positionDistance": 4.770279635757062
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 17,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -15.1848431,
+            "y": 0.9755173,
+            "hp": 260
+          },
+          "positionDistance": 4.770279635757062
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 18,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -15.1848431,
+            "y": 0.9755173,
+            "hp": 260
+          },
+          "positionDistance": 4.770279635757062
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 19,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -15.1848431,
+            "y": 0.9755173,
+            "hp": 260
+          },
+          "positionDistance": 4.770279635757062
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 20,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -15.1848431,
+            "y": 0.9755173,
+            "hp": 260
+          },
+          "positionDistance": 4.770279635757062
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 21,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -15.1848431,
+            "y": 0.9755173,
+            "hp": 260
+          },
+          "positionDistance": 4.770279635757062
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 22,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -15.1848431,
+            "y": 0.9755173,
+            "hp": 260
+          },
+          "positionDistance": 4.770279635757062
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 23,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -15.1848431,
+            "y": 0.9755173,
+            "hp": 260
+          },
+          "positionDistance": 4.770279635757062
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 24,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -15.1848431,
+            "y": 0.9755173,
+            "hp": 260
+          },
+          "positionDistance": 4.770279635757062
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 25,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -15.1848431,
+            "y": 0.9755173,
+            "hp": 260
+          },
+          "positionDistance": 4.770279635757062
+        },
+        {
+          "actor": [
+            17,
+            1
+          ],
+          "fromRelease": 4,
+          "original": {
+            "Health": "3",
+            "x": "-18.98",
+            "y": "2.35"
+          },
+          "private": {
+            "x": -18.9870319,
+            "y": 2.35821772,
+            "hp": 3
+          },
+          "positionDistance": 0.010815661773946751,
+          "healthDelta": 0.0
+        },
+        {
+          "actor": [
+            17,
+            1
+          ],
+          "fromRelease": 5,
+          "original": {
+            "Health": "3",
+            "x": "-18.47",
+            "y": "1.97"
+          },
+          "private": {
+            "x": -18.2596378,
+            "y": 2.09369421,
+            "hp": 3
+          },
+          "positionDistance": 0.24403383531052333,
+          "healthDelta": 0.0
+        },
+        {
+          "actor": [
+            17,
+            1
+          ],
+          "fromRelease": 6,
+          "original": {
+            "Health": "3",
+            "x": "-18.47",
+            "y": "1.97"
+          },
+          "private": {
+            "x": -17.5188026,
+            "y": 1.82428312,
+            "hp": 3
+          },
+          "positionDistance": 0.9622940833672888,
+          "healthDelta": 0.0
+        },
+        {
+          "actor": [
+            17,
+            1
+          ],
+          "fromRelease": 13,
+          "original": {
+            "Health": "-25"
+          },
+          "private": {
+            "x": -14.0912018,
+            "y": 0.5778046,
+            "hp": 3
+          },
+          "healthDelta": 28.0
+        }
+      ],
+      "releaseRelativeEffectOnsetsAndTargetsMatch": true,
+      "motionOnsetBySeat": {
+        "0": {
+          "originalFirstObservedMotion": 1,
+          "privateFirstMotion": 1
+        },
+        "1": {
+          "originalFirstObservedMotion": 4,
+          "privateFirstMotion": 4
+        }
+      },
+      "firstOriginalCastFlag": 776,
+      "privateWindupTicks": 24,
+      "firstActionableOriginalTick": null,
+      "privateChargeLockClearsAfterRelease": 25,
+      "maxSampledPositionDifference": 4.770279635757062,
+      "abilityMatched": false
+    },
+    {
+      "recording": "251029-050819.clientreplay",
+      "release": 798,
+      "case": "empty loadout, one carried dummy",
+      "referenceVersion": 409,
+      "fixture": {
+        "Map": "0f4882342aed82c4aa7da471c1990591",
+        "Closed": true,
+        "Mammoth": false,
+        "Endpoint": [
+          -9.889999999999986,
+          -0.9499999999999886
+        ],
+        "Positions": [
+          [
+            -23.0512333,
+            3.83620119
+          ],
+          [
+            -18.86,
+            2.03
+          ]
+        ],
+        "Health": [
+          260,
+          38
+        ]
+      },
+      "equippedInOriginal": [],
+      "actorsBySeat": [
+        [
+          40,
+          1
+        ],
+        [
+          17,
+          1
+        ]
+      ],
+      "datedStartObservations": [
+        {
+          "Health": {
+            "atTick": 331,
+            "value": 260.0
+          },
+          "x": {
+            "atTick": 798,
+            "value": "-23.0512333"
+          },
+          "y": {
+            "atTick": 798,
+            "value": "3.83620119"
+          },
+          "Energy": {
+            "atTick": 798,
+            "value": "0"
+          },
+          "IsCasting": {
+            "atTick": 777,
+            "value": "True"
+          },
+          "CastingAbilityType": {
+            "atTick": 777,
+            "value": "115"
+          }
+        },
+        {
+          "Health": {
+            "atTick": 729,
+            "value": 38.0
+          },
+          "x": {
+            "atTick": 735,
+            "value": -18.86
+          },
+          "y": {
+            "atTick": 735,
+            "value": 2.03
+          }
+        }
+      ],
+      "originalEffects": [
+        {
+          "age": 4,
+          "object": 1902894321,
+          "seat": 1,
+          "lifetime": 9
+        }
+      ],
+      "privateEffects": [
+        {
+          "age": 4,
+          "object": 1902894321,
+          "seat": 1,
+          "declaredLifetime": 32
+        }
+      ],
+      "samples": [
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 0,
+          "original": {
+            "Energy": "0",
+            "x": "-23.0512333",
+            "y": "3.83620119"
+          },
+          "private": {
+            "x": -23.0512333,
+            "y": 3.83620119,
+            "hp": 260
+          },
+          "positionDistance": 0.0,
+          "energyDelta": 0.0
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 1,
+          "original": {
+            "Energy": "0",
+            "x": "-22.4359875",
+            "y": "3.61227846"
+          },
+          "private": {
+            "x": -22.4368,
+            "y": 3.61275721,
+            "hp": 260
+          },
+          "positionDistance": 0.0009430576930936263,
+          "energyDelta": 0.0
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 2,
+          "original": {
+            "Energy": "0",
+            "x": "-21.7846642",
+            "y": "3.375225"
+          },
+          "private": {
+            "x": -21.786,
+            "y": 3.37608719,
+            "hp": 260
+          },
+          "positionDistance": 0.0015898846612565603,
+          "energyDelta": 0.0
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 3,
+          "original": {
+            "x": "-21.1028118",
+            "y": "3.12706041"
+          },
+          "private": {
+            "x": -21.10409,
+            "y": 3.12810469,
+            "hp": 260
+          },
+          "positionDistance": 0.0016505501986897265
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 4,
+          "original": {
+            "x": "-20.395586",
+            "y": "2.869661"
+          },
+          "private": {
+            "x": -20.3967113,
+            "y": 2.87086058,
+            "hp": 260
+          },
+          "positionDistance": 0.0016447772695403083
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 5,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -19.6693172,
+            "y": 2.606337,
+            "hp": 260
+          },
+          "positionDistance": 0.0017911523741986552
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 6,
+          "original": {
+            "IsCasting": "False",
+            "CastingAbilityType": "0",
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -19.6693172,
+            "y": 2.606337,
+            "hp": 260
+          },
+          "positionDistance": 0.0017911523741986552
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 7,
+          "original": {
+            "IsCasting": "False",
+            "CastingAbilityType": "0",
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -19.6693172,
+            "y": 2.606337,
+            "hp": 260
+          },
+          "positionDistance": 0.0017911523741986552
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 8,
+          "original": {
+            "IsCasting": "False",
+            "CastingAbilityType": "0",
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -19.6693172,
+            "y": 2.606337,
+            "hp": 260
+          },
+          "positionDistance": 0.0017911523741986552
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 9,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -19.6693172,
+            "y": 2.606337,
+            "hp": 260
+          },
+          "positionDistance": 0.0017911523741986552
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 10,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -19.6693172,
+            "y": 2.606337,
+            "hp": 260
+          },
+          "positionDistance": 0.0017911523741986552
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 11,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -19.6693172,
+            "y": 2.606337,
+            "hp": 260
+          },
+          "positionDistance": 0.0017911523741986552
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 12,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -19.6693172,
+            "y": 2.606337,
+            "hp": 260
+          },
+          "positionDistance": 0.0017911523741986552
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 13,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -19.6693172,
+            "y": 2.606337,
+            "hp": 260
+          },
+          "positionDistance": 0.0017911523741986552
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 14,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -19.6693172,
+            "y": 2.606337,
+            "hp": 260
+          },
+          "positionDistance": 0.0017911523741986552
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 15,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -19.6693172,
+            "y": 2.606337,
+            "hp": 260
+          },
+          "positionDistance": 0.0017911523741986552
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 16,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -19.6693172,
+            "y": 2.606337,
+            "hp": 260
+          },
+          "positionDistance": 0.0017911523741986552
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 17,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -19.6693172,
+            "y": 2.606337,
+            "hp": 260
+          },
+          "positionDistance": 0.0017911523741986552
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 18,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -19.6693172,
+            "y": 2.606337,
+            "hp": 260
+          },
+          "positionDistance": 0.0017911523741986552
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 19,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -19.6693172,
+            "y": 2.606337,
+            "hp": 260
+          },
+          "positionDistance": 0.0017911523741986552
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 20,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -19.6693172,
+            "y": 2.606337,
+            "hp": 260
+          },
+          "positionDistance": 0.0017911523741986552
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 21,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -19.6693172,
+            "y": 2.606337,
+            "hp": 260
+          },
+          "positionDistance": 0.0017911523741986552
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 22,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -19.6693172,
+            "y": 2.606337,
+            "hp": 260
+          },
+          "positionDistance": 0.0017911523741986552
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 23,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -19.6693172,
+            "y": 2.606337,
+            "hp": 260
+          },
+          "positionDistance": 0.0017911523741986552
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 24,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -19.6693172,
+            "y": 2.606337,
+            "hp": 260
+          },
+          "positionDistance": 0.0017911523741986552
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 25,
+          "original": {
+            "x": "-19.668211",
+            "y": "2.60492826"
+          },
+          "private": {
+            "x": -19.6693172,
+            "y": 2.606337,
+            "hp": 260
+          },
+          "positionDistance": 0.0017911523741986552
+        },
+        {
+          "actor": [
+            17,
+            1
+          ],
+          "fromRelease": 4,
+          "original": {
+            "Health": "3",
+            "x": "-18.98",
+            "y": "2.35"
+          },
+          "private": {
+            "x": -18.9870319,
+            "y": 2.35821772,
+            "hp": 3
+          },
+          "positionDistance": 0.010815661773946751,
+          "healthDelta": 0.0
+        },
+        {
+          "actor": [
+            17,
+            1
+          ],
+          "fromRelease": 5,
+          "original": {
+            "Health": "3",
+            "x": "-18.47",
+            "y": "1.97"
+          },
+          "private": {
+            "x": -18.6149845,
+            "y": 2.2229197,
+            "hp": 3
+          },
+          "positionDistance": 0.29152852328432605,
+          "healthDelta": 0.0
+        },
+        {
+          "actor": [
+            17,
+            1
+          ],
+          "fromRelease": 6,
+          "original": {
+            "Health": "3",
+            "x": "-18.47",
+            "y": "1.97"
+          },
+          "private": {
+            "x": -18.6149845,
+            "y": 2.2229197,
+            "hp": 3
+          },
+          "positionDistance": 0.29152852328432605,
+          "healthDelta": 0.0
+        },
+        {
+          "actor": [
+            17,
+            1
+          ],
+          "fromRelease": 13,
+          "original": {
+            "Health": "-25"
+          },
+          "private": {
+            "x": -18.6149845,
+            "y": 2.2229197,
+            "hp": 0
+          },
+          "healthDelta": 25.0
+        }
+      ],
+      "releaseRelativeEffectOnsetsAndTargetsMatch": true,
+      "motionOnsetBySeat": {
+        "0": {
+          "originalFirstObservedMotion": 1,
+          "privateFirstMotion": 1
+        },
+        "1": {
+          "originalFirstObservedMotion": 4,
+          "privateFirstMotion": 4
+        }
+      },
+      "firstOriginalCastFlag": 776,
+      "privateWindupTicks": 24,
+      "firstActionableOriginalTick": null,
+      "privateChargeLockClearsAfterRelease": 19,
+      "maxSampledPositionDifference": 0.29152852328432605,
+      "abilityMatched": false
+    },
+    {
+      "recording": "250728-060024.clientreplay",
+      "release": 2066,
+      "case": "carried dummy and two nearby dummies",
+      "referenceVersion": 409,
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Closed": false,
+        "Mammoth": true,
+        "Endpoint": [
+          -30.920000000000016,
+          -6.269999999999982
+        ],
+        "Positions": [
+          [
+            -21.24827,
+            3.84304285
+          ],
+          [
+            -24.51,
+            -2.55
+          ],
+          [
+            -25.2,
+            0.0
+          ],
+          [
+            -24.51,
+            2.55
+          ]
+        ],
+        "Health": [
+          260,
+          30,
+          60,
+          60
+        ]
+      },
+      "equippedInOriginal": [
+        1988118460,
+        864889084,
+        1864097346,
+        1945460476,
+        1649637372
+      ],
+      "actorsBySeat": [
+        [
+          40,
+          1
+        ],
+        [
+          537,
+          1
+        ],
+        [
+          549,
+          1
+        ],
+        [
+          559,
+          1
+        ]
+      ],
+      "datedStartObservations": [
+        {
+          "Health": {
+            "atTick": 349,
+            "value": 260.0
+          },
+          "x": {
+            "atTick": 2066,
+            "value": "-21.24827"
+          },
+          "y": {
+            "atTick": 2066,
+            "value": "3.84304285"
+          },
+          "Energy": {
+            "atTick": 2066,
+            "value": "0"
+          },
+          "IsCasting": {
+            "atTick": 2046,
+            "value": "True"
+          },
+          "CastingAbilityType": {
+            "atTick": 2046,
+            "value": "115"
+          }
+        },
+        {
+          "Health": {
+            "atTick": 2027,
+            "value": 30.0
+          },
+          "x": {
+            "atTick": 1968,
+            "value": -24.51
+          },
+          "y": {
+            "atTick": 1968,
+            "value": -2.55
+          }
+        },
+        {
+          "Health": {
+            "atTick": 1993,
+            "value": 60.0
+          },
+          "x": {
+            "atTick": 1993,
+            "value": -25.2
+          },
+          "y": {
+            "atTick": 1993,
+            "value": 0.0
+          }
+        },
+        {
+          "Health": {
+            "atTick": 2033,
+            "value": 60.0
+          },
+          "x": {
+            "atTick": 2033,
+            "value": -24.51
+          },
+          "y": {
+            "atTick": 2033,
+            "value": 2.55
+          }
+        }
+      ],
+      "originalEffects": [
+        {
+          "age": 6,
+          "object": 1902894321,
+          "seat": 2,
+          "lifetime": 9
+        },
+        {
+          "age": 15,
+          "object": 34,
+          "seat": 1,
+          "lifetime": 30
+        },
+        {
+          "age": 15,
+          "object": 39,
+          "seat": 1,
+          "lifetime": 9
+        },
+        {
+          "age": 15,
+          "object": 34,
+          "seat": 3,
+          "lifetime": 30
+        },
+        {
+          "age": 15,
+          "object": 39,
+          "seat": 3,
+          "lifetime": 9
+        }
+      ],
+      "privateEffects": [
+        {
+          "age": 6,
+          "object": 1902894321,
+          "seat": 2,
+          "declaredLifetime": 30
+        },
+        {
+          "age": 16,
+          "object": 34,
+          "seat": 1,
+          "declaredLifetime": 30
+        },
+        {
+          "age": 16,
+          "object": 39,
+          "seat": 1,
+          "declaredLifetime": 9
+        }
+      ],
+      "samples": [
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 0,
+          "original": {
+            "Energy": "0",
+            "x": "-21.24827",
+            "y": "3.84304285"
+          },
+          "private": {
+            "x": -21.24827,
+            "y": 3.84304285,
+            "hp": 260
+          },
+          "positionDistance": 0.0,
+          "energyDelta": 0.0
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 1,
+          "original": {
+            "Energy": "0",
+            "x": "-21.6996536",
+            "y": "3.37135077"
+          },
+          "private": {
+            "x": -21.7001514,
+            "y": 3.37054181,
+            "hp": 260
+          },
+          "positionDistance": 0.0009498532105527755,
+          "energyDelta": 0.0
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 2,
+          "original": {
+            "x": "-22.1773911",
+            "y": "2.87211871"
+          },
+          "private": {
+            "x": -22.1787815,
+            "y": 2.87007236,
+            "hp": 260
+          },
+          "positionDistance": 0.0024740170740104946
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 3,
+          "original": {
+            "x": "-22.6781158",
+            "y": "2.34886551"
+          },
+          "private": {
+            "x": -22.68029,
+            "y": 2.34568167,
+            "hp": 260
+          },
+          "positionDistance": 0.003855383610692489
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 4,
+          "original": {
+            "x": "-23.19709",
+            "y": "1.80654168"
+          },
+          "private": {
+            "x": -23.2005272,
+            "y": 1.80170584,
+            "hp": 260
+          },
+          "positionDistance": 0.005932932862051
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 5,
+          "original": {
+            "x": "-23.7305527",
+            "y": "1.24907637"
+          },
+          "private": {
+            "x": -23.735487,
+            "y": 1.24233651,
+            "hp": 260
+          },
+          "positionDistance": 0.008353025159161703
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 6,
+          "original": {
+            "IsCasting": "False",
+            "CastingAbilityType": "0",
+            "x": "-24.27489",
+            "y": "0.680247068"
+          },
+          "private": {
+            "x": -24.28033,
+            "y": 0.672632456,
+            "hp": 260
+          },
+          "positionDistance": 0.009358200463259244
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 7,
+          "original": {
+            "IsCasting": "False",
+            "CastingAbilityType": "0",
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -24.8327065,
+            "y": 0.09505081,
+            "hp": 260
+          },
+          "positionDistance": 0.011265173380016029
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 8,
+          "original": {
+            "IsCasting": "False",
+            "CastingAbilityType": "0",
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -25.38778,
+            "y": -0.485349178,
+            "hp": 260
+          },
+          "positionDistance": 0.8142566772222528
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 9,
+          "original": {
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -25.38778,
+            "y": -0.485349178,
+            "hp": 260
+          },
+          "positionDistance": 0.8142566772222528
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 10,
+          "original": {
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -25.38778,
+            "y": -0.485349178,
+            "hp": 260
+          },
+          "positionDistance": 0.8142566772222528
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 11,
+          "original": {
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -25.38778,
+            "y": -0.485349178,
+            "hp": 260
+          },
+          "positionDistance": 0.8142566772222528
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 12,
+          "original": {
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -25.38778,
+            "y": -0.485349178,
+            "hp": 260
+          },
+          "positionDistance": 0.8142566772222528
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 13,
+          "original": {
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -25.38778,
+            "y": -0.485349178,
+            "hp": 260
+          },
+          "positionDistance": 0.8142566772222528
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 14,
+          "original": {
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -25.38778,
+            "y": -0.485349178,
+            "hp": 260
+          },
+          "positionDistance": 0.8142566772222528
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 15,
+          "original": {
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -25.38778,
+            "y": -0.485349178,
+            "hp": 260
+          },
+          "positionDistance": 0.8142566772222528
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 16,
+          "original": {
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -25.38778,
+            "y": -0.485349178,
+            "hp": 260
+          },
+          "positionDistance": 0.8142566772222528
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 17,
+          "original": {
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -25.38778,
+            "y": -0.485349178,
+            "hp": 260
+          },
+          "positionDistance": 0.8142566772222528
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 18,
+          "original": {
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -25.38778,
+            "y": -0.485349178,
+            "hp": 260
+          },
+          "positionDistance": 0.8142566772222528
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 19,
+          "original": {
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -25.38778,
+            "y": -0.485349178,
+            "hp": 260
+          },
+          "positionDistance": 0.8142566772222528
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 20,
+          "original": {
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -25.38778,
+            "y": -0.485349178,
+            "hp": 260
+          },
+          "positionDistance": 0.8142566772222528
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 21,
+          "original": {
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -25.38778,
+            "y": -0.485349178,
+            "hp": 260
+          },
+          "positionDistance": 0.8142566772222528
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 22,
+          "original": {
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -25.38778,
+            "y": -0.485349178,
+            "hp": 260
+          },
+          "positionDistance": 0.8142566772222528
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 23,
+          "original": {
+            "x": "-24.820837",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -25.38778,
+            "y": -0.485349178,
+            "hp": 260
+          },
+          "positionDistance": 0.8179204543222182
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 24,
+          "original": {
+            "x": "-24.7154865",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -25.38778,
+            "y": -0.485349178,
+            "hp": 260
+          },
+          "positionDistance": 0.8941745100884466
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 25,
+          "original": {
+            "x": "-24.5786152",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -25.38778,
+            "y": -0.485349178,
+            "hp": 260
+          },
+          "positionDistance": 1.0011579185666475
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 26,
+          "original": {
+            "x": "-24.4431",
+            "y": "0.115869634"
+          },
+          "private": {
+            "x": -25.38778,
+            "y": -0.485349178,
+            "hp": 260
+          },
+          "positionDistance": 1.1197697809383356
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 27,
+          "original": {
+            "x": "-24.3331051",
+            "y": "0.190783352"
+          },
+          "private": {
+            "x": -25.38778,
+            "y": -0.485349178,
+            "hp": 260
+          },
+          "positionDistance": 1.2527946131805514
+        },
+        {
+          "actor": [
+            537,
+            1
+          ],
+          "fromRelease": 15,
+          "original": {
+            "Health": "2"
+          },
+          "private": {
+            "x": -24.51,
+            "y": -2.55,
+            "hp": 30
+          },
+          "healthDelta": 28.0
+        },
+        {
+          "actor": [
+            537,
+            1
+          ],
+          "fromRelease": 16,
+          "original": {
+            "Health": "2",
+            "x": "-24.47",
+            "y": "-2.85"
+          },
+          "private": {
+            "x": -24.51,
+            "y": -2.55,
+            "hp": 2
+          },
+          "positionDistance": 0.3026549190084317,
+          "healthDelta": 0.0
+        },
+        {
+          "actor": [
+            537,
+            1
+          ],
+          "fromRelease": 17,
+          "original": {
+            "x": "-24.44",
+            "y": "-3.1"
+          },
+          "private": {
+            "x": -24.390852,
+            "y": -2.8302505,
+            "hp": 2
+          },
+          "positionDistance": 0.2741902964261323
+        },
+        {
+          "actor": [
+            537,
+            1
+          ],
+          "fromRelease": 18,
+          "original": {
+            "x": "-24.41",
+            "y": "-3.3"
+          },
+          "private": {
+            "x": -24.29296,
+            "y": -3.06051064,
+            "hp": 2
+          },
+          "positionDistance": 0.26655865236981036
+        },
+        {
+          "actor": [
+            537,
+            1
+          ],
+          "fromRelease": 19,
+          "original": {
+            "x": "-24.4",
+            "y": "-3.46"
+          },
+          "private": {
+            "x": -24.214386,
+            "y": -3.24532461,
+            "hp": 2
+          },
+          "positionDistance": 0.28379231854941245
+        },
+        {
+          "actor": [
+            537,
+            1
+          ],
+          "fromRelease": 20,
+          "original": {
+            "x": "-24.37",
+            "y": "-3.56"
+          },
+          "private": {
+            "x": -24.1532021,
+            "y": -3.389237,
+            "hp": 2
+          },
+          "positionDistance": 0.2759734255565376
+        },
+        {
+          "actor": [
+            537,
+            1
+          ],
+          "fromRelease": 21,
+          "original": {
+            "x": "-24.33",
+            "y": "-3.6"
+          },
+          "private": {
+            "x": -24.1074753,
+            "y": -3.49679255,
+            "hp": 2
+          },
+          "positionDistance": 0.2452937419617374
+        },
+        {
+          "actor": [
+            537,
+            1
+          ],
+          "fromRelease": 22,
+          "original": {
+            "x": "-24.3",
+            "y": "-3.63"
+          },
+          "private": {
+            "x": -24.0752735,
+            "y": -3.572536,
+            "hp": 2
+          },
+          "positionDistance": 0.23195713202712612
+        },
+        {
+          "actor": [
+            537,
+            1
+          ],
+          "fromRelease": 23,
+          "original": {
+            "x": "-24.28",
+            "y": "-3.64"
+          },
+          "private": {
+            "x": -24.0546646,
+            "y": -3.62101173,
+            "hp": 2
+          },
+          "positionDistance": 0.2261340241775968
+        },
+        {
+          "actor": [
+            537,
+            1
+          ],
+          "fromRelease": 24,
+          "original": {
+            "x": "-24.28",
+            "y": "-3.65"
+          },
+          "private": {
+            "x": -24.0437145,
+            "y": -3.64676452,
+            "hp": 2
+          },
+          "positionDistance": 0.23630765083060873
+        },
+        {
+          "actor": [
+            537,
+            1
+          ],
+          "fromRelease": 25,
+          "original": {
+            "x": "-24.28",
+            "y": "-3.65"
+          },
+          "private": {
+            "x": -24.0404949,
+            "y": -3.65433884,
+            "hp": 2
+          },
+          "positionDistance": 0.2395443976772505
+        },
+        {
+          "actor": [
+            549,
+            1
+          ],
+          "fromRelease": 6,
+          "original": {
+            "Health": "25",
+            "x": "-25.31",
+            "y": "-0.4"
+          },
+          "private": {
+            "x": -25.3170738,
+            "y": -0.411416769,
+            "hp": 25
+          },
+          "positionDistance": 0.013430609101577224,
+          "healthDelta": 0.0
+        },
+        {
+          "actor": [
+            549,
+            1
+          ],
+          "fromRelease": 7,
+          "original": {
+            "Health": "25",
+            "x": "-25.57",
+            "y": "-0.93"
+          },
+          "private": {
+            "x": -25.86945,
+            "y": -0.9889984,
+            "hp": 25
+          },
+          "positionDistance": 0.30520667375167293,
+          "healthDelta": 0.0
+        },
+        {
+          "actor": [
+            549,
+            1
+          ],
+          "fromRelease": 8,
+          "original": {
+            "Health": "25",
+            "x": "-25.57",
+            "y": "-0.93"
+          },
+          "private": {
+            "x": -26.3401451,
+            "y": -1.48117113,
+            "hp": 25
+          },
+          "positionDistance": 0.947054955955296,
+          "healthDelta": 0.0
+        },
+        {
+          "actor": [
+            549,
+            1
+          ],
+          "fromRelease": 15,
+          "original": {
+            "Health": "-3"
+          },
+          "private": {
+            "x": -26.3401451,
+            "y": -1.48117113,
+            "hp": 25
+          },
+          "healthDelta": 28.0
+        },
+        {
+          "actor": [
+            549,
+            1
+          ],
+          "fromRelease": 16,
+          "original": {
+            "Health": "-3"
+          },
+          "private": {
+            "x": -26.3401451,
+            "y": -1.48117113,
+            "hp": 0
+          },
+          "healthDelta": 3.0
+        },
+        {
+          "actor": [
+            559,
+            1
+          ],
+          "fromRelease": 15,
+          "original": {
+            "Health": "32"
+          },
+          "private": {
+            "x": -24.51,
+            "y": 2.55,
+            "hp": 60
+          },
+          "healthDelta": 28.0
+        },
+        {
+          "actor": [
+            559,
+            1
+          ],
+          "fromRelease": 16,
+          "original": {
+            "Health": "32",
+            "x": "-24.47",
+            "y": "2.85"
+          },
+          "private": {
+            "x": -24.51,
+            "y": 2.55,
+            "hp": 60
+          },
+          "positionDistance": 0.3026549190084317,
+          "healthDelta": 28.0
+        },
+        {
+          "actor": [
+            559,
+            1
+          ],
+          "fromRelease": 17,
+          "original": {
+            "x": "-24.43",
+            "y": "3.1"
+          },
+          "private": {
+            "x": -24.51,
+            "y": 2.55,
+            "hp": 60
+          },
+          "positionDistance": 0.5557877292636106
+        },
+        {
+          "actor": [
+            559,
+            1
+          ],
+          "fromRelease": 18,
+          "original": {
+            "x": "-24.41",
+            "y": "3.3"
+          },
+          "private": {
+            "x": -24.51,
+            "y": 2.55,
+            "hp": 60
+          },
+          "positionDistance": 0.756637297521078
+        },
+        {
+          "actor": [
+            559,
+            1
+          ],
+          "fromRelease": 19,
+          "original": {
+            "x": "-24.38",
+            "y": "3.45"
+          },
+          "private": {
+            "x": -24.51,
+            "y": 2.55,
+            "hp": 60
+          },
+          "positionDistance": 0.90934042030474
+        },
+        {
+          "actor": [
+            559,
+            1
+          ],
+          "fromRelease": 20,
+          "original": {
+            "x": "-24.31",
+            "y": "3.51"
+          },
+          "private": {
+            "x": -24.51,
+            "y": 2.55,
+            "hp": 60
+          },
+          "positionDistance": 0.9806120537705015
+        },
+        {
+          "actor": [
+            559,
+            1
+          ],
+          "fromRelease": 21,
+          "original": {
+            "x": "-24.27",
+            "y": "3.56"
+          },
+          "private": {
+            "x": -24.51,
+            "y": 2.55,
+            "hp": 60
+          },
+          "positionDistance": 1.0381233067415456
+        },
+        {
+          "actor": [
+            559,
+            1
+          ],
+          "fromRelease": 22,
+          "original": {
+            "x": "-24.24",
+            "y": "3.59"
+          },
+          "private": {
+            "x": -24.51,
+            "y": 2.55,
+            "hp": 60
+          },
+          "positionDistance": 1.0744766167767457
+        },
+        {
+          "actor": [
+            559,
+            1
+          ],
+          "fromRelease": 23,
+          "original": {
+            "x": "-24.22",
+            "y": "3.6"
+          },
+          "private": {
+            "x": -24.51,
+            "y": 2.55,
+            "hp": 60
+          },
+          "positionDistance": 1.0893117092916986
+        },
+        {
+          "actor": [
+            559,
+            1
+          ],
+          "fromRelease": 24,
+          "original": {
+            "x": "-24.22",
+            "y": "3.61"
+          },
+          "private": {
+            "x": -24.51,
+            "y": 2.55,
+            "hp": 60
+          },
+          "positionDistance": 1.0989540481749005
+        },
+        {
+          "actor": [
+            559,
+            1
+          ],
+          "fromRelease": 25,
+          "original": {
+            "x": "-24.22",
+            "y": "3.61"
+          },
+          "private": {
+            "x": -24.51,
+            "y": 2.55,
+            "hp": 60
+          },
+          "positionDistance": 1.0989540481749005
+        }
+      ],
+      "releaseRelativeEffectOnsetsAndTargetsMatch": false,
+      "motionOnsetBySeat": {
+        "0": {
+          "originalFirstObservedMotion": 1,
+          "privateFirstMotion": 1
+        },
+        "1": {
+          "originalFirstObservedMotion": 16,
+          "privateFirstMotion": 17
+        },
+        "2": {
+          "originalFirstObservedMotion": 6,
+          "privateFirstMotion": 6
+        },
+        "3": {
+          "originalFirstObservedMotion": 16,
+          "privateFirstMotion": null
+        }
+      },
+      "firstOriginalCastFlag": 2044,
+      "privateWindupTicks": 24,
+      "firstActionableOriginalTick": null,
+      "privateChargeLockClearsAfterRelease": 22,
+      "maxSampledPositionDifference": 1.2527946131805514,
+      "abilityMatched": false
+    },
+    {
+      "recording": "250728-060024.clientreplay",
+      "release": 2066,
+      "case": "carried dummy and two nearby dummies",
+      "referenceVersion": 409,
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Closed": true,
+        "Mammoth": true,
+        "Endpoint": [
+          -30.920000000000016,
+          -6.269999999999982
+        ],
+        "Positions": [
+          [
+            -21.24827,
+            3.84304285
+          ],
+          [
+            -24.51,
+            -2.55
+          ],
+          [
+            -25.2,
+            0.0
+          ],
+          [
+            -24.51,
+            2.55
+          ]
+        ],
+        "Health": [
+          260,
+          30,
+          60,
+          60
+        ]
+      },
+      "equippedInOriginal": [
+        1988118460,
+        864889084,
+        1864097346,
+        1945460476,
+        1649637372
+      ],
+      "actorsBySeat": [
+        [
+          40,
+          1
+        ],
+        [
+          537,
+          1
+        ],
+        [
+          549,
+          1
+        ],
+        [
+          559,
+          1
+        ]
+      ],
+      "datedStartObservations": [
+        {
+          "Health": {
+            "atTick": 349,
+            "value": 260.0
+          },
+          "x": {
+            "atTick": 2066,
+            "value": "-21.24827"
+          },
+          "y": {
+            "atTick": 2066,
+            "value": "3.84304285"
+          },
+          "Energy": {
+            "atTick": 2066,
+            "value": "0"
+          },
+          "IsCasting": {
+            "atTick": 2046,
+            "value": "True"
+          },
+          "CastingAbilityType": {
+            "atTick": 2046,
+            "value": "115"
+          }
+        },
+        {
+          "Health": {
+            "atTick": 2027,
+            "value": 30.0
+          },
+          "x": {
+            "atTick": 1968,
+            "value": -24.51
+          },
+          "y": {
+            "atTick": 1968,
+            "value": -2.55
+          }
+        },
+        {
+          "Health": {
+            "atTick": 1993,
+            "value": 60.0
+          },
+          "x": {
+            "atTick": 1993,
+            "value": -25.2
+          },
+          "y": {
+            "atTick": 1993,
+            "value": 0.0
+          }
+        },
+        {
+          "Health": {
+            "atTick": 2033,
+            "value": 60.0
+          },
+          "x": {
+            "atTick": 2033,
+            "value": -24.51
+          },
+          "y": {
+            "atTick": 2033,
+            "value": 2.55
+          }
+        }
+      ],
+      "originalEffects": [
+        {
+          "age": 6,
+          "object": 1902894321,
+          "seat": 2,
+          "lifetime": 9
+        },
+        {
+          "age": 15,
+          "object": 34,
+          "seat": 1,
+          "lifetime": 30
+        },
+        {
+          "age": 15,
+          "object": 39,
+          "seat": 1,
+          "lifetime": 9
+        },
+        {
+          "age": 15,
+          "object": 34,
+          "seat": 3,
+          "lifetime": 30
+        },
+        {
+          "age": 15,
+          "object": 39,
+          "seat": 3,
+          "lifetime": 9
+        }
+      ],
+      "privateEffects": [
+        {
+          "age": 6,
+          "object": 1902894321,
+          "seat": 2,
+          "declaredLifetime": 30
+        },
+        {
+          "age": 15,
+          "object": 34,
+          "seat": 1,
+          "declaredLifetime": 30
+        },
+        {
+          "age": 15,
+          "object": 39,
+          "seat": 1,
+          "declaredLifetime": 9
+        },
+        {
+          "age": 15,
+          "object": 34,
+          "seat": 3,
+          "declaredLifetime": 30
+        },
+        {
+          "age": 15,
+          "object": 39,
+          "seat": 3,
+          "declaredLifetime": 9
+        }
+      ],
+      "samples": [
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 0,
+          "original": {
+            "Energy": "0",
+            "x": "-21.24827",
+            "y": "3.84304285"
+          },
+          "private": {
+            "x": -21.24827,
+            "y": 3.84304285,
+            "hp": 260
+          },
+          "positionDistance": 0.0,
+          "energyDelta": 0.0
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 1,
+          "original": {
+            "Energy": "0",
+            "x": "-21.6996536",
+            "y": "3.37135077"
+          },
+          "private": {
+            "x": -21.7001514,
+            "y": 3.37054181,
+            "hp": 260
+          },
+          "positionDistance": 0.0009498532105527755,
+          "energyDelta": 0.0
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 2,
+          "original": {
+            "x": "-22.1773911",
+            "y": "2.87211871"
+          },
+          "private": {
+            "x": -22.1787815,
+            "y": 2.87007236,
+            "hp": 260
+          },
+          "positionDistance": 0.0024740170740104946
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 3,
+          "original": {
+            "x": "-22.6781158",
+            "y": "2.34886551"
+          },
+          "private": {
+            "x": -22.68029,
+            "y": 2.34568167,
+            "hp": 260
+          },
+          "positionDistance": 0.003855383610692489
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 4,
+          "original": {
+            "x": "-23.19709",
+            "y": "1.80654168"
+          },
+          "private": {
+            "x": -23.2005272,
+            "y": 1.80170584,
+            "hp": 260
+          },
+          "positionDistance": 0.005932932862051
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 5,
+          "original": {
+            "x": "-23.7305527",
+            "y": "1.24907637"
+          },
+          "private": {
+            "x": -23.735487,
+            "y": 1.24233651,
+            "hp": 260
+          },
+          "positionDistance": 0.008353025159161703
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 6,
+          "original": {
+            "IsCasting": "False",
+            "CastingAbilityType": "0",
+            "x": "-24.27489",
+            "y": "0.680247068"
+          },
+          "private": {
+            "x": -24.28033,
+            "y": 0.672632456,
+            "hp": 260
+          },
+          "positionDistance": 0.009358200463259244
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 7,
+          "original": {
+            "IsCasting": "False",
+            "CastingAbilityType": "0",
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -24.8327065,
+            "y": 0.09505081,
+            "hp": 260
+          },
+          "positionDistance": 0.011265173380016029
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 8,
+          "original": {
+            "IsCasting": "False",
+            "CastingAbilityType": "0",
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -24.8327065,
+            "y": 0.09505081,
+            "hp": 260
+          },
+          "positionDistance": 0.011265173380016029
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 9,
+          "original": {
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -24.8327065,
+            "y": 0.09505081,
+            "hp": 260
+          },
+          "positionDistance": 0.011265173380016029
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 10,
+          "original": {
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -24.8327065,
+            "y": 0.09505081,
+            "hp": 260
+          },
+          "positionDistance": 0.011265173380016029
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 11,
+          "original": {
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -24.8327065,
+            "y": 0.09505081,
+            "hp": 260
+          },
+          "positionDistance": 0.011265173380016029
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 12,
+          "original": {
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -24.8327065,
+            "y": 0.09505081,
+            "hp": 260
+          },
+          "positionDistance": 0.011265173380016029
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 13,
+          "original": {
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -24.8327065,
+            "y": 0.09505081,
+            "hp": 260
+          },
+          "positionDistance": 0.011265173380016029
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 14,
+          "original": {
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -24.8327065,
+            "y": 0.09505081,
+            "hp": 260
+          },
+          "positionDistance": 0.011265173380016029
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 15,
+          "original": {
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -24.8327065,
+            "y": 0.09505081,
+            "hp": 260
+          },
+          "positionDistance": 0.011265173380016029
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 16,
+          "original": {
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -24.8327065,
+            "y": 0.09505081,
+            "hp": 260
+          },
+          "positionDistance": 0.011265173380016029
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 17,
+          "original": {
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -24.8327065,
+            "y": 0.09505081,
+            "hp": 260
+          },
+          "positionDistance": 0.011265173380016029
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 18,
+          "original": {
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -24.8327065,
+            "y": 0.09505081,
+            "hp": 260
+          },
+          "positionDistance": 0.011265173380016029
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 19,
+          "original": {
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -24.8327065,
+            "y": 0.09505081,
+            "hp": 260
+          },
+          "positionDistance": 0.011265173380016029
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 20,
+          "original": {
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -24.8327065,
+            "y": 0.09505081,
+            "hp": 260
+          },
+          "positionDistance": 0.011265173380016029
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 21,
+          "original": {
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -24.8327065,
+            "y": 0.09505081,
+            "hp": 260
+          },
+          "positionDistance": 0.011265173380016029
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 22,
+          "original": {
+            "x": "-24.8261356",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -24.8327065,
+            "y": 0.09505081,
+            "hp": 260
+          },
+          "positionDistance": 0.011265173380016029
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 23,
+          "original": {
+            "x": "-24.820837",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -24.8327065,
+            "y": 0.09505081,
+            "hp": 260
+          },
+          "positionDistance": 0.01498707558938077
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 24,
+          "original": {
+            "x": "-24.7154865",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -24.8327065,
+            "y": 0.09505081,
+            "hp": 260
+          },
+          "positionDistance": 0.1175765954791673
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 25,
+          "original": {
+            "x": "-24.5786152",
+            "y": "0.104201078"
+          },
+          "private": {
+            "x": -24.8327065,
+            "y": 0.09505081,
+            "hp": 260
+          },
+          "positionDistance": 0.2542560051211402
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 26,
+          "original": {
+            "x": "-24.4431",
+            "y": "0.115869634"
+          },
+          "private": {
+            "x": -24.8327065,
+            "y": 0.09505081,
+            "hp": 260
+          },
+          "positionDistance": 0.39016233579754006
+        },
+        {
+          "actor": [
+            40,
+            1
+          ],
+          "fromRelease": 27,
+          "original": {
+            "x": "-24.3331051",
+            "y": "0.190783352"
+          },
+          "private": {
+            "x": -24.8327065,
+            "y": 0.09505081,
+            "hp": 260
+          },
+          "positionDistance": 0.5086907493553832
+        },
+        {
+          "actor": [
+            537,
+            1
+          ],
+          "fromRelease": 15,
+          "original": {
+            "Health": "2"
+          },
+          "private": {
+            "x": -24.51,
+            "y": -2.55,
+            "hp": 2
+          },
+          "healthDelta": 0.0
+        },
+        {
+          "actor": [
+            537,
+            1
+          ],
+          "fromRelease": 16,
+          "original": {
+            "Health": "2",
+            "x": "-24.47",
+            "y": "-2.85"
+          },
+          "private": {
+            "x": -24.47312,
+            "y": -2.85228539,
+            "hp": 2
+          },
+          "positionDistance": 0.003867480762992421,
+          "healthDelta": 0.0
+        },
+        {
+          "actor": [
+            537,
+            1
+          ],
+          "fromRelease": 17,
+          "original": {
+            "x": "-24.44",
+            "y": "-3.1"
+          },
+          "private": {
+            "x": -24.44282,
+            "y": -3.10064936,
+            "hp": 2
+          },
+          "positionDistance": 0.0028937982669147177
+        },
+        {
+          "actor": [
+            537,
+            1
+          ],
+          "fromRelease": 18,
+          "original": {
+            "x": "-24.41",
+            "y": "-3.3"
+          },
+          "private": {
+            "x": -24.418499,
+            "y": -3.29999447,
+            "hp": 2
+          },
+          "positionDistance": 0.008499001799088416
+        },
+        {
+          "actor": [
+            537,
+            1
+          ],
+          "fromRelease": 19,
+          "original": {
+            "x": "-24.4",
+            "y": "-3.46"
+          },
+          "private": {
+            "x": -24.399559,
+            "y": -3.45522213,
+            "hp": 2
+          },
+          "positionDistance": 0.004798179106379557
+        },
+        {
+          "actor": [
+            537,
+            1
+          ],
+          "fromRelease": 20,
+          "original": {
+            "x": "-24.37",
+            "y": "-3.56"
+          },
+          "private": {
+            "x": -24.3871384,
+            "y": -3.5570395,
+            "hp": 2
+          },
+          "positionDistance": 0.017392219950598913
+        },
+        {
+          "actor": [
+            537,
+            1
+          ],
+          "fromRelease": 21,
+          "original": {
+            "x": "-24.33",
+            "y": "-3.6"
+          },
+          "private": {
+            "x": -24.3871384,
+            "y": -3.55703926,
+            "hp": 2
+          },
+          "positionDistance": 0.07148721519200457
+        },
+        {
+          "actor": [
+            537,
+            1
+          ],
+          "fromRelease": 22,
+          "original": {
+            "x": "-24.3",
+            "y": "-3.63"
+          },
+          "private": {
+            "x": -24.38714,
+            "y": -3.55703855,
+            "hp": 2
+          },
+          "positionDistance": 0.11365189301591996
+        },
+        {
+          "actor": [
+            537,
+            1
+          ],
+          "fromRelease": 23,
+          "original": {
+            "x": "-24.28",
+            "y": "-3.64"
+          },
+          "private": {
+            "x": -24.3871422,
+            "y": -3.5570364,
+            "hp": 2
+          },
+          "positionDistance": 0.13550797004530657
+        },
+        {
+          "actor": [
+            537,
+            1
+          ],
+          "fromRelease": 24,
+          "original": {
+            "x": "-24.28",
+            "y": "-3.65"
+          },
+          "private": {
+            "x": -24.3871422,
+            "y": -3.55703473,
+            "hp": 2
+          },
+          "positionDistance": 0.14185200896361172
+        },
+        {
+          "actor": [
+            537,
+            1
+          ],
+          "fromRelease": 25,
+          "original": {
+            "x": "-24.28",
+            "y": "-3.65"
+          },
+          "private": {
+            "x": -24.3871422,
+            "y": -3.55703473,
+            "hp": 2
+          },
+          "positionDistance": 0.14185200896361172
+        },
+        {
+          "actor": [
+            549,
+            1
+          ],
+          "fromRelease": 6,
+          "original": {
+            "Health": "25",
+            "x": "-25.31",
+            "y": "-0.4"
+          },
+          "private": {
+            "x": -25.3170738,
+            "y": -0.411416769,
+            "hp": 25
+          },
+          "positionDistance": 0.013430609101577224,
+          "healthDelta": 0.0
+        },
+        {
+          "actor": [
+            549,
+            1
+          ],
+          "fromRelease": 7,
+          "original": {
+            "Health": "25",
+            "x": "-25.57",
+            "y": "-0.93"
+          },
+          "private": {
+            "x": -25.6040115,
+            "y": -0.711447239,
+            "hp": 25
+          },
+          "positionDistance": 0.22118338878173707,
+          "healthDelta": 0.0
+        },
+        {
+          "actor": [
+            549,
+            1
+          ],
+          "fromRelease": 8,
+          "original": {
+            "Health": "25",
+            "x": "-25.57",
+            "y": "-0.93"
+          },
+          "private": {
+            "x": -25.6040115,
+            "y": -0.711447239,
+            "hp": 25
+          },
+          "positionDistance": 0.22118338878173707,
+          "healthDelta": 0.0
+        },
+        {
+          "actor": [
+            549,
+            1
+          ],
+          "fromRelease": 15,
+          "original": {
+            "Health": "-3"
+          },
+          "private": {
+            "x": -25.6040115,
+            "y": -0.711447239,
+            "hp": 0
+          },
+          "healthDelta": 3.0
+        },
+        {
+          "actor": [
+            549,
+            1
+          ],
+          "fromRelease": 16,
+          "original": {
+            "Health": "-3"
+          },
+          "private": {
+            "x": -25.6040115,
+            "y": -0.711447239,
+            "hp": 0
+          },
+          "healthDelta": 3.0
+        },
+        {
+          "actor": [
+            559,
+            1
+          ],
+          "fromRelease": 15,
+          "original": {
+            "Health": "32"
+          },
+          "private": {
+            "x": -24.51,
+            "y": 2.55,
+            "hp": 32
+          },
+          "healthDelta": 0.0
+        },
+        {
+          "actor": [
+            559,
+            1
+          ],
+          "fromRelease": 16,
+          "original": {
+            "Health": "32",
+            "x": "-24.47",
+            "y": "2.85"
+          },
+          "private": {
+            "x": -24.47031,
+            "y": 2.85192919,
+            "hp": 32
+          },
+          "positionDistance": 0.001953938089116637,
+          "healthDelta": 0.0
+        },
+        {
+          "actor": [
+            559,
+            1
+          ],
+          "fromRelease": 17,
+          "original": {
+            "x": "-24.43",
+            "y": "3.1"
+          },
+          "private": {
+            "x": -24.4377022,
+            "y": 3.10000086,
+            "hp": 32
+          },
+          "positionDistance": 0.007702200048012915
+        },
+        {
+          "actor": [
+            559,
+            1
+          ],
+          "fromRelease": 18,
+          "original": {
+            "x": "-24.41",
+            "y": "3.3"
+          },
+          "private": {
+            "x": -24.4115276,
+            "y": 3.29911113,
+            "hp": 32
+          },
+          "positionDistance": 0.0017673855371416643
+        },
+        {
+          "actor": [
+            559,
+            1
+          ],
+          "fromRelease": 19,
+          "original": {
+            "x": "-24.38",
+            "y": "3.45"
+          },
+          "private": {
+            "x": -24.3927727,
+            "y": 3.44178081,
+            "hp": 32
+          },
+          "positionDistance": 0.015188711253627963
+        },
+        {
+          "actor": [
+            559,
+            1
+          ],
+          "fromRelease": 20,
+          "original": {
+            "x": "-24.31",
+            "y": "3.51"
+          },
+          "private": {
+            "x": -24.39277,
+            "y": 3.44178343,
+            "hp": 32
+          },
+          "positionDistance": 0.10725844173101183
+        },
+        {
+          "actor": [
+            559,
+            1
+          ],
+          "fromRelease": 21,
+          "original": {
+            "x": "-24.27",
+            "y": "3.56"
+          },
+          "private": {
+            "x": -24.39277,
+            "y": 3.44178414,
+            "hp": 32
+          },
+          "positionDistance": 0.17043316125548852
+        },
+        {
+          "actor": [
+            559,
+            1
+          ],
+          "fromRelease": 22,
+          "original": {
+            "x": "-24.24",
+            "y": "3.59"
+          },
+          "private": {
+            "x": -24.3927689,
+            "y": 3.441786,
+            "hp": 32
+          },
+          "positionDistance": 0.21285141907727667
+        },
+        {
+          "actor": [
+            559,
+            1
+          ],
+          "fromRelease": 23,
+          "original": {
+            "x": "-24.22",
+            "y": "3.6"
+          },
+          "private": {
+            "x": -24.3927689,
+            "y": 3.44178581,
+            "hp": 32
+          },
+          "positionDistance": 0.23426656339428084
+        },
+        {
+          "actor": [
+            559,
+            1
+          ],
+          "fromRelease": 24,
+          "original": {
+            "x": "-24.22",
+            "y": "3.61"
+          },
+          "private": {
+            "x": -24.3927689,
+            "y": 3.44178581,
+            "hp": 32
+          },
+          "positionDistance": 0.24113296440878118
+        },
+        {
+          "actor": [
+            559,
+            1
+          ],
+          "fromRelease": 25,
+          "original": {
+            "x": "-24.22",
+            "y": "3.61"
+          },
+          "private": {
+            "x": -24.3927689,
+            "y": 3.44178581,
+            "hp": 32
+          },
+          "positionDistance": 0.24113296440878118
+        }
+      ],
+      "releaseRelativeEffectOnsetsAndTargetsMatch": true,
+      "motionOnsetBySeat": {
+        "0": {
+          "originalFirstObservedMotion": 1,
+          "privateFirstMotion": 1
+        },
+        "1": {
+          "originalFirstObservedMotion": 16,
+          "privateFirstMotion": 16
+        },
+        "2": {
+          "originalFirstObservedMotion": 6,
+          "privateFirstMotion": 6
+        },
+        "3": {
+          "originalFirstObservedMotion": 16,
+          "privateFirstMotion": 16
+        }
+      },
+      "firstOriginalCastFlag": 2044,
+      "privateWindupTicks": 24,
+      "firstActionableOriginalTick": null,
+      "privateChargeLockClearsAfterRelease": 21,
+      "maxSampledPositionDifference": 0.5086907493553832,
+      "abilityMatched": false
+    }
+  ]
+}

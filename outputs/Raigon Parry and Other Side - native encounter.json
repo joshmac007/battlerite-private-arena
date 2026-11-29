@@ -1,0 +1,76 @@
+{
+  "version": 410,
+  "run": "4-mixed-38194788",
+  "clients": [
+    "client-1",
+    "client-2",
+    "client-3",
+    "client-4"
+  ],
+  "hostSha256": "b2bcbbe4ce625767c981bfede191156f90f9736804d0b35aacea68cfc4ea7e7f",
+  "qPresses": [
+    909,
+    1171
+  ],
+  "interruptInput": {
+    "tick": 1188,
+    "source": "Other Side"
+  },
+  "cooldownDeadlines": [
+    0.0,
+    38.4,
+    47.1
+  ],
+  "firstSeat": "Poloma",
+  "otherSideOwnerDeadlines": [
+    0.0,
+    51.7
+  ],
+  "encounter": {
+    "guard": [
+      912,
+      957
+    ],
+    "endedEarly": [
+      1174,
+      1191
+    ],
+    "otherSide": {
+      "caster": 200,
+      "target": 212,
+      "start": 1192,
+      "end": 1246,
+      "healthOnEntry": 216.0,
+      "healthOnExit": 228.0
+    },
+    "counterTick": 920,
+    "attackingSeatActor": 210,
+    "target": 214,
+    "stunSeconds": 0.5,
+    "damage": 7,
+    "endHeal": 4,
+    "reflections": [
+      {
+        "tick": 949,
+        "type": 100153,
+        "direction": [
+          0.0,
+          -1.0
+        ],
+        "owner": 212,
+        "originalOwner": 214
+      },
+      {
+        "tick": 949,
+        "type": 524050210,
+        "direction": [
+          0.0,
+          -1.0
+        ],
+        "owner": 212,
+        "originalOwner": 214
+      }
+    ],
+    "empoweredPrimaryTick": 1006
+  }
+}

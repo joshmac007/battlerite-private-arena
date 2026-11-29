@@ -1,0 +1,516 @@
+diff --git a/Battlerite Server Emulator/Battlerite Server Emulator.csproj b/Battlerite Server Emulator/Battlerite Server Emulator.csproj
+index 805147d..5bdef21 100644
+--- a/Battlerite Server Emulator/Battlerite Server Emulator.csproj	
++++ b/Battlerite Server Emulator/Battlerite Server Emulator.csproj	
+@@ -158,6 +158,9 @@
+     <Compile Include="FileWatch.cs" />
+     <Compile Include="Game\GameHandler.cs" />
+     <Compile Include="Game\GameManager.cs" />
++    <Compile Include="Game\TrainingDummy.cs" />
++    <Compile Include="Game\OfflineTrainingMatch.cs" />
++    <Compile Include="Game\VesperMatch.cs" />
+     <Compile Include="Game\LobbyMessageType.cs" />
+     <Compile Include="Game\PlayerConnectionLookup.cs" />
+     <Compile Include="Helpers.cs" />
+@@ -305,4 +308,4 @@
+   </ItemGroup>
+   <ItemGroup />
+   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+-</Project>
+\ No newline at end of file
++</Project>
+diff --git a/Battlerite Server Emulator/Controls/WebBrowserLogger.cs b/Battlerite Server Emulator/Controls/WebBrowserLogger.cs
+index 111744a..0ee692c 100644
+--- a/Battlerite Server Emulator/Controls/WebBrowserLogger.cs	
++++ b/Battlerite Server Emulator/Controls/WebBrowserLogger.cs	
+@@ -1,4 +1,4 @@
+-﻿using System;
++using System;
+ using System.Collections.Generic;
+ using System.ComponentModel;
+ using System.Drawing;
+@@ -7,7 +7,7 @@ using System.Linq;
+ using System.Text;
+ using System.Threading.Tasks;
+ using System.Windows.Forms;
+-using mshtml;
++
+ using Microsoft.VisualBasic.CompilerServices;
+ 
+ namespace SKYNET.Controls
+@@ -142,7 +142,7 @@ namespace SKYNET.Controls
+         public void AssignStyleSheet()
+         {
+             string name = webChat.Name;
+-            IHTMLStyleSheet2 instance = (IHTMLStyleSheet2)((IHTMLDocument2)webChat.Document.DomDocument).createStyleSheet("", 0);
++            object instance = ((dynamic)webChat.Document.DomDocument).createStyleSheet("", 0);
+ 
+             NewLateBinding.LateSet(instance, null, "cssText", new object[1]
+             {
+@@ -151,7 +151,7 @@ namespace SKYNET.Controls
+ 
+             HtmlElement htmlElement = webChat.Document.GetElementsByTagName("head")[0];
+             HtmlElement htmlElement2 = webChat.Document.CreateElement("script");
+-            IHTMLScriptElement iHTMLScriptElement = (IHTMLScriptElement)htmlElement2.DomElement;
++            dynamic iHTMLScriptElement = htmlElement2.DomElement;
+ 
+             iHTMLScriptElement.text = HtmlHelper.GetJavascript();
+             htmlElement.AppendChild(htmlElement2);
+@@ -237,7 +237,7 @@ namespace SKYNET.Controls
+             {
+                 HtmlElement head = browser.Document?.GetElementsByTagName("head")[0];
+                 HtmlElement scriptEl = browser.Document?.CreateElement("script");
+-                IHTMLScriptElement element = (IHTMLScriptElement)scriptEl?.DomElement;
++                dynamic element = scriptEl?.DomElement;
+                 string alertBlocker = "window.alert = function () { }";
+                 if (element != null) element.text = alertBlocker;
+                 if (scriptEl != null) head?.AppendChild(scriptEl);
+diff --git a/Battlerite Server Emulator/Game/OfflineTrainingMatch.cs b/Battlerite Server Emulator/Game/OfflineTrainingMatch.cs
+new file mode 100644
+index 0000000..1dc9459
+--- /dev/null
++++ b/Battlerite Server Emulator/Game/OfflineTrainingMatch.cs	
+@@ -0,0 +1,102 @@
++using System;
++using System.Globalization;
++using System.IO;
++using System.Net;
++using System.Net.Sockets;
++using System.Text;
++using System.Web.Script.Serialization;
++
++namespace SKYNET
++{
++    internal static class OfflineTrainingMatch
++    {
++        public sealed class Ability
++        {
++            public string Name { get; set; }
++            public long AbilityId { get; set; }
++            public long ProjectileId { get; set; }
++            public float Damage { get; set; }
++            public float HealAmount { get; set; }
++            public float Radius { get; set; }
++            public float Range { get; set; }
++            public float Speed { get; set; }
++        }
++
++        internal static void Run(string clientRoot, string log)
++        {
++            var culture = CultureInfo.InvariantCulture;
++            var config = Path.Combine(Path.GetDirectoryName(log),"ability.json");
++            string vesperFile = Path.Combine(Path.GetDirectoryName(log),"vesper.json");
++            var dummy = TrainingDummy.Load(Path.Combine(clientRoot, "Battlerite"), 100);
++            var marker = File.ReadAllText(Path.Combine(clientRoot, "training-marker.txt")).Trim().Split(' ');
++            float targetX = float.Parse(marker[0], culture);
++            float targetZ = float.Parse(marker[1], culture);
++            float playerX = targetX, playerZ = targetZ - 4;
++            var listener = new TcpListener(IPAddress.Loopback, 25491);
++            listener.Start(1);
++            try
++            {
++                File.AppendAllText(log,"Training listener bound to 127.0.0.1:25491\n");
++                using (var client = listener.AcceptTcpClient())
++                using (var stream = client.GetStream())
++                using (var reader = new StreamReader(stream))
++                using (var writer = new StreamWriter(stream) { AutoFlush = true })
++                {
++                    if (File.Exists(vesperFile))
++                    {
++                        new VesperMatch(vesperFile,dummy,targetX,targetZ).Serve(reader,writer,log);
++                        return;
++                    }
++                    var strike = new JavaScriptSerializer().Deserialize<Ability>(File.ReadAllText(config));
++                    var potion = new JavaScriptSerializer().Deserialize<Ability>(File.ReadAllText(
++                        Path.Combine(Path.GetDirectoryName(log), "potion.json")));
++                    File.AppendAllText(log,string.Format(culture,"Ability {0} projectile {1} damage {2} range {3} speed {4}\n",
++                        strike.AbilityId,strike.ProjectileId,strike.Damage,strike.Range,strike.Speed));
++                    bool spawned = false;
++                    for (string cmd; (cmd = reader.ReadLine()) != null;)
++                    {
++                        if (cmd == "SPAWN")
++                        {
++                            spawned = true;
++                            writer.WriteLine(string.Format(culture,"WORLD {0} {1} {2} {3} {4} {5} {6} {7} {8} {9}",
++                                dummy.TypeId,playerX,playerZ,targetX,targetZ,dummy.Health,dummy.MaxHealth,
++                                strike.Range,strike.Speed,Convert.ToBase64String(Encoding.UTF8.GetBytes(strike.Name))));
++                            File.AppendAllText(log, "Spawned ArenaDummy " + dummy.TypeId + " health " + dummy.Health + "\n");
++                            continue;
++                        }
++                        if (spawned && cmd == "POTION_INFO")
++                        {
++                            writer.WriteLine(string.Format(culture,"POTION {0} {1} {2}",potion.Range,potion.Speed,
++                                Convert.ToBase64String(Encoding.UTF8.GetBytes(potion.Name))));
++                            continue;
++                        }
++                        var args = cmd.Split(' ');
++                        bool usePotion = args[0] == "POTION";
++                        double dx,dz;
++                        if (!spawned || args.Length != 3 || (!usePotion && args[0] != "STRIKE") ||
++                            !double.TryParse(args[1],NumberStyles.Float,culture,out dx) ||
++                            !double.TryParse(args[2],NumberStyles.Float,culture,out dz)) break;
++                        double magnitude = Math.Sqrt(dx*dx+dz*dz);
++                        double toX=targetX-playerX, toZ=targetZ-playerZ;
++                        double forward=(toX*dx + toZ*dz)/magnitude;
++                        double side=Math.Abs(toX*dz-toZ*dx)/magnitude;
++                        bool hit = forward >= 0 && forward <= strike.Range && side <= 0.8 && dummy.Health > 0;
++                        float before = dummy.Health;
++                        if (usePotion)
++                        {
++                            double scale = magnitude > potion.Range ? potion.Range / magnitude : 1;
++                            double offsetX = toX - dx*scale, offsetZ = toZ - dz*scale;
++                            hit = offsetX*offsetX + offsetZ*offsetZ <= potion.Radius*potion.Radius && dummy.Health > 0;
++                            if (hit) dummy.Heal(potion.HealAmount);
++                        }
++                        else if (hit) dummy.CastTrainingStrike(strike.Damage);
++                        string result=(hit ? (usePotion ? "HEAL " : "HIT ") : "MISS ") + dummy.Health.ToString(culture);
++                        writer.WriteLine(result);
++                        File.AppendAllText(log,(usePotion ? "HealingPotion " : "TrainingStrike ") + before.ToString(culture) + " -> " + result + "\n");
++                    }
++                }
++            }
++            finally { listener.Stop(); }
++        }
++    }
++}
+diff --git a/Battlerite Server Emulator/Game/TrainingDummy.cs b/Battlerite Server Emulator/Game/TrainingDummy.cs
+new file mode 100644
+index 0000000..e6a405a
+--- /dev/null
++++ b/Battlerite Server Emulator/Game/TrainingDummy.cs	
+@@ -0,0 +1,58 @@
++using System;
++using System.Collections.Generic;
++using System.Globalization;
++using System.IO;
++using System.Linq;
++using StunShared;
++
++namespace SKYNET
++{
++    public sealed class TrainingDummy
++    {
++        public long TypeId { get; private set; }
++        public float MaxHealth { get; private set; }
++        public float Health { get; private set; }
++
++        public static TrainingDummy Load(string gameContentPath, float startingHealth)
++        {
++            using (var reader = new BinaryReader(File.OpenRead(Path.Combine(gameContentPath, "Gameplay.go.bin"))))
++            {
++                var content = SJSONBinary.Decode(reader);
++                var dummy = Records(content, "GameObjects").Single(entry =>
++                    (string)entry["Name"] == "ArenaDummy" &&
++                    (string)entry["Path"] == @"Characters\General\ArenaDummies\Standard");
++                var states = Records(dummy, "States").ToDictionary(state => (string)state["Name"]);
++                foreach (var name in new[] { "MaxHealth", "Health" })
++                {
++                    var state = states[name];
++                    var min = Convert.ToSingle(state["MinValue"], CultureInfo.InvariantCulture);
++                    var max = Convert.ToSingle(state["MaxValue"], CultureInfo.InvariantCulture);
++                    if ((string)state["ValueType"] != "Float" || (string)state["SyncType"] != "All" ||
++                        !(startingHealth > 0 && startingHealth >= min && startingHealth <= max))
++                        throw new InvalidDataException("Incompatible ArenaDummy state " + name);
++                }
++                return new TrainingDummy
++                {
++                    TypeId = Convert.ToInt64(dummy["Id"]),
++                    MaxHealth = startingHealth,
++                    Health = startingHealth
++                };
++            }
++        }
++
++        private static IEnumerable<Dictionary<string, object>> Records(Dictionary<string, object> record, string key)
++        {
++            return ((IEnumerable<object>)record[key]).Cast<Dictionary<string, object>>();
++        }
++
++        public void CastTrainingStrike(float damage = 10)
++        {
++            Health = Math.Max(0, Health - damage);
++        }
++
++        public void Heal(float amount)
++        {
++            Health = Math.Min(MaxHealth, Health + amount);
++        }
++    }
++}
+diff --git a/Battlerite Server Emulator/Game/VesperMatch.cs b/Battlerite Server Emulator/Game/VesperMatch.cs
+new file mode 100644
+index 0000000..c69eb65
+--- /dev/null
++++ b/Battlerite Server Emulator/Game/VesperMatch.cs	
+@@ -0,0 +1,146 @@
++using System;
++using System.Diagnostics;
++using System.Globalization;
++using System.IO;
++using System.Web.Script.Serialization;
++
++namespace SKYNET
++{
++    internal sealed class VesperMatch
++    {
++        public sealed class Kit
++        {
++            public double MoveSpeed, ChimeRange, ChimeCooldown, StepDistance, StepCooldown, EchoSeconds, ResonanceSeconds, KnellRange;
++            public float ChimeDamage, RecallDamage, KnellDamage;
++        }
++
++        private struct Point
++        {
++            public double X, Z;
++            public Point(double x, double z) { X=x; Z=z; }
++            public static Point operator +(Point a,Point b) { return new Point(a.X+b.X,a.Z+b.Z); }
++            public static Point operator -(Point a,Point b) { return new Point(a.X-b.X,a.Z-b.Z); }
++            public static Point operator *(Point a,double b) { return new Point(a.X*b,a.Z*b); }
++            public double Dot(Point b) { return X*b.X+Z*b.Z; }
++            public double Length { get { return Math.Sqrt(Dot(this)); } }
++            public Point Unit { get { return Length>0.00001 ? this*(1/Length) : new Point(); } }
++        }
++
++        private readonly Kit kit;
++        private readonly TrainingDummy dummy;
++        private readonly Point target, home, centre;
++        private Point player, echo;
++        private readonly Stopwatch clock=Stopwatch.StartNew();
++        private double nextChime,nextStep,echoUntil,marksUntil,lastMove;
++        private int marks;
++        private static readonly CultureInfo Format = CultureInfo.InvariantCulture;
++
++        public VesperMatch(string file, TrainingDummy targetDummy, float x,float z)
++        {
++            kit=new JavaScriptSerializer().Deserialize<Kit>(File.ReadAllText(file));
++            dummy=targetDummy;
++            target=new Point(x,z);
++            home=player=new Point(x,z-4);
++            centre=new Point(x,z-2);
++        }
++
++        private Point WithinArena(Point p)
++        {
++            Point offset=p-centre;
++            return offset.Length<=5.5 ? p : centre+offset.Unit*5.5;
++        }
++
++        private bool CrossesTarget(Point start,Point end,double width)
++        {
++            Point segment=end-start;
++            double distance=Math.Min(segment.Length,Math.Max(0,(target-start).Dot(segment.Unit)));
++            return (target-(start+segment.Unit*distance)).Length<=width;
++        }
++
++        private void Ring(float damage,double now)
++        {
++            dummy.CastTrainingStrike(damage);
++            marks=Math.Min(3,marks+1);
++            marksUntil=now+kit.ResonanceSeconds;
++        }
++
++        private string Act(string action,Point aim,double now)
++        {
++            if (action=="POLL") return "STATE";
++            if (action=="RESET")
++            {
++                player=home;
++                dummy.Heal(dummy.MaxHealth);
++                nextChime=nextStep=echoUntil=marksUntil=0;
++                marks=0;
++                return "RESET";
++            }
++            if (action=="MOVE")
++            {
++                double dt=Math.Min(0.08,now-lastMove);
++                player=WithinArena(player+aim.Unit*(kit.MoveSpeed*dt));
++                lastMove=now;
++                return "MOVE";
++            }
++            if (action=="STEP")
++            {
++                if (now<nextStep) return "COOLDOWN";
++                echo=player;
++                player=WithinArena(player+aim.Unit*kit.StepDistance);
++                echoUntil=now+kit.EchoSeconds;
++                nextStep=now+kit.StepCooldown;
++                return "STEP";
++            }
++            if (action=="RECALL")
++            {
++                if (echoUntil<=now) return "NOECHO";
++                bool hit=dummy.Health>0 && CrossesTarget(player,echo,0.95);
++                player=echo;
++                echoUntil=0;
++                if (hit) Ring(kit.RecallDamage,now);
++                return hit ? "RECALLHIT" : "RECALL";
++            }
++            if (dummy.Health<=0) return "DOWN";
++            if (action=="CHIME")
++            {
++                if (now<nextChime) return "COOLDOWN";
++                nextChime=now+kit.ChimeCooldown;
++                if (!CrossesTarget(player,player+aim.Unit*kit.ChimeRange,0.65)) return "MISS";
++                Ring(kit.ChimeDamage,now);
++                return "CHIME";
++            }
++            if (action=="KNELL")
++            {
++                if (marks<3) return "UNPRIMED";
++                if ((target-player).Length>kit.KnellRange) return "RANGE";
++                dummy.CastTrainingStrike(kit.KnellDamage);
++                marks=0;
++                marksUntil=0;
++                return "KNELL";
++            }
++            throw new InvalidDataException("Unknown champion action");
++        }
++
++        public void Serve(StreamReader reader, StreamWriter writer,string log)
++        {
++            if (reader.ReadLine()!="ENTER VESPER") return;
++            writer.WriteLine(string.Format(Format,"WORLD VESPER {0} {1} {2} {3} {4} {5} {6}",player.X,player.Z,
++                target.X,target.Z,dummy.Health,dummy.MaxHealth,kit.ChimeRange));
++            for(string line;(line=reader.ReadLine())!=null;)
++            {
++                string[] words=line.Split(' ');
++                double x,z;
++                if (words.Length!=3 || !double.TryParse(words[1],NumberStyles.Float,Format,out x) ||
++                    !double.TryParse(words[2],NumberStyles.Float,Format,out z) || !(Math.Abs(x)<=1000 && Math.Abs(z)<=1000)) return;
++                double now=clock.Elapsed.TotalSeconds;
++                if (marksUntil<=now) marks=0;
++                string result=Act(words[0],new Point(x,z),now);
++                string state=string.Format(Format,"{0} {1:F3} {2:F3} {3} {4} {5:F3} {6:F3} {7:F3} {8:F2} {9:F2} {10:F2}",result,
++                    player.X,player.Z,dummy.Health,marks,Math.Max(0,echoUntil-now),echo.X,echo.Z,
++                    Math.Max(0,nextChime-now),Math.Max(0,nextStep-now),Math.Max(0,marksUntil-now));
++                writer.WriteLine(state);
++                if (words[0]!="POLL") File.AppendAllText(log,words[0]+" => "+state+Environment.NewLine);
++            }
++        }
++    }
++}
+diff --git a/Battlerite Server Emulator/Network/LidgrenServer.cs b/Battlerite Server Emulator/Network/LidgrenServer.cs
+index 240e96a..7611f23 100644
+--- a/Battlerite Server Emulator/Network/LidgrenServer.cs	
++++ b/Battlerite Server Emulator/Network/LidgrenServer.cs	
+@@ -14,17 +14,27 @@ namespace SKYNET.Network
+     public class LidgrenServer : GameHandler
+     {
+         GameManager gameManager;
++        readonly bool localMatchTest;
++        public TrainingDummy Dummy { get; private set; }
+         
+         Dictionary<long, IPEndPoint[]> registeredHosts = new Dictionary<long, IPEndPoint[]>();
+         
+ 
+-        public LidgrenServer()
++        public LidgrenServer() : this(IPAddress.Parse("10.31.0.2"), 29000)
+         {
++        }
++
++        public LidgrenServer(IPAddress address, int port, TrainingDummy dummy = null)
++        {
++            localMatchTest = IPAddress.IsLoopback(address);
++            if (dummy != null && !localMatchTest)
++                throw new ArgumentException("The training test requires a loopback listener.", nameof(address));
++            Dummy = dummy;
+             
+ 
+             NetPeerConfiguration config = new NetPeerConfiguration("ProjectH");
+-            config.LocalAddress = IPAddress.Parse("10.31.0.2");
+-            config.Port = 29000;
++            config.LocalAddress = address;
++            config.Port = port;
+ 
+             //config.SetMessageTypeEnabled(Lidgren.NetIncomingMessageType.UnconnectedData, true);
+             //config.SetMessageTypeEnabled(Lidgren.NetIncomingMessageType.DiscoveryResponse, true);
+@@ -47,6 +57,7 @@ namespace SKYNET.Network
+             gameManager = new GameManager();
+ 
+             Thread packets = new Thread(new ThreadStart(this.PacketProcessor));
++            packets.IsBackground = true;
+             packets.Start();
+ 
+             
+@@ -79,6 +90,11 @@ namespace SKYNET.Network
+                 switch (msg.MessageType)
+                 {
+                     case NetIncomingMessageType.ConnectionApproval:
++                        if (localMatchTest && IPAddress.IsLoopback(msg.SenderEndpoint.Address))
++                        {
++                            msg.SenderConnection.Approve();
++                            ilog.Info("Accepted loopback transport connection");
++                        }
+                         //gameManager.tryApproveClient(server, msg.SenderConnection, msg.SenderConnection.m_remoteHailMessage);
+                         break;
+                     case NetIncomingMessageType.ErrorMessage:
+diff --git a/Battlerite Server Emulator/Program.cs b/Battlerite Server Emulator/Program.cs
+index 59579f0..45516cf 100644
+--- a/Battlerite Server Emulator/Program.cs	
++++ b/Battlerite Server Emulator/Program.cs	
+@@ -12,8 +12,45 @@ namespace SKYNET
+         /// The main entry point for the application.
+         /// </summary>
+         [STAThread]
+-        static void Main()
++        static void Main(string[] args)
+         {
++            if (args.Length == 3 && args[0] == "--offline-training")
++            {
++                OfflineTrainingMatch.Run(args[1], args[2]);
++                return;
++            }
++            bool verifyCast = args.Length == 3 && args[0] == "--check-training-cast";
++            if (verifyCast || (args.Length >= 2 && args.Length <= 3 && args[0] == "--local-match-test"))
++            {
++                string logPath = args[1];
++                BattleriteServer.ilog = new ILog();
++                BattleriteServer.ilog.OnNewMessage += (sender, line) =>
++                    System.IO.File.AppendAllText(logPath, line.Message + Environment.NewLine);
++                var dummy = args.Length == 3 ? TrainingDummy.Load(args[2], 100) : null;
++                var match = new Network.LidgrenServer(System.Net.IPAddress.Loopback, verifyCast ? 0 : 54321, dummy);
++                System.IO.File.AppendAllText(logPath, "Local match transport started" + Environment.NewLine);
++                try
++                {
++                    if (verifyCast)
++                    {
++                        var target = match.Dummy;
++                        float before = target.Health;
++                        target.CastTrainingStrike();
++                        System.IO.File.AppendAllText(logPath, string.Format(
++                            "In-process cast against ArenaDummy type {0}, max {1}, health {2} -> {3}{4}",
++                            target.TypeId, target.MaxHealth, before, target.Health, Environment.NewLine));
++                        if (before != 100 || target.Health != 90)
++                            throw new InvalidOperationException("Unexpected training damage");
++                    }
++                    else
++                        System.Threading.Thread.Sleep(TimeSpan.FromSeconds(60));
++                }
++                finally
++                {
++                    match.server.Shutdown("Local test finished");
++                }
++                return;
++            }
+             Application.EnableVisualStyles();
+             Application.SetCompatibleTextRenderingDefault(false);
+             Application.Run(new frmMain());
+diff --git a/Battlerite Server Emulator/frmMain.cs b/Battlerite Server Emulator/frmMain.cs
+index c52f1f3..21980bd 100644
+--- a/Battlerite Server Emulator/frmMain.cs	
++++ b/Battlerite Server Emulator/frmMain.cs	
+@@ -1,4 +1,4 @@
+-﻿using System;
++using System;
+ using System.Collections.Generic;
+ using System.Drawing;
+ using System.Linq;
+@@ -18,7 +18,7 @@ using System.Runtime.InteropServices;
+ using System.Drawing.Imaging;
+ using System.Threading;
+ using SKYNET.Properties;
+-using mshtml;
++
+ using StunGUI;
+ using System.Web.Script.Serialization;
+ using Newtonsoft.Json;

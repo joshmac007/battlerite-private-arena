@@ -1,0 +1,84 @@
+{
+  "scope": "First observed casting flag aligned to private M2. The private solver receives the observed caster and target coordinates each tick and the recorded shot headings at each launch. Travel is tested against those targets in open space. Original health changes can include other sources. Knockback motion, input latency, and arena geometry are outside this comparison.",
+  "cases": [
+    {
+      "recording": "261124-055058.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "version": 410,
+      "rites": [],
+      "originalFirstObservedCast": 540,
+      "originalChannel": 567,
+      "privateChannelOnOriginalTimeline": 567,
+      "originalChannelEnd": 596,
+      "privateChannelEndOnOriginalTimeline": 596,
+      "bolts": [
+        {
+          "originalLaunch": 568,
+          "privateLaunchOnOriginalTimeline": 568,
+          "launchPositionError": 0.007777971652510043,
+          "originalImpact": 573,
+          "privateImpactOnOriginalTimeline": 573,
+          "originalTarget": [
+            16,
+            1
+          ],
+          "privateTarget": [
+            16,
+            1
+          ],
+          "originalHealth": {
+            "priorObservationTick": 568,
+            "priorHealth": 18.0,
+            "health": 2.0,
+            "lossSincePriorObservation": 16.0
+          },
+          "privateDamage": 16
+        },
+        {
+          "originalLaunch": 581,
+          "privateLaunchOnOriginalTimeline": 581,
+          "launchPositionError": 0.009493265054809798,
+          "originalImpact": 587,
+          "privateImpactOnOriginalTimeline": 587,
+          "originalTarget": [
+            16,
+            1
+          ],
+          "privateTarget": [
+            16,
+            1
+          ],
+          "originalHealth": {
+            "priorObservationTick": 576,
+            "priorHealth": 1.0,
+            "health": -15.0,
+            "lossSincePriorObservation": 16.0
+          },
+          "privateDamage": 16
+        },
+        {
+          "originalLaunch": 596,
+          "privateLaunchOnOriginalTimeline": 596,
+          "launchPositionError": 0.008661975388148925,
+          "originalImpact": 602,
+          "privateImpactOnOriginalTimeline": 602,
+          "originalTarget": [
+            11,
+            1
+          ],
+          "privateTarget": [
+            11,
+            1
+          ],
+          "originalHealth": {
+            "priorObservationTick": 591,
+            "priorHealth": 47.0,
+            "health": 31.0,
+            "lossSincePriorObservation": 16.0
+          },
+          "privateDamage": 16
+        }
+      ]
+    }
+  ]
+}

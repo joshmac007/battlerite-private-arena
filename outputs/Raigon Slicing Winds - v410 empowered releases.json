@@ -1,0 +1,1177 @@
+{
+  "recordings": [
+    {
+      "recording": "261124-053721.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "version": 410,
+      "decodedSnapshots": 19556,
+      "explicitActivations": 0,
+      "cases": [
+        {
+          "release": 1628,
+          "owner": [
+            38,
+            1
+          ],
+          "ability": 482665525,
+          "meleeType": 1270733915,
+          "meleeTargets": "",
+          "meleeEnd": 1637,
+          "charges": [
+            {
+              "kind": 2019991535,
+              "start": 1416,
+              "end": 1628,
+              "sourceAbility": 1900368609
+            },
+            {
+              "kind": 839715930,
+              "start": 1628,
+              "end": 1846,
+              "sourceAbility": 482665525
+            }
+          ],
+          "projectiles": [
+            {
+              "entity": [
+                152,
+                1
+              ],
+              "type": 37028856,
+              "tick": 1629,
+              "millis": 55274,
+              "samples": [
+                {
+                  "tick": 1629,
+                  "millis": 55274,
+                  "fields": {
+                    "Range": "4.5",
+                    "StartPosition": "{X:-20.88 Y:0.08}",
+                    "Direction": "{X:0.95 Y:0.3}",
+                    "OriginalOwner": "{ Id: 38 Gen: 1}",
+                    "Targets": "",
+                    "Team": "1",
+                    "ServerCreateTime": "55.27",
+                    "Owner": "{ Id: 38 Gen: 1}",
+                    "AbilityType": "2689"
+                  }
+                },
+                {
+                  "tick": 1630,
+                  "millis": 55308,
+                  "fields": {
+                    "Range": "4.5",
+                    "StartPosition": "{X:-20.88 Y:0.08}",
+                    "Direction": "{X:0.95 Y:0.3}",
+                    "OriginalOwner": "{ Id: 38 Gen: 1}",
+                    "Targets": "",
+                    "Team": "1",
+                    "ServerCreateTime": "55.27",
+                    "Owner": "{ Id: 38 Gen: 1}",
+                    "AbilityType": "2689"
+                  }
+                }
+              ],
+              "end": 1643,
+              "endMillis": 55749,
+              "removal": {
+                "-845891075": [
+                  4,
+                  0.47455596923828125
+                ],
+                "-1913042087": [
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "release": 4354,
+          "owner": [
+            38,
+            1
+          ],
+          "ability": 482665525,
+          "meleeType": 1270733915,
+          "meleeTargets": "{ Id: 32 Gen: 1}",
+          "meleeEnd": 4375,
+          "charges": [
+            {
+              "kind": 2019991535,
+              "start": 4338,
+              "end": 4354,
+              "sourceAbility": 1900368609
+            }
+          ],
+          "projectiles": [
+            {
+              "entity": [
+                47,
+                2
+              ],
+              "type": 37028856,
+              "tick": 4355,
+              "millis": 147756,
+              "samples": [
+                {
+                  "tick": 4355,
+                  "millis": 147756,
+                  "fields": {
+                    "Range": "4.5",
+                    "StartPosition": "{X:0.86 Y:4.54}",
+                    "Direction": "{X:-0.99 Y:0}",
+                    "OriginalOwner": "{ Id: 38 Gen: 1}",
+                    "Targets": "{ Id: 32 Gen: 1}",
+                    "Team": "1",
+                    "ServerCreateTime": "147.75",
+                    "Owner": "{ Id: 38 Gen: 1}",
+                    "AbilityType": "2689"
+                  }
+                },
+                {
+                  "tick": 4356,
+                  "millis": 147790,
+                  "fields": {
+                    "Range": "4.5",
+                    "StartPosition": "{X:0.86 Y:4.54}",
+                    "Direction": "{X:-0.99 Y:0}",
+                    "OriginalOwner": "{ Id: 38 Gen: 1}",
+                    "Targets": "{ Id: 32 Gen: 1}",
+                    "Team": "1",
+                    "ServerCreateTime": "147.75",
+                    "Owner": "{ Id: 38 Gen: 1}",
+                    "AbilityType": "2689"
+                  }
+                }
+              ],
+              "end": 4393,
+              "endMillis": 148210,
+              "removal": {
+                "-845891075": [
+                  4,
+                  0.453948974609375
+                ],
+                "-1157246415": [
+                  6,
+                  [
+                    32,
+                    1
+                  ]
+                ],
+                "1661145854": [
+                  31,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "release": 4996,
+          "owner": [
+            38,
+            1
+          ],
+          "ability": 482665525,
+          "meleeType": 1270733915,
+          "meleeTargets": "{ Id: 26 Gen: 1}",
+          "meleeEnd": 5005,
+          "charges": [
+            {
+              "kind": 2019991535,
+              "start": 4979,
+              "end": 4996,
+              "sourceAbility": 1900368609
+            }
+          ],
+          "projectiles": [
+            {
+              "entity": [
+                202,
+                2
+              ],
+              "type": 37028856,
+              "tick": 4997,
+              "millis": 168697,
+              "samples": [
+                {
+                  "tick": 4997,
+                  "millis": 168697,
+                  "fields": {
+                    "Range": "4.5",
+                    "StartPosition": "{X:-9.74 Y:1.64}",
+                    "Direction": "{X:0.99 Y:0.05}",
+                    "OriginalOwner": "{ Id: 38 Gen: 1}",
+                    "Targets": "{ Id: 26 Gen: 1}",
+                    "Team": "1",
+                    "ServerCreateTime": "168.69",
+                    "Owner": "{ Id: 38 Gen: 1}",
+                    "AbilityType": "2689"
+                  }
+                },
+                {
+                  "tick": 4998,
+                  "millis": 168731,
+                  "fields": {
+                    "Range": "4.5",
+                    "StartPosition": "{X:-9.74 Y:1.64}",
+                    "Direction": "{X:0.99 Y:0.05}",
+                    "OriginalOwner": "{ Id: 38 Gen: 1}",
+                    "Targets": "{ Id: 26 Gen: 1}",
+                    "Team": "1",
+                    "ServerCreateTime": "168.69",
+                    "Owner": "{ Id: 38 Gen: 1}",
+                    "AbilityType": "2689"
+                  }
+                }
+              ],
+              "end": 5011,
+              "endMillis": 169172,
+              "removal": {
+                "-845891075": [
+                  4,
+                  0.4749908447265625
+                ],
+                "-1157246415": [
+                  6,
+                  [
+                    26,
+                    1
+                  ]
+                ],
+                "1661145854": [
+                  31,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "release": 5417,
+          "owner": [
+            38,
+            1
+          ],
+          "ability": 482665525,
+          "meleeType": 1270733915,
+          "meleeTargets": "",
+          "meleeEnd": 5426,
+          "charges": [
+            {
+              "kind": 2019991535,
+              "start": 5232,
+              "end": 5417,
+              "sourceAbility": 1900368609
+            }
+          ],
+          "projectiles": [
+            {
+              "entity": [
+                344,
+                2
+              ],
+              "type": 37028856,
+              "tick": 5418,
+              "millis": 182972,
+              "samples": [
+                {
+                  "tick": 5418,
+                  "millis": 182972,
+                  "fields": {
+                    "Range": "4.5",
+                    "StartPosition": "{X:8.55 Y:-1.45}",
+                    "Direction": "{X:-0.99 Y:-0.01}",
+                    "OriginalOwner": "{ Id: 38 Gen: 1}",
+                    "Targets": "",
+                    "Team": "1",
+                    "ServerCreateTime": "182.97",
+                    "Owner": "{ Id: 38 Gen: 1}",
+                    "AbilityType": "2689"
+                  }
+                },
+                {
+                  "tick": 5419,
+                  "millis": 183006,
+                  "fields": {
+                    "Range": "4.5",
+                    "StartPosition": "{X:8.55 Y:-1.45}",
+                    "Direction": "{X:-0.99 Y:-0.01}",
+                    "OriginalOwner": "{ Id: 38 Gen: 1}",
+                    "Targets": "",
+                    "Team": "1",
+                    "ServerCreateTime": "182.97",
+                    "Owner": "{ Id: 38 Gen: 1}",
+                    "AbilityType": "2689"
+                  }
+                },
+                {
+                  "tick": 5424,
+                  "millis": 183176,
+                  "fields": {
+                    "Targets": "{ Id: 32 Gen: 1}"
+                  }
+                },
+                {
+                  "tick": 5425,
+                  "millis": 183210,
+                  "fields": {
+                    "Targets": "{ Id: 32 Gen: 1}"
+                  }
+                }
+              ],
+              "end": 5432,
+              "endMillis": 183448,
+              "removal": {
+                "-845891075": [
+                  4,
+                  0.4754180908203125
+                ],
+                "-1157246415": [
+                  6,
+                  [
+                    32,
+                    1
+                  ]
+                ],
+                "1661145854": [
+                  31,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "release": 7618,
+          "owner": [
+            380,
+            2
+          ],
+          "ability": 482665525,
+          "meleeType": 1270733915,
+          "meleeTargets": "",
+          "meleeEnd": 7627,
+          "charges": [
+            {
+              "kind": 2019991535,
+              "start": 7586,
+              "end": 7618,
+              "sourceAbility": 1900368609
+            }
+          ],
+          "projectiles": [
+            {
+              "entity": [
+                843,
+                2
+              ],
+              "type": 37028856,
+              "tick": 7619,
+              "millis": 256791,
+              "samples": [
+                {
+                  "tick": 7619,
+                  "millis": 256791,
+                  "fields": {
+                    "Range": "4.5",
+                    "StartPosition": "{X:-5.02 Y:8.56}",
+                    "Direction": "{X:-0.9 Y:-0.42}",
+                    "OriginalOwner": "{ Id: 380 Gen: 2}",
+                    "Targets": "",
+                    "Team": "1",
+                    "ServerCreateTime": "256.79",
+                    "Owner": "{ Id: 380 Gen: 2}",
+                    "AbilityType": "2689"
+                  }
+                },
+                {
+                  "tick": 7621,
+                  "millis": 256859,
+                  "fields": {
+                    "Range": "4.5",
+                    "StartPosition": "{X:-5.02 Y:8.56}",
+                    "Direction": "{X:-0.9 Y:-0.42}",
+                    "OriginalOwner": "{ Id: 380 Gen: 2}",
+                    "Targets": "",
+                    "Team": "1",
+                    "ServerCreateTime": "256.79",
+                    "Owner": "{ Id: 380 Gen: 2}",
+                    "AbilityType": "2689"
+                  }
+                },
+                {
+                  "tick": 7625,
+                  "millis": 256995,
+                  "fields": {
+                    "Targets": "{ Id: 385 Gen: 2}"
+                  }
+                }
+              ],
+              "end": 7633,
+              "endMillis": 257266,
+              "removal": {
+                "-845891075": [
+                  4,
+                  0.47503662109375
+                ],
+                "-1157246415": [
+                  6,
+                  [
+                    385,
+                    2
+                  ]
+                ],
+                "1661145854": [
+                  31,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "release": 9610,
+          "owner": [
+            380,
+            2
+          ],
+          "ability": 482665525,
+          "meleeType": 1270733915,
+          "meleeTargets": "{ Id: 385 Gen: 2}",
+          "meleeEnd": 9619,
+          "charges": [
+            {
+              "kind": 2019991535,
+              "start": 9594,
+              "end": 9610,
+              "sourceAbility": 1900368609
+            }
+          ],
+          "projectiles": [
+            {
+              "entity": [
+                690,
+                3
+              ],
+              "type": 37028856,
+              "tick": 9611,
+              "millis": 324403,
+              "samples": [
+                {
+                  "tick": 9611,
+                  "millis": 324403,
+                  "fields": {
+                    "Range": "4.5",
+                    "StartPosition": "{X:-1.24 Y:1.65}",
+                    "Direction": "{X:-0.99 Y:-0.01}",
+                    "OriginalOwner": "{ Id: 380 Gen: 2}",
+                    "Targets": "{ Id: 385 Gen: 2}",
+                    "Team": "1",
+                    "ServerCreateTime": "324.4",
+                    "Owner": "{ Id: 380 Gen: 2}",
+                    "AbilityType": "2689"
+                  }
+                }
+              ],
+              "end": 9625,
+              "endMillis": 324877,
+              "removal": {
+                "-845891075": [
+                  4,
+                  0.4747314453125
+                ],
+                "-1157246415": [
+                  6,
+                  [
+                    385,
+                    2
+                  ]
+                ],
+                "1661145854": [
+                  31,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "release": 9851,
+          "owner": [
+            380,
+            2
+          ],
+          "ability": 482665525,
+          "meleeType": 1270733915,
+          "meleeTargets": "{ Id: 386 Gen: 2}",
+          "meleeEnd": 9860,
+          "charges": [
+            {
+              "kind": 2019991535,
+              "start": 9833,
+              "end": 9851,
+              "sourceAbility": 1900368609
+            }
+          ],
+          "projectiles": [
+            {
+              "entity": [
+                790,
+                3
+              ],
+              "type": 37028856,
+              "tick": 9852,
+              "millis": 332575,
+              "samples": [
+                {
+                  "tick": 9852,
+                  "millis": 332575,
+                  "fields": {
+                    "Range": "4.5",
+                    "StartPosition": "{X:-2.73 Y:-2.48}",
+                    "Direction": "{X:-0.41 Y:-0.91}",
+                    "OriginalOwner": "{ Id: 380 Gen: 2}",
+                    "Targets": "{ Id: 386 Gen: 2}",
+                    "Team": "1",
+                    "ServerCreateTime": "332.57",
+                    "Owner": "{ Id: 380 Gen: 2}",
+                    "AbilityType": "2689"
+                  }
+                },
+                {
+                  "tick": 9853,
+                  "millis": 332609,
+                  "fields": {
+                    "Range": "4.5",
+                    "StartPosition": "{X:-2.73 Y:-2.48}",
+                    "Direction": "{X:-0.41 Y:-0.91}",
+                    "OriginalOwner": "{ Id: 380 Gen: 2}",
+                    "Targets": "{ Id: 386 Gen: 2}",
+                    "Team": "1",
+                    "ServerCreateTime": "332.57",
+                    "Owner": "{ Id: 380 Gen: 2}",
+                    "AbilityType": "2689"
+                  }
+                }
+              ],
+              "end": 9863,
+              "endMillis": 332949,
+              "removal": {
+                "-6723727": [
+                  1,
+                  1
+                ],
+                "262886846": [
+                  5,
+                  [
+                    -4.418036460876465,
+                    -6.107587814331055
+                  ]
+                ],
+                "-1404948945": [
+                  5,
+                  [
+                    0.7182002067565918,
+                    0.6958364844322205
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "release": 14100,
+          "owner": [
+            32,
+            3
+          ],
+          "ability": 482665525,
+          "meleeType": 1270733915,
+          "meleeTargets": "{ Id: 395 Gen: 4}",
+          "meleeEnd": 14109,
+          "charges": [
+            {
+              "kind": 2019991535,
+              "start": 14080,
+              "end": 14100,
+              "sourceAbility": 1900368609
+            }
+          ],
+          "projectiles": [
+            {
+              "entity": [
+                144,
+                5
+              ],
+              "type": 37028856,
+              "tick": 14101,
+              "millis": 473404,
+              "samples": [
+                {
+                  "tick": 14101,
+                  "millis": 473404,
+                  "fields": {
+                    "Range": "4.5",
+                    "StartPosition": "{X:-0.55 Y:-0.35}",
+                    "Direction": "{X:0.91 Y:0.41}",
+                    "OriginalOwner": "{ Id: 32 Gen: 3}",
+                    "Targets": "{ Id: 395 Gen: 4}",
+                    "Team": "1",
+                    "ServerCreateTime": "473.4",
+                    "Owner": "{ Id: 32 Gen: 3}",
+                    "AbilityType": "2689"
+                  }
+                },
+                {
+                  "tick": 14103,
+                  "millis": 473471,
+                  "fields": {
+                    "Targets": "{ Id: 395 Gen: 4},{ Id: 408 Gen: 4}"
+                  }
+                },
+                {
+                  "tick": 14105,
+                  "millis": 473539,
+                  "fields": {
+                    "Targets": "{ Id: 395 Gen: 4},{ Id: 408 Gen: 4}"
+                  }
+                }
+              ],
+              "end": 14115,
+              "endMillis": 473878,
+              "removal": {
+                "-845891075": [
+                  4,
+                  0.47406005859375
+                ],
+                "-1157246415": [
+                  6,
+                  [
+                    408,
+                    4
+                  ]
+                ],
+                "1661145854": [
+                  31,
+                  2
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "release": 14674,
+          "owner": [
+            32,
+            3
+          ],
+          "ability": 482665525,
+          "meleeType": 1270733915,
+          "meleeTargets": "",
+          "meleeEnd": 14683,
+          "charges": [
+            {
+              "kind": 2019991535,
+              "start": 14657,
+              "end": 14674,
+              "sourceAbility": 1900368609
+            }
+          ],
+          "projectiles": [
+            {
+              "entity": [
+                351,
+                5
+              ],
+              "type": 37028856,
+              "tick": 14675,
+              "millis": 492867,
+              "samples": [
+                {
+                  "tick": 14675,
+                  "millis": 492867,
+                  "fields": {
+                    "Range": "4.5",
+                    "StartPosition": "{X:0.44 Y:0.26}",
+                    "Direction": "{X:-0.76 Y:-0.64}",
+                    "OriginalOwner": "{ Id: 32 Gen: 3}",
+                    "Targets": "",
+                    "Team": "1",
+                    "ServerCreateTime": "492.86",
+                    "Owner": "{ Id: 32 Gen: 3}",
+                    "AbilityType": "2689"
+                  }
+                },
+                {
+                  "tick": 14677,
+                  "millis": 492935,
+                  "fields": {
+                    "Range": "4.5",
+                    "StartPosition": "{X:0.44 Y:0.26}",
+                    "Direction": "{X:-0.76 Y:-0.64}",
+                    "OriginalOwner": "{ Id: 32 Gen: 3}",
+                    "Targets": "",
+                    "Team": "1",
+                    "ServerCreateTime": "492.86",
+                    "Owner": "{ Id: 32 Gen: 3}",
+                    "AbilityType": "2689"
+                  }
+                },
+                {
+                  "tick": 14682,
+                  "millis": 493104,
+                  "fields": {
+                    "Targets": "{ Id: 298 Gen: 5}"
+                  }
+                },
+                {
+                  "tick": 14683,
+                  "millis": 493138,
+                  "fields": {
+                    "Targets": "{ Id: 298 Gen: 5}"
+                  }
+                }
+              ],
+              "end": 14689,
+              "endMillis": 493343,
+              "removal": {
+                "-845891075": [
+                  4,
+                  0.475677490234375
+                ],
+                "-1157246415": [
+                  6,
+                  [
+                    298,
+                    5
+                  ]
+                ],
+                "1661145854": [
+                  31,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "release": 16775,
+          "owner": [
+            430,
+            5
+          ],
+          "ability": 482665525,
+          "meleeType": 1270733915,
+          "meleeTargets": "",
+          "meleeEnd": 16784,
+          "charges": [
+            {
+              "kind": 2019991535,
+              "start": 16598,
+              "end": 16775,
+              "sourceAbility": 1900368609
+            }
+          ],
+          "projectiles": [
+            {
+              "entity": [
+                657,
+                5
+              ],
+              "type": 37028856,
+              "tick": 16776,
+              "millis": 563290,
+              "samples": [
+                {
+                  "tick": 16776,
+                  "millis": 563290,
+                  "fields": {
+                    "Range": "4.5",
+                    "StartPosition": "{X:-2.26 Y:-2.01}",
+                    "Direction": "{X:0.92 Y:0.38}",
+                    "OriginalOwner": "{ Id: 430 Gen: 5}",
+                    "Targets": "",
+                    "Team": "1",
+                    "ServerCreateTime": "563.29",
+                    "Owner": "{ Id: 430 Gen: 5}",
+                    "AbilityType": "2689"
+                  }
+                },
+                {
+                  "tick": 16777,
+                  "millis": 563324,
+                  "fields": {
+                    "Range": "4.5",
+                    "StartPosition": "{X:-2.26 Y:-2.01}",
+                    "Direction": "{X:0.92 Y:0.38}",
+                    "OriginalOwner": "{ Id: 430 Gen: 5}",
+                    "Targets": "",
+                    "Team": "1",
+                    "ServerCreateTime": "563.29",
+                    "Owner": "{ Id: 430 Gen: 5}",
+                    "AbilityType": "2689"
+                  }
+                },
+                {
+                  "tick": 16779,
+                  "millis": 563392,
+                  "fields": {
+                    "Targets": "{ Id: 613 Gen: 5}"
+                  }
+                },
+                {
+                  "tick": 16780,
+                  "millis": 563426,
+                  "fields": {
+                    "Targets": "{ Id: 613 Gen: 5}"
+                  }
+                },
+                {
+                  "tick": 16786,
+                  "millis": 563629,
+                  "fields": {
+                    "Targets": "{ Id: 613 Gen: 5},{ Id: 432 Gen: 5}"
+                  }
+                },
+                {
+                  "tick": 16787,
+                  "millis": 563663,
+                  "fields": {
+                    "Targets": "{ Id: 613 Gen: 5},{ Id: 432 Gen: 5}"
+                  }
+                }
+              ],
+              "end": 16790,
+              "endMillis": 563765,
+              "removal": {
+                "-845891075": [
+                  4,
+                  0.4752197265625
+                ],
+                "-1157246415": [
+                  6,
+                  [
+                    432,
+                    5
+                  ]
+                ],
+                "1661145854": [
+                  31,
+                  2
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "release": 17022,
+          "owner": [
+            430,
+            5
+          ],
+          "ability": 482665525,
+          "meleeType": 1270733915,
+          "meleeTargets": "",
+          "meleeEnd": 17031,
+          "charges": [
+            {
+              "kind": 2019991535,
+              "start": 16887,
+              "end": 17022,
+              "sourceAbility": 1900368609
+            }
+          ],
+          "projectiles": [
+            {
+              "entity": [
+                756,
+                5
+              ],
+              "type": 37028856,
+              "tick": 17023,
+              "millis": 571675,
+              "samples": [
+                {
+                  "tick": 17023,
+                  "millis": 571675,
+                  "fields": {
+                    "Range": "4.5",
+                    "StartPosition": "{X:-2.24 Y:-1.02}",
+                    "Direction": "{X:0.89 Y:0.44}",
+                    "OriginalOwner": "{ Id: 430 Gen: 5}",
+                    "Targets": "",
+                    "Team": "1",
+                    "ServerCreateTime": "571.67",
+                    "Owner": "{ Id: 430 Gen: 5}",
+                    "AbilityType": "2689"
+                  }
+                },
+                {
+                  "tick": 17024,
+                  "millis": 571709,
+                  "fields": {
+                    "Range": "4.5",
+                    "StartPosition": "{X:-2.24 Y:-1.02}",
+                    "Direction": "{X:0.89 Y:0.44}",
+                    "OriginalOwner": "{ Id: 430 Gen: 5}",
+                    "Targets": "",
+                    "Team": "1",
+                    "ServerCreateTime": "571.67",
+                    "Owner": "{ Id: 430 Gen: 5}",
+                    "AbilityType": "2689"
+                  }
+                }
+              ],
+              "end": 17037,
+              "endMillis": 572150,
+              "removal": {
+                "-845891075": [
+                  4,
+                  0.47528076171875
+                ],
+                "-1913042087": [
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "release": 17300,
+          "owner": [
+            430,
+            5
+          ],
+          "ability": 482665525,
+          "meleeType": 1270733915,
+          "meleeTargets": "",
+          "meleeEnd": 17309,
+          "charges": [
+            {
+              "kind": 2019991535,
+              "start": 17267,
+              "end": 17300,
+              "sourceAbility": 1900368609
+            }
+          ],
+          "projectiles": [
+            {
+              "entity": [
+                825,
+                5
+              ],
+              "type": 37028856,
+              "tick": 17301,
+              "millis": 581107,
+              "samples": [
+                {
+                  "tick": 17301,
+                  "millis": 581107,
+                  "fields": {
+                    "Range": "4.5",
+                    "StartPosition": "{X:-3.34 Y:1.93}",
+                    "Direction": "{X:-0.82 Y:-0.56}",
+                    "OriginalOwner": "{ Id: 430 Gen: 5}",
+                    "Targets": "",
+                    "Team": "1",
+                    "ServerCreateTime": "581.1",
+                    "Owner": "{ Id: 430 Gen: 5}",
+                    "AbilityType": "2689"
+                  }
+                },
+                {
+                  "tick": 17302,
+                  "millis": 581141,
+                  "fields": {
+                    "Range": "4.5",
+                    "StartPosition": "{X:-3.34 Y:1.93}",
+                    "Direction": "{X:-0.82 Y:-0.56}",
+                    "OriginalOwner": "{ Id: 430 Gen: 5}",
+                    "Targets": "",
+                    "Team": "1",
+                    "ServerCreateTime": "581.1",
+                    "Owner": "{ Id: 430 Gen: 5}",
+                    "AbilityType": "2689"
+                  }
+                }
+              ],
+              "end": 17315,
+              "endMillis": 581582,
+              "removal": {
+                "-845891075": [
+                  4,
+                  0.4754638671875
+                ],
+                "-1913042087": [
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "release": 17547,
+          "owner": [
+            430,
+            5
+          ],
+          "ability": 482665525,
+          "meleeType": 1270733915,
+          "meleeTargets": "",
+          "meleeEnd": 17556,
+          "charges": [
+            {
+              "kind": 2019991535,
+              "start": 17506,
+              "end": 17547,
+              "sourceAbility": 1900368609
+            }
+          ],
+          "projectiles": [
+            {
+              "entity": [
+                89,
+                6
+              ],
+              "type": 37028856,
+              "tick": 17548,
+              "millis": 589499,
+              "samples": [
+                {
+                  "tick": 17548,
+                  "millis": 589499,
+                  "fields": {
+                    "Range": "4.5",
+                    "StartPosition": "{X:-0.33 Y:6.9}",
+                    "Direction": "{X:-0.88 Y:-0.47}",
+                    "OriginalOwner": "{ Id: 430 Gen: 5}",
+                    "Targets": "",
+                    "Team": "1",
+                    "ServerCreateTime": "589.49",
+                    "Owner": "{ Id: 430 Gen: 5}",
+                    "AbilityType": "2689"
+                  }
+                },
+                {
+                  "tick": 17549,
+                  "millis": 589533,
+                  "fields": {
+                    "Range": "4.5",
+                    "StartPosition": "{X:-0.33 Y:6.9}",
+                    "Direction": "{X:-0.88 Y:-0.47}",
+                    "OriginalOwner": "{ Id: 430 Gen: 5}",
+                    "Targets": "",
+                    "Team": "1",
+                    "ServerCreateTime": "589.49",
+                    "Owner": "{ Id: 430 Gen: 5}",
+                    "AbilityType": "2689"
+                  }
+                }
+              ],
+              "end": 17562,
+              "endMillis": 589974,
+              "removal": {
+                "-845891075": [
+                  4,
+                  0.47540283203125
+                ],
+                "-1913042087": [
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "release": 17786,
+          "owner": [
+            430,
+            5
+          ],
+          "ability": 482665525,
+          "meleeType": 1270733915,
+          "meleeTargets": "{ Id: 432 Gen: 5}",
+          "meleeEnd": 17795,
+          "charges": [
+            {
+              "kind": 2019991535,
+              "start": 17770,
+              "end": 17786,
+              "sourceAbility": 1900368609
+            }
+          ],
+          "projectiles": [
+            {
+              "entity": [
+                148,
+                6
+              ],
+              "type": 37028856,
+              "tick": 17787,
+              "millis": 597612,
+              "samples": [
+                {
+                  "tick": 17787,
+                  "millis": 597612,
+                  "fields": {
+                    "Range": "4.5",
+                    "StartPosition": "{X:0.27 Y:-4.12}",
+                    "Direction": "{X:-0.18 Y:0.98}",
+                    "OriginalOwner": "{ Id: 430 Gen: 5}",
+                    "Targets": "{ Id: 432 Gen: 5}",
+                    "Team": "1",
+                    "ServerCreateTime": "597.61",
+                    "Owner": "{ Id: 430 Gen: 5}",
+                    "AbilityType": "2689"
+                  }
+                },
+                {
+                  "tick": 17789,
+                  "millis": 597680,
+                  "fields": {
+                    "Range": "4.5",
+                    "StartPosition": "{X:0.27 Y:-4.12}",
+                    "Direction": "{X:-0.18 Y:0.98}",
+                    "OriginalOwner": "{ Id: 430 Gen: 5}",
+                    "Targets": "{ Id: 432 Gen: 5}",
+                    "Team": "1",
+                    "ServerCreateTime": "597.61",
+                    "Owner": "{ Id: 430 Gen: 5}",
+                    "AbilityType": "2689"
+                  }
+                }
+              ],
+              "end": 17801,
+              "endMillis": 598087,
+              "removal": {
+                "-845891075": [
+                  4,
+                  0.4747314453125
+                ],
+                "-1157246415": [
+                  6,
+                  [
+                    432,
+                    5
+                  ]
+                ],
+                "1661145854": [
+                  31,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "projectiles": 14,
+      "unmatchedProjectiles": 0
+    }
+  ]
+}

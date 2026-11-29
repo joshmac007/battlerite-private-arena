@@ -1,0 +1,1164 @@
+{
+  "recording": "261124-055058.clientreplay",
+  "gameplayVersion": 410,
+  "assetRevision": 70607,
+  "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+  "ability": 503632860,
+  "status": 322727625,
+  "casts": 35,
+  "statusApplications": 36,
+  "analyzedFullDurations": 26,
+  "casesWithFourIsolatedOnePointFiveHealthChanges": 6,
+  "unparsedWorldSnapshots": {},
+  "unparsedActorEntries": {},
+  "scope": "Each group lists all observed target health changes within 45 ms of one authored pulse in the original base ability. Other damage or healing may overlap. Empty groups have no measured health change in that window.",
+  "cases": [
+    {
+      "cast": 2841,
+      "owner": [
+        20,
+        1
+      ],
+      "equippedBattlerites": [
+        1967360634,
+        473718270,
+        366089384,
+        1569020024,
+        1884098191
+      ],
+      "status": [
+        201,
+        1
+      ],
+      "applied": 2849,
+      "ended": 2966,
+      "target": [
+        26,
+        1
+      ],
+      "durationMillis": 3971,
+      "observedHealthChangesByPulse": [
+        [
+          {
+            "tick": 2878,
+            "fromApplicationMillis": 984,
+            "healthChange": -1.5
+          }
+        ],
+        [
+          {
+            "tick": 2907,
+            "fromApplicationMillis": 1969,
+            "healthChange": -1.5
+          }
+        ],
+        [
+          {
+            "tick": 2937,
+            "fromApplicationMillis": 2987,
+            "healthChange": -1.5
+          }
+        ],
+        [
+          {
+            "tick": 2966,
+            "fromApplicationMillis": 3971,
+            "healthChange": -1.5
+          }
+        ]
+      ]
+    },
+    {
+      "cast": 3145,
+      "owner": [
+        20,
+        1
+      ],
+      "equippedBattlerites": [
+        1967360634,
+        473718270,
+        366089384,
+        1569020024,
+        1884098191
+      ],
+      "status": [
+        274,
+        1
+      ],
+      "applied": 3151,
+      "ended": 3268,
+      "target": [
+        32,
+        1
+      ],
+      "durationMillis": 3968,
+      "observedHealthChangesByPulse": [
+        [
+          {
+            "tick": 3180,
+            "fromApplicationMillis": 982,
+            "healthChange": -1.5
+          }
+        ],
+        [
+          {
+            "tick": 3210,
+            "fromApplicationMillis": 2000,
+            "healthChange": -1.5
+          }
+        ],
+        [
+          {
+            "tick": 3239,
+            "fromApplicationMillis": 2984,
+            "healthChange": -1.5
+          }
+        ],
+        []
+      ]
+    },
+    {
+      "cast": 3703,
+      "owner": [
+        20,
+        1
+      ],
+      "equippedBattlerites": [
+        1967360634,
+        473718270,
+        366089384,
+        1569020024,
+        1884098191
+      ],
+      "status": [
+        416,
+        1
+      ],
+      "applied": 3728,
+      "ended": 3845,
+      "target": [
+        26,
+        1
+      ],
+      "durationMillis": 3968,
+      "observedHealthChangesByPulse": [
+        [
+          {
+            "tick": 3757,
+            "fromApplicationMillis": 984,
+            "healthChange": -1.4
+          }
+        ],
+        [
+          {
+            "tick": 3786,
+            "fromApplicationMillis": 1967,
+            "healthChange": -1.5
+          }
+        ],
+        [
+          {
+            "tick": 3816,
+            "fromApplicationMillis": 2984,
+            "healthChange": -1.5
+          }
+        ],
+        [
+          {
+            "tick": 3845,
+            "fromApplicationMillis": 3968,
+            "healthChange": -1.5
+          }
+        ]
+      ]
+    },
+    {
+      "cast": 4179,
+      "owner": [
+        20,
+        1
+      ],
+      "equippedBattlerites": [
+        1967360634,
+        473718270,
+        366089384,
+        1569020024,
+        1884098191
+      ],
+      "status": [
+        621,
+        1
+      ],
+      "applied": 4207,
+      "ended": 4324,
+      "target": [
+        32,
+        1
+      ],
+      "durationMillis": 3968,
+      "observedHealthChangesByPulse": [
+        [
+          {
+            "tick": 4236,
+            "fromApplicationMillis": 984,
+            "healthChange": -1.5
+          }
+        ],
+        [
+          {
+            "tick": 4265,
+            "fromApplicationMillis": 1966,
+            "healthChange": -1.5
+          }
+        ],
+        [
+          {
+            "tick": 4295,
+            "fromApplicationMillis": 2984,
+            "healthChange": -1.5
+          }
+        ],
+        [
+          {
+            "tick": 4324,
+            "fromApplicationMillis": 3968,
+            "healthChange": -1.5
+          }
+        ]
+      ]
+    },
+    {
+      "cast": 4417,
+      "owner": [
+        20,
+        1
+      ],
+      "equippedBattlerites": [
+        1967360634,
+        473718270,
+        366089384,
+        1569020024,
+        1884098191
+      ],
+      "status": [
+        643,
+        1
+      ],
+      "applied": 4445,
+      "ended": 4587,
+      "target": [
+        26,
+        1
+      ],
+      "durationMillis": 3977,
+      "observedHealthChangesByPulse": [
+        [
+          {
+            "tick": 4474,
+            "fromApplicationMillis": 984,
+            "healthChange": -1.5
+          }
+        ],
+        [
+          {
+            "tick": 4504,
+            "fromApplicationMillis": 2000,
+            "healthChange": -1.5
+          }
+        ],
+        [
+          {
+            "tick": 4533,
+            "fromApplicationMillis": 2983,
+            "healthChange": -1.5
+          }
+        ],
+        [
+          {
+            "tick": 4587,
+            "fromApplicationMillis": 3977,
+            "healthChange": -1.5
+          }
+        ]
+      ]
+    },
+    {
+      "cast": 4742,
+      "owner": [
+        20,
+        1
+      ],
+      "equippedBattlerites": [
+        1967360634,
+        473718270,
+        366089384,
+        1569020024,
+        1884098191
+      ],
+      "status": [
+        688,
+        1
+      ],
+      "applied": 4770,
+      "ended": 4888,
+      "target": [
+        26,
+        1
+      ],
+      "durationMillis": 4000,
+      "observedHealthChangesByPulse": [
+        [
+          {
+            "tick": 4799,
+            "fromApplicationMillis": 982,
+            "healthChange": -1.3
+          }
+        ],
+        [
+          {
+            "tick": 4829,
+            "fromApplicationMillis": 2000,
+            "healthChange": -1.4
+          }
+        ],
+        [
+          {
+            "tick": 4858,
+            "fromApplicationMillis": 2983,
+            "healthChange": -1.3
+          }
+        ],
+        [
+          {
+            "tick": 4888,
+            "fromApplicationMillis": 4000,
+            "healthChange": -5.5
+          }
+        ]
+      ]
+    },
+    {
+      "cast": 5235,
+      "owner": [
+        20,
+        1
+      ],
+      "equippedBattlerites": [
+        1967360634,
+        473718270,
+        366089384,
+        1569020024,
+        1884098191
+      ],
+      "status": [
+        756,
+        1
+      ],
+      "applied": 5240,
+      "ended": 5358,
+      "target": [
+        32,
+        1
+      ],
+      "durationMillis": 4000,
+      "observedHealthChangesByPulse": [
+        [],
+        [],
+        [],
+        [
+          {
+            "tick": 5358,
+            "fromApplicationMillis": 4000,
+            "healthChange": -1.5
+          }
+        ]
+      ]
+    },
+    {
+      "cast": 5434,
+      "owner": [
+        20,
+        1
+      ],
+      "equippedBattlerites": [
+        1967360634,
+        473718270,
+        366089384,
+        1569020024,
+        1884098191
+      ],
+      "status": [
+        774,
+        1
+      ],
+      "applied": 5459,
+      "ended": 5576,
+      "target": [
+        32,
+        1
+      ],
+      "durationMillis": 3968,
+      "observedHealthChangesByPulse": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "cast": 8052,
+      "owner": [
+        18,
+        2
+      ],
+      "equippedBattlerites": [
+        1967360634,
+        473718270,
+        366089384,
+        1569020024,
+        1884098191
+      ],
+      "status": [
+        313,
+        2
+      ],
+      "applied": 8056,
+      "ended": 8173,
+      "target": [
+        54,
+        2
+      ],
+      "durationMillis": 3972,
+      "observedHealthChangesByPulse": [
+        [
+          {
+            "tick": 8085,
+            "fromApplicationMillis": 983,
+            "healthChange": -1.4
+          }
+        ],
+        [
+          {
+            "tick": 8114,
+            "fromApplicationMillis": 1967,
+            "healthChange": -1.4
+          }
+        ],
+        [
+          {
+            "tick": 8144,
+            "fromApplicationMillis": 2985,
+            "healthChange": -1.4
+          }
+        ],
+        [
+          {
+            "tick": 8173,
+            "fromApplicationMillis": 3972,
+            "healthChange": -1.4
+          }
+        ]
+      ]
+    },
+    {
+      "cast": 11018,
+      "owner": [
+        604,
+        2
+      ],
+      "equippedBattlerites": [
+        1967360634,
+        473718270,
+        366089384,
+        1569020024,
+        1884098191
+      ],
+      "status": [
+        766,
+        2
+      ],
+      "applied": 11045,
+      "ended": 11162,
+      "target": [
+        624,
+        2
+      ],
+      "durationMillis": 3969,
+      "observedHealthChangesByPulse": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "cast": 11293,
+      "owner": [
+        604,
+        2
+      ],
+      "equippedBattlerites": [
+        1967360634,
+        473718270,
+        366089384,
+        1569020024,
+        1884098191
+      ],
+      "status": [
+        824,
+        2
+      ],
+      "applied": 11320,
+      "ended": 11437,
+      "target": [
+        624,
+        2
+      ],
+      "durationMillis": 3973,
+      "observedHealthChangesByPulse": [
+        [],
+        [],
+        [
+          {
+            "tick": 11408,
+            "fromApplicationMillis": 2988,
+            "healthChange": -1.5
+          }
+        ],
+        []
+      ]
+    },
+    {
+      "cast": 11754,
+      "owner": [
+        604,
+        2
+      ],
+      "equippedBattlerites": [
+        1967360634,
+        473718270,
+        366089384,
+        1569020024,
+        1884098191
+      ],
+      "status": [
+        61,
+        3
+      ],
+      "applied": 11757,
+      "ended": 11874,
+      "target": [
+        624,
+        2
+      ],
+      "durationMillis": 3970,
+      "observedHealthChangesByPulse": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "cast": 12120,
+      "owner": [
+        604,
+        2
+      ],
+      "equippedBattlerites": [
+        1967360634,
+        473718270,
+        366089384,
+        1569020024,
+        1884098191
+      ],
+      "status": [
+        177,
+        3
+      ],
+      "applied": 12122,
+      "ended": 12239,
+      "target": [
+        624,
+        2
+      ],
+      "durationMillis": 3972,
+      "observedHealthChangesByPulse": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "cast": 12671,
+      "owner": [
+        604,
+        2
+      ],
+      "equippedBattlerites": [
+        1967360634,
+        473718270,
+        366089384,
+        1569020024,
+        1884098191
+      ],
+      "status": [
+        301,
+        3
+      ],
+      "applied": 12698,
+      "ended": 12816,
+      "target": [
+        624,
+        2
+      ],
+      "durationMillis": 4000,
+      "observedHealthChangesByPulse": [
+        [],
+        [
+          {
+            "tick": 12757,
+            "fromApplicationMillis": 2000,
+            "healthChange": -1.5
+          }
+        ],
+        [],
+        [
+          {
+            "tick": 12816,
+            "fromApplicationMillis": 4000,
+            "healthChange": -1.5
+          },
+          {
+            "tick": 12817,
+            "fromApplicationMillis": 4034,
+            "healthChange": -8.0
+          }
+        ]
+      ]
+    },
+    {
+      "cast": 13140,
+      "owner": [
+        604,
+        2
+      ],
+      "equippedBattlerites": [
+        1967360634,
+        473718270,
+        366089384,
+        1569020024,
+        1884098191
+      ],
+      "status": [
+        418,
+        3
+      ],
+      "applied": 13167,
+      "ended": 13284,
+      "target": [
+        623,
+        2
+      ],
+      "durationMillis": 3966,
+      "observedHealthChangesByPulse": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "cast": 13405,
+      "owner": [
+        604,
+        2
+      ],
+      "equippedBattlerites": [
+        1967360634,
+        473718270,
+        366089384,
+        1569020024,
+        1884098191
+      ],
+      "status": [
+        450,
+        3
+      ],
+      "applied": 13431,
+      "ended": 13548,
+      "target": [
+        624,
+        2
+      ],
+      "durationMillis": 3985,
+      "observedHealthChangesByPulse": [
+        [
+          {
+            "tick": 13460,
+            "fromApplicationMillis": 984,
+            "healthChange": -1.5
+          }
+        ],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "cast": 13784,
+      "owner": [
+        604,
+        2
+      ],
+      "equippedBattlerites": [
+        1967360634,
+        473718270,
+        366089384,
+        1569020024,
+        1884098191
+      ],
+      "status": [
+        541,
+        3
+      ],
+      "applied": 13790,
+      "ended": 13907,
+      "target": [
+        623,
+        2
+      ],
+      "durationMillis": 3979,
+      "observedHealthChangesByPulse": [
+        [
+          {
+            "tick": 13819,
+            "fromApplicationMillis": 983,
+            "healthChange": -1.3
+          }
+        ],
+        [
+          {
+            "tick": 13848,
+            "fromApplicationMillis": 1968,
+            "healthChange": -1.4
+          }
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "cast": 14609,
+      "owner": [
+        650,
+        3
+      ],
+      "equippedBattlerites": [
+        1967360634,
+        473718270,
+        366089384,
+        1569020024,
+        1884098191
+      ],
+      "status": [
+        663,
+        3
+      ],
+      "applied": 14615,
+      "ended": 14732,
+      "target": [
+        677,
+        3
+      ],
+      "durationMillis": 3970,
+      "observedHealthChangesByPulse": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "cast": 16144,
+      "owner": [
+        650,
+        3
+      ],
+      "equippedBattlerites": [
+        1967360634,
+        473718270,
+        366089384,
+        1569020024,
+        1884098191
+      ],
+      "status": [
+        30,
+        3
+      ],
+      "applied": 16151,
+      "ended": 16268,
+      "target": [
+        669,
+        3
+      ],
+      "durationMillis": 3970,
+      "observedHealthChangesByPulse": [
+        [
+          {
+            "tick": 16180,
+            "fromApplicationMillis": 984,
+            "healthChange": -1.5
+          }
+        ],
+        [
+          {
+            "tick": 16209,
+            "fromApplicationMillis": 1968,
+            "healthChange": -1.5
+          }
+        ],
+        [
+          {
+            "tick": 16239,
+            "fromApplicationMillis": 2986,
+            "healthChange": -1.5
+          }
+        ],
+        [
+          {
+            "tick": 16268,
+            "fromApplicationMillis": 3970,
+            "healthChange": -1.5
+          }
+        ]
+      ]
+    },
+    {
+      "cast": 17105,
+      "owner": [
+        650,
+        3
+      ],
+      "equippedBattlerites": [
+        1967360634,
+        473718270,
+        366089384,
+        1569020024,
+        1884098191
+      ],
+      "status": [
+        244,
+        4
+      ],
+      "applied": 17129,
+      "ended": 17246,
+      "target": [
+        669,
+        3
+      ],
+      "durationMillis": 3969,
+      "observedHealthChangesByPulse": [
+        [],
+        [
+          {
+            "tick": 17187,
+            "fromApplicationMillis": 1968,
+            "healthChange": -1.5
+          }
+        ],
+        [
+          {
+            "tick": 17217,
+            "fromApplicationMillis": 2984,
+            "healthChange": -1.5
+          }
+        ],
+        [
+          {
+            "tick": 17246,
+            "fromApplicationMillis": 3969,
+            "healthChange": -1.5
+          }
+        ]
+      ]
+    },
+    {
+      "cast": 17398,
+      "owner": [
+        650,
+        3
+      ],
+      "equippedBattlerites": [
+        1967360634,
+        473718270,
+        366089384,
+        1569020024,
+        1884098191
+      ],
+      "status": [
+        310,
+        4
+      ],
+      "applied": 17424,
+      "ended": 17542,
+      "target": [
+        669,
+        3
+      ],
+      "durationMillis": 3999,
+      "observedHealthChangesByPulse": [
+        [
+          {
+            "tick": 17453,
+            "fromApplicationMillis": 983,
+            "healthChange": -1.5
+          }
+        ],
+        [
+          {
+            "tick": 17483,
+            "fromApplicationMillis": 1999,
+            "healthChange": -1.5
+          }
+        ],
+        [
+          {
+            "tick": 17512,
+            "fromApplicationMillis": 2982,
+            "healthChange": -1.5
+          }
+        ],
+        [
+          {
+            "tick": 17542,
+            "fromApplicationMillis": 3999,
+            "healthChange": -1.5
+          }
+        ]
+      ]
+    },
+    {
+      "cast": 17745,
+      "owner": [
+        650,
+        3
+      ],
+      "equippedBattlerites": [
+        1967360634,
+        473718270,
+        366089384,
+        1569020024,
+        1884098191
+      ],
+      "status": [
+        361,
+        4
+      ],
+      "applied": 17750,
+      "ended": 17867,
+      "target": [
+        669,
+        3
+      ],
+      "durationMillis": 3973,
+      "observedHealthChangesByPulse": [
+        [
+          {
+            "tick": 17779,
+            "fromApplicationMillis": 987,
+            "healthChange": -1.5
+          }
+        ],
+        [
+          {
+            "tick": 17808,
+            "fromApplicationMillis": 1972,
+            "healthChange": -1.5
+          }
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "cast": 17745,
+      "owner": [
+        650,
+        3
+      ],
+      "equippedBattlerites": [
+        1967360634,
+        473718270,
+        366089384,
+        1569020024,
+        1884098191
+      ],
+      "status": [
+        385,
+        4
+      ],
+      "applied": 17772,
+      "ended": 17889,
+      "target": [
+        643,
+        3
+      ],
+      "durationMillis": 3969,
+      "observedHealthChangesByPulse": [
+        [
+          {
+            "tick": 17801,
+            "fromApplicationMillis": 985,
+            "healthChange": -1.5
+          }
+        ],
+        [
+          {
+            "tick": 17830,
+            "fromApplicationMillis": 1970,
+            "healthChange": -1.5
+          }
+        ],
+        [
+          {
+            "tick": 17860,
+            "fromApplicationMillis": 2987,
+            "healthChange": -1.5
+          }
+        ],
+        [
+          {
+            "tick": 17889,
+            "fromApplicationMillis": 3969,
+            "healthChange": -1.5
+          }
+        ]
+      ]
+    },
+    {
+      "cast": 17987,
+      "owner": [
+        650,
+        3
+      ],
+      "equippedBattlerites": [
+        1967360634,
+        473718270,
+        366089384,
+        1569020024,
+        1884098191
+      ],
+      "status": [
+        424,
+        4
+      ],
+      "applied": 18013,
+      "ended": 18155,
+      "target": [
+        669,
+        3
+      ],
+      "durationMillis": 3977,
+      "observedHealthChangesByPulse": [
+        [],
+        [
+          {
+            "tick": 18072,
+            "fromApplicationMillis": 1998,
+            "healthChange": -1.5
+          }
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "cast": 18210,
+      "owner": [
+        650,
+        3
+      ],
+      "equippedBattlerites": [
+        1967360634,
+        473718270,
+        366089384,
+        1569020024,
+        1884098191
+      ],
+      "status": [
+        486,
+        4
+      ],
+      "applied": 18236,
+      "ended": 18354,
+      "target": [
+        669,
+        3
+      ],
+      "durationMillis": 3999,
+      "observedHealthChangesByPulse": [
+        [
+          {
+            "tick": 18265,
+            "fromApplicationMillis": 983,
+            "healthChange": -1.4
+          }
+        ],
+        [
+          {
+            "tick": 18295,
+            "fromApplicationMillis": 1999,
+            "healthChange": -1.3
+          }
+        ],
+        [
+          {
+            "tick": 18324,
+            "fromApplicationMillis": 2982,
+            "healthChange": -1.4
+          }
+        ],
+        [
+          {
+            "tick": 18354,
+            "fromApplicationMillis": 3999,
+            "healthChange": -1.3
+          }
+        ]
+      ]
+    },
+    {
+      "cast": 19052,
+      "owner": [
+        650,
+        3
+      ],
+      "equippedBattlerites": [
+        1967360634,
+        473718270,
+        366089384,
+        1569020024,
+        1884098191
+      ],
+      "status": [
+        81,
+        5
+      ],
+      "applied": 19073,
+      "ended": 19200,
+      "target": [
+        643,
+        3
+      ],
+      "durationMillis": 3998,
+      "observedHealthChangesByPulse": [
+        [],
+        [],
+        [],
+        []
+      ]
+    }
+  ]
+}

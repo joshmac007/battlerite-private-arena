@@ -1,0 +1,467 @@
+{
+  "scope": "Each case reconstructs one Fireball using measured release transforms and the last observed target pose. The attack runs at the private simulation clock of 30 Hz. Recorded directional components have two decimal places. Additional actors, terrain and unrelated damage are outside the fixture.",
+  "casts": 15,
+  "sameDamage": 15,
+  "sameImpactTick": 10,
+  "sameImpactAtOriginalClock": 14,
+  "maxLaunchPositionError": 0.01321611925860279,
+  "recordings": [
+    {
+      "recording": "260623-093850.clientreplay",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "gameplayVersion": 410,
+      "cases": [
+        {
+          "tick": 227,
+          "ability": 2031258179,
+          "direction": [
+            0.54,
+            0.83
+          ],
+          "caster": [
+            -19.25,
+            -1.5
+          ],
+          "dummy": [
+            -17.0,
+            2.0
+          ],
+          "originalStart": [
+            -19.0,
+            -1.3
+          ],
+          "launchPositionError": 0.004007779456749594,
+          "originalFlightTicks": 5,
+          "privateFlightTicks": 5,
+          "privateContactSeconds": 0.16495408860013094,
+          "firstOriginalTickAtOrAfterComputedContact": 5,
+          "originalRemovalSeconds": 0.172,
+          "privateWindupTicks": 9,
+          "originalDamage": 15.0,
+          "privateDamage": 15,
+          "privateEnergyGain": 6
+        },
+        {
+          "tick": 249,
+          "ability": 436368160,
+          "direction": [
+            0.21,
+            0.97
+          ],
+          "caster": [
+            -18.085165,
+            -1.5
+          ],
+          "dummy": [
+            -17.0,
+            2.0
+          ],
+          "originalStart": [
+            -18.11,
+            -1.18
+          ],
+          "launchPositionError": 0.010978418710993778,
+          "originalFlightTicks": 5,
+          "privateFlightTicks": 5,
+          "privateContactSeconds": 0.14191033624084373,
+          "firstOriginalTickAtOrAfterComputedContact": 5,
+          "originalRemovalSeconds": 0.172,
+          "privateWindupTicks": 9,
+          "originalDamage": 15.0,
+          "privateDamage": 15,
+          "privateEnergyGain": 6
+        },
+        {
+          "tick": 270,
+          "ability": 2031258179,
+          "direction": [
+            -0.12,
+            0.99
+          ],
+          "caster": [
+            -16.78159,
+            -1.96348584
+          ],
+          "dummy": [
+            -17.0,
+            2.0
+          ],
+          "originalStart": [
+            -16.72,
+            -1.65
+          ],
+          "launchPositionError": 0.0039628915413534,
+          "originalFlightTicks": 5,
+          "privateFlightTicks": 5,
+          "privateContactSeconds": 0.15418466169664533,
+          "firstOriginalTickAtOrAfterComputedContact": 5,
+          "originalRemovalSeconds": 0.17,
+          "privateWindupTicks": 9,
+          "originalDamage": 15.0,
+          "privateDamage": 15,
+          "privateEnergyGain": 6
+        },
+        {
+          "tick": 291,
+          "ability": 436368160,
+          "direction": [
+            -0.37,
+            0.92
+          ],
+          "caster": [
+            -15.8371782,
+            -2.01103878
+          ],
+          "dummy": [
+            -17.0,
+            2.0
+          ],
+          "originalStart": [
+            -16.04,
+            -1.77
+          ],
+          "launchPositionError": 0.0018948637751407193,
+          "originalFlightTicks": 6,
+          "privateFlightTicks": 6,
+          "privateContactSeconds": 0.17328383375107295,
+          "firstOriginalTickAtOrAfterComputedContact": 6,
+          "originalRemovalSeconds": 0.206,
+          "privateWindupTicks": 9,
+          "originalDamage": 15.0,
+          "privateDamage": 15,
+          "privateEnergyGain": 6
+        },
+        {
+          "tick": 321,
+          "ability": 2031258179,
+          "direction": [
+            0.64,
+            -0.76
+          ],
+          "caster": [
+            -14.0465059,
+            -1.97393978
+          ],
+          "dummy": [
+            -12.19,
+            -5.02
+          ],
+          "originalStart": [
+            -13.92,
+            -2.26
+          ],
+          "launchPositionError": 0.012507708238802791,
+          "originalFlightTicks": 4,
+          "privateFlightTicks": 5,
+          "privateContactSeconds": 0.1356571166912044,
+          "firstOriginalTickAtOrAfterComputedContact": 4,
+          "originalRemovalSeconds": 0.138,
+          "privateWindupTicks": 9,
+          "originalDamage": 15.0,
+          "privateDamage": 15,
+          "privateEnergyGain": 6
+        },
+        {
+          "tick": 343,
+          "ability": 436368160,
+          "direction": [
+            0.59,
+            -0.8
+          ],
+          "caster": [
+            -14.1678591,
+            -1.43990576
+          ],
+          "dummy": [
+            -12.19,
+            -5.02
+          ],
+          "originalStart": [
+            -13.9,
+            -1.62
+          ],
+          "launchPositionError": 0.009526839499721463,
+          "originalFlightTicks": 6,
+          "privateFlightTicks": 6,
+          "privateContactSeconds": 0.17308818424629496,
+          "firstOriginalTickAtOrAfterComputedContact": 6,
+          "originalRemovalSeconds": 0.206,
+          "privateWindupTicks": 9,
+          "originalDamage": 15.0,
+          "privateDamage": 15,
+          "privateEnergyGain": 6
+        },
+        {
+          "tick": 393,
+          "ability": 2031258179,
+          "direction": [
+            0.66,
+            -0.74
+          ],
+          "caster": [
+            -14.1678591,
+            -2.87254477
+          ],
+          "dummy": [
+            -11.13,
+            -6.09
+          ],
+          "originalStart": [
+            -14.04,
+            -3.16
+          ],
+          "launchPositionError": 0.004102781293732094,
+          "originalFlightTicks": 6,
+          "privateFlightTicks": 6,
+          "privateContactSeconds": 0.18066324172473633,
+          "firstOriginalTickAtOrAfterComputedContact": 6,
+          "originalRemovalSeconds": 0.206,
+          "privateWindupTicks": 9,
+          "originalDamage": 15.0,
+          "privateDamage": 15,
+          "privateEnergyGain": 6
+        },
+        {
+          "tick": 414,
+          "ability": 436368160,
+          "direction": [
+            0.69,
+            -0.72
+          ],
+          "caster": [
+            -13.9651127,
+            -3.84436
+          ],
+          "dummy": [
+            -11.13,
+            -6.09
+          ],
+          "originalStart": [
+            -13.68,
+            -3.99
+          ],
+          "launchPositionError": 0.005626574991605149,
+          "originalFlightTicks": 4,
+          "privateFlightTicks": 5,
+          "privateContactSeconds": 0.13740921558149466,
+          "firstOriginalTickAtOrAfterComputedContact": null,
+          "originalRemovalSeconds": 0.137,
+          "privateWindupTicks": 9,
+          "originalDamage": 15.0,
+          "privateDamage": 15,
+          "privateEnergyGain": 6
+        },
+        {
+          "tick": 435,
+          "ability": 2031258179,
+          "direction": [
+            0.54,
+            -0.83
+          ],
+          "caster": [
+            -13.3817482,
+            -3.02540612
+          ],
+          "dummy": [
+            -11.13,
+            -6.09
+          ],
+          "originalStart": [
+            -13.3,
+            -3.33
+          ],
+          "launchPositionError": 0.002416433057170109,
+          "originalFlightTicks": 5,
+          "privateFlightTicks": 5,
+          "privateContactSeconds": 0.14745154877505087,
+          "firstOriginalTickAtOrAfterComputedContact": 5,
+          "originalRemovalSeconds": 0.171,
+          "privateWindupTicks": 9,
+          "originalDamage": 15.0,
+          "privateDamage": 15,
+          "privateEnergyGain": 6
+        },
+        {
+          "tick": 456,
+          "ability": 436368160,
+          "direction": [
+            0.51,
+            -0.85
+          ],
+          "caster": [
+            -13.2398262,
+            -3.01700521
+          ],
+          "dummy": [
+            -11.13,
+            -6.09
+          ],
+          "originalStart": [
+            -13.0,
+            -3.22
+          ],
+          "launchPositionError": 0.002816658688983476,
+          "originalFlightTicks": 5,
+          "privateFlightTicks": 5,
+          "privateContactSeconds": 0.14054075778681274,
+          "firstOriginalTickAtOrAfterComputedContact": 5,
+          "originalRemovalSeconds": 0.171,
+          "privateWindupTicks": 9,
+          "originalDamage": 15.0,
+          "privateDamage": 15,
+          "privateEnergyGain": 6
+        },
+        {
+          "tick": 477,
+          "ability": 2031258179,
+          "direction": [
+            0.51,
+            -0.85
+          ],
+          "caster": [
+            -12.459918,
+            -3.746331
+          ],
+          "dummy": [
+            -10.06,
+            -7.15
+          ],
+          "originalStart": [
+            -12.39,
+            -4.05
+          ],
+          "launchPositionError": 0.005198457299910632,
+          "originalFlightTicks": 5,
+          "privateFlightTicks": 6,
+          "privateContactSeconds": 0.16947349406589887,
+          "firstOriginalTickAtOrAfterComputedContact": 5,
+          "originalRemovalSeconds": 0.171,
+          "privateWindupTicks": 9,
+          "originalDamage": 15.0,
+          "privateDamage": 15,
+          "privateEnergyGain": 6
+        },
+        {
+          "tick": 498,
+          "ability": 436368160,
+          "direction": [
+            0.5,
+            -0.86
+          ],
+          "caster": [
+            -11.70483,
+            -3.89041471
+          ],
+          "dummy": [
+            -10.06,
+            -7.15
+          ],
+          "originalStart": [
+            -11.46,
+            -4.09
+          ],
+          "launchPositionError": 0.012165420088862832,
+          "originalFlightTicks": 5,
+          "privateFlightTicks": 5,
+          "privateContactSeconds": 0.1390054091719875,
+          "firstOriginalTickAtOrAfterComputedContact": 5,
+          "originalRemovalSeconds": 0.172,
+          "privateWindupTicks": 9,
+          "originalDamage": 15.0,
+          "privateDamage": 15,
+          "privateEnergyGain": 6
+        },
+        {
+          "tick": 520,
+          "ability": 2031258179,
+          "direction": [
+            0.48,
+            -0.87
+          ],
+          "caster": [
+            -11.8076086,
+            -3.27737021
+          ],
+          "dummy": [
+            -10.06,
+            -7.15
+          ],
+          "originalStart": [
+            -11.74,
+            -3.58
+          ],
+          "launchPositionError": 0.01321611925860279,
+          "originalFlightTicks": 5,
+          "privateFlightTicks": 6,
+          "privateContactSeconds": 0.17043211886841458,
+          "firstOriginalTickAtOrAfterComputedContact": 5,
+          "originalRemovalSeconds": 0.171,
+          "privateWindupTicks": 9,
+          "originalDamage": 15.0,
+          "privateDamage": 15,
+          "privateEnergyGain": 6
+        },
+        {
+          "tick": 541,
+          "ability": 436368160,
+          "direction": [
+            0.53,
+            -0.84
+          ],
+          "caster": [
+            -12.3886833,
+            -3.17738056
+          ],
+          "dummy": [
+            -10.06,
+            -7.15
+          ],
+          "originalStart": [
+            -12.14,
+            -3.37
+          ],
+          "launchPositionError": 0.008722421240106751,
+          "originalFlightTicks": 6,
+          "privateFlightTicks": 6,
+          "privateContactSeconds": 0.19099515504782394,
+          "firstOriginalTickAtOrAfterComputedContact": 6,
+          "originalRemovalSeconds": 0.206,
+          "privateWindupTicks": 9,
+          "originalDamage": 15.0,
+          "privateDamage": 15,
+          "privateEnergyGain": 6
+        },
+        {
+          "tick": 562,
+          "ability": 2031258179,
+          "direction": [
+            0.5,
+            -0.86
+          ],
+          "caster": [
+            -12.4231281,
+            -2.58883715
+          ],
+          "dummy": [
+            -9.29,
+            -9.1
+          ],
+          "originalStart": [
+            -12.35,
+            -2.89
+          ],
+          "launchPositionError": 0.012195761290988587,
+          "originalFlightTicks": 10,
+          "privateFlightTicks": 11,
+          "privateContactSeconds": 0.3406983336727244,
+          "firstOriginalTickAtOrAfterComputedContact": 10,
+          "originalRemovalSeconds": 0.343,
+          "privateWindupTicks": 9,
+          "originalDamage": 15.0,
+          "privateDamage": 15,
+          "privateEnergyGain": 6
+        }
+      ]
+    }
+  ]
+}

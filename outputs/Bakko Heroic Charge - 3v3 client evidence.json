@@ -1,0 +1,1415 @@
+{
+  "gameplayVersion": 410,
+  "privateMatch": "6-mixed-b930a969",
+  "hostSha256": "ac9a227a18222ffb67f586bbe72d343a24742e8aef653847db52eabcd4c0a5dd",
+  "installedHostSha256": "ac9a227a18222ffb67f586bbe72d343a24742e8aef653847db52eabcd4c0a5dd",
+  "releaseZipSha256": "a16f197b171bfa06bdf077040af78d7187845d25f9d126988bc17de4558d82be",
+  "registrySha256": "d3b00469c0582aa2539d0145cd7ffd1a14efd0dea853ee0d10e1ff16285a16f0",
+  "clients": [
+    {
+      "client": "client-1",
+      "recording": "261128-201553.clientreplay",
+      "snapshotCount": 1445,
+      "unparsedSnapshots": {},
+      "unparsedActorEntries": {},
+      "observedOwnerCooldownDeadline": null,
+      "sampledClientMotion": [
+        {
+          "tick": 1266,
+          "actor": 210,
+          "clientPosition": [
+            0.0404853038,
+            0.9895808
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 1.3804155948628278
+        },
+        {
+          "tick": 1266,
+          "actor": 212,
+          "clientPosition": [
+            -1.29120946,
+            1.0036279
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 1.54864684396218
+        },
+        {
+          "tick": 1269,
+          "actor": 210,
+          "clientPosition": [
+            -2.72383928,
+            1.01749039
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 1.38405043743854
+        },
+        {
+          "tick": 1269,
+          "actor": 212,
+          "clientPosition": [
+            -3.543259,
+            1.01903915
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 0.7034961630069859
+        },
+        {
+          "tick": 1272,
+          "actor": 210,
+          "clientPosition": [
+            -1.19040835,
+            1.00279188
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 0.1494510463909332
+        },
+        {
+          "tick": 1272,
+          "actor": 212,
+          "clientPosition": [
+            -2.98269272,
+            1.02205956
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 0.14293683559993622
+        },
+        {
+          "tick": 1275,
+          "actor": 210,
+          "clientPosition": [
+            -1.33751082,
+            1.00437152
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 0.002340095260283028
+        },
+        {
+          "tick": 1275,
+          "actor": 212,
+          "clientPosition": [
+            -2.85486436,
+            1.02016962
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 0.015103679757741045
+        },
+        {
+          "tick": 1278,
+          "actor": 210,
+          "clientPosition": [
+            -1.3394804,
+            1.00439274
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 0.00037040095572220196
+        },
+        {
+          "tick": 1278,
+          "actor": 212,
+          "clientPosition": [
+            -2.85599947,
+            1.02067983
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 0.016236072972273582
+        },
+        {
+          "tick": 1281,
+          "actor": 210,
+          "clientPosition": [
+            -1.33980286,
+            1.0043962
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 4.7922403946247585e-05
+        },
+        {
+          "tick": 1281,
+          "actor": 212,
+          "clientPosition": [
+            -2.843065,
+            1.020539
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 0.003300836319722592
+        }
+      ],
+      "maxClientServerPositionDifference": 1.54864684396218,
+      "combat": {
+        "cast": {
+          "release": 1264,
+          "owner": [
+            210,
+            1
+          ],
+          "object": 1629871224,
+          "ability": 16920816,
+          "endpoint": [
+            -13.990000000000009,
+            1.1399999999999864
+          ],
+          "duration": 0.75,
+          "removedTick": 1280,
+          "effects": [
+            {
+              "tick": 1265,
+              "object": 1902894321,
+              "target": [
+                212,
+                1
+              ],
+              "removedTick": 1274
+            },
+            {
+              "tick": 1274,
+              "object": 34,
+              "target": [
+                200,
+                1
+              ],
+              "removedTick": 1304
+            },
+            {
+              "tick": 1274,
+              "object": 39,
+              "target": [
+                200,
+                1
+              ],
+              "removedTick": 1283
+            },
+            {
+              "tick": 1274,
+              "object": 34,
+              "target": [
+                212,
+                1
+              ],
+              "removedTick": 1304
+            }
+          ],
+          "equippedBattlerites": [
+            1649637372
+          ]
+        },
+        "windupTicks": 24,
+        "energySpentOnRelease": 100,
+        "primary": 212,
+        "grabDamage": 35,
+        "impactDamage": 28,
+        "nearbyTarget": 200,
+        "nearbyDamage": 28,
+        "stunTicks": 30,
+        "nearbyKnockbackTicks": 9
+      }
+    },
+    {
+      "client": "client-2",
+      "recording": "261128-201602.clientreplay",
+      "snapshotCount": 1445,
+      "unparsedSnapshots": {},
+      "unparsedActorEntries": {},
+      "observedOwnerCooldownDeadline": 43.3,
+      "sampledClientMotion": [
+        {
+          "tick": 1266,
+          "actor": 210,
+          "clientPosition": [
+            -2.10130787,
+            1.01478207
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 0.7615279090333591
+        },
+        {
+          "tick": 1266,
+          "actor": 212,
+          "clientPosition": [
+            -1.01013684,
+            0.9998998
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 1.8297435213142828
+        },
+        {
+          "tick": 1269,
+          "actor": 210,
+          "clientPosition": [
+            -1.66912949,
+            1.00888765
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 0.3293093343207949
+        },
+        {
+          "tick": 1269,
+          "actor": 212,
+          "clientPosition": [
+            -3.30971,
+            1.016608
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 0.4699617809779954
+        },
+        {
+          "tick": 1272,
+          "actor": 210,
+          "clientPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 0.0
+        },
+        {
+          "tick": 1272,
+          "actor": 212,
+          "clientPosition": [
+            -2.89987063,
+            1.01991689
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 0.06010912757847171
+        },
+        {
+          "tick": 1275,
+          "actor": 210,
+          "clientPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 0.0
+        },
+        {
+          "tick": 1275,
+          "actor": 212,
+          "clientPosition": [
+            -2.813,
+            1.01956868
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 0.026780663174611682
+        },
+        {
+          "tick": 1278,
+          "actor": 210,
+          "clientPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 0.0
+        },
+        {
+          "tick": 1278,
+          "actor": 212,
+          "clientPosition": [
+            -2.813,
+            1.01956868
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 0.026780663174611682
+        },
+        {
+          "tick": 1281,
+          "actor": 210,
+          "clientPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 0.0
+        },
+        {
+          "tick": 1281,
+          "actor": 212,
+          "clientPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 0.0
+        }
+      ],
+      "maxClientServerPositionDifference": 1.8297435213142828,
+      "combat": {
+        "cast": {
+          "release": 1264,
+          "owner": [
+            210,
+            1
+          ],
+          "object": 1629871224,
+          "ability": 16920816,
+          "endpoint": [
+            -13.990000000000009,
+            1.1399999999999864
+          ],
+          "duration": 0.75,
+          "removedTick": 1280,
+          "effects": [
+            {
+              "tick": 1265,
+              "object": 1902894321,
+              "target": [
+                212,
+                1
+              ],
+              "removedTick": 1274
+            },
+            {
+              "tick": 1274,
+              "object": 34,
+              "target": [
+                200,
+                1
+              ],
+              "removedTick": 1304
+            },
+            {
+              "tick": 1274,
+              "object": 39,
+              "target": [
+                200,
+                1
+              ],
+              "removedTick": 1283
+            },
+            {
+              "tick": 1274,
+              "object": 34,
+              "target": [
+                212,
+                1
+              ],
+              "removedTick": 1304
+            }
+          ],
+          "equippedBattlerites": [
+            1649637372
+          ]
+        },
+        "windupTicks": 24,
+        "energySpentOnRelease": 100,
+        "primary": 212,
+        "grabDamage": 35,
+        "impactDamage": 28,
+        "nearbyTarget": 200,
+        "nearbyDamage": 28,
+        "stunTicks": 30,
+        "nearbyKnockbackTicks": 9
+      }
+    },
+    {
+      "client": "client-3",
+      "recording": "261128-201605.clientreplay",
+      "snapshotCount": 1445,
+      "unparsedSnapshots": {},
+      "unparsedActorEntries": {},
+      "observedOwnerCooldownDeadline": null,
+      "sampledClientMotion": [
+        {
+          "tick": 1266,
+          "actor": 210,
+          "clientPosition": [
+            0.006371647,
+            0.989940643
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 1.3463000408391568
+        },
+        {
+          "tick": 1266,
+          "actor": 212,
+          "clientPosition": [
+            -2.80269432,
+            1.01951861
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 0.03708310786967174
+        },
+        {
+          "tick": 1269,
+          "actor": 210,
+          "clientPosition": [
+            0.006371647,
+            0.989940643
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 1.3463000408391568
+        },
+        {
+          "tick": 1269,
+          "actor": 212,
+          "clientPosition": [
+            -2.80269432,
+            1.01951861
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 0.03708310786967174
+        },
+        {
+          "tick": 1272,
+          "actor": 210,
+          "clientPosition": [
+            -1.8954277,
+            1.01049221
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 0.5556103576452363
+        },
+        {
+          "tick": 1272,
+          "actor": 212,
+          "clientPosition": [
+            -2.95764542,
+            1.02118254
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 0.1178830186300603
+        },
+        {
+          "tick": 1275,
+          "actor": 210,
+          "clientPosition": [
+            -1.30707645,
+            1.00404477
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 0.032776219238908416
+        },
+        {
+          "tick": 1275,
+          "actor": 212,
+          "clientPosition": [
+            -2.80269432,
+            1.01951861
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 0.03708310786967174
+        },
+        {
+          "tick": 1278,
+          "actor": 210,
+          "clientPosition": [
+            -1.33764875,
+            1.00437307
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 0.0022021565686842883
+        },
+        {
+          "tick": 1278,
+          "actor": 212,
+          "clientPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 0.0
+        },
+        {
+          "tick": 1281,
+          "actor": 210,
+          "clientPosition": [
+            -1.33975887,
+            1.00439572
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 9.191501346338629e-05
+        },
+        {
+          "tick": 1281,
+          "actor": 212,
+          "clientPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 0.0
+        }
+      ],
+      "maxClientServerPositionDifference": 1.3463000408391568,
+      "combat": {
+        "cast": {
+          "release": 1264,
+          "owner": [
+            210,
+            1
+          ],
+          "object": 1629871224,
+          "ability": 16920816,
+          "endpoint": [
+            -13.990000000000009,
+            1.1399999999999864
+          ],
+          "duration": 0.75,
+          "removedTick": 1280,
+          "effects": [
+            {
+              "tick": 1265,
+              "object": 1902894321,
+              "target": [
+                212,
+                1
+              ],
+              "removedTick": 1274
+            },
+            {
+              "tick": 1274,
+              "object": 34,
+              "target": [
+                200,
+                1
+              ],
+              "removedTick": 1304
+            },
+            {
+              "tick": 1274,
+              "object": 39,
+              "target": [
+                200,
+                1
+              ],
+              "removedTick": 1283
+            },
+            {
+              "tick": 1274,
+              "object": 34,
+              "target": [
+                212,
+                1
+              ],
+              "removedTick": 1304
+            }
+          ],
+          "equippedBattlerites": [
+            1649637372
+          ]
+        },
+        "windupTicks": 24,
+        "energySpentOnRelease": 100,
+        "primary": 212,
+        "grabDamage": 35,
+        "impactDamage": 28,
+        "nearbyTarget": 200,
+        "nearbyDamage": 28,
+        "stunTicks": 30,
+        "nearbyKnockbackTicks": 9
+      }
+    },
+    {
+      "client": "client-4",
+      "recording": "261128-201608.clientreplay",
+      "snapshotCount": 1445,
+      "unparsedSnapshots": {},
+      "unparsedActorEntries": {},
+      "observedOwnerCooldownDeadline": null,
+      "sampledClientMotion": [
+        {
+          "tick": 1266,
+          "actor": 210,
+          "clientPosition": [
+            0.006371647,
+            0.989940643
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 1.3463000408391568
+        },
+        {
+          "tick": 1266,
+          "actor": 212,
+          "clientPosition": [
+            -1.49354231,
+            1.006021
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 1.346299942891703
+        },
+        {
+          "tick": 1269,
+          "actor": 210,
+          "clientPosition": [
+            0.0404853038,
+            0.9895808
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 1.3804155948628278
+        },
+        {
+          "tick": 1269,
+          "actor": 212,
+          "clientPosition": [
+            -1.29120946,
+            1.0036279
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 1.54864684396218
+        },
+        {
+          "tick": 1272,
+          "actor": 210,
+          "clientPosition": [
+            -2.25750875,
+            1.01425076
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 0.9177108764731774
+        },
+        {
+          "tick": 1272,
+          "actor": 212,
+          "clientPosition": [
+            -3.075249,
+            1.02244532
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 0.23549265016749854
+        },
+        {
+          "tick": 1275,
+          "actor": 210,
+          "clientPosition": [
+            -1.1689328,
+            1.00256133
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 0.17092783388583274
+        },
+        {
+          "tick": 1275,
+          "actor": 212,
+          "clientPosition": [
+            -2.80269432,
+            1.01951861
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 0.03708310786967174
+        },
+        {
+          "tick": 1278,
+          "actor": 210,
+          "clientPosition": [
+            -1.36188114,
+            1.00463319
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 0.02203162950645506
+        },
+        {
+          "tick": 1278,
+          "actor": 212,
+          "clientPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 0.0
+        },
+        {
+          "tick": 1281,
+          "actor": 210,
+          "clientPosition": [
+            -1.33352184,
+            1.00432873
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 0.006329304758510161
+        },
+        {
+          "tick": 1281,
+          "actor": 212,
+          "clientPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 0.0
+        }
+      ],
+      "maxClientServerPositionDifference": 1.54864684396218,
+      "combat": {
+        "cast": {
+          "release": 1264,
+          "owner": [
+            210,
+            1
+          ],
+          "object": 1629871224,
+          "ability": 16920816,
+          "endpoint": [
+            -13.990000000000009,
+            1.1399999999999864
+          ],
+          "duration": 0.75,
+          "removedTick": 1280,
+          "effects": [
+            {
+              "tick": 1265,
+              "object": 1902894321,
+              "target": [
+                212,
+                1
+              ],
+              "removedTick": 1274
+            },
+            {
+              "tick": 1274,
+              "object": 34,
+              "target": [
+                200,
+                1
+              ],
+              "removedTick": 1304
+            },
+            {
+              "tick": 1274,
+              "object": 39,
+              "target": [
+                200,
+                1
+              ],
+              "removedTick": 1283
+            },
+            {
+              "tick": 1274,
+              "object": 34,
+              "target": [
+                212,
+                1
+              ],
+              "removedTick": 1304
+            }
+          ],
+          "equippedBattlerites": [
+            1649637372
+          ]
+        },
+        "windupTicks": 24,
+        "energySpentOnRelease": 100,
+        "primary": 212,
+        "grabDamage": 35,
+        "impactDamage": 28,
+        "nearbyTarget": 200,
+        "nearbyDamage": 28,
+        "stunTicks": 30,
+        "nearbyKnockbackTicks": 9
+      }
+    },
+    {
+      "client": "client-5",
+      "recording": "261128-201610.clientreplay",
+      "snapshotCount": 1445,
+      "unparsedSnapshots": {},
+      "unparsedActorEntries": {},
+      "observedOwnerCooldownDeadline": null,
+      "sampledClientMotion": [
+        {
+          "tick": 1266,
+          "actor": 210,
+          "clientPosition": [
+            0.0404853038,
+            0.9895808
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 1.3804155948628278
+        },
+        {
+          "tick": 1266,
+          "actor": 212,
+          "clientPosition": [
+            -1.29120946,
+            1.0036279
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 1.54864684396218
+        },
+        {
+          "tick": 1269,
+          "actor": 210,
+          "clientPosition": [
+            0.0404853038,
+            0.9895808
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 1.3804155948628278
+        },
+        {
+          "tick": 1269,
+          "actor": 212,
+          "clientPosition": [
+            -1.29120946,
+            1.0036279
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 1.54864684396218
+        },
+        {
+          "tick": 1272,
+          "actor": 210,
+          "clientPosition": [
+            -1.9028213,
+            1.010442
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 0.5630029771528504
+        },
+        {
+          "tick": 1272,
+          "actor": 212,
+          "clientPosition": [
+            -4.774149,
+            1.03933108
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 1.934476268157461
+        },
+        {
+          "tick": 1275,
+          "actor": 210,
+          "clientPosition": [
+            -1.154922,
+            1.00241745
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 0.1849393712103544
+        },
+        {
+          "tick": 1275,
+          "actor": 212,
+          "clientPosition": [
+            -2.38420343,
+            1.01552248
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 0.4555881545013386
+        },
+        {
+          "tick": 1278,
+          "actor": 210,
+          "clientPosition": [
+            -1.40703738,
+            1.00511813
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 0.06719047335495199
+        },
+        {
+          "tick": 1278,
+          "actor": 212,
+          "clientPosition": [
+            -2.8152535,
+            1.02023613
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 0.02451231277412471
+        },
+        {
+          "tick": 1281,
+          "actor": 210,
+          "clientPosition": [
+            -1.27007711,
+            1.00364745
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 0.0697776925017
+        },
+        {
+          "tick": 1281,
+          "actor": 212,
+          "clientPosition": [
+            -2.84671235,
+            1.02057874
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 0.006948402808393742
+        }
+      ],
+      "maxClientServerPositionDifference": 1.934476268157461,
+      "combat": {
+        "cast": {
+          "release": 1264,
+          "owner": [
+            210,
+            1
+          ],
+          "object": 1629871224,
+          "ability": 16920816,
+          "endpoint": [
+            -13.990000000000009,
+            1.1399999999999864
+          ],
+          "duration": 0.75,
+          "removedTick": 1280,
+          "effects": [
+            {
+              "tick": 1265,
+              "object": 1902894321,
+              "target": [
+                212,
+                1
+              ],
+              "removedTick": 1274
+            },
+            {
+              "tick": 1274,
+              "object": 34,
+              "target": [
+                200,
+                1
+              ],
+              "removedTick": 1304
+            },
+            {
+              "tick": 1274,
+              "object": 39,
+              "target": [
+                200,
+                1
+              ],
+              "removedTick": 1283
+            },
+            {
+              "tick": 1274,
+              "object": 34,
+              "target": [
+                212,
+                1
+              ],
+              "removedTick": 1304
+            }
+          ],
+          "equippedBattlerites": [
+            1649637372
+          ]
+        },
+        "windupTicks": 24,
+        "energySpentOnRelease": 100,
+        "primary": 212,
+        "grabDamage": 35,
+        "impactDamage": 28,
+        "nearbyTarget": 200,
+        "nearbyDamage": 28,
+        "stunTicks": 30,
+        "nearbyKnockbackTicks": 9
+      }
+    },
+    {
+      "client": "client-6",
+      "recording": "261128-201610.clientreplay",
+      "snapshotCount": 1445,
+      "unparsedSnapshots": {},
+      "unparsedActorEntries": {},
+      "observedOwnerCooldownDeadline": null,
+      "sampledClientMotion": [
+        {
+          "tick": 1266,
+          "actor": 210,
+          "clientPosition": [
+            0.006371647,
+            0.989940643
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 1.3463000408391568
+        },
+        {
+          "tick": 1266,
+          "actor": 212,
+          "clientPosition": [
+            -1.49354231,
+            1.006021
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 1.346299942891703
+        },
+        {
+          "tick": 1269,
+          "actor": 210,
+          "clientPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 0.0
+        },
+        {
+          "tick": 1269,
+          "actor": 212,
+          "clientPosition": [
+            -4.38672352,
+            1.02323723
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 1.546961576355922
+        },
+        {
+          "tick": 1272,
+          "actor": 210,
+          "clientPosition": [
+            -2.461283,
+            1.01677072
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 1.1215004863663902
+        },
+        {
+          "tick": 1272,
+          "actor": 212,
+          "clientPosition": [
+            -3.24218154,
+            1.02171588
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 0.40241900779790024
+        },
+        {
+          "tick": 1275,
+          "actor": 210,
+          "clientPosition": [
+            -1.37224329,
+            1.00474453
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 0.03239437765604703
+        },
+        {
+          "tick": 1275,
+          "actor": 212,
+          "clientPosition": [
+            -2.82337332,
+            1.019534
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 0.016419657526319117
+        },
+        {
+          "tick": 1278,
+          "actor": 210,
+          "clientPosition": [
+            -1.37224329,
+            1.00474453
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 0.03239437765604703
+        },
+        {
+          "tick": 1278,
+          "actor": 212,
+          "clientPosition": [
+            -2.82337332,
+            1.019534
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 0.016419657526319117
+        },
+        {
+          "tick": 1281,
+          "actor": 210,
+          "clientPosition": [
+            -1.334322,
+            1.00433731
+          ],
+          "serverPosition": [
+            -1.33985078,
+            1.00439668
+          ],
+          "distance": 0.005529098758866484
+        },
+        {
+          "tick": 1281,
+          "actor": 212,
+          "clientPosition": [
+            -2.83769512,
+            1.02048647
+          ],
+          "serverPosition": [
+            -2.83976436,
+            1.020503
+          ],
+          "distance": 0.0020693060234053635
+        }
+      ],
+      "maxClientServerPositionDifference": 1.546961576355922,
+      "combat": {
+        "cast": {
+          "release": 1264,
+          "owner": [
+            210,
+            1
+          ],
+          "object": 1629871224,
+          "ability": 16920816,
+          "endpoint": [
+            -13.990000000000009,
+            1.1399999999999864
+          ],
+          "duration": 0.75,
+          "removedTick": 1280,
+          "effects": [
+            {
+              "tick": 1265,
+              "object": 1902894321,
+              "target": [
+                212,
+                1
+              ],
+              "removedTick": 1274
+            },
+            {
+              "tick": 1274,
+              "object": 34,
+              "target": [
+                200,
+                1
+              ],
+              "removedTick": 1304
+            },
+            {
+              "tick": 1274,
+              "object": 39,
+              "target": [
+                200,
+                1
+              ],
+              "removedTick": 1283
+            },
+            {
+              "tick": 1274,
+              "object": 34,
+              "target": [
+                212,
+                1
+              ],
+              "removedTick": 1304
+            }
+          ],
+          "equippedBattlerites": [
+            1649637372
+          ]
+        },
+        "windupTicks": 24,
+        "energySpentOnRelease": 100,
+        "primary": 212,
+        "grabDamage": 35,
+        "impactDamage": 28,
+        "nearbyTarget": 200,
+        "nearbyDamage": 28,
+        "stunTicks": 30,
+        "nearbyKnockbackTicks": 9
+      }
+    }
+  ],
+  "scope": "Independent native clients on one PC. Server-authoritative health and effect events during one private encounter. Input acceptance after recovery, model animation and identical retail starting conditions require separate evidence."
+}

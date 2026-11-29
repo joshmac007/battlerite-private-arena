@@ -1,0 +1,7336 @@
+{
+  "gameplayVersion": 410,
+  "recording": "261124-060238.clientreplay",
+  "summary": {
+    "hitMatch": {
+      "unknown": 35,
+      "match": 73,
+      "different": 5
+    },
+    "stunMatch": {
+      "unknown": 35,
+      "match": 77,
+      "different": 1
+    }
+  },
+  "scope": "Observed release position and offset aim. Opponents are stationary during the private cast. Sirius is represented by his retail spell radius. Both enemy poses and all target identities are required for a scored case. Favor is seeded from the recorded status lifetime. Enchanted Weapon uses Ulric's observed loadout. Ashka's transmitted untargetability in the release window drives her private travel flag. Map objects and other defensive casts are omitted. Cast variants are selected by ordinary input before each encounter. Windup, damage and energy are private observations.",
+  "cases": [
+    {
+      "release": 1829,
+      "ability": 850881741,
+      "owner": [
+        20,
+        1
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": false,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          24.4696636,
+          -2.47622228
+        ],
+        "Aim": [
+          0.6,
+          -0.79
+        ],
+        "Sirius": [
+          -23.5756187,
+          -0.987179458
+        ],
+        "Ashka": null,
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 1851,
+      "ability": 2014529482,
+      "owner": [
+        20,
+        1
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 1843,
+      "bothEnemyPosesAvailable": false,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          23.4035931,
+          -1.71432555
+        ],
+        "Aim": [
+          0.09,
+          0.99
+        ],
+        "Sirius": [
+          -23.42295,
+          -0.552667439
+        ],
+        "Ashka": null,
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 3266,
+      "ability": 850881741,
+      "owner": [
+        20,
+        1
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": true,
+      "targetEntities": [
+        [
+          32,
+          1
+        ]
+      ],
+      "targetSeats": [
+        1
+      ],
+      "originalStuns": [
+        {
+          "target": 1,
+          "seconds": 0.7
+        }
+      ],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        259914044
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          -3.959026,
+          7.18454266
+        ],
+        "Aim": [
+          -0.09,
+          0.99
+        ],
+        "Sirius": [
+          -4.546398,
+          8.94916
+        ],
+        "Ashka": [
+          3.13170958,
+          -3.41953564
+        ],
+        "Enchanted": true,
+        "Favor": true,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          1
+        ],
+        "stuns": [
+          {
+            "target": 1,
+            "seconds": 0.7
+          }
+        ],
+        "windup": 8,
+        "energy": 5,
+        "damage": [
+          23,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 3288,
+      "ability": 2014529482,
+      "owner": [
+        20,
+        1
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": true,
+      "targetEntities": [
+        [
+          32,
+          1
+        ]
+      ],
+      "targetSeats": [
+        1
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 3280,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        259914044
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          -4.629484,
+          7.60116768
+        ],
+        "Aim": [
+          0.44,
+          0.89
+        ],
+        "Sirius": [
+          -4.546398,
+          8.94916
+        ],
+        "Ashka": [
+          3.32579279,
+          -1.84449565
+        ],
+        "Enchanted": true,
+        "Favor": true,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          1
+        ],
+        "stuns": [],
+        "windup": 8,
+        "energy": 6,
+        "damage": [
+          13,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 3309,
+      "ability": 314427992,
+      "owner": [
+        20,
+        1
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": true,
+      "targetEntities": [
+        [
+          32,
+          1
+        ]
+      ],
+      "targetSeats": [
+        1
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 3300,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        259914044
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 314427992,
+        "Origin": [
+          -6.412263,
+          8.680391
+        ],
+        "Aim": [
+          0.99,
+          0.01
+        ],
+        "Sirius": [
+          -5.16544342,
+          8.615823
+        ],
+        "Ashka": [
+          3.35169983,
+          -0.5559286
+        ],
+        "Enchanted": true,
+        "Favor": true,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          1
+        ],
+        "stuns": [],
+        "windup": 8,
+        "energy": 6,
+        "damage": [
+          13,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 3330,
+      "ability": 2014529482,
+      "owner": [
+        20,
+        1
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": true,
+      "targetEntities": [
+        [
+          32,
+          1
+        ]
+      ],
+      "targetSeats": [
+        1
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 3321,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        259914044
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          -5.456939,
+          9.764709
+        ],
+        "Aim": [
+          0.81,
+          -0.57
+        ],
+        "Sirius": [
+          -4.56949043,
+          8.520384
+        ],
+        "Ashka": [
+          3.47456121,
+          0.579883039
+        ],
+        "Enchanted": true,
+        "Favor": true,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          1
+        ],
+        "stuns": [],
+        "windup": 8,
+        "energy": 6,
+        "damage": [
+          13,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 3352,
+      "ability": 314427992,
+      "owner": [
+        20,
+        1
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": true,
+      "targetEntities": [
+        [
+          32,
+          1
+        ]
+      ],
+      "targetSeats": [
+        1
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 3343,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        259914044
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 314427992,
+        "Origin": [
+          -5.74391,
+          8.858479
+        ],
+        "Aim": [
+          0.59,
+          -0.8
+        ],
+        "Sirius": [
+          -5.07813168,
+          7.70187
+        ],
+        "Ashka": [
+          3.225756,
+          -1.03240263
+        ],
+        "Enchanted": true,
+        "Favor": true,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          1
+        ],
+        "stuns": [],
+        "windup": 8,
+        "energy": 6,
+        "damage": [
+          13,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 3373,
+      "ability": 2014529482,
+      "owner": [
+        20,
+        1
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": true,
+      "targetEntities": [
+        [
+          32,
+          1
+        ]
+      ],
+      "targetSeats": [
+        1
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 3364,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        259914044
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          -7.47308,
+          7.65426636
+        ],
+        "Aim": [
+          0.93,
+          -0.36
+        ],
+        "Sirius": [
+          -5.01464224,
+          7.364191
+        ],
+        "Ashka": [
+          1.17298472,
+          -0.579777956
+        ],
+        "Enchanted": true,
+        "Favor": true,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          1
+        ],
+        "stuns": [],
+        "windup": 8,
+        "energy": 6,
+        "damage": [
+          13,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 3651,
+      "ability": 850881741,
+      "owner": [
+        20,
+        1
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          32,
+          1
+        ]
+      ],
+      "targetSeats": [
+        1
+      ],
+      "originalStuns": [
+        {
+          "target": 1,
+          "seconds": 0.5
+        }
+      ],
+      "firstOriginalCastFlag": 3643,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        259914044
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          -9.633447,
+          -0.561629951
+        ],
+        "Aim": [
+          -0.8,
+          0.59
+        ],
+        "Sirius": [
+          -10.4589405,
+          1.76995063
+        ],
+        "Ashka": [
+          -8.174563,
+          -1.39595354
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": true
+      },
+      "private": {
+        "hits": [
+          1
+        ],
+        "stuns": [
+          {
+            "target": 1,
+            "seconds": 0.5
+          }
+        ],
+        "windup": 8,
+        "energy": 5,
+        "damage": [
+          20,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 3673,
+      "ability": 2014529482,
+      "owner": [
+        20,
+        1
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          32,
+          1
+        ]
+      ],
+      "targetSeats": [
+        1
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 3664,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        259914044
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          -10.55096,
+          0.5209848
+        ],
+        "Aim": [
+          0.46,
+          0.88
+        ],
+        "Sirius": [
+          -10.259037,
+          1.87475848
+        ],
+        "Ashka": [
+          -7.978128,
+          -8.417291
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          1
+        ],
+        "stuns": [],
+        "windup": 8,
+        "energy": 6,
+        "damage": [
+          10,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 3694,
+      "ability": 314427992,
+      "owner": [
+        20,
+        1
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 3685,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 314427992,
+        "Origin": [
+          -9.372406,
+          1.69953716
+        ],
+        "Aim": [
+          0.56,
+          0.82
+        ],
+        "Sirius": [
+          -2.29510736,
+          1.46647489
+        ],
+        "Ashka": [
+          -8.566155,
+          -6.321021
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 4208,
+      "ability": 850881741,
+      "owner": [
+        20,
+        1
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          -1.2044102,
+          -0.6326768
+        ],
+        "Aim": [
+          0.19,
+          -0.98
+        ],
+        "Sirius": [
+          -0.10375534,
+          -6.830506
+        ],
+        "Ashka": [
+          0.0201528855,
+          -4.715283
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 4814,
+      "ability": 850881741,
+      "owner": [
+        20,
+        1
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": true,
+      "targetEntities": [
+        [
+          32,
+          1
+        ]
+      ],
+      "targetSeats": [
+        1
+      ],
+      "originalStuns": [
+        {
+          "target": 1,
+          "seconds": 0.7
+        }
+      ],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        259914044
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          -8.71566,
+          -3.01321769
+        ],
+        "Aim": [
+          0.73,
+          -0.67
+        ],
+        "Sirius": [
+          -7.520532,
+          -4.974625
+        ],
+        "Ashka": [
+          -3.51704669,
+          -6.519489
+        ],
+        "Enchanted": true,
+        "Favor": true,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          1
+        ],
+        "stuns": [
+          {
+            "target": 1,
+            "seconds": 0.7
+          }
+        ],
+        "windup": 8,
+        "energy": 5,
+        "damage": [
+          23,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 4835,
+      "ability": 2014529482,
+      "owner": [
+        20,
+        1
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": true,
+      "targetEntities": [
+        [
+          32,
+          1
+        ]
+      ],
+      "targetSeats": [
+        1
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 4826,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        259914044
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          -8.981342,
+          -4.974053
+        ],
+        "Aim": [
+          0.99,
+          -0.05
+        ],
+        "Sirius": [
+          -7.44790745,
+          -5.10238028
+        ],
+        "Ashka": [
+          -3.62262154,
+          -6.71112871
+        ],
+        "Enchanted": true,
+        "Favor": true,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          1
+        ],
+        "stuns": [],
+        "windup": 8,
+        "energy": 6,
+        "damage": [
+          13,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 4856,
+      "ability": 314427992,
+      "owner": [
+        20,
+        1
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": true,
+      "targetEntities": [
+        [
+          32,
+          1
+        ]
+      ],
+      "targetSeats": [
+        1
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 4847,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        259914044
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 314427992,
+        "Origin": [
+          -8.694217,
+          -5.9736557
+        ],
+        "Aim": [
+          0.84,
+          0.53
+        ],
+        "Sirius": [
+          -7.42749453,
+          -5.458012
+        ],
+        "Ashka": [
+          -3.04530025,
+          -8.876221
+        ],
+        "Enchanted": true,
+        "Favor": true,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          1
+        ],
+        "stuns": [],
+        "windup": 8,
+        "energy": 6,
+        "damage": [
+          13,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 6045,
+      "ability": 850881741,
+      "owner": [
+        20,
+        1
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": true,
+      "targetEntities": [
+        [
+          32,
+          1
+        ]
+      ],
+      "targetSeats": [
+        1
+      ],
+      "originalStuns": [
+        {
+          "target": 1,
+          "seconds": 0.7
+        }
+      ],
+      "firstOriginalCastFlag": 6037,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        259914044
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          -3.829477,
+          4.927412
+        ],
+        "Aim": [
+          0.82,
+          0.56
+        ],
+        "Sirius": [
+          -2.647356,
+          5.60223
+        ],
+        "Ashka": [
+          1.12634838,
+          -3.38150263
+        ],
+        "Enchanted": true,
+        "Favor": true,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          1
+        ],
+        "stuns": [
+          {
+            "target": 1,
+            "seconds": 0.7
+          }
+        ],
+        "windup": 8,
+        "energy": 5,
+        "damage": [
+          23,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 6066,
+      "ability": 2014529482,
+      "owner": [
+        20,
+        1
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": true,
+      "targetEntities": [
+        [
+          32,
+          1
+        ]
+      ],
+      "targetSeats": [
+        1
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 6057,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        259914044
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          -3.98654175,
+          5.047464
+        ],
+        "Aim": [
+          0.97,
+          0.22
+        ],
+        "Sirius": [
+          -2.61650324,
+          5.61038733
+        ],
+        "Ashka": [
+          2.12013984,
+          -2.56434131
+        ],
+        "Enchanted": true,
+        "Favor": true,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          1
+        ],
+        "stuns": [],
+        "windup": 8,
+        "energy": 6,
+        "damage": [
+          13,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 6351,
+      "ability": 850881741,
+      "owner": [
+        20,
+        1
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          -3.87968063,
+          3.27788234
+        ],
+        "Aim": [
+          0.72,
+          -0.69
+        ],
+        "Sirius": [
+          -2.61650324,
+          5.61038733
+        ],
+        "Ashka": [
+          -3.71986961,
+          -4.575702
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 8105,
+      "ability": 850881741,
+      "owner": [
+        219,
+        2
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          0.157216534,
+          4.49770832
+        ],
+        "Aim": [
+          0.22,
+          0.97
+        ],
+        "Sirius": [
+          -9.058285,
+          1.651435
+        ],
+        "Ashka": [
+          3.431572,
+          -5.63510847
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 8489,
+      "ability": 850881741,
+      "owner": [
+        219,
+        2
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": true,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          -0.730527461,
+          -5.41768932
+        ],
+        "Aim": [
+          -0.47,
+          -0.88
+        ],
+        "Sirius": [
+          -5.5073514,
+          -7.938
+        ],
+        "Ashka": [
+          -2.67657328,
+          -9.52937
+        ],
+        "Enchanted": true,
+        "Favor": true,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 8510,
+      "ability": 2014529482,
+      "owner": [
+        219,
+        2
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": true,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 8502,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          -2.190521,
+          -6.79907751
+        ],
+        "Aim": [
+          -0.53,
+          -0.84
+        ],
+        "Sirius": [
+          -5.73888636,
+          -9.327035
+        ],
+        "Ashka": [
+          -2.95177317,
+          -10.3574905
+        ],
+        "Enchanted": true,
+        "Favor": true,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 8947,
+      "ability": 850881741,
+      "owner": [
+        219,
+        2
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          2.17730665,
+          -4.92555046
+        ],
+        "Aim": [
+          0.94,
+          -0.34
+        ],
+        "Sirius": [
+          -4.49917746,
+          -1.18481886
+        ],
+        "Ashka": [
+          5.540064,
+          -5.685804
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 8969,
+      "ability": 2014529482,
+      "owner": [
+        219,
+        2
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 8961,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          4.027949,
+          -4.925177
+        ],
+        "Aim": [
+          0.99,
+          -0.05
+        ],
+        "Sirius": [
+          -6.078505,
+          -0.8784736
+        ],
+        "Ashka": [
+          5.54491854,
+          -1.33433366
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": true
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 9564,
+      "ability": 850881741,
+      "owner": [
+        219,
+        2
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          212,
+          2
+        ]
+      ],
+      "targetSeats": [
+        2
+      ],
+      "originalStuns": [
+        {
+          "target": 2,
+          "seconds": 0.5
+        }
+      ],
+      "firstOriginalCastFlag": 9556,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        1
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          1.04918706,
+          -3.523367
+        ],
+        "Aim": [
+          -0.52,
+          0.85
+        ],
+        "Sirius": [
+          7.984262,
+          -1.1411432
+        ],
+        "Ashka": [
+          -0.5760633,
+          -2.95785379
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          2
+        ],
+        "stuns": [
+          {
+            "target": 2,
+            "seconds": 0.5
+          }
+        ],
+        "windup": 8,
+        "energy": 5,
+        "damage": [
+          0,
+          20
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 9586,
+      "ability": 2014529482,
+      "owner": [
+        219,
+        2
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          212,
+          2
+        ]
+      ],
+      "targetSeats": [
+        2
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 9578,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        1
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          -0.251752317,
+          -4.00447559
+        ],
+        "Aim": [
+          -0.98,
+          0.17
+        ],
+        "Sirius": [
+          6.433309,
+          -2.69209623
+        ],
+        "Ashka": [
+          -1.553564,
+          -4.99588442
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          2
+        ],
+        "stuns": [],
+        "windup": 8,
+        "energy": 6,
+        "damage": [
+          0,
+          10
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 11235,
+      "ability": 850881741,
+      "owner": [
+        806,
+        2
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          788,
+          2
+        ]
+      ],
+      "targetSeats": [
+        1
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        259914044
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          -3.9510622,
+          1.3716538
+        ],
+        "Aim": [
+          0.98,
+          0.15
+        ],
+        "Sirius": [
+          -2.241292,
+          1.53099477
+        ],
+        "Ashka": [
+          -12.0358868,
+          -6.902651
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          1
+        ],
+        "stuns": [
+          {
+            "target": 1,
+            "seconds": 0.5
+          }
+        ],
+        "windup": 8,
+        "energy": 5,
+        "damage": [
+          20,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": false
+    },
+    {
+      "release": 11580,
+      "ability": 850881741,
+      "owner": [
+        806,
+        2
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          76,
+          3
+        ]
+      ],
+      "targetSeats": [
+        null
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        1626604741
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          3.393306,
+          -1.30634511
+        ],
+        "Aim": [
+          -0.78,
+          -0.61
+        ],
+        "Sirius": [
+          -3.0538137,
+          -8.589737
+        ],
+        "Ashka": [
+          -3.974942,
+          4.53085041
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 11602,
+      "ability": 2014529482,
+      "owner": [
+        806,
+        2
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 11594,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          2.38165021,
+          -2.84090734
+        ],
+        "Aim": [
+          -0.82,
+          -0.55
+        ],
+        "Sirius": [
+          -3.0538137,
+          -8.589737
+        ],
+        "Ashka": [
+          -3.974942,
+          2.57275
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 11710,
+      "ability": 2014529482,
+      "owner": [
+        806,
+        2
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          -0.836087942,
+          -6.718529
+        ],
+        "Aim": [
+          0.12,
+          -0.99
+        ],
+        "Sirius": [
+          -1.78821146,
+          -7.594582
+        ],
+        "Ashka": [
+          1.13475025,
+          3.61415863
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          1
+        ],
+        "stuns": [],
+        "windup": 8,
+        "energy": 6,
+        "damage": [
+          10,
+          0
+        ]
+      },
+      "hitMatch": false,
+      "stunMatch": true
+    },
+    {
+      "release": 12251,
+      "ability": 850881741,
+      "owner": [
+        806,
+        2
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          121,
+          3
+        ]
+      ],
+      "targetSeats": [
+        null
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        1626604741
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          -1.782091,
+          -0.8978223
+        ],
+        "Aim": [
+          0.99,
+          0.08
+        ],
+        "Sirius": [
+          0.5257072,
+          3.06112218
+        ],
+        "Ashka": [
+          7.3878727,
+          0.851332247
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 12277,
+      "ability": 2014529482,
+      "owner": [
+        806,
+        2
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 12269,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          -3.021065,
+          0.418936044
+        ],
+        "Aim": [
+          0.67,
+          -0.73
+        ],
+        "Sirius": [
+          -1.07177353,
+          -2.99557948
+        ],
+        "Ashka": [
+          7.36844635,
+          1.92336977
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 12865,
+      "ability": 850881741,
+      "owner": [
+        806,
+        2
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          794,
+          2
+        ]
+      ],
+      "targetSeats": [
+        2
+      ],
+      "originalStuns": [
+        {
+          "target": 2,
+          "seconds": 0.5
+        }
+      ],
+      "firstOriginalCastFlag": 12857,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        1
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          7.0689187,
+          -6.92522144
+        ],
+        "Aim": [
+          0.98,
+          -0.14
+        ],
+        "Sirius": [
+          0.379965276,
+          1.71605027
+        ],
+        "Ashka": [
+          8.832714,
+          -7.893211
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          2
+        ],
+        "stuns": [
+          {
+            "target": 2,
+            "seconds": 0.5
+          }
+        ],
+        "windup": 8,
+        "energy": 5,
+        "damage": [
+          0,
+          20
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 12887,
+      "ability": 2014529482,
+      "owner": [
+        806,
+        2
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 12878,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          8.057478,
+          -7.30897
+        ],
+        "Aim": [
+          0.99,
+          0.0
+        ],
+        "Sirius": [
+          -1.85832655,
+          3.1645782
+        ],
+        "Ashka": [
+          9.172446,
+          -7.842627
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": true
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 13149,
+      "ability": 850881741,
+      "owner": [
+        806,
+        2
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          794,
+          2
+        ]
+      ],
+      "targetSeats": [
+        2
+      ],
+      "originalStuns": [
+        {
+          "target": 2,
+          "seconds": 0.5
+        }
+      ],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        1
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          2.54073358,
+          3.63052082
+        ],
+        "Aim": [
+          -0.07,
+          0.99
+        ],
+        "Sirius": [
+          -9.681265,
+          -1.977646
+        ],
+        "Ashka": [
+          2.13521886,
+          4.813022
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          2
+        ],
+        "stuns": [
+          {
+            "target": 2,
+            "seconds": 0.5
+          }
+        ],
+        "windup": 8,
+        "energy": 5,
+        "damage": [
+          0,
+          20
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 13171,
+      "ability": 2014529482,
+      "owner": [
+        806,
+        2
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 13162,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          0.8915309,
+          3.96520329
+        ],
+        "Aim": [
+          0.66,
+          0.74
+        ],
+        "Sirius": [
+          -10.7261791,
+          -0.268978328
+        ],
+        "Ashka": [
+          2.16568875,
+          4.674381
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": true
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 13489,
+      "ability": 850881741,
+      "owner": [
+        806,
+        2
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          794,
+          2
+        ]
+      ],
+      "targetSeats": [
+        2
+      ],
+      "originalStuns": [
+        {
+          "target": 2,
+          "seconds": 0.5
+        }
+      ],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        1
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          7.38767433,
+          -8.382933
+        ],
+        "Aim": [
+          0.52,
+          0.85
+        ],
+        "Sirius": [
+          8.527855,
+          -11.0175838
+        ],
+        "Ashka": [
+          8.188362,
+          -5.694065
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          2
+        ],
+        "stuns": [
+          {
+            "target": 2,
+            "seconds": 0.5
+          }
+        ],
+        "windup": 8,
+        "energy": 5,
+        "damage": [
+          0,
+          20
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 13511,
+      "ability": 2014529482,
+      "owner": [
+        806,
+        2
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          794,
+          2
+        ]
+      ],
+      "targetSeats": [
+        2
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 13503,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        1
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          7.40501738,
+          -6.744793
+        ],
+        "Aim": [
+          0.91,
+          0.4
+        ],
+        "Sirius": [
+          8.527855,
+          -11.0175838
+        ],
+        "Ashka": [
+          8.683379,
+          -5.939978
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": true
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": false,
+      "stunMatch": true
+    },
+    {
+      "release": 13787,
+      "ability": 850881741,
+      "owner": [
+        806,
+        2
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          5.00365,
+          -5.812727
+        ],
+        "Aim": [
+          0.99,
+          0.0
+        ],
+        "Sirius": [
+          8.227968,
+          -5.837682
+        ],
+        "Ashka": [
+          8.651187,
+          -5.92401648
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 13808,
+      "ability": 2014529482,
+      "owner": [
+        806,
+        2
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 13799,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          7.028362,
+          -5.812727
+        ],
+        "Aim": [
+          0.88,
+          -0.46
+        ],
+        "Sirius": [
+          10.4476624,
+          -6.26271725
+        ],
+        "Ashka": [
+          8.651187,
+          -5.92401648
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          2
+        ],
+        "stuns": [],
+        "windup": 8,
+        "energy": 6,
+        "damage": [
+          0,
+          10
+        ]
+      },
+      "hitMatch": false,
+      "stunMatch": true
+    },
+    {
+      "release": 13988,
+      "ability": 2014529482,
+      "owner": [
+        806,
+        2
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          788,
+          2
+        ]
+      ],
+      "targetSeats": [
+        1
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 13980,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        259914044
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          1.80903912,
+          2.514893
+        ],
+        "Aim": [
+          0.37,
+          0.92
+        ],
+        "Sirius": [
+          2.357144,
+          3.68813443
+        ],
+        "Ashka": [
+          8.651187,
+          -5.92401648
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          1
+        ],
+        "stuns": [],
+        "windup": 8,
+        "energy": 6,
+        "damage": [
+          10,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 14010,
+      "ability": 314427992,
+      "owner": [
+        806,
+        2
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          788,
+          2
+        ]
+      ],
+      "targetSeats": [
+        1
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 14002,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        259914044
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 314427992,
+        "Origin": [
+          0.776388347,
+          3.494596
+        ],
+        "Aim": [
+          0.9,
+          0.42
+        ],
+        "Sirius": [
+          2.370163,
+          3.70912766
+        ],
+        "Ashka": [
+          8.651187,
+          -5.92401648
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          1
+        ],
+        "stuns": [],
+        "windup": 8,
+        "energy": 6,
+        "damage": [
+          10,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 14212,
+      "ability": 850881741,
+      "owner": [
+        806,
+        2
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          541,
+          3
+        ]
+      ],
+      "targetSeats": [
+        null
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 14203,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        1626604741
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          0.8983586,
+          -0.792577565
+        ],
+        "Aim": [
+          -0.54,
+          0.83
+        ],
+        "Sirius": [
+          0.172118187,
+          -0.8678236
+        ],
+        "Ashka": [
+          8.651187,
+          -5.92401648
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          1
+        ],
+        "stuns": [
+          {
+            "target": 1,
+            "seconds": 0.5
+          }
+        ],
+        "windup": 8,
+        "energy": 5,
+        "damage": [
+          20,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 14234,
+      "ability": 2014529482,
+      "owner": [
+        806,
+        2
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          541,
+          3
+        ]
+      ],
+      "targetSeats": [
+        null
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 14225,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        1626604741
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          -0.494725436,
+          -1.14494812
+        ],
+        "Aim": [
+          0.59,
+          0.8
+        ],
+        "Sirius": [
+          0.601139963,
+          -2.61404943
+        ],
+        "Ashka": [
+          8.651187,
+          -5.92401648
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 14255,
+      "ability": 314427992,
+      "owner": [
+        806,
+        2
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          788,
+          2
+        ]
+      ],
+      "targetSeats": [
+        1
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 14246,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        259914044
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 314427992,
+        "Origin": [
+          -1.4365027,
+          -0.362609178
+        ],
+        "Aim": [
+          0.85,
+          -0.52
+        ],
+        "Sirius": [
+          -0.5827741,
+          -2.432595
+        ],
+        "Ashka": [
+          8.651187,
+          -5.92401648
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          1
+        ],
+        "stuns": [],
+        "windup": 8,
+        "energy": 6,
+        "damage": [
+          10,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 14277,
+      "ability": 2014529482,
+      "owner": [
+        806,
+        2
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          788,
+          2
+        ]
+      ],
+      "targetSeats": [
+        1
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 14268,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        259914044
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          -2.64157963,
+          -0.364457637
+        ],
+        "Aim": [
+          0.68,
+          -0.72
+        ],
+        "Sirius": [
+          -1.61156964,
+          -1.69648433
+        ],
+        "Ashka": [
+          8.651187,
+          -5.92401648
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          1
+        ],
+        "stuns": [],
+        "windup": 8,
+        "energy": 6,
+        "damage": [
+          10,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 15296,
+      "ability": 850881741,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          746,
+          3
+        ]
+      ],
+      "targetSeats": [
+        null
+      ],
+      "originalStuns": [
+        {
+          "target": null,
+          "seconds": 0.5
+        }
+      ],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": false,
+      "targetTypes": [
+        402645651
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          22.1098175,
+          -1.50157285
+        ],
+        "Aim": [
+          0.99,
+          0.04
+        ],
+        "Sirius": null,
+        "Ashka": [
+          -19.25,
+          1.5
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 15317,
+      "ability": 2014529482,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          746,
+          3
+        ]
+      ],
+      "targetSeats": [
+        null
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 15308,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        402645651
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          23.46052,
+          -1.8639394
+        ],
+        "Aim": [
+          0.97,
+          -0.22
+        ],
+        "Sirius": [
+          -22.2056656,
+          -2.139086
+        ],
+        "Ashka": [
+          -19.25,
+          1.5
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 15338,
+      "ability": 314427992,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          746,
+          3
+        ]
+      ],
+      "targetSeats": [
+        null
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 15329,
+      "bothEnemyPosesAvailable": false,
+      "targetTypes": [
+        402645651
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 314427992,
+        "Origin": [
+          22.8933754,
+          -2.48985076
+        ],
+        "Aim": [
+          0.99,
+          0.08
+        ],
+        "Sirius": [
+          -22.8169231,
+          -2.46458864
+        ],
+        "Ashka": null,
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 15359,
+      "ability": 2014529482,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          746,
+          3
+        ]
+      ],
+      "targetSeats": [
+        null
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 15350,
+      "bothEnemyPosesAvailable": false,
+      "targetTypes": [
+        402645651
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          22.8933754,
+          -2.48985076
+        ],
+        "Aim": [
+          0.88,
+          -0.46
+        ],
+        "Sirius": [
+          -22.8169231,
+          -2.46458864
+        ],
+        "Ashka": null,
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 15380,
+      "ability": 314427992,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          746,
+          3
+        ]
+      ],
+      "targetSeats": [
+        null
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 15371,
+      "bothEnemyPosesAvailable": false,
+      "targetTypes": [
+        402645651
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 314427992,
+        "Origin": [
+          22.1283,
+          -2.491677
+        ],
+        "Aim": [
+          0.96,
+          -0.26
+        ],
+        "Sirius": null,
+        "Ashka": null,
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 15401,
+      "ability": 2014529482,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 15392,
+      "bothEnemyPosesAvailable": false,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          23.93808,
+          -2.49189162
+        ],
+        "Aim": [
+          -0.68,
+          -0.72
+        ],
+        "Sirius": null,
+        "Ashka": null,
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 15422,
+      "ability": 314427992,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          735,
+          3
+        ]
+      ],
+      "targetSeats": [
+        null
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 15413,
+      "bothEnemyPosesAvailable": false,
+      "targetTypes": [
+        402645651
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 314427992,
+        "Origin": [
+          22.5974121,
+          -3.254819
+        ],
+        "Aim": [
+          -0.39,
+          -0.92
+        ],
+        "Sirius": null,
+        "Ashka": [
+          -19.25,
+          1.5
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 15443,
+      "ability": 2014529482,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          735,
+          3
+        ]
+      ],
+      "targetSeats": [
+        null
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 15434,
+      "bothEnemyPosesAvailable": false,
+      "targetTypes": [
+        402645651
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          22.2318916,
+          -3.31303334
+        ],
+        "Aim": [
+          -0.01,
+          -0.99
+        ],
+        "Sirius": null,
+        "Ashka": [
+          -19.25,
+          1.5
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 15464,
+      "ability": 314427992,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          735,
+          3
+        ]
+      ],
+      "targetSeats": [
+        null
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 15455,
+      "bothEnemyPosesAvailable": false,
+      "targetTypes": [
+        402645651
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 314427992,
+        "Origin": [
+          21.7804661,
+          -3.31421351
+        ],
+        "Aim": [
+          0.12,
+          -0.99
+        ],
+        "Sirius": [
+          -23.96437,
+          1.93161321
+        ],
+        "Ashka": null,
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 15485,
+      "ability": 2014529482,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 15476,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          22.0644417,
+          -3.315187
+        ],
+        "Aim": [
+          0.7,
+          0.71
+        ],
+        "Sirius": [
+          -24.29743,
+          2.49770164
+        ],
+        "Ashka": [
+          -19.25,
+          0.207584023
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 15506,
+      "ability": 314427992,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 15497,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 314427992,
+        "Origin": [
+          23.734621,
+          -2.16962886
+        ],
+        "Aim": [
+          0.64,
+          0.76
+        ],
+        "Sirius": [
+          -22.9080982,
+          3.68382287
+        ],
+        "Ashka": [
+          -22.5355778,
+          -2.00380373
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 15528,
+      "ability": 2014529482,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          750,
+          3
+        ]
+      ],
+      "targetSeats": [
+        null
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 15519,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        402645651
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          24.2354774,
+          -0.7319894
+        ],
+        "Aim": [
+          0.53,
+          0.84
+        ],
+        "Sirius": [
+          -22.8881054,
+          3.69633627
+        ],
+        "Ashka": [
+          -21.4898071,
+          -2.00380373
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 15549,
+      "ability": 850881741,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          750,
+          3
+        ]
+      ],
+      "targetSeats": [
+        null
+      ],
+      "originalStuns": [
+        {
+          "target": null,
+          "seconds": 0.5
+        }
+      ],
+      "firstOriginalCastFlag": 15540,
+      "bothEnemyPosesAvailable": false,
+      "targetTypes": [
+        402645651
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          23.5785751,
+          1.01426792
+        ],
+        "Aim": [
+          0.61,
+          -0.79
+        ],
+        "Sirius": null,
+        "Ashka": [
+          -20.0105,
+          -2.00380373
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 15570,
+      "ability": 314427992,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          750,
+          3
+        ]
+      ],
+      "targetSeats": [
+        null
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 15561,
+      "bothEnemyPosesAvailable": false,
+      "targetTypes": [
+        402645651
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 314427992,
+        "Origin": [
+          23.3982162,
+          0.320716232
+        ],
+        "Aim": [
+          0.95,
+          -0.29
+        ],
+        "Sirius": null,
+        "Ashka": [
+          -18.9601765,
+          -1.02325654
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 15591,
+      "ability": 2014529482,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          750,
+          3
+        ]
+      ],
+      "targetSeats": [
+        null
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 15582,
+      "bothEnemyPosesAvailable": false,
+      "targetTypes": [
+        402645651
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          23.8488789,
+          -1.31581593
+        ],
+        "Aim": [
+          0.61,
+          0.78
+        ],
+        "Sirius": null,
+        "Ashka": [
+          -17.9193554,
+          0.0175693333
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 15612,
+      "ability": 314427992,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 15603,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 314427992,
+        "Origin": [
+          23.033083,
+          -0.518588
+        ],
+        "Aim": [
+          0.75,
+          -0.65
+        ],
+        "Sirius": [
+          -21.53696,
+          -2.01641631
+        ],
+        "Ashka": [
+          -17.75746,
+          1.42792654
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 15633,
+      "ability": 2014529482,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          210,
+          3
+        ]
+      ],
+      "targetSeats": [
+        null
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 15624,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        402645651
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          23.3135586,
+          -1.82952452
+        ],
+        "Aim": [
+          0.99,
+          -0.06
+        ],
+        "Sirius": [
+          -21.53696,
+          -2.66498876
+        ],
+        "Ashka": [
+          -18.80954,
+          2.014977
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 16628,
+      "ability": 850881741,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          -2.49777,
+          -3.31780982
+        ],
+        "Aim": [
+          0.97,
+          -0.23
+        ],
+        "Sirius": [
+          -4.064136,
+          3.37798047
+        ],
+        "Ashka": [
+          4.16970968,
+          -4.4779
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 16659,
+      "ability": 2014529482,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          -1.45019662,
+          -2.06110978
+        ],
+        "Aim": [
+          0.78,
+          0.62
+        ],
+        "Sirius": [
+          -4.045895,
+          3.37798047
+        ],
+        "Ashka": [
+          9.030454,
+          2.377252
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 16681,
+      "ability": 314427992,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          102,
+          4
+        ]
+      ],
+      "targetSeats": [
+        null
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 16672,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        1626604741
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 314427992,
+        "Origin": [
+          -0.294010818,
+          -1.18495679
+        ],
+        "Aim": [
+          0.3,
+          0.95
+        ],
+        "Sirius": [
+          -3.641057,
+          3.37798047
+        ],
+        "Ashka": [
+          7.52473831,
+          1.44059765
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 16702,
+      "ability": 2014529482,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 16693,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          0.175931513,
+          -2.7487216
+        ],
+        "Aim": [
+          0.13,
+          0.99
+        ],
+        "Sirius": [
+          -2.51149535,
+          2.559406
+        ],
+        "Ashka": [
+          7.52473831,
+          1.44059765
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 16754,
+      "ability": 314427992,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          102,
+          4
+        ]
+      ],
+      "targetSeats": [
+        null
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 16746,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        1626604741
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 314427992,
+        "Origin": [
+          -4.003625,
+          0.110586062
+        ],
+        "Aim": [
+          0.95,
+          0.29
+        ],
+        "Sirius": [
+          -1.11976779,
+          0.3151665
+        ],
+        "Ashka": [
+          7.52473831,
+          0.6019205
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 16778,
+      "ability": 2014529482,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          726,
+          3
+        ]
+      ],
+      "targetSeats": [
+        1
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 16770,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        259914044
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          -2.83920336,
+          0.227832928
+        ],
+        "Aim": [
+          0.66,
+          -0.74
+        ],
+        "Sirius": [
+          -1.828915,
+          -1.60687
+        ],
+        "Ashka": [
+          5.722412,
+          -0.600775361
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          1
+        ],
+        "stuns": [],
+        "windup": 8,
+        "energy": 6,
+        "damage": [
+          10,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 16799,
+      "ability": 314427992,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 16790,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 314427992,
+        "Origin": [
+          -2.812502,
+          -1.35212278
+        ],
+        "Aim": [
+          0.93,
+          -0.36
+        ],
+        "Sirius": [
+          -3.11253214,
+          -3.299722
+        ],
+        "Ashka": [
+          5.7245,
+          -2.019828
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 17039,
+      "ability": 850881741,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          726,
+          3
+        ]
+      ],
+      "targetSeats": [
+        1
+      ],
+      "originalStuns": [
+        {
+          "target": 1,
+          "seconds": 0.5
+        }
+      ],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        259914044
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          8.425938,
+          -2.50724339
+        ],
+        "Aim": [
+          0.53,
+          0.84
+        ],
+        "Sirius": [
+          9.217115,
+          -0.8825386
+        ],
+        "Ashka": [
+          2.47957087,
+          5.80663824
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          1
+        ],
+        "stuns": [
+          {
+            "target": 1,
+            "seconds": 0.5
+          }
+        ],
+        "windup": 8,
+        "energy": 5,
+        "damage": [
+          20,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 17060,
+      "ability": 2014529482,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          726,
+          3
+        ]
+      ],
+      "targetSeats": [
+        1
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 17051,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        259914044
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          9.699233,
+          -2.95775986
+        ],
+        "Aim": [
+          -0.14,
+          0.99
+        ],
+        "Sirius": [
+          8.639416,
+          -0.746717155
+        ],
+        "Ashka": [
+          3.8708086,
+          7.91570854
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          1
+        ],
+        "stuns": [],
+        "windup": 8,
+        "energy": 6,
+        "damage": [
+          10,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 17087,
+      "ability": 314427992,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          726,
+          3
+        ]
+      ],
+      "targetSeats": [
+        1
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 17079,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        259914044
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 314427992,
+        "Origin": [
+          7.7624855,
+          -2.09856129
+        ],
+        "Aim": [
+          -0.02,
+          0.99
+        ],
+        "Sirius": [
+          8.409048,
+          -0.746717155
+        ],
+        "Ashka": [
+          6.820269,
+          7.01877
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          1
+        ],
+        "stuns": [],
+        "windup": 8,
+        "energy": 6,
+        "damage": [
+          10,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 17447,
+      "ability": 850881741,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          263,
+          4
+        ]
+      ],
+      "targetSeats": [
+        null
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        1626604741
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          -1.16445279,
+          -0.7857453
+        ],
+        "Aim": [
+          0.89,
+          0.43
+        ],
+        "Sirius": [
+          4.185727,
+          -1.38735878
+        ],
+        "Ashka": [
+          2.9862442,
+          5.09978867
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 17469,
+      "ability": 2014529482,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 17461,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          -0.367868543,
+          -1.28752577
+        ],
+        "Aim": [
+          0.62,
+          0.77
+        ],
+        "Sirius": [
+          5.076773,
+          -0.07062909
+        ],
+        "Ashka": [
+          3.774796,
+          3.94923162
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 17516,
+      "ability": 314427992,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          558,
+          3
+        ]
+      ],
+      "targetSeats": [
+        2
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        1
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 314427992,
+        "Origin": [
+          2.28489757,
+          3.47546482
+        ],
+        "Aim": [
+          0.99,
+          0.05
+        ],
+        "Sirius": [
+          5.456492,
+          1.65553463
+        ],
+        "Ashka": [
+          4.158471,
+          4.60128832
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          2
+        ],
+        "stuns": [],
+        "windup": 8,
+        "energy": 6,
+        "damage": [
+          0,
+          10
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 17656,
+      "ability": 2014529482,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          726,
+          3
+        ]
+      ],
+      "targetSeats": [
+        1
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        259914044
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          4.786423,
+          1.03951526
+        ],
+        "Aim": [
+          0.95,
+          0.29
+        ],
+        "Sirius": [
+          6.05702925,
+          1.65553463
+        ],
+        "Ashka": [
+          6.07148075,
+          5.22620869
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": true
+      },
+      "private": {
+        "hits": [
+          1
+        ],
+        "stuns": [],
+        "windup": 8,
+        "energy": 6,
+        "damage": [
+          10,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 17679,
+      "ability": 314427992,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 17671,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 314427992,
+        "Origin": [
+          3.79828262,
+          2.79134583
+        ],
+        "Aim": [
+          0.97,
+          -0.23
+        ],
+        "Sirius": [
+          6.05702925,
+          1.65553463
+        ],
+        "Ashka": [
+          9.351864,
+          6.66227674
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 18042,
+      "ability": 850881741,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          -0.86265,
+          2.633971
+        ],
+        "Aim": [
+          -0.22,
+          -0.97
+        ],
+        "Sirius": [
+          -4.1153636,
+          -3.87554216
+        ],
+        "Ashka": [
+          3.969797,
+          3.99406552
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 18406,
+      "ability": 850881741,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          558,
+          3
+        ]
+      ],
+      "targetSeats": [
+        2
+      ],
+      "originalStuns": [
+        {
+          "target": 2,
+          "seconds": 0.5
+        }
+      ],
+      "firstOriginalCastFlag": 18398,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        1
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          -3.064741,
+          -0.218600467
+        ],
+        "Aim": [
+          0.99,
+          -0.06
+        ],
+        "Sirius": [
+          2.622995,
+          -6.427484
+        ],
+        "Ashka": [
+          -1.80907619,
+          -0.162351117
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          2
+        ],
+        "stuns": [
+          {
+            "target": 2,
+            "seconds": 0.5
+          }
+        ],
+        "windup": 8,
+        "energy": 5,
+        "damage": [
+          0,
+          20
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 18428,
+      "ability": 2014529482,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          558,
+          3
+        ]
+      ],
+      "targetSeats": [
+        2
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 18419,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        1
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          -2.05553269,
+          0.8951645
+        ],
+        "Aim": [
+          0.93,
+          -0.35
+        ],
+        "Sirius": [
+          2.18639445,
+          -7.831165
+        ],
+        "Ashka": [
+          -0.8362875,
+          -0.172380373
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          2
+        ],
+        "stuns": [],
+        "windup": 8,
+        "energy": 6,
+        "damage": [
+          0,
+          10
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 18758,
+      "ability": 850881741,
+      "owner": [
+        716,
+        3
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          726,
+          3
+        ],
+        [
+          558,
+          3
+        ]
+      ],
+      "targetSeats": [
+        1,
+        2
+      ],
+      "originalStuns": [
+        {
+          "target": 2,
+          "seconds": 0.5
+        }
+      ],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        259914044,
+        1
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          -2.12611175,
+          0.2159164
+        ],
+        "Aim": [
+          -0.99,
+          0.07
+        ],
+        "Sirius": [
+          -2.46991515,
+          -1.04325747
+        ],
+        "Ashka": [
+          -3.339789,
+          0.519893169
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          1,
+          2
+        ],
+        "stuns": [
+          {
+            "target": 2,
+            "seconds": 0.5
+          }
+        ],
+        "windup": 8,
+        "energy": 5,
+        "damage": [
+          12,
+          20
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 19418,
+      "ability": 850881741,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          671,
+          4
+        ]
+      ],
+      "targetSeats": [
+        null
+      ],
+      "originalStuns": [
+        {
+          "target": null,
+          "seconds": 0.5
+        }
+      ],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": false,
+      "targetTypes": [
+        402645651
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          20.9575348,
+          -2.54423118
+        ],
+        "Aim": [
+          0.68,
+          -0.72
+        ],
+        "Sirius": null,
+        "Ashka": null,
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 19439,
+      "ability": 2014529482,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          671,
+          4
+        ]
+      ],
+      "targetSeats": [
+        null
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 19431,
+      "bothEnemyPosesAvailable": false,
+      "targetTypes": [
+        402645651
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          21.2101231,
+          -3.73421049
+        ],
+        "Aim": [
+          0.83,
+          -0.55
+        ],
+        "Sirius": null,
+        "Ashka": null,
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 19460,
+      "ability": 314427992,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          671,
+          4
+        ]
+      ],
+      "targetSeats": [
+        null
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 19451,
+      "bothEnemyPosesAvailable": false,
+      "targetTypes": [
+        402645651
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 314427992,
+        "Origin": [
+          20.6128845,
+          -4.69589758
+        ],
+        "Aim": [
+          0.95,
+          0.3
+        ],
+        "Sirius": null,
+        "Ashka": null,
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 19482,
+      "ability": 2014529482,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          671,
+          4
+        ]
+      ],
+      "targetSeats": [
+        null
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 19473,
+      "bothEnemyPosesAvailable": false,
+      "targetTypes": [
+        402645651
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          20.9122658,
+          -3.88582587
+        ],
+        "Aim": [
+          0.78,
+          -0.62
+        ],
+        "Sirius": null,
+        "Ashka": null,
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 19503,
+      "ability": 314427992,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          671,
+          4
+        ]
+      ],
+      "targetSeats": [
+        null
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 19494,
+      "bothEnemyPosesAvailable": false,
+      "targetTypes": [
+        402645651
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 314427992,
+        "Origin": [
+          20.0149918,
+          -4.548617
+        ],
+        "Aim": [
+          0.94,
+          0.32
+        ],
+        "Sirius": null,
+        "Ashka": [
+          -19.25,
+          1.5
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 19524,
+      "ability": 2014529482,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 19515,
+      "bothEnemyPosesAvailable": false,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          21.772644,
+          -4.048471
+        ],
+        "Aim": [
+          0.75,
+          0.65
+        ],
+        "Sirius": null,
+        "Ashka": null,
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 19545,
+      "ability": 314427992,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          656,
+          4
+        ]
+      ],
+      "targetSeats": [
+        null
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 19536,
+      "bothEnemyPosesAvailable": false,
+      "targetTypes": [
+        402645651
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 314427992,
+        "Origin": [
+          23.1002617,
+          -2.46813726
+        ],
+        "Aim": [
+          0.99,
+          0.02
+        ],
+        "Sirius": null,
+        "Ashka": [
+          -20.0302124,
+          0.154892385
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 19566,
+      "ability": 2014529482,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 19557,
+      "bothEnemyPosesAvailable": false,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          21.6014671,
+          -2.138201
+        ],
+        "Aim": [
+          0.99,
+          0.0
+        ],
+        "Sirius": null,
+        "Ashka": [
+          -21.3185329,
+          -0.571966469
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 20674,
+      "ability": 850881741,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": true,
+      "targetEntities": [
+        [
+          653,
+          4
+        ]
+      ],
+      "targetSeats": [
+        2
+      ],
+      "originalStuns": [
+        {
+          "target": 2,
+          "seconds": 0.7
+        }
+      ],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        1
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          1.89196551,
+          -0.3150016
+        ],
+        "Aim": [
+          0.98,
+          -0.18
+        ],
+        "Sirius": [
+          4.06318951,
+          -1.24394536
+        ],
+        "Ashka": [
+          3.39874315,
+          -1.41221309
+        ],
+        "Enchanted": true,
+        "Favor": true,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          1,
+          2
+        ],
+        "stuns": [
+          {
+            "target": 2,
+            "seconds": 0.7
+          }
+        ],
+        "windup": 8,
+        "energy": 5,
+        "damage": [
+          15,
+          23
+        ]
+      },
+      "hitMatch": false,
+      "stunMatch": true
+    },
+    {
+      "release": 20696,
+      "ability": 2014529482,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          649,
+          4
+        ]
+      ],
+      "targetSeats": [
+        1
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 20687,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        259914044
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          3.92578363,
+          0.03183032
+        ],
+        "Aim": [
+          0.12,
+          -0.99
+        ],
+        "Sirius": [
+          3.76010966,
+          -1.98259246
+        ],
+        "Ashka": [
+          2.72985125,
+          -1.5014838
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          2
+        ],
+        "stuns": [],
+        "windup": 8,
+        "energy": 6,
+        "damage": [
+          0,
+          10
+        ]
+      },
+      "hitMatch": false,
+      "stunMatch": true
+    },
+    {
+      "release": 21068,
+      "ability": 850881741,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          649,
+          4
+        ]
+      ],
+      "targetSeats": [
+        1
+      ],
+      "originalStuns": [
+        {
+          "target": 1,
+          "seconds": 0.5
+        }
+      ],
+      "firstOriginalCastFlag": 21060,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        259914044
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          -4.638748,
+          10.9338312
+        ],
+        "Aim": [
+          -0.41,
+          0.9
+        ],
+        "Sirius": [
+          -5.80503368,
+          12.22116
+        ],
+        "Ashka": [
+          2.268661,
+          5.83654833
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          1
+        ],
+        "stuns": [
+          {
+            "target": 1,
+            "seconds": 0.5
+          }
+        ],
+        "windup": 8,
+        "energy": 5,
+        "damage": [
+          20,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 21089,
+      "ability": 2014529482,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          649,
+          4
+        ]
+      ],
+      "targetSeats": [
+        1
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 21080,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        259914044
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          -4.98548555,
+          9.62805
+        ],
+        "Aim": [
+          -0.46,
+          0.88
+        ],
+        "Sirius": [
+          -6.31881142,
+          11.6760778
+        ],
+        "Ashka": [
+          -1.57100844,
+          7.173447
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          1
+        ],
+        "stuns": [],
+        "windup": 8,
+        "energy": 6,
+        "damage": [
+          10,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 21451,
+      "ability": 850881741,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          653,
+          4
+        ]
+      ],
+      "targetSeats": [
+        2
+      ],
+      "originalStuns": [
+        {
+          "target": 2,
+          "seconds": 0.5
+        }
+      ],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        1
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          -6.305077,
+          1.25146806
+        ],
+        "Aim": [
+          -0.21,
+          0.97
+        ],
+        "Sirius": [
+          5.412187,
+          -0.0291376449
+        ],
+        "Ashka": [
+          -5.43793,
+          3.09950829
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          2
+        ],
+        "stuns": [
+          {
+            "target": 2,
+            "seconds": 0.5
+          }
+        ],
+        "windup": 8,
+        "energy": 5,
+        "damage": [
+          0,
+          20
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 21472,
+      "ability": 2014529482,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          653,
+          4
+        ]
+      ],
+      "targetSeats": [
+        2
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 21463,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        1
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          -4.6310997,
+          2.13297415
+        ],
+        "Aim": [
+          -0.12,
+          0.99
+        ],
+        "Sirius": [
+          4.058148,
+          -0.6816876
+        ],
+        "Ashka": [
+          -4.748433,
+          3.3725636
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          2
+        ],
+        "stuns": [],
+        "windup": 8,
+        "energy": 6,
+        "damage": [
+          0,
+          10
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 21493,
+      "ability": 314427992,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 21484,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 314427992,
+        "Origin": [
+          -3.188552,
+          3.44883919
+        ],
+        "Aim": [
+          -0.94,
+          0.32
+        ],
+        "Sirius": [
+          4.058148,
+          -0.6816876
+        ],
+        "Ashka": [
+          -4.71140242,
+          3.473714
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": true
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 22030,
+      "ability": 850881741,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          653,
+          4
+        ]
+      ],
+      "targetSeats": [
+        2
+      ],
+      "originalStuns": [
+        {
+          "target": 2,
+          "seconds": 0.5
+        }
+      ],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        1
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          -2.72180843,
+          -7.69328833
+        ],
+        "Aim": [
+          0.14,
+          -0.99
+        ],
+        "Sirius": [
+          -3.27005935,
+          3.73426247
+        ],
+        "Ashka": [
+          -1.80110633,
+          -10.1228991
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          2
+        ],
+        "stuns": [
+          {
+            "target": 2,
+            "seconds": 0.5
+          }
+        ],
+        "windup": 8,
+        "energy": 5,
+        "damage": [
+          0,
+          20
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 22051,
+      "ability": 2014529482,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          653,
+          4
+        ]
+      ],
+      "targetSeats": [
+        2
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 22043,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        1
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          -3.49300742,
+          -9.2065115
+        ],
+        "Aim": [
+          0.9,
+          -0.41
+        ],
+        "Sirius": [
+          -3.27005816,
+          3.96433115
+        ],
+        "Ashka": [
+          -2.30591369,
+          -10.1228991
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          2
+        ],
+        "stuns": [],
+        "windup": 8,
+        "energy": 6,
+        "damage": [
+          0,
+          10
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 22088,
+      "ability": 314427992,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 314427992,
+        "Origin": [
+          -5.747546,
+          -9.092439
+        ],
+        "Aim": [
+          -0.71,
+          -0.69
+        ],
+        "Sirius": [
+          -2.92580652,
+          1.61897254
+        ],
+        "Ashka": [
+          -4.11607075,
+          -9.497802
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": true
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 22269,
+      "ability": 2014529482,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          -0.493152946,
+          1.46356475
+        ],
+        "Aim": [
+          0.43,
+          -0.9
+        ],
+        "Sirius": [
+          1.84967256,
+          -6.33653355
+        ],
+        "Ashka": [
+          3.21644044,
+          -6.947341
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 22396,
+      "ability": 850881741,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          653,
+          4
+        ]
+      ],
+      "targetSeats": [
+        2
+      ],
+      "originalStuns": [
+        {
+          "target": 2,
+          "seconds": 0.5
+        }
+      ],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        1
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          4.566321,
+          -6.20502472
+        ],
+        "Aim": [
+          0.95,
+          -0.3
+        ],
+        "Sirius": [
+          -1.90598309,
+          0.67773217
+        ],
+        "Ashka": [
+          5.82202,
+          -6.81793165
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          2
+        ],
+        "stuns": [
+          {
+            "target": 2,
+            "seconds": 0.5
+          }
+        ],
+        "windup": 8,
+        "energy": 5,
+        "damage": [
+          0,
+          20
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 22418,
+      "ability": 2014529482,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 22409,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          5.902675,
+          -5.661127
+        ],
+        "Aim": [
+          0.72,
+          -0.68
+        ],
+        "Sirius": [
+          -2.68978071,
+          2.30379581
+        ],
+        "Ashka": [
+          5.82202,
+          -6.81793165
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": true
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 22530,
+      "ability": 2014529482,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          649,
+          4
+        ]
+      ],
+      "targetSeats": [
+        1
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": false,
+      "targetTypes": [
+        259914044
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          -5.093063,
+          0.2276377
+        ],
+        "Aim": [
+          0.73,
+          -0.67
+        ],
+        "Sirius": [
+          -3.41617584,
+          -1.60343254
+        ],
+        "Ashka": null,
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          1
+        ],
+        "stuns": [],
+        "windup": 8,
+        "energy": 6,
+        "damage": [
+          10,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 23577,
+      "ability": 850881741,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          649,
+          4
+        ]
+      ],
+      "targetSeats": [
+        1
+      ],
+      "originalStuns": [
+        {
+          "target": 1,
+          "seconds": 0.5
+        }
+      ],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        259914044
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          -1.94942713,
+          4.39528131
+        ],
+        "Aim": [
+          -0.47,
+          -0.87
+        ],
+        "Sirius": [
+          -3.16665864,
+          2.04423714
+        ],
+        "Ashka": [
+          4.26251364,
+          4.79280138
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          1
+        ],
+        "stuns": [
+          {
+            "target": 1,
+            "seconds": 0.5
+          }
+        ],
+        "windup": 8,
+        "energy": 5,
+        "damage": [
+          20,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 23598,
+      "ability": 2014529482,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 23589,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          -0.569977045,
+          3.20406485
+        ],
+        "Aim": [
+          -0.67,
+          -0.73
+        ],
+        "Sirius": [
+          -2.83866143,
+          1.76883817
+        ],
+        "Ashka": [
+          2.49234343,
+          6.56296635
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 23680,
+      "ability": 2014529482,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          423,
+          5
+        ]
+      ],
+      "targetSeats": [
+        null
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": null,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        1626604741
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          1.08574057,
+          0.944821
+        ],
+        "Aim": [
+          -0.84,
+          -0.53
+        ],
+        "Sirius": [
+          -5.01435,
+          0.06520104
+        ],
+        "Ashka": [
+          -4.38142157,
+          3.083185
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 23701,
+      "ability": 314427992,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          423,
+          5
+        ]
+      ],
+      "targetSeats": [
+        null
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 23692,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        1626604741
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 314427992,
+        "Origin": [
+          1.19919038,
+          -0.07931506
+        ],
+        "Aim": [
+          -0.99,
+          -0.04
+        ],
+        "Sirius": [
+          -4.160821,
+          -1.06680357
+        ],
+        "Ashka": [
+          -5.502325,
+          1.96227968
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 23722,
+      "ability": 2014529482,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          423,
+          5
+        ]
+      ],
+      "targetSeats": [
+        null
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 23713,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        1626604741
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          0.9377451,
+          -1.68311608
+        ],
+        "Aim": [
+          -0.59,
+          0.8
+        ],
+        "Sirius": [
+          -2.57341743,
+          -1.87270391
+        ],
+        "Ashka": [
+          -5.56463146,
+          0.5011917
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": null,
+      "stunMatch": null
+    },
+    {
+      "release": 23748,
+      "ability": 314427992,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 23740,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 314427992,
+        "Origin": [
+          0.9485842,
+          -2.3511126
+        ],
+        "Aim": [
+          -0.52,
+          0.85
+        ],
+        "Sirius": [
+          -1.07086527,
+          -0.761595368
+        ],
+        "Ashka": [
+          -5.69868565,
+          -0.897718251
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 23769,
+      "ability": 2014529482,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [
+        [
+          649,
+          4
+        ]
+      ],
+      "targetSeats": [
+        1
+      ],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 23760,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [
+        259914044
+      ],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          1.34614527,
+          -0.5680709
+        ],
+        "Aim": [
+          -0.98,
+          0.15
+        ],
+        "Sirius": [
+          -0.253234923,
+          -1.06199622
+        ],
+        "Ashka": [
+          -4.950927,
+          -1.64575255
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [
+          1
+        ],
+        "stuns": [],
+        "windup": 8,
+        "energy": 6,
+        "damage": [
+          10,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 23790,
+      "ability": 314427992,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 23782,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 314427992,
+        "Origin": [
+          2.71277356,
+          -0.638365269
+        ],
+        "Aim": [
+          -0.71,
+          -0.69
+        ],
+        "Sirius": [
+          1.03709126,
+          -2.88629723
+        ],
+        "Ashka": [
+          -4.17597771,
+          -2.29334569
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 23811,
+      "ability": 2014529482,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 23802,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 2014529482,
+        "Origin": [
+          3.38563538,
+          -2.144599
+        ],
+        "Aim": [
+          -0.7,
+          -0.71
+        ],
+        "Sirius": [
+          1.03749073,
+          -3.90222621
+        ],
+        "Ashka": [
+          -3.230101,
+          -2.71454954
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    },
+    {
+      "release": 23832,
+      "ability": 850881741,
+      "owner": [
+        651,
+        4
+      ],
+      "rites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "favor": false,
+      "targetEntities": [],
+      "targetSeats": [],
+      "originalStuns": [],
+      "firstOriginalCastFlag": 23823,
+      "bothEnemyPosesAvailable": true,
+      "targetTypes": [],
+      "fixture": {
+        "Map": "37bc7bd5353c26b4e93cb844b3c67c12",
+        "Ability": 850881741,
+        "Origin": [
+          5.198491,
+          -2.177029
+        ],
+        "Aim": [
+          -0.99,
+          -0.11
+        ],
+        "Sirius": [
+          0.47355324,
+          -4.57018042
+        ],
+        "Ashka": [
+          -2.47616935,
+          -3.4684813
+        ],
+        "Enchanted": true,
+        "Favor": false,
+        "AshkaAvoiding": false
+      },
+      "private": {
+        "hits": [],
+        "stuns": [],
+        "windup": 8,
+        "energy": 0,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "hitMatch": true,
+      "stunMatch": true
+    }
+  ]
+}

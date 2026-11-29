@@ -1,0 +1,82 @@
+{
+  "run": "4-mixed-3042f73d",
+  "hostSha256": "a95018235efdb3c484dc9187400fa5146be7a4e9979d68e155140a0f6cd69fe2",
+  "clients": [
+    {
+      "client": "client-1",
+      "replay": "261129-175538.clientreplay",
+      "decoded": 978
+    },
+    {
+      "client": "client-2",
+      "replay": "261129-175539.clientreplay",
+      "decoded": 978
+    },
+    {
+      "client": "client-3",
+      "replay": "261129-175540.clientreplay",
+      "decoded": 978
+    },
+    {
+      "client": "client-4",
+      "replay": "261129-175541.clientreplay",
+      "decoded": 978
+    }
+  ],
+  "canceledAt": 842,
+  "shots": [
+    {
+      "ability": 1529787171,
+      "release": 875,
+      "end": 882,
+      "damage": 15.0,
+      "energyGain": 7.0
+    },
+    {
+      "ability": 385747261,
+      "release": 906,
+      "end": 913,
+      "damage": 15.0,
+      "energyGain": 7.0
+    },
+    {
+      "ability": 1529787171,
+      "release": 974,
+      "end": 987,
+      "damage": 0.0,
+      "energyGain": 0.0
+    }
+  ],
+  "ownerBindings": [
+    [
+      875,
+      385747261
+    ],
+    [
+      906,
+      1529787171
+    ],
+    [
+      974,
+      385747261
+    ],
+    [
+      1011,
+      1529787171
+    ]
+  ],
+  "ownerCooldowns": [
+    [
+      875,
+      29.7
+    ],
+    [
+      906,
+      30.7
+    ],
+    [
+      974,
+      33.0
+    ]
+  ]
+}

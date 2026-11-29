@@ -1,0 +1,1593 @@
+{
+  "scope": "Original v409 actor positions, sent aim directions, hit targets and loadouts. The private solver uses v410 volley definitions with a 0.6-radius enemy dummy and the most recent reported poses. The isolated fixture omits other combatants, terrain and rite effects. Later original health changes include damage from any source.",
+  "ability": 491882699,
+  "privateGameplayVersion": 410,
+  "matchedAgainstRetail": false,
+  "records": [
+    {
+      "recording": "250728-055002.clientreplay",
+      "throughTick": null,
+      "snapshots": 12377,
+      "unparsedSnapshots": {},
+      "casts": [
+        {
+          "entity": [
+            311,
+            1
+          ],
+          "tick": 2266,
+          "worldMillis": 71420,
+          "removedTick": 2295,
+          "owner": [
+            22,
+            1
+          ],
+          "equippedBattlerites": [
+            1967360634,
+            473718270,
+            366089384,
+            1569020024,
+            1884098191
+          ],
+          "bolts": [
+            {
+              "entity": [
+                312,
+                1
+              ],
+              "tick": 2267,
+              "worldMillis": 71454,
+              "removedTick": 2269,
+              "fromChannel": 1,
+              "range": 9.0,
+              "start": [
+                -22.00999999999999,
+                -2.579999999999984
+              ],
+              "heading": [
+                -0.19999999999999996,
+                -0.97
+              ],
+              "removedWorldMillis": 71522,
+              "removalFields": {
+                "-2094430326": [
+                  6,
+                  [
+                    284,
+                    1
+                  ]
+                ],
+                "-845891075": [
+                  4,
+                  0.06774139404296875
+                ]
+              },
+              "barbsSpawnMinusImpactTick": 0
+            },
+            {
+              "entity": [
+                315,
+                1
+              ],
+              "tick": 2275,
+              "worldMillis": 71725,
+              "removedTick": 2277,
+              "fromChannel": 9,
+              "range": 9.0,
+              "start": [
+                -21.939999999999998,
+                -1.829999999999984
+              ],
+              "heading": [
+                -0.06000000000000005,
+                -0.99
+              ],
+              "removedWorldMillis": 71793,
+              "removalFields": {
+                "-2094430326": [
+                  6,
+                  [
+                    284,
+                    1
+                  ]
+                ],
+                "-845891075": [
+                  4,
+                  0.06781768798828125
+                ]
+              },
+              "barbsSpawnMinusImpactTick": 0
+            },
+            {
+              "entity": [
+                317,
+                1
+              ],
+              "tick": 2285,
+              "worldMillis": 72064,
+              "removedTick": 2288,
+              "fromChannel": 19,
+              "range": 9.0,
+              "start": [
+                -21.930000000000007,
+                -0.9700000000000273
+              ],
+              "heading": [
+                -0.040000000000000036,
+                -0.99
+              ],
+              "removedWorldMillis": 72165,
+              "removalFields": {
+                "-2094430326": [
+                  6,
+                  [
+                    284,
+                    1
+                  ]
+                ],
+                "-845891075": [
+                  4,
+                  0.1016082763671875
+                ]
+              },
+              "barbsSpawnMinusImpactTick": 0
+            },
+            {
+              "entity": [
+                322,
+                1
+              ],
+              "tick": 2295,
+              "worldMillis": 72403,
+              "removedTick": 2299,
+              "fromChannel": 29,
+              "range": 9.0,
+              "start": [
+                -21.930000000000007,
+                -0.11000000000001364
+              ],
+              "heading": [
+                -0.030000000000000027,
+                -0.99
+              ],
+              "removedWorldMillis": 72538,
+              "removalFields": {
+                "-2094430326": [
+                  6,
+                  [
+                    284,
+                    1
+                  ]
+                ],
+                "-845891075": [
+                  4,
+                  0.1355438232421875
+                ]
+              },
+              "barbsSpawnMinusImpactTick": 0
+            }
+          ],
+          "barbs": [
+            {
+              "entity": [
+                313,
+                1
+              ],
+              "tick": 2269,
+              "worldMillis": 71522,
+              "removedTick": 2277,
+              "fromChannel": 3,
+              "target": [
+                284,
+                1
+              ],
+              "removedWorldMillis": 71793,
+              "removalFields": {
+                "-103042966": [
+                  1,
+                  1
+                ],
+                "236468642": [
+                  6,
+                  [
+                    316,
+                    1
+                  ]
+                ]
+              }
+            },
+            {
+              "entity": [
+                316,
+                1
+              ],
+              "tick": 2277,
+              "worldMillis": 71793,
+              "removedTick": 2288,
+              "fromChannel": 11,
+              "target": [
+                284,
+                1
+              ],
+              "removedWorldMillis": 72165,
+              "removalFields": {
+                "-103042966": [
+                  1,
+                  1
+                ],
+                "236468642": [
+                  6,
+                  [
+                    319,
+                    1
+                  ]
+                ]
+              }
+            },
+            {
+              "entity": [
+                319,
+                1
+              ],
+              "tick": 2288,
+              "worldMillis": 72165,
+              "removedTick": 2299,
+              "fromChannel": 22,
+              "target": [
+                284,
+                1
+              ],
+              "removedWorldMillis": 72538,
+              "removalFields": {
+                "-103042966": [
+                  1,
+                  1
+                ],
+                "236468642": [
+                  6,
+                  [
+                    323,
+                    1
+                  ]
+                ]
+              }
+            },
+            {
+              "entity": [
+                323,
+                1
+              ],
+              "tick": 2299,
+              "worldMillis": 72538,
+              "removedTick": 2417,
+              "fromChannel": 33,
+              "target": [
+                284,
+                1
+              ],
+              "removedWorldMillis": 76538,
+              "removalFields": {
+                "-1711836732": [
+                  1,
+                  1
+                ]
+              }
+            }
+          ],
+          "removedWorldMillis": 72403,
+          "removalFields": {
+            "-1711836732": [
+              1,
+              1
+            ]
+          },
+          "setup": {
+            "originalCasterAtRelease": [
+              -21.9158726,
+              -2.17744279
+            ],
+            "originalTarget": [
+              284,
+              1
+            ],
+            "originalTargetAtRelease": [
+              -22.1,
+              -4.61
+            ],
+            "originalGateState": null,
+            "firstObservedOriginalCastFlag": 2251,
+            "privateInputOffset": -18,
+            "firstActionableOriginalTick": null
+          },
+          "comparison": {
+            "originalShots": [
+              1,
+              9,
+              19,
+              29
+            ],
+            "privateShots": [
+              1,
+              9,
+              19,
+              29
+            ],
+            "originalImpactAndHealth": [
+              [
+                3,
+                48.0
+              ],
+              [
+                11,
+                36.0
+              ],
+              [
+                22,
+                24.0
+              ],
+              [
+                33,
+                12.0
+              ]
+            ],
+            "privateImpactAndHealth": [
+              [
+                3,
+                48
+              ],
+              [
+                12,
+                36
+              ],
+              [
+                22,
+                24
+              ],
+              [
+                33,
+                12
+              ]
+            ],
+            "originalChannelEnd": 29,
+            "privateChannelEnd": 29,
+            "privatePeriodicDamageAndHealth": [
+              [
+                63,
+                11
+              ],
+              [
+                93,
+                9
+              ],
+              [
+                123,
+                8
+              ],
+              [
+                153,
+                6
+              ]
+            ],
+            "originalLaterTargetHealthChanges": [
+              {
+                "fromRelease": 62,
+                "afterLastImpact": 29,
+                "loss": 1.5,
+                "remainingHealth": 10.5
+              },
+              {
+                "fromRelease": 92,
+                "afterLastImpact": 59,
+                "loss": 1.5,
+                "remainingHealth": 9.0
+              },
+              {
+                "fromRelease": 121,
+                "afterLastImpact": 88,
+                "loss": 1.5,
+                "remainingHealth": 7.5
+              },
+              {
+                "fromRelease": 151,
+                "afterLastImpact": 118,
+                "loss": 1.5,
+                "remainingHealth": 6.0
+              }
+            ],
+            "firstTargetHealthDivergence": {
+              "tick": 2277,
+              "fromRelease": 11,
+              "actor": [
+                284,
+                1
+              ],
+              "field": "Health",
+              "original": 36.0,
+              "private": 48
+            },
+            "originalParasiticStemsEquipped": false,
+            "projectileComparison": [
+              {
+                "spawnOffset": 1,
+                "originalImpactOffset": 3,
+                "privateImpactOffset": 3,
+                "privateLaunchPosition": [
+                  -22.01684150182372,
+                  -2.5806749338450374
+                ],
+                "originalLaunchPosition": [
+                  -22.00999999999999,
+                  -2.579999999999984
+                ],
+                "launchPositionDifference": 0.006874713295787995,
+                "originalTargetAtImpact": [
+                  -22.1,
+                  -4.61
+                ],
+                "originalElapsedSeconds": 0.068,
+                "nominalElapsedSeconds": 0.06666666666666667,
+                "clearanceAtOriginalImpactUsingOriginalClock": -0.5566673279239298,
+                "clearanceAtOriginalImpactUsingPrivateClock": -0.5439649606262522
+              },
+              {
+                "spawnOffset": 9,
+                "originalImpactOffset": 11,
+                "privateImpactOffset": 12,
+                "privateLaunchPosition": [
+                  -21.946120130200946,
+                  -1.8400389083155955
+                ],
+                "originalLaunchPosition": [
+                  -21.939999999999998,
+                  -1.829999999999984
+                ],
+                "launchPositionDifference": 0.011757366790476781,
+                "originalTargetAtImpact": [
+                  -22.1,
+                  -4.61
+                ],
+                "originalElapsedSeconds": 0.068,
+                "nominalElapsedSeconds": 0.06666666666666667,
+                "clearanceAtOriginalImpactUsingOriginalClock": -0.02969098567834194,
+                "clearanceAtOriginalImpactUsingPrivateClock": 0.007637734925748596
+              },
+              {
+                "spawnOffset": 19,
+                "originalImpactOffset": 22,
+                "privateImpactOffset": 22,
+                "privateLaunchPosition": [
+                  -21.936058150601646,
+                  -0.9790908773907169
+                ],
+                "originalLaunchPosition": [
+                  -21.930000000000007,
+                  -0.9700000000000273
+                ],
+                "launchPositionDifference": 0.010924524723972701,
+                "originalTargetAtImpact": [
+                  -22.1,
+                  -4.61
+                ],
+                "originalElapsedSeconds": 0.101,
+                "nominalElapsedSeconds": 0.1,
+                "clearanceAtOriginalImpactUsingOriginalClock": -0.09324855159600609,
+                "clearanceAtOriginalImpactUsingPrivateClock": -0.065254719963731
+              },
+              {
+                "spawnOffset": 29,
+                "originalImpactOffset": 33,
+                "privateImpactOffset": 33,
+                "privateLaunchPosition": [
+                  -21.931017163320384,
+                  -0.11757478957269069
+                ],
+                "originalLaunchPosition": [
+                  -21.930000000000007,
+                  -0.11000000000001364
+                ],
+                "launchPositionDifference": 0.007642778178820636,
+                "originalTargetAtImpact": [
+                  -22.1,
+                  -4.61
+                ],
+                "originalElapsedSeconds": 0.135,
+                "nominalElapsedSeconds": 0.13333333333333333,
+                "clearanceAtOriginalImpactUsingOriginalClock": -0.18376468891143882,
+                "clearanceAtOriginalImpactUsingPrivateClock": -0.13714408316077797
+              }
+            ],
+            "originalEnergyAtRelease": 75.0,
+            "previousOriginalEnergy": {
+              "tick": 1953,
+              "value": 100.0
+            },
+            "firstDifferentImpact": 2
+          }
+        }
+      ],
+      "boltSpawnPatterns": [
+        {
+          "offsets": [
+            1,
+            9,
+            19,
+            29
+          ],
+          "channels": 1
+        }
+      ],
+      "channelLifetimeTicks": {
+        "29": 1
+      },
+      "barbsTimingOnAttributedHits": [
+        {
+          "spawnMinusImpactTicks": 0,
+          "hits": 4
+        }
+      ],
+      "gameplayVersion": 409,
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "matchType": "PRIVATE",
+      "assetRevision": 70433
+    },
+    {
+      "recording": "250811-052814.clientreplay",
+      "throughTick": null,
+      "snapshots": 17148,
+      "unparsedSnapshots": {},
+      "casts": [
+        {
+          "entity": [
+            233,
+            4
+          ],
+          "tick": 14599,
+          "worldMillis": 489294,
+          "removedTick": 14628,
+          "owner": [
+            138,
+            4
+          ],
+          "equippedBattlerites": [
+            2096305174,
+            1931152114,
+            366089384,
+            1967360634,
+            1884098191
+          ],
+          "bolts": [
+            {
+              "entity": [
+                206,
+                4
+              ],
+              "tick": 14600,
+              "worldMillis": 489328,
+              "removedTick": 14606,
+              "fromChannel": 1,
+              "range": 9.0,
+              "start": [
+                -19.730000000000018,
+                -2.8600000000000136
+              ],
+              "heading": [
+                -0.9,
+                0.41999999999999993
+              ],
+              "removedWorldMillis": 489532,
+              "removalFields": {
+                "-2094430326": [
+                  6,
+                  [
+                    164,
+                    4
+                  ]
+                ],
+                "-845891075": [
+                  4,
+                  0.203857421875
+                ]
+              },
+              "barbsSpawnMinusImpactTick": 0
+            },
+            {
+              "entity": [
+                210,
+                4
+              ],
+              "tick": 14608,
+              "worldMillis": 489600,
+              "removedTick": 14614,
+              "fromChannel": 9,
+              "range": 9.0,
+              "start": [
+                -19.730000000000018,
+                -2.8500000000000227
+              ],
+              "heading": [
+                -0.89,
+                0.42999999999999994
+              ],
+              "removedWorldMillis": 489804,
+              "removalFields": {
+                "-2094430326": [
+                  6,
+                  [
+                    164,
+                    4
+                  ]
+                ],
+                "-845891075": [
+                  4,
+                  0.203857421875
+                ]
+              },
+              "barbsSpawnMinusImpactTick": 0
+            },
+            {
+              "entity": [
+                222,
+                4
+              ],
+              "tick": 14618,
+              "worldMillis": 489939,
+              "removedTick": 14624,
+              "fromChannel": 19,
+              "range": 9.0,
+              "start": [
+                -19.730000000000018,
+                -2.8500000000000227
+              ],
+              "heading": [
+                -0.89,
+                0.42999999999999994
+              ],
+              "removedWorldMillis": 490143,
+              "removalFields": {
+                "-2094430326": [
+                  6,
+                  [
+                    164,
+                    4
+                  ]
+                ],
+                "-845891075": [
+                  4,
+                  0.203765869140625
+                ]
+              },
+              "barbsSpawnMinusImpactTick": 0
+            },
+            {
+              "entity": [
+                235,
+                4
+              ],
+              "tick": 14628,
+              "worldMillis": 490279,
+              "removedTick": 14634,
+              "fromChannel": 29,
+              "range": 9.0,
+              "start": [
+                -19.730000000000018,
+                -2.8500000000000227
+              ],
+              "heading": [
+                -0.89,
+                0.43999999999999995
+              ],
+              "removedWorldMillis": 490483,
+              "removalFields": {
+                "-2094430326": [
+                  6,
+                  [
+                    164,
+                    4
+                  ]
+                ],
+                "-845891075": [
+                  4,
+                  0.203765869140625
+                ]
+              },
+              "barbsSpawnMinusImpactTick": 0
+            }
+          ],
+          "barbs": [
+            {
+              "entity": [
+                193,
+                4
+              ],
+              "tick": 14606,
+              "worldMillis": 489532,
+              "removedTick": 14614,
+              "fromChannel": 7,
+              "target": [
+                164,
+                4
+              ],
+              "removedWorldMillis": 489804,
+              "removalFields": {
+                "-103042966": [
+                  1,
+                  1
+                ],
+                "236468642": [
+                  6,
+                  [
+                    227,
+                    4
+                  ]
+                ]
+              }
+            },
+            {
+              "entity": [
+                227,
+                4
+              ],
+              "tick": 14614,
+              "worldMillis": 489804,
+              "removedTick": 14624,
+              "fromChannel": 15,
+              "target": [
+                164,
+                4
+              ],
+              "removedWorldMillis": 490143,
+              "removalFields": {
+                "-103042966": [
+                  1,
+                  1
+                ],
+                "236468642": [
+                  6,
+                  [
+                    232,
+                    4
+                  ]
+                ]
+              }
+            },
+            {
+              "entity": [
+                232,
+                4
+              ],
+              "tick": 14624,
+              "worldMillis": 490143,
+              "removedTick": 14634,
+              "fromChannel": 25,
+              "target": [
+                164,
+                4
+              ],
+              "removedWorldMillis": 490483,
+              "removalFields": {
+                "-103042966": [
+                  1,
+                  1
+                ],
+                "236468642": [
+                  6,
+                  [
+                    221,
+                    4
+                  ]
+                ]
+              }
+            },
+            {
+              "entity": [
+                221,
+                4
+              ],
+              "tick": 14634,
+              "worldMillis": 490483,
+              "removedTick": 14751,
+              "fromChannel": 35,
+              "target": [
+                164,
+                4
+              ],
+              "removedWorldMillis": 494457,
+              "removalFields": {
+                "-1711836732": [
+                  1,
+                  1
+                ]
+              }
+            }
+          ],
+          "removedWorldMillis": 490279,
+          "removalFields": {
+            "-1711836732": [
+              1,
+              1
+            ]
+          },
+          "setup": {
+            "originalCasterAtRelease": [
+              -19.287796,
+              -3.07414532
+            ],
+            "originalTarget": [
+              164,
+              4
+            ],
+            "originalTargetAtRelease": [
+              -25.2,
+              0.0
+            ],
+            "originalGateState": null,
+            "firstObservedOriginalCastFlag": 14582,
+            "privateInputOffset": -18,
+            "firstActionableOriginalTick": null
+          },
+          "comparison": {
+            "originalShots": [
+              1,
+              9,
+              19,
+              29
+            ],
+            "privateShots": [
+              1,
+              9,
+              19,
+              29
+            ],
+            "originalImpactAndHealth": [
+              [
+                7,
+                48.0
+              ],
+              [
+                15,
+                36.0
+              ],
+              [
+                25,
+                24.0
+              ],
+              [
+                35,
+                12.0
+              ]
+            ],
+            "privateImpactAndHealth": [
+              [
+                7,
+                48
+              ],
+              [
+                15,
+                36
+              ],
+              [
+                25,
+                24
+              ],
+              [
+                35,
+                12
+              ]
+            ],
+            "originalChannelEnd": 29,
+            "privateChannelEnd": 29,
+            "privatePeriodicDamageAndHealth": [
+              [
+                65,
+                11
+              ],
+              [
+                95,
+                9
+              ],
+              [
+                125,
+                8
+              ],
+              [
+                155,
+                6
+              ]
+            ],
+            "originalLaterTargetHealthChanges": [
+              {
+                "fromRelease": 64,
+                "afterLastImpact": 29,
+                "loss": 2.5,
+                "remainingHealth": 9.5
+              },
+              {
+                "fromRelease": 93,
+                "afterLastImpact": 58,
+                "loss": 2.5,
+                "remainingHealth": 7.0
+              },
+              {
+                "fromRelease": 123,
+                "afterLastImpact": 88,
+                "loss": 2.5,
+                "remainingHealth": 4.5
+              },
+              {
+                "fromRelease": 152,
+                "afterLastImpact": 117,
+                "loss": 2.5,
+                "remainingHealth": 2.0
+              }
+            ],
+            "firstTargetHealthDivergence": {
+              "tick": 14663,
+              "fromRelease": 64,
+              "actor": [
+                164,
+                4
+              ],
+              "field": "Health",
+              "original": 9.5,
+              "private": 12
+            },
+            "originalParasiticStemsEquipped": true,
+            "projectileComparison": [
+              {
+                "spawnOffset": 1,
+                "originalImpactOffset": 7,
+                "privateImpactOffset": 7,
+                "privateLaunchPosition": [
+                  -19.740887569997632,
+                  -2.862702587334438
+                ],
+                "originalLaunchPosition": [
+                  -19.730000000000018,
+                  -2.8600000000000136
+                ],
+                "launchPositionDifference": 0.011217983720487958,
+                "originalTargetAtImpact": [
+                  -25.2,
+                  0.0
+                ],
+                "originalElapsedSeconds": 0.204,
+                "nominalElapsedSeconds": 0.2,
+                "clearanceAtOriginalImpactUsingOriginalClock": -0.37079638178063556,
+                "clearanceAtOriginalImpactUsingPrivateClock": -0.27357850899935565
+              },
+              {
+                "spawnOffset": 9,
+                "originalImpactOffset": 15,
+                "privateImpactOffset": 15,
+                "privateLaunchPosition": [
+                  -19.738003503619442,
+                  -2.8566293351052128
+                ],
+                "originalLaunchPosition": [
+                  -19.730000000000018,
+                  -2.8500000000000227
+                ],
+                "launchPositionDifference": 0.010392504708829188,
+                "originalTargetAtImpact": [
+                  -25.2,
+                  0.0
+                ],
+                "originalElapsedSeconds": 0.204,
+                "nominalElapsedSeconds": 0.2,
+                "clearanceAtOriginalImpactUsingOriginalClock": -0.4102748123248535,
+                "clearanceAtOriginalImpactUsingPrivateClock": -0.3059432446598268
+              },
+              {
+                "spawnOffset": 19,
+                "originalImpactOffset": 25,
+                "privateImpactOffset": 25,
+                "privateLaunchPosition": [
+                  -19.738003503619442,
+                  -2.8566293351052128
+                ],
+                "originalLaunchPosition": [
+                  -19.730000000000018,
+                  -2.8500000000000227
+                ],
+                "launchPositionDifference": 0.010392504708829188,
+                "originalTargetAtImpact": [
+                  -25.2,
+                  0.0
+                ],
+                "originalElapsedSeconds": 0.204,
+                "nominalElapsedSeconds": 0.2,
+                "clearanceAtOriginalImpactUsingOriginalClock": -0.4102748123248535,
+                "clearanceAtOriginalImpactUsingPrivateClock": -0.3059432446598268
+              },
+              {
+                "spawnOffset": 29,
+                "originalImpactOffset": 35,
+                "privateImpactOffset": 35,
+                "privateLaunchPosition": [
+                  -19.736012286070817,
+                  -2.852555245987461
+                ],
+                "originalLaunchPosition": [
+                  -19.730000000000018,
+                  -2.8500000000000227
+                ],
+                "launchPositionDifference": 0.006532753313377455,
+                "originalTargetAtImpact": [
+                  -25.2,
+                  0.0
+                ],
+                "originalElapsedSeconds": 0.204,
+                "nominalElapsedSeconds": 0.2,
+                "clearanceAtOriginalImpactUsingOriginalClock": -0.42973560539224825,
+                "clearanceAtOriginalImpactUsingPrivateClock": -0.3215900224064314
+              }
+            ],
+            "originalEnergyAtRelease": 5.0,
+            "previousOriginalEnergy": {
+              "tick": 14548,
+              "value": 30.0
+            },
+            "firstDifferentImpact": null
+          }
+        }
+      ],
+      "boltSpawnPatterns": [
+        {
+          "offsets": [
+            1,
+            9,
+            19,
+            29
+          ],
+          "channels": 1
+        }
+      ],
+      "channelLifetimeTicks": {
+        "29": 1
+      },
+      "barbsTimingOnAttributedHits": [
+        {
+          "spawnMinusImpactTicks": 0,
+          "hits": 4
+        }
+      ],
+      "gameplayVersion": 409,
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "matchType": "PRIVATE",
+      "assetRevision": 70433
+    },
+    {
+      "recording": "251029-042822.clientreplay",
+      "throughTick": null,
+      "snapshots": 13191,
+      "unparsedSnapshots": {},
+      "casts": [
+        {
+          "entity": [
+            77,
+            4
+          ],
+          "tick": 10743,
+          "worldMillis": 359109,
+          "removedTick": 10772,
+          "owner": [
+            807,
+            3
+          ],
+          "equippedBattlerites": [
+            1967360634,
+            473718270,
+            366089384,
+            1569020024,
+            1884098191
+          ],
+          "bolts": [
+            {
+              "entity": [
+                68,
+                4
+              ],
+              "tick": 10744,
+              "worldMillis": 359143,
+              "removedTick": 10749,
+              "fromChannel": 1,
+              "range": 9.0,
+              "start": [
+                32.31999999999999,
+                12.779999999999973
+              ],
+              "heading": [
+                -0.5800000000000001,
+                -0.81
+              ],
+              "removedWorldMillis": 359313,
+              "removalFields": {
+                "-2094430326": [
+                  6,
+                  [
+                    865,
+                    3
+                  ]
+                ],
+                "-845891075": [
+                  4,
+                  0.1700439453125
+                ]
+              },
+              "barbsSpawnMinusImpactTick": 0
+            },
+            {
+              "entity": [
+                87,
+                4
+              ],
+              "tick": 10752,
+              "worldMillis": 359415,
+              "removedTick": 10758,
+              "fromChannel": 9,
+              "range": 9.0,
+              "start": [
+                32.360000000000014,
+                13.420000000000016
+              ],
+              "heading": [
+                -0.5,
+                -0.86
+              ],
+              "removedWorldMillis": 359619,
+              "removalFields": {
+                "-2094430326": [
+                  6,
+                  [
+                    865,
+                    3
+                  ]
+                ],
+                "-845891075": [
+                  4,
+                  0.203887939453125
+                ]
+              },
+              "barbsSpawnMinusImpactTick": 0
+            },
+            {
+              "entity": [
+                273,
+                3
+              ],
+              "tick": 10762,
+              "worldMillis": 359755,
+              "removedTick": 10767,
+              "fromChannel": 19,
+              "range": 9.0,
+              "start": [
+                31.75,
+                13.629999999999995
+              ],
+              "heading": [
+                -0.37,
+                -0.92
+              ],
+              "removedWorldMillis": 359925,
+              "removalFields": {
+                "-2094430326": [
+                  6,
+                  [
+                    865,
+                    3
+                  ]
+                ],
+                "-845891075": [
+                  4,
+                  0.169830322265625
+                ]
+              },
+              "barbsSpawnMinusImpactTick": 0
+            },
+            {
+              "entity": [
+                88,
+                4
+              ],
+              "tick": 10772,
+              "worldMillis": 360095,
+              "removedTick": 10777,
+              "fromChannel": 29,
+              "range": 9.0,
+              "start": [
+                31.069999999999993,
+                13.379999999999995
+              ],
+              "heading": [
+                -0.30000000000000004,
+                -0.95
+              ],
+              "removedWorldMillis": 360264,
+              "removalFields": {
+                "-2094430326": [
+                  6,
+                  [
+                    865,
+                    3
+                  ]
+                ],
+                "-845891075": [
+                  4,
+                  0.16986083984375
+                ]
+              },
+              "barbsSpawnMinusImpactTick": 0
+            }
+          ],
+          "barbs": [
+            {
+              "entity": [
+                85,
+                4
+              ],
+              "tick": 10749,
+              "worldMillis": 359313,
+              "removedTick": 10758,
+              "fromChannel": 6,
+              "target": [
+                865,
+                3
+              ],
+              "removedWorldMillis": 359619,
+              "removalFields": {
+                "-103042966": [
+                  1,
+                  1
+                ],
+                "236468642": [
+                  6,
+                  [
+                    82,
+                    4
+                  ]
+                ]
+              }
+            },
+            {
+              "entity": [
+                82,
+                4
+              ],
+              "tick": 10758,
+              "worldMillis": 359619,
+              "removedTick": 10767,
+              "fromChannel": 15,
+              "target": [
+                865,
+                3
+              ],
+              "removedWorldMillis": 359925,
+              "removalFields": {
+                "-103042966": [
+                  1,
+                  1
+                ],
+                "236468642": [
+                  6,
+                  [
+                    96,
+                    4
+                  ]
+                ]
+              }
+            },
+            {
+              "entity": [
+                96,
+                4
+              ],
+              "tick": 10767,
+              "worldMillis": 359925,
+              "removedTick": 10777,
+              "fromChannel": 24,
+              "target": [
+                865,
+                3
+              ],
+              "removedWorldMillis": 360264,
+              "removalFields": {
+                "-103042966": [
+                  1,
+                  1
+                ],
+                "236468642": [
+                  6,
+                  [
+                    14,
+                    4
+                  ]
+                ]
+              }
+            },
+            {
+              "entity": [
+                14,
+                4
+              ],
+              "tick": 10777,
+              "worldMillis": 360264,
+              "removedTick": 10805,
+              "fromChannel": 34,
+              "target": [
+                865,
+                3
+              ],
+              "removedWorldMillis": 361216,
+              "removalFields": {
+                "621683456": [
+                  1,
+                  1
+                ],
+                "1571808440": [
+                  1,
+                  1
+                ],
+                "-391347891": [
+                  2,
+                  2147483647
+                ],
+                "1117904551": [
+                  2,
+                  3
+                ],
+                "-1133438167": [
+                  6,
+                  [
+                    865,
+                    3
+                  ]
+                ]
+              }
+            }
+          ],
+          "removedWorldMillis": 360095,
+          "removalFields": {
+            "-1711836732": [
+              1,
+              1
+            ]
+          },
+          "setup": {
+            "originalCasterAtRelease": [
+              32.6185379,
+              13.1048746
+            ],
+            "originalTarget": [
+              865,
+              3
+            ],
+            "originalTargetAtRelease": [
+              29.39,
+              8.55
+            ],
+            "originalGateState": null,
+            "firstObservedOriginalCastFlag": 10728,
+            "privateInputOffset": -18,
+            "firstActionableOriginalTick": null
+          },
+          "comparison": {
+            "originalShots": [
+              1,
+              9,
+              19,
+              29
+            ],
+            "privateShots": [
+              1,
+              9,
+              19,
+              29
+            ],
+            "originalImpactAndHealth": [
+              [
+                6,
+                48.0
+              ],
+              [
+                15,
+                36.0
+              ],
+              [
+                24,
+                24.0
+              ],
+              [
+                34,
+                12.0
+              ]
+            ],
+            "privateImpactAndHealth": [
+              [
+                6,
+                48
+              ],
+              [
+                15,
+                36
+              ],
+              [
+                25,
+                24
+              ],
+              [
+                34,
+                12
+              ]
+            ],
+            "originalChannelEnd": 29,
+            "privateChannelEnd": 29,
+            "privatePeriodicDamageAndHealth": [
+              [
+                64,
+                11
+              ],
+              [
+                94,
+                9
+              ],
+              [
+                124,
+                8
+              ],
+              [
+                154,
+                6
+              ]
+            ],
+            "originalLaterTargetHealthChanges": [
+              {
+                "fromRelease": 58,
+                "afterLastImpact": 24,
+                "loss": 6.0,
+                "remainingHealth": 6.0
+              },
+              {
+                "fromRelease": 62,
+                "afterLastImpact": 28,
+                "loss": 6.0,
+                "remainingHealth": 0.0
+              }
+            ],
+            "firstTargetHealthDivergence": {
+              "tick": 10767,
+              "fromRelease": 24,
+              "actor": [
+                865,
+                3
+              ],
+              "field": "Health",
+              "original": 24.0,
+              "private": 36
+            },
+            "originalParasiticStemsEquipped": false,
+            "projectileComparison": [
+              {
+                "spawnOffset": 1,
+                "originalImpactOffset": 6,
+                "privateImpactOffset": 6,
+                "privateLaunchPosition": [
+                  32.327444244327474,
+                  12.785151653284919
+                ],
+                "originalLaunchPosition": [
+                  32.31999999999999,
+                  12.779999999999973
+                ],
+                "launchPositionDifference": 0.009052972173574729,
+                "originalTargetAtImpact": [
+                  29.39,
+                  8.55
+                ],
+                "originalElapsedSeconds": 0.17,
+                "nominalElapsedSeconds": 0.16666666666666666,
+                "clearanceAtOriginalImpactUsingOriginalClock": -0.49891827557318336,
+                "clearanceAtOriginalImpactUsingPrivateClock": -0.40700828537804395
+              },
+              {
+                "spawnOffset": 9,
+                "originalImpactOffset": 15,
+                "privateImpactOffset": 15,
+                "privateLaunchPosition": [
+                  32.36722767131273,
+                  13.423703406657904
+                ],
+                "originalLaunchPosition": [
+                  32.360000000000014,
+                  13.420000000000016
+                ],
+                "launchPositionDifference": 0.008121234726222037,
+                "originalTargetAtImpact": [
+                  29.39,
+                  8.55
+                ],
+                "originalElapsedSeconds": 0.204,
+                "nominalElapsedSeconds": 0.2,
+                "clearanceAtOriginalImpactUsingOriginalClock": -0.775788317117302,
+                "clearanceAtOriginalImpactUsingPrivateClock": -0.7342370052982923
+              },
+              {
+                "spawnOffset": 19,
+                "originalImpactOffset": 24,
+                "privateImpactOffset": 25,
+                "privateLaunchPosition": [
+                  31.75031762875206,
+                  13.637314112032145
+                ],
+                "originalLaunchPosition": [
+                  31.75,
+                  13.629999999999995
+                ],
+                "launchPositionDifference": 0.0073210055896013775,
+                "originalTargetAtImpact": [
+                  29.39,
+                  8.55
+                ],
+                "originalElapsedSeconds": 0.17,
+                "nominalElapsedSeconds": 0.16666666666666666,
+                "clearanceAtOriginalImpactUsingOriginalClock": -0.010240779522717625,
+                "clearanceAtOriginalImpactUsingPrivateClock": 0.07841512873449119
+              },
+              {
+                "spawnOffset": 29,
+                "originalImpactOffset": 34,
+                "privateImpactOffset": 34,
+                "privateLaunchPosition": [
+                  31.072647516031452,
+                  13.38859086743293
+                ],
+                "originalLaunchPosition": [
+                  31.069999999999993,
+                  13.379999999999995
+                ],
+                "launchPositionDifference": 0.00898956864299297,
+                "originalTargetAtImpact": [
+                  29.39,
+                  8.55
+                ],
+                "originalElapsedSeconds": 0.169,
+                "nominalElapsedSeconds": 0.16666666666666666,
+                "clearanceAtOriginalImpactUsingOriginalClock": -0.4842630980840249,
+                "clearanceAtOriginalImpactUsingPrivateClock": -0.42261649838589554
+              }
+            ],
+            "originalEnergyAtRelease": 5.0,
+            "previousOriginalEnergy": {
+              "tick": 10705,
+              "value": 30.0
+            },
+            "firstDifferentImpact": 3
+          }
+        }
+      ],
+      "boltSpawnPatterns": [
+        {
+          "offsets": [
+            1,
+            9,
+            19,
+            29
+          ],
+          "channels": 1
+        }
+      ],
+      "channelLifetimeTicks": {
+        "29": 1
+      },
+      "barbsTimingOnAttributedHits": [
+        {
+          "spawnMinusImpactTicks": 0,
+          "hits": 4
+        }
+      ],
+      "gameplayVersion": 409,
+      "map": "77e4ffff61451d1449b46892b5cbacfa",
+      "matchType": "PRIVATE",
+      "assetRevision": 70433
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "gameplayVersion": 410,
+  "clients": [
+    "client-1",
+    "client-2",
+    "client-3",
+    "client-4"
+  ],
+  "run": "4-mixed-9879599b",
+  "hostSha256": "fa7615560e7541d46b178c09c403644388953492b8075720c2e2a5d144bfc328",
+  "hudSlot": 1,
+  "cooldown": 12,
+  "phases": [
+    {
+      "owner": [
+        212,
+        1
+      ],
+      "target": [
+        200,
+        1
+      ],
+      "start": 969,
+      "end": 1023,
+      "ticks": 54,
+      "ordinarySpeed": 4.0,
+      "phasedSpeed": 5.6
+    },
+    {
+      "owner": [
+        210,
+        1
+      ],
+      "target": [
+        210,
+        1
+      ],
+      "start": 1092,
+      "end": 1161,
+      "ticks": 69,
+      "ordinarySpeed": 3.75,
+      "phasedSpeed": 6.0
+    }
+  ],
+  "passingProjectile": {
+    "launch": 996,
+    "impact": 1002,
+    "hit": [
+      212,
+      1
+    ]
+  },
+  "approachHits": [
+    [
+      200,
+      1
+    ],
+    [
+      200,
+      1
+    ],
+    [
+      200,
+      1
+    ],
+    [
+      200,
+      1
+    ],
+    [
+      200,
+      1
+    ],
+    [
+      200,
+      1
+    ],
+    [
+      200,
+      1
+    ],
+    [
+      200,
+      1
+    ]
+  ],
+  "exitHeals": [
+    {
+      "target": [
+        200,
+        1
+      ],
+      "before": 110.0,
+      "after": 122.0,
+      "ceiling": 150.0
+    },
+    {
+      "target": [
+        212,
+        1
+      ],
+      "before": 190.0,
+      "after": 200.0,
+      "ceiling": 200.0
+    }
+  ],
+  "recoveryCeilingsAfterHits": [
+    190.0,
+    190.0,
+    190.0,
+    190.0,
+    180.0,
+    170.0,
+    160.0,
+    150.0
+  ],
+  "firstSubsequentHit": [
+    200,
+    1
+  ]
+}

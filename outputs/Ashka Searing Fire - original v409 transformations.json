@@ -1,0 +1,467 @@
+{
+  "scope": "Original EX casts. Buffs and knockbacks must identify this owner, source ability and landing tick. Modified Fireballs must identify the same owner and a modified firing ability during the observed buff lifetime.",
+  "cases": [
+    {
+      "recording": "240402-045454.clientreplay",
+      "gameplayVersion": 409,
+      "map": "73e57d417d93e3749bf40eb6cf82670b",
+      "rites": [
+        549211284,
+        97984982,
+        622680583,
+        1435593947,
+        1420181567
+      ],
+      "unparsedWorldSnapshots": {},
+      "travel": {
+        "entity": [
+          338,
+          1
+        ],
+        "type": 1054338869,
+        "tick": 1841,
+        "millis": 62456,
+        "samples": [
+          {
+            "tick": 1841,
+            "millis": 62456,
+            "fields": {
+              "TargetPosition": "{X:35.38 Y:0.89}",
+              "Direction": "{X:0.9 Y:0.43}",
+              "Duration": "0.55",
+              "Team": "2",
+              "ServerCreateTime": "62.45",
+              "Target": "{ Id: 26 Gen: 1}",
+              "Owner": "{ Id: 26 Gen: 1}",
+              "AbilityType": "61"
+            }
+          },
+          {
+            "tick": 1842,
+            "millis": 62490,
+            "fields": {
+              "TargetPosition": "{X:35.38 Y:0.89}",
+              "Direction": "{X:0.9 Y:0.43}",
+              "Duration": "0.55",
+              "Team": "2",
+              "ServerCreateTime": "62.45",
+              "Target": "{ Id: 26 Gen: 1}",
+              "Owner": "{ Id: 26 Gen: 1}",
+              "AbilityType": "61"
+            }
+          },
+          {
+            "tick": 1844,
+            "millis": 62558,
+            "fields": {
+              "Direction": "{X:0.9 Y:0.43}"
+            }
+          },
+          {
+            "tick": 1847,
+            "millis": 62660,
+            "fields": {
+              "TargetPosition": "{X:35.35 Y:0.78}",
+              "Direction": "{X:0.91 Y:0.4}",
+              "Duration": "0.53"
+            }
+          },
+          {
+            "tick": 1848,
+            "millis": 62694,
+            "fields": {
+              "TargetPosition": "{X:35.35 Y:0.78}",
+              "Direction": "{X:0.9 Y:0.42}",
+              "Duration": "0.53"
+            }
+          }
+        ],
+        "end": 1863,
+        "endMillis": 63203,
+        "removal": null,
+        "owner": [
+          26,
+          1
+        ],
+        "target": [
+          26,
+          1
+        ],
+        "ability": 7984539
+      },
+      "sameTickBuffs": [
+        {
+          "entity": [
+            342,
+            1
+          ],
+          "type": 1468608445,
+          "tick": 1863,
+          "millis": 63203,
+          "samples": [
+            {
+              "tick": 1863,
+              "millis": 63203,
+              "fields": {
+                "Duration": "4",
+                "Team": "2",
+                "ServerCreateTime": "63.2",
+                "Target": "{ Id: 26 Gen: 1}",
+                "Owner": "{ Id: 26 Gen: 1}",
+                "AbilityType": "61"
+              }
+            },
+            {
+              "tick": 1865,
+              "millis": 63270,
+              "fields": {
+                "Duration": "4",
+                "Team": "2",
+                "ServerCreateTime": "63.2",
+                "Target": "{ Id: 26 Gen: 1}",
+                "Owner": "{ Id: 26 Gen: 1}",
+                "AbilityType": "61"
+              }
+            }
+          ],
+          "end": 1981,
+          "endMillis": 67205,
+          "removal": {
+            "-1194366619": [
+              1,
+              1
+            ]
+          },
+          "owner": [
+            26,
+            1
+          ],
+          "target": [
+            26,
+            1
+          ],
+          "ability": 7984539
+        }
+      ],
+      "sameTickKnockbacks": [
+        {
+          "entity": [
+            343,
+            1
+          ],
+          "type": 39,
+          "tick": 1863,
+          "millis": 63203,
+          "samples": [
+            {
+              "tick": 1863,
+              "millis": 63203,
+              "fields": {
+                "TargetPosition": "{X:34.53 Y:-1.91}",
+                "Duration": "0.3",
+                "Team": "2",
+                "ServerCreateTime": "63.2",
+                "Target": "{ Id: 334 Gen: 1}",
+                "Owner": "{ Id: 26 Gen: 1}",
+                "AbilityType": "61"
+              }
+            },
+            {
+              "tick": 1865,
+              "millis": 63270,
+              "fields": {
+                "TargetPosition": "{X:34.53 Y:-1.91}",
+                "Duration": "0.3",
+                "Team": "2",
+                "ServerCreateTime": "63.2",
+                "Target": "{ Id: 334 Gen: 1}",
+                "Owner": "{ Id: 26 Gen: 1}",
+                "AbilityType": "61"
+              }
+            }
+          ],
+          "end": 1872,
+          "endMillis": 63508,
+          "removal": {
+            "-1194366619": [
+              1,
+              1
+            ]
+          },
+          "owner": [
+            26,
+            1
+          ],
+          "target": [
+            334,
+            1
+          ],
+          "ability": 7984539
+        },
+        {
+          "entity": [
+            344,
+            1
+          ],
+          "type": 39,
+          "tick": 1863,
+          "millis": 63203,
+          "samples": [
+            {
+              "tick": 1863,
+              "millis": 63203,
+              "fields": {
+                "TargetPosition": "{X:34.08 Y:4.36}",
+                "Duration": "0.3",
+                "Team": "2",
+                "ServerCreateTime": "63.2",
+                "Target": "{ Id: 93 Gen: 1}",
+                "Owner": "{ Id: 26 Gen: 1}",
+                "AbilityType": "61"
+              }
+            },
+            {
+              "tick": 1865,
+              "millis": 63270,
+              "fields": {
+                "TargetPosition": "{X:34.08 Y:4.36}",
+                "Duration": "0.3",
+                "Team": "2",
+                "ServerCreateTime": "63.2",
+                "Target": "{ Id: 93 Gen: 1}",
+                "Owner": "{ Id: 26 Gen: 1}",
+                "AbilityType": "61"
+              }
+            }
+          ],
+          "end": 1872,
+          "endMillis": 63508,
+          "removal": {
+            "-1194366619": [
+              1,
+              1
+            ]
+          },
+          "owner": [
+            26,
+            1
+          ],
+          "target": [
+            93,
+            1
+          ],
+          "ability": 7984539
+        }
+      ],
+      "modifiedFireballs": []
+    },
+    {
+      "recording": "250728-062729.clientreplay",
+      "gameplayVersion": 409,
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "rites": [
+        97984982,
+        549211284,
+        622680583,
+        763559277,
+        1435593947
+      ],
+      "unparsedWorldSnapshots": {},
+      "travel": {
+        "entity": [
+          677,
+          3
+        ],
+        "type": 1054338869,
+        "tick": 9624,
+        "millis": 319421,
+        "samples": [
+          {
+            "tick": 9624,
+            "millis": 319421,
+            "fields": {
+              "TargetPosition": "{X:12.67 Y:-2.18}",
+              "Direction": "{X:0.43 Y:0.9}",
+              "Duration": "0.55",
+              "Team": "2",
+              "ServerCreateTime": "319.42",
+              "Target": "{ Id: 719 Gen: 3}",
+              "Owner": "{ Id: 719 Gen: 3}",
+              "AbilityType": "61"
+            }
+          },
+          {
+            "tick": 9625,
+            "millis": 319455,
+            "fields": {
+              "TargetPosition": "{X:12.67 Y:-2.18}",
+              "Direction": "{X:0.43 Y:0.9}",
+              "Duration": "0.55",
+              "Team": "2",
+              "ServerCreateTime": "319.42",
+              "Target": "{ Id: 719 Gen: 3}",
+              "Owner": "{ Id: 719 Gen: 3}",
+              "AbilityType": "61"
+            }
+          },
+          {
+            "tick": 9630,
+            "millis": 319624,
+            "fields": {
+              "TargetPosition": "{X:11.83 Y:-1.8}",
+              "Direction": "{X:0.24 Y:0.96}",
+              "Duration": "0.45"
+            }
+          },
+          {
+            "tick": 9631,
+            "millis": 319658,
+            "fields": {
+              "TargetPosition": "{X:11.83 Y:-1.8}",
+              "Direction": "{X:0.25 Y:0.96}",
+              "Duration": "0.45"
+            }
+          },
+          {
+            "tick": 9632,
+            "millis": 319692,
+            "fields": {
+              "TargetPosition": "{X:11.83 Y:-1.8}",
+              "Direction": "{X:0.25 Y:0.96}",
+              "Duration": "0.45"
+            }
+          }
+        ],
+        "end": 9644,
+        "endMillis": 320099,
+        "removal": null,
+        "owner": [
+          719,
+          3
+        ],
+        "target": [
+          719,
+          3
+        ],
+        "ability": 7984539
+      },
+      "sameTickBuffs": [
+        {
+          "entity": [
+            656,
+            3
+          ],
+          "type": 1468608445,
+          "tick": 9644,
+          "millis": 320099,
+          "samples": [
+            {
+              "tick": 9644,
+              "millis": 320099,
+              "fields": {
+                "Duration": "4",
+                "Team": "2",
+                "ServerCreateTime": "320.09",
+                "Target": "{ Id: 719 Gen: 3}",
+                "Owner": "{ Id: 719 Gen: 3}",
+                "AbilityType": "61"
+              }
+            },
+            {
+              "tick": 9645,
+              "millis": 320133,
+              "fields": {
+                "Duration": "4",
+                "Team": "2",
+                "ServerCreateTime": "320.09",
+                "Target": "{ Id: 719 Gen: 3}",
+                "Owner": "{ Id: 719 Gen: 3}",
+                "AbilityType": "61"
+              }
+            }
+          ],
+          "end": 9787,
+          "endMillis": 324106,
+          "removal": {
+            "-1194366619": [
+              1,
+              1
+            ]
+          },
+          "owner": [
+            719,
+            3
+          ],
+          "target": [
+            719,
+            3
+          ],
+          "ability": 7984539
+        }
+      ],
+      "sameTickKnockbacks": [],
+      "modifiedFireballs": [
+        {
+          "entity": [
+            694,
+            3
+          ],
+          "type": 1196096488,
+          "tick": 9675,
+          "millis": 321149,
+          "samples": [
+            {
+              "tick": 9675,
+              "millis": 321149,
+              "fields": {
+                "Range": "7.7",
+                "StartPosition": "{X:9.55 Y:-0.01}",
+                "Direction": "{X:-0.9 Y:-0.42}",
+                "OriginalOwner": "{ Id: 719 Gen: 3}",
+                "Team": "2",
+                "ServerCreateTime": "321.14",
+                "Owner": "{ Id: 719 Gen: 3}",
+                "AbilityType": "10492"
+              }
+            },
+            {
+              "tick": 9676,
+              "millis": 321183,
+              "fields": {
+                "Range": "7.7",
+                "StartPosition": "{X:9.55 Y:-0.01}",
+                "Direction": "{X:-0.9 Y:-0.42}",
+                "OriginalOwner": "{ Id: 719 Gen: 3}",
+                "Team": "2",
+                "ServerCreateTime": "321.14",
+                "Owner": "{ Id: 719 Gen: 3}",
+                "AbilityType": "10492"
+              }
+            }
+          ],
+          "end": 9685,
+          "endMillis": 321488,
+          "removal": {
+            "-2094430326": [
+              6,
+              [
+                685,
+                3
+              ]
+            ],
+            "-845891075": [
+              4,
+              0.338653564453125
+            ]
+          },
+          "owner": [
+            719,
+            3
+          ],
+          "target": null,
+          "ability": 1927513947
+        }
+      ]
+    }
+  ]
+}

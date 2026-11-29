@@ -1,0 +1,86 @@
+{
+  "run": "4-mixed-81355f13",
+  "hostSha256": "c5d66a6e167a5a7a24ddf019ecfc1cea53db744eba889c3bb9110b2c9573ecae",
+  "roster": "Lucie+Potency,Ashka,Freya,Thorn+SinisterSap+CreepingRoots",
+  "clients": [
+    {
+      "client": "client-1",
+      "recording": "261129-141604.clientreplay",
+      "decodedSnapshots": 1583
+    },
+    {
+      "client": "client-2",
+      "recording": "261129-141606.clientreplay",
+      "decodedSnapshots": 1584
+    },
+    {
+      "client": "client-3",
+      "recording": "261129-141607.clientreplay",
+      "decodedSnapshots": 1584
+    },
+    {
+      "client": "client-4",
+      "recording": "261129-141608.clientreplay",
+      "decodedSnapshots": 1584
+    }
+  ],
+  "events": [
+    {
+      "release": 876,
+      "hit": 880,
+      "end": 907,
+      "reason": "Clarity",
+      "casterEnergy": 8.0,
+      "healthOnHit": 232.0,
+      "healthOnRemoval": 236.0,
+      "shieldBeforeRemoval": 20.0,
+      "castSeconds": 29.2
+    },
+    {
+      "release": 1170,
+      "hit": 1174,
+      "end": 1239,
+      "reason": "duration",
+      "casterEnergy": 16.0,
+      "healthOnHit": 228.0,
+      "healthOnRemoval": 216.0,
+      "shieldBeforeRemoval": 20.0,
+      "castSeconds": 39.0
+    },
+    {
+      "release": 1478,
+      "hit": 1482,
+      "end": 1515,
+      "reason": "shield broken",
+      "casterEnergy": 24.0,
+      "healthOnHit": 208.0,
+      "healthOnRemoval": 195.0,
+      "shieldBeforeRemoval": 20.0,
+      "castSeconds": 49.27,
+      "spread": {
+        "target": [
+          200,
+          1
+        ],
+        "release": 1515,
+        "hit": 1518,
+        "end": 1567,
+        "damage": 6,
+        "sapDamage": 12,
+        "pulseTicks": [
+          1519,
+          1534,
+          1550,
+          1567
+        ],
+        "shield": 20,
+        "durationSeconds": 1.65
+      }
+    }
+  ],
+  "ownerCooldownEnds": [
+    37.7,
+    47.5,
+    57.8
+  ]
+}

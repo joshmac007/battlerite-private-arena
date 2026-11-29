@@ -1,0 +1,236 @@
+{
+  "originalRecording": "250728-063437.clientreplay",
+  "originalGameplayVersion": 409,
+  "privateGameplayVersion": 410,
+  "originalCast": {
+    "tick": 2745,
+    "entity": 608,
+    "generation": 1,
+    "owner": [
+      40,
+      1
+    ],
+    "targetPosition": [
+      3.1899999999999977,
+      -2.3799999999999955
+    ],
+    "equippedBattlerites": [
+      1988118460,
+      864889084,
+      1864097346,
+      2052646879,
+      1649637372
+    ],
+    "carry": {
+      "tick": 2749,
+      "target": [
+        52,
+        1
+      ],
+      "entity": 610,
+      "generation": 1,
+      "removedTick": 2760
+    },
+    "stun": null,
+    "snare": {
+      "tick": 2760,
+      "target": [
+        52,
+        1
+      ],
+      "entity": 620,
+      "generation": 1,
+      "removedTick": 2834,
+      "sourceType": 1546404495,
+      "durationSeconds": 2.5,
+      "factor": 0.25
+    }
+  },
+  "clients": [
+    {
+      "client": "client-1",
+      "recording": "261128-184230.clientreplay",
+      "throughTick": 1726,
+      "unparsedSnapshots": {},
+      "cast": {
+        "tick": 1104,
+        "entity": 504,
+        "generation": 1,
+        "owner": [
+          210,
+          1
+        ],
+        "targetPosition": [
+          -3.509999999999991,
+          1.0299999999999727
+        ],
+        "equippedBattlerites": [
+          2052646879
+        ],
+        "carry": {
+          "tick": 1106,
+          "target": [
+            212,
+            1
+          ],
+          "entity": 505,
+          "generation": 1,
+          "removedTick": 1119
+        },
+        "stun": null,
+        "snare": {
+          "tick": 1119,
+          "target": [
+            212,
+            1
+          ],
+          "entity": 506,
+          "generation": 1,
+          "removedTick": 1194,
+          "sourceType": 1546404495,
+          "durationSeconds": 2.5,
+          "factor": 0.25
+        }
+      }
+    },
+    {
+      "client": "client-2",
+      "recording": "261128-184237.clientreplay",
+      "throughTick": 1726,
+      "unparsedSnapshots": {},
+      "cast": {
+        "tick": 1104,
+        "entity": 504,
+        "generation": 1,
+        "owner": [
+          210,
+          1
+        ],
+        "targetPosition": [
+          -3.509999999999991,
+          1.0299999999999727
+        ],
+        "equippedBattlerites": [
+          2052646879
+        ],
+        "carry": {
+          "tick": 1106,
+          "target": [
+            212,
+            1
+          ],
+          "entity": 505,
+          "generation": 1,
+          "removedTick": 1119
+        },
+        "stun": null,
+        "snare": {
+          "tick": 1119,
+          "target": [
+            212,
+            1
+          ],
+          "entity": 506,
+          "generation": 1,
+          "removedTick": 1194,
+          "sourceType": 1546404495,
+          "durationSeconds": 2.5,
+          "factor": 0.25
+        }
+      }
+    },
+    {
+      "client": "client-3",
+      "recording": "261128-184240.clientreplay",
+      "throughTick": 1726,
+      "unparsedSnapshots": {},
+      "cast": {
+        "tick": 1104,
+        "entity": 504,
+        "generation": 1,
+        "owner": [
+          210,
+          1
+        ],
+        "targetPosition": [
+          -3.509999999999991,
+          1.0299999999999727
+        ],
+        "equippedBattlerites": [
+          2052646879
+        ],
+        "carry": {
+          "tick": 1106,
+          "target": [
+            212,
+            1
+          ],
+          "entity": 505,
+          "generation": 1,
+          "removedTick": 1119
+        },
+        "stun": null,
+        "snare": {
+          "tick": 1119,
+          "target": [
+            212,
+            1
+          ],
+          "entity": 506,
+          "generation": 1,
+          "removedTick": 1194,
+          "sourceType": 1546404495,
+          "durationSeconds": 2.5,
+          "factor": 0.25
+        }
+      }
+    },
+    {
+      "client": "client-4",
+      "recording": "261128-184240.clientreplay",
+      "throughTick": 1726,
+      "unparsedSnapshots": {},
+      "cast": {
+        "tick": 1104,
+        "entity": 504,
+        "generation": 1,
+        "owner": [
+          210,
+          1
+        ],
+        "targetPosition": [
+          -3.509999999999991,
+          1.0299999999999727
+        ],
+        "equippedBattlerites": [
+          2052646879
+        ],
+        "carry": {
+          "tick": 1106,
+          "target": [
+            212,
+            1
+          ],
+          "entity": 505,
+          "generation": 1,
+          "removedTick": 1119
+        },
+        "stun": null,
+        "snare": {
+          "tick": 1119,
+          "target": [
+            212,
+            1
+          ],
+          "entity": 506,
+          "generation": 1,
+          "removedTick": 1194,
+          "sourceType": 1546404495,
+          "durationSeconds": 2.5,
+          "factor": 0.25
+        }
+      }
+    }
+  ],
+  "compared": "Snare start relative to travel spawn, source ability, duration and strength on the carried target. The original and private cast have different starting positions and other equipped rites."
+}

@@ -1,0 +1,1699 @@
+{
+  "gameplayVersion": 410,
+  "recording": "261124-053721.clientreplay",
+  "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+  "cases": [
+    {
+      "start": 4189,
+      "end": 4240,
+      "observedSeconds": 1.731,
+      "declaredSeconds": 1.8,
+      "caster": [
+        20,
+        1
+      ],
+      "target": [
+        20,
+        1
+      ],
+      "selfCast": true,
+      "equippedRites": [
+        684765307,
+        1435895087,
+        1740981862,
+        849902099,
+        920006272
+      ],
+      "before": {
+        "IsImmaterial": "False",
+        "IsUnHitable": "False"
+      },
+      "stateChanges": [
+        {
+          "tick": 4189,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 4190,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 4240,
+          "IsImmaterial": "False",
+          "IsUnHitable": "False"
+        },
+        {
+          "tick": 4241,
+          "IsImmaterial": "False",
+          "IsUnHitable": "False"
+        }
+      ],
+      "removal": {},
+      "alliesAtExit": [
+        {
+          "entity": [
+            20,
+            1
+          ],
+          "before": 66.0,
+          "after": 78.0,
+          "spiritGuideTravel": null,
+          "recoveryCeiling": 101.0,
+          "linked": false,
+          "distance": 0.0
+        },
+        {
+          "entity": [
+            38,
+            1
+          ],
+          "before": 165.5,
+          "after": 165.5,
+          "spiritGuideTravel": null,
+          "recoveryCeiling": 205.5,
+          "linked": false,
+          "distance": 6.352
+        }
+      ],
+      "concurrentGrandHits": []
+    },
+    {
+      "start": 8531,
+      "end": 8585,
+      "observedSeconds": 1.832,
+      "declaredSeconds": 1.8,
+      "caster": [
+        372,
+        2
+      ],
+      "target": [
+        380,
+        2
+      ],
+      "selfCast": false,
+      "equippedRites": [
+        684765307,
+        1435895087,
+        1740981862,
+        849902099,
+        920006272
+      ],
+      "before": {
+        "IsImmaterial": "False",
+        "IsUnHitable": "False"
+      },
+      "stateChanges": [
+        {
+          "tick": 8531,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 8532,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 8585,
+          "IsImmaterial": "False",
+          "IsUnHitable": "False"
+        },
+        {
+          "tick": 8586,
+          "IsImmaterial": "False",
+          "IsUnHitable": "False"
+        }
+      ],
+      "removal": {
+        "-1194366619": [
+          1,
+          1
+        ]
+      },
+      "alliesAtExit": [
+        {
+          "entity": [
+            372,
+            2
+          ],
+          "before": 199.0,
+          "after": 199.0,
+          "spiritGuideTravel": {
+            "start": 8568,
+            "end": 8593,
+            "launch": 8517,
+            "casterAtLaunch": [
+              1.21243215,
+              -0.3014185
+            ],
+            "targetAtImpact": [
+              -1.16337454,
+              5.049991
+            ],
+            "casterAtDeparture": [
+              4.083049,
+              -4.1148243
+            ],
+            "targetAtDeparture": [
+              -3.38322282,
+              6.664881
+            ],
+            "allyAtExit": [
+              4.67219973,
+              -1.49713886
+            ]
+          },
+          "recoveryCeiling": 200.0,
+          "linked": true,
+          "distance": 7.1487
+        },
+        {
+          "entity": [
+            380,
+            2
+          ],
+          "before": 170.0,
+          "after": 182.0,
+          "spiritGuideTravel": null,
+          "recoveryCeiling": 210.0,
+          "linked": true,
+          "distance": 0.0
+        }
+      ],
+      "concurrentGrandHits": []
+    },
+    {
+      "start": 8993,
+      "end": 9047,
+      "observedSeconds": 1.833,
+      "declaredSeconds": 1.8,
+      "caster": [
+        372,
+        2
+      ],
+      "target": [
+        380,
+        2
+      ],
+      "selfCast": false,
+      "equippedRites": [
+        684765307,
+        1435895087,
+        1740981862,
+        849902099,
+        920006272
+      ],
+      "before": {
+        "IsImmaterial": "False",
+        "IsUnHitable": "False"
+      },
+      "stateChanges": [
+        {
+          "tick": 8993,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 8994,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 9047,
+          "IsImmaterial": "False",
+          "IsUnHitable": "False"
+        },
+        {
+          "tick": 9048,
+          "IsImmaterial": "False",
+          "IsUnHitable": "False"
+        }
+      ],
+      "removal": {
+        "-1194366619": [
+          1,
+          1
+        ]
+      },
+      "alliesAtExit": [
+        {
+          "entity": [
+            372,
+            2
+          ],
+          "before": 200.0,
+          "after": 200.0,
+          "spiritGuideTravel": null,
+          "recoveryCeiling": 200.0,
+          "linked": true,
+          "distance": 7.6117
+        },
+        {
+          "entity": [
+            380,
+            2
+          ],
+          "before": 171.5,
+          "after": 183.5,
+          "spiritGuideTravel": null,
+          "recoveryCeiling": 202.5,
+          "linked": true,
+          "distance": 0.0
+        }
+      ],
+      "concurrentGrandHits": []
+    },
+    {
+      "start": 9598,
+      "end": 9652,
+      "observedSeconds": 1.832,
+      "declaredSeconds": 1.8,
+      "caster": [
+        372,
+        2
+      ],
+      "target": [
+        372,
+        2
+      ],
+      "selfCast": true,
+      "equippedRites": [
+        684765307,
+        1435895087,
+        1740981862,
+        849902099,
+        920006272
+      ],
+      "before": {
+        "IsImmaterial": "False",
+        "IsUnHitable": "False"
+      },
+      "stateChanges": [
+        {
+          "tick": 9598,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 9599,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 9600,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 9652,
+          "IsImmaterial": "False",
+          "IsUnHitable": "False"
+        },
+        {
+          "tick": 9653,
+          "IsImmaterial": "False",
+          "IsUnHitable": "False"
+        }
+      ],
+      "removal": {
+        "-1194366619": [
+          1,
+          1
+        ]
+      },
+      "alliesAtExit": [
+        {
+          "entity": [
+            372,
+            2
+          ],
+          "before": 200.0,
+          "after": 200.0,
+          "spiritGuideTravel": null,
+          "recoveryCeiling": 200.0,
+          "linked": true,
+          "distance": 0.0
+        },
+        {
+          "entity": [
+            380,
+            2
+          ],
+          "before": 126.9,
+          "after": 138.9,
+          "spiritGuideTravel": null,
+          "recoveryCeiling": 161.8,
+          "linked": true,
+          "distance": 2.3464
+        }
+      ],
+      "concurrentGrandHits": []
+    },
+    {
+      "start": 10228,
+      "end": 10282,
+      "observedSeconds": 1.831,
+      "declaredSeconds": 1.8,
+      "caster": [
+        372,
+        2
+      ],
+      "target": [
+        380,
+        2
+      ],
+      "selfCast": false,
+      "equippedRites": [
+        684765307,
+        1435895087,
+        1740981862,
+        849902099,
+        920006272
+      ],
+      "before": {
+        "IsImmaterial": "False",
+        "IsUnHitable": "False"
+      },
+      "stateChanges": [
+        {
+          "tick": 10228,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 10229,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 10230,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 10282,
+          "IsImmaterial": "False",
+          "IsUnHitable": "False"
+        },
+        {
+          "tick": 10283,
+          "IsImmaterial": "False",
+          "IsUnHitable": "False"
+        }
+      ],
+      "removal": {
+        "-1194366619": [
+          1,
+          1
+        ]
+      },
+      "alliesAtExit": [
+        {
+          "entity": [
+            372,
+            2
+          ],
+          "before": 192.0,
+          "after": 200.0,
+          "spiritGuideTravel": null,
+          "recoveryCeiling": 200.0,
+          "linked": true,
+          "distance": 1.1432
+        },
+        {
+          "entity": [
+            380,
+            2
+          ],
+          "before": 94.8,
+          "after": 110.8,
+          "spiritGuideTravel": null,
+          "recoveryCeiling": 118.8,
+          "linked": true,
+          "distance": 0.0
+        }
+      ],
+      "concurrentGrandHits": []
+    },
+    {
+      "start": 10904,
+      "end": 10938,
+      "observedSeconds": 1.154,
+      "declaredSeconds": 1.8,
+      "caster": [
+        372,
+        2
+      ],
+      "target": [
+        372,
+        2
+      ],
+      "selfCast": true,
+      "equippedRites": [
+        684765307,
+        1435895087,
+        1740981862,
+        849902099,
+        920006272
+      ],
+      "before": {
+        "IsImmaterial": "False",
+        "IsUnHitable": "False"
+      },
+      "stateChanges": [
+        {
+          "tick": 10904,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 10905,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 10938,
+          "IsImmaterial": "False",
+          "IsUnHitable": "False"
+        },
+        {
+          "tick": 10939,
+          "IsImmaterial": "False",
+          "IsUnHitable": "False"
+        }
+      ],
+      "removal": {},
+      "alliesAtExit": [
+        {
+          "entity": [
+            372,
+            2
+          ],
+          "before": 179.5,
+          "after": 191.5,
+          "spiritGuideTravel": null,
+          "recoveryCeiling": 200.0,
+          "linked": false,
+          "distance": 0.0
+        }
+      ],
+      "concurrentGrandHits": []
+    },
+    {
+      "start": 12571,
+      "end": 12620,
+      "observedSeconds": 1.664,
+      "declaredSeconds": 1.8,
+      "caster": [
+        27,
+        3
+      ],
+      "target": [
+        27,
+        3
+      ],
+      "selfCast": true,
+      "equippedRites": [
+        684765307,
+        1435895087,
+        1740981862,
+        849902099,
+        920006272
+      ],
+      "before": {
+        "IsImmaterial": "False",
+        "IsUnHitable": "False"
+      },
+      "stateChanges": [
+        {
+          "tick": 12571,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 12572,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 12573,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 12620,
+          "IsImmaterial": "False",
+          "IsUnHitable": "False"
+        },
+        {
+          "tick": 12621,
+          "IsImmaterial": "False",
+          "IsUnHitable": "False"
+        }
+      ],
+      "removal": {},
+      "alliesAtExit": [
+        {
+          "entity": [
+            27,
+            3
+          ],
+          "before": 188.0,
+          "after": 200.0,
+          "spiritGuideTravel": null,
+          "recoveryCeiling": 200.0,
+          "linked": false,
+          "distance": 0.0
+        },
+        {
+          "entity": [
+            32,
+            3
+          ],
+          "before": 240.0,
+          "after": 240.0,
+          "spiritGuideTravel": null,
+          "recoveryCeiling": 240.0,
+          "linked": false,
+          "distance": 1.1489
+        }
+      ],
+      "concurrentGrandHits": []
+    },
+    {
+      "start": 13003,
+      "end": 13057,
+      "observedSeconds": 1.833,
+      "declaredSeconds": 1.8,
+      "caster": [
+        27,
+        3
+      ],
+      "target": [
+        32,
+        3
+      ],
+      "selfCast": false,
+      "equippedRites": [
+        684765307,
+        1435895087,
+        1740981862,
+        849902099,
+        920006272
+      ],
+      "before": {
+        "IsImmaterial": "True",
+        "IsUnHitable": "True"
+      },
+      "stateChanges": [
+        {
+          "tick": 13003,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 13004,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 13057,
+          "IsImmaterial": "False",
+          "IsUnHitable": "False"
+        }
+      ],
+      "removal": {
+        "-1194366619": [
+          1,
+          1
+        ]
+      },
+      "alliesAtExit": [
+        {
+          "entity": [
+            27,
+            3
+          ],
+          "before": 160.0,
+          "after": 172.0,
+          "spiritGuideTravel": null,
+          "recoveryCeiling": 192.0,
+          "linked": false,
+          "distance": 0.9904
+        },
+        {
+          "entity": [
+            32,
+            3
+          ],
+          "before": 240.0,
+          "after": 240.0,
+          "spiritGuideTravel": null,
+          "recoveryCeiling": 240.0,
+          "linked": false,
+          "distance": 0.0
+        }
+      ],
+      "concurrentGrandHits": []
+    },
+    {
+      "start": 13630,
+      "end": 13684,
+      "observedSeconds": 1.829,
+      "declaredSeconds": 1.8,
+      "caster": [
+        27,
+        3
+      ],
+      "target": [
+        32,
+        3
+      ],
+      "selfCast": false,
+      "equippedRites": [
+        684765307,
+        1435895087,
+        1740981862,
+        849902099,
+        920006272
+      ],
+      "before": {
+        "IsImmaterial": "True",
+        "IsUnHitable": "True"
+      },
+      "stateChanges": [
+        {
+          "tick": 13630,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 13631,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 13684,
+          "IsImmaterial": "False",
+          "IsUnHitable": "False"
+        },
+        {
+          "tick": 13685,
+          "IsImmaterial": "False",
+          "IsUnHitable": "False"
+        }
+      ],
+      "removal": {
+        "-1194366619": [
+          1,
+          1
+        ]
+      },
+      "alliesAtExit": [
+        {
+          "entity": [
+            27,
+            3
+          ],
+          "before": 140.0,
+          "after": 112.0,
+          "spiritGuideTravel": null,
+          "recoveryCeiling": 180.0,
+          "linked": false,
+          "distance": 10.482
+        },
+        {
+          "entity": [
+            32,
+            3
+          ],
+          "before": 239.0,
+          "after": 240.0,
+          "spiritGuideTravel": null,
+          "recoveryCeiling": 240.0,
+          "linked": false,
+          "distance": 0.0
+        }
+      ],
+      "concurrentGrandHits": [
+        {
+          "ability": 1501923214,
+          "owner": [
+            395,
+            4
+          ],
+          "target": [
+            27,
+            3
+          ],
+          "release": 13679,
+          "caster": [
+            2.502704,
+            0.369356543
+          ],
+          "heading": [
+            -0.27,
+            -0.96
+          ],
+          "battlerites": [
+            982286593,
+            88894505,
+            1506154007,
+            1892915222,
+            1693818272
+          ],
+          "paths": [
+            {
+              "entity": [
+                27,
+                3
+              ],
+              "positions": [
+                [
+                  0.3100301,
+                  -4.7703557
+                ],
+                [
+                  0.357168227,
+                  -4.7620554
+                ],
+                [
+                  0.407172561,
+                  -4.75511646
+                ],
+                [
+                  0.4495744,
+                  -4.746368
+                ],
+                [
+                  0.538327932,
+                  -4.956106
+                ],
+                [
+                  0.595849,
+                  -5.083773
+                ]
+              ]
+            },
+            {
+              "entity": [
+                32,
+                3
+              ],
+              "positions": [
+                [
+                  -2.558946,
+                  4.47577667
+                ],
+                [
+                  -2.7504077,
+                  4.47577667
+                ],
+                [
+                  -2.94011784,
+                  4.47577667
+                ],
+                [
+                  -3.1294775,
+                  4.47577667
+                ],
+                [
+                  -3.32164,
+                  4.47577667
+                ],
+                [
+                  -3.51099968,
+                  4.47577667
+                ]
+              ]
+            }
+          ],
+          "millis": [
+            0,
+            34,
+            68,
+            102,
+            136,
+            170
+          ]
+        }
+      ]
+    },
+    {
+      "start": 16559,
+      "end": 16612,
+      "observedSeconds": 1.797,
+      "declaredSeconds": 1.8,
+      "caster": [
+        434,
+        5
+      ],
+      "target": [
+        434,
+        5
+      ],
+      "selfCast": true,
+      "equippedRites": [
+        684765307,
+        1435895087,
+        1740981862,
+        849902099,
+        920006272
+      ],
+      "before": {
+        "IsImmaterial": "False",
+        "IsUnHitable": "False"
+      },
+      "stateChanges": [
+        {
+          "tick": 16559,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 16560,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 16612,
+          "IsImmaterial": "False",
+          "IsUnHitable": "False"
+        },
+        {
+          "tick": 16613,
+          "IsImmaterial": "False",
+          "IsUnHitable": "False"
+        }
+      ],
+      "removal": {},
+      "alliesAtExit": [
+        {
+          "entity": [
+            434,
+            5
+          ],
+          "before": 200.0,
+          "after": 200.0,
+          "spiritGuideTravel": null,
+          "recoveryCeiling": 200.0,
+          "linked": false,
+          "distance": 0.0
+        },
+        {
+          "entity": [
+            430,
+            5
+          ],
+          "before": 228.0,
+          "after": 228.0,
+          "spiritGuideTravel": null,
+          "recoveryCeiling": 240.0,
+          "linked": false,
+          "distance": 6.9191
+        }
+      ],
+      "concurrentGrandHits": []
+    },
+    {
+      "start": 17241,
+      "end": 17288,
+      "observedSeconds": 1.593,
+      "declaredSeconds": 1.8,
+      "caster": [
+        434,
+        5
+      ],
+      "target": [
+        434,
+        5
+      ],
+      "selfCast": true,
+      "equippedRites": [
+        684765307,
+        1435895087,
+        1740981862,
+        849902099,
+        920006272
+      ],
+      "before": {
+        "IsImmaterial": "False",
+        "IsUnHitable": "False"
+      },
+      "stateChanges": [
+        {
+          "tick": 17241,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 17242,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 17243,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 17288,
+          "IsImmaterial": "False",
+          "IsUnHitable": "False"
+        },
+        {
+          "tick": 17289,
+          "IsImmaterial": "False",
+          "IsUnHitable": "False"
+        }
+      ],
+      "removal": {},
+      "alliesAtExit": [
+        {
+          "entity": [
+            434,
+            5
+          ],
+          "before": 152.0,
+          "after": 164.0,
+          "spiritGuideTravel": null,
+          "recoveryCeiling": 192.0,
+          "linked": false,
+          "distance": 0.0
+        },
+        {
+          "entity": [
+            430,
+            5
+          ],
+          "before": 226.2,
+          "after": 226.2,
+          "spiritGuideTravel": null,
+          "recoveryCeiling": 240.0,
+          "linked": false,
+          "distance": 4.3042
+        }
+      ],
+      "concurrentGrandHits": []
+    },
+    {
+      "start": 17628,
+      "end": 17682,
+      "observedSeconds": 1.834,
+      "declaredSeconds": 1.8,
+      "caster": [
+        434,
+        5
+      ],
+      "target": [
+        434,
+        5
+      ],
+      "selfCast": true,
+      "equippedRites": [
+        684765307,
+        1435895087,
+        1740981862,
+        849902099,
+        920006272
+      ],
+      "before": {
+        "IsImmaterial": "False",
+        "IsUnHitable": "False"
+      },
+      "stateChanges": [
+        {
+          "tick": 17628,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 17629,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 17630,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 17682,
+          "IsImmaterial": "False",
+          "IsUnHitable": "False"
+        },
+        {
+          "tick": 17683,
+          "IsImmaterial": "False",
+          "IsUnHitable": "False"
+        }
+      ],
+      "removal": {
+        "-1194366619": [
+          1,
+          1
+        ]
+      },
+      "alliesAtExit": [
+        {
+          "entity": [
+            434,
+            5
+          ],
+          "before": 163.0,
+          "after": 170.0,
+          "spiritGuideTravel": null,
+          "recoveryCeiling": 170.0,
+          "linked": false,
+          "distance": 0.0
+        },
+        {
+          "entity": [
+            430,
+            5
+          ],
+          "before": 228.0,
+          "after": 228.0,
+          "spiritGuideTravel": null,
+          "recoveryCeiling": 240.0,
+          "linked": false,
+          "distance": 3.9352
+        }
+      ],
+      "concurrentGrandHits": []
+    },
+    {
+      "start": 18126,
+      "end": 18180,
+      "observedSeconds": 1.832,
+      "declaredSeconds": 1.8,
+      "caster": [
+        434,
+        5
+      ],
+      "target": [
+        434,
+        5
+      ],
+      "selfCast": true,
+      "equippedRites": [
+        684765307,
+        1435895087,
+        1740981862,
+        849902099,
+        920006272
+      ],
+      "before": {
+        "IsImmaterial": "False",
+        "IsUnHitable": "False"
+      },
+      "stateChanges": [
+        {
+          "tick": 18126,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 18127,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 18128,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 18180,
+          "IsImmaterial": "False",
+          "IsUnHitable": "False"
+        },
+        {
+          "tick": 18181,
+          "IsImmaterial": "False",
+          "IsUnHitable": "False"
+        }
+      ],
+      "removal": {
+        "-1194366619": [
+          1,
+          1
+        ]
+      },
+      "alliesAtExit": [
+        {
+          "entity": [
+            434,
+            5
+          ],
+          "before": 115.0,
+          "after": 133.0,
+          "spiritGuideTravel": null,
+          "recoveryCeiling": 155.0,
+          "linked": true,
+          "distance": 0.0
+        },
+        {
+          "entity": [
+            430,
+            5
+          ],
+          "before": 142.0,
+          "after": 160.0,
+          "spiritGuideTravel": null,
+          "recoveryCeiling": 182.0,
+          "linked": true,
+          "distance": 2.1815
+        }
+      ],
+      "concurrentGrandHits": []
+    },
+    {
+      "start": 18610,
+      "end": 18664,
+      "observedSeconds": 1.833,
+      "declaredSeconds": 1.8,
+      "caster": [
+        434,
+        5
+      ],
+      "target": [
+        434,
+        5
+      ],
+      "selfCast": true,
+      "equippedRites": [
+        684765307,
+        1435895087,
+        1740981862,
+        849902099,
+        920006272
+      ],
+      "before": {
+        "IsImmaterial": "False",
+        "IsUnHitable": "False"
+      },
+      "stateChanges": [
+        {
+          "tick": 18610,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 18611,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 18664,
+          "IsImmaterial": "False",
+          "IsUnHitable": "False"
+        },
+        {
+          "tick": 18665,
+          "IsImmaterial": "False",
+          "IsUnHitable": "False"
+        }
+      ],
+      "removal": {
+        "-1194366619": [
+          1,
+          1
+        ]
+      },
+      "alliesAtExit": [
+        {
+          "entity": [
+            434,
+            5
+          ],
+          "before": 155.0,
+          "after": 155.0,
+          "spiritGuideTravel": null,
+          "recoveryCeiling": 155.0,
+          "linked": true,
+          "distance": 0.0
+        },
+        {
+          "entity": [
+            430,
+            5
+          ],
+          "before": 125.0,
+          "after": 125.0,
+          "spiritGuideTravel": null,
+          "recoveryCeiling": 157.0,
+          "linked": true,
+          "distance": 7.0347
+        }
+      ],
+      "concurrentGrandHits": []
+    },
+    {
+      "start": 19271,
+      "end": 19325,
+      "observedSeconds": 1.834,
+      "declaredSeconds": 1.8,
+      "caster": [
+        434,
+        5
+      ],
+      "target": [
+        434,
+        5
+      ],
+      "selfCast": true,
+      "equippedRites": [
+        684765307,
+        1435895087,
+        1740981862,
+        849902099,
+        920006272
+      ],
+      "before": {
+        "IsImmaterial": "False",
+        "IsUnHitable": "False"
+      },
+      "stateChanges": [
+        {
+          "tick": 19271,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 19272,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 19273,
+          "IsImmaterial": "True",
+          "IsUnHitable": "True"
+        },
+        {
+          "tick": 19325,
+          "IsImmaterial": "False",
+          "IsUnHitable": "False"
+        },
+        {
+          "tick": 19326,
+          "IsImmaterial": "False",
+          "IsUnHitable": "False"
+        }
+      ],
+      "removal": {
+        "-1194366619": [
+          1,
+          1
+        ]
+      },
+      "alliesAtExit": [
+        {
+          "entity": [
+            434,
+            5
+          ],
+          "before": 16.7,
+          "after": 28.7,
+          "spiritGuideTravel": null,
+          "recoveryCeiling": 56.7,
+          "linked": false,
+          "distance": 0.0
+        },
+        {
+          "entity": [
+            430,
+            5
+          ],
+          "before": 88.8,
+          "after": 88.8,
+          "spiritGuideTravel": null,
+          "recoveryCeiling": 128.8,
+          "linked": false,
+          "distance": 4.577
+        }
+      ],
+      "concurrentGrandHits": []
+    }
+  ],
+  "recoveryEvidence": {
+    "nonfatalHealthDecreases": 565,
+    "matched": 557,
+    "exceptions": [
+      {
+        "tick": 5426,
+        "entity": [
+          38,
+          1
+        ],
+        "before": {
+          "MaxRecoveryHealth": 44.6,
+          "Health": 18.6
+        },
+        "observed": {
+          "MaxRecoveryHealth": 29.6,
+          "Health": 3.6
+        },
+        "predictedRecoveryCeiling": 43.6
+      },
+      {
+        "tick": 10190,
+        "entity": [
+          386,
+          2
+        ],
+        "before": {
+          "MaxRecoveryHealth": 106.3,
+          "Health": 106.3
+        },
+        "observed": {
+          "MaxRecoveryHealth": 91.3,
+          "Health": 91.3
+        },
+        "predictedRecoveryCeiling": 106.3
+      },
+      {
+        "tick": 10739,
+        "entity": [
+          386,
+          2
+        ],
+        "before": {
+          "MaxRecoveryHealth": 56.9,
+          "Health": 30.9
+        },
+        "observed": {
+          "MaxRecoveryHealth": 41.9,
+          "Health": 15.9
+        },
+        "predictedRecoveryCeiling": 55.9
+      },
+      {
+        "tick": 10991,
+        "entity": [
+          386,
+          2
+        ],
+        "before": {
+          "MaxRecoveryHealth": 41.9,
+          "Health": 41.9
+        },
+        "observed": {
+          "MaxRecoveryHealth": 29.2,
+          "Health": 29.2
+        },
+        "predictedRecoveryCeiling": 41.9
+      },
+      {
+        "tick": 11022,
+        "entity": [
+          385,
+          2
+        ],
+        "before": {
+          "MaxRecoveryHealth": 103.5,
+          "Health": 72.9
+        },
+        "observed": {
+          "MaxRecoveryHealth": 88.5,
+          "Health": 57.9
+        },
+        "predictedRecoveryCeiling": 97.9
+      },
+      {
+        "tick": 19213,
+        "entity": [
+          432,
+          5
+        ],
+        "before": {
+          "MaxRecoveryHealth": 185.3,
+          "Health": 185.3
+        },
+        "observed": {
+          "MaxRecoveryHealth": 170.3,
+          "Health": 170.3
+        },
+        "predictedRecoveryCeiling": 185.3
+      },
+      {
+        "tick": 19243,
+        "entity": [
+          432,
+          5
+        ],
+        "before": {
+          "MaxRecoveryHealth": 170.3,
+          "Health": 170.3
+        },
+        "observed": {
+          "MaxRecoveryHealth": 155.3,
+          "Health": 155.3
+        },
+        "predictedRecoveryCeiling": 170.3
+      },
+      {
+        "tick": 19273,
+        "entity": [
+          432,
+          5
+        ],
+        "before": {
+          "MaxRecoveryHealth": 155.3,
+          "Health": 128.3
+        },
+        "observed": {
+          "MaxRecoveryHealth": 140.3,
+          "Health": 113.3
+        },
+        "predictedRecoveryCeiling": 153.3
+      }
+    ],
+    "vortexPulseCandidates": [
+      {
+        "tick": 5426,
+        "entity": [
+          38,
+          1
+        ],
+        "exposureStart": 5397,
+        "pulse": 1,
+        "elapsedMillis": 984,
+        "before": {
+          "MaxRecoveryHealth": 44.6,
+          "Health": 18.6
+        },
+        "observed": {
+          "MaxRecoveryHealth": 29.6,
+          "Health": 3.6
+        },
+        "healthLoss": 15.0,
+        "ordinaryMatches": false,
+        "hearts": false,
+        "equalCeilingLoss": true
+      },
+      {
+        "tick": 10190,
+        "entity": [
+          386,
+          2
+        ],
+        "exposureStart": 10161,
+        "pulse": 1,
+        "elapsedMillis": 983,
+        "before": {
+          "MaxRecoveryHealth": 106.3,
+          "Health": 106.3
+        },
+        "observed": {
+          "MaxRecoveryHealth": 91.3,
+          "Health": 91.3
+        },
+        "healthLoss": 15.0,
+        "ordinaryMatches": false,
+        "hearts": false,
+        "equalCeilingLoss": true
+      },
+      {
+        "tick": 10739,
+        "entity": [
+          386,
+          2
+        ],
+        "exposureStart": 10710,
+        "pulse": 1,
+        "elapsedMillis": 983,
+        "before": {
+          "MaxRecoveryHealth": 56.9,
+          "Health": 30.9
+        },
+        "observed": {
+          "MaxRecoveryHealth": 41.9,
+          "Health": 15.9
+        },
+        "healthLoss": 15.0,
+        "ordinaryMatches": false,
+        "hearts": false,
+        "equalCeilingLoss": true
+      },
+      {
+        "tick": 10991,
+        "entity": [
+          386,
+          2
+        ],
+        "exposureStart": 10962,
+        "pulse": 1,
+        "elapsedMillis": 984,
+        "before": {
+          "MaxRecoveryHealth": 41.9,
+          "Health": 41.9
+        },
+        "observed": {
+          "MaxRecoveryHealth": 29.2,
+          "Health": 29.2
+        },
+        "healthLoss": 12.7,
+        "ordinaryMatches": false,
+        "hearts": true,
+        "equalCeilingLoss": true
+      },
+      {
+        "tick": 10992,
+        "entity": [
+          386,
+          2
+        ],
+        "exposureStart": 10962,
+        "pulse": 1,
+        "elapsedMillis": 1018,
+        "before": {
+          "MaxRecoveryHealth": 29.2,
+          "Health": 29.2
+        },
+        "observed": {
+          "MaxRecoveryHealth": 29.2,
+          "Health": 12.2
+        },
+        "healthLoss": 17.0,
+        "ordinaryMatches": true,
+        "hearts": true,
+        "equalCeilingLoss": false
+      },
+      {
+        "tick": 11022,
+        "entity": [
+          385,
+          2
+        ],
+        "exposureStart": 10992,
+        "pulse": 1,
+        "elapsedMillis": 1016,
+        "before": {
+          "MaxRecoveryHealth": 103.5,
+          "Health": 72.9
+        },
+        "observed": {
+          "MaxRecoveryHealth": 88.5,
+          "Health": 57.9
+        },
+        "healthLoss": 15.0,
+        "ordinaryMatches": false,
+        "hearts": false,
+        "equalCeilingLoss": true
+      },
+      {
+        "tick": 11184,
+        "entity": [
+          385,
+          2
+        ],
+        "exposureStart": 11155,
+        "pulse": 1,
+        "elapsedMillis": 983,
+        "before": {
+          "MaxRecoveryHealth": 69.9,
+          "Health": 29.9
+        },
+        "observed": {
+          "MaxRecoveryHealth": 54.9,
+          "Health": 14.9
+        },
+        "healthLoss": 15.0,
+        "ordinaryMatches": true,
+        "hearts": false,
+        "equalCeilingLoss": true
+      },
+      {
+        "tick": 19213,
+        "entity": [
+          432,
+          5
+        ],
+        "exposureStart": 19184,
+        "pulse": 1,
+        "elapsedMillis": 984,
+        "before": {
+          "MaxRecoveryHealth": 185.3,
+          "Health": 185.3
+        },
+        "observed": {
+          "MaxRecoveryHealth": 170.3,
+          "Health": 170.3
+        },
+        "healthLoss": 15.0,
+        "ordinaryMatches": false,
+        "hearts": false,
+        "equalCeilingLoss": true
+      },
+      {
+        "tick": 19243,
+        "entity": [
+          432,
+          5
+        ],
+        "exposureStart": 19184,
+        "pulse": 2,
+        "elapsedMillis": 2001,
+        "before": {
+          "MaxRecoveryHealth": 170.3,
+          "Health": 170.3
+        },
+        "observed": {
+          "MaxRecoveryHealth": 155.3,
+          "Health": 155.3
+        },
+        "healthLoss": 15.0,
+        "ordinaryMatches": false,
+        "hearts": false,
+        "equalCeilingLoss": true
+      },
+      {
+        "tick": 19273,
+        "entity": [
+          432,
+          5
+        ],
+        "exposureStart": 19184,
+        "pulse": 3,
+        "elapsedMillis": 3019,
+        "before": {
+          "MaxRecoveryHealth": 155.3,
+          "Health": 128.3
+        },
+        "observed": {
+          "MaxRecoveryHealth": 140.3,
+          "Health": 113.3
+        },
+        "healthLoss": 15.0,
+        "ordinaryMatches": false,
+        "hearts": false,
+        "equalCeilingLoss": true
+      }
+    ],
+    "scope": "Ordinary ceiling prediction across all nonfatal decreases. Vortex candidates have a target-specific exposure within one snapshot of a scheduled pulse. Other same-tick damage may contribute."
+  },
+  "scope": "Successful observed buff applications. Cursor, blocked inputs and cleansed effects are outside this trace."
+}

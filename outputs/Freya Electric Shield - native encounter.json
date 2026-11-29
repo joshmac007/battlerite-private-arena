@@ -1,0 +1,94 @@
+{
+  "run": "4-mixed-0915268f",
+  "version": 410,
+  "clients": 4,
+  "hostSha256": "983d4ac44975eb0e04abfd379b99f36ae0aaa517cc130b63635f598b4c4b3a0f",
+  "owner": {
+    "client": "client-1",
+    "deadlines": [
+      0.0,
+      37.0,
+      45.6
+    ]
+  },
+  "encounter": {
+    "guard": [
+      869,
+      899
+    ],
+    "effects": [
+      {
+        "tick": 877,
+        "target": [
+          214,
+          1
+        ],
+        "durations": {
+          "879400155": 3.0,
+          "39": 0.15,
+          "2046833332": 2.0,
+          "1714635524": 3.0
+        }
+      },
+      {
+        "tick": 882,
+        "target": [
+          210,
+          1
+        ],
+        "durations": {
+          "879400155": 3.0,
+          "39": 0.36,
+          "2046833332": 2.0,
+          "1714635524": 3.0
+        }
+      }
+    ],
+    "vitals": [
+      {
+        "tick": 869,
+        "values": {
+          "Health": 240.0,
+          "Shield": 0.0,
+          "Energy": 0.0
+        }
+      },
+      {
+        "tick": 877,
+        "values": {
+          "Health": 240.0,
+          "Shield": 18.0,
+          "Energy": 6.0
+        }
+      },
+      {
+        "tick": 882,
+        "values": {
+          "Health": 240.0,
+          "Shield": 33.0,
+          "Energy": 12.0
+        }
+      },
+      {
+        "tick": 928,
+        "values": {
+          "Health": 240.0,
+          "Shield": 24.0,
+          "Energy": 12.0
+        }
+      },
+      {
+        "tick": 972,
+        "values": {
+          "Health": 240.0,
+          "Shield": 0.0,
+          "Energy": 12.0
+        }
+      }
+    ],
+    "empty": [
+      1129,
+      1159
+    ]
+  }
+}

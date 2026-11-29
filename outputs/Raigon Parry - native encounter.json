@@ -1,0 +1,60 @@
+{
+  "version": 410,
+  "run": "4-mixed-b984e9a0",
+  "clients": [
+    "client-1",
+    "client-2",
+    "client-3",
+    "client-4"
+  ],
+  "hostSha256": "52fadc58b20dbdd67dc3994617a783b866a65d0ed0bcf44f9f837d0c23cdcf35",
+  "qPresses": [
+    910,
+    1171
+  ],
+  "interrupt": 1194,
+  "cooldownDeadlines": [
+    0.0,
+    38.4,
+    47.1
+  ],
+  "encounter": {
+    "guard": [
+      913,
+      958
+    ],
+    "endedEarly": [
+      1174,
+      1195
+    ],
+    "counterTick": 920,
+    "attackingSeatActor": 210,
+    "target": 214,
+    "stunSeconds": 0.5,
+    "damage": 7,
+    "endHeal": 4,
+    "reflections": [
+      {
+        "tick": 948,
+        "type": 100153,
+        "direction": [
+          0.0,
+          -1.0
+        ],
+        "owner": 212,
+        "originalOwner": 214
+      },
+      {
+        "tick": 948,
+        "type": 524050210,
+        "direction": [
+          0.0,
+          -1.0
+        ],
+        "owner": 212,
+        "originalOwner": 214
+      }
+    ],
+    "empoweredPrimaryTick": 1006
+  }
+}

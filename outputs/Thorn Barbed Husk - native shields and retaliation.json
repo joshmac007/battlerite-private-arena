@@ -1,0 +1,122 @@
+{
+  "base": {
+    "run": "4-mixed-1859debd",
+    "hostSha256": "bd2a645c5762f79475a7388c9b3beb91ef479d9b4c72a6f28cde2adeb422f8e3",
+    "clients": [
+      {
+        "client": "client-1",
+        "recording": "261129-160959.clientreplay",
+        "decodedSnapshots": 1203
+      },
+      {
+        "client": "client-2",
+        "recording": "261129-161002.clientreplay",
+        "decodedSnapshots": 1203
+      },
+      {
+        "client": "client-3",
+        "recording": "261129-161002.clientreplay",
+        "decodedSnapshots": 1203
+      },
+      {
+        "client": "client-4",
+        "recording": "261129-161002.clientreplay",
+        "decodedSnapshots": 1203
+      }
+    ],
+    "cases": [
+      {
+        "target": [
+          214,
+          1
+        ],
+        "start": 987,
+        "end": 1035,
+        "contacts": [
+          {
+            "tick": 1010,
+            "absorbed": 26.0,
+            "damageToFreya": 10,
+            "distanceFromRecipient": 0.9316461932590899,
+            "distanceFromThorn": 0.9316461932590899,
+            "acupuncture": false
+          }
+        ]
+      }
+    ],
+    "cooldown": 15
+  },
+  "acupuncture": {
+    "run": "4-mixed-b29e2efa",
+    "hostSha256": "afb73c9e0590576fff82ce2d0c16dfb1748cafa47f7c0171a7cda27753cf534c",
+    "clients": [
+      {
+        "client": "client-1",
+        "recording": "261129-161611.clientreplay",
+        "decodedSnapshots": 1538
+      },
+      {
+        "client": "client-2",
+        "recording": "261129-161611.clientreplay",
+        "decodedSnapshots": 1538
+      },
+      {
+        "client": "client-3",
+        "recording": "261129-161612.clientreplay",
+        "decodedSnapshots": 1538
+      },
+      {
+        "client": "client-4",
+        "recording": "261129-161613.clientreplay",
+        "decodedSnapshots": 1538
+      }
+    ],
+    "cases": [
+      {
+        "target": [
+          214,
+          1
+        ],
+        "start": 979,
+        "end": 1027,
+        "contacts": [
+          {
+            "tick": 1004,
+            "absorbed": 26.0,
+            "damageToFreya": 10,
+            "distanceFromRecipient": 0.7782655876303507,
+            "distanceFromThorn": 0.7782655876303507,
+            "acupuncture": true
+          }
+        ]
+      },
+      {
+        "target": [
+          210,
+          1
+        ],
+        "start": 1520,
+        "end": 1568,
+        "contacts": [
+          {
+            "tick": 1544,
+            "absorbed": 10.0,
+            "damageToFreya": 10,
+            "distanceFromRecipient": 0.3362985881509593,
+            "distanceFromThorn": 6.0138539372204916,
+            "acupuncture": true
+          },
+          {
+            "tick": 1559,
+            "absorbed": 10.0,
+            "damageToFreya": 10,
+            "distanceFromRecipient": 0.3362985881509593,
+            "distanceFromThorn": 6.0138539372204916,
+            "acupuncture": true
+          }
+        ]
+      }
+    ],
+    "cooldown": 13
+  }
+}

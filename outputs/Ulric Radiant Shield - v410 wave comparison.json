@@ -1,0 +1,1853 @@
+{
+  "gameplayVersion": 410,
+  "scope": "Shield charges and early removals are seeded from the original. Natural expirations use the private duration. The private room uses the observed caster position, offset aim, snapshot clock, opposing body paths and Ashka's transmitted untargetability. Original hit markers are attributed by owner and ability. Other defensive casts, map objects and battlerites are omitted.",
+  "cases": [
+    {
+      "recording": "261124-060238.clientreplay",
+      "start": 3862,
+      "end": 3907,
+      "charges": 1,
+      "originalShots": [
+        {
+          "origin": [
+            -3.24,
+            -7.48
+          ],
+          "angle": -148.54317664244476
+        }
+      ],
+      "originalHits": [
+        {
+          "age": 4,
+          "seat": 1,
+          "type": 1,
+          "observedVisionRange": "0.8",
+          "healthChangeOnTick": -12.0
+        }
+      ],
+      "originalStatuses": [
+        {
+          "age": 4,
+          "type": 1286767198,
+          "target": [
+            38,
+            1
+          ],
+          "duration": "0.5",
+          "endAge": 19
+        },
+        {
+          "age": 4,
+          "type": 1333700447,
+          "target": [
+            38,
+            1
+          ],
+          "duration": "2",
+          "endAge": 64
+        },
+        {
+          "age": 4,
+          "type": 39,
+          "target": [
+            38,
+            1
+          ],
+          "duration": "0.1",
+          "endAge": 7
+        }
+      ],
+      "ownerRites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "private": {
+        "shots": [
+          {
+            "age": 0,
+            "origin": [
+              -3.2422780990600586,
+              -7.48709774017334
+            ],
+            "angle": -148.54317647108059
+          }
+        ],
+        "hits": [
+          {
+            "age": 4,
+            "seat": 1
+          }
+        ],
+        "energy": 4
+      },
+      "maxDegrees": 1.7136417795882153e-07,
+      "maxOriginError": 0.007454371260923026,
+      "launchMatch": true,
+      "hitMatch": true
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "start": 4221,
+      "end": 4266,
+      "charges": 2,
+      "originalShots": [
+        {
+          "origin": [
+            -1.9,
+            -2.72
+          ],
+          "angle": -54.86580694308437
+        },
+        {
+          "origin": [
+            -1.9,
+            -2.72
+          ],
+          "angle": -45.818455461688615
+        },
+        {
+          "origin": [
+            -1.9,
+            -2.72
+          ],
+          "angle": -37.216440473534604
+        }
+      ],
+      "originalHits": [
+        {
+          "age": 6,
+          "seat": 2,
+          "type": 259914044,
+          "observedVisionRange": "0.8",
+          "healthChangeOnTick": -12.0
+        }
+      ],
+      "originalStatuses": [
+        {
+          "age": 6,
+          "type": 1286767198,
+          "target": [
+            32,
+            1
+          ],
+          "duration": "0.5",
+          "endAge": 21
+        },
+        {
+          "age": 6,
+          "type": 1333700447,
+          "target": [
+            32,
+            1
+          ],
+          "duration": "2",
+          "endAge": 66
+        },
+        {
+          "age": 6,
+          "type": 39,
+          "target": [
+            32,
+            1
+          ],
+          "duration": "0.1",
+          "endAge": 9
+        }
+      ],
+      "ownerRites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "private": {
+        "shots": [
+          {
+            "age": 0,
+            "origin": [
+              -1.9068212509155273,
+              -2.7286970615386963
+            ],
+            "angle": -54.818454564840856
+          },
+          {
+            "age": 0,
+            "origin": [
+              -1.9068212509155273,
+              -2.7286970615386963
+            ],
+            "angle": -45.81845456484085
+          },
+          {
+            "age": 0,
+            "origin": [
+              -1.9068212509155273,
+              -2.7286970615386963
+            ],
+            "angle": -36.81845456484085
+          }
+        ],
+        "hits": [
+          {
+            "age": 6,
+            "seat": 2
+          }
+        ],
+        "energy": 4
+      },
+      "maxDegrees": 0.39798590869375516,
+      "maxOriginError": 0.01105297894055945,
+      "launchMatch": true,
+      "hitMatch": true
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "start": 5245,
+      "end": 5290,
+      "charges": 2,
+      "originalShots": [
+        {
+          "origin": [
+            0.36,
+            -0.64
+          ],
+          "angle": -52.32640666016955
+        },
+        {
+          "origin": [
+            0.36,
+            -0.64
+          ],
+          "angle": -43.36342295838329
+        },
+        {
+          "origin": [
+            0.36,
+            -0.64
+          ],
+          "angle": -34.33021719550333
+        }
+      ],
+      "originalHits": [
+        {
+          "age": 7,
+          "seat": 1,
+          "type": 1,
+          "observedVisionRange": "0.8",
+          "healthChangeOnTick": null
+        }
+      ],
+      "originalStatuses": [
+        {
+          "age": 7,
+          "type": 1286767198,
+          "target": [
+            38,
+            1
+          ],
+          "duration": "0.5",
+          "endAge": 22
+        },
+        {
+          "age": 7,
+          "type": 1333700447,
+          "target": [
+            38,
+            1
+          ],
+          "duration": "2",
+          "endAge": 66
+        },
+        {
+          "age": 7,
+          "type": 39,
+          "target": [
+            38,
+            1
+          ],
+          "duration": "0.1",
+          "endAge": 10
+        }
+      ],
+      "ownerRites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "private": {
+        "shots": [
+          {
+            "age": 0,
+            "origin": [
+              0.3658709228038788,
+              -0.6451631784439087
+            ],
+            "angle": -52.363421441105196
+          },
+          {
+            "age": 0,
+            "origin": [
+              0.3658709228038788,
+              -0.6451631784439087
+            ],
+            "angle": -43.3634214411052
+          },
+          {
+            "age": 0,
+            "origin": [
+              0.3658709228038788,
+              -0.6451631784439087
+            ],
+            "angle": -34.3634214411052
+          }
+        ],
+        "hits": [
+          {
+            "age": 7,
+            "seat": 1
+          }
+        ],
+        "energy": 4
+      },
+      "maxDegrees": 0.03701478093563537,
+      "maxOriginError": 0.007818321188896457,
+      "launchMatch": true,
+      "hitMatch": true
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "start": 5658,
+      "end": 5703,
+      "charges": 1,
+      "originalShots": [
+        {
+          "origin": [
+            -0.17,
+            -4.31
+          ],
+          "angle": 166.6607510966366
+        }
+      ],
+      "originalHits": [],
+      "originalStatuses": [],
+      "ownerRites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "private": {
+        "shots": [
+          {
+            "age": 0,
+            "origin": [
+              -0.17021822929382324,
+              -4.313684940338135
+            ],
+            "angle": 166.66075076262783
+          }
+        ],
+        "hits": [],
+        "energy": 0
+      },
+      "maxDegrees": 3.340087744163611e-07,
+      "maxOriginError": 0.003691396662551754,
+      "launchMatch": true,
+      "hitMatch": true
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "start": 6144,
+      "end": 6169,
+      "charges": 0,
+      "originalShots": [],
+      "originalHits": [],
+      "originalStatuses": [],
+      "ownerRites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "private": {
+        "shots": [],
+        "hits": [],
+        "energy": 0
+      },
+      "maxDegrees": 0,
+      "maxOriginError": 0,
+      "launchMatch": true,
+      "hitMatch": true
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "start": 7923,
+      "end": 7936,
+      "charges": 1,
+      "originalShots": [
+        {
+          "origin": [
+            4.53,
+            -5.58
+          ],
+          "angle": -32.24997416418363
+        }
+      ],
+      "originalHits": [],
+      "originalStatuses": [],
+      "ownerRites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "private": {
+        "shots": [
+          {
+            "age": 0,
+            "origin": [
+              4.53505802154541,
+              -5.581997871398926
+            ],
+            "angle": -32.249972376224875
+          }
+        ],
+        "hits": [],
+        "energy": 0
+      },
+      "maxDegrees": 1.787958751719998e-06,
+      "maxOriginError": 0.005438296799594171,
+      "launchMatch": true,
+      "hitMatch": true
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "start": 8237,
+      "end": 8282,
+      "charges": 1,
+      "originalShots": [
+        {
+          "origin": [
+            2.51,
+            -0.26
+          ],
+          "angle": -145.66978280449666
+        }
+      ],
+      "originalHits": [
+        {
+          "age": 4,
+          "seat": 2,
+          "type": 259914044,
+          "observedVisionRange": "0.8",
+          "healthChangeOnTick": -12.0
+        }
+      ],
+      "originalStatuses": [
+        {
+          "age": 4,
+          "type": 1286767198,
+          "target": [
+            204,
+            2
+          ],
+          "duration": "0.5",
+          "endAge": 19
+        },
+        {
+          "age": 4,
+          "type": 1333700447,
+          "target": [
+            204,
+            2
+          ],
+          "duration": "2",
+          "endAge": 63
+        },
+        {
+          "age": 4,
+          "type": 39,
+          "target": [
+            204,
+            2
+          ],
+          "duration": "0.1",
+          "endAge": 7
+        }
+      ],
+      "ownerRites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "private": {
+        "shots": [
+          {
+            "age": 0,
+            "origin": [
+              2.5162277221679688,
+              -0.2646033465862274
+            ],
+            "angle": -145.669783973843
+          }
+        ],
+        "hits": [
+          {
+            "age": 4,
+            "seat": 2
+          }
+        ],
+        "energy": 4
+      },
+      "maxDegrees": 1.1693463477513433e-06,
+      "maxOriginError": 0.007744373647645339,
+      "launchMatch": true,
+      "hitMatch": true
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "start": 8528,
+      "end": 8535,
+      "charges": 0,
+      "originalShots": [],
+      "originalHits": [],
+      "originalStatuses": [],
+      "ownerRites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "private": {
+        "shots": [],
+        "hits": [],
+        "energy": 0
+      },
+      "maxDegrees": 0,
+      "maxOriginError": 0,
+      "launchMatch": true,
+      "hitMatch": true
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "start": 8884,
+      "end": 8929,
+      "charges": 3,
+      "originalShots": [
+        {
+          "origin": [
+            2.27,
+            -6.14
+          ],
+          "angle": 1.7357045889283889
+        },
+        {
+          "origin": [
+            2.27,
+            -6.14
+          ],
+          "angle": -5.194428907734806
+        },
+        {
+          "origin": [
+            2.27,
+            -6.14
+          ],
+          "angle": -12.778733188406038
+        },
+        {
+          "origin": [
+            2.27,
+            -6.14
+          ],
+          "angle": 9.2726017772003
+        },
+        {
+          "origin": [
+            2.27,
+            -6.14
+          ],
+          "angle": -20.081977484180754
+        }
+      ],
+      "originalHits": [
+        {
+          "age": 1,
+          "seat": 1,
+          "type": 1,
+          "observedVisionRange": "0.8",
+          "healthChangeOnTick": -12.0
+        }
+      ],
+      "originalStatuses": [
+        {
+          "age": 1,
+          "type": 1286767198,
+          "target": [
+            212,
+            2
+          ],
+          "duration": "0.5",
+          "endAge": 16
+        },
+        {
+          "age": 1,
+          "type": 1333700447,
+          "target": [
+            212,
+            2
+          ],
+          "duration": "2",
+          "endAge": 60
+        },
+        {
+          "age": 1,
+          "type": 39,
+          "target": [
+            212,
+            2
+          ],
+          "duration": "0.1",
+          "endAge": 4
+        }
+      ],
+      "ownerRites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "private": {
+        "shots": [
+          {
+            "age": 0,
+            "origin": [
+              2.2780466079711914,
+              -6.1458892822265625
+            ],
+            "angle": -20.194428791789264
+          },
+          {
+            "age": 0,
+            "origin": [
+              2.2780466079711914,
+              -6.1458892822265625
+            ],
+            "angle": -12.694428791789266
+          },
+          {
+            "age": 0,
+            "origin": [
+              2.2780466079711914,
+              -6.1458892822265625
+            ],
+            "angle": -5.194428791789266
+          },
+          {
+            "age": 0,
+            "origin": [
+              2.2780466079711914,
+              -6.1458892822265625
+            ],
+            "angle": 2.305571208210734
+          },
+          {
+            "age": 0,
+            "origin": [
+              2.2780466079711914,
+              -6.1458892822265625
+            ],
+            "angle": 9.805571208210734
+          }
+        ],
+        "hits": [
+          {
+            "age": 1,
+            "seat": 1
+          }
+        ],
+        "energy": 4
+      },
+      "maxDegrees": 0.5698666192823509,
+      "maxOriginError": 0.00997153674145312,
+      "launchMatch": true,
+      "hitMatch": true
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "start": 9229,
+      "end": 9274,
+      "charges": 0,
+      "originalShots": [],
+      "originalHits": [],
+      "originalStatuses": [],
+      "ownerRites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "private": {
+        "shots": [],
+        "hits": [],
+        "energy": 0
+      },
+      "maxDegrees": 0,
+      "maxOriginError": 0,
+      "launchMatch": true,
+      "hitMatch": true
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "start": 11139,
+      "end": 11184,
+      "charges": 0,
+      "originalShots": [],
+      "originalHits": [],
+      "originalStatuses": [],
+      "ownerRites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "private": {
+        "shots": [],
+        "hits": [],
+        "energy": 0
+      },
+      "maxDegrees": 0,
+      "maxOriginError": 0,
+      "launchMatch": true,
+      "hitMatch": true
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "start": 12911,
+      "end": 12955,
+      "charges": 0,
+      "originalShots": [],
+      "originalHits": [],
+      "originalStatuses": [],
+      "ownerRites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "private": {
+        "shots": [],
+        "hits": [],
+        "energy": 0
+      },
+      "maxDegrees": 0,
+      "maxOriginError": 0,
+      "launchMatch": true,
+      "hitMatch": true
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "start": 13375,
+      "end": 13420,
+      "charges": 2,
+      "originalShots": [
+        {
+          "origin": [
+            -1.81,
+            -2.25
+          ],
+          "angle": -61.620756913892066
+        },
+        {
+          "origin": [
+            -1.81,
+            -2.25
+          ],
+          "angle": -52.32640666016955
+        },
+        {
+          "origin": [
+            -1.81,
+            -2.25
+          ],
+          "angle": -43.36342295838329
+        }
+      ],
+      "originalHits": [
+        {
+          "age": 9,
+          "seat": 1,
+          "type": 1,
+          "observedVisionRange": "0.8",
+          "healthChangeOnTick": -12.0
+        },
+        {
+          "age": 10,
+          "seat": 2,
+          "type": 259914044,
+          "observedVisionRange": null,
+          "healthChangeOnTick": null
+        }
+      ],
+      "originalStatuses": [
+        {
+          "age": 9,
+          "type": 1333700447,
+          "target": [
+            794,
+            2
+          ],
+          "duration": "2",
+          "endAge": 68
+        },
+        {
+          "age": 9,
+          "type": 1286767198,
+          "target": [
+            794,
+            2
+          ],
+          "duration": "0.5",
+          "endAge": 24
+        },
+        {
+          "age": 9,
+          "type": 39,
+          "target": [
+            794,
+            2
+          ],
+          "duration": "0.1",
+          "endAge": 12
+        },
+        {
+          "age": 10,
+          "type": 1286767198,
+          "target": [
+            788,
+            2
+          ],
+          "duration": "0.5",
+          "endAge": 25
+        },
+        {
+          "age": 10,
+          "type": 1333700447,
+          "target": [
+            788,
+            2
+          ],
+          "duration": "2",
+          "endAge": 69
+        },
+        {
+          "age": 10,
+          "type": 39,
+          "target": [
+            788,
+            2
+          ],
+          "duration": "0.1",
+          "endAge": 13
+        }
+      ],
+      "ownerRites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "private": {
+        "shots": [
+          {
+            "age": 0,
+            "origin": [
+              -1.81935715675354,
+              -2.251769781112671
+            ],
+            "angle": -61.326408644698546
+          },
+          {
+            "age": 0,
+            "origin": [
+              -1.81935715675354,
+              -2.251769781112671
+            ],
+            "angle": -52.32640864469854
+          },
+          {
+            "age": 0,
+            "origin": [
+              -1.81935715675354,
+              -2.251769781112671
+            ],
+            "angle": -43.32640864469853
+          }
+        ],
+        "hits": [
+          {
+            "age": 9,
+            "seat": 1
+          },
+          {
+            "age": 10,
+            "seat": 2
+          }
+        ],
+        "energy": 8
+      },
+      "maxDegrees": 0.294348269193506,
+      "maxOriginError": 0.009523051385826164,
+      "launchMatch": true,
+      "hitMatch": true
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "start": 13723,
+      "end": 13768,
+      "charges": 1,
+      "originalShots": [
+        {
+          "origin": [
+            2.84,
+            -5.81
+          ],
+          "angle": 18.072322148959497
+        }
+      ],
+      "originalHits": [
+        {
+          "age": 3,
+          "seat": 2,
+          "type": 259914044,
+          "observedVisionRange": "0.8",
+          "healthChangeOnTick": -12.0
+        }
+      ],
+      "originalStatuses": [
+        {
+          "age": 3,
+          "type": 1286767198,
+          "target": [
+            788,
+            2
+          ],
+          "duration": "0.5",
+          "endAge": 18
+        },
+        {
+          "age": 3,
+          "type": 1333700447,
+          "target": [
+            788,
+            2
+          ],
+          "duration": "2",
+          "endAge": 62
+        },
+        {
+          "age": 3,
+          "type": 39,
+          "target": [
+            788,
+            2
+          ],
+          "duration": "0.1",
+          "endAge": 6
+        }
+      ],
+      "ownerRites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "private": {
+        "shots": [
+          {
+            "age": 0,
+            "origin": [
+              2.841578960418701,
+              -5.810360431671143
+            ],
+            "angle": 18.072322661582607
+          }
+        ],
+        "hits": [
+          {
+            "age": 4,
+            "seat": 2
+          }
+        ],
+        "energy": 4
+      },
+      "maxDegrees": 5.126231030772033e-07,
+      "maxOriginError": 0.0016195761770871854,
+      "launchMatch": true,
+      "hitMatch": false
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "start": 14018,
+      "end": 14063,
+      "charges": 0,
+      "originalShots": [],
+      "originalHits": [],
+      "originalStatuses": [],
+      "ownerRites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "private": {
+        "shots": [],
+        "hits": [],
+        "energy": 0
+      },
+      "maxDegrees": 0,
+      "maxOriginError": 0,
+      "launchMatch": true,
+      "hitMatch": true
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "start": 16563,
+      "end": 16608,
+      "charges": 2,
+      "originalShots": [
+        {
+          "origin": [
+            1.43,
+            -2.85
+          ],
+          "angle": -32.7352262721076
+        },
+        {
+          "origin": [
+            1.43,
+            -2.85
+          ],
+          "angle": -23.728391075952537
+        },
+        {
+          "origin": [
+            1.43,
+            -2.85
+          ],
+          "angle": -14.596575525494176
+        }
+      ],
+      "originalHits": [
+        {
+          "age": 3,
+          "seat": 1,
+          "type": 1,
+          "observedVisionRange": "0.8",
+          "healthChangeOnTick": null
+        }
+      ],
+      "originalStatuses": [
+        {
+          "age": 3,
+          "type": 1286767198,
+          "target": [
+            558,
+            3
+          ],
+          "duration": "0.5",
+          "endAge": 18
+        },
+        {
+          "age": 3,
+          "type": 1333700447,
+          "target": [
+            558,
+            3
+          ],
+          "duration": "2",
+          "endAge": 62
+        },
+        {
+          "age": 3,
+          "type": 39,
+          "target": [
+            558,
+            3
+          ],
+          "duration": "0.1",
+          "endAge": 6
+        }
+      ],
+      "ownerRites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "private": {
+        "shots": [
+          {
+            "age": 0,
+            "origin": [
+              1.4390168190002441,
+              -2.8515467643737793
+            ],
+            "angle": -32.72839025140914
+          },
+          {
+            "age": 0,
+            "origin": [
+              1.4390168190002441,
+              -2.8515467643737793
+            ],
+            "angle": -23.728390251409134
+          },
+          {
+            "age": 0,
+            "origin": [
+              1.4390168190002441,
+              -2.8515467643737793
+            ],
+            "angle": -14.728390251409134
+          }
+        ],
+        "hits": [
+          {
+            "age": 3,
+            "seat": 1
+          }
+        ],
+        "energy": 4
+      },
+      "maxDegrees": 0.1318147259149498,
+      "maxOriginError": 0.009148524739604601,
+      "launchMatch": true,
+      "hitMatch": true
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "start": 16925,
+      "end": 16970,
+      "charges": 2,
+      "originalShots": [
+        {
+          "origin": [
+            3.37,
+            -2.33
+          ],
+          "angle": -6.911227119024681
+        },
+        {
+          "origin": [
+            3.37,
+            -2.33
+          ],
+          "angle": 1.1573330681295173
+        },
+        {
+          "origin": [
+            3.37,
+            -2.33
+          ],
+          "angle": 10.407711312490056
+        }
+      ],
+      "originalHits": [],
+      "originalStatuses": [],
+      "ownerRites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "private": {
+        "shots": [
+          {
+            "age": 0,
+            "origin": [
+              3.3794164657592773,
+              -2.3324992656707764
+            ],
+            "angle": -7.842667018092648
+          },
+          {
+            "age": 0,
+            "origin": [
+              3.3794164657592773,
+              -2.3324992656707764
+            ],
+            "angle": 1.1573329819073503
+          },
+          {
+            "age": 0,
+            "origin": [
+              3.3794164657592773,
+              -2.3324992656707764
+            ],
+            "angle": 10.15733298190735
+          }
+        ],
+        "hits": [],
+        "energy": 0
+      },
+      "maxDegrees": 0.9314398990679535,
+      "maxOriginError": 0.009742492303756853,
+      "launchMatch": true,
+      "hitMatch": true
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "start": 17961,
+      "end": 18006,
+      "charges": 1,
+      "originalShots": [
+        {
+          "origin": [
+            0.36,
+            2.63
+          ],
+          "angle": 35.60453398043311
+        }
+      ],
+      "originalHits": [
+        {
+          "age": 8,
+          "seat": 1,
+          "type": 1,
+          "observedVisionRange": "0.8",
+          "healthChangeOnTick": -12.0
+        }
+      ],
+      "originalStatuses": [
+        {
+          "age": 8,
+          "type": 1286767198,
+          "target": [
+            558,
+            3
+          ],
+          "duration": "0.5",
+          "endAge": 42
+        },
+        {
+          "age": 8,
+          "type": 1333700447,
+          "target": [
+            558,
+            3
+          ],
+          "duration": "2",
+          "endAge": 86
+        },
+        {
+          "age": 8,
+          "type": 39,
+          "target": [
+            558,
+            3
+          ],
+          "duration": "0.1",
+          "endAge": 30
+        }
+      ],
+      "ownerRites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "private": {
+        "shots": [
+          {
+            "age": 0,
+            "origin": [
+              0.3663930296897888,
+              2.6358563899993896
+            ],
+            "angle": 35.60453243784513
+          }
+        ],
+        "hits": [
+          {
+            "age": 8,
+            "seat": 1
+          }
+        ],
+        "energy": 4
+      },
+      "maxDegrees": 1.5425879951180832e-06,
+      "maxOriginError": 0.008669955734574072,
+      "launchMatch": true,
+      "hitMatch": true
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "start": 18303,
+      "end": 18348,
+      "charges": 4,
+      "originalShots": [
+        {
+          "origin": [
+            -5.45,
+            0.42
+          ],
+          "angle": -26.306963825741803
+        },
+        {
+          "origin": [
+            -5.45,
+            0.42
+          ],
+          "angle": -18.79988515865266
+        },
+        {
+          "origin": [
+            -5.45,
+            0.42
+          ],
+          "angle": -11.650299437537667
+        },
+        {
+          "origin": [
+            -5.45,
+            0.42
+          ],
+          "angle": -4.0444855741811025
+        },
+        {
+          "origin": [
+            -5.45,
+            0.42
+          ],
+          "angle": 2.8912695962205643
+        }
+      ],
+      "originalHits": [
+        {
+          "age": 5,
+          "seat": 1,
+          "type": 1,
+          "observedVisionRange": "0.8",
+          "healthChangeOnTick": -12.0
+        },
+        {
+          "age": 7,
+          "seat": 2,
+          "type": 259914044,
+          "observedVisionRange": "0.8",
+          "healthChangeOnTick": -12.0
+        }
+      ],
+      "originalStatuses": [
+        {
+          "age": 5,
+          "type": 1286767198,
+          "target": [
+            558,
+            3
+          ],
+          "duration": "0.5",
+          "endAge": 20
+        },
+        {
+          "age": 5,
+          "type": 1333700447,
+          "target": [
+            558,
+            3
+          ],
+          "duration": "2",
+          "endAge": 64
+        },
+        {
+          "age": 5,
+          "type": 39,
+          "target": [
+            558,
+            3
+          ],
+          "duration": "0.1",
+          "endAge": 8
+        },
+        {
+          "age": 7,
+          "type": 1286767198,
+          "target": [
+            726,
+            3
+          ],
+          "duration": "0.5",
+          "endAge": 22
+        },
+        {
+          "age": 7,
+          "type": 1333700447,
+          "target": [
+            726,
+            3
+          ],
+          "duration": "2",
+          "endAge": 66
+        },
+        {
+          "age": 7,
+          "type": 39,
+          "target": [
+            726,
+            3
+          ],
+          "duration": "0.1",
+          "endAge": 10
+        }
+      ],
+      "ownerRites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "private": {
+        "shots": [
+          {
+            "age": 0,
+            "origin": [
+              -5.457116603851318,
+              0.42423194646835327
+            ],
+            "angle": -26.650299661669575
+          },
+          {
+            "age": 0,
+            "origin": [
+              -5.457116603851318,
+              0.42423194646835327
+            ],
+            "angle": -19.150299661669575
+          },
+          {
+            "age": 0,
+            "origin": [
+              -5.457116603851318,
+              0.42423194646835327
+            ],
+            "angle": -11.650299661669575
+          },
+          {
+            "age": 0,
+            "origin": [
+              -5.457116603851318,
+              0.42423194646835327
+            ],
+            "angle": -4.150299661669575
+          },
+          {
+            "age": 0,
+            "origin": [
+              -5.457116603851318,
+              0.42423194646835327
+            ],
+            "angle": 3.349700338330423
+          }
+        ],
+        "hits": [
+          {
+            "age": 5,
+            "seat": 1
+          },
+          {
+            "age": 7,
+            "seat": 2
+          }
+        ],
+        "energy": 8
+      },
+      "maxDegrees": 0.45843074210986856,
+      "maxOriginError": 0.008279820124109258,
+      "launchMatch": true,
+      "hitMatch": true
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "start": 18767,
+      "end": 18812,
+      "charges": 2,
+      "originalShots": [
+        {
+          "origin": [
+            -4.11,
+            3.38
+          ],
+          "angle": -61.1134182330893
+        },
+        {
+          "origin": [
+            -4.11,
+            3.38
+          ],
+          "angle": -51.97276928602646
+        },
+        {
+          "origin": [
+            -4.11,
+            3.38
+          ],
+          "angle": -42.96908576314689
+        }
+      ],
+      "originalHits": [
+        {
+          "age": 6,
+          "seat": null,
+          "type": 1626604741,
+          "observedVisionRange": null,
+          "healthChangeOnTick": null
+        }
+      ],
+      "originalStatuses": [
+        {
+          "age": 6,
+          "type": 1286767198,
+          "target": [
+            572,
+            4
+          ],
+          "duration": "0.5",
+          "endAge": 21
+        },
+        {
+          "age": 6,
+          "type": 39,
+          "target": [
+            572,
+            4
+          ],
+          "duration": "0.1",
+          "endAge": 9
+        }
+      ],
+      "ownerRites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "private": {
+        "shots": [
+          {
+            "age": 0,
+            "origin": [
+              -4.116703987121582,
+              3.389204978942871
+            ],
+            "angle": -60.972768320338176
+          },
+          {
+            "age": 0,
+            "origin": [
+              -4.116703987121582,
+              3.389204978942871
+            ],
+            "angle": -51.97276832033817
+          },
+          {
+            "age": 0,
+            "origin": [
+              -4.116703987121582,
+              3.389204978942871
+            ],
+            "angle": -42.972768320338176
+          }
+        ],
+        "hits": [],
+        "energy": 0
+      },
+      "maxDegrees": 0.14064991275111538,
+      "maxOriginError": 0.0113874966812305,
+      "launchMatch": true,
+      "hitMatch": false
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "start": 20401,
+      "end": 20446,
+      "charges": 0,
+      "originalShots": [],
+      "originalHits": [],
+      "originalStatuses": [],
+      "ownerRites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "private": {
+        "shots": [],
+        "hits": [],
+        "energy": 0
+      },
+      "maxDegrees": 0,
+      "maxOriginError": 0,
+      "launchMatch": true,
+      "hitMatch": true
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "start": 20721,
+      "end": 20766,
+      "charges": 0,
+      "originalShots": [],
+      "originalHits": [],
+      "originalStatuses": [],
+      "ownerRites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "private": {
+        "shots": [],
+        "hits": [],
+        "energy": 0
+      },
+      "maxDegrees": 0,
+      "maxOriginError": 0,
+      "launchMatch": true,
+      "hitMatch": true
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "start": 21110,
+      "end": 21155,
+      "charges": 0,
+      "originalShots": [],
+      "originalHits": [],
+      "originalStatuses": [],
+      "ownerRites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "private": {
+        "shots": [],
+        "hits": [],
+        "energy": 0
+      },
+      "maxDegrees": 0,
+      "maxOriginError": 0,
+      "launchMatch": true,
+      "hitMatch": true
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "start": 21948,
+      "end": 21993,
+      "charges": 2,
+      "originalShots": [
+        {
+          "origin": [
+            -3.78,
+            -3.0
+          ],
+          "angle": -59.03624346792648
+        },
+        {
+          "origin": [
+            -3.78,
+            -3.0
+          ],
+          "angle": -68.09129517181809
+        },
+        {
+          "origin": [
+            -3.78,
+            -3.0
+          ],
+          "angle": -77.22126681159396
+        }
+      ],
+      "originalHits": [
+        {
+          "age": 5,
+          "seat": 1,
+          "type": 1,
+          "observedVisionRange": "0.8",
+          "healthChangeOnTick": -12.0
+        }
+      ],
+      "originalStatuses": [
+        {
+          "age": 5,
+          "type": 1286767198,
+          "target": [
+            653,
+            4
+          ],
+          "duration": "0.5",
+          "endAge": 20
+        },
+        {
+          "age": 5,
+          "type": 1333700447,
+          "target": [
+            653,
+            4
+          ],
+          "duration": "2",
+          "endAge": 64
+        },
+        {
+          "age": 5,
+          "type": 39,
+          "target": [
+            653,
+            4
+          ],
+          "duration": "0.1",
+          "endAge": 8
+        }
+      ],
+      "ownerRites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "private": {
+        "shots": [
+          {
+            "age": 0,
+            "origin": [
+              -3.7879600524902344,
+              -3.004293203353882
+            ],
+            "angle": -77.09129730708105
+          },
+          {
+            "age": 0,
+            "origin": [
+              -3.7879600524902344,
+              -3.004293203353882
+            ],
+            "angle": -68.09129730708104
+          },
+          {
+            "age": 0,
+            "origin": [
+              -3.7879600524902344,
+              -3.004293203353882
+            ],
+            "angle": -59.09129730708104
+          }
+        ],
+        "hits": [
+          {
+            "age": 5,
+            "seat": 1
+          }
+        ],
+        "energy": 4
+      },
+      "maxDegrees": 0.12996950451292832,
+      "maxOriginError": 0.009044005234688436,
+      "launchMatch": true,
+      "hitMatch": true
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "start": 22890,
+      "end": 22935,
+      "charges": 0,
+      "originalShots": [],
+      "originalHits": [],
+      "originalStatuses": [],
+      "ownerRites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "private": {
+        "shots": [],
+        "hits": [],
+        "energy": 0
+      },
+      "maxDegrees": 0,
+      "maxOriginError": 0,
+      "launchMatch": true,
+      "hitMatch": true
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "start": 23605,
+      "end": 23650,
+      "charges": 1,
+      "originalShots": [
+        {
+          "origin": [
+            0.54,
+            1.0
+          ],
+          "angle": 128.48019824834302
+        }
+      ],
+      "originalHits": [],
+      "originalStatuses": [],
+      "ownerRites": [
+        702513788,
+        906875908,
+        647848553,
+        1205288941,
+        730803886
+      ],
+      "private": {
+        "shots": [
+          {
+            "age": 0,
+            "origin": [
+              0.5567666292190552,
+              1.0222097635269165
+            ],
+            "angle": 128.4801981797939
+          }
+        ],
+        "hits": [],
+        "energy": 0
+      },
+      "maxDegrees": 6.854912726339535e-08,
+      "maxOriginError": 0.02782792574538793,
+      "launchMatch": true,
+      "hitMatch": true
+    }
+  ]
+}
