@@ -60,6 +60,8 @@ namespace DataHost.Host
 
         void Load()
         {
+            // Retail install = the host's second argument (the friend kit's steam-source.txt), not the developer default under D:\Steam.
+            {var a0=Environment.GetCommandLineArgs();if(a0.Length>2 && Directory.Exists(Path.Combine(a0[2],"Battlerite_Data")))RetailPaths.GameRoot=a0[2];}
             RetailBoot.Install();
             var args=Environment.GetCommandLineArgs();                 // [exe, private game dir, retail dir, ...]
             string clientDir=args.Length>1?args[1]:@"D:\Illaoi Arena\private\client";

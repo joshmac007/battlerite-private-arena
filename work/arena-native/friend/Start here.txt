@@ -1,0 +1,19 @@
+Sim Arena test build for Windows
+
+This private Battlerite build runs Arena matches on Mount Araz - Day with the data-driven private server: any of the 28 champions, with battlerites, in 1v1, 2v2 or 3v3. It is separate from Team Arena: install it to its own folder. This is a development build.
+
+Install
+Extract the entire ZIP to its own folder outside Steam, then run Install Sim Arena.cmd. Each player needs their own Steam installation of Battlerite build 25058153. Setup copies the game to a separate private client (about 2.5 GB). Keep the extracted folder after installation.
+
+Host
+Open Host 1v1.cmd (or Host 2v2.cmd / Host 3v3.cmd). Choose the IPv4 address your friend can reach (LAN, or your VPN adapter such as Tailscale, ZeroTier or Radmin). Pick a champion and up to five battlerites for every seat: seat 1 is you, the next seats are the players in the order they join (odd seats team 1, even seats team 2). Press Enter at the battlerite prompt for the champion's default loadout. Your game opens and joins first; then send the printed BRA@ invite. The match starts when every seat is connected. Keep the host game open.
+
+Join
+Open Join Sim Arena.cmd and paste the invite. The host needs UDP port 54373 reachable from the other players (allow MixedArenaHost.exe through Windows Firewall when asked; on a VPN no router setup is needed). Logs are stored under private/sessions.
+
+Matches
+90-second rounds, then a shrinking sudden-death zone. Eliminate the enemy team to win a round; first to three rounds wins the match. To play again, relaunch the host and rejoin.
+
+Custom lineup without prompts: Host 1v1.cmd -Roster "Jade+PowerShotUpgrade,Croak" (champions in join order, battlerites joined with +, retail names from champion-roster.json; spaces are ignored).
+
+See FRIEND-PLAY.md for what has been verified and the known limits.

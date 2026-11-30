@@ -16,6 +16,9 @@ import json
 import re
 import sys
 
+# Known cosmetic issue (open): a sprite the client never preloaded (first seen with Jumong battlerites equipped:
+# Oldur_TimeBender_64). Reported separately, does not fail the check.
+KNOWN_COSMETIC = ("without calling AddAssetRef first",)
 KNOWN_BENIGN = (
     "Had to resize '_Commands' data buffer",       # also in every 4-seat drill run
     "Exception when Updating MatchLoadingGlue",     # loading screen, every run
@@ -56,8 +59,9 @@ def log_errors(path):
             m = text[j].strip("ŧ ").strip()
             msgs[m] = msgs.get(m, 0) + 1
     benign = {m: n for m, n in msgs.items() if any(k in m for k in KNOWN_BENIGN)}
-    other = {m: n for m, n in msgs.items() if m not in benign}
-    return benign, other
+    cosmetic = {m: n for m, n in msgs.items() if m not in benign and any(k in m for k in KNOWN_COSMETIC)}
+    other = {m: n for m, n in msgs.items() if m not in benign and m not in cosmetic}
+    return benign, other, cosmetic
 
 
 def main():
@@ -81,8 +85,25 @@ def main():
     for other in names[1:]:
         common = set(base) & set(states[other])
         diff = [k for k in common if base[k][:2] != states[other][k][:2]]
-        agree[other] = {"commonSamples": len(common), "mismatches": len(diff), "firstMismatches": [[k[0], k[1], base[k][:2], states[other][k][:2]] for k in sorted(diff)[:5]]}
-        ok &= len(common) > 0 and not diff
+        # Observers sample every 3rd tick from their own first tick, so the sample ticks of two clients can interleave:
+        # each sample of the other client must match a sample of the first client for that champion within 3 ticks.
+        # A value that lasted under 3 ticks (e.g. hit then a damage-over-time tick) can be sampled by one client only; it counts
+        # as matched (transient) when it lies between the first client's samples just before and just after it.
+        near_bad, transient = [], 0
+        for (t, actor), v in states[other].items():
+            if any(base.get((t + dt, actor), (None, None))[:2] == v[:2] for dt in range(-3, 4)):
+                continue
+            before = [base[(t - dt, actor)] for dt in range(0, 4) if (t - dt, actor) in base]
+            after = [base[(t + dt, actor)] for dt in range(0, 4) if (t + dt, actor) in base]
+            if not before and not after:
+                continue
+            if before and after and before[0][1] == after[0][1] == v[1] and min(before[0][0], after[0][0]) <= v[0] <= max(before[0][0], after[0][0]):
+                transient += 1
+                continue
+            near_bad.append((t, actor, v[:2]))
+        agree[other] = {"commonSamples": len(common), "mismatches": len(diff), "firstMismatches": [[k[0], k[1], base[k][:2], states[other][k][:2]] for k in sorted(diff)[:5]],
+                        "samples": len(states[other]), "unmatchedWithin3Ticks": len(near_bad), "transientBetweenSamples": transient, "firstUnmatched": sorted(near_bad)[:5]}
+        ok &= not diff and not near_bad and len(states[other]) > 0
     report["checks"]["healthAgreement"] = agree
     d = {n: sorted(deaths(s)) for n, s in states.items()}
     report["checks"]["deaths"] = d
@@ -113,8 +134,8 @@ def main():
         report["checks"]["simEvents"] = {k: v for k, v in sim.get("events", {}).items() if k in ("Hit", "Death", "CastStarted", "Released", "Heal")}
     errs = {}
     for c in clients:
-        benign, other = log_errors(c / "client.log")
-        errs[c.name] = {"benign": sum(benign.values()), "other": other}
+        benign, other, cosmetic = log_errors(c / "client.log")
+        errs[c.name] = {"benign": sum(benign.values()), "cosmetic": cosmetic, "other": other}
         ok &= not other
     report["checks"]["clientLogs"] = errs
     report["pass"] = bool(ok)
