@@ -15,7 +15,7 @@ The older hand-written host (`MixedArenaHost.cs` + `TeamArena*.cs`) still works 
 | Champion kits | **All 28** built and gated. 12 kits now also read v410 and extra folders (November 30). | 174,190/181,866 kit checks (95.8%); 12 kits rerun November 30 with v409 / v410 / combined totals, 16 from the November 29 22:05 sweep; per-champion table in the dataserver README |
 | Isolated drills | Every ability and battlerite, offline through the sim. Expectations come from retail data plus measured rules; 511+ corrections where replays contradicted constants-only expectations, each tagged with its evidence. | `DrillRunner.exe`: 1,500 scenarios, **1,472 pass / 0 fail / 28 unknown**; unknowns are mostly recasts whose window opening isn't modelled |
 | Live host, new layer | Works with native clients. `DATAHOST_MODE=all`: the World composes every envelope, bit-identical to the old host, all verifiers pass. `DATAHOST_MODE=sim`: MatchSim drives gameplay; real client presses played a 2v2 to 3-1 with 0 client errors. | Runs listed under "Live runs" |
-| Live drills | 10 champions no-rite: Ashka 33/33, Lucie 30/30, Alysia 34/34, Poloma 34/37 (=offline), Sirius 28/31, Raigon 34/38, Ulric 26/29, Zander 23/29, Freya 38/48, Thorn 39/48. Remaining: chain links (client→server delay, open decision) and Zander buff expiry (sim gap). | live-drill table in `dataserver/README.md` |
+| Live drills | Live = offline on every scored drill for 11 champions (Ashka, Lucie, Alysia, Sirius, Raigon, Poloma, Ulric, Zander, Freya, Thorn, Bakko); other v409 champions are blocked by the legacy host roster (open problem 1). | live-drill table in `dataserver/README.md` |
 | Whole-match agreement | Partial. A simulated round stays in step with the original for ~4–5 s median before a missed event cascades. Deaths from missed heals lead. | `MatchGate.exe`, `outputs/Data host - match gate.json` |
 
 Nothing from November 29 is committed. Everything is in the working tree on `main`.
@@ -54,28 +54,29 @@ The manual launcher ([Play private 2v2.cmd](../../outputs/Play%20private%202v2.c
 
 ## Open problems, highest value first
 
-1. **Live drills (Nov 30): cast prediction fixed for 10 champions; two open items.** The per-session table is in [`dataserver/README.md`](dataserver/README.md); every session ran on host `datahost-drill22` (Sirius/Raigon/Poloma on `drill21`) with observer `datahost-drill-observer10`. Fixed live:
+1. **Live drills (Nov 30): live = offline for 11 champions; next blocker is the legacy host roster.** The table is in [`dataserver/README.md`](dataserver/README.md); final host `datahost-drill23`, observer `datahost-drill-observer10`.
+
+   Live fixes:
    - client child keep-alive;
    - retail `CastingAbilityIndex`;
-   - recast slot swap with the recast row's own cooldown;
+   - recast slot swap, with the recast row's own cooldown;
    - `ServerInterruptCounter`;
-   - drill preconditions `charged:` and negative `health:` (MaxHealth − 60; Ulric's self drills killed the caster before);
+   - drill preconditions `charged:` and negative `health:`;
    - warm-up drills;
-   - held chain-link presses.
+   - held chain keys.
 
-   Offline drills now emulate the retail client's intake (`AbilitySystem.ClientIntake`, `DrillRunner`): presses go to the sim at the tick the client sends them, and unsent presses are recorded as `Rejected (client:<reason>)`. Totals: 1,500 scenarios, 1,472 pass / 0 fail / 28 unknown (unchanged). Scorer brought in line with offline:
-   - DoT ticks are separated from impact damage;
-   - `energy.release` uses the server Released cost;
-   - client shift is taken from the offline cast start;
-   - `buff`/hit checks use the spawn Target;
-   - removal is linked to the spawn;
-   - durations allow tick quantisation.
+   Offline now models the live path:
+   - retail client intake: `AbilitySystem.ClientIntake`, send/queue rules;
+   - 2-tick client→server send delay (`DrillMatrix.SendDelayTicks`, measured live: 267/293 single presses);
+   - `duration:` checks measure the actual removal.
 
-   **Decision needed: chain links** (Freya 10, Thorn 9, Raigon 4, Sirius 3, Ulric 3). Offline now sends at the client's tick, as decided, but live the cast reaches the server 2–4 ticks after castability (client→host delay). The idle-capped latency compensation (`CastModel.WindupTicks`) then shortens that windup by 1–2 ticks compared with offline's exact-arrival link. The options: add a modelled client→server delay (~2 ticks) to offline sends, or accept this class.
+   Effects: `BuffDef.ExpireAtDuration` (spec B2b, from a v409+v410 survey of every `DestroyAfterDuration=False` spawn). Such buffs expire at Duration unless Movement, Cast windows, the channel, the Frost meter or DestroyAfterTicks own their end. Zander's RabbitForm/ThePrestige/Mindgame images now end like retail. EffectsGate and all 28 kit gates are unchanged (before/after run).
 
-   **Sim gap (Zander, 6 fails):** buffs with `DestroyAfterDuration=False` never expire in the sim. Retail removes RabbitFormBuff at 2 s and ThePrestige at about 6 s (v410 `261124-053721`). The offline `duration:` check reads the nominal Duration and misses this. Needs an Effects rule.
+   Offline: 1,471 pass / **1 fail** / 28 unknown. The fail is Oldur SandStruck QuicksandRecast: its GradualSlow is removed after 0.51 s of 1 s. The old nominal duration check hid this; not investigated.
 
-   Not yet run: v409 champions. `ServerInterruptCounter` hasn't been exercised live; drills never interrupt a cast. Diagnostics: observer `mixed-castqueue.csv` and `mixed-jy.csv`.
+   **Decision / next step:** the remaining v409 champions need the legacy host to accept them. `ArenaChampion` enum (`TeamArenaWorld.cs`), per-champion wardrobe ids (`ArenaBattleFrames.WardrobeFor`), and the schema preload list in `MixedArenaHost`. Either port these per champion, or let the data host derive them from retail data.
+
+   `ServerInterruptCounter` is still not exercised live (drills never interrupt).
 2. **Whole-match divergence.** Missed heals cause early deaths in the sim (shard pads, arena items). Then the extra knockbacks and recast windows the match gate lists.
 3. **Snapshot bursts on the live sim host.** Average tick cost is ~3.6 ms; spikes up to 60–80 ms (GC/JIT suspected). Not fixed. Unreliable snapshots with acked baselines are not done either.
 4. **Retail server code as the cast backend.** `DATAHOST_CAST=retail` runs the retail ability state machine and walk step in MatchSim (`RetailServer/CastBackends.cs`). On its own cast gate it beats the library (full pass 79.1% vs 69.0%). End to end it is still worse (v409: diverges ~11 ticks sooner, IsCasting −3.5 points), because recast windows, cooldown boosters and battlerite recasts were server parts Stunlock never shipped. Next step: feed the library's recast and booster handling into the retail backend. Library stays default. Comparison runs: `outputs/Data host - match gate cast-backend {lib,ret}{410,409}.json`.
