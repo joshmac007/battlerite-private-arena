@@ -141,7 +141,16 @@ namespace DataHost.Host
         public void FillHero(HostMirror.HeroState h)
         {
             var c=Sim.Champion(h.Seat);if(c==null || c.Net==null)return;
-            foreach(var name in HeroFields)if(c.Net.Has(name))h.Add(name,c.Net.Get(name));
+            foreach(var name in HeroFields)if(name!="CastingAbilityIndex" && c.Net.Has(name))h.Add(name,c.Net.Get(name));
+            // CastingAbilityIndex on the wire is the casting ability's row in the hero's AbilityStateSystem Abilities table,
+            // -1 when idle (retail v410: Thorn idle -1, RootClaw 0, RootClawSecond 1, DireThorns 6 ...). The sim's own field is
+            // the 1-based slot (0 = none). The client reads the casting row from this index (#Sk.#mk -> Abilities[index]) for
+            // its cast progression, interrupt reconciliation and cast check; a slot number there pointed it at an unrelated row
+            // (idle 0 = row 0 'casting', Ashka Q slot 4 = IFireAbility).
+            if(c.Net.Has("CastingAbilityIndex")){
+                int type=0;try{if(c.Net.Has("CastingAbilityType"))type=((Gameplay.GameObjects.GameObjectTypeId)c.Net.Get("CastingAbilityType")).Id;}catch{}
+                h.Add("CastingAbilityIndex",GameValue.Create<int>(type!=0?AbilityRow(c.Seat,type):-1));
+            }
             // Client-command reconciliation anchors from the locomotion state (feel.md item 1).
             h.Add("LastCommandTime",GameValue.Create<float>(c.Walk.LastCommandTime));
             h.Add("Velocity",GameValue.Create<Vector2>(c.Walk.Velocity));
@@ -192,8 +201,39 @@ namespace DataHost.Host
         // CooldownEndTime per ability group from the sim slots. Values are absolute world seconds (envelope ms clock).
         public bool OwnerHud=true;
         readonly Dictionary<int,Dictionary<int,int>> slotOrig=new Dictionary<int,Dictionary<int,int>>();
+        // Ability type -> row of the seat's owner AbilityStateSystem Abilities table (host World, owner view); built once the
+        // table layout exists (the layout is fixed for the match).
+        World rowWorld;readonly Dictionary<int,Dictionary<int,int>> abilityRows=new Dictionary<int,Dictionary<int,int>>();
+        public int AbilityRow(int seat,int typeId)
+        {
+            Dictionary<int,int> map;
+            if(!abilityRows.TryGetValue(seat,out map) && rowWorld!=null){
+                var ent=rowWorld[300+3*seat];
+                var rows=ent==null || ent.Schema.Name!="AbilityStateSystem"?null:ent.GetTablesFor(seat,ent.Schema.SlotOf("Abilities"));
+                if(rows!=null && rows.Length>0){
+                    map=new Dictionary<int,int>();
+                    for(int q=0;q<rows.Length;q++)if(rows[q]!=null && rows[q].Schema!=null && !map.ContainsKey(rows[q].Schema.TypeId))map[rows[q].Schema.TypeId]=q;
+                    abilityRows[seat]=map;
+                }
+            }
+            int row;if(map!=null && map.TryGetValue(typeId,out row))return row;
+            abilityRows.Remove(seat);   // rebuild on the next lookup (a row table may not have existed yet)
+            return -1;
+        }
         public void ApplyOwnerHud(World hw,Dictionary<int,List<int>> include)
         {
+            rowWorld=hw;
+            // Keep-alive: retail sends every champion child object (AbilityStateSystem, ItemSystem, BattleriteStateSystem) at
+            // least every 15 ticks even when unchanged (Thorn v410 owner recording: child max gap 15 ticks). The native client
+            // stops running a child's Update ~4 s after its last server entry; for the owner's AbilityStateSystem that switches
+            // off the local cast intake (#JY.Update -> #AY), so a press after a few idle seconds was never predicted or sent
+            // (live drills: every drill after a >4 s pause without a cast failed).
+            if(Sim.Tick%15==0 && clients!=null)
+                for(int r=0;r<clients.Length;r++)for(int s=0;s<seats;s++)for(int k=0;k<3;k++){
+                    int idx=300+3*s+k;if(hw[idx]==null)continue;
+                    List<int> l;if(!include.TryGetValue(r,out l))include[r]=l=new List<int>();
+                    if(!l.Contains(idx))l.Add(idx);
+                }
             if(!OwnerHud || Sim.Champions.Count==0)return;
             int tick=Sim.Tick;double nowS=Sim.NowMs/1000.0;
             // host clock: ms(t) = initialMs + (t-300)*1000/30 (integer), so ms(t) = NowMs + that difference

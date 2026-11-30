@@ -86,7 +86,10 @@ namespace DataHost.Host
                 if(lhs[0]=="buff" && lhs.Length==3){
                     SimChampion tgt;if(!built.TryGetValue(lhs[1],out tgt))continue;
                     var bt=Sim.Data.Catalog.Find(lhs[2]);SimChampion caster;built.TryGetValue("caster",out caster);
-                    if(bt==null || Sim.ApplyExternalBuff(tgt,bt.Id,v,caster)==null)Gap("drill:buffNotApplied:"+lhs[2]);
+                    // Source ability: retail buffs always carry the AbilityType that applied them (never 0); use the drill's
+                    // tested ability for a precondition buff.
+                    int srcAbility=0;var parts=d.Id.Split('.');if(parts.Length>1){var at=Sim.Data.Catalog.Find(parts[1]);if(at!=null)srcAbility=at.Id;}
+                    if(bt==null || Sim.ApplyExternalBuff(tgt,bt.Id,v,caster,srcAbility)==null)Gap("drill:buffNotApplied:"+lhs[2]);
                     continue;
                 }
                 SimChampion who;if(lhs.Length<2 || !built.TryGetValue(lhs[1],out who))continue;

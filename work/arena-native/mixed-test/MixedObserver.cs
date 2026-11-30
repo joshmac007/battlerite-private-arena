@@ -136,6 +136,82 @@ public static partial class TrainingWireProfile
         if(castCheck==null)castCheck=LogFile("mixed-castcheck.csv","tick,drill,local,flags,checks");
         castCheck.WriteLine(mixedTick+","+k+","+local+","+(int)flags+","+res);
     }
+    // Client cast path probes (mixed-castqueue.csv), written from Cecil hooks in the client's own cast code (ObserveTopbar.cs):
+    // "ay" = local-player cast intake #f.#JY.#AY ran (with the hero's queue/counter fields), "dy" = queue step #f.#JY.#DY,
+    // "wx" = every client cast check #f.#mY.#WX result (#KY) with the ability row it checked. Only around drill presses.
+    static StreamWriter castQueue;static bool cqActive,cqInCheck;static int cqTick,cqDrill,cqLocal;
+    static readonly string[] CqHero={"WantsToCastCounter","WantsToCastSlot","AbilitySlotQueued","AbilityQueueTime","LastInputFlags","LastInputFlagsFromCommand",
+        "LastClientCastCounter","ServerInterruptCounter","ClientInterruptCastCounter","CastingAbilityType","GlobalCooldownLeft","IsInterrupted","ChannelObject","Energy","IsDead","TryingToCast"};
+    static readonly string[] CqRow={"InputPressedCounter","InputPressedCounterAtLastCast","AbilityCastCounter","CooldownEndTime","Charges"};
+    static readonly Dictionary<Type,FieldInfo> cqOfField=new Dictionary<Type,FieldInfo>();static MethodInfo cqOfGet2,cqClock;static bool cqClockSearched;
+    static readonly Dictionary<string,FieldInfo> cqFields=new Dictionary<string,FieldInfo>();
+    static FieldInfo CqField(Type t,Func<Type,bool> want,string key){
+        FieldInfo f;if(cqFields.TryGetValue(t.FullName+"|"+key,out f))return f;
+        foreach(var x in t.GetFields(BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic))if(want(x.FieldType)){f=x;break;}
+        cqFields[t.FullName+"|"+key]=f;return f;
+    }
+    static string CqFmt(GameValue v){
+        try{switch(v.Type){case GameValueType.Int:return ((int)v).ToString(CultureInfo.InvariantCulture);case GameValueType.Float:return ((float)v).ToString("0.####",CultureInfo.InvariantCulture);
+            case GameValueType.Bool:return (bool)v?"1":"0";case GameValueType.GameObjectId:return ((GameObjectId)v).Index.ToString();case GameValueType.GameObjectTypeId:return ((GameObjectTypeId)v).Id.ToString();
+            default:return v.Type.ToString();}}catch{return "?";}
+    }
+    // state table (#vNb.#of) Get(hash) on a boxed struct holding one
+    static string CqRead(object holder,string[] names){
+        var sb=new System.Text.StringBuilder();
+        var f=CqField(holder.GetType(),t=>t.FullName=="#vNb.#of","of");if(f==null)return " noTable";
+        var of=f.GetValue(holder);
+        if(cqOfGet2==null)foreach(var m in of.GetType().GetMethods(CcAll)){var ps=m.GetParameters();if(m.Name=="Get" && !m.IsGenericMethod && ps.Length==1 && ps[0].ParameterType==typeof(int) && m.ReturnType==typeof(GameValue))cqOfGet2=m;}
+        foreach(var n in names){string s;try{s=CqFmt((GameValue)cqOfGet2.Invoke(of,new object[]{StunShared.MurMurHash3.Hash(n)}));}catch{s="x";}sb.Append(" "+n+"="+s);}
+        return sb.ToString();
+    }
+    static void CqWrite(string kind,string text){
+        if(castQueue==null)castQueue=LogFile("mixed-castqueue.csv","tick,drill,local,kind,clientTime,detail");
+        string t="";
+        try{
+            if(!cqClockSearched){cqClockSearched=true;for(var ty=typeof(GameClient);ty!=null && cqClock==null;ty=ty.BaseType)foreach(var m in ty.GetMethods(CcAll|BindingFlags.DeclaredOnly))if(m.Name=="#O0b" && m.GetParameters().Length==0 && m.ReturnType==typeof(float)){cqClock=m;break;}}
+            if(cqClock!=null && mixedWorld!=null)t=((float)cqClock.Invoke(mixedWorld,null)).ToString("0.####",CultureInfo.InvariantCulture);
+        }catch{}
+        castQueue.WriteLine(cqTick+","+cqDrill+","+cqLocal+","+kind+","+t+","+text);
+    }
+    static string CqHeroOf(object edc){
+        try{
+            var owner=edc.GetType().GetProperty("Owner").GetValue(edc,null);
+            var active=owner.GetType().GetProperty("IsActive").GetValue(owner,null);var local=owner.GetType().GetProperty("IsLocalCharacter").GetValue(owner,null);
+            return "active="+active+" local="+local+CqRead(owner,CqHero);
+        }catch(Exception e){var x=e.InnerException??e;return "err "+x.GetType().Name+" "+x.Message.Replace(",",";");}
+    }
+    public static int ObserveWX(int ky,object je){
+        if(!cqActive || cqInCheck)return ky;
+        try{
+            string ab="";var tf=CqField(je.GetType(),t=>t==typeof(GameObjectTypeId),"type");
+            if(tf!=null)ab=((GameObjectTypeId)tf.GetValue(je)).Id.ToString();
+            CqWrite("wx",ky+" ability="+ab+CqRead(je,CqRow));
+        }catch{}
+        return ky;
+    }
+    static int cqLastAy=-1,cqLastJy=-1;
+    // #JY.Update entry (every AbilityStateSystem, every frame): logs once per tick for the local seat's system (300+3*seat)
+    // Every #JY.Update of the local seat's AbilityStateSystem: entry/exit counters (mixed-jy.csv every 3 ticks from ObserveMixed);
+    // an entry without exit = the update threw; no entries = the client stopped updating the object.
+    static long jyEnter,jyExit;static int jyEnterTick=-1,jyExitTick=-1;static StreamWriter jyLog;
+    static bool JyLocal(object edc){try{var idf=CqField(edc.GetType(),t=>t==typeof(GameObjectId),"id");return ((GameObjectId)idf.GetValue(edc)).Index==300+3*mixedSeat;}catch{return false;}}
+    public static void ObserveJYExit(object edc){if(JyLocal(edc)){jyExit++;jyExitTick=mixedWorld!=null?(int)nativeTick.GetValue(mixedWorld):-1;}}
+    static void JyReport(int tick){
+        try{if(jyLog==null)jyLog=LogFile("mixed-jy.csv","tick,enter,exit,lastEnterTick,lastExitTick");jyLog.WriteLine(tick+","+jyEnter+","+jyExit+","+jyEnterTick+","+jyExitTick);}catch{}
+    }
+    public static void ObserveJY(object game,object edc){
+        if(JyLocal(edc)){jyEnter++;jyEnterTick=mixedWorld!=null?(int)nativeTick.GetValue(mixedWorld):-1;}
+        if(!cqActive || cqLastJy==cqTick)return;
+        try{
+            var idf=CqField(edc.GetType(),t=>t==typeof(GameObjectId),"id");var id=(GameObjectId)idf.GetValue(edc);
+            if(id.Index!=300+3*mixedSeat)return;
+            cqLastJy=cqTick;
+            bool replay=false;try{replay=(bool)typeof(GameClient).GetProperty("IsPlayingReplay").GetValue(game,null);}catch{}
+            CqWrite("jy","replay="+replay+" "+CqHeroOf(edc));
+        }catch(Exception e){CqWrite("jy","err "+e.GetType().Name);}
+    }
+    public static void ObserveAY(object game,object edc){if(cqActive && cqLastAy!=cqTick){cqLastAy=cqTick;try{CqWrite("ay",CqHeroOf(edc));}catch{}}}
+    public static void ObserveDY(object game,object edc){if(!cqActive)return;try{var d=CqHeroOf(edc);if(!d.Contains(" AbilitySlotQueued=-1 "))CqWrite("dy",d);}catch{}}
     static List<object> CcList(MethodInfo h0b,object core,GameObjectId id,string name)
     {
         var l=h0b.Invoke(core,new object[]{id,StunShared.MurMurHash3.Hash(name)});var res=new List<object>();
@@ -155,25 +231,44 @@ public static partial class TrainingWireProfile
         }
         return ofCtor.Invoke(new[]{core,stid});
     }
+    // Presses already sent (drill k, input index): a press whose hold window was skipped between two input samples is still
+    // sent once on the next sample (up to 4 ticks late) instead of being lost.
+    static readonly HashSet<long> drillSent=new HashSet<long>();
     static void DrillPlanInput(ref ClientInputData input,Vector2 own)
     {
-        int age=mixedTick-mixedFightStart-DrillSettle;
+        // The current native tick, not mixedTick: ObserveMixed refreshes mixedTick only every 3 ticks, so a 2-tick press
+        // window could fall between two refreshes and never be sent (live drills 5, 6, 20-22 had no input at all).
+        int now=mixedWorld!=null?(int)nativeTick.GetValue(mixedWorld):mixedTick;
+        int age=now-mixedFightStart-DrillSettle;
         DrillWindow w=null;foreach(var x in drillWindows)if(age>=x.Start && age<x.Start+x.Window){w=x;break;}
         if(w==null)return;
         int local=age-w.Start;
         var face=w.Face[mixedSeat<6?mixedSeat:0];
         input.AimDirection=face.LengthSquared()>.001f?face.Normalized:new Vector2(1,0);input.AimLength=5;
-        foreach(var i in drillInputs){
-            if(i.K!=w.K || i.Seat!=mixedSeat || local<i.Age || local>=i.Age+Math.Max(2,i.Hold))continue;
+        for(int n=0;n<drillInputs.Count;n++){
+            var i=drillInputs[n];
+            if(i.K!=w.K || i.Seat!=mixedSeat || local<i.Age)continue;
+            long key=((long)w.K<<20)|(long)n;
+            bool inWindow=local<i.Age+Math.Max(2,i.Hold);
+            if(!inWindow && (drillSent.Contains(key) || local>=i.Age+Math.Max(2,i.Hold)+4))continue;
+            drillSent.Add(key);
             input.InputFlags|=i.Flags;
             if(i.Aim.LengthSquared()>.001f)input.AimDirection=i.Aim.Normalized;
             input.AimLength=i.Length;
         }
-        if(input.InputFlags!=InputFlags.None && lastCheck!=mixedTick){lastCheck=mixedTick;CastCheckLog(w.K,local,input.InputFlags);}
-        if(intents!=null && lastIntent!=mixedTick){
-            lastIntent=mixedTick;
-            intents.WriteLine(string.Format(CultureInfo.InvariantCulture,"{0},{1},{2},{3},{4:R},{5:R},{6}",mixedTick,mixedIds[mixedSeat],mixedRound,w.K,local,age,(int)input.InputFlags));
-        }
+        cqActive=false;cqTick=now;cqDrill=w.K;cqLocal=local;
+        foreach(var i in drillInputs)if(i.K==w.K && i.Seat==mixedSeat && local>=i.Age-1 && local<=i.Age+12)cqActive=true;
+        if(input.InputFlags!=InputFlags.None && lastCheck!=now){lastCheck=now;cqInCheck=true;try{CastCheckLog(w.K,local,input.InputFlags);}catch{}finally{cqInCheck=false;}}
+        // Logging must never throw out of SetInput: an exception here aborts the client's whole input/update step for that
+        // frame (client.log "LocalGameClient.UpdateThread - Failed to get or copy view state"), so the press of that frame
+        // never reaches the client's cast intake. The old "{4:R}" on ints threw on every intent line (once per 3 ticks in
+        // every drill window), which dropped presses the cast-check log had already recorded as sent.
+        try{
+            if(intents!=null && lastIntent!=now){
+                lastIntent=now;
+                intents.WriteLine(string.Format(CultureInfo.InvariantCulture,"{0},{1},{2},{3},{4},{5},{6}",now,mixedIds[mixedSeat],mixedRound,w.K,local,age,(int)input.InputFlags));
+            }
+        }catch{}
     }
     static int pixieFunded=-1;
     static int prestigeFunded=-1;
@@ -329,6 +424,7 @@ public static partial class TrainingWireProfile
         if (tick < 290 || tick < mixedTick+3) return;
         mixedTick=tick;
         mixedWorld=world;
+        if(drillPlan!=null)JyReport(tick);
         var owner=(GameObjectId)Call(world,"#8Tb");
         mixedSeat=owner.Generation==1 ? Array.IndexOf(mixedIds,(int)owner.Index) : -1;
         if (mixedSeat < 0 || mixedSeat >= mixedCount) return;

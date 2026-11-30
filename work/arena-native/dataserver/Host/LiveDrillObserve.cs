@@ -63,7 +63,13 @@ namespace DataHost.Host
                     row.Add(vals.ToArray());
                 }
                 w.Ticks.Add(row.ToArray());
-                foreach(var e in t.Spawned)w.Spawns.Add(new object[]{rel,e.Index,e.Schema.Name});
+                // 4th element: the spawn's Target hero index (buffs and statuses carry it), so the scorer can count a hit that
+                // changes no health / shield / position (e.g. a Petrify) like the offline Hit event; -1 when absent.
+                foreach(var e in t.Spawned){
+                    int target=-1;GameValue tv;
+                    try{if(e.TryGet("Target",out tv) && tv.Type==GameValueType.GameObjectId)target=(int)((GameObjectId)tv).Index;}catch{}
+                    w.Spawns.Add(new object[]{rel,e.Index,e.Schema.Name,target});
+                }
                 foreach(var r in t.Removed){string n;typeOf.TryGetValue(r.Index,out n);w.Removes.Add(new object[]{rel,r.Index,r.Final!=null?r.Final.Schema.Name:n});}
             }
             var report=new Dictionary<string,object>{{"run",Path.GetFileName(run)},{"client",client},{"replay",Path.GetFileName(replay)},

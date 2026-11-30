@@ -214,6 +214,10 @@ From live isolated drills through real private clients (`DATAHOST_MODE=sim`, `mi
   idle (Thorn `261124-055058`: 19/19 … 36/36 across every cast, including recasts and chain links). A server cast the client
   did not predict leaves `AbilityCastCount` one ahead for the rest of the match. The live host now aligns the count to the
   client counter on every counter-started cast (`HostSim.AlignCastCount`).
+- **Child keep-alive and casting row (live drills, 2026-11-30).** The native client stops updating a child object (its
+  AbilityStateSystem included, and with it the local cast intake `#JY.#AY`) about 4 s after the object's last server entry.
+  Retail resends every champion child at least every 15 ticks, and the live host now does the same. The hero's
+  `CastingAbilityIndex` is the Abilities-table row of the casting ability (−1 idle), not a slot number.
 - **Combo and recast slot swaps must come from the server.** The owner's AbilityStateSystem `AbilitySlots[slot].SlotId` has
   to follow the chain's next ability (and recast windows). Without these swaps, the client's combo prediction drifts from the
   server's and the client stops predicting casts. The live host derives the swaps from the AbilitySystem (`NextLink`). For

@@ -58,6 +58,12 @@ def value_at(s, rel):
     return best
 
 
+def tick_seconds(d):
+    """Median envelope ms step between consecutive recorded ticks (the live server tick length), in seconds."""
+    steps = sorted(b[1] - a[1] for a, b in zip(d["ticks"], d["ticks"][1:]) if b[0] == a[0] + 1)
+    return steps[len(steps) // 2] / 1000.0 if steps else 1 / 30
+
+
 def ms_at(d, rel):
     for row in d["ticks"]:
         if row[0] >= rel:
@@ -106,6 +112,10 @@ def observe(d, check, seat, offline_meta):
         sh = series(d, hero, "Shield")
         xs, ys = series(d, hero, "X"), series(d, hero, "Y")
         after = start if start is not None else 1
+        # chain drills: offline excludes the prefix cast's hits (DrillRunner "prefix"); live, the prefix projectile can land
+        # after the tested cast started, so count hits only from the tested cast object's spawn on
+        if offline_meta.get("_inputs", 1) > 1 and spawn is not None and spawn - 1 > after:
+            after = spawn - 1
         h0, s0 = value_at(hp, after), value_at(sh, after)
         x0, y0 = value_at(xs, after), value_at(ys, after)
         hit_tick = None
@@ -116,6 +126,12 @@ def observe(d, check, seat, offline_meta):
             if h != h0 or (s or 0) != (s0 or 0) or moved:
                 hit_tick = r
                 break
+        # A status spawned on the target (Target field, LiveDrillObserve) is a hit too: offline Hit events include hits
+        # that change no health, shield or position (Molten Chains' Petrify).
+        entity = (d.get("heroes") or [200, 210, 212, 214])[hero] if hero < 4 else None
+        tagged = [sp[0] for sp, tg in zip(d["spawns"], d.get("targets") or []) if tg == entity and sp[0] > after]
+        if tagged and (hit_tick is None or tagged[0] < hit_tick):
+            hit_tick = tagged[0]
         if check == "hit":
             return ("word", "yes" if hit_tick is not None else "no", start)
         if check == "hit.tick":
@@ -145,7 +161,9 @@ def observe(d, check, seat, offline_meta):
         return ("word", "yes" if any(t == name for r, i, t in d["spawns"]) else "no", start)
     if check.startswith("duration:"):
         name = check.split(":", 1)[1]
-        sp = next(((r, i) for r, i, t in d["spawns"] if t == name), None)
+        # offline (DrillRunner) takes the first spawn at/after the final press, so a precondition buff that the tested cast
+        # replaces (prebuff:Ignite, MaxPerOwnerOnTarget 1) is not the measured one
+        sp = next(((r, i) for r, i, t in d["spawns"] if t == name and (start is None or r >= start)), None)
         if sp is None:
             return ("num", None, start)
         rm = next((r for r, i, t in d["removes"] if i == sp[1] and r >= sp[0]), None)
@@ -160,6 +178,10 @@ def score(live_files, out=None):
     for f in live_files:
         live = json.loads(Path(f).read_text(encoding="utf-8"))
         for d in live["drills"]:
+            # spawns: [rel, index, type] plus, from newer LiveDrillObserve builds, the Target hero index
+            d["targets"] = [sp[3] if len(sp) > 3 else -1 for sp in d["spawns"]]
+            d["spawns"] = [sp[:3] for sp in d["spawns"]]
+            d["heroes"] = live.get("heroes")
             p, o = plan.get(d["id"]), offline.get(d["id"], {})
             if not p:
                 continue
@@ -180,6 +202,10 @@ def score(live_files, out=None):
                     if kind == "tick":
                         status = "pass" if abs(obs - (exp + (shift or 0))) <= tol else "fail"
                     elif kind == "num":
+                        # Offline durations are the buff's nominal Duration (spawn event amount); live durations are measured
+                        # spawn-to-removal on the client's tick clock, so they carry up to one server tick of quantisation.
+                        if check.startswith("duration:"):
+                            tol = tol + tick_seconds(d)
                         status = "pass" if abs(float(obs) - exp) <= tol else "fail"
                     else:
                         status = "pass" if (str(obs) == exp or (check == "cast.rejected" and obs == "rejected")) else "fail"
