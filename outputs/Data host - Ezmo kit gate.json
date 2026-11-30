@@ -1,42 +1,227 @@
 {
   "scope": "Ezmo kit scripts (dataserver/Kits/Ezmo; retail folder Characters\\Stormcaller) replay-seeded against every v409 recording with a Stormcaller (no v410 recording has one; v409 gameplay = v410, only SharedSeason* types differ). Replays decoded with dataserver/data/v409 (NetworkStructure.bin + Gameplay.go.bin); constants from the v410 retail catalog. Effects predicted by the scripts are compared with the recorded server on the same tick. Flights use the Projectile component on the recorded spawn seed; hits use the recorded removal Target; throws and areas land on their recorded removal tick.",
   "summary": {
-    "kitTableChecks": 9493,
-    "kitTablePass": 9219,
-    "kitTableRate": 97.11,
-    "allAttributedChecks": 9493,
-    "allAttributedPass": 9219,
-    "allAttributedRate": 97.11
+    "byVersion": {
+      "v409": {
+        "recordings": [
+          "240124-082340.clientreplay",
+          "240402-050538.clientreplay",
+          "250728-064341.clientreplay"
+        ],
+        "kitTableChecks": 9493,
+        "kitTablePass": 9219,
+        "kitTableRate": 97.11,
+        "allAttributedChecks": 9493,
+        "allAttributedPass": 9219,
+        "allAttributedRate": 97.11,
+        "checks": {
+          "(mixed)|damage": "13/13",
+          "(none predicted)|damage": "0/24",
+          "(none predicted)|energy": "0/303",
+          "(not visible to the recorder)|Displace buff": "39/39",
+          "(not visible to the recorder)|DisplaceRecast buff": "43/43",
+          "(not visible to the recorder)|TomeOfDestruction buff": "3/3",
+          "(target at full health)|SiphonLifeChannel heal": "20/20",
+          "(target killed by the hit)|ArcaneFire buff": "12/12",
+          "(target killed by the hit)|ChaosGrip buff": "6/6",
+          "(target killed by the hit)|GrimoireOfChaosArea buff": "6/6",
+          "(target killed by the hit)|Shackle buff": "1/1",
+          "ArcaneFireDuplicate|buff:ExhaustMimicDebuff": "37/39",
+          "ArcaneFireDuplicate|buff:GradualSlow": "9/10",
+          "ArcaneFireDuplicate|damage": "92/93",
+          "ArcaneFireDuplicate|duration:GradualSlow": "9/9",
+          "ArcaneFireDuplicate|flight:hit": "118/124",
+          "ArcaneFireDuplicate|flight:other(consistent)": "42/44",
+          "ArcaneFireDuplicate|flight:rangeEnd": "110/118",
+          "ArcaneFire|buff:ExhaustDebuff": "329/331",
+          "ArcaneFire|buff:GradualSlow": "133/135",
+          "ArcaneFire|damage": "824/824",
+          "ArcaneFire|duration:GradualSlow": "133/133",
+          "ArcaneFire|energy": "928/928",
+          "ArcaneFire|flight:hit": "1044/1071",
+          "ArcaneFire|flight:other(consistent)": "153/155",
+          "ArcaneFire|flight:rangeEnd": "670/692",
+          "ArcaneFire|spawn:ArcaneFireDuplicate": "283/286",
+          "ArcaneFire|spawnDirection\u003c=3deg:ArcaneFireDuplicate": "173/283",
+          "ArcaneFire|spawnPosition\u003c=0.15:ArcaneFireDuplicate": "280/283",
+          "ChaosGrip|buff:Silence": "43/43",
+          "ChaosGrip|damage": "52/53",
+          "ChaosGrip|duration:Knockback": "54/54",
+          "ChaosGrip|duration:Silence": "43/43",
+          "ChaosGrip|energy": "56/57",
+          "ChaosGrip|flight:hit": "62/65",
+          "ChaosGrip|flight:other(consistent)": "14/14",
+          "ChaosGrip|flight:rangeEnd": "39/39",
+          "ChaosGrip|knockback:Knockback": "54/54",
+          "ChaosGrip|knockback:targetWithin0.35": "42/54",
+          "DisplaceRecast|buff:GradualHaste": "150/150",
+          "DisplaceRecast|buff:WreakHavocBuff": "154/156",
+          "DisplaceRecast|duration:GradualHaste": "150/150",
+          "DisplaceRecast|duration:WreakHavocBuff": "154/154",
+          "Displace|buff:GradualHaste": "171/171",
+          "Displace|buff:WreakHavocBuff": "178/178",
+          "Displace|duration:GradualHaste": "171/171",
+          "Displace|duration:WreakHavocBuff": "178/178",
+          "GrimoireOfChaosArea|buff:GrimoireOfChaosSurgeDebuff": "46/50",
+          "GrimoireOfChaosArea|damage": "8/8",
+          "GrimoireOfChaosArea|duration:Knockback": "10/10",
+          "GrimoireOfChaosArea|knockback:Knockback": "10/15",
+          "GrimoireOfChaosArea|knockback:targetWithin0.35": "10/10",
+          "Shackle|buff:ShackleDebuff": "54/55",
+          "Shackle|buff:Weaken": "9/10",
+          "Shackle|damage": "44/46",
+          "Shackle|duration:ShackleDebuff": "54/54",
+          "Shackle|duration:Weaken": "9/9",
+          "Shackle|energy": "50/51",
+          "SiphonLifeChannel|damage": "8/9",
+          "SiphonLifeChannel|heal": "8/8",
+          "SiphonLifeChannel|heal(other changes this tick)": "1/1",
+          "TomeOfDestruction|buff:TomeOfRestorationBuff": "5/6",
+          "TomeOfDestruction|duration:Knockback": "21/25",
+          "TomeOfDestruction|knockback:Knockback": "25/27",
+          "TomeOfDestruction|knockback:targetWithin0.35": "25/25",
+          "recall:ExhaustDebuff|explained": "329/333",
+          "recall:ExhaustMimicDebuff|explained": "37/37",
+          "recall:GradualHaste|explained": "321/321",
+          "recall:GradualSlow|explained": "142/143",
+          "recall:GrimoireOfChaosSurgeDebuff|explained": "46/50",
+          "recall:Knockback|explained": "89/115",
+          "recall:ShackleDebuff|explained": "54/55",
+          "recall:Silence|explained": "43/43",
+          "recall:TomeOfRestorationBuff|explained": "5/6",
+          "recall:Weaken|explained": "9/9",
+          "recall:WreakHavocBuff|explained": "332/334",
+          "recall:spawn ArcaneFireDuplicate|explained": "283/286"
+        }
+      },
+      "v410": {
+        "recordings": [
+          "261130-053559.clientreplay"
+        ],
+        "kitTableChecks": 955,
+        "kitTablePass": 920,
+        "kitTableRate": 96.34,
+        "allAttributedChecks": 955,
+        "allAttributedPass": 920,
+        "allAttributedRate": 96.34,
+        "checks": {
+          "(mixed)|damage": "1/1",
+          "(none predicted)|energy": "0/17",
+          "(target at full health)|SiphonLifeChannel heal": "2/2",
+          "ArcaneFireDuplicate|damage": "11/11",
+          "ArcaneFireDuplicate|flight:hit": "12/12",
+          "ArcaneFireDuplicate|flight:rangeEnd": "9/9",
+          "ArcaneFire|damage": "106/106",
+          "ArcaneFire|energy": "108/109",
+          "ArcaneFire|flight:hit": "132/135",
+          "ArcaneFire|flight:other(consistent)": "14/14",
+          "ArcaneFire|flight:rangeEnd": "151/154",
+          "ArcaneFire|spawn:ArcaneFireDuplicate": "21/21",
+          "ArcaneFire|spawnDirection\u003c=3deg:ArcaneFireDuplicate": "10/21",
+          "ArcaneFire|spawnPosition\u003c=0.15:ArcaneFireDuplicate": "21/21",
+          "ChaosGrip|buff:Silence": "10/10",
+          "ChaosGrip|damage": "11/11",
+          "ChaosGrip|duration:Knockback": "10/10",
+          "ChaosGrip|duration:Silence": "10/10",
+          "ChaosGrip|energy": "10/10",
+          "ChaosGrip|flight:hit": "12/12",
+          "ChaosGrip|flight:other(consistent)": "7/7",
+          "ChaosGrip|flight:rangeEnd": "2/2",
+          "ChaosGrip|knockback:Knockback": "10/10",
+          "ChaosGrip|knockback:targetWithin0.35": "10/10",
+          "DisplaceRecast|buff:WreakHavocBuff": "20/20",
+          "DisplaceRecast|duration:WreakHavocBuff": "20/20",
+          "Displace|buff:WreakHavocBuff": "21/21",
+          "Displace|duration:WreakHavocBuff": "21/21",
+          "GrimoireOfChaosArea|buff:GrimoireOfChaosSurgeDebuff": "3/3",
+          "GrimoireOfChaosArea|damage": "1/1",
+          "GrimoireOfChaosArea|duration:Knockback": "1/1",
+          "GrimoireOfChaosArea|knockback:Knockback": "1/1",
+          "GrimoireOfChaosArea|knockback:targetWithin0.35": "1/1",
+          "Shackle|buff:ShackleDebuff": "8/8",
+          "Shackle|damage": "8/8",
+          "Shackle|duration:ShackleDebuff": "8/8",
+          "Shackle|energy": "8/8",
+          "SiphonLifeChannel|damage": "5/13",
+          "SiphonLifeChannel|heal": "4/10",
+          "SiphonLifeChannel|heal(other changes this tick)": "1/1",
+          "TomeOfDestruction|duration:Knockback": "2/2",
+          "TomeOfDestruction|knockback:Knockback": "2/2",
+          "TomeOfDestruction|knockback:targetWithin0.35": "2/2",
+          "recall:GrimoireOfChaosSurgeDebuff|explained": "3/3",
+          "recall:Knockback|explained": "13/16",
+          "recall:ShackleDebuff|explained": "8/8",
+          "recall:Silence|explained": "10/10",
+          "recall:WreakHavocBuff|explained": "41/41",
+          "recall:spawn ArcaneFireDuplicate|explained": "21/21"
+        }
+      },
+      "replaysDirs": [
+        "D:\\Battlerite replays\\friend-replays"
+      ],
+      "extraRecordings": [
+        {
+          "recording": "250728-064407.clientreplay",
+          "folder": "D:\\Battlerite replays\\friend-replays",
+          "version": 409,
+          "sameMatchAs": "250728-064341.clientreplay",
+          "decision": "dropped (duplicate perspective of a counted match)"
+        },
+        {
+          "recording": "261130-053605.clientreplay",
+          "folder": "D:\\Battlerite replays\\friend-replays",
+          "version": 410,
+          "sameMatchAs": "261130-053559.clientreplay",
+          "decision": "dropped (duplicate perspective of a counted match)"
+        }
+      ],
+      "combined": {
+        "recordings": 4,
+        "kitTableChecks": 10448,
+        "kitTablePass": 10139,
+        "kitTableRate": 97.04,
+        "allAttributedChecks": 10448,
+        "allAttributedPass": 10139,
+        "allAttributedRate": 97.04
+      }
+    },
+    "kitTableChecks": 10448,
+    "kitTablePass": 10139,
+    "kitTableRate": 97.04,
+    "allAttributedChecks": 10448,
+    "allAttributedPass": 10139,
+    "allAttributedRate": 97.04
   },
   "releases": {
     "?": 54,
-    "ArcaneBarrierAbility": 78,
-    "ArcaneFireAbility": 1029,
-    "ArcaneFireHavocAbility": 1186,
-    "ChaosGripAbility": 128,
-    "DisplaceAbility": 215,
-    "DisplaceRecastAbility": 191,
+    "ArcaneBarrierAbility": 90,
+    "ArcaneFireAbility": 1241,
+    "ArcaneFireHavocAbility": 1274,
+    "ArcaneWardAbility": 1,
+    "ChaosGripAbility": 149,
+    "DisplaceAbility": 236,
+    "DisplaceRecastAbility": 211,
     "GaloppAbility": 19,
-    "GrimoireOfChaosAbility": 24,
-    "ShackleAbility": 96,
-    "SiphonLifeAbility": 10,
-    "TomeOfDestructionAbility": 57
+    "GrimoireOfChaosAbility": 27,
+    "ShackleAbility": 112,
+    "SiphonLifeAbility": 13,
+    "TomeOfDestructionAbility": 60
   },
   "castObjectSpawns": {
-    "ArcaneBarrierBuff": 78,
-    "ArcaneFire (scripted)": 1918,
-    "ChaosGrip (scripted)": 118,
-    "Displace (scripted)": 215,
-    "DisplaceRecast (scripted)": 191,
-    "GrimoireOfChaosThrow": 24,
-    "Shackle (scripted)": 96,
-    "SiphonLifeChannel (scripted)": 10,
-    "TomeOfDestruction (scripted)": 57
+    "ArcaneBarrierBuff": 90,
+    "ArcaneFire (scripted)": 2221,
+    "ChaosGrip (scripted)": 139,
+    "Displace (scripted)": 236,
+    "DisplaceRecast (scripted)": 211,
+    "GrimoireOfChaosThrow": 27,
+    "Shackle (scripted)": 112,
+    "SiphonLifeChannel (scripted)": 13,
+    "TomeOfDestruction (scripted)": 60
   },
   "replays": [
     {
       "recording": "240124-082340.clientreplay",
-      "folder": "Battlerite\\ClientReplays",
+      "folder": "data\\replays-archive",
       "gameplayVersion": 409,
       "matchType": "PRIVATE",
       "stormcaller": [
@@ -461,6 +646,64 @@
           "MammothStompUpgrade"
         ]
       }
+    },
+    {
+      "recording": "261130-053559.clientreplay",
+      "folder": "Battlerite\\ClientReplays",
+      "gameplayVersion": 410,
+      "matchType": "PRIVATE",
+      "stormcaller": [
+        "18:1",
+        "598:1",
+        "169:2"
+      ],
+      "ticks": 13549,
+      "releases": 400,
+      "scriptedObjects": 411,
+      "rites": {
+        "24:1": [
+          "DevastationUpgrade",
+          "CelerityUpgrade",
+          "ReturnUpgrade",
+          "InhibitorUpgrade",
+          "KineticCorruptionUpgrade"
+        ],
+        "18:1": [
+          "DisruptionUpgrade",
+          "KeepAwayUpgrade",
+          "WreakHavocUpgrade",
+          "SpellEaterUpgrade",
+          "ImpRushNewUpgrade"
+        ],
+        "598:1": [
+          "DisruptionUpgrade",
+          "KeepAwayUpgrade",
+          "WreakHavocUpgrade",
+          "SpellEaterUpgrade",
+          "ImpRushNewUpgrade"
+        ],
+        "604:1": [
+          "DevastationUpgrade",
+          "CelerityUpgrade",
+          "ReturnUpgrade",
+          "InhibitorUpgrade",
+          "KineticCorruptionUpgrade"
+        ],
+        "169:2": [
+          "DisruptionUpgrade",
+          "KeepAwayUpgrade",
+          "WreakHavocUpgrade",
+          "SpellEaterUpgrade",
+          "ImpRushNewUpgrade"
+        ],
+        "184:2": [
+          "DevastationUpgrade",
+          "CelerityUpgrade",
+          "ReturnUpgrade",
+          "InhibitorUpgrade",
+          "KineticCorruptionUpgrade"
+        ]
+      }
     }
   ],
   "measuredSwitches": {
@@ -470,6 +713,7 @@
     "GripDamageByCharge": true,
     "GripDestination": 8,
     "KeepAwayScalesTargetRange": true,
+    "KeepAwayPush": 1,
     "ExhaustChains": true,
     "ExhaustOnObjects": true,
     "ExhaustSlowCharactersOnly": true,
@@ -509,21 +753,21 @@
       "decision": "script",
       "mechanism": "flight = Projectile; enemy hit Damage 8 (+FaceMelt 2 on a Shackled target) + EnergyGain 4 (characters only); Exhaust: chain counter per (Ezmo, target) - the 1st hit creates ExhaustDebuff, the 3rd (ExhaustTriggerValue) applies GradualSlow 0.5 s (characters only); spawns the Tome copy",
       "status": "script, gated",
-      "checks": 5597,
-      "pass": 5421,
+      "checks": 6178,
+      "pass": 5984,
       "rate": 96.86,
       "byCheck": {
         "ArcaneFire|buff:ExhaustDebuff": "329/331",
         "ArcaneFire|buff:GradualSlow": "133/135",
-        "ArcaneFire|damage": "824/824",
+        "ArcaneFire|damage": "930/930",
         "ArcaneFire|duration:GradualSlow": "133/133",
-        "ArcaneFire|energy": "928/928",
-        "ArcaneFire|flight:hit": "1044/1071",
-        "ArcaneFire|flight:other(consistent)": "153/155",
-        "ArcaneFire|flight:rangeEnd": "670/692",
-        "ArcaneFire|spawn:ArcaneFireDuplicate": "283/286",
-        "ArcaneFire|spawnDirection\u003c=3deg:ArcaneFireDuplicate": "173/283",
-        "ArcaneFire|spawnPosition\u003c=0.15:ArcaneFireDuplicate": "280/283",
+        "ArcaneFire|energy": "1036/1037",
+        "ArcaneFire|flight:hit": "1176/1206",
+        "ArcaneFire|flight:other(consistent)": "167/169",
+        "ArcaneFire|flight:rangeEnd": "821/846",
+        "ArcaneFire|spawn:ArcaneFireDuplicate": "304/307",
+        "ArcaneFire|spawnDirection\u003c=3deg:ArcaneFireDuplicate": "183/304",
+        "ArcaneFire|spawnPosition\u003c=0.15:ArcaneFireDuplicate": "301/304",
         "recall:ExhaustDebuff|explained": "329/333",
         "recall:GradualSlow|explained": "142/143"
       }
@@ -534,19 +778,19 @@
       "decision": "script",
       "mechanism": "Tome copy: spawned on the ArcaneFire\u0027s tick while TomeOfDestruction is live, at tome Position + SpawnOffset (-0.2 along) aimed at the cursor point (owner + AimDirection x AimLength); Damage 4, no energy; own Exhaust chain (ExhaustMimicDebuff)",
       "status": "script, gated",
-      "checks": 760,
-      "pass": 737,
-      "rate": 96.97,
+      "checks": 813,
+      "pass": 790,
+      "rate": 97.17,
       "byCheck": {
         "ArcaneFireDuplicate|buff:ExhaustMimicDebuff": "37/39",
         "ArcaneFireDuplicate|buff:GradualSlow": "9/10",
-        "ArcaneFireDuplicate|damage": "92/93",
+        "ArcaneFireDuplicate|damage": "103/104",
         "ArcaneFireDuplicate|duration:GradualSlow": "9/9",
-        "ArcaneFireDuplicate|flight:hit": "118/124",
+        "ArcaneFireDuplicate|flight:hit": "130/136",
         "ArcaneFireDuplicate|flight:other(consistent)": "42/44",
-        "ArcaneFireDuplicate|flight:rangeEnd": "110/118",
+        "ArcaneFireDuplicate|flight:rangeEnd": "119/127",
         "recall:ExhaustMimicDebuff|explained": "37/37",
-        "recall:spawn ArcaneFireDuplicate|explained": "283/286"
+        "recall:spawn ArcaneFireDuplicate|explained": "304/307"
       }
     },
     {
@@ -555,22 +799,22 @@
       "decision": "script",
       "mechanism": "charged flight; hit Damage lerp(MinDamage 12, MaxDamage 22, ChargeupFraction) (+Collapse lerp 4-8, +FaceMelt) + EnergyGain 8; Knockback 0.5 s to StartPosition + unit(target - StartPosition) x TargetRange 4; Disruption Silence lerp(0.3, 0.6, charge) (synced Duration truncated to 0.01)",
       "status": "script, partial",
-      "checks": 634,
-      "pass": 591,
-      "rate": 93.22,
+      "checks": 752,
+      "pass": 706,
+      "rate": 93.88,
       "byCheck": {
-        "ChaosGrip|buff:Silence": "43/43",
-        "ChaosGrip|damage": "52/53",
-        "ChaosGrip|duration:Knockback": "54/54",
-        "ChaosGrip|duration:Silence": "43/43",
-        "ChaosGrip|energy": "56/57",
-        "ChaosGrip|flight:hit": "62/65",
-        "ChaosGrip|flight:other(consistent)": "14/14",
-        "ChaosGrip|flight:rangeEnd": "39/39",
-        "ChaosGrip|knockback:Knockback": "54/54",
-        "ChaosGrip|knockback:targetWithin0.35": "42/54",
-        "recall:Knockback|explained": "89/115",
-        "recall:Silence|explained": "43/43"
+        "ChaosGrip|buff:Silence": "53/53",
+        "ChaosGrip|damage": "63/64",
+        "ChaosGrip|duration:Knockback": "64/64",
+        "ChaosGrip|duration:Silence": "53/53",
+        "ChaosGrip|energy": "66/67",
+        "ChaosGrip|flight:hit": "74/77",
+        "ChaosGrip|flight:other(consistent)": "21/21",
+        "ChaosGrip|flight:rangeEnd": "41/41",
+        "ChaosGrip|knockback:Knockback": "64/64",
+        "ChaosGrip|knockback:targetWithin0.35": "52/64",
+        "recall:Knockback|explained": "102/131",
+        "recall:Silence|explained": "53/53"
       }
     },
     {
@@ -579,17 +823,17 @@
       "decision": "script",
       "mechanism": "Throw (TimeUntilHit 0.3) landing on its removal tick (post-move poses): every enemy within Radius 1 (+SpellCollisionRadius) of TargetPosition: Damage 10 + EnergyGain 7 (characters) + ShackleDebuff 2 s; Undermine Weaken 0.4 / 3 s",
       "status": "script, gated",
-      "checks": 289,
-      "pass": 283,
-      "rate": 97.92,
+      "checks": 329,
+      "pass": 323,
+      "rate": 98.18,
       "byCheck": {
-        "Shackle|buff:ShackleDebuff": "54/55",
+        "Shackle|buff:ShackleDebuff": "62/63",
         "Shackle|buff:Weaken": "9/10",
-        "Shackle|damage": "44/46",
-        "Shackle|duration:ShackleDebuff": "54/54",
+        "Shackle|damage": "52/54",
+        "Shackle|duration:ShackleDebuff": "62/62",
         "Shackle|duration:Weaken": "9/9",
-        "Shackle|energy": "50/51",
-        "recall:ShackleDebuff|explained": "54/55",
+        "Shackle|energy": "58/59",
+        "recall:ShackleDebuff|explained": "62/63",
         "recall:Weaken|explained": "9/9"
       }
     },
@@ -599,20 +843,20 @@
       "decision": "script",
       "mechanism": "TravelBuff motion (Movement) + RecastBuff (data); the travel end gives WreakHavocBuff 2.5 s and Whizz GradualHaste 0.5 / 2 s (Displace and DisplaceRecast)",
       "status": "script, gated",
-      "checks": 1963,
-      "pass": 1959,
-      "rate": 99.8,
+      "checks": 2086,
+      "pass": 2082,
+      "rate": 99.81,
       "byCheck": {
         "DisplaceRecast|buff:GradualHaste": "150/150",
-        "DisplaceRecast|buff:WreakHavocBuff": "154/156",
+        "DisplaceRecast|buff:WreakHavocBuff": "174/176",
         "DisplaceRecast|duration:GradualHaste": "150/150",
-        "DisplaceRecast|duration:WreakHavocBuff": "154/154",
+        "DisplaceRecast|duration:WreakHavocBuff": "174/174",
         "Displace|buff:GradualHaste": "171/171",
-        "Displace|buff:WreakHavocBuff": "178/178",
+        "Displace|buff:WreakHavocBuff": "199/199",
         "Displace|duration:GradualHaste": "171/171",
-        "Displace|duration:WreakHavocBuff": "178/178",
+        "Displace|duration:WreakHavocBuff": "199/199",
         "recall:GradualHaste|explained": "321/321",
-        "recall:WreakHavocBuff|explained": "332/334"
+        "recall:WreakHavocBuff|explained": "373/375"
       }
     },
     {
@@ -621,14 +865,14 @@
       "decision": "script",
       "mechanism": "tome buff with a synced Position (3.5 s); spawn: enemies within KnocbackRadius 2 pushed along unit(target - tome) by KnockbackRange 2 - distance, Duration 0.3 x remaining / 2, shared input influence; TomeOfRestoration HoT to each ally the first tick it is within Radius 4",
       "status": "script, partial",
-      "checks": 89,
-      "pass": 81,
-      "rate": 91.01,
+      "checks": 95,
+      "pass": 87,
+      "rate": 91.58,
       "byCheck": {
         "TomeOfDestruction|buff:TomeOfRestorationBuff": "5/6",
-        "TomeOfDestruction|duration:Knockback": "21/25",
-        "TomeOfDestruction|knockback:Knockback": "25/27",
-        "TomeOfDestruction|knockback:targetWithin0.35": "25/25",
+        "TomeOfDestruction|duration:Knockback": "23/27",
+        "TomeOfDestruction|knockback:Knockback": "27/29",
+        "TomeOfDestruction|knockback:targetWithin0.35": "27/27",
         "recall:TomeOfRestorationBuff|explained": "5/6"
       }
     },
@@ -638,16 +882,16 @@
       "decision": "script",
       "mechanism": "GrimoireOfChaosThrow (0.2 s) creates it; from the first tick after its spawn, each enemy within 5 m (measured, no constant) gets SurgeDebuff (pull link) once; removal (2 s): enemies within ExplosionRadius 3 take Damage 50 (+GrimoireOfDeath 10) and a knockback 3.5 / 0.25 s away from the centre (shared input influence)",
       "status": "script, partial",
-      "checks": 143,
-      "pass": 130,
-      "rate": 90.91,
+      "checks": 153,
+      "pass": 140,
+      "rate": 91.5,
       "byCheck": {
-        "GrimoireOfChaosArea|buff:GrimoireOfChaosSurgeDebuff": "46/50",
-        "GrimoireOfChaosArea|damage": "8/8",
-        "GrimoireOfChaosArea|duration:Knockback": "10/10",
-        "GrimoireOfChaosArea|knockback:Knockback": "10/15",
-        "GrimoireOfChaosArea|knockback:targetWithin0.35": "10/10",
-        "recall:GrimoireOfChaosSurgeDebuff|explained": "46/50"
+        "GrimoireOfChaosArea|buff:GrimoireOfChaosSurgeDebuff": "49/53",
+        "GrimoireOfChaosArea|damage": "9/9",
+        "GrimoireOfChaosArea|duration:Knockback": "11/11",
+        "GrimoireOfChaosArea|knockback:Knockback": "11/16",
+        "GrimoireOfChaosArea|knockback:targetWithin0.35": "11/11",
+        "recall:GrimoireOfChaosSurgeDebuff|explained": "49/53"
       }
     },
     {
@@ -656,13 +900,13 @@
       "decision": "script",
       "mechanism": "EX channel Ticks 8 over 1.75 s (KitTicks): nearest enemy within Range 5 inside the Angle 15 cone of Direction takes Damage 4; Ezmo heals Healing 4",
       "status": "script, partial",
-      "checks": 18,
-      "pass": 17,
-      "rate": 94.44,
+      "checks": 42,
+      "pass": 27,
+      "rate": 64.29,
       "byCheck": {
-        "SiphonLifeChannel|damage": "8/9",
-        "SiphonLifeChannel|heal": "8/8",
-        "SiphonLifeChannel|heal(other changes this tick)": "1/1"
+        "SiphonLifeChannel|damage": "13/22",
+        "SiphonLifeChannel|heal": "12/18",
+        "SiphonLifeChannel|heal(other changes this tick)": "2/2"
       }
     }
   ],
@@ -695,7 +939,7 @@
     {
       "rite": "KeepAwayUpgrade",
       "decision": "script",
-      "mechanism": "ChaosGripScript: TargetRange x (1 + BonusFactor 0.2) (measured switch)"
+      "mechanism": "ChaosGripScript: pushes the target along the flight by TargetRange x (1 + BonusFactor 0.2) instead of pulling (v410 corrected: 10/10 TargetPositions)"
     },
     {
       "rite": "WreakHavocUpgrade",
@@ -792,8 +1036,8 @@
   ],
   "checks": {
     "(mixed)|damage": {
-      "n": 13,
-      "pass": 13,
+      "n": 14,
+      "pass": 14,
       "rate": 100
     },
     "(none predicted)|damage": {
@@ -802,7 +1046,7 @@
       "rate": 0
     },
     "(none predicted)|energy": {
-      "n": 303,
+      "n": 320,
       "pass": 0,
       "rate": 0
     },
@@ -822,8 +1066,8 @@
       "rate": 100
     },
     "(target at full health)|SiphonLifeChannel heal": {
-      "n": 20,
-      "pass": 20,
+      "n": 22,
+      "pass": 22,
       "rate": 100
     },
     "(target killed by the hit)|ArcaneFire buff": {
@@ -857,9 +1101,9 @@
       "rate": 90
     },
     "ArcaneFireDuplicate|damage": {
-      "n": 93,
-      "pass": 92,
-      "rate": 98.92
+      "n": 104,
+      "pass": 103,
+      "rate": 99.04
     },
     "ArcaneFireDuplicate|duration:GradualSlow": {
       "n": 9,
@@ -867,9 +1111,9 @@
       "rate": 100
     },
     "ArcaneFireDuplicate|flight:hit": {
-      "n": 124,
-      "pass": 118,
-      "rate": 95.16
+      "n": 136,
+      "pass": 130,
+      "rate": 95.59
     },
     "ArcaneFireDuplicate|flight:other(consistent)": {
       "n": 44,
@@ -877,9 +1121,9 @@
       "rate": 95.45
     },
     "ArcaneFireDuplicate|flight:rangeEnd": {
-      "n": 118,
-      "pass": 110,
-      "rate": 93.22
+      "n": 127,
+      "pass": 119,
+      "rate": 93.7
     },
     "ArcaneFire|buff:ExhaustDebuff": {
       "n": 331,
@@ -892,8 +1136,8 @@
       "rate": 98.52
     },
     "ArcaneFire|damage": {
-      "n": 824,
-      "pass": 824,
+      "n": 930,
+      "pass": 930,
       "rate": 100
     },
     "ArcaneFire|duration:GradualSlow": {
@@ -902,89 +1146,89 @@
       "rate": 100
     },
     "ArcaneFire|energy": {
-      "n": 928,
-      "pass": 928,
-      "rate": 100
+      "n": 1037,
+      "pass": 1036,
+      "rate": 99.9
     },
     "ArcaneFire|flight:hit": {
-      "n": 1071,
-      "pass": 1044,
-      "rate": 97.48
+      "n": 1206,
+      "pass": 1176,
+      "rate": 97.51
     },
     "ArcaneFire|flight:other(consistent)": {
-      "n": 155,
-      "pass": 153,
-      "rate": 98.71
+      "n": 169,
+      "pass": 167,
+      "rate": 98.82
     },
     "ArcaneFire|flight:rangeEnd": {
-      "n": 692,
-      "pass": 670,
-      "rate": 96.82
+      "n": 846,
+      "pass": 821,
+      "rate": 97.04
     },
     "ArcaneFire|spawn:ArcaneFireDuplicate": {
-      "n": 286,
-      "pass": 283,
-      "rate": 98.95
+      "n": 307,
+      "pass": 304,
+      "rate": 99.02
     },
     "ArcaneFire|spawnDirection\u003c=3deg:ArcaneFireDuplicate": {
-      "n": 283,
-      "pass": 173,
-      "rate": 61.13
+      "n": 304,
+      "pass": 183,
+      "rate": 60.2
     },
     "ArcaneFire|spawnPosition\u003c=0.15:ArcaneFireDuplicate": {
-      "n": 283,
-      "pass": 280,
-      "rate": 98.94
+      "n": 304,
+      "pass": 301,
+      "rate": 99.01
     },
     "ChaosGrip|buff:Silence": {
-      "n": 43,
-      "pass": 43,
+      "n": 53,
+      "pass": 53,
       "rate": 100
     },
     "ChaosGrip|damage": {
-      "n": 53,
-      "pass": 52,
-      "rate": 98.11
+      "n": 64,
+      "pass": 63,
+      "rate": 98.44
     },
     "ChaosGrip|duration:Knockback": {
-      "n": 54,
-      "pass": 54,
+      "n": 64,
+      "pass": 64,
       "rate": 100
     },
     "ChaosGrip|duration:Silence": {
-      "n": 43,
-      "pass": 43,
+      "n": 53,
+      "pass": 53,
       "rate": 100
     },
     "ChaosGrip|energy": {
-      "n": 57,
-      "pass": 56,
-      "rate": 98.25
+      "n": 67,
+      "pass": 66,
+      "rate": 98.51
     },
     "ChaosGrip|flight:hit": {
-      "n": 65,
-      "pass": 62,
-      "rate": 95.38
+      "n": 77,
+      "pass": 74,
+      "rate": 96.1
     },
     "ChaosGrip|flight:other(consistent)": {
-      "n": 14,
-      "pass": 14,
+      "n": 21,
+      "pass": 21,
       "rate": 100
     },
     "ChaosGrip|flight:rangeEnd": {
-      "n": 39,
-      "pass": 39,
+      "n": 41,
+      "pass": 41,
       "rate": 100
     },
     "ChaosGrip|knockback:Knockback": {
-      "n": 54,
-      "pass": 54,
+      "n": 64,
+      "pass": 64,
       "rate": 100
     },
     "ChaosGrip|knockback:targetWithin0.35": {
-      "n": 54,
-      "pass": 42,
-      "rate": 77.78
+      "n": 64,
+      "pass": 52,
+      "rate": 81.25
     },
     "DisplaceRecast|buff:GradualHaste": {
       "n": 150,
@@ -992,9 +1236,9 @@
       "rate": 100
     },
     "DisplaceRecast|buff:WreakHavocBuff": {
-      "n": 156,
-      "pass": 154,
-      "rate": 98.72
+      "n": 176,
+      "pass": 174,
+      "rate": 98.86
     },
     "DisplaceRecast|duration:GradualHaste": {
       "n": 150,
@@ -1002,8 +1246,8 @@
       "rate": 100
     },
     "DisplaceRecast|duration:WreakHavocBuff": {
-      "n": 154,
-      "pass": 154,
+      "n": 174,
+      "pass": 174,
       "rate": 100
     },
     "Displace|buff:GradualHaste": {
@@ -1012,8 +1256,8 @@
       "rate": 100
     },
     "Displace|buff:WreakHavocBuff": {
-      "n": 178,
-      "pass": 178,
+      "n": 199,
+      "pass": 199,
       "rate": 100
     },
     "Displace|duration:GradualHaste": {
@@ -1022,39 +1266,39 @@
       "rate": 100
     },
     "Displace|duration:WreakHavocBuff": {
-      "n": 178,
-      "pass": 178,
+      "n": 199,
+      "pass": 199,
       "rate": 100
     },
     "GrimoireOfChaosArea|buff:GrimoireOfChaosSurgeDebuff": {
-      "n": 50,
-      "pass": 46,
-      "rate": 92
+      "n": 53,
+      "pass": 49,
+      "rate": 92.45
     },
     "GrimoireOfChaosArea|damage": {
-      "n": 8,
-      "pass": 8,
+      "n": 9,
+      "pass": 9,
       "rate": 100
     },
     "GrimoireOfChaosArea|duration:Knockback": {
-      "n": 10,
-      "pass": 10,
+      "n": 11,
+      "pass": 11,
       "rate": 100
     },
     "GrimoireOfChaosArea|knockback:Knockback": {
-      "n": 15,
-      "pass": 10,
-      "rate": 66.67
+      "n": 16,
+      "pass": 11,
+      "rate": 68.75
     },
     "GrimoireOfChaosArea|knockback:targetWithin0.35": {
-      "n": 10,
-      "pass": 10,
+      "n": 11,
+      "pass": 11,
       "rate": 100
     },
     "Shackle|buff:ShackleDebuff": {
-      "n": 55,
-      "pass": 54,
-      "rate": 98.18
+      "n": 63,
+      "pass": 62,
+      "rate": 98.41
     },
     "Shackle|buff:Weaken": {
       "n": 10,
@@ -1062,13 +1306,13 @@
       "rate": 90
     },
     "Shackle|damage": {
-      "n": 46,
-      "pass": 44,
-      "rate": 95.65
+      "n": 54,
+      "pass": 52,
+      "rate": 96.3
     },
     "Shackle|duration:ShackleDebuff": {
-      "n": 54,
-      "pass": 54,
+      "n": 62,
+      "pass": 62,
       "rate": 100
     },
     "Shackle|duration:Weaken": {
@@ -1077,23 +1321,23 @@
       "rate": 100
     },
     "Shackle|energy": {
-      "n": 51,
-      "pass": 50,
-      "rate": 98.04
+      "n": 59,
+      "pass": 58,
+      "rate": 98.31
     },
     "SiphonLifeChannel|damage": {
-      "n": 9,
-      "pass": 8,
-      "rate": 88.89
+      "n": 22,
+      "pass": 13,
+      "rate": 59.09
     },
     "SiphonLifeChannel|heal": {
-      "n": 8,
-      "pass": 8,
-      "rate": 100
+      "n": 18,
+      "pass": 12,
+      "rate": 66.67
     },
     "SiphonLifeChannel|heal(other changes this tick)": {
-      "n": 1,
-      "pass": 1,
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
     "TomeOfDestruction|buff:TomeOfRestorationBuff": {
@@ -1102,18 +1346,18 @@
       "rate": 83.33
     },
     "TomeOfDestruction|duration:Knockback": {
-      "n": 25,
-      "pass": 21,
-      "rate": 84
+      "n": 27,
+      "pass": 23,
+      "rate": 85.19
     },
     "TomeOfDestruction|knockback:Knockback": {
-      "n": 27,
-      "pass": 25,
-      "rate": 92.59
+      "n": 29,
+      "pass": 27,
+      "rate": 93.1
     },
     "TomeOfDestruction|knockback:targetWithin0.35": {
-      "n": 25,
-      "pass": 25,
+      "n": 27,
+      "pass": 27,
       "rate": 100
     },
     "recall:ExhaustDebuff|explained": {
@@ -1137,23 +1381,23 @@
       "rate": 99.3
     },
     "recall:GrimoireOfChaosSurgeDebuff|explained": {
-      "n": 50,
-      "pass": 46,
-      "rate": 92
+      "n": 53,
+      "pass": 49,
+      "rate": 92.45
     },
     "recall:Knockback|explained": {
-      "n": 115,
-      "pass": 89,
-      "rate": 77.39
+      "n": 131,
+      "pass": 102,
+      "rate": 77.86
     },
     "recall:ShackleDebuff|explained": {
-      "n": 55,
-      "pass": 54,
-      "rate": 98.18
+      "n": 63,
+      "pass": 62,
+      "rate": 98.41
     },
     "recall:Silence|explained": {
-      "n": 43,
-      "pass": 43,
+      "n": 53,
+      "pass": 53,
       "rate": 100
     },
     "recall:TomeOfRestorationBuff|explained": {
@@ -1167,68 +1411,68 @@
       "rate": 100
     },
     "recall:WreakHavocBuff|explained": {
-      "n": 334,
-      "pass": 332,
-      "rate": 99.4
+      "n": 375,
+      "pass": 373,
+      "rate": 99.47
     },
     "recall:spawn ArcaneFireDuplicate|explained": {
-      "n": 286,
-      "pass": 283,
-      "rate": 98.95
+      "n": 307,
+      "pass": 304,
+      "rate": 99.02
     }
   },
   "distributions": {
     "ArcaneFire -\u003e ArcaneFireDuplicate spawn direction error (deg)": {
-      "n": 283,
-      "median": 2.405,
-      "p90": 8.247,
+      "n": 304,
+      "median": 2.469,
+      "p90": 8.167,
       "max": 51.746
     },
     "ArcaneFire -\u003e ArcaneFireDuplicate spawn position error (m)": {
-      "n": 283,
+      "n": 304,
       "median": 0.01,
-      "p90": 0.033,
+      "p90": 0.031,
       "max": 0.179
     },
     "ChaosGrip knockback TargetPosition error (m)": {
-      "n": 54,
+      "n": 64,
       "median": 0.12,
-      "p90": 0.47,
+      "p90": 0.46,
       "max": 1.176
     },
     "ChaosGrip knockback TargetPosition error without input influence (m)": {
-      "n": 54,
-      "median": 0.126,
-      "p90": 0.46,
+      "n": 64,
+      "median": 0.111,
+      "p90": 0.401,
       "max": 1.255
     },
     "ChaosGrip knockback |TargetPosition - P0post| (m)": {
-      "n": 54,
-      "median": 1.838,
-      "p90": 3.99,
+      "n": 64,
+      "median": 2.067,
+      "p90": 4.793,
       "max": 6.651
     },
     "GrimoireOfChaosArea knockback TargetPosition error (m)": {
-      "n": 10,
-      "median": 0.09,
-      "p90": 0.179,
+      "n": 11,
+      "median": 0.074,
+      "p90": 0.106,
       "max": 0.179
     },
     "GrimoireOfChaosArea knockback TargetPosition error without input influence (m)": {
-      "n": 10,
-      "median": 0.948,
-      "p90": 1.041,
+      "n": 11,
+      "median": 0.897,
+      "p90": 0.982,
       "max": 1.041
     },
     "GrimoireOfChaosArea knockback |TargetPosition - P0post| (m)": {
-      "n": 10,
-      "median": 3.566,
-      "p90": 4.472,
+      "n": 11,
+      "median": 3.502,
+      "p90": 4.359,
       "max": 4.472
     },
     "GrimoireOfChaosSurgeDebuff distance from area centre (pre-move, m) first tick": {
-      "n": 39,
-      "median": 2.484,
+      "n": 42,
+      "median": 2.509,
       "p90": 4.987,
       "max": 5.576
     },
@@ -1239,19 +1483,19 @@
       "max": 5.601
     },
     "TomeOfDestruction knockback TargetPosition error (m)": {
-      "n": 25,
-      "median": 0.051,
+      "n": 27,
+      "median": 0.047,
       "p90": 0.15,
       "max": 0.328
     },
     "TomeOfDestruction knockback TargetPosition error without input influence (m)": {
-      "n": 25,
-      "median": 0.26,
+      "n": 27,
+      "median": 0.249,
       "p90": 0.66,
       "max": 0.748
     },
     "TomeOfDestruction knockback |TargetPosition - P0post| (m)": {
-      "n": 25,
+      "n": 27,
       "median": 0.812,
       "p90": 1.622,
       "max": 1.951
@@ -1468,7 +1712,15 @@
       "240124-082340 t5486 646:2 dDamage 4 predicted 6 [ArcaneFireDuplicate-\u003e653:2(Stormcaller{ArenaInventoryManagerBuff,GradualHaste,ArcaneFireRecharge}):6]"
     ],
     "SiphonLifeChannel|damage": [
-      "240124-082340 t5708 653:2 dDamage 0 predicted 4 [SiphonLifeChannel-\u003e646:2(Stormcaller{ArenaInventoryManagerBuff}):4(siphon)]"
+      "240124-082340 t5708 653:2 dDamage 0 predicted 4 [SiphonLifeChannel-\u003e646:2(Stormcaller{ArenaInventoryManagerBuff}):4(siphon)]",
+      "261130-053559 t3545 18:1 dDamage 8 predicted 4 [SiphonLifeChannel-\u003e145:1(RiteOfBonesObject):4(siphon)]",
+      "261130-053559 t3551 18:1 dDamage 8 predicted 4 [SiphonLifeChannel-\u003e145:1(RiteOfBonesObject):4(siphon)]",
+      "261130-053559 t3558 18:1 dDamage 8 predicted 4 [SiphonLifeChannel-\u003e145:1(RiteOfBonesObject):4(siphon)]",
+      "261130-053559 t3566 18:1 dDamage 8 predicted 4 [SiphonLifeChannel-\u003e145:1(RiteOfBonesObject):4(siphon)]",
+      "261130-053559 t3573 18:1 dDamage 8 predicted 4 [SiphonLifeChannel-\u003e145:1(RiteOfBonesObject):4(siphon)]",
+      "261130-053559 t3580 18:1 dDamage 8 predicted 4 [SiphonLifeChannel-\u003e145:1(RiteOfBonesObject):4(siphon)]",
+      "261130-053559 t3588 18:1 dDamage 8 predicted 4 [SiphonLifeChannel-\u003e145:1(RiteOfBonesObject):4(siphon)]",
+      "261130-053559 t3595 18:1 dDamage 8 predicted 4 [SiphonLifeChannel-\u003e145:1(RiteOfBonesObject):4(siphon)]"
     ],
     "recall:GrimoireOfChaosSurgeDebuff|explained": [
       "240124-082340 t5758 GrimoireOfChaosSurgeDebuff on 646:2(Stormcaller) ability GrimoireOfChaosAbility Duration 0",
@@ -1514,6 +1766,17 @@
     ],
     "recall:ShackleDebuff|explained": [
       "250728-064341 t6160 ShackleDebuff on 485:2(Vanguard) ability ShackleAbility Duration 2"
+    ],
+    "ArcaneFire|energy": [
+      "261130-053559 t3494 18:1 dEnergy 12 predicted 4 [ArcaneFire:4]"
+    ],
+    "SiphonLifeChannel|heal": [
+      "261130-053559 t3545 health rise 6.8 predicted +4 on 18:1",
+      "261130-053559 t3551 health rise 6.8 predicted +4 on 18:1",
+      "261130-053559 t3558 health rise 6.8 predicted +4 on 18:1",
+      "261130-053559 t3566 health rise 6.8 predicted +4 on 18:1",
+      "261130-053559 t3573 health rise 6.8 predicted +4 on 18:1",
+      "261130-053559 t3580 health rise 6 predicted +4 on 18:1"
     ]
   },
   "scripts": [

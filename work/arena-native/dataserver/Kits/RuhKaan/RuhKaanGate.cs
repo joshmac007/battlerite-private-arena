@@ -1,4 +1,8 @@
-// RuhKaanGate.exe [gameRoot] [out.json|-] [--replays a,b] [--variant name=value ...] [--debug] [--names id,id] [--trace rec:from-to]
+// RuhKaanGate.exe [gameRoot] [out.json|-] [--replays a,b] [--replays-dir <dir>[,<dir>]] [--variant name=value ...] [--debug] [--names id,id] [--trace rec:from-to]
+// 2026-11-30: reads every v409 AND v410 recording with the champion (v410 with the retail schema NetworkSchema.Default) plus any
+// --replays-dir folder (e.g. a friend's recordings of the same matches: a recording of a match already counted replaces it only when its
+// client played this champion, otherwise it is dropped; Kits/Tools/GateEvidence.cs). Report summary.byVersion = v409 / v410 / combined.
+// Statements below that say "no v410 recording" predate this; the v410 evidence notes are in the report findings and dataserver/README.md.
 // Replay-seeded gate for the Ruh Kaan kit scripts (Kits/RuhKaan/RuhKaanKit.cs; retail folder Characters\Harbinger, champion type Harbinger
 // 550061327 = ledger Ruh Kaan id) on the v409 recordings with a Harbinger (240403-053732, 250728-062729 installed; 260424-143941,
 // 260428-175134, 260502-144920 in Old 9\ClientReplays). No v410 recording has Ruh Kaan; v409 gameplay is identical to v410 (only
@@ -31,6 +35,7 @@ using System.Web.Script.Serialization;
 using DataHost;
 using DataHost.Components;
 using DataHost.Kits;
+using DataHost.KitGates;
 using DataHost.Kits.RuhKaan;
 using DataHost.Movement;
 using DataHost.Strikes;
@@ -80,7 +85,7 @@ static class RuhKaanGate
     sealed class Tally
     {
         public readonly SortedDictionary<string, int[]> C = new SortedDictionary<string, int[]>(StringComparer.Ordinal);
-        public void Add(string k, bool pass) { int[] c; if (!C.TryGetValue(k, out c)) C[k] = c = new int[2]; c[0]++; if (pass) c[1]++; }
+        public void Add(string k, bool pass) { GateEvidence.Record(k, pass); int[] c; if (!C.TryGetValue(k, out c)) C[k] = c = new int[2]; c[0]++; if (pass) c[1]++; }
         public object Json() { return C.ToDictionary(kv => kv.Key, kv => (object)new Dictionary<string, object> { { "n", kv.Value[0] }, { "pass", kv.Value[1] }, { "rate", Rate(kv.Value[1], kv.Value[0]) } }); }
     }
     static object Rate(int p, int n) { return n == 0 ? (object)null : Math.Round(100.0 * p / n, 2); }
@@ -148,14 +153,14 @@ static class RuhKaanGate
 
     static int Run(string[] args, string root)
     {
-        var replays = V409;
+        var replays = V409; GateEvidence.ParseArgs(args);
         for (int i = 0; i < args.Length - 1; i++) if (args[i] == "--replays") replays = args[i + 1].Split(',');
         for (int i = 0; i < args.Length - 1; i++) if (args[i] == "--variant") SetVariant(args[i + 1]);
         Debug = args.Contains("--debug"); if (Debug) RuhKaanKit.Log = s => Out.WriteLine("LOG " + Rec + " " + s);
         string repo = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\.."));
         for (int i = 0; i < args.Length - 1; i++)
             if (args[i] == "--trace") { var tp = args[i + 1].Split(':', '-'); TraceRec = tp[0] + "-" + tp[1]; TraceFrom = int.Parse(tp[2]); TraceTo = int.Parse(tp[3]); }
-        var pos = args.Where((a, i) => !a.StartsWith("--") && !(i > 0 && (args[i - 1] == "--replays" || args[i - 1] == "--variant" || args[i - 1] == "--trace" || args[i - 1] == "--names"))).ToList();
+        var pos = args.Where((a, i) => !a.StartsWith("--") && !(i > 0 && (args[i - 1] == "--replays" || args[i - 1] == "--replays-dir" || args[i - 1] == "--variant" || args[i - 1] == "--trace" || args[i - 1] == "--names"))).ToList();
         string outPath = pos.Count > 1 && pos[1] != "-" ? pos[1] : Path.Combine(repo, "outputs", "Data host - Ruh Kaan kit gate.json");
 
         // v409 schema (decode) + v410 catalog constants (gameplay identical)
@@ -175,7 +180,7 @@ static class RuhKaanGate
         var D = RuhKaanKit.Data;
         var kitTypes = new HashSet<int>(cat.Types.Where(t => t.Path != null && t.Path.StartsWith(RuhKaanData.Folder, StringComparison.Ordinal)).Select(t => t.Id));
         var replayInfo = new List<object>();
-        var dirs = new[] { RetailPaths.Replays, Path.Combine(root, @"Old\409\ClientReplays") };
+        var dirs = GateEvidence.BaseDirs(root);
         if (args.Contains("--discover"))
         {
             // every v409 recording whose first 2,000 ticks spawn a Harbinger
@@ -197,23 +202,30 @@ static class RuhKaanGate
             return 0;
         }
 
+        var baseFiles = new List<string>();
         foreach (var rn in replays)
         {
             string file = null;
             foreach (var dir in dirs) { if (!Directory.Exists(dir)) continue; file = Directory.GetFiles(dir, "*.clientreplay").FirstOrDefault(x => Path.GetFileName(x).Contains(rn)); if (file != null) break; }
             if (file == null) { Out.WriteLine("missing " + rn); continue; }
+            if (GateEvidence.MetaOf(file).Version == 409) baseFiles.Add(file);
+        }
+        var files = GateEvidence.Find(root, GateEvidence.ChampionId(cat, Champion), ReferenceEquals(replays, V409) ? null : replays, null, baseFiles);
+        foreach (var file in files)
+        {
+            var rn = Path.GetFileNameWithoutExtension(file);
+            GateEvidence.Version = GateEvidence.MetaOf(file).Version; var fschema = GateEvidence.Version == 410 ? NetworkSchema.Default : schema;
             var hdr = ReplayReader.ReadHeader(file); Rec = rn;
-            if (hdr.GameplayVersion != 409) { Out.WriteLine(rn + ": GameplayVersion " + hdr.GameplayVersion + ", skipped"); continue; }
             MapGeometry map = null;
             try { map = new MapGeometry(root, hdr.Map ?? "37bc7bd5353c26b4e93cb844b3c67c12"); map.SetCollision(MapGeometry.SpawnBlock, false); } catch (Exception ex) { Out.WriteLine(rn + ": map " + hdr.Map + " not loaded (" + ex.GetBaseException().Message + ")"); }
             var msByTick = new List<KeyValuePair<int, int>>();
-            foreach (var env in new ReplayReader(file, schema).Envelopes()) msByTick.Add(new KeyValuePair<int, int>(env.Tick, env.Ms));
+            foreach (var env in new ReplayReader(file, fschema).Envelopes()) msByTick.Add(new KeyValuePair<int, int>(env.Tick, env.Ms));
             var frame = new Dictionary<int, int>(); for (int i = 0; i + 1 < msByTick.Count; i++) frame[msByTick[i].Key] = msByTick[i + 1].Value - msByTick[i].Value;
 
             DamageSynced.Clear();
-            foreach (var t in new ReplayWorld(file, schema).Ticks())
+            foreach (var t in new ReplayWorld(file, fschema).Ticks())
                 foreach (var e in t.Updated) if (e.TypeName == Champion && F(e, "Damage", 0) > 0) DamageSynced.Add(Id(e));
-            var w = new ReplayWorld(file, schema);
+            var w = new ReplayWorld(file, fschema);
             var chars = new Dictionary<EntityId, Char>(); var rook = new HashSet<EntityId>();
             var rites = new Dictionary<EntityId, HashSet<int>>(); var buffs = new Dictionary<EntityId, List<KitBuffView>>();
             var buffEnt = new Dictionary<EntityState, KitBuffView>();
@@ -431,6 +443,7 @@ static class RuhKaanGate
             }
             Out.WriteLine(rn + ": Harbinger " + string.Join(",", rook) + " ticks " + ticks + " scripted objects " + objects + " releases " + releases.Values.Sum());
             foreach (var kv in releases) { int k; TotalReleases.TryGetValue(kv.Key, out k); TotalReleases[kv.Key] = k + kv.Value; }
+            if (rook.Count > 0) GateEvidence.Used(file, GateEvidence.Version);
             if (rook.Count > 0)
                 replayInfo.Add(new Dictionary<string, object> { { "recording", Path.GetFileName(file) }, { "folder", Path.GetDirectoryName(file) }, { "harbinger", rook.Select(x => x.ToString()).ToList() }, { "ticks", ticks }, { "scriptedObjects", objects },
                     { "releases", releases }, { "rites", rites.ToDictionary(kv => kv.Key.ToString(), kv => (object)kv.Value.Select(x => Name(cat, x)).ToList()) } });
@@ -909,6 +922,7 @@ static class RuhKaanGate
         {
             var prefixes = row[4].Split(';');
             var keys = T.C.Keys.Where(k => prefixes.Any(p => p.Contains("|") ? k == p : k.StartsWith(p + "|", StringComparison.Ordinal))).ToList();
+            GateEvidence.Row(keys);
             int n = keys.Sum(k => T.C[k][0]), p2 = keys.Sum(k => T.C[k][1]); tn += n; tp += p2;
             var checks = keys.ToDictionary(k => k, k => (object)(T.C[k][1] + "/" + T.C[k][0]));
             string status = n == 0 ? (row[2] == "script" ? "scripted, no v409 checks" : row[2] + ", no v409 checks") : 100.0 * p2 / n >= 95 ? row[2] == "script" ? "scripted, gated" : row[2] + ", gated" : row[2] == "script" ? "scripted, partial" : row[2] + ", partial";
@@ -926,10 +940,11 @@ static class RuhKaanGate
         int allN = T.C.Where(kv => !kv.Key.StartsWith("(")).Sum(kv => kv.Value[0]), allP = T.C.Where(kv => !kv.Key.StartsWith("(")).Sum(kv => kv.Value[1]);
         var report = new Dictionary<string, object> {
             { "scope", "Ruh Kaan kit scripts (dataserver/Kits/RuhKaan; retail folder Characters\\Harbinger, champion type Harbinger 550061327) replay-seeded against the five v409 recordings with a Harbinger (no v410 recording has Ruh Kaan; v409 gameplay = v410). Decoded with the v409 schema (dataserver/data/v409), scored against v410 catalog constants. Effects predicted by the scripts are compared with the recorded server on the same tick. Flights use the Projectile component on the recorded spawn seed; melee hit lists use the recorded TargetsHit; Consume negations use recorded enemy hits on Ruh Kaan; leap landings and channel ticks are found by the scripts from mirrored poses." },
-            { "summary", new Dictionary<string, object> { { "kitTableChecks", tn }, { "kitTablePass", tp }, { "kitTableRate", Rate(tp, tn) }, { "allAttributedChecks", allN }, { "allAttributedPass", allP }, { "allAttributedRate", Rate(allP, allN) } } },
+            { "summary", new Dictionary<string, object> { { "byVersion", GateEvidence.Summary() }, { "kitTableChecks", tn }, { "kitTablePass", tp }, { "kitTableRate", Rate(tp, tn) }, { "allAttributedChecks", allN }, { "allAttributedPass", allP }, { "allAttributedRate", Rate(allP, allN) } } },
             { "releases", TotalReleases }, { "replays", replays }, { "measuredSwitches", measured }, { "switchAlternatives", SwitchAlternatives.Select(r => (object)new Dictionary<string, object> { { "switch", r[0] }, { "winner", r[1] }, { "kitTableRateWithWinner", r[2] }, { "basis", "kit table before the recall rows joined it (2,153 checks); final table with recall rows: 2,282 checks" }, { "alternative", r[3] } }).ToList() }, { "kitTable", table }, { "riteTable", rites }, { "otherObjects", others }, { "checks", T.Json() }, { "distributions", dist },
             { "removalPayloads", Counts }, { "failures", Fails.ToDictionary(kv => kv.Key, kv => (object)kv.Value) }, { "scripts", scripts }, { "findings", Findings }, { "libraryRequests", LibraryRequests },
             { "notScored", "'(not visible to the recorder)' rows are predictions whose owner or target was out of the recording client's sight; '(none predicted)' / '(mixed)' rows are stat rises with no or several predicted causes; '(cooldown, not on the wire)' counts cooldown reductions (cooldowns are not synced); recall:* rows count recorded Ruh Kaan-owned spawns / consumptions explained by a prediction on the same tick." } };
+        Out.WriteLine(GateEvidence.Line());
         Out.WriteLine("kit table " + tp + "/" + tn + " (" + Rate(tp, tn) + "%), all attributed " + allP + "/" + allN + " (" + Rate(allP, allN) + "%)");
         var js = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
         if (outPath != "-") File.WriteAllText(outPath, Pretty(js.Serialize(report)) + "\n", new UTF8Encoding(false));

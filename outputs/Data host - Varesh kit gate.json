@@ -1,12 +1,247 @@
 {
   "scope": "Varesh kit scripts (dataserver/Kits/Varesh; retail folder Characters\\Inhibitor, champion type Inhibitor 369797039) replay-seeded against the three v409 recordings with an Inhibitor (Battlerite\\Old\\409\\ClientReplays; provenance of that folder unknown), decoded with dataserver/data/v409 (v409 gameplay = v410). Effects predicted by the scripts are compared with the recorded server on the same tick. Hand flights use the Projectile component on the recorded spawn seed and the recorded removal Target as the hit; Shatter landings use the Strikes Throw component; Powers Combined contacts are the recorded hit effects; the Wuju Reform negate event is the recorded trigger removal.",
   "summary": {
-    "kitTableChecks": 1109,
-    "kitTablePass": 1095,
-    "kitTableRate": 98.74,
-    "allAttributedChecks": 1110,
-    "allAttributedPass": 1095,
-    "allAttributedRate": 98.65
+    "byVersion": {
+      "v409": {
+        "recordings": [
+          "260428-084534.clientreplay",
+          "260428-085036.clientreplay",
+          "260428-160908.clientreplay"
+        ],
+        "kitTableChecks": 1109,
+        "kitTablePass": 1095,
+        "kitTableRate": 98.74,
+        "allAttributedChecks": 1110,
+        "allAttributedPass": 1095,
+        "allAttributedRate": 98.65,
+        "checks": {
+          "(heal capped by MaxHealth)|Shatter": "3/3",
+          "(host damage rule applied: amplify)|HandOfCorruption": "12/12",
+          "(host damage rule applied: amplify)|HandOfJudgement": "1/1",
+          "(host damage rule applied: amplify)|PowersCombinedFly2": "3/3",
+          "(impact on a contact target not mirrored: warm-up dummy / not on the wire)|KineticEnergyTravel": "13/13",
+          "(none predicted)|damage": "0/7",
+          "(none predicted, no damage: hit objects not on the wire)|energy": "0/169",
+          "(none predicted: Corruption weaken credit, rise \u003c= 3 while an enemy holds his Corruption)|damage": "0/30",
+          "(not visible to the recorder)|HandOfCorruption buff": "7/7",
+          "(not visible to the recorder)|HandOfJudgement buff": "11/11",
+          "(target killed by the hit)|HandOfCorruption buff": "2/2",
+          "(target killed by the hit)|HandOfJudgement buff": "5/5",
+          "HandOfCorruption|buff:HandOfCorruptionBuff": "46/46",
+          "HandOfCorruption|damage": "55/55",
+          "HandOfCorruption|duration:HandOfCorruptionBuff": "46/46",
+          "HandOfCorruption|energy": "48/48",
+          "HandOfCorruption|flight:hit": "54/55",
+          "HandOfCorruption|flight:rangeEnd": "76/76",
+          "HandOfCorruption|flight:wall": "8/9",
+          "HandOfJudgement|buff:HandOfJudgementBuff": "23/23",
+          "HandOfJudgement|damage": "39/39",
+          "HandOfJudgement|duration:HandOfJudgementBuff": "23/23",
+          "HandOfJudgement|energy": "26/27",
+          "HandOfJudgement|flight:hit": "38/39",
+          "HandOfJudgement|flight:rangeEnd": "32/33",
+          "HandOfJudgement|flight:wall": "13/13",
+          "InhibitorsGuard|shield": "16/16",
+          "KineticEnergyTravel|spawn:Shatter": "11/11",
+          "KineticEnergyTravel|spawn:position(\u003c=0.1 m)": "11/11",
+          "PowersCombinedFly1|buff:HandOfCorruptionBuff": "2/2",
+          "PowersCombinedFly1|buff:HandOfJudgementBuff": "2/2",
+          "PowersCombinedFly1|damage": "2/2",
+          "PowersCombinedFly1|duration:HandOfCorruptionBuff": "2/2",
+          "PowersCombinedFly1|duration:HandOfJudgementBuff": "2/2",
+          "PowersCombinedFly2|buff:HandOfCorruptionBuff": "3/3",
+          "PowersCombinedFly2|buff:HandOfJudgementBuff": "3/3",
+          "PowersCombinedFly2|damage": "3/3",
+          "PowersCombinedFly2|duration:HandOfCorruptionBuff": "3/3",
+          "PowersCombinedFly2|duration:HandOfJudgementBuff": "3/3",
+          "Shatter|buff:GradualSlow": "15/16",
+          "Shatter|buff:Silence": "15/16",
+          "Shatter|consume:HandOfCorruptionBuff": "15/16",
+          "Shatter|consume:HandOfJudgementBuff": "15/16",
+          "Shatter|damage": "33/34",
+          "Shatter|duration:GradualSlow": "15/15",
+          "Shatter|duration:Silence": "15/15",
+          "Shatter|energy": "32/33",
+          "Shatter|heal": "12/13",
+          "Shatter|landing:tick": "105/106",
+          "WujuReformFly|buff:GradualSlow": "5/5",
+          "WujuReformFly|buff:Silence": "1/1",
+          "WujuReformFly|consume:HandOfCorruptionBuff": "5/5",
+          "WujuReformFly|consume:HandOfJudgementBuff": "1/1",
+          "WujuReformFly|damage": "1/1",
+          "WujuReformFly|duration:GradualSlow": "5/5",
+          "WujuReformFly|duration:Knockback": "5/5",
+          "WujuReformFly|duration:Silence": "1/1",
+          "WujuReformFly|heal": "5/5",
+          "WujuReformFly|knockback:Knockback": "5/5",
+          "WujuReformFly|knockback:targetPosition(\u003c=0.5 m)": "5/5",
+          "WujuReformTrance|buff:WujuReformFly": "9/9",
+          "WujuReformTrance|energy": "9/9",
+          "recall:GradualSlow|explained": "20/20",
+          "recall:HandOfCorruptionBuff|explained": "51/51",
+          "recall:HandOfJudgementBuff|explained": "28/28",
+          "recall:KineticEnergy impact Shatter|explained": "11/12",
+          "recall:Knockback|explained": "5/5",
+          "recall:Silence|explained": "16/16",
+          "recall:Slow|explained": "0/1",
+          "recall:WujuReformFly|explained": "9/9",
+          "recall:consume HandOfCorruptionBuff|explained": "20/20",
+          "recall:consume HandOfJudgementBuff|explained": "16/16"
+        }
+      },
+      "v410": {
+        "recordings": [
+          "261130-050811.clientreplay",
+          "friend-replays\\261130-053605.clientreplay"
+        ],
+        "kitTableChecks": 882,
+        "kitTablePass": 853,
+        "kitTableRate": 96.71,
+        "allAttributedChecks": 907,
+        "allAttributedPass": 875,
+        "allAttributedRate": 96.47,
+        "checks": {
+          "(heal capped by MaxHealth)|HandOfPunishment": "5/5",
+          "(heal capped by MaxHealth)|Shatter": "2/2",
+          "(host damage rule applied: amplify)|HandOfCorruption": "11/11",
+          "(host damage rule applied: amplify)|HandOfPunishment": "1/1",
+          "(host damage rule applied: amplify)|PowersCombinedFly2": "4/4",
+          "(mixed)|damage": "1/1",
+          "(mixed)|energy": "1/1",
+          "(none predicted)|damage": "0/1",
+          "(none predicted, no damage: hit objects not on the wire)|energy": "0/17",
+          "(none predicted: Corruption weaken credit, rise \u003c= 3 while an enemy holds his Corruption)|damage": "0/11",
+          "(not visible to the recorder)|Crush buff": "6/6",
+          "(not visible to the recorder)|HandOfCorruption buff": "62/62",
+          "(not visible to the recorder)|HandOfJudgement buff": "14/14",
+          "(not visible to the recorder)|HandOfPunishment buff": "10/10",
+          "(not visible to the recorder)|PowersCombinedFly1 buff": "4/4",
+          "(not visible to the recorder)|PowersCombinedFly2 buff": "8/8",
+          "(not visible to the recorder)|Shatter buff": "2/2",
+          "(not visible to the recorder)|Shatter consume": "2/2",
+          "(target killed by the hit)|HandOfCorruption buff": "2/2",
+          "(target killed by the hit)|Shatter buff": "1/1",
+          "Crush|buff:GradualSlow": "1/1",
+          "Crush|consume:HandOfCorruptionBuff": "1/1",
+          "Crush|damage": "1/1",
+          "Crush|damage(dummy health)": "6/6",
+          "Crush|duration:GradualSlow": "1/1",
+          "Crush|duration:Knockback": "1/1",
+          "Crush|heal": "1/1",
+          "Crush|knockback:Knockback": "1/1",
+          "Crush|knockback:targetPosition(\u003c=0.5 m)": "0/1",
+          "Crush|landing:tick": "5/5",
+          "HandOfCorruption|buff:HandOfCorruptionBuff": "31/31",
+          "HandOfCorruption|damage": "43/45",
+          "HandOfCorruption|damage(dummy health)": "49/49",
+          "HandOfCorruption|duration:HandOfCorruptionBuff": "31/31",
+          "HandOfCorruption|energy": "70/70",
+          "HandOfCorruption|flight:hit": "95/95",
+          "HandOfCorruption|flight:other(consistent)": "5/5",
+          "HandOfCorruption|flight:rangeEnd": "62/62",
+          "HandOfCorruption|flight:wall": "10/10",
+          "HandOfJudgement|buff:HandOfJudgementBuff": "7/7",
+          "HandOfJudgement|damage": "9/9",
+          "HandOfJudgement|damage(dummy health)": "12/12",
+          "HandOfJudgement|duration:HandOfJudgementBuff": "7/7",
+          "HandOfJudgement|energy": "14/14",
+          "HandOfJudgement|flight:hit": "20/21",
+          "HandOfJudgement|flight:other(consistent)": "1/1",
+          "HandOfJudgement|flight:rangeEnd": "7/8",
+          "HandOfJudgement|flight:wall": "1/1",
+          "HandOfPunishment|buff:HandOfCorruptionBuff": "1/1",
+          "HandOfPunishment|buff:HandOfJudgementBuff": "1/1",
+          "HandOfPunishment|damage": "1/1",
+          "HandOfPunishment|damage(dummy health)": "5/5",
+          "HandOfPunishment|duration:HandOfCorruptionBuff": "1/1",
+          "HandOfPunishment|duration:HandOfJudgementBuff": "1/1",
+          "HandOfPunishment|flight:hit": "6/6",
+          "HandOfPunishment|flight:rangeEnd": "1/1",
+          "HandOfPunishment|heal": "1/1",
+          "InhibitorsGuard|shield": "11/13",
+          "KineticEnergyTravel|spawn:Shatter": "12/12",
+          "KineticEnergyTravel|spawn:position(\u003c=0.1 m)": "11/12",
+          "PowersCombinedFly1|damage(dummy health)": "2/2",
+          "PowersCombinedFly2|buff:HandOfCorruptionBuff": "1/1",
+          "PowersCombinedFly2|buff:HandOfJudgementBuff": "1/1",
+          "PowersCombinedFly2|damage": "1/1",
+          "PowersCombinedFly2|damage(dummy health)": "4/4",
+          "PowersCombinedFly2|duration:HandOfCorruptionBuff": "1/1",
+          "PowersCombinedFly2|duration:HandOfJudgementBuff": "1/1",
+          "Shatter|buff:GradualSlow": "5/5",
+          "Shatter|buff:Silence": "3/3",
+          "Shatter|consume:HandOfCorruptionBuff": "6/6",
+          "Shatter|consume:HandOfJudgementBuff": "3/3",
+          "Shatter|damage": "17/18",
+          "Shatter|damage(dummy health)": "20/21",
+          "Shatter|duration:GradualSlow": "5/5",
+          "Shatter|duration:Silence": "3/3",
+          "Shatter|energy": "21/21",
+          "Shatter|heal": "5/6",
+          "Shatter|landing:tick": "59/59",
+          "WujuReformBuffRecast|buff:WujuReformFlyRecast": "2/2",
+          "WujuReformBuffRecast|energy": "2/2",
+          "WujuReformFlyRecast|buff:GradualSlow": "2/2",
+          "WujuReformFlyRecast|consume:HandOfCorruptionBuff": "2/2",
+          "WujuReformFlyRecast|duration:GradualSlow": "2/2",
+          "WujuReformFlyRecast|duration:Knockback": "3/3",
+          "WujuReformFlyRecast|heal": "2/2",
+          "WujuReformFlyRecast|knockback:Knockback": "3/3",
+          "WujuReformFlyRecast|knockback:targetPosition(\u003c=0.5 m)": "2/3",
+          "WujuReformFly|buff:GradualSlow": "2/2",
+          "WujuReformFly|buff:Silence": "1/1",
+          "WujuReformFly|consume:HandOfCorruptionBuff": "2/2",
+          "WujuReformFly|consume:HandOfJudgementBuff": "1/1",
+          "WujuReformFly|damage": "1/1",
+          "WujuReformFly|duration:GradualSlow": "2/2",
+          "WujuReformFly|duration:Knockback": "7/7",
+          "WujuReformFly|duration:Silence": "1/1",
+          "WujuReformFly|heal": "2/2",
+          "WujuReformFly|knockback:Knockback": "7/7",
+          "WujuReformFly|knockback:targetPosition(\u003c=0.5 m)": "2/7",
+          "WujuReformTrance|buff:WujuReformFly": "9/9",
+          "WujuReformTrance|energy": "9/9",
+          "recall:ArenaInventoryManagerBuff|explained": "0/1",
+          "recall:GradualSlow|explained": "10/10",
+          "recall:HandOfCorruptionBuff|explained": "33/41",
+          "recall:HandOfJudgementBuff|explained": "9/10",
+          "recall:KineticEnergy impact Shatter|explained": "12/15",
+          "recall:Knockback|explained": "11/11",
+          "recall:Silence|explained": "4/4",
+          "recall:WujuReformFlyRecast|explained": "2/3",
+          "recall:WujuReformFly|explained": "9/10",
+          "recall:consume HandOfCorruptionBuff|explained": "13/13",
+          "recall:consume HandOfJudgementBuff|explained": "4/4"
+        }
+      },
+      "replaysDirs": [
+        "D:\\Battlerite replays\\friend-replays"
+      ],
+      "extraRecordings": [
+        {
+          "recording": "261130-053605.clientreplay",
+          "folder": "D:\\Battlerite replays\\friend-replays",
+          "version": 410,
+          "sameMatchAs": "261130-053559.clientreplay",
+          "decision": "replaces (its client played the champion: owner-only fields)"
+        }
+      ],
+      "combined": {
+        "recordings": 5,
+        "kitTableChecks": 1991,
+        "kitTablePass": 1948,
+        "kitTableRate": 97.84,
+        "allAttributedChecks": 2017,
+        "allAttributedPass": 1970,
+        "allAttributedRate": 97.67
+      }
+    },
+    "kitTableChecks": 1991,
+    "kitTablePass": 1948,
+    "kitTableRate": 97.84,
+    "allAttributedChecks": 2017,
+    "allAttributedPass": 1970,
+    "allAttributedRate": 97.67
   },
   "replays": [
     {
@@ -95,6 +330,64 @@
           "AbsolutePowerUpgrade"
         ]
       }
+    },
+    {
+      "recording": "261130-050811.clientreplay",
+      "folder": "D:\\Steam\\steamapps\\common\\Battlerite\\Battlerite\\ClientReplays",
+      "gameplayVersion": 410,
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "inhibitor": [
+        "393:1"
+      ],
+      "ticks": 8067,
+      "releases": 52,
+      "scriptedObjects": 59,
+      "rites": {
+        "393:1": [
+          "PerpetuityUpgrade",
+          "MuteUpgrade",
+          "ZealNewUpgrade",
+          "ReturnUpgrade",
+          "RuinUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "261130-053605.clientreplay",
+      "folder": "D:\\Battlerite replays\\friend-replays",
+      "gameplayVersion": 410,
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "inhibitor": [
+        "24:1",
+        "604:1",
+        "184:2"
+      ],
+      "ticks": 13636,
+      "releases": 265,
+      "scriptedObjects": 286,
+      "rites": {
+        "24:1": [
+          "DevastationUpgrade",
+          "CelerityUpgrade",
+          "ReturnUpgrade",
+          "InhibitorUpgrade",
+          "KineticCorruptionUpgrade"
+        ],
+        "604:1": [
+          "DevastationUpgrade",
+          "CelerityUpgrade",
+          "ReturnUpgrade",
+          "InhibitorUpgrade",
+          "KineticCorruptionUpgrade"
+        ],
+        "184:2": [
+          "DevastationUpgrade",
+          "CelerityUpgrade",
+          "ReturnUpgrade",
+          "InhibitorUpgrade",
+          "KineticCorruptionUpgrade"
+        ]
+      }
     }
   ],
   "counts": {
@@ -103,22 +396,32 @@
     "KE impact effect target not a character: EffectEventSpell": 2,
     "KE impact effect target not a character: RevolverShotRecharge": 1,
     "KE impact effect target not a character: Shatter": 1,
-    "KE impact effect target team enemy": 12,
+    "KE impact effect target team enemy": 20,
+    "KE impact effect target team enemy dummy": 7,
     "KineticEnergyTravel contact (recorded hit effect) on Alchemist": 4,
     "KineticEnergyTravel contact (recorded hit effect) on Gunner": 7,
+    "KineticEnergyTravel contact (recorded hit effect) on RiteOfBonesObject": 1,
     "KineticEnergyTravel contact (recorded hit effect) on RiteOfMap6Object": 1,
-    "WujuReformTrance end: duration/other": 11,
-    "WujuReformTrance end: triggered": 9,
-    "release HandOfCorruptionAbility": 253,
-    "release HandOfJudgementAbility": 142,
-    "release InhibitorsGuardAbility": 16,
-    "release KineticEnergyAbility": 26,
-    "release PowersCombinedAbility": 10,
-    "release ShatterAbility": 81,
-    "release WujuReformAbility": 20
+    "KineticEnergyTravel contact (recorded hit effect) on Stormcaller": 7,
+    "KineticEnergyTravel contact (recorded hit effect) on dummy": 7,
+    "WujuReformTrance end: duration/other": 21,
+    "WujuReformTrance end: triggered": 20,
+    "hit effect without a live travel: Inhibitor": 3,
+    "release CrushAbility": 5,
+    "release GaloppAbility": 2,
+    "release HandOfCorruptionAbility": 425,
+    "release HandOfJudgementAbility": 173,
+    "release HandOfPunishmentAbility": 7,
+    "release InhibitorsGuardAbility": 29,
+    "release InihibitorShatterAbility": 39,
+    "release KineticEnergyAbility": 42,
+    "release PowersCombinedAbility": 14,
+    "release ShatterAbility": 86,
+    "release WujuReformAbility": 38,
+    "release WujuReformRecastAbility": 5
   },
   "measuredSwitches": {
-    "ShatterEnergyOncePerObject": true,
+    "ShatterEnergyOncePerObject": false,
     "FractureAddsDamage": true,
     "MuteSetsSilenceDuration": true,
     "CorruptionConsumeHeals": true,
@@ -161,18 +464,20 @@
       "decision": "script",
       "mechanism": "M1 flight = Projectile (consumed by the first hit); Damage 14 + EnergyGain 8; Corruption (HandOfCorruptionBuff, Weaken 0.15) DebuffDuration 5 (replaces the previous one)",
       "status": "script, gated",
-      "checks": 386,
-      "pass": 384,
-      "rate": 99.48,
+      "checks": 825,
+      "pass": 813,
+      "rate": 98.55,
       "byCheck": {
-        "HandOfCorruption|buff:HandOfCorruptionBuff": "46/46",
-        "HandOfCorruption|damage": "55/55",
-        "HandOfCorruption|duration:HandOfCorruptionBuff": "46/46",
-        "HandOfCorruption|energy": "48/48",
-        "HandOfCorruption|flight:hit": "54/55",
-        "HandOfCorruption|flight:rangeEnd": "76/76",
-        "HandOfCorruption|flight:wall": "8/9",
-        "recall:HandOfCorruptionBuff|explained": "51/51"
+        "HandOfCorruption|buff:HandOfCorruptionBuff": "77/77",
+        "HandOfCorruption|damage": "98/100",
+        "HandOfCorruption|damage(dummy health)": "49/49",
+        "HandOfCorruption|duration:HandOfCorruptionBuff": "77/77",
+        "HandOfCorruption|energy": "118/118",
+        "HandOfCorruption|flight:hit": "149/150",
+        "HandOfCorruption|flight:other(consistent)": "5/5",
+        "HandOfCorruption|flight:rangeEnd": "138/138",
+        "HandOfCorruption|flight:wall": "18/19",
+        "recall:HandOfCorruptionBuff|explained": "84/92"
       }
     },
     {
@@ -181,31 +486,41 @@
       "decision": "script",
       "mechanism": "M2 flight = Projectile; Damage 22 (+Devastation 3) + EnergyGain 10; Judgement (HandOfJudgementBuff, Amplify 0.15) DebuffDuration 5",
       "status": "script, gated",
-      "checks": 225,
-      "pass": 222,
-      "rate": 98.67,
+      "checks": 315,
+      "pass": 309,
+      "rate": 98.1,
       "byCheck": {
-        "HandOfJudgement|buff:HandOfJudgementBuff": "23/23",
-        "HandOfJudgement|damage": "39/39",
-        "HandOfJudgement|duration:HandOfJudgementBuff": "23/23",
-        "HandOfJudgement|energy": "26/27",
-        "HandOfJudgement|flight:hit": "38/39",
-        "HandOfJudgement|flight:rangeEnd": "32/33",
-        "HandOfJudgement|flight:wall": "13/13",
-        "recall:HandOfJudgementBuff|explained": "28/28"
+        "HandOfJudgement|buff:HandOfJudgementBuff": "30/30",
+        "HandOfJudgement|damage": "48/48",
+        "HandOfJudgement|damage(dummy health)": "12/12",
+        "HandOfJudgement|duration:HandOfJudgementBuff": "30/30",
+        "HandOfJudgement|energy": "40/41",
+        "HandOfJudgement|flight:hit": "58/60",
+        "HandOfJudgement|flight:other(consistent)": "1/1",
+        "HandOfJudgement|flight:rangeEnd": "39/41",
+        "HandOfJudgement|flight:wall": "14/14",
+        "recall:HandOfJudgementBuff|explained": "37/38"
       }
     },
     {
       "object": "HandOfPunishment",
       "family": "Projectile",
       "decision": "script",
-      "mechanism": "EX M2 flight; Damage 16, Judgement + Corruption 5 s, Varesh heals Healing 6 (data-only: no release in the evidence)",
-      "status": "script, no v409 checks",
-      "checks": 0,
-      "pass": 0,
-      "rate": null,
+      "mechanism": "EX M2 flight; Damage 16, Judgement + Corruption 5 s, Varesh heals Healing 6 (v410 confirmed: 7 releases in 261130-050811/053559, 18/18 checks)",
+      "status": "script, gated",
+      "checks": 18,
+      "pass": 18,
+      "rate": 100,
       "byCheck": {
-        
+        "HandOfPunishment|buff:HandOfCorruptionBuff": "1/1",
+        "HandOfPunishment|buff:HandOfJudgementBuff": "1/1",
+        "HandOfPunishment|damage": "1/1",
+        "HandOfPunishment|damage(dummy health)": "5/5",
+        "HandOfPunishment|duration:HandOfCorruptionBuff": "1/1",
+        "HandOfPunishment|duration:HandOfJudgementBuff": "1/1",
+        "HandOfPunishment|flight:hit": "6/6",
+        "HandOfPunishment|flight:rangeEnd": "1/1",
+        "HandOfPunishment|heal": "1/1"
       }
     },
     {
@@ -214,37 +529,47 @@
       "decision": "script",
       "mechanism": "Throw landing (TimeUntilHit 0.7, Radius 1.5); per enemy Damage 12 + Fracture 2 + consume (Judgement: +BonusDamage 6, Silence BuffTypeDuration / Mute 1 s; Corruption: GradualSlow 1 s, Varesh heals 6); EnergyGain 5 once",
       "status": "script, gated",
-      "checks": 352,
-      "pass": 344,
-      "rate": 97.73,
+      "checks": 533,
+      "pass": 522,
+      "rate": 97.94,
       "byCheck": {
-        "Shatter|buff:GradualSlow": "15/16",
-        "Shatter|buff:Silence": "15/16",
-        "Shatter|consume:HandOfCorruptionBuff": "15/16",
-        "Shatter|consume:HandOfJudgementBuff": "15/16",
-        "Shatter|damage": "33/34",
-        "Shatter|duration:GradualSlow": "15/15",
-        "Shatter|duration:Silence": "15/15",
-        "Shatter|energy": "32/33",
-        "Shatter|heal": "12/13",
-        "Shatter|landing:tick": "105/106",
-        "recall:GradualSlow|explained": "20/20",
-        "recall:Silence|explained": "16/16",
-        "recall:consume HandOfCorruptionBuff|explained": "20/20",
-        "recall:consume HandOfJudgementBuff|explained": "16/16"
+        "Shatter|buff:GradualSlow": "20/21",
+        "Shatter|buff:Silence": "18/19",
+        "Shatter|consume:HandOfCorruptionBuff": "21/22",
+        "Shatter|consume:HandOfJudgementBuff": "18/19",
+        "Shatter|damage": "50/52",
+        "Shatter|damage(dummy health)": "20/21",
+        "Shatter|duration:GradualSlow": "20/20",
+        "Shatter|duration:Silence": "18/18",
+        "Shatter|energy": "53/54",
+        "Shatter|heal": "17/19",
+        "Shatter|landing:tick": "164/165",
+        "recall:GradualSlow|explained": "30/30",
+        "recall:Silence|explained": "20/20",
+        "recall:consume HandOfCorruptionBuff|explained": "33/33",
+        "recall:consume HandOfJudgementBuff|explained": "20/20"
       }
     },
     {
       "object": "Crush",
       "family": "Strikes",
       "decision": "script",
-      "mechanism": "EX Shatter: same script, Radius 1.75, TimeUntilHit 0.6, Knockback 5 m / 0.45 s from the landing point (data-only: no release in the evidence)",
-      "status": "script, no v409 checks",
-      "checks": 0,
-      "pass": 0,
-      "rate": null,
+      "mechanism": "EX Shatter: same script, Radius 1.75, TimeUntilHit 0.6, Knockback 5 m / 0.45 s from the landing point (v410 confirmed: 5 releases, 18/19; one knockback TargetPosition 0.9 m off)",
+      "status": "script, partial",
+      "checks": 19,
+      "pass": 18,
+      "rate": 94.74,
       "byCheck": {
-        
+        "Crush|buff:GradualSlow": "1/1",
+        "Crush|consume:HandOfCorruptionBuff": "1/1",
+        "Crush|damage": "1/1",
+        "Crush|damage(dummy health)": "6/6",
+        "Crush|duration:GradualSlow": "1/1",
+        "Crush|duration:Knockback": "1/1",
+        "Crush|heal": "1/1",
+        "Crush|knockback:Knockback": "1/1",
+        "Crush|knockback:targetPosition(\u003c=0.5 m)": "0/1",
+        "Crush|landing:tick": "5/5"
       }
     },
     {
@@ -252,14 +577,14 @@
       "family": "Movement",
       "decision": "script",
       "mechanism": "EX travel (fixed 7 m); spawns ImpactObject Shatter at TargetPosition at age PreWaitTime + Duration - 0.1 s (measured)",
-      "status": "script, gated",
-      "checks": 34,
-      "pass": 33,
-      "rate": 97.06,
+      "status": "script, partial",
+      "checks": 73,
+      "pass": 68,
+      "rate": 93.15,
       "byCheck": {
-        "KineticEnergyTravel|spawn:Shatter": "11/11",
-        "KineticEnergyTravel|spawn:position(\u003c=0.1 m)": "11/11",
-        "recall:KineticEnergy impact Shatter|explained": "11/12"
+        "KineticEnergyTravel|spawn:Shatter": "23/23",
+        "KineticEnergyTravel|spawn:position(\u003c=0.1 m)": "22/23",
+        "recall:KineticEnergy impact Shatter|explained": "23/27"
       }
     },
     {
@@ -268,13 +593,13 @@
       "decision": "script",
       "mechanism": "counter trance 1.2 s (DirectHitCounter); on a negated hit: EnergyGain 5 + TriggerBuff WujuReformFly on Varesh",
       "status": "script, gated",
-      "checks": 27,
-      "pass": 27,
-      "rate": 100,
+      "checks": 55,
+      "pass": 54,
+      "rate": 98.18,
       "byCheck": {
-        "WujuReformTrance|buff:WujuReformFly": "9/9",
-        "WujuReformTrance|energy": "9/9",
-        "recall:WujuReformFly|explained": "9/9"
+        "WujuReformTrance|buff:WujuReformFly": "18/18",
+        "WujuReformTrance|energy": "18/18",
+        "recall:WujuReformFly|explained": "18/19"
       }
     },
     {
@@ -282,23 +607,23 @@
       "family": "Movement",
       "decision": "script",
       "mechanism": "TravelBuff; landing at age PreWaitTime + Duration (0.8 s, post-move): every enemy within Radius 2: Knockback 3.5 m / 0.3 s away from the landing pose + Shatter consume (bonus damage 6 on Judgement only, no base damage)",
-      "status": "script, gated",
-      "checks": 44,
-      "pass": 44,
-      "rate": 100,
+      "status": "script, partial",
+      "checks": 88,
+      "pass": 83,
+      "rate": 94.32,
       "byCheck": {
-        "WujuReformFly|buff:GradualSlow": "5/5",
-        "WujuReformFly|buff:Silence": "1/1",
-        "WujuReformFly|consume:HandOfCorruptionBuff": "5/5",
-        "WujuReformFly|consume:HandOfJudgementBuff": "1/1",
-        "WujuReformFly|damage": "1/1",
-        "WujuReformFly|duration:GradualSlow": "5/5",
-        "WujuReformFly|duration:Knockback": "5/5",
-        "WujuReformFly|duration:Silence": "1/1",
-        "WujuReformFly|heal": "5/5",
-        "WujuReformFly|knockback:Knockback": "5/5",
-        "WujuReformFly|knockback:targetPosition(\u003c=0.5 m)": "5/5",
-        "recall:Knockback|explained": "5/5"
+        "WujuReformFly|buff:GradualSlow": "7/7",
+        "WujuReformFly|buff:Silence": "2/2",
+        "WujuReformFly|consume:HandOfCorruptionBuff": "7/7",
+        "WujuReformFly|consume:HandOfJudgementBuff": "2/2",
+        "WujuReformFly|damage": "2/2",
+        "WujuReformFly|duration:GradualSlow": "7/7",
+        "WujuReformFly|duration:Knockback": "12/12",
+        "WujuReformFly|duration:Silence": "2/2",
+        "WujuReformFly|heal": "7/7",
+        "WujuReformFly|knockback:Knockback": "12/12",
+        "WujuReformFly|knockback:targetPosition(\u003c=0.5 m)": "7/12",
+        "recall:Knockback|explained": "16/16"
       }
     },
     {
@@ -307,13 +632,14 @@
       "decision": "script",
       "mechanism": "ultimate TravelBuff 6.5 m; host travel contacts: Damage 24 once per fly + Judgement + Corruption 5 s",
       "status": "script, gated",
-      "checks": 10,
-      "pass": 10,
+      "checks": 12,
+      "pass": 12,
       "rate": 100,
       "byCheck": {
         "PowersCombinedFly1|buff:HandOfCorruptionBuff": "2/2",
         "PowersCombinedFly1|buff:HandOfJudgementBuff": "2/2",
         "PowersCombinedFly1|damage": "2/2",
+        "PowersCombinedFly1|damage(dummy health)": "2/2",
         "PowersCombinedFly1|duration:HandOfCorruptionBuff": "2/2",
         "PowersCombinedFly1|duration:HandOfJudgementBuff": "2/2"
       }
@@ -324,15 +650,16 @@
       "decision": "script",
       "mechanism": "recast flies (cast pipeline; MaxRecasts 2, Absolute Power 3): same script",
       "status": "script, gated",
-      "checks": 15,
-      "pass": 15,
+      "checks": 24,
+      "pass": 24,
       "rate": 100,
       "byCheck": {
-        "PowersCombinedFly2|buff:HandOfCorruptionBuff": "3/3",
-        "PowersCombinedFly2|buff:HandOfJudgementBuff": "3/3",
-        "PowersCombinedFly2|damage": "3/3",
-        "PowersCombinedFly2|duration:HandOfCorruptionBuff": "3/3",
-        "PowersCombinedFly2|duration:HandOfJudgementBuff": "3/3"
+        "PowersCombinedFly2|buff:HandOfCorruptionBuff": "4/4",
+        "PowersCombinedFly2|buff:HandOfJudgementBuff": "4/4",
+        "PowersCombinedFly2|damage": "4/4",
+        "PowersCombinedFly2|damage(dummy health)": "4/4",
+        "PowersCombinedFly2|duration:HandOfCorruptionBuff": "4/4",
+        "PowersCombinedFly2|duration:HandOfJudgementBuff": "4/4"
       }
     },
     {
@@ -340,12 +667,12 @@
       "family": "Effects",
       "decision": "script",
       "mechanism": "shield buff from the SingleTarget cast (ally or self): ShieldAmount 28 + Wonder WonderHealth 10, Duration 2.5",
-      "status": "script, gated",
-      "checks": 16,
-      "pass": 16,
-      "rate": 100,
+      "status": "script, partial",
+      "checks": 29,
+      "pass": 27,
+      "rate": 93.1,
       "byCheck": {
-        "InhibitorsGuard|shield": "16/16"
+        "InhibitorsGuard|shield": "27/29"
       }
     },
     {
@@ -354,11 +681,11 @@
       "decision": "generic",
       "mechanism": "Weaken 0.15 (Effects mods); consumed by Shatter / Wuju landing; Varesh\u0027s Damage stat counts the prevented damage (+0.4 rises)",
       "status": "generic, host rule / informational",
-      "checks": 30,
+      "checks": 41,
       "pass": 0,
       "rate": 0,
       "byCheck": {
-        "(none predicted: Corruption weaken credit, rise \u003c= 3 while an enemy holds his Corruption)|damage": "0/30"
+        "(none predicted: Corruption weaken credit, rise \u003c= 3 while an enemy holds his Corruption)|damage": "0/41"
       }
     },
     {
@@ -367,13 +694,14 @@
       "decision": "generic",
       "mechanism": "Amplify 0.15 (host damage rule; amplified damage counts in the attacker\u0027s Damage stat: 27.6 = 24 x 1.15); consumed by Shatter / Wuju landing",
       "status": "generic, host rule / informational",
-      "checks": 16,
-      "pass": 16,
+      "checks": 32,
+      "pass": 32,
       "rate": 100,
       "byCheck": {
-        "(host damage rule applied: amplify)|HandOfCorruption": "12/12",
+        "(host damage rule applied: amplify)|HandOfCorruption": "23/23",
         "(host damage rule applied: amplify)|HandOfJudgement": "1/1",
-        "(host damage rule applied: amplify)|PowersCombinedFly2": "3/3"
+        "(host damage rule applied: amplify)|HandOfPunishment": "1/1",
+        "(host damage rule applied: amplify)|PowersCombinedFly2": "7/7"
       }
     }
   ],
@@ -412,13 +740,13 @@
       "rite": "DevastationUpgrade",
       "decision": "script",
       "mechanism": "Hand of Judgement / Punishment +BonusDamage 3 (CooldownReduction 1 not modelled)",
-      "evidence": "no evidence"
+      "evidence": "equipped v410 (261130-053559 both clients): Judgement damage checks pass"
     },
     {
       "rite": "PerpetuityUpgrade",
       "decision": "script",
       "mechanism": "consume GradualSlow +SnareBonusDuration 0.25 (data-only reading)",
-      "evidence": "no evidence"
+      "evidence": "equipped v410 training (no Shatter consume while equipped: unexercised)"
     },
     {
       "rite": "FervorUpgrade",
@@ -430,31 +758,31 @@
       "rite": "ZealNewUpgrade",
       "decision": "exception",
       "mechanism": "Inhibitor\u0027s Guard: consume on ZealRadius 2.4 / heal 16 (trigger unknown; not modelled)",
-      "evidence": "no evidence"
+      "evidence": "equipped v410 training (3 Guards; no consume seen)"
     },
     {
       "rite": "CelerityUpgrade",
       "decision": "exception",
       "mechanism": "Inhibitor\u0027s Guard haste / damage factor (not modelled)",
-      "evidence": "no evidence"
+      "evidence": "equipped v410 (053559); candidate cause of Hand of Corruption damage +1.2 / +2.1 above prediction (2 ticks)"
     },
     {
       "rite": "ReturnUpgrade",
       "decision": "exception",
       "mechanism": "Wuju Reform recast ability for 3 s (cast pipeline swap; WujuReformRecastAbility objects share the scripts)",
-      "evidence": "no evidence"
+      "evidence": "v410 confirmed: 5 WujuReformRecastAbility releases"
     },
     {
       "rite": "LawBenderUpgrade",
       "decision": "exception",
       "mechanism": "Shatter: Inhibitor\u0027s Guard cooldown -4 s (not on the wire)",
-      "evidence": "no evidence"
+      "evidence": "equipped v410 training only briefly (4 Shatters)"
     },
     {
       "rite": "KineticCorruptionUpgrade",
       "decision": "exception",
       "mechanism": "Kinetic Energy: Corruption debuff + cooldown (trigger unknown; not modelled)",
-      "evidence": "no evidence"
+      "evidence": "equipped v410 (053559): 4 Hand of Corruption buffs from KineticEnergyAbility unexplained (recall) = this rite"
     },
     {
       "rite": "SynergyUpgrade",
@@ -466,7 +794,7 @@
       "rite": "InhibitorUpgrade",
       "decision": "generic",
       "mechanism": "ability swap Shatter -\u003e InihibitorShatterAbility (move while casting; cast pipeline)",
-      "evidence": "no evidence"
+      "evidence": "v410 confirmed: 39 InihibitorShatterAbility releases"
     }
   ],
   "otherObjects": [
@@ -540,14 +868,19 @@
     }
   ],
   "checks": {
+    "(heal capped by MaxHealth)|HandOfPunishment": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
     "(heal capped by MaxHealth)|Shatter": {
-      "n": 3,
-      "pass": 3,
+      "n": 5,
+      "pass": 5,
       "rate": 100
     },
     "(host damage rule applied: amplify)|HandOfCorruption": {
-      "n": 12,
-      "pass": 12,
+      "n": 23,
+      "pass": 23,
       "rate": 100
     },
     "(host damage rule applied: amplify)|HandOfJudgement": {
@@ -555,9 +888,14 @@
       "pass": 1,
       "rate": 100
     },
+    "(host damage rule applied: amplify)|HandOfPunishment": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
     "(host damage rule applied: amplify)|PowersCombinedFly2": {
-      "n": 3,
-      "pass": 3,
+      "n": 7,
+      "pass": 7,
       "rate": 100
     },
     "(impact on a contact target not mirrored: warm-up dummy / not on the wire)|KineticEnergyTravel": {
@@ -565,34 +903,74 @@
       "pass": 13,
       "rate": 100
     },
+    "(mixed)|damage": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(mixed)|energy": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
     "(none predicted)|damage": {
-      "n": 7,
+      "n": 8,
       "pass": 0,
       "rate": 0
     },
     "(none predicted, no damage: hit objects not on the wire)|energy": {
-      "n": 169,
+      "n": 186,
       "pass": 0,
       "rate": 0
     },
     "(none predicted: Corruption weaken credit, rise \u003c= 3 while an enemy holds his Corruption)|damage": {
-      "n": 30,
+      "n": 41,
       "pass": 0,
       "rate": 0
     },
+    "(not visible to the recorder)|Crush buff": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
     "(not visible to the recorder)|HandOfCorruption buff": {
-      "n": 7,
-      "pass": 7,
+      "n": 69,
+      "pass": 69,
       "rate": 100
     },
     "(not visible to the recorder)|HandOfJudgement buff": {
-      "n": 11,
-      "pass": 11,
+      "n": 25,
+      "pass": 25,
+      "rate": 100
+    },
+    "(not visible to the recorder)|HandOfPunishment buff": {
+      "n": 10,
+      "pass": 10,
+      "rate": 100
+    },
+    "(not visible to the recorder)|PowersCombinedFly1 buff": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "(not visible to the recorder)|PowersCombinedFly2 buff": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "(not visible to the recorder)|Shatter buff": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "(not visible to the recorder)|Shatter consume": {
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
     "(target killed by the hit)|HandOfCorruption buff": {
-      "n": 2,
-      "pass": 2,
+      "n": 4,
+      "pass": 4,
       "rate": 100
     },
     "(target killed by the hit)|HandOfJudgement buff": {
@@ -600,90 +978,210 @@
       "pass": 5,
       "rate": 100
     },
+    "(target killed by the hit)|Shatter buff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "Crush|buff:GradualSlow": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "Crush|consume:HandOfCorruptionBuff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "Crush|damage": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "Crush|damage(dummy health)": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "Crush|duration:GradualSlow": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "Crush|duration:Knockback": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "Crush|heal": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "Crush|knockback:Knockback": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "Crush|knockback:targetPosition(\u003c=0.5 m)": {
+      "n": 1,
+      "pass": 0,
+      "rate": 0
+    },
+    "Crush|landing:tick": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
     "HandOfCorruption|buff:HandOfCorruptionBuff": {
-      "n": 46,
-      "pass": 46,
+      "n": 77,
+      "pass": 77,
       "rate": 100
     },
     "HandOfCorruption|damage": {
-      "n": 55,
-      "pass": 55,
+      "n": 100,
+      "pass": 98,
+      "rate": 98
+    },
+    "HandOfCorruption|damage(dummy health)": {
+      "n": 49,
+      "pass": 49,
       "rate": 100
     },
     "HandOfCorruption|duration:HandOfCorruptionBuff": {
-      "n": 46,
-      "pass": 46,
+      "n": 77,
+      "pass": 77,
       "rate": 100
     },
     "HandOfCorruption|energy": {
+      "n": 118,
+      "pass": 118,
+      "rate": 100
+    },
+    "HandOfCorruption|flight:hit": {
+      "n": 150,
+      "pass": 149,
+      "rate": 99.33
+    },
+    "HandOfCorruption|flight:other(consistent)": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "HandOfCorruption|flight:rangeEnd": {
+      "n": 138,
+      "pass": 138,
+      "rate": 100
+    },
+    "HandOfCorruption|flight:wall": {
+      "n": 19,
+      "pass": 18,
+      "rate": 94.74
+    },
+    "HandOfJudgement|buff:HandOfJudgementBuff": {
+      "n": 30,
+      "pass": 30,
+      "rate": 100
+    },
+    "HandOfJudgement|damage": {
       "n": 48,
       "pass": 48,
       "rate": 100
     },
-    "HandOfCorruption|flight:hit": {
-      "n": 55,
-      "pass": 54,
-      "rate": 98.18
-    },
-    "HandOfCorruption|flight:rangeEnd": {
-      "n": 76,
-      "pass": 76,
-      "rate": 100
-    },
-    "HandOfCorruption|flight:wall": {
-      "n": 9,
-      "pass": 8,
-      "rate": 88.89
-    },
-    "HandOfJudgement|buff:HandOfJudgementBuff": {
-      "n": 23,
-      "pass": 23,
-      "rate": 100
-    },
-    "HandOfJudgement|damage": {
-      "n": 39,
-      "pass": 39,
+    "HandOfJudgement|damage(dummy health)": {
+      "n": 12,
+      "pass": 12,
       "rate": 100
     },
     "HandOfJudgement|duration:HandOfJudgementBuff": {
+      "n": 30,
+      "pass": 30,
+      "rate": 100
+    },
+    "HandOfJudgement|energy": {
+      "n": 41,
+      "pass": 40,
+      "rate": 97.56
+    },
+    "HandOfJudgement|flight:hit": {
+      "n": 60,
+      "pass": 58,
+      "rate": 96.67
+    },
+    "HandOfJudgement|flight:other(consistent)": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "HandOfJudgement|flight:rangeEnd": {
+      "n": 41,
+      "pass": 39,
+      "rate": 95.12
+    },
+    "HandOfJudgement|flight:wall": {
+      "n": 14,
+      "pass": 14,
+      "rate": 100
+    },
+    "HandOfPunishment|buff:HandOfCorruptionBuff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "HandOfPunishment|buff:HandOfJudgementBuff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "HandOfPunishment|damage": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "HandOfPunishment|damage(dummy health)": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "HandOfPunishment|duration:HandOfCorruptionBuff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "HandOfPunishment|duration:HandOfJudgementBuff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "HandOfPunishment|flight:hit": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "HandOfPunishment|flight:rangeEnd": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "HandOfPunishment|heal": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "InhibitorsGuard|shield": {
+      "n": 29,
+      "pass": 27,
+      "rate": 93.1
+    },
+    "KineticEnergyTravel|spawn:Shatter": {
       "n": 23,
       "pass": 23,
       "rate": 100
     },
-    "HandOfJudgement|energy": {
-      "n": 27,
-      "pass": 26,
-      "rate": 96.3
-    },
-    "HandOfJudgement|flight:hit": {
-      "n": 39,
-      "pass": 38,
-      "rate": 97.44
-    },
-    "HandOfJudgement|flight:rangeEnd": {
-      "n": 33,
-      "pass": 32,
-      "rate": 96.97
-    },
-    "HandOfJudgement|flight:wall": {
-      "n": 13,
-      "pass": 13,
-      "rate": 100
-    },
-    "InhibitorsGuard|shield": {
-      "n": 16,
-      "pass": 16,
-      "rate": 100
-    },
-    "KineticEnergyTravel|spawn:Shatter": {
-      "n": 11,
-      "pass": 11,
-      "rate": 100
-    },
     "KineticEnergyTravel|spawn:position(\u003c=0.1 m)": {
-      "n": 11,
-      "pass": 11,
-      "rate": 100
+      "n": 23,
+      "pass": 22,
+      "rate": 95.65
     },
     "PowersCombinedFly1|buff:HandOfCorruptionBuff": {
       "n": 2,
@@ -700,6 +1198,11 @@
       "pass": 2,
       "rate": 100
     },
+    "PowersCombinedFly1|damage(dummy health)": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
     "PowersCombinedFly1|duration:HandOfCorruptionBuff": {
       "n": 2,
       "pass": 2,
@@ -711,173 +1214,233 @@
       "rate": 100
     },
     "PowersCombinedFly2|buff:HandOfCorruptionBuff": {
-      "n": 3,
-      "pass": 3,
+      "n": 4,
+      "pass": 4,
       "rate": 100
     },
     "PowersCombinedFly2|buff:HandOfJudgementBuff": {
-      "n": 3,
-      "pass": 3,
+      "n": 4,
+      "pass": 4,
       "rate": 100
     },
     "PowersCombinedFly2|damage": {
-      "n": 3,
-      "pass": 3,
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "PowersCombinedFly2|damage(dummy health)": {
+      "n": 4,
+      "pass": 4,
       "rate": 100
     },
     "PowersCombinedFly2|duration:HandOfCorruptionBuff": {
-      "n": 3,
-      "pass": 3,
+      "n": 4,
+      "pass": 4,
       "rate": 100
     },
     "PowersCombinedFly2|duration:HandOfJudgementBuff": {
-      "n": 3,
-      "pass": 3,
+      "n": 4,
+      "pass": 4,
       "rate": 100
     },
     "Shatter|buff:GradualSlow": {
-      "n": 16,
-      "pass": 15,
-      "rate": 93.75
+      "n": 21,
+      "pass": 20,
+      "rate": 95.24
     },
     "Shatter|buff:Silence": {
-      "n": 16,
-      "pass": 15,
-      "rate": 93.75
+      "n": 19,
+      "pass": 18,
+      "rate": 94.74
     },
     "Shatter|consume:HandOfCorruptionBuff": {
-      "n": 16,
-      "pass": 15,
-      "rate": 93.75
+      "n": 22,
+      "pass": 21,
+      "rate": 95.45
     },
     "Shatter|consume:HandOfJudgementBuff": {
-      "n": 16,
-      "pass": 15,
-      "rate": 93.75
+      "n": 19,
+      "pass": 18,
+      "rate": 94.74
     },
     "Shatter|damage": {
-      "n": 34,
-      "pass": 33,
-      "rate": 97.06
+      "n": 52,
+      "pass": 50,
+      "rate": 96.15
+    },
+    "Shatter|damage(dummy health)": {
+      "n": 21,
+      "pass": 20,
+      "rate": 95.24
     },
     "Shatter|duration:GradualSlow": {
-      "n": 15,
-      "pass": 15,
-      "rate": 100
-    },
-    "Shatter|duration:Silence": {
-      "n": 15,
-      "pass": 15,
-      "rate": 100
-    },
-    "Shatter|energy": {
-      "n": 33,
-      "pass": 32,
-      "rate": 96.97
-    },
-    "Shatter|heal": {
-      "n": 13,
-      "pass": 12,
-      "rate": 92.31
-    },
-    "Shatter|landing:tick": {
-      "n": 106,
-      "pass": 105,
-      "rate": 99.06
-    },
-    "WujuReformFly|buff:GradualSlow": {
-      "n": 5,
-      "pass": 5,
-      "rate": 100
-    },
-    "WujuReformFly|buff:Silence": {
-      "n": 1,
-      "pass": 1,
-      "rate": 100
-    },
-    "WujuReformFly|consume:HandOfCorruptionBuff": {
-      "n": 5,
-      "pass": 5,
-      "rate": 100
-    },
-    "WujuReformFly|consume:HandOfJudgementBuff": {
-      "n": 1,
-      "pass": 1,
-      "rate": 100
-    },
-    "WujuReformFly|damage": {
-      "n": 1,
-      "pass": 1,
-      "rate": 100
-    },
-    "WujuReformFly|duration:GradualSlow": {
-      "n": 5,
-      "pass": 5,
-      "rate": 100
-    },
-    "WujuReformFly|duration:Knockback": {
-      "n": 5,
-      "pass": 5,
-      "rate": 100
-    },
-    "WujuReformFly|duration:Silence": {
-      "n": 1,
-      "pass": 1,
-      "rate": 100
-    },
-    "WujuReformFly|heal": {
-      "n": 5,
-      "pass": 5,
-      "rate": 100
-    },
-    "WujuReformFly|knockback:Knockback": {
-      "n": 5,
-      "pass": 5,
-      "rate": 100
-    },
-    "WujuReformFly|knockback:targetPosition(\u003c=0.5 m)": {
-      "n": 5,
-      "pass": 5,
-      "rate": 100
-    },
-    "WujuReformTrance|buff:WujuReformFly": {
-      "n": 9,
-      "pass": 9,
-      "rate": 100
-    },
-    "WujuReformTrance|energy": {
-      "n": 9,
-      "pass": 9,
-      "rate": 100
-    },
-    "recall:GradualSlow|explained": {
       "n": 20,
       "pass": 20,
       "rate": 100
     },
-    "recall:HandOfCorruptionBuff|explained": {
-      "n": 51,
-      "pass": 51,
+    "Shatter|duration:Silence": {
+      "n": 18,
+      "pass": 18,
       "rate": 100
+    },
+    "Shatter|energy": {
+      "n": 54,
+      "pass": 53,
+      "rate": 98.15
+    },
+    "Shatter|heal": {
+      "n": 19,
+      "pass": 17,
+      "rate": 89.47
+    },
+    "Shatter|landing:tick": {
+      "n": 165,
+      "pass": 164,
+      "rate": 99.39
+    },
+    "WujuReformBuffRecast|buff:WujuReformFlyRecast": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "WujuReformBuffRecast|energy": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "WujuReformFlyRecast|buff:GradualSlow": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "WujuReformFlyRecast|consume:HandOfCorruptionBuff": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "WujuReformFlyRecast|duration:GradualSlow": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "WujuReformFlyRecast|duration:Knockback": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "WujuReformFlyRecast|heal": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "WujuReformFlyRecast|knockback:Knockback": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "WujuReformFlyRecast|knockback:targetPosition(\u003c=0.5 m)": {
+      "n": 3,
+      "pass": 2,
+      "rate": 66.67
+    },
+    "WujuReformFly|buff:GradualSlow": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "WujuReformFly|buff:Silence": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "WujuReformFly|consume:HandOfCorruptionBuff": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "WujuReformFly|consume:HandOfJudgementBuff": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "WujuReformFly|damage": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "WujuReformFly|duration:GradualSlow": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "WujuReformFly|duration:Knockback": {
+      "n": 12,
+      "pass": 12,
+      "rate": 100
+    },
+    "WujuReformFly|duration:Silence": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "WujuReformFly|heal": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "WujuReformFly|knockback:Knockback": {
+      "n": 12,
+      "pass": 12,
+      "rate": 100
+    },
+    "WujuReformFly|knockback:targetPosition(\u003c=0.5 m)": {
+      "n": 12,
+      "pass": 7,
+      "rate": 58.33
+    },
+    "WujuReformTrance|buff:WujuReformFly": {
+      "n": 18,
+      "pass": 18,
+      "rate": 100
+    },
+    "WujuReformTrance|energy": {
+      "n": 18,
+      "pass": 18,
+      "rate": 100
+    },
+    "recall:ArenaInventoryManagerBuff|explained": {
+      "n": 1,
+      "pass": 0,
+      "rate": 0
+    },
+    "recall:GradualSlow|explained": {
+      "n": 30,
+      "pass": 30,
+      "rate": 100
+    },
+    "recall:HandOfCorruptionBuff|explained": {
+      "n": 92,
+      "pass": 84,
+      "rate": 91.3
     },
     "recall:HandOfJudgementBuff|explained": {
-      "n": 28,
-      "pass": 28,
-      "rate": 100
+      "n": 38,
+      "pass": 37,
+      "rate": 97.37
     },
     "recall:KineticEnergy impact Shatter|explained": {
-      "n": 12,
-      "pass": 11,
-      "rate": 91.67
+      "n": 27,
+      "pass": 23,
+      "rate": 85.19
     },
     "recall:Knockback|explained": {
-      "n": 5,
-      "pass": 5,
+      "n": 16,
+      "pass": 16,
       "rate": 100
     },
     "recall:Silence|explained": {
-      "n": 16,
-      "pass": 16,
+      "n": 20,
+      "pass": 20,
       "rate": 100
     },
     "recall:Slow|explained": {
@@ -885,155 +1448,265 @@
       "pass": 0,
       "rate": 0
     },
+    "recall:WujuReformFlyRecast|explained": {
+      "n": 3,
+      "pass": 2,
+      "rate": 66.67
+    },
     "recall:WujuReformFly|explained": {
-      "n": 9,
-      "pass": 9,
-      "rate": 100
+      "n": 19,
+      "pass": 18,
+      "rate": 94.74
     },
     "recall:consume HandOfCorruptionBuff|explained": {
-      "n": 20,
-      "pass": 20,
+      "n": 33,
+      "pass": 33,
       "rate": 100
     },
     "recall:consume HandOfJudgementBuff|explained": {
-      "n": 16,
-      "pass": 16,
+      "n": 20,
+      "pass": 20,
       "rate": 100
     }
   },
   "distributions": {
-    "KineticEnergy impact Shatter spawn age (s) with contact": {
-      "n": 24,
-      "median": 0.819,
-      "p10": 0.615,
-      "p90": 0.854,
-      "max": 0.856
-    },
-    "KineticEnergy impact Shatter: distance to Varesh post-move pose (m) with contact": {
-      "n": 24,
-      "median": 1.174,
-      "p10": 0.357,
-      "p90": 4.319,
-      "max": 6.195
-    },
-    "KineticEnergy impact Shatter: distance to Varesh pre-move pose (m) with contact": {
-      "n": 24,
-      "median": 1.483,
-      "p10": 0.702,
-      "p90": 4.319,
-      "max": 6.195
-    },
-    "KineticEnergy impact Shatter: distance to effect target post-move (m)": {
-      "n": 11,
-      "median": 0.006,
-      "p10": 0.001,
-      "p90": 0.008,
-      "max": 0.009
-    },
-    "KineticEnergy impact Shatter: distance to effect target pre-move (m)": {
-      "n": 12,
-      "median": 0.013,
-      "p10": 0,
-      "p90": 0.099,
-      "max": 0.201
-    },
-    "KineticEnergy impact Shatter: distance to travel TargetPosition (m) with contact": {
-      "n": 24,
-      "median": 1.351,
-      "p10": 0.376,
-      "p90": 4.004,
-      "max": 5.956
-    },
-    "KineticEnergy: effect target distance to Varesh pre-move (m)": {
-      "n": 12,
-      "median": 1.414,
-      "p10": 0.703,
-      "p90": 1.683,
-      "max": 1.713
-    },
-    "KineticEnergyTravel contact age (s)": {
-      "n": 12,
-      "median": 0.787,
-      "p10": 0.749,
-      "p90": 0.82,
-      "max": 0.853
-    },
-    "PowersCombinedFly1 contact age (s)": {
-      "n": 2,
-      "median": 0.273,
-      "p10": 0.239,
-      "p90": 0.273,
-      "max": 0.273
-    },
-    "PowersCombinedFly2 contact age (s)": {
-      "n": 3,
-      "median": 0.851,
-      "p10": 0.784,
-      "p90": 0.956,
-      "max": 0.956
-    },
-    "Shatter heal: Health rise - predicted": {
-      "n": 13,
+    "Crush heal: Health rise - predicted": {
+      "n": 1,
       "median": 0,
       "p10": 0,
       "p90": 0,
       "max": 0
     },
+    "Crush knockback TargetPosition error (m)": {
+      "n": 1,
+      "median": 0.953,
+      "p10": 0.953,
+      "p90": 0.953,
+      "max": 0.953
+    },
+    "Crush knockback angle(recorded, Varesh post-move -\u003e target) (deg)": {
+      "n": 1,
+      "median": 103.255,
+      "p10": 103.255,
+      "p90": 103.255,
+      "max": 103.255
+    },
+    "Crush knockback angle(recorded, Varesh pre-move -\u003e target) (deg)": {
+      "n": 1,
+      "median": 104.288,
+      "p10": 104.288,
+      "p90": 104.288,
+      "max": 104.288
+    },
+    "Crush knockback angle(recorded, predicted dir) pre-move (deg)": {
+      "n": 1,
+      "median": 7.934,
+      "p10": 7.934,
+      "p90": 7.934,
+      "max": 7.934
+    },
+    "Crush knockback |TargetPosition - target post-move| (m)": {
+      "n": 1,
+      "median": 5.571,
+      "p10": 5.571,
+      "p90": 5.571,
+      "max": 5.571
+    },
+    "Crush knockback |TargetPosition - target pre-move| (m)": {
+      "n": 1,
+      "median": 5.61,
+      "p10": 5.61,
+      "p90": 5.61,
+      "max": 5.61
+    },
+    "HandOfPunishment heal: Health rise - predicted": {
+      "n": 1,
+      "median": 0,
+      "p10": 0,
+      "p90": 0,
+      "max": 0
+    },
+    "KineticEnergy impact Shatter spawn age (s) with contact": {
+      "n": 39,
+      "median": 0.787,
+      "p10": 0.615,
+      "p90": 0.855,
+      "max": 0.917
+    },
+    "KineticEnergy impact Shatter: distance to Varesh post-move pose (m) with contact": {
+      "n": 39,
+      "median": 0.708,
+      "p10": 0.144,
+      "p90": 3.87,
+      "max": 6.195
+    },
+    "KineticEnergy impact Shatter: distance to Varesh pre-move pose (m) with contact": {
+      "n": 39,
+      "median": 1.262,
+      "p10": 0.702,
+      "p90": 3.87,
+      "max": 6.195
+    },
+    "KineticEnergy impact Shatter: distance to effect target post-move (m)": {
+      "n": 18,
+      "median": 0.007,
+      "p10": 0.001,
+      "p90": 0.012,
+      "max": 0.116
+    },
+    "KineticEnergy impact Shatter: distance to effect target pre-move (m)": {
+      "n": 27,
+      "median": 0.007,
+      "p10": 0,
+      "p90": 0.121,
+      "max": 0.201
+    },
+    "KineticEnergy impact Shatter: distance to travel TargetPosition (m) with contact": {
+      "n": 39,
+      "median": 1.386,
+      "p10": 0.358,
+      "p90": 4.702,
+      "max": 5.956
+    },
+    "KineticEnergy: effect target distance to Varesh pre-move (m)": {
+      "n": 27,
+      "median": 1.178,
+      "p10": 0.703,
+      "p90": 1.659,
+      "max": 1.713
+    },
+    "KineticEnergyTravel contact age (s)": {
+      "n": 27,
+      "median": 0.786,
+      "p10": 0.718,
+      "p90": 0.853,
+      "max": 0.917
+    },
+    "PowersCombinedFly1 contact age (s)": {
+      "n": 4,
+      "median": 0.273,
+      "p10": 0.203,
+      "p90": 0.373,
+      "max": 0.373
+    },
+    "PowersCombinedFly2 contact age (s)": {
+      "n": 9,
+      "median": 0.849,
+      "p10": 0,
+      "p90": 0.956,
+      "max": 0.956
+    },
+    "Shatter heal: Health rise - predicted": {
+      "n": 19,
+      "median": 0,
+      "p10": 0,
+      "p90": 0,
+      "max": 2
+    },
     "WujuReformFly heal: Health rise - predicted": {
-      "n": 5,
+      "n": 7,
       "median": 0,
       "p10": 0,
       "p90": 0,
       "max": 0
     },
     "WujuReformFly knockback TargetPosition error (m)": {
-      "n": 5,
-      "median": 0.261,
-      "p10": 0.164,
-      "p90": 0.326,
-      "max": 0.326
+      "n": 12,
+      "median": 0.447,
+      "p10": 0.17,
+      "p90": 0.91,
+      "max": 0.943
     },
     "WujuReformFly knockback angle(recorded, Varesh post-move -\u003e target) (deg)": {
-      "n": 5,
-      "median": 15.064,
-      "p10": 8.66,
-      "p90": 17.91,
-      "max": 17.91
+      "n": 12,
+      "median": 17.91,
+      "p10": 8.825,
+      "p90": 35.06,
+      "max": 41.563
     },
     "WujuReformFly knockback angle(recorded, Varesh pre-move -\u003e target) (deg)": {
-      "n": 5,
-      "median": 15.863,
+      "n": 12,
+      "median": 20.586,
       "p10": 9.223,
-      "p90": 16.586,
-      "max": 16.586
+      "p90": 32.679,
+      "max": 36.653
     },
     "WujuReformFly knockback angle(recorded, predicted dir) pre-move (deg)": {
-      "n": 5,
-      "median": 11.705,
+      "n": 12,
+      "median": 12.457,
       "p10": 8.66,
-      "p90": 14.95,
-      "max": 14.95
+      "p90": 19.348,
+      "max": 33.94
     },
     "WujuReformFly knockback |TargetPosition - target post-move| (m)": {
-      "n": 5,
-      "median": 1.628,
+      "n": 12,
+      "median": 1.698,
       "p10": 1.081,
-      "p90": 2.042,
-      "max": 2.042
+      "p90": 3.361,
+      "max": 3.367
     },
     "WujuReformFly knockback |TargetPosition - target pre-move| (m)": {
-      "n": 5,
-      "median": 1.628,
+      "n": 12,
+      "median": 1.95,
       "p10": 1.081,
-      "p90": 2.026,
-      "max": 2.026
+      "p90": 3.401,
+      "max": 3.484
     },
     "WujuReformFly removal age (s)": {
-      "n": 9,
-      "median": 0.852,
+      "n": 22,
+      "median": 0.849,
       "p10": 0.782,
-      "p90": 0.858,
-      "max": 0.858
+      "p90": 0.883,
+      "max": 0.883
+    },
+    "WujuReformFlyRecast heal: Health rise - predicted": {
+      "n": 2,
+      "median": 0,
+      "p10": 0,
+      "p90": 0,
+      "max": 0
+    },
+    "WujuReformFlyRecast knockback TargetPosition error (m)": {
+      "n": 3,
+      "median": 0.481,
+      "p10": 0.421,
+      "p90": 0.762,
+      "max": 0.762
+    },
+    "WujuReformFlyRecast knockback angle(recorded, Varesh post-move -\u003e target) (deg)": {
+      "n": 3,
+      "median": 18.859,
+      "p10": 15.442,
+      "p90": 19.557,
+      "max": 19.557
+    },
+    "WujuReformFlyRecast knockback angle(recorded, Varesh pre-move -\u003e target) (deg)": {
+      "n": 3,
+      "median": 17.353,
+      "p10": 14.452,
+      "p90": 37.194,
+      "max": 37.194
+    },
+    "WujuReformFlyRecast knockback angle(recorded, predicted dir) pre-move (deg)": {
+      "n": 3,
+      "median": 7.648,
+      "p10": 6.014,
+      "p90": 15.081,
+      "max": 15.081
+    },
+    "WujuReformFlyRecast knockback |TargetPosition - target post-move| (m)": {
+      "n": 3,
+      "median": 3.141,
+      "p10": 2.536,
+      "p90": 3.454,
+      "max": 3.454
+    },
+    "WujuReformFlyRecast knockback |TargetPosition - target pre-move| (m)": {
+      "n": 3,
+      "median": 3.355,
+      "p10": 2.636,
+      "p90": 3.48,
+      "max": 3.48
     }
   },
   "failures": {
@@ -1076,16 +1749,19 @@
       "260428-084534 t6351 79:2 dDamage 1.5 predicted 0 []",
       "260428-084534 t6447 79:2 dDamage 1.5 predicted 0 []",
       "260428-084534 t6468 79:2 dDamage 1.5 predicted 0 []",
-      "260428-085036 t2760 32:1 dDamage 1.8 predicted 0 []"
+      "260428-085036 t2760 32:1 dDamage 1.8 predicted 0 []",
+      "261130-053605 t8425 604:1 dDamage 27.6 predicted 0 []"
     ],
     "Shatter|damage": [
-      "260428-084534 t3216 32:1 dDamage 14 predicted 34 [Shatter:20-\u003e20:1, Shatter:14-\u003e747:1]"
+      "260428-084534 t3216 32:1 dDamage 14 predicted 34 [Shatter:20-\u003e20:1, Shatter:14-\u003e747:1]",
+      "261130-053605 t13268 184:2 dDamage 13.8 predicted 12 [Shatter:12-\u003e169:2]"
     ],
     "Shatter|energy": [
       "260428-084534 t3216 32:1 dEnergy 0 predicted 5"
     ],
     "Shatter|heal": [
-      "260428-084534 t3216 32:1 Health rise 0 predicted 6 [Shatter:Heal]"
+      "260428-084534 t3216 32:1 Health rise 0 predicted 6 [Shatter:Heal]",
+      "261130-053605 t13450 184:2 Health rise 8 predicted 6 [Shatter:Heal]"
     ],
     "Shatter|buff:Silence": [
       "260428-084534 t3216 predicted Silence on 20:1 (Shatter:Silence); recorded owned spawns this tick: "
@@ -1103,7 +1779,8 @@
       "260428-084534 t5808 recorded wall predicted none"
     ],
     "HandOfJudgement|flight:rangeEnd": [
-      "260428-085036 t2797 recorded rangeEnd predicted none"
+      "260428-085036 t2797 recorded rangeEnd predicted none",
+      "261130-053605 t11397 recorded rangeEnd predicted Hit@385118 169:2"
     ],
     "HandOfCorruption|flight:hit": [
       "260428-085036 t3700 recorded hit 20:1 predicted RangeEnd@124560"
@@ -1112,16 +1789,69 @@
       "260428-085036 t6542 52:2 dEnergy 60 predicted 10"
     ],
     "recall:KineticEnergy impact Shatter|explained": [
-      "260428-085036 t7016 recorded impact Shatter not predicted this tick"
+      "260428-085036 t7016 recorded impact Shatter not predicted this tick",
+      "261130-050811 t6775 recorded impact Shatter not predicted this tick",
+      "261130-050811 t6849 recorded impact Shatter not predicted this tick",
+      "261130-053605 t12551 recorded impact Shatter not predicted this tick"
     ],
     "Shatter|landing:tick": [
       "260428-160908 t251 recorded removal; predicted landing none"
     ],
     "HandOfJudgement|flight:hit": [
-      "260428-160908 t2876 recorded hit 26:1 predicted Hit@98186 26:1"
+      "260428-160908 t2876 recorded hit 26:1 predicted Hit@98186 26:1",
+      "261130-053605 t11188 recorded hit 169:2 predicted Hit@378146 169:2"
     ],
     "recall:Slow|explained": [
       "260428-160908 t3690 Slow on 20:1 ability 0"
+    ],
+    "recall:ArenaInventoryManagerBuff|explained": [
+      "261130-050811 t5657 ArenaInventoryManagerBuff on 393:1 ability 0"
+    ],
+    "Shatter|damage(dummy health)": [
+      "261130-050811 t7615 dummy 539:1 drop 0 predicted 14"
+    ],
+    "InhibitorsGuard|shield": [
+      "261130-050811 t8177 393:1 Shield rise 0 predicted 28",
+      "261130-050811 t8216 393:1 Shield rise 0 predicted 28"
+    ],
+    "WujuReformFly|knockback:targetPosition(\u003c=0.5 m)": [
+      "261130-053605 t2374 recorded {X:1.9 Y:-4.45} predicted {X:2.308749 Y:-4.046792}",
+      "261130-053605 t4524 recorded {X:-8.65 Y:0.55} predicted {X:-8.659878 Y:-0.393356}",
+      "261130-053605 t7293 recorded {X:-6.13 Y:0.77} predicted {X:-6.135337 Y:1.524671}",
+      "261130-053605 t12002 recorded {X:6.9 Y:0.35} predicted {X:6.907983 Y:1.26016}",
+      "261130-053605 t12355 recorded {X:-8.94 Y:4.64} predicted {X:-9.620961 Y:4.645474}"
+    ],
+    "Crush|knockback:targetPosition(\u003c=0.5 m)": [
+      "261130-053605 t2799 recorded {X:-4.27 Y:-2.42} predicted {X:-3.494229 Y:-1.865861}"
+    ],
+    "WujuReformFlyRecast|knockback:targetPosition(\u003c=0.5 m)": [
+      "261130-053605 t3200 recorded {X:10.48 Y:-2.44} predicted {X:9.942809 Y:-1.900133}"
+    ],
+    "recall:HandOfCorruptionBuff|explained": [
+      "261130-053605 t3323 HandOfCorruptionBuff on 18:1 ability KineticEnergyAbility",
+      "261130-053605 t5044 HandOfCorruptionBuff on 18:1 ability KineticEnergyAbility",
+      "261130-053605 t8425 HandOfCorruptionBuff on 598:1 ability PowersCombinedAbility",
+      "261130-053605 t8803 HandOfCorruptionBuff on 598:1 ability KineticEnergyAbility",
+      "261130-053605 t10953 HandOfCorruptionBuff on 169:2 ability KineticEnergyAbility",
+      "261130-053605 t12186 HandOfCorruptionBuff on 169:2 ability KineticEnergyAbility",
+      "261130-053605 t12551 HandOfCorruptionBuff on 169:2 ability KineticEnergyAbility",
+      "261130-053605 t13429 HandOfCorruptionBuff on 169:2 ability KineticEnergyAbility"
+    ],
+    "HandOfCorruption|damage": [
+      "261130-053605 t3595 24:1 dDamage 15.2 predicted 14 [HandOfCorruption:14-\u003e145:1]",
+      "261130-053605 t11144 184:2 dDamage 16.1 predicted 14 [HandOfCorruption:14-\u003e169:2]"
+    ],
+    "recall:HandOfJudgementBuff|explained": [
+      "261130-053605 t8425 HandOfJudgementBuff on 598:1 ability PowersCombinedAbility"
+    ],
+    "KineticEnergyTravel|spawn:position(\u003c=0.1 m)": [
+      "261130-053605 t8803 recorded {X:-8.06 Y:-1.15} predicted {X:-8.135455 Y:-1.237764}"
+    ],
+    "recall:WujuReformFly|explained": [
+      "261130-053605 t11086 WujuReformFly on 184:2 ability WujuReformAbility"
+    ],
+    "recall:WujuReformFlyRecast|explained": [
+      "261130-053605 t12090 WujuReformFlyRecast on 184:2 ability WujuReformRecastAbility"
     ]
   },
   "scripts": [
@@ -1140,7 +1870,7 @@
         "Shatter",
         "Crush"
       ],
-      "mechanism": "Throw landing (Strikes); Damage (+Fracture) + Shatter consume (Judgement +BonusDamage, Silence; Corruption GradualSlow, heal BonusHealing); EnergyGain once; Crush knockback"
+      "mechanism": "Throw landing (Strikes); Damage (+Fracture) + Shatter consume (Judgement +BonusDamage, Silence; Corruption GradualSlow, heal BonusHealing); EnergyGain per character hit; Crush knockback"
     },
     {
       "script": "KineticEnergyScript",
@@ -1202,7 +1932,7 @@
     "Kinetic Energy contact: impact = first enemy the travel body touches (recorded hit effect); a script-side finder (Radius 0.75 + target radius) gets 5/11 ticks right, so a host travel-contact rule is still to be measured. Travels that touch nobody spawn no Shatter (13/13). 13 impacts on warm-up dummies whose entities are not mirrored are not scored.",
     "Powers Combined contacts are the recorded hit effects (5 contacts); a travel contact finder (Radius 0.75) is not scored.",
     "Wuju Reform: the negate event is the recorded trigger removal; which hits the trance negates (projectiles, melee, areas?) is the host\u0027s DirectHitCounter rule and is not scored here. 11 trances expired without trigger.",
-    "Shatter t3216 (260428-084534): two consume targets predicted by the Throw area, one recorded (edge contact); Shatter EnergyGain once vs per character not settled.",
+    "Shatter t3216 (260428-084534): two consume targets predicted by the Throw area, one recorded (edge contact); Shatter EnergyGain once vs per character settled by v410: per character hit (261130-053605: 10 for two dummies, 3/3).",
     "Hand flights: 1 wall and 1 range end mis-timed, 2 hits on the wrong tick (Projectile component).",
     "Cooldown rites (Ruin, Law Bender, Devastation CooldownReduction) are not on the wire."
   ],

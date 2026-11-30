@@ -1,4 +1,8 @@
-// CroakGate.exe [gameRoot] [out.json|-] [--replays a,b] [--variant name=value ...] [--data <v409 dir>]
+// CroakGate.exe [gameRoot] [out.json|-] [--replays a,b] [--replays-dir <dir>[,<dir>]] [--variant name=value ...] [--data <v409 dir>]
+// 2026-11-30: reads every v409 AND v410 recording with the champion (v410 with the retail schema NetworkSchema.Default) plus any
+// --replays-dir folder (e.g. a friend's recordings of the same matches: a recording of a match already counted replaces it only when its
+// client played this champion, otherwise it is dropped; Kits/Tools/GateEvidence.cs). Report summary.byVersion = v409 / v410 / combined.
+// Statements below that say "no v410 recording" predate this; the v410 evidence notes are in the report findings and dataserver/README.md.
 // Replay-seeded gate for the Croak kit scripts (Kits/Croak/CroakKit.cs; retail folder Characters\Ranid) on the five v409 recordings with
 // a Ranid (240402-051833, 240724-044201, 240725-043318, 250728-062729, 251029-045443; ~2,200 releases). Croak has no v410 recording; v409
 // gameplay is identical to v410 (only 100 SharedSeason* types differ: Data host - v409 round trip.json), so the replays are decoded with
@@ -29,6 +33,7 @@ using System.Web.Script.Serialization;
 using DataHost;
 using DataHost.Components;
 using DataHost.Kits;
+using DataHost.KitGates;
 using DataHost.Kits.Croak;
 using DataHost.Strikes;
 using Gameplay;
@@ -70,7 +75,7 @@ static class CroakGate
     sealed class Tally
     {
         public readonly SortedDictionary<string, int[]> C = new SortedDictionary<string, int[]>(StringComparer.Ordinal);
-        public void Add(string k, bool pass) { int[] c; if (!C.TryGetValue(k, out c)) C[k] = c = new int[2]; c[0]++; if (pass) c[1]++; }
+        public void Add(string k, bool pass) { GateEvidence.Record(k, pass); int[] c; if (!C.TryGetValue(k, out c)) C[k] = c = new int[2]; c[0]++; if (pass) c[1]++; }
         public object Json() { return C.ToDictionary(kv => kv.Key, kv => (object)new Dictionary<string, object> { { "n", kv.Value[0] }, { "pass", kv.Value[1] }, { "rate", Rate(kv.Value[1], kv.Value[0]) } }); }
     }
     static object Rate(int p, int n) { return n == 0 ? (object)null : Math.Round(100.0 * p / n, 2); }
@@ -164,7 +169,7 @@ static class CroakGate
 
     static int Run(string[] args, string root)
     {
-        var replays = V409;
+        var replays = V409; GateEvidence.ParseArgs(args);
         string dataDir = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\data\v409"));
         for (int i = 0; i < args.Length - 1; i++)
         {
@@ -173,7 +178,7 @@ static class CroakGate
         }
         for (int i = 0; i < args.Length - 1; i++) if (args[i] == "--variant") SetVariant(args[i + 1]);
         string repo = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\.."));
-        var pos = args.Where((a, i) => !a.StartsWith("--") && !(i > 0 && (args[i - 1] == "--replays" || args[i - 1] == "--variant" || args[i - 1] == "--data" || args[i - 1] == "--trace"))).ToList();
+        var pos = args.Where((a, i) => !a.StartsWith("--") && !(i > 0 && (args[i - 1] == "--replays" || args[i - 1] == "--replays-dir" || args[i - 1] == "--variant" || args[i - 1] == "--data" || args[i - 1] == "--trace"))).ToList();
         string outPath = pos.Count > 1 && pos[1] != "-" ? pos[1] : Path.Combine(repo, "outputs", "Data host - Croak kit gate.json");
 
         NetworkSchema schema;
@@ -191,21 +196,28 @@ static class CroakGate
         CroakKit.Install(cat);
         var D = CroakKit.Data;
         var replayInfo = new List<object>();
-        var dirs = new[] { RetailPaths.Replays, Path.Combine(root, @"Old\409\ClientReplays") };
+        var dirs = GateEvidence.BaseDirs(root);
 
+        var baseFiles = new List<string>();
         foreach (var rn in replays)
         {
             var file = dirs.Where(Directory.Exists).SelectMany(d => Directory.GetFiles(d, "*.clientreplay")).FirstOrDefault(x => Path.GetFileName(x).Contains(rn));
             if (file == null) { Out.WriteLine("missing " + rn); continue; }
+            if (GateEvidence.MetaOf(file).Version == 409) baseFiles.Add(file);
+        }
+        var files = GateEvidence.Find(root, GateEvidence.ChampionId(cat, Champion), ReferenceEquals(replays, V409) ? null : replays, null, baseFiles);
+        foreach (var file in files)
+        {
+            var rn = Path.GetFileNameWithoutExtension(file);
+            GateEvidence.Version = GateEvidence.MetaOf(file).Version; var fschema = GateEvidence.Version == 410 ? NetworkSchema.Default : schema;
             var hdr = ReplayReader.ReadHeader(file); Rec = rn;
-            if (hdr.GameplayVersion != 409) { Out.WriteLine(rn + ": GameplayVersion " + hdr.GameplayVersion + " (not 409), skipped"); continue; }
             MapGeometry map = null;
             try { map = new MapGeometry(root, hdr.Map ?? "37bc7bd5353c26b4e93cb844b3c67c12"); map.SetCollision(MapGeometry.SpawnBlock, false); } catch (Exception ex) { Out.WriteLine("map " + hdr.Map + ": " + ex.GetBaseException().Message); }
             var msByTick = new List<KeyValuePair<int, int>>();
-            foreach (var env in new ReplayReader(file, schema).Envelopes()) msByTick.Add(new KeyValuePair<int, int>(env.Tick, env.Ms));
+            foreach (var env in new ReplayReader(file, fschema).Envelopes()) msByTick.Add(new KeyValuePair<int, int>(env.Tick, env.Ms));
             var frame = new Dictionary<int, int>(); for (int i = 0; i + 1 < msByTick.Count; i++) frame[msByTick[i].Key] = msByTick[i + 1].Value - msByTick[i].Value;
 
-            var w = new ReplayWorld(file, schema);
+            var w = new ReplayWorld(file, fschema);
             var chars = new Dictionary<EntityId, Char>(); var croak = new HashSet<EntityId>();
             var rites = new Dictionary<EntityId, HashSet<int>>(); var buffs = new Dictionary<EntityId, List<KitBuffView>>();
             var buffEnt = new Dictionary<EntityState, KitBuffView>();
@@ -434,6 +446,7 @@ static class CroakGate
                 Advance(chars, t);
             }
             Out.WriteLine(rn + ": Ranid " + string.Join(",", croak) + " ticks " + ticks + " releases " + releases + " scripted objects " + objects);
+            if (croak.Count > 0) GateEvidence.Used(file, GateEvidence.Version);
             if (croak.Count > 0)
                 replayInfo.Add(new Dictionary<string, object> { { "recording", Path.GetFileName(file) }, { "gameplayVersion", hdr.GameplayVersion }, { "map", hdr.Map }, { "ranid", croak.Select(x => x.ToString()).ToList() }, { "ticks", ticks }, { "releases", releases }, { "scriptedObjects", objects },
                     { "rites", rites.ToDictionary(kv => kv.Key.ToString(), kv => (object)kv.Value.Select(x => Name(cat, x)).ToList()) } });
@@ -641,7 +654,7 @@ static class CroakGate
         new[]{"TimeToStrikeUpgrade","script","Camouflage GradualHaste lasts HasteDuration 2 s (HasteFactor 0.45)","equipped"},
         new[]{"TrickeryUpgrade","exception","Noxious Lunge hit: Camouflage cooldown -1.5 s (cooldowns not on the wire)","equipped, not observable"},
         new[]{"SpitSpitSpitUpgrade","generic","ability charges / EX swap Toxin Muck -> Sludge Spit (cast pipeline); no SludgeSpit release in v409","equipped, no release"},
-        new[]{"NoxiousReactionUpgrade","script","Noxious Lunge hit: NoxiousReactionDebuffType 1 s","no v409 evidence"},
+        new[]{"NoxiousReactionUpgrade","script","Noxious Lunge hit: NoxiousReactionDebuffType (Immobilize) 1 s","v410 confirmed: Immobilize 10/10 + duration 10/10"},
         new[]{"MaimingCutUpgrade","script","Frog Leap hit: DebuffType 1.2 s","no v409 evidence"},
         new[]{"SlipperySkinUpgrade","script","Camouflage: SlipperySkinBuff 2.5 s","no v409 evidence"},
         new[]{"InvisibleLeapUpgrade","exception","Frog Leap: LesserNewCamouflage 1 s (spawn point unmodelled)","no v409 evidence"},
@@ -682,6 +695,7 @@ static class CroakGate
         {
             var prefixes = row[4].Split(';');
             var keys = T.C.Keys.Where(k => prefixes.Any(p => k.StartsWith(p + "|", StringComparison.Ordinal))).ToList();
+            GateEvidence.Row(keys);
             int n = keys.Sum(k => T.C[k][0]), p2 = keys.Sum(k => T.C[k][1]); tn += n; tp += p2;
             var checks = keys.ToDictionary(k => k, k => (object)(T.C[k][1] + "/" + T.C[k][0]));
             string status = n == 0 ? row[2] + ", no v409 checks" : 100.0 * p2 / n >= 95 ? row[2] + ", gated" : row[2] + ", partial";
@@ -696,11 +710,12 @@ static class CroakGate
         int allN = T.C.Where(kv => !kv.Key.StartsWith("(")).Sum(kv => kv.Value[0]), allP = T.C.Where(kv => !kv.Key.StartsWith("(")).Sum(kv => kv.Value[1]);
         var report = new Dictionary<string, object> {
             { "scope", "Croak kit scripts (dataserver/Kits/Croak; retail folder Characters\\Ranid, champion type Ranid 1208445212) replay-seeded against the five v409 recordings with a Ranid (decoded with dataserver/data/v409; v409 gameplay = v410). Effects predicted by the scripts are compared with the recorded server on the same tick. Melee hit lists use the recorded TargetsHit; Toxin Muck landings use the Strikes Throw component on the recorded spawn seed; Frog Leap landings and dash contacts are found by the scripts from mirrored poses." },
-            { "summary", new Dictionary<string, object> { { "kitTableChecks", tn }, { "kitTablePass", tp }, { "kitTableRate", Rate(tp, tn) }, { "allAttributedChecks", allN }, { "allAttributedPass", allP }, { "allAttributedRate", Rate(allP, allN) } } },
+            { "summary", new Dictionary<string, object> { { "byVersion", GateEvidence.Summary() }, { "kitTableChecks", tn }, { "kitTablePass", tp }, { "kitTableRate", Rate(tp, tn) }, { "allAttributedChecks", allN }, { "allAttributedPass", allP }, { "allAttributedRate", Rate(allP, allN) } } },
             { "replays", replays }, { "counts", Counts }, { "measuredSwitches", measured }, { "kitTable", table }, { "riteTable", RiteTable.Select(r => (object)new Dictionary<string, object> { { "rite", r[0] }, { "decision", r[1] }, { "mechanism", r[2] }, { "evidence", r[3] } }).ToList() },
             { "otherObjects", cat.Types.Where(x => x.Path != null && x.Path.StartsWith(CroakData.Folder, StringComparison.Ordinal) && !KitTable.Any(r => r[0] == x.Name) && !RiteTable.Any(r => r[0] == x.Name)).OrderBy(x => x.Name).Select(x => (object)new Dictionary<string, object> { { "object", x.Name }, { "decision", x.Name == "Ranid" ? "champion" : x.Is("Ability") ? "generic (Cast pipeline)" : "no v409 evidence (legacy / rite variant)" } }).ToList() }, { "checks", T.Json() }, { "distributions", dist },
             { "failures", Fails.ToDictionary(kv => kv.Key, kv => (object)kv.Value) }, { "scripts", scripts }, { "findings", Findings }, { "libraryRequests", LibraryRequests },
             { "notScored", "'(not visible to the recorder)' rows are predictions whose owner or target was out of the recording client's sight; '(none predicted)' / '(mixed)' rows are stat rises with no or several predicted causes. recall:* rows count recorded Croak-owned spawns / consumptions explained by a prediction on the same tick." } };
+        Out.WriteLine(GateEvidence.Line());
         Out.WriteLine("kit table " + tp + "/" + tn + " (" + Rate(tp, tn) + "%), all attributed " + allP + "/" + allN + " (" + Rate(allP, allN) + "%)");
         foreach (var kv in Counts) Out.WriteLine("count " + kv.Key + " " + kv.Value);
         var js = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };

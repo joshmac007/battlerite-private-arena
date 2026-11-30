@@ -1,4 +1,8 @@
-// TayaGate.exe [gameRoot] [out.json|-] [--replays a,b] [--variant name=value ...] [--data <v409 dir>] [--trace rec:from-to]
+// TayaGate.exe [gameRoot] [out.json|-] [--replays a,b] [--replays-dir <dir>[,<dir>]] [--variant name=value ...] [--data <v409 dir>] [--trace rec:from-to]
+// 2026-11-30: reads every v409 AND v410 recording with the champion (v410 with the retail schema NetworkSchema.Default) plus any
+// --replays-dir folder (e.g. a friend's recordings of the same matches: a recording of a match already counted replaces it only when its
+// client played this champion, otherwise it is dropped; Kits/Tools/GateEvidence.cs). Report summary.byVersion = v409 / v410 / combined.
+// Statements below that say "no v410 recording" predate this; the v410 evidence notes are in the report findings and dataserver/README.md.
 // Replay-seeded gate for the Taya kit scripts (Kits/Taya/TayaKit.cs; retail folder Characters\Nomad, champion type Nomad 154382530) on the
 // five v409 recordings with a Nomad (240403-051412 in ClientReplays; 260428-175134, 260430-125337, 260502-144920, 260505-192130 in
 // Old\409\ClientReplays; ~630 releases). Taya has no v410 recording; v409 gameplay is identical to v410 (only 100 SharedSeason* types
@@ -30,6 +34,7 @@ using System.Web.Script.Serialization;
 using DataHost;
 using DataHost.Components;
 using DataHost.Kits;
+using DataHost.KitGates;
 using DataHost.Kits.Taya;
 using DataHost.Strikes;
 using Gameplay;
@@ -73,7 +78,7 @@ static class TayaGate
     sealed class Tally
     {
         public readonly SortedDictionary<string, int[]> C = new SortedDictionary<string, int[]>(StringComparer.Ordinal);
-        public void Add(string k, bool pass) { int[] c; if (!C.TryGetValue(k, out c)) C[k] = c = new int[2]; c[0]++; if (pass) c[1]++; }
+        public void Add(string k, bool pass) { GateEvidence.Record(k, pass); int[] c; if (!C.TryGetValue(k, out c)) C[k] = c = new int[2]; c[0]++; if (pass) c[1]++; }
         public object Json() { return C.ToDictionary(kv => kv.Key, kv => (object)new Dictionary<string, object> { { "n", kv.Value[0] }, { "pass", kv.Value[1] }, { "rate", Rate(kv.Value[1], kv.Value[0]) } }); }
     }
     static object Rate(int p, int n) { return n == 0 ? (object)null : Math.Round(100.0 * p / n, 2); }
@@ -182,7 +187,7 @@ static class TayaGate
 
     static int Run(string[] args, string root)
     {
-        var replays = V409;
+        var replays = V409; GateEvidence.ParseArgs(args);
         string dataDir = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\data\v409"));
         for (int i = 0; i < args.Length - 1; i++)
         {
@@ -191,7 +196,7 @@ static class TayaGate
         }
         for (int i = 0; i < args.Length - 1; i++) if (args[i] == "--variant") SetVariant(args[i + 1]);
         string repo = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\.."));
-        var pos = args.Where((a, i) => !a.StartsWith("--") && !(i > 0 && (args[i - 1] == "--replays" || args[i - 1] == "--variant" || args[i - 1] == "--data" || args[i - 1] == "--trace"))).ToList();
+        var pos = args.Where((a, i) => !a.StartsWith("--") && !(i > 0 && (args[i - 1] == "--replays" || args[i - 1] == "--replays-dir" || args[i - 1] == "--variant" || args[i - 1] == "--data" || args[i - 1] == "--trace"))).ToList();
         string outPath = pos.Count > 1 && pos[1] != "-" ? pos[1] : Path.Combine(repo, "outputs", "Data host - Taya kit gate.json");
 
         NetworkSchema schema;
@@ -208,21 +213,28 @@ static class TayaGate
         TayaKit.Install(cat);
         var D = TayaKit.Data;
         var replayInfo = new List<object>();
-        var dirs = new[] { RetailPaths.Replays, Path.Combine(root, @"Old\409\ClientReplays") };
+        var dirs = GateEvidence.BaseDirs(root);
 
+        var baseFiles = new List<string>();
         foreach (var rn in replays)
         {
             var file = dirs.Where(Directory.Exists).SelectMany(d => Directory.GetFiles(d, "*.clientreplay")).FirstOrDefault(x => Path.GetFileName(x).Contains(rn));
             if (file == null) { Out.WriteLine("missing " + rn); continue; }
+            if (GateEvidence.MetaOf(file).Version == 409) baseFiles.Add(file);
+        }
+        var files = GateEvidence.Find(root, GateEvidence.ChampionId(cat, Champion), ReferenceEquals(replays, V409) ? null : replays, null, baseFiles);
+        foreach (var file in files)
+        {
+            var rn = Path.GetFileNameWithoutExtension(file);
+            GateEvidence.Version = GateEvidence.MetaOf(file).Version; var fschema = GateEvidence.Version == 410 ? NetworkSchema.Default : schema;
             var hdr = ReplayReader.ReadHeader(file); Rec = rn;
-            if (hdr.GameplayVersion != 409) { Out.WriteLine(rn + ": GameplayVersion " + hdr.GameplayVersion + " (not 409), skipped"); continue; }
             MapGeometry map = null;
             try { map = new MapGeometry(root, hdr.Map ?? "37bc7bd5353c26b4e93cb844b3c67c12"); map.SetCollision(MapGeometry.SpawnBlock, false); } catch (Exception ex) { Out.WriteLine("map " + hdr.Map + ": " + ex.GetBaseException().Message); }
             var msByTick = new List<KeyValuePair<int, int>>();
-            foreach (var env in new ReplayReader(file, schema).Envelopes()) msByTick.Add(new KeyValuePair<int, int>(env.Tick, env.Ms));
+            foreach (var env in new ReplayReader(file, fschema).Envelopes()) msByTick.Add(new KeyValuePair<int, int>(env.Tick, env.Ms));
             var frame = new Dictionary<int, int>(); for (int i = 0; i + 1 < msByTick.Count; i++) frame[msByTick[i].Key] = msByTick[i + 1].Value - msByTick[i].Value;
 
-            var w = new ReplayWorld(file, schema);
+            var w = new ReplayWorld(file, fschema);
             var chars = new Dictionary<EntityId, Char>(); var taya = new HashSet<EntityId>();
             var rites = new Dictionary<EntityId, HashSet<int>>(); var buffs = new Dictionary<EntityId, List<KitBuffView>>();
             var buffEnt = new Dictionary<EntityState, KitBuffView>();
@@ -383,6 +395,7 @@ static class TayaGate
                 Advance(chars, t);
             }
             Out.WriteLine(rn + ": Nomad " + string.Join(",", taya) + " ticks " + ticks + " releases " + releases + " scripted objects " + objects);
+            if (taya.Count > 0) GateEvidence.Used(file, GateEvidence.Version);
             if (taya.Count > 0)
                 replayInfo.Add(new Dictionary<string, object> { { "recording", Path.GetFileName(file) }, { "gameplayVersion", hdr.GameplayVersion }, { "map", hdr.Map }, { "nomad", taya.Select(x => x.ToString()).ToList() }, { "ticks", ticks }, { "releases", releases }, { "scriptedObjects", objects },
                     { "rites", rites.ToDictionary(kv => kv.Key.ToString(), kv => (object)kv.Value.Select(x => Name(cat, x)).ToList()) } });
@@ -638,11 +651,11 @@ static class TayaGate
         new[]{"VortexUpgrade","exception","Wind Bomb spawns VortexArea (PullForce 1.4, Radius 2.2): pull area not scripted","equipped (260428, 260502)"},
         new[]{"BreathOfAirUpgrade","exception","Healing 6 (Razor Boomerang): the script heals allies a boomerang reaches, but no ally contact is on the wire (no checks)","equipped (all), not observed"},
         new[]{"WindStreamUpgrade","script","Wind Bomb landing spawns WindBombWindStreamArea (scripted above)","area present on all 52 landings"},
-        new[]{"CrossCutUpgrade","script","X-Strike +CrossCutBaseDamage 2, cross +CrossCutBonusDamage 4","no v409 evidence"},
+        new[]{"CrossCutUpgrade","script","X-Strike +CrossCutBaseDamage 2 on every hit, cross +CrossCutBonusDamage 4 on top; Spinning Boomerang +2 (v410 corrected: cross 24 = 12+2+4+6, EX 18 = 16+2)","v410 (261130-051444)"},
         new[]{"TurbulentStrikeUpgrade","script","synced TurbulentStrike on the boomerang: +BonusDamage 4","no v409 evidence"},
-        new[]{"WindShieldUpgrade","exception","Tornado: WindShieldBuff ShieldValue 14 / 3 s, CooldownReduction 2","no v409 evidence"},
-        new[]{"WindFuryUpgrade","exception","Wind Strike: HasteBuff 2 s / HasteBuffLesser 1 s","no v409 evidence"},
-        new[]{"SurpriseAttackUpgrade","generic","X-Strike empowered variants (ability swap, cast pipeline); same X-Strike script","no v409 evidence"},
+        new[]{"WindShieldUpgrade","exception","Tornado: WindShieldBuff ShieldValue 14 / 3 s, CooldownReduction 2","equipped v410, Tornado never cast"},
+        new[]{"WindFuryUpgrade","exception","Wind Strike: HasteBuff 2 s / HasteBuffLesser 1 s","v410: HasteBuff 5 / HasteBuffLesser 1 spawned with the rite (Haste rows)"},
+        new[]{"SurpriseAttackUpgrade","generic","X-Strike empowered variants (ability swap, cast pipeline); same X-Strike script","equipped v410, no empowered X-Strike object seen"},
         new[]{"ThrowingTechniqueUpgrade","generic","X-Strike Throwing Technique variants (MaxRange 9.35); same X-Strike script","no v409 evidence"},
         new[]{"TornadoBoomerangUpgrade","generic","Tornado -> TornadoBoomerang ability swap; the SpinningBoomerang script covers TornadoBoomerang","no v409 evidence"},
     };
@@ -655,6 +668,7 @@ static class TayaGate
         {
             var prefixes = row[4].Split(';');
             var keys = T.C.Keys.Where(k => prefixes.Any(p => p.Contains("|") ? k.StartsWith(p, StringComparison.Ordinal) : k.StartsWith(p + "|", StringComparison.Ordinal))).ToList();
+            GateEvidence.Row(keys);
             int n = keys.Sum(k => T.C[k][0]), p2 = keys.Sum(k => T.C[k][1]); tn += n; tp += p2;
             var checks = keys.ToDictionary(k => k, k => (object)(T.C[k][1] + "/" + T.C[k][0]));
             string status = n == 0 ? row[2] + ", no v409 checks" : 100.0 * p2 / n >= 95 ? row[2] + ", gated" : row[2] + ", partial";
@@ -669,11 +683,12 @@ static class TayaGate
         int allN = T.C.Where(kv => !kv.Key.StartsWith("(")).Sum(kv => kv.Value[0]), allP = T.C.Where(kv => !kv.Key.StartsWith("(")).Sum(kv => kv.Value[1]);
         var report = new Dictionary<string, object> {
             { "scope", "Taya kit scripts (dataserver/Kits/Taya; retail folder Characters\\Nomad, champion type Nomad 154382530) replay-seeded against the five v409 recordings with a Nomad (decoded with dataserver/data/v409; v409 gameplay = v410). Effects predicted by the scripts are compared with the recorded server on the same tick. Boomerang / Wind Strike / homing contacts use the recorded hit effects (EffectEventSpell with the type's hit effect asset); Wind Bomb landings use the Strikes Throw component on the recorded spawn seed." },
-            { "summary", new Dictionary<string, object> { { "kitTableChecks", tn }, { "kitTablePass", tp }, { "kitTableRate", Rate(tp, tn) }, { "allAttributedChecks", allN }, { "allAttributedPass", allP }, { "allAttributedRate", Rate(allP, allN) } } },
+            { "summary", new Dictionary<string, object> { { "byVersion", GateEvidence.Summary() }, { "kitTableChecks", tn }, { "kitTablePass", tp }, { "kitTableRate", Rate(tp, tn) }, { "allAttributedChecks", allN }, { "allAttributedPass", allP }, { "allAttributedRate", Rate(allP, allN) } } },
             { "replays", replays }, { "counts", Counts }, { "measuredSwitches", measured }, { "measuredAlternatives", Alternatives }, { "alternativesNote", "Alternative rates: one switch flipped at a time against the default configuration (rates of rows above TrackingMaxHits were measured with TrackingMaxHits on, baseline 96.42%; final baseline 96.57%)." }, { "kitTable", table }, { "riteTable", RiteTable.Select(r => (object)new Dictionary<string, object> { { "rite", r[0] }, { "decision", r[1] }, { "mechanism", r[2] }, { "evidence", r[3] } }).ToList() },
             { "otherObjects", cat.Types.Where(x => x.Path != null && x.Path.StartsWith(TayaData.Folder, StringComparison.Ordinal) && !KitTable.Any(r => r[0] == x.Name) && !RiteTable.Any(r => r[0] == x.Name)).OrderBy(x => x.Name).Select(x => (object)new Dictionary<string, object> { { "object", x.Name }, { "decision", x.Name == "Nomad" ? "champion" : x.Is("Ability") ? "generic (Cast pipeline)" : OtherDecision(x.Name) } }).ToList() }, { "checks", T.Json() }, { "distributions", dist },
             { "failures", Fails.ToDictionary(kv => kv.Key, kv => (object)kv.Value) }, { "scripts", scripts }, { "findings", Findings }, { "remaining", Remaining }, { "changeRequests", LibraryRequests },
             { "notScored", "'(not visible to the recorder)' rows are predictions whose owner or target was out of the recording client's sight; '(none predicted)' / '(mixed)' rows are stat rises with no or several predicted causes. recall:* rows count recorded Taya-owned buff spawns explained by a prediction on the same tick." } };
+        Out.WriteLine(GateEvidence.Line());
         Out.WriteLine("kit table " + tp + "/" + tn + " (" + Rate(tp, tn) + "%), all attributed " + allP + "/" + allN + " (" + Rate(allP, allN) + "%)");
         foreach (var kv in Counts) Out.WriteLine("count " + kv.Key + " " + kv.Value);
         var js = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };

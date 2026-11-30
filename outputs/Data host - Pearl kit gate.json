@@ -1,135 +1,349 @@
 {
   "scope": "Pearl kit scripts (dataserver/Kits/Pearl; retail folder Characters\\Inquisitor) replay-seeded against every v409 recording with an Inquisitor (no v410 recording has one; v409 gameplay = v410, only SharedSeason* types differ). Replays decoded with dataserver/data/v409 (NetworkStructure.bin + Gameplay.go.bin); constants from the v410 retail catalog. Effects predicted by the scripts are compared with the recorded server on the same tick. Flights use the Projectile component on the recorded spawn seed (pierce hits from the component); hits use the recorded removal Target.",
   "summary": {
-    "kitTableChecks": 4347,
-    "kitTablePass": 4234,
-    "kitTableRate": 97.4,
-    "allAttributedChecks": 4597,
-    "allAttributedPass": 4475,
-    "allAttributedRate": 97.35
+    "byVersion": {
+      "v409": {
+        "recordings": [
+          "240402-051833.clientreplay",
+          "240403-051412.clientreplay",
+          "250728-062729.clientreplay",
+          "friend-replays\\250714-051246.clientreplay",
+          "friend-replays\\250811-052857.clientreplay"
+        ],
+        "kitTableChecks": 4500,
+        "kitTablePass": 4378,
+        "kitTableRate": 97.29,
+        "allAttributedChecks": 4762,
+        "allAttributedPass": 4631,
+        "allAttributedRate": 97.25,
+        "checks": {
+          "(mixed)|heal(support)": "32/33",
+          "(none predicted)|damage": "0/43",
+          "(none predicted)|energy": "0/97",
+          "(none predicted)|heal(support)": "0/37",
+          "(not visible to the recorder)|BubbleBarrierArea buff": "5/5",
+          "(not visible to the recorder)|TidalWaveTrance buff": "1/1",
+          "(not visible to the recorder)|VolatileWaterCharged buff": "4/4",
+          "(target killed by the hit)|TidalWaveTrance buff": "1/1",
+          "(target killed by the hit)|UnstableBubbleArea buff": "2/2",
+          "(target killed by the hit)|VolatileWaterCharged buff": "4/4",
+          "BubbleBarrierArea|buff:BubbleBarrierGravity": "50/56",
+          "BubbleBarrierArea|duration:Knockback": "65/68",
+          "BubbleBarrierArea|knockback:Knockback": "68/75",
+          "BubbleBarrierArea|knockback:targetWithin0.35": "67/68",
+          "BubbleBarrierArea|spawn:TastyFishObject": "86/86",
+          "BubbleBarrierArea|spawnPosition\u003c=0.15:TastyFishObject": "86/86",
+          "BubbleShieldSingleTarget|buff:BubbleShield": "28/28",
+          "BubbleShieldSingleTarget|duration:BubbleShield": "28/28",
+          "Dive|heal(support)": "85/88",
+          "HealingFountainWave|heal(support)": "104/108",
+          "HealingWave|energy": "334/355",
+          "HealingWave|heal(support)": "329/333",
+          "HealingWave|spawn:HealingFountainWave": "268/279",
+          "HealingWave|spawnPosition\u003c=0.15:HealingFountainWave": "268/268",
+          "JawsArea|buff:JawsSwallowedDebuff": "1/1",
+          "JawsSwallowedDebuff|damage": "2/2",
+          "OceanSageWaterBarrierArea|buff:BubbleBarrierGravity": "6/8",
+          "OceanSageWaterBarrierArea|duration:Knockback": "7/7",
+          "OceanSageWaterBarrierArea|knockback:Knockback": "7/7",
+          "OceanSageWaterBarrierArea|knockback:targetWithin0.35": "7/7",
+          "TastyFishObject|buff:TastyFishBuff": "60/60",
+          "TastyFishObject|heal(support)": "35/35",
+          "TidalWaveTrance|damage": "5/6",
+          "TidalWaveTrance|duration:Knockback": "5/5",
+          "TidalWaveTrance|energy": "5/5",
+          "TidalWaveTrance|heal(support)": "16/16",
+          "TidalWaveTrance|knockback:Knockback": "5/5",
+          "TidalWaveTrance|knockback:targetWithin0.35": "4/5",
+          "TidalWaveTrance|spawn:TsunamiProjectile": "18/20",
+          "TidalWaveTrance|spawnPosition\u003c=0.15:TsunamiProjectile": "18/18",
+          "TsunamiProjectile|damage": "17/17",
+          "TsunamiProjectile|flight:hit": "16/17",
+          "TsunamiProjectile|flight:other(consistent)": "2/2",
+          "UnstableBubbleArea|buff:UnstableBubbleGravity": "5/5",
+          "UnstableBubbleArea|damage": "1/1",
+          "UnstableBubbleArea|duration:Knockback": "3/3",
+          "UnstableBubbleArea|knockback:Knockback": "3/9",
+          "UnstableBubbleArea|knockback:targetWithin0.35": "3/3",
+          "UnstableBubbleArea|spawn:TastyFishObject": "3/3",
+          "UnstableBubbleArea|spawnPosition\u003c=0.15:TastyFishObject": "3/3",
+          "VolatileWaterCharged|buff:Silence": "75/75",
+          "VolatileWaterCharged|damage": "59/59",
+          "VolatileWaterCharged|duration:Knockback": "81/81",
+          "VolatileWaterCharged|duration:Silence": "75/75",
+          "VolatileWaterCharged|energy": "72/72",
+          "VolatileWaterCharged|flight:hit": "83/87",
+          "VolatileWaterCharged|flight:other(consistent)": "7/7",
+          "VolatileWaterCharged|flight:rangeEnd": "47/51",
+          "VolatileWaterCharged|knockback:Knockback": "81/81",
+          "VolatileWaterCharged|knockback:targetWithin0.35": "80/81",
+          "VolatileWaterHeavy|damage": "207/208",
+          "VolatileWaterHeavy|energy": "257/257",
+          "VolatileWaterHeavy|flight:hit": "312/329",
+          "VolatileWaterHeavy|flight:other(consistent)": "54/56",
+          "VolatileWaterHeavy|flight:rangeEnd": "254/261",
+          "recall:BubbleBarrierGravity|explained": "56/61",
+          "recall:BubbleShield|explained": "28/28",
+          "recall:JawsSwallowedDebuff|explained": "1/2",
+          "recall:Knockback|explained": "164/173",
+          "recall:Silence|explained": "75/75",
+          "recall:TastyFishBuff|explained": "60/65",
+          "recall:UnstableBubbleGravity|explained": "5/5",
+          "recall:spawn HealingFountainWave|explained": "268/269",
+          "recall:spawn TastyFishObject|explained": "89/89",
+          "recall:spawn TsunamiProjectile|explained": "18/19"
+        }
+      },
+      "v410": {
+        "recordings": [
+          "261130-052716.clientreplay"
+        ],
+        "kitTableChecks": 782,
+        "kitTablePass": 732,
+        "kitTableRate": 93.61,
+        "allAttributedChecks": 857,
+        "allAttributedPass": 804,
+        "allAttributedRate": 93.82,
+        "checks": {
+          "(none predicted)|damage": "0/5",
+          "(none predicted)|energy": "0/15",
+          "(none predicted)|heal(support)": "0/15",
+          "(not visible to the recorder)|BubbleBarrierArea buff": "3/3",
+          "(not visible to the recorder)|OceanSageWaterBarrierArea buff": "3/3",
+          "(not visible to the recorder)|TidalWaveTrance buff": "3/3",
+          "(not visible to the recorder)|UnstableBubbleArea buff": "1/1",
+          "(not visible to the recorder)|VolatileWaterCharged buff": "2/2",
+          "(target killed by the hit)|UnstableBubbleArea buff": "1/1",
+          "(target killed by the hit)|VolatileWaterCharged buff": "2/2",
+          "BubbleBarrierArea|buff:BubbleBarrierGravity": "5/10",
+          "BubbleBarrierArea|duration:Knockback": "12/17",
+          "BubbleBarrierArea|knockback:Knockback": "17/17",
+          "BubbleBarrierArea|knockback:targetWithin0.35": "17/17",
+          "BubbleBarrierArea|spawn:TastyFishObject": "14/14",
+          "BubbleBarrierArea|spawnPosition\u003c=0.15:TastyFishObject": "14/14",
+          "BubbleShieldSingleTarget|buff:BubbleShield": "5/5",
+          "BubbleShieldSingleTarget|duration:BubbleShield": "5/5",
+          "HealingWave|energy": "69/71",
+          "HealingWave|heal(support)": "71/71",
+          "JawsArea|buff:JawsSwallowedDebuff": "3/4",
+          "JawsSwallowedDebuff|damage": "3/3",
+          "OceanSageWaterBarrierArea|buff:BubbleBarrierGravity": "7/12",
+          "OceanSageWaterBarrierArea|duration:Knockback": "7/7",
+          "OceanSageWaterBarrierArea|knockback:Knockback": "7/21",
+          "OceanSageWaterBarrierArea|knockback:targetWithin0.35": "7/7",
+          "TastyFishObject|buff:TastyFishBuff": "16/16",
+          "TastyFishObject|heal(support)": "12/12",
+          "TidalWaveTrance|damage": "13/13",
+          "TidalWaveTrance|duration:Knockback": "10/10",
+          "TidalWaveTrance|energy": "11/12",
+          "TidalWaveTrance|heal(support)": "9/9",
+          "TidalWaveTrance|knockback:Knockback": "10/10",
+          "TidalWaveTrance|knockback:targetWithin0.35": "10/10",
+          "UnstableBubbleArea|buff:UnstableBubbleGravity": "2/2",
+          "UnstableBubbleArea|damage": "1/2",
+          "UnstableBubbleArea|duration:Knockback": "1/1",
+          "UnstableBubbleArea|knockback:Knockback": "1/4",
+          "UnstableBubbleArea|knockback:targetWithin0.35": "1/1",
+          "UnstableBubbleArea|spawn:TastyFishObject": "2/2",
+          "UnstableBubbleArea|spawnPosition\u003c=0.15:TastyFishObject": "2/2",
+          "VolatileWaterCharged|buff:Silence": "21/21",
+          "VolatileWaterCharged|damage": "20/20",
+          "VolatileWaterCharged|duration:Knockback": "21/21",
+          "VolatileWaterCharged|duration:Silence": "21/21",
+          "VolatileWaterCharged|energy": "23/23",
+          "VolatileWaterCharged|flight:hit": "19/23",
+          "VolatileWaterCharged|flight:rangeEnd": "7/7",
+          "VolatileWaterCharged|knockback:Knockback": "21/21",
+          "VolatileWaterCharged|knockback:targetWithin0.35": "21/21",
+          "VolatileWaterHeavy|damage": "37/37",
+          "VolatileWaterHeavy|energy": "27/27",
+          "VolatileWaterHeavy|flight:hit": "44/46",
+          "VolatileWaterHeavy|flight:rangeEnd": "27/28",
+          "recall:BubbleBarrierGravity|explained": "12/17",
+          "recall:BubbleShield|explained": "5/5",
+          "recall:JawsSwallowedDebuff|explained": "3/3",
+          "recall:Knockback|explained": "56/59",
+          "recall:Silence|explained": "21/21",
+          "recall:TastyFishBuff|explained": "16/16",
+          "recall:UnstableBubbleGravity|explained": "2/3",
+          "recall:spawn TastyFishObject|explained": "16/16"
+        }
+      },
+      "replaysDirs": [
+        "D:\\Battlerite replays\\friend-replays"
+      ],
+      "extraRecordings": [
+        {
+          "recording": "250714-051246.clientreplay",
+          "folder": "D:\\Battlerite replays\\friend-replays",
+          "version": 409,
+          "sameMatchAs": "250714-051224.clientreplay",
+          "decision": "replaces (its client played the champion: owner-only fields)"
+        },
+        {
+          "recording": "250728-062755.clientreplay",
+          "folder": "D:\\Battlerite replays\\friend-replays",
+          "version": 409,
+          "sameMatchAs": "250728-062729.clientreplay",
+          "decision": "dropped (duplicate perspective of a counted match)"
+        },
+        {
+          "recording": "250811-052857.clientreplay",
+          "folder": "D:\\Battlerite replays\\friend-replays",
+          "version": 409,
+          "sameMatchAs": "250811-052814.clientreplay",
+          "decision": "replaces (its client played the champion: owner-only fields)"
+        },
+        {
+          "recording": "261130-052723.clientreplay",
+          "folder": "D:\\Battlerite replays\\friend-replays",
+          "version": 410,
+          "sameMatchAs": "261130-052716.clientreplay",
+          "decision": "dropped (duplicate perspective of a counted match)"
+        }
+      ],
+      "combined": {
+        "recordings": 6,
+        "kitTableChecks": 5282,
+        "kitTablePass": 5110,
+        "kitTableRate": 96.74,
+        "allAttributedChecks": 5619,
+        "allAttributedPass": 5435,
+        "allAttributedRate": 96.73
+      }
+    },
+    "kitTableChecks": 5282,
+    "kitTablePass": 5110,
+    "kitTableRate": 96.74,
+    "allAttributedChecks": 5619,
+    "allAttributedPass": 5435,
+    "allAttributedRate": 96.73
   },
   "releases": {
-    "BubbleBarrierAbility": 87,
-    "BubbleShieldAbility": 29,
-    "DiveAbility": 133,
-    "GaloppAbility": 8,
-    "HealingWaveAbility": 197,
-    "JawsAbility": 13,
-    "JawsRecastAbility": 1,
-    "OceanSageRecastAbility": 9,
-    "OverflowAbility": 12,
-    "TidalWaveAbility": 43,
-    "UnstableBubbleAbility": 3,
-    "VolatileWaterAbility": 699,
-    "VolatileWaterChargedAbility": 136
+    "BubbleBarrierAbility": 101,
+    "BubbleShieldAbility": 34,
+    "DiveAbility": 151,
+    "GaloppAbility": 9,
+    "HealingWaveAbility": 223,
+    "JawsAbility": 17,
+    "JawsRecastAbility": 4,
+    "OceanSageRecastAbility": 19,
+    "OverflowAbility": 13,
+    "TidalWaveAbility": 61,
+    "UnstableBubbleAbility": 5,
+    "VolatileWaterAbility": 773,
+    "VolatileWaterChargedAbility": 163
   },
   "castObjectSpawns": {
-    "BubbleBarrierThrow": 96,
-    "Dive (scripted)": 133,
-    "HealingWaveChannel": 199,
-    "Jaws": 13,
-    "TidalWaveTrance (scripted)": 42,
-    "UnstableBubbleThrow": 3,
-    "VolatileWaterCharged (scripted)": 140,
-    "VolatileWaterHeavy (scripted)": 618
+    "BubbleBarrierThrow": 120,
+    "Dive (scripted)": 151,
+    "HealingWaveChannel": 225,
+    "Jaws": 17,
+    "TidalWaveTrance (scripted)": 59,
+    "UnstableBubbleThrow": 5,
+    "VolatileWaterCharged (scripted)": 175,
+    "VolatileWaterHeavy (scripted)": 720
   },
   "ownedSpawns": {
-    "AbilityStateSystem": 12,
-    "ArenaItemSystem": 11,
-    "BattleriteStateSystem": 12,
-    "BubbleBarrierArea": 85,
-    "BubbleBarrierGravity": 62,
-    "BubbleBarrierThrow": 96,
-    "BubbleShield": 28,
-    "Dive": 133,
-    "EffectEventSpell": 691,
-    "Galopp": 8,
-    "HealingFountainWave": 260,
-    "HealingWave": 560,
-    "HealingWaveChannel": 199,
-    "HideCharacterBuff": 4,
-    "Jaws": 13,
-    "JawsArea": 1,
-    "JawsRecastBuff": 4,
-    "JawsSwallowedDebuff": 2,
-    "Knockback": 169,
-    "MountBuff": 23,
-    "OceanSageWaterBarrierArea": 9,
-    "RecastBuff": 10,
-    "RoundFinishedCC": 10,
-    "Silence": 73,
-    "SpawnSummonBuff": 12,
-    "TastyFishBuff": 66,
-    "TastyFishObject": 86,
-    "TidalWaveTrance": 42,
+    "AbilityStateSystem": 13,
+    "ArenaItemSystem": 12,
+    "BattleriteStateSystem": 13,
+    "BubbleBarrierArea": 100,
+    "BubbleBarrierGravity": 85,
+    "BubbleBarrierThrow": 120,
+    "BubbleShield": 33,
+    "Dive": 151,
+    "EffectEventSpell": 829,
+    "Galopp": 9,
+    "HealingFountainWave": 269,
+    "HealingWave": 650,
+    "HealingWaveChannel": 225,
+    "HideCharacterBuff": 6,
+    "Jaws": 17,
+    "JawsArea": 4,
+    "JawsRecastBuff": 7,
+    "JawsSwallowedDebuff": 5,
+    "Knockback": 243,
+    "MountBuff": 26,
+    "OceanSageWaterBarrierArea": 33,
+    "RecastBuff": 26,
+    "RoundFinishedCC": 12,
+    "Silence": 99,
+    "SpawnSummonBuff": 13,
+    "TastyFishBuff": 82,
+    "TastyFishObject": 105,
+    "TidalWaveTrance": 59,
     "TsunamiProjectile": 19,
-    "UnstableBubbleArea": 1,
-    "UnstableBubbleGravity": 1,
-    "UnstableBubbleThrow": 3,
-    "VolatileWaterCharged": 140,
-    "VolatileWaterHeavy": 618
+    "UnstableBubbleArea": 5,
+    "UnstableBubbleGravity": 8,
+    "UnstableBubbleThrow": 5,
+    "VolatileWaterCharged": 175,
+    "VolatileWaterHeavy": 720
   },
   "removalPayloads": {
-    "AbilityStateSystem [1194798476,2018267718]": 9,
-    "ArenaItemSystem [235120126]": 11,
-    "BattleriteStateSystem [1194798476,2018267718]": 9,
-    "BubbleBarrierArea []": 85,
+    "AbilityStateSystem [1194798476,2018267718]": 10,
+    "ArenaItemSystem [235120126]": 12,
+    "BattleriteStateSystem [1194798476,2018267718]": 10,
+    "BubbleBarrierArea []": 100,
     "BubbleBarrierGravity [1571808440,-391347891,1117904551,-1133438167]": 1,
-    "BubbleBarrierGravity [621683456,1571808440,-391347891,1117904551,-1133438167]": 2,
-    "BubbleBarrierGravity []": 59,
-    "BubbleBarrierThrow []": 96,
-    "BubbleShield [-194620140]": 9,
+    "BubbleBarrierGravity [621683456,1571808440,-391347891,1117904551,-1133438167]": 3,
+    "BubbleBarrierGravity []": 81,
+    "BubbleBarrierThrow []": 120,
+    "BubbleShield [-194620140]": 14,
     "BubbleShield [1571808440,-391347891,1117904551,-1133438167]": 2,
     "BubbleShield [Duration]": 17,
-    "Dive []": 133,
-    "EffectEventSpell []": 691,
-    "Galopp [Duration]": 7,
+    "Dive []": 151,
+    "EffectEventSpell []": 829,
+    "Galopp [Duration]": 8,
     "Galopp []": 1,
-    "HealingFountainWave []": 260,
-    "HealingWave []": 560,
-    "HealingWaveChannel [-1335249111]": 6,
-    "HealingWaveChannel [-436697301,-1335249111]": 193,
-    "HideCharacterBuff []": 4,
-    "Jaws []": 13,
-    "JawsArea []": 1,
-    "JawsRecastBuff [RecastOver]": 4,
-    "JawsSwallowedDebuff []": 2,
-    "Knockback [Duration]": 168,
+    "HealingFountainWave []": 269,
+    "HealingWave []": 650,
+    "HealingWaveChannel [-1335249111]": 7,
+    "HealingWaveChannel [-436697301,-1335249111]": 218,
+    "HideCharacterBuff []": 6,
+    "Jaws []": 17,
+    "JawsArea []": 4,
+    "JawsRecastBuff [RecastOver]": 7,
+    "JawsSwallowedDebuff []": 5,
+    "Knockback [Duration]": 242,
     "Knockback []": 1,
-    "MountBuff []": 23,
-    "OceanSageWaterBarrierArea []": 9,
-    "RecastBuff [RecastOver]": 1,
-    "RecastBuff []": 9,
-    "RoundFinishedCC [1194798476,2018267718]": 7,
+    "MountBuff []": 26,
+    "OceanSageWaterBarrierArea []": 33,
+    "RecastBuff [RecastOver]": 7,
+    "RecastBuff []": 19,
+    "RoundFinishedCC [1194798476,2018267718]": 8,
     "Silence [1571808440,-391347891,1117904551,-1133438167]": 2,
-    "Silence [621683456,1571808440,-391347891,1117904551,-1133438167]": 6,
-    "Silence [Duration]": 65,
-    "SpawnSummonBuff [Duration]": 12,
+    "Silence [621683456,1571808440,-391347891,1117904551,-1133438167]": 7,
+    "Silence [Duration]": 90,
+    "SpawnSummonBuff [Duration]": 13,
     "TastyFishBuff [-103042966,236468642]": 3,
     "TastyFishBuff [1571808440,-391347891,1117904551,-1133438167]": 2,
     "TastyFishBuff [621683456,1571808440,-391347891,1117904551,-1133438167]": 3,
-    "TastyFishBuff [Duration]": 58,
+    "TastyFishBuff [Duration]": 74,
     "TastyFishObject [235120126]": 2,
-    "TastyFishObject []": 84,
+    "TastyFishObject []": 103,
     "TidalWaveTrance [-1335249111]": 4,
     "TidalWaveTrance [-436697301,-1335249111]": 3,
-    "TidalWaveTrance [Duration]": 17,
-    "TidalWaveTrance []": 18,
+    "TidalWaveTrance [621683456,1571808440,-391347891,1117904551,-1133438167]": 1,
+    "TidalWaveTrance [Duration]": 20,
+    "TidalWaveTrance []": 31,
     "TsunamiProjectile [-6723727,262886846,-1404948945]": 1,
     "TsunamiProjectile [Negated,-1242974177]": 1,
     "TsunamiProjectile [Target,-845891075]": 17,
-    "UnstableBubbleArea []": 1,
-    "UnstableBubbleGravity []": 1,
-    "UnstableBubbleThrow []": 3,
-    "VolatileWaterCharged [-6723727,262886846,-1404948945]": 5,
-    "VolatileWaterCharged [-845891075,-1913042087]": 51,
+    "UnstableBubbleArea []": 5,
+    "UnstableBubbleGravity [1571808440,-391347891,1117904551,-1133438167]": 1,
+    "UnstableBubbleGravity [621683456,1571808440,-391347891,1117904551,-1133438167]": 1,
+    "UnstableBubbleGravity []": 6,
+    "UnstableBubbleThrow []": 5,
+    "VolatileWaterCharged [-6723727,262886846,-1404948945]": 6,
+    "VolatileWaterCharged [-845891075,-1913042087]": 58,
     "VolatileWaterCharged [2083703273,Negated,-1242974177]": 1,
-    "VolatileWaterCharged [Target]": 83,
-    "VolatileWaterHeavy [-6723727,262886846,-1404948945]": 36,
-    "VolatileWaterHeavy [-845891075,-1913042087]": 261,
+    "VolatileWaterCharged [Target]": 110,
+    "VolatileWaterHeavy [-6723727,262886846,-1404948945]": 38,
+    "VolatileWaterHeavy [-845891075,-1913042087]": 289,
     "VolatileWaterHeavy [2083703273,Negated,-1242974177]": 15,
     "VolatileWaterHeavy [Negated,-1242974177]": 3,
-    "VolatileWaterHeavy [Target,-845891075]": 303
+    "VolatileWaterHeavy [Target,-845891075]": 375
   },
   "replays": [
     {
@@ -362,8 +576,8 @@
       }
     },
     {
-      "recording": "250714-051224.clientreplay",
-      "folder": "Battlerite\\ClientReplays",
+      "recording": "250714-051246.clientreplay",
+      "folder": "Battlerite replays\\friend-replays",
       "gameplayVersion": 409,
       "matchType": "PRIVATE",
       "inquisitor": [
@@ -371,9 +585,9 @@
         "592:2",
         "434:3"
       ],
-      "ticks": 12707,
+      "ticks": 12801,
       "releases": 230,
-      "scriptedObjects": 301,
+      "scriptedObjects": 361,
       "rites": {
         "32:1": [
           "NaturesCycleUpgrade",
@@ -403,20 +617,6 @@
           "TsunamiUpgrade",
           "TastyFishUpgrade"
         ],
-        "594:2": [
-          "NaturesCycleUpgrade",
-          "PollenUpgrade",
-          "CrescendoUpgrade",
-          "RefreshingSeedUpgrade",
-          "GrowingPowerUpgrade"
-        ],
-        "587:2": [
-          "PotencyUpgrade",
-          "StimulantUpgrade",
-          "AlacrityUpgrade",
-          "CompanionPotionUpgrade",
-          "WeakeningToxicUpgrade"
-        ],
         "592:2": [
           "SoakingWetUpgrade",
           "FountainUpgrade",
@@ -425,6 +625,34 @@
           "TastyFishUpgrade"
         ],
         "567:2": [
+          "CeremonialSpearUpgrade",
+          "FerociousStanceUpgrade",
+          "DirtyTricksUpgrade",
+          "ReadiedOffenseUpgrade",
+          "ThrustUpgrade"
+        ],
+        "587:2": [
+          "PotencyUpgrade",
+          "StimulantUpgrade",
+          "AlacrityUpgrade",
+          "CompanionPotionUpgrade",
+          "WeakeningToxicUpgrade"
+        ],
+        "594:2": [
+          "NaturesCycleUpgrade",
+          "PollenUpgrade",
+          "CrescendoUpgrade",
+          "RefreshingSeedUpgrade",
+          "GrowingPowerUpgrade"
+        ],
+        "434:3": [
+          "SoakingWetUpgrade",
+          "FountainUpgrade",
+          "SpringWaterUpgrade",
+          "TsunamiUpgrade",
+          "TastyFishUpgrade"
+        ],
+        "419:3": [
           "CeremonialSpearUpgrade",
           "FerociousStanceUpgrade",
           "DirtyTricksUpgrade",
@@ -444,20 +672,6 @@
           "AlacrityUpgrade",
           "CompanionPotionUpgrade",
           "WeakeningToxicUpgrade"
-        ],
-        "434:3": [
-          "SoakingWetUpgrade",
-          "FountainUpgrade",
-          "SpringWaterUpgrade",
-          "TsunamiUpgrade",
-          "TastyFishUpgrade"
-        ],
-        "419:3": [
-          "CeremonialSpearUpgrade",
-          "FerociousStanceUpgrade",
-          "DirtyTricksUpgrade",
-          "ReadiedOffenseUpgrade",
-          "ThrustUpgrade"
         ]
       }
     },
@@ -604,8 +818,8 @@
       }
     },
     {
-      "recording": "250811-052814.clientreplay",
-      "folder": "Battlerite\\ClientReplays",
+      "recording": "250811-052857.clientreplay",
+      "folder": "Battlerite replays\\friend-replays",
       "gameplayVersion": 409,
       "matchType": "PRIVATE",
       "inquisitor": [
@@ -615,7 +829,7 @@
         "452:3",
         "130:4"
       ],
-      "ticks": 17148,
+      "ticks": 17308,
       "releases": 233,
       "scriptedObjects": 404,
       "rites": {
@@ -647,13 +861,6 @@
           "EmberFireNewUpgrade",
           "MagmaNewUpgrade"
         ],
-        "781:1": [
-          "ParasiticStemsUpgrade",
-          "FearsomeUprootalUpgrade",
-          "WhiplashUpgrade",
-          "StranglingGraspUpgrade",
-          "SinisterSapUpgrade"
-        ],
         "787:1": [
           "SoakingWetUpgrade",
           "FountainUpgrade",
@@ -661,12 +868,12 @@
           "TsunamiUpgrade",
           "TastyFishUpgrade"
         ],
-        "799:1": [
-          "HeatUpgrade",
-          "CombustionUpgrade",
-          "EruptionNewUpgrade",
-          "MagmaNewUpgrade",
-          "InfernoUpgrade"
+        "781:1": [
+          "ParasiticStemsUpgrade",
+          "FearsomeUprootalUpgrade",
+          "WhiplashUpgrade",
+          "StranglingGraspUpgrade",
+          "SinisterSapUpgrade"
         ],
         "793:1": [
           "WildfireUpgrade",
@@ -675,12 +882,12 @@
           "EmberFireNewUpgrade",
           "MagmaNewUpgrade"
         ],
-        "472:2": [
-          "ParasiticStemsUpgrade",
-          "FearsomeUprootalUpgrade",
-          "WhiplashUpgrade",
-          "StranglingGraspUpgrade",
-          "SinisterSapUpgrade"
+        "799:1": [
+          "HeatUpgrade",
+          "CombustionUpgrade",
+          "EruptionNewUpgrade",
+          "MagmaNewUpgrade",
+          "InfernoUpgrade"
         ],
         "477:2": [
           "SoakingWetUpgrade",
@@ -689,12 +896,12 @@
           "TsunamiUpgrade",
           "TastyFishUpgrade"
         ],
-        "487:2": [
-          "WildfireUpgrade",
-          "HeatUpgrade",
-          "FireWardUpgrade",
-          "EmberFireNewUpgrade",
-          "MagmaNewUpgrade"
+        "472:2": [
+          "ParasiticStemsUpgrade",
+          "FearsomeUprootalUpgrade",
+          "WhiplashUpgrade",
+          "StranglingGraspUpgrade",
+          "SinisterSapUpgrade"
         ],
         "493:2": [
           "HeatUpgrade",
@@ -703,12 +910,12 @@
           "MagmaNewUpgrade",
           "InfernoUpgrade"
         ],
-        "450:3": [
-          "ParasiticStemsUpgrade",
-          "FearsomeUprootalUpgrade",
-          "WhiplashUpgrade",
-          "StranglingGraspUpgrade",
-          "SinisterSapUpgrade"
+        "487:2": [
+          "WildfireUpgrade",
+          "HeatUpgrade",
+          "FireWardUpgrade",
+          "EmberFireNewUpgrade",
+          "MagmaNewUpgrade"
         ],
         "452:3": [
           "SoakingWetUpgrade",
@@ -716,6 +923,13 @@
           "SpringWaterUpgrade",
           "TsunamiUpgrade",
           "TastyFishUpgrade"
+        ],
+        "450:3": [
+          "ParasiticStemsUpgrade",
+          "FearsomeUprootalUpgrade",
+          "WhiplashUpgrade",
+          "StranglingGraspUpgrade",
+          "SinisterSapUpgrade"
         ],
         "104:3": [
           "HeatUpgrade",
@@ -731,19 +945,19 @@
           "EmberFireNewUpgrade",
           "MagmaNewUpgrade"
         ],
-        "138:4": [
-          "ParasiticStemsUpgrade",
-          "FearsomeUprootalUpgrade",
-          "WhiplashUpgrade",
-          "StranglingGraspUpgrade",
-          "SinisterSapUpgrade"
-        ],
         "130:4": [
           "SoakingWetUpgrade",
           "FountainUpgrade",
           "SpringWaterUpgrade",
           "TsunamiUpgrade",
           "TastyFishUpgrade"
+        ],
+        "138:4": [
+          "ParasiticStemsUpgrade",
+          "FearsomeUprootalUpgrade",
+          "WhiplashUpgrade",
+          "StranglingGraspUpgrade",
+          "SinisterSapUpgrade"
         ],
         "155:4": [
           "WildfireUpgrade",
@@ -758,6 +972,64 @@
           "EruptionNewUpgrade",
           "MagmaNewUpgrade",
           "InfernoUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "261130-052716.clientreplay",
+      "folder": "Battlerite\\ClientReplays",
+      "gameplayVersion": 410,
+      "matchType": "PRIVATE",
+      "inquisitor": [
+        "18:1",
+        "647:1",
+        "241:2"
+      ],
+      "ticks": 13601,
+      "releases": 203,
+      "scriptedObjects": 284,
+      "rites": {
+        "24:1": [
+          "SpitSpitSpitUpgrade",
+          "TwinStrikesUpgrade",
+          "VenomStrikeUpgrade",
+          "NoxiousReactionUpgrade",
+          "ToxinTippedUpgrade"
+        ],
+        "18:1": [
+          "FountainUpgrade",
+          "SeaBubbleUpgrade",
+          "GushUpgrade",
+          "OceanSageUpgrade",
+          "TastyFishUpgrade"
+        ],
+        "647:1": [
+          "FountainUpgrade",
+          "SeaBubbleUpgrade",
+          "GushUpgrade",
+          "OceanSageUpgrade",
+          "TastyFishUpgrade"
+        ],
+        "653:1": [
+          "SpitSpitSpitUpgrade",
+          "TwinStrikesUpgrade",
+          "VenomStrikeUpgrade",
+          "NoxiousReactionUpgrade",
+          "ToxinTippedUpgrade"
+        ],
+        "241:2": [
+          "FountainUpgrade",
+          "SeaBubbleUpgrade",
+          "GushUpgrade",
+          "OceanSageUpgrade",
+          "TastyFishUpgrade"
+        ],
+        "243:2": [
+          "SpitSpitSpitUpgrade",
+          "TwinStrikesUpgrade",
+          "VenomStrikeUpgrade",
+          "NoxiousReactionUpgrade",
+          "ToxinTippedUpgrade"
         ]
       }
     }
@@ -807,15 +1079,15 @@
       "decision": "script",
       "mechanism": "flight = Projectile; enemy hit Damage 15 + EnergyGain 7 (characters); RipplingWaters +3 after crossing a barrier",
       "status": "script, gated",
-      "checks": 1057,
-      "pass": 1032,
-      "rate": 97.63,
+      "checks": 1249,
+      "pass": 1219,
+      "rate": 97.6,
       "byCheck": {
-        "VolatileWaterHeavy|damage": "207/208",
-        "VolatileWaterHeavy|energy": "231/231",
-        "VolatileWaterHeavy|flight:hit": "288/303",
-        "VolatileWaterHeavy|flight:other(consistent)": "52/54",
-        "VolatileWaterHeavy|flight:rangeEnd": "254/261"
+        "VolatileWaterHeavy|damage": "244/245",
+        "VolatileWaterHeavy|energy": "284/284",
+        "VolatileWaterHeavy|flight:hit": "356/375",
+        "VolatileWaterHeavy|flight:other(consistent)": "54/56",
+        "VolatileWaterHeavy|flight:rangeEnd": "281/289"
       }
     },
     {
@@ -824,21 +1096,21 @@
       "decision": "script",
       "mechanism": "charged M1: Damage 22 + EnergyGain 7, Silence 1 s (SoakingWet 1.4), knockback along Direction; SplashDamage",
       "status": "script, gated",
-      "checks": 711,
-      "pass": 703,
-      "rate": 98.87,
+      "checks": 943,
+      "pass": 930,
+      "rate": 98.62,
       "byCheck": {
-        "VolatileWaterCharged|buff:Silence": "71/71",
-        "VolatileWaterCharged|damage": "59/59",
-        "VolatileWaterCharged|duration:Knockback": "77/77",
-        "VolatileWaterCharged|duration:Silence": "71/71",
-        "VolatileWaterCharged|energy": "68/68",
-        "VolatileWaterCharged|flight:hit": "80/83",
-        "VolatileWaterCharged|flight:other(consistent)": "6/6",
-        "VolatileWaterCharged|flight:rangeEnd": "47/51",
-        "VolatileWaterCharged|knockback:Knockback": "77/77",
-        "VolatileWaterCharged|knockback:targetWithin0.35": "76/77",
-        "recall:Silence|explained": "71/71"
+        "VolatileWaterCharged|buff:Silence": "96/96",
+        "VolatileWaterCharged|damage": "79/79",
+        "VolatileWaterCharged|duration:Knockback": "102/102",
+        "VolatileWaterCharged|duration:Silence": "96/96",
+        "VolatileWaterCharged|energy": "95/95",
+        "VolatileWaterCharged|flight:hit": "102/110",
+        "VolatileWaterCharged|flight:other(consistent)": "7/7",
+        "VolatileWaterCharged|flight:rangeEnd": "54/58",
+        "VolatileWaterCharged|knockback:Knockback": "102/102",
+        "VolatileWaterCharged|knockback:targetWithin0.35": "101/102",
+        "recall:Silence|explained": "96/96"
       }
     },
     {
@@ -848,11 +1120,11 @@
       "mechanism": "Tsunami rite projectile: Damage 12",
       "status": "script, gated",
       "checks": 55,
-      "pass": 54,
-      "rate": 98.18,
+      "pass": 53,
+      "rate": 96.36,
       "byCheck": {
         "TsunamiProjectile|damage": "17/17",
-        "TsunamiProjectile|flight:hit": "17/17",
+        "TsunamiProjectile|flight:hit": "16/17",
         "TsunamiProjectile|flight:other(consistent)": "2/2",
         "recall:spawn TsunamiProjectile|explained": "18/19"
       }
@@ -863,14 +1135,14 @@
       "decision": "script",
       "mechanism": "AOEProjectile (3 per HealingWaveChannel): landing heals HealAmount 7; EnergyGain 2 x healed/7",
       "status": "script, gated",
-      "checks": 1217,
-      "pass": 1181,
-      "rate": 97.04,
+      "checks": 1377,
+      "pass": 1339,
+      "rate": 97.24,
       "byCheck": {
-        "HealingWave|energy": "334/355",
-        "HealingWave|heal(support)": "329/333",
-        "HealingWave|spawn:HealingFountainWave": "259/270",
-        "HealingWave|spawnPosition\u003c=0.15:HealingFountainWave": "259/259"
+        "HealingWave|energy": "403/426",
+        "HealingWave|heal(support)": "400/404",
+        "HealingWave|spawn:HealingFountainWave": "268/279",
+        "HealingWave|spawnPosition\u003c=0.15:HealingFountainWave": "268/268"
       }
     },
     {
@@ -879,12 +1151,12 @@
       "decision": "script",
       "mechanism": "Fountain rite wave: HealAmount 2 (not on Pearl)",
       "status": "script, gated",
-      "checks": 368,
-      "pass": 363,
-      "rate": 98.64,
+      "checks": 377,
+      "pass": 372,
+      "rate": 98.67,
       "byCheck": {
         "HealingFountainWave|heal(support)": "104/108",
-        "recall:spawn HealingFountainWave|explained": "259/260"
+        "recall:spawn HealingFountainWave|explained": "268/269"
       }
     },
     {
@@ -893,13 +1165,13 @@
       "decision": "script",
       "mechanism": "SingleTarget: Target gets BubbleShield (ShieldAmount 26, 2.5 s)",
       "status": "script, gated",
-      "checks": 84,
-      "pass": 84,
+      "checks": 99,
+      "pass": 99,
       "rate": 100,
       "byCheck": {
-        "BubbleShieldSingleTarget|buff:BubbleShield": "28/28",
-        "BubbleShieldSingleTarget|duration:BubbleShield": "28/28",
-        "recall:BubbleShield|explained": "28/28"
+        "BubbleShieldSingleTarget|buff:BubbleShield": "33/33",
+        "BubbleShieldSingleTarget|duration:BubbleShield": "33/33",
+        "recall:BubbleShield|explained": "33/33"
       }
     },
     {
@@ -920,18 +1192,18 @@
       "family": "Effects",
       "decision": "script",
       "mechanism": "barrier (4 s): radius 0.1 -\u003e 1.6 over 0.15 s; touched characters/objects pushed out once (1.8 m x growth factor), enemies Gravity; TastyFish spawn",
-      "status": "script, gated",
-      "checks": 488,
-      "pass": 466,
-      "rate": 95.49,
+      "status": "script, partial",
+      "checks": 606,
+      "pass": 569,
+      "rate": 93.89,
       "byCheck": {
-        "BubbleBarrierArea|buff:BubbleBarrierGravity": "48/54",
-        "BubbleBarrierArea|duration:Knockback": "63/66",
-        "BubbleBarrierArea|knockback:Knockback": "66/73",
-        "BubbleBarrierArea|knockback:targetWithin0.35": "65/66",
-        "BubbleBarrierArea|spawn:TastyFishObject": "85/85",
-        "BubbleBarrierArea|spawnPosition\u003c=0.15:TastyFishObject": "85/85",
-        "recall:BubbleBarrierGravity|explained": "54/59"
+        "BubbleBarrierArea|buff:BubbleBarrierGravity": "55/66",
+        "BubbleBarrierArea|duration:Knockback": "77/85",
+        "BubbleBarrierArea|knockback:Knockback": "85/92",
+        "BubbleBarrierArea|knockback:targetWithin0.35": "84/85",
+        "BubbleBarrierArea|spawn:TastyFishObject": "100/100",
+        "BubbleBarrierArea|spawnPosition\u003c=0.15:TastyFishObject": "100/100",
+        "recall:BubbleBarrierGravity|explained": "68/78"
       }
     },
     {
@@ -940,14 +1212,14 @@
       "decision": "script",
       "mechanism": "OceanSage / OceanTide / SeaBubble barrier (RadiusEnd 1.1, KnockbackRange 1.3): same script; created by the cast pipeline",
       "status": "script, partial",
-      "checks": 29,
-      "pass": 27,
-      "rate": 93.1,
+      "checks": 76,
+      "pass": 55,
+      "rate": 72.37,
       "byCheck": {
-        "OceanSageWaterBarrierArea|buff:BubbleBarrierGravity": "6/8",
-        "OceanSageWaterBarrierArea|duration:Knockback": "7/7",
-        "OceanSageWaterBarrierArea|knockback:Knockback": "7/7",
-        "OceanSageWaterBarrierArea|knockback:targetWithin0.35": "7/7"
+        "OceanSageWaterBarrierArea|buff:BubbleBarrierGravity": "13/20",
+        "OceanSageWaterBarrierArea|duration:Knockback": "14/14",
+        "OceanSageWaterBarrierArea|knockback:Knockback": "14/28",
+        "OceanSageWaterBarrierArea|knockback:targetWithin0.35": "14/14"
       }
     },
     {
@@ -956,16 +1228,18 @@
       "decision": "script",
       "mechanism": "EX barrier: same growth push (RadiusEnd 2 over 0.3 s, KnockbackRange 3.6) + Gravity; pop at 1 s: Damage 26 + knockback",
       "status": "script, partial",
-      "checks": 7,
-      "pass": 5,
-      "rate": 71.43,
+      "checks": 49,
+      "pass": 38,
+      "rate": 77.55,
       "byCheck": {
-        "UnstableBubbleArea|buff:UnstableBubbleGravity": "1/1",
-        "UnstableBubbleArea|damage": "1/1",
-        "UnstableBubbleArea|knockback:Knockback": "0/2",
-        "UnstableBubbleArea|spawn:TastyFishObject": "1/1",
-        "UnstableBubbleArea|spawnPosition\u003c=0.15:TastyFishObject": "1/1",
-        "recall:UnstableBubbleGravity|explained": "1/1"
+        "UnstableBubbleArea|buff:UnstableBubbleGravity": "7/7",
+        "UnstableBubbleArea|damage": "2/3",
+        "UnstableBubbleArea|duration:Knockback": "4/4",
+        "UnstableBubbleArea|knockback:Knockback": "4/13",
+        "UnstableBubbleArea|knockback:targetWithin0.35": "4/4",
+        "UnstableBubbleArea|spawn:TastyFishObject": "5/5",
+        "UnstableBubbleArea|spawnPosition\u003c=0.15:TastyFishObject": "5/5",
+        "recall:UnstableBubbleGravity|explained": "7/8"
       }
     },
     {
@@ -974,13 +1248,13 @@
       "decision": "script",
       "mechanism": "TastyFish rite: spawned at the barrier centre; first allied champion touching it: TastyFishBuff (DamageFactor 0.2, 4 s) + Healing 10",
       "status": "script, gated",
-      "checks": 160,
-      "pass": 155,
-      "rate": 96.88,
+      "checks": 204,
+      "pass": 199,
+      "rate": 97.55,
       "byCheck": {
-        "TastyFishObject|buff:TastyFishBuff": "60/60",
-        "TastyFishObject|heal(support)": "35/35",
-        "recall:TastyFishBuff|explained": "60/65"
+        "TastyFishObject|buff:TastyFishBuff": "76/76",
+        "TastyFishObject|heal(support)": "47/47",
+        "recall:TastyFishBuff|explained": "76/81"
       }
     },
     {
@@ -989,16 +1263,16 @@
       "decision": "script",
       "mechanism": "counter: trigger Damage 15 + knockback 3.5/0.3 within Radius 2, EnergyGain 7, self Healing 12",
       "status": "script, gated",
-      "checks": 78,
-      "pass": 75,
-      "rate": 96.15,
+      "checks": 144,
+      "pass": 139,
+      "rate": 96.53,
       "byCheck": {
-        "TidalWaveTrance|damage": "5/5",
-        "TidalWaveTrance|duration:Knockback": "5/5",
-        "TidalWaveTrance|energy": "4/4",
-        "TidalWaveTrance|heal(support)": "16/16",
-        "TidalWaveTrance|knockback:Knockback": "5/5",
-        "TidalWaveTrance|knockback:targetWithin0.35": "4/5",
+        "TidalWaveTrance|damage": "18/19",
+        "TidalWaveTrance|duration:Knockback": "15/15",
+        "TidalWaveTrance|energy": "16/17",
+        "TidalWaveTrance|heal(support)": "25/25",
+        "TidalWaveTrance|knockback:Knockback": "15/15",
+        "TidalWaveTrance|knockback:targetWithin0.35": "14/15",
         "TidalWaveTrance|spawn:TsunamiProjectile": "18/20",
         "TidalWaveTrance|spawnPosition\u003c=0.15:TsunamiProjectile": "18/18"
       }
@@ -1009,12 +1283,12 @@
       "decision": "script",
       "mechanism": "ultimate area: swallows enemies within Radius 2.6 (JawsSwallowedDebuff)",
       "status": "script, partial",
-      "checks": 3,
-      "pass": 2,
-      "rate": 66.67,
+      "checks": 10,
+      "pass": 8,
+      "rate": 80,
       "byCheck": {
-        "JawsArea|buff:JawsSwallowedDebuff": "1/1",
-        "recall:JawsSwallowedDebuff|explained": "1/2"
+        "JawsArea|buff:JawsSwallowedDebuff": "4/5",
+        "recall:JawsSwallowedDebuff|explained": "4/5"
       }
     },
     {
@@ -1023,11 +1297,11 @@
       "decision": "script",
       "mechanism": "TravelBuff on the victim: landing Damage 20; TerrorOfTheDeep Slow 0.33 / 2.5 s",
       "status": "script, gated",
-      "checks": 2,
-      "pass": 2,
+      "checks": 5,
+      "pass": 5,
       "rate": 100,
       "byCheck": {
-        "JawsSwallowedDebuff|damage": "2/2"
+        "JawsSwallowedDebuff|damage": "5/5"
       }
     }
   ],
@@ -1112,28 +1386,43 @@
       "rate": 96.97
     },
     "(none predicted)|damage": {
-      "n": 43,
+      "n": 48,
       "pass": 0,
       "rate": 0
     },
     "(none predicted)|energy": {
-      "n": 128,
+      "n": 112,
       "pass": 0,
       "rate": 0
     },
     "(none predicted)|heal(support)": {
-      "n": 37,
+      "n": 52,
       "pass": 0,
       "rate": 0
     },
     "(not visible to the recorder)|BubbleBarrierArea buff": {
-      "n": 5,
-      "pass": 5,
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "(not visible to the recorder)|OceanSageWaterBarrierArea buff": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "(not visible to the recorder)|TidalWaveTrance buff": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "(not visible to the recorder)|UnstableBubbleArea buff": {
+      "n": 1,
+      "pass": 1,
       "rate": 100
     },
     "(not visible to the recorder)|VolatileWaterCharged buff": {
-      "n": 4,
-      "pass": 4,
+      "n": 6,
+      "pass": 6,
       "rate": 100
     },
     "(target killed by the hit)|TidalWaveTrance buff": {
@@ -1142,53 +1431,53 @@
       "rate": 100
     },
     "(target killed by the hit)|UnstableBubbleArea buff": {
-      "n": 1,
-      "pass": 1,
+      "n": 3,
+      "pass": 3,
       "rate": 100
     },
     "(target killed by the hit)|VolatileWaterCharged buff": {
-      "n": 4,
-      "pass": 4,
+      "n": 6,
+      "pass": 6,
       "rate": 100
     },
     "BubbleBarrierArea|buff:BubbleBarrierGravity": {
-      "n": 54,
-      "pass": 48,
-      "rate": 88.89
+      "n": 66,
+      "pass": 55,
+      "rate": 83.33
     },
     "BubbleBarrierArea|duration:Knockback": {
-      "n": 66,
-      "pass": 63,
-      "rate": 95.45
+      "n": 85,
+      "pass": 77,
+      "rate": 90.59
     },
     "BubbleBarrierArea|knockback:Knockback": {
-      "n": 73,
-      "pass": 66,
-      "rate": 90.41
+      "n": 92,
+      "pass": 85,
+      "rate": 92.39
     },
     "BubbleBarrierArea|knockback:targetWithin0.35": {
-      "n": 66,
-      "pass": 65,
-      "rate": 98.48
+      "n": 85,
+      "pass": 84,
+      "rate": 98.82
     },
     "BubbleBarrierArea|spawn:TastyFishObject": {
-      "n": 85,
-      "pass": 85,
+      "n": 100,
+      "pass": 100,
       "rate": 100
     },
     "BubbleBarrierArea|spawnPosition\u003c=0.15:TastyFishObject": {
-      "n": 85,
-      "pass": 85,
+      "n": 100,
+      "pass": 100,
       "rate": 100
     },
     "BubbleShieldSingleTarget|buff:BubbleShield": {
-      "n": 28,
-      "pass": 28,
+      "n": 33,
+      "pass": 33,
       "rate": 100
     },
     "BubbleShieldSingleTarget|duration:BubbleShield": {
-      "n": 28,
-      "pass": 28,
+      "n": 33,
+      "pass": 33,
       "rate": 100
     },
     "Dive|heal(support)": {
@@ -1202,94 +1491,94 @@
       "rate": 96.3
     },
     "HealingWave|energy": {
-      "n": 355,
-      "pass": 334,
-      "rate": 94.08
+      "n": 426,
+      "pass": 403,
+      "rate": 94.6
     },
     "HealingWave|heal(support)": {
-      "n": 333,
-      "pass": 329,
-      "rate": 98.8
+      "n": 404,
+      "pass": 400,
+      "rate": 99.01
     },
     "HealingWave|spawn:HealingFountainWave": {
-      "n": 270,
-      "pass": 259,
-      "rate": 95.93
+      "n": 279,
+      "pass": 268,
+      "rate": 96.06
     },
     "HealingWave|spawnPosition\u003c=0.15:HealingFountainWave": {
-      "n": 259,
-      "pass": 259,
+      "n": 268,
+      "pass": 268,
       "rate": 100
     },
     "JawsArea|buff:JawsSwallowedDebuff": {
-      "n": 1,
-      "pass": 1,
-      "rate": 100
-    },
-    "JawsSwallowedDebuff|damage": {
-      "n": 2,
-      "pass": 2,
-      "rate": 100
-    },
-    "OceanSageWaterBarrierArea|buff:BubbleBarrierGravity": {
-      "n": 8,
-      "pass": 6,
-      "rate": 75
-    },
-    "OceanSageWaterBarrierArea|duration:Knockback": {
-      "n": 7,
-      "pass": 7,
-      "rate": 100
-    },
-    "OceanSageWaterBarrierArea|knockback:Knockback": {
-      "n": 7,
-      "pass": 7,
-      "rate": 100
-    },
-    "OceanSageWaterBarrierArea|knockback:targetWithin0.35": {
-      "n": 7,
-      "pass": 7,
-      "rate": 100
-    },
-    "TastyFishObject|buff:TastyFishBuff": {
-      "n": 60,
-      "pass": 60,
-      "rate": 100
-    },
-    "TastyFishObject|heal(support)": {
-      "n": 35,
-      "pass": 35,
-      "rate": 100
-    },
-    "TidalWaveTrance|damage": {
-      "n": 5,
-      "pass": 5,
-      "rate": 100
-    },
-    "TidalWaveTrance|duration:Knockback": {
-      "n": 5,
-      "pass": 5,
-      "rate": 100
-    },
-    "TidalWaveTrance|energy": {
-      "n": 4,
-      "pass": 4,
-      "rate": 100
-    },
-    "TidalWaveTrance|heal(support)": {
-      "n": 16,
-      "pass": 16,
-      "rate": 100
-    },
-    "TidalWaveTrance|knockback:Knockback": {
-      "n": 5,
-      "pass": 5,
-      "rate": 100
-    },
-    "TidalWaveTrance|knockback:targetWithin0.35": {
       "n": 5,
       "pass": 4,
       "rate": 80
+    },
+    "JawsSwallowedDebuff|damage": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "OceanSageWaterBarrierArea|buff:BubbleBarrierGravity": {
+      "n": 20,
+      "pass": 13,
+      "rate": 65
+    },
+    "OceanSageWaterBarrierArea|duration:Knockback": {
+      "n": 14,
+      "pass": 14,
+      "rate": 100
+    },
+    "OceanSageWaterBarrierArea|knockback:Knockback": {
+      "n": 28,
+      "pass": 14,
+      "rate": 50
+    },
+    "OceanSageWaterBarrierArea|knockback:targetWithin0.35": {
+      "n": 14,
+      "pass": 14,
+      "rate": 100
+    },
+    "TastyFishObject|buff:TastyFishBuff": {
+      "n": 76,
+      "pass": 76,
+      "rate": 100
+    },
+    "TastyFishObject|heal(support)": {
+      "n": 47,
+      "pass": 47,
+      "rate": 100
+    },
+    "TidalWaveTrance|damage": {
+      "n": 19,
+      "pass": 18,
+      "rate": 94.74
+    },
+    "TidalWaveTrance|duration:Knockback": {
+      "n": 15,
+      "pass": 15,
+      "rate": 100
+    },
+    "TidalWaveTrance|energy": {
+      "n": 17,
+      "pass": 16,
+      "rate": 94.12
+    },
+    "TidalWaveTrance|heal(support)": {
+      "n": 25,
+      "pass": 25,
+      "rate": 100
+    },
+    "TidalWaveTrance|knockback:Knockback": {
+      "n": 15,
+      "pass": 15,
+      "rate": 100
+    },
+    "TidalWaveTrance|knockback:targetWithin0.35": {
+      "n": 15,
+      "pass": 14,
+      "rate": 93.33
     },
     "TidalWaveTrance|spawn:TsunamiProjectile": {
       "n": 20,
@@ -1308,8 +1597,8 @@
     },
     "TsunamiProjectile|flight:hit": {
       "n": 17,
-      "pass": 17,
-      "rate": 100
+      "pass": 16,
+      "rate": 94.12
     },
     "TsunamiProjectile|flight:other(consistent)": {
       "n": 2,
@@ -1317,148 +1606,158 @@
       "rate": 100
     },
     "UnstableBubbleArea|buff:UnstableBubbleGravity": {
-      "n": 1,
-      "pass": 1,
+      "n": 7,
+      "pass": 7,
       "rate": 100
     },
     "UnstableBubbleArea|damage": {
-      "n": 1,
-      "pass": 1,
+      "n": 3,
+      "pass": 2,
+      "rate": 66.67
+    },
+    "UnstableBubbleArea|duration:Knockback": {
+      "n": 4,
+      "pass": 4,
       "rate": 100
     },
     "UnstableBubbleArea|knockback:Knockback": {
-      "n": 2,
-      "pass": 0,
-      "rate": 0
+      "n": 13,
+      "pass": 4,
+      "rate": 30.77
+    },
+    "UnstableBubbleArea|knockback:targetWithin0.35": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
     },
     "UnstableBubbleArea|spawn:TastyFishObject": {
-      "n": 1,
-      "pass": 1,
+      "n": 5,
+      "pass": 5,
       "rate": 100
     },
     "UnstableBubbleArea|spawnPosition\u003c=0.15:TastyFishObject": {
-      "n": 1,
-      "pass": 1,
+      "n": 5,
+      "pass": 5,
       "rate": 100
     },
     "VolatileWaterCharged|buff:Silence": {
-      "n": 71,
-      "pass": 71,
+      "n": 96,
+      "pass": 96,
       "rate": 100
     },
     "VolatileWaterCharged|damage": {
-      "n": 59,
-      "pass": 59,
+      "n": 79,
+      "pass": 79,
       "rate": 100
     },
     "VolatileWaterCharged|duration:Knockback": {
-      "n": 77,
-      "pass": 77,
+      "n": 102,
+      "pass": 102,
       "rate": 100
     },
     "VolatileWaterCharged|duration:Silence": {
-      "n": 71,
-      "pass": 71,
+      "n": 96,
+      "pass": 96,
       "rate": 100
     },
     "VolatileWaterCharged|energy": {
-      "n": 68,
-      "pass": 68,
+      "n": 95,
+      "pass": 95,
       "rate": 100
     },
     "VolatileWaterCharged|flight:hit": {
-      "n": 83,
-      "pass": 80,
-      "rate": 96.39
+      "n": 110,
+      "pass": 102,
+      "rate": 92.73
     },
     "VolatileWaterCharged|flight:other(consistent)": {
-      "n": 6,
-      "pass": 6,
+      "n": 7,
+      "pass": 7,
       "rate": 100
     },
     "VolatileWaterCharged|flight:rangeEnd": {
-      "n": 51,
-      "pass": 47,
-      "rate": 92.16
+      "n": 58,
+      "pass": 54,
+      "rate": 93.1
     },
     "VolatileWaterCharged|knockback:Knockback": {
-      "n": 77,
-      "pass": 77,
+      "n": 102,
+      "pass": 102,
       "rate": 100
     },
     "VolatileWaterCharged|knockback:targetWithin0.35": {
-      "n": 77,
-      "pass": 76,
-      "rate": 98.7
+      "n": 102,
+      "pass": 101,
+      "rate": 99.02
     },
     "VolatileWaterHeavy|damage": {
-      "n": 208,
-      "pass": 207,
-      "rate": 99.52
+      "n": 245,
+      "pass": 244,
+      "rate": 99.59
     },
     "VolatileWaterHeavy|energy": {
-      "n": 231,
-      "pass": 231,
+      "n": 284,
+      "pass": 284,
       "rate": 100
     },
     "VolatileWaterHeavy|flight:hit": {
-      "n": 303,
-      "pass": 288,
-      "rate": 95.05
+      "n": 375,
+      "pass": 356,
+      "rate": 94.93
     },
     "VolatileWaterHeavy|flight:other(consistent)": {
-      "n": 54,
-      "pass": 52,
-      "rate": 96.3
+      "n": 56,
+      "pass": 54,
+      "rate": 96.43
     },
     "VolatileWaterHeavy|flight:rangeEnd": {
-      "n": 261,
-      "pass": 254,
-      "rate": 97.32
+      "n": 289,
+      "pass": 281,
+      "rate": 97.23
     },
     "recall:BubbleBarrierGravity|explained": {
-      "n": 59,
-      "pass": 54,
-      "rate": 91.53
+      "n": 78,
+      "pass": 68,
+      "rate": 87.18
     },
     "recall:BubbleShield|explained": {
-      "n": 28,
-      "pass": 28,
+      "n": 33,
+      "pass": 33,
       "rate": 100
     },
     "recall:JawsSwallowedDebuff|explained": {
-      "n": 2,
-      "pass": 1,
-      "rate": 50
+      "n": 5,
+      "pass": 4,
+      "rate": 80
     },
     "recall:Knockback|explained": {
-      "n": 164,
-      "pass": 155,
-      "rate": 94.51
+      "n": 232,
+      "pass": 220,
+      "rate": 94.83
     },
     "recall:Silence|explained": {
-      "n": 71,
-      "pass": 71,
+      "n": 96,
+      "pass": 96,
       "rate": 100
     },
     "recall:TastyFishBuff|explained": {
-      "n": 65,
-      "pass": 60,
-      "rate": 92.31
+      "n": 81,
+      "pass": 76,
+      "rate": 93.83
     },
     "recall:UnstableBubbleGravity|explained": {
-      "n": 1,
-      "pass": 1,
-      "rate": 100
+      "n": 8,
+      "pass": 7,
+      "rate": 87.5
     },
     "recall:spawn HealingFountainWave|explained": {
-      "n": 260,
-      "pass": 259,
-      "rate": 99.62
+      "n": 269,
+      "pass": 268,
+      "rate": 99.63
     },
     "recall:spawn TastyFishObject|explained": {
-      "n": 86,
-      "pass": 86,
+      "n": 105,
+      "pass": 105,
       "rate": 100
     },
     "recall:spawn TsunamiProjectile|explained": {
@@ -1469,99 +1768,117 @@
   },
   "distributions": {
     "BubbleBarrierArea -\u003e TastyFishObject spawn position error (m)": {
-      "n": 85,
+      "n": 100,
       "median": 0,
       "p90": 0,
       "max": 0
     },
     "BubbleBarrierArea knockback TargetPosition error (m)": {
-      "n": 66,
-      "median": 0.014,
+      "n": 85,
+      "median": 0.012,
       "p90": 0.037,
       "max": 0.436
     },
     "BubbleBarrierArea knockback TargetPosition error without input influence (m)": {
-      "n": 66,
-      "median": 0.014,
+      "n": 85,
+      "median": 0.012,
       "p90": 0.037,
       "max": 0.436
     },
     "BubbleBarrierArea knockback |TargetPosition - P0post| (m)": {
-      "n": 66,
-      "median": 1.935,
-      "p90": 1.947,
+      "n": 85,
+      "median": 1.937,
+      "p90": 1.946,
       "max": 1.956
     },
     "HealingWave -\u003e HealingFountainWave spawn position error (m)": {
-      "n": 259,
+      "n": 268,
       "median": 0,
       "p90": 0,
       "max": 0
     },
     "OceanSageWaterBarrierArea knockback TargetPosition error (m)": {
-      "n": 7,
+      "n": 14,
       "median": 0.018,
-      "p90": 0.05,
+      "p90": 0.03,
       "max": 0.05
     },
     "OceanSageWaterBarrierArea knockback TargetPosition error without input influence (m)": {
-      "n": 7,
+      "n": 14,
       "median": 0.018,
-      "p90": 0.05,
+      "p90": 0.03,
       "max": 0.05
     },
     "OceanSageWaterBarrierArea knockback |TargetPosition - P0post| (m)": {
-      "n": 7,
-      "median": 1.398,
-      "p90": 1.408,
+      "n": 14,
+      "median": 1.395,
+      "p90": 1.403,
       "max": 1.408
     },
     "TidalWaveTrance -\u003e TsunamiProjectile spawn position error (m)": {
       "n": 18,
       "median": 0.009,
-      "p90": 0.011,
-      "max": 0.014
+      "p90": 0.114,
+      "max": 0.121
     },
     "TidalWaveTrance knockback TargetPosition error (m)": {
-      "n": 5,
-      "median": 0.01,
-      "p90": 0.363,
+      "n": 15,
+      "median": 0.009,
+      "p90": 0.017,
       "max": 0.363
     },
     "TidalWaveTrance knockback TargetPosition error without input influence (m)": {
-      "n": 5,
-      "median": 0.255,
-      "p90": 0.613,
+      "n": 15,
+      "median": 0.262,
+      "p90": 0.268,
       "max": 0.613
     },
     "TidalWaveTrance knockback |TargetPosition - P0post| (m)": {
-      "n": 5,
-      "median": 3.329,
-      "p90": 3.491,
+      "n": 15,
+      "median": 3.314,
+      "p90": 3.466,
       "max": 3.491
     },
     "UnstableBubbleArea -\u003e TastyFishObject spawn position error (m)": {
-      "n": 1,
+      "n": 5,
       "median": 0,
       "p90": 0,
       "max": 0
     },
+    "UnstableBubbleArea knockback TargetPosition error (m)": {
+      "n": 4,
+      "median": 0.016,
+      "p90": 0.027,
+      "max": 0.027
+    },
+    "UnstableBubbleArea knockback TargetPosition error without input influence (m)": {
+      "n": 4,
+      "median": 0.016,
+      "p90": 0.027,
+      "max": 0.027
+    },
+    "UnstableBubbleArea knockback |TargetPosition - P0post| (m)": {
+      "n": 4,
+      "median": 3.604,
+      "p90": 3.606,
+      "max": 3.606
+    },
     "VolatileWaterCharged knockback TargetPosition error (m)": {
-      "n": 77,
+      "n": 102,
       "median": 0.012,
       "p90": 0.031,
       "max": 0.825
     },
     "VolatileWaterCharged knockback TargetPosition error without input influence (m)": {
-      "n": 77,
-      "median": 0.261,
-      "p90": 0.283,
+      "n": 102,
+      "median": 0.266,
+      "p90": 0.297,
       "max": 1.067
     },
     "VolatileWaterCharged knockback |TargetPosition - P0post| (m)": {
-      "n": 77,
-      "median": 0.601,
-      "p90": 0.861,
+      "n": 102,
+      "median": 0.597,
+      "p90": 0.844,
       "max": 1.044
     }
   },
@@ -1589,22 +1906,22 @@
       "240402-051833 t14927 534:5 dEnergy 1 predicted 2 [HealingWave:2]",
       "240402-051833 t17621 434:6 dEnergy 1 predicted 2 [HealingWave:2]",
       "240403-051412 t5951 26:1 dEnergy 2 predicted 1 [HealingWave:1]",
-      "250714-051224 t3588 38:1 dEnergy 1 predicted 2 [HealingWave:2]",
-      "250714-051224 t4775 38:1 dEnergy 1 predicted 2 [HealingWave:2]",
-      "250714-051224 t4813 38:1 dEnergy 1 predicted 2 [HealingWave:2]",
-      "250714-051224 t5128 38:1 dEnergy 1 predicted 2 [HealingWave:2]",
-      "250714-051224 t5321 38:1 dEnergy 1 predicted 2 [HealingWave:2]",
-      "250714-051224 t5625 38:1 dEnergy 1 predicted 2 [HealingWave:2]",
-      "250714-051224 t5752 38:1 dEnergy 1 predicted 2 [HealingWave:2]",
-      "250714-051224 t7559 592:2 dEnergy 1 predicted 2 [HealingWave:2]",
-      "250714-051224 t7566 592:2 dEnergy 1 predicted 2 [HealingWave:2]",
-      "250714-051224 t8053 592:2 dEnergy 1 predicted 2 [HealingWave:2]"
+      "250714-051246 t3588 38:1 dEnergy 1 predicted 2 [HealingWave:2]",
+      "250714-051246 t4775 38:1 dEnergy 1 predicted 2 [HealingWave:2]",
+      "250714-051246 t4813 38:1 dEnergy 1 predicted 2 [HealingWave:2]",
+      "250714-051246 t5128 38:1 dEnergy 1 predicted 2 [HealingWave:2]",
+      "250714-051246 t5321 38:1 dEnergy 1 predicted 2 [HealingWave:2]",
+      "250714-051246 t5625 38:1 dEnergy 1 predicted 2 [HealingWave:2]",
+      "250714-051246 t5752 38:1 dEnergy 1 predicted 2 [HealingWave:2]",
+      "250714-051246 t7559 592:2 dEnergy 1 predicted 2 [HealingWave:2]",
+      "250714-051246 t7566 592:2 dEnergy 1 predicted 2 [HealingWave:2]",
+      "250714-051246 t8053 592:2 dEnergy 1 predicted 2 [HealingWave:2]"
     ],
     "HealingWave|heal(support)": [
       "240402-051833 t3258 28:1 dSupport 0 predicted 7 [HealingWave-\u003e16:1(Ranid):7(wave)] rises: ",
       "240403-051412 t5951 26:1 dSupport 7 predicted 3 [HealingWave-\u003e26:1(Inquisitor):3(wave)] rises: 26:1(Inquisitor{ArenaInventoryManagerBuff,GradualSlow,HealingWaveChannel})-21/room3",
       "250728-062729 t4014 22:1 dSupport 0 predicted 7 [HealingWave-\u003e46:1(Igniter):7(wave)] rises: ",
-      "250811-052814 t2756 38:1 dSupport 0 predicted 0.3 [HealingWave-\u003e32:1(Thorn):0.3(wave)] rises: 32:1(Thorn{ArenaInventoryManagerBuff})+0.3/room0.3 dmg+2.5"
+      "250811-052857 t2756 38:1 dSupport 0 predicted 0.3 [HealingWave-\u003e32:1(Thorn):0.3(wave)] rises: 32:1(Thorn{ArenaInventoryManagerBuff})+0.3/room0.3 dmg+2.5"
     ],
     "HealingWave|spawn:HealingFountainWave": [
       "240402-051833 t3258 predicted HealingFountainWave at {X:-0.67 Y:3.95} (Fountain); recorded owned spawns: ",
@@ -1634,10 +1951,10 @@
       "240402-051833 t9325 720:2 dSupport 18 predicted 0 [] rises: ",
       "240402-051833 t9370 720:2 dSupport 8 predicted 0 [] rises: 720:2(Inquisitor{ArenaInventoryManagerBuff,BubbleShield})-4/room25",
       "240403-051412 t10990 577:3 dSupport 5 predicted 0 [] rises: 577:3(Inquisitor{ArenaInventoryManagerBuff,Knockback})+5/room5",
-      "250714-051224 t3386 38:1 dSupport 13.4 predicted 0 [] rises: ",
-      "250714-051224 t3926 38:1 dSupport 12 predicted 0 [] rises: ",
-      "250714-051224 t4080 38:1 dSupport 8 predicted 0 [] rises: 20:1(Spearmaster{ArenaInventoryManagerBuff,ToxicBoltDebuff,JavelinBuff})+8/room40",
-      "250714-051224 t4413 38:1 dSupport 12 predicted 0 [] rises: "
+      "250714-051246 t3386 38:1 dSupport 13.4 predicted 0 [] rises: ",
+      "250714-051246 t3926 38:1 dSupport 12 predicted 0 [] rises: ",
+      "250714-051246 t4080 38:1 dSupport 8 predicted 0 [] rises: 20:1(Spearmaster{ArenaInventoryManagerBuff,ToxicBoltDebuff,JavelinBuff})+8/room40",
+      "250714-051246 t4413 38:1 dSupport 12 predicted 0 [] rises: "
     ],
     "(none predicted)|damage": [
       "240402-051833 t3783 28:1 dDamage 0.6 predicted 0 []",
@@ -1660,28 +1977,31 @@
       "240402-051833 t4179 TastyFishBuff on 16:1(Ranid) ability BubbleBarrierAbility Duration 4",
       "240402-051833 t5351 TastyFishBuff on 16:1(Ranid) ability BubbleBarrierAbility Duration 4",
       "240403-051412 t10990 TastyFishBuff on 577:3(Inquisitor) ability BubbleBarrierAbility Duration 4",
-      "250714-051224 t4080 TastyFishBuff on 20:1(Spearmaster) ability BubbleBarrierAbility Duration 4",
-      "250811-052814 t11015 TastyFishBuff on 477:2(Inquisitor) ability BubbleBarrierAbility Duration 4"
+      "250714-051246 t4080 TastyFishBuff on 20:1(Spearmaster) ability BubbleBarrierAbility Duration 4",
+      "250811-052857 t11015 TastyFishBuff on 477:2(Inquisitor) ability BubbleBarrierAbility Duration 4"
     ],
     "BubbleBarrierArea|knockback:Knockback": [
       "240402-051833 t5349 predicted Knockback on 16:1(Ranid); recorded owned spawns this tick: Knockback-\u003e34:1,BubbleBarrierGravity-\u003e34:1",
       "240402-051833 t7646 predicted Knockback on 678:2(Paladin); recorded owned spawns this tick: ",
       "240403-051412 t10040 predicted Knockback on 544:3(Swordmaster); recorded owned spawns this tick: ",
       "240403-051412 t11528 predicted Knockback on 577:3(Inquisitor); recorded owned spawns this tick: ",
-      "250714-051224 t4078 predicted Knockback on 20:1(Spearmaster); recorded owned spawns this tick: ",
-      "250714-051224 t4837 predicted Knockback on 20:1(Spearmaster); recorded owned spawns this tick: ",
-      "250714-051224 t8552 predicted Knockback on 567:2(Spearmaster); recorded owned spawns this tick: "
+      "250714-051246 t4078 predicted Knockback on 20:1(Spearmaster); recorded owned spawns this tick: ",
+      "250714-051246 t4837 predicted Knockback on 20:1(Spearmaster); recorded owned spawns this tick: ",
+      "250714-051246 t8552 predicted Knockback on 567:2(Spearmaster); recorded owned spawns this tick: "
     ],
     "recall:Knockback|explained": [
       "240402-051833 t5351 Knockback on 16:1(Ranid) ability BubbleBarrierAbility Duration 0.180000007152557",
       "240403-051412 t9117 Knockback on 570:3(Nomad) ability BubbleBarrierAbility Duration 0.140000000596046",
       "240403-051412 t10041 Knockback on 544:3(Swordmaster) ability BubbleBarrierAbility Duration 0.180000007152557",
       "240403-051412 t12928 Knockback on 570:3(Nomad) ability BubbleBarrierAbility Duration 0.219999998807907",
-      "250714-051224 t3828 Knockback on 26:1(Alchemist) ability TidalWaveAbility Duration 0.300000011920929",
-      "250714-051224 t4080 Knockback on 20:1(Spearmaster) ability BubbleBarrierAbility Duration 0.140000000596046",
-      "250714-051224 t8553 Knockback on 567:2(Spearmaster) ability BubbleBarrierAbility Duration 0.140000000596046",
+      "250714-051246 t3828 Knockback on 26:1(Alchemist) ability TidalWaveAbility Duration 0.300000011920929",
+      "250714-051246 t4080 Knockback on 20:1(Spearmaster) ability BubbleBarrierAbility Duration 0.140000000596046",
+      "250714-051246 t8553 Knockback on 567:2(Spearmaster) ability BubbleBarrierAbility Duration 0.140000000596046",
       "250728-062729 t2546 Knockback on 28:1(Harbinger) ability BubbleBarrierAbility Duration 0.180000007152557",
-      "250728-062729 t4110 Knockback on 40:1(Gunner) ability OceanSageRecastAbility Duration 0.270000010728836"
+      "250728-062729 t4110 Knockback on 40:1(Gunner) ability OceanSageRecastAbility Duration 0.270000010728836",
+      "261130-052716 t4331 Knockback on 24:1(Ranid) ability BubbleBarrierAbility Duration 0.270000010728836",
+      "261130-052716 t6732 Knockback on 647:1(Inquisitor) ability OceanSageRecastAbility Duration 0.259999990463257",
+      "261130-052716 t10783 Knockback on 243:2(Ranid) ability TidalWaveAbility Duration 0.300000011920929"
     ],
     "VolatileWaterHeavy|damage": [
       "240402-051833 t5434 28:1 dDamage 16.2 predicted 15 [VolatileWaterHeavy-\u003e34:1(MirrorMage):15]"
@@ -1696,7 +2016,8 @@
       "240403-051412 t6158 recorded rangeEnd predicted Hit@207007 32:1",
       "240403-051412 t7077 recorded rangeEnd predicted Hit@239361 38:1",
       "240403-051412 t9303 recorded rangeEnd predicted Hit@314067 568:3",
-      "240403-051412 t12486 recorded rangeEnd predicted Hit@420983 568:3"
+      "240403-051412 t12486 recorded rangeEnd predicted Hit@420983 568:3",
+      "261130-052716 t4280 recorded rangeEnd predicted Hit@145062 24:1"
     ],
     "VolatileWaterHeavy|flight:other(consistent)": [
       "240402-051833 t5701 predicted Hit@192371 34:1 payload -6723727,262886846,-1404948945",
@@ -1710,8 +2031,13 @@
     ],
     "VolatileWaterCharged|flight:hit": [
       "240402-051833 t7233 recorded hit 723:2 predicted none",
-      "250714-051224 t8221 recorded hit 592:2 predicted Hit@274993 594:2",
-      "250714-051224 t10736 recorded hit 407:3 predicted none"
+      "250714-051246 t8221 recorded hit 592:2 predicted Hit@274993 594:2",
+      "250714-051246 t10181 recorded hit 497:3 predicted Hit@340919 436:3",
+      "250714-051246 t10736 recorded hit 407:3 predicted none",
+      "261130-052716 t3398 recorded hit 24:1 predicted none",
+      "261130-052716 t7018 recorded hit 653:1 predicted none",
+      "261130-052716 t8048 recorded hit 653:1 predicted none",
+      "261130-052716 t13361 recorded hit 243:2 predicted none"
     ],
     "BubbleBarrierArea|buff:BubbleBarrierGravity": [
       "240402-051833 t7646 predicted BubbleBarrierGravity on 678:2(Paladin) (Gravity); recorded owned spawns this tick: ",
@@ -1719,14 +2045,24 @@
       "240403-051412 t4886 predicted BubbleBarrierGravity on 32:1(Swordmaster) (Gravity); recorded owned spawns this tick: ",
       "240403-051412 t10040 predicted BubbleBarrierGravity on 544:3(Swordmaster) (Gravity); recorded owned spawns this tick: ",
       "240403-051412 t13811 predicted BubbleBarrierGravity on 126:6(ArenaDummy) (Gravity); recorded owned spawns this tick: ",
-      "250811-052814 t3312 predicted BubbleBarrierGravity on 20:1(Igniter) (Gravity); recorded owned spawns this tick: "
+      "250811-052857 t3312 predicted BubbleBarrierGravity on 20:1(Igniter) (Gravity); recorded owned spawns this tick: ",
+      "261130-052716 t3566 predicted BubbleBarrierGravity on 24:1(Ranid) (Gravity); recorded owned spawns this tick: ",
+      "261130-052716 t4106 predicted BubbleBarrierGravity on 24:1(Ranid) (Gravity); recorded owned spawns this tick: ",
+      "261130-052716 t4361 predicted BubbleBarrierGravity on 24:1(Ranid) (Gravity); recorded owned spawns this tick: ",
+      "261130-052716 t11666 predicted BubbleBarrierGravity on 243:2(Ranid) (Gravity); recorded owned spawns this tick: ",
+      "261130-052716 t13201 predicted BubbleBarrierGravity on 243:2(Ranid) (Gravity); recorded owned spawns this tick: "
     ],
     "recall:BubbleBarrierGravity|explained": [
       "240402-051833 t7647 BubbleBarrierGravity on 678:2(Paladin) ability BubbleBarrierAbility Duration 0",
       "240403-051412 t4236 BubbleBarrierGravity on 32:1(Swordmaster) ability BubbleBarrierAbility Duration 0",
       "240403-051412 t4885 BubbleBarrierGravity on 32:1(Swordmaster) ability BubbleBarrierAbility Duration 0",
       "240403-051412 t10041 BubbleBarrierGravity on 544:3(Swordmaster) ability BubbleBarrierAbility Duration 0",
-      "250811-052814 t3311 BubbleBarrierGravity on 20:1(Igniter) ability BubbleBarrierAbility Duration 0"
+      "250811-052857 t3311 BubbleBarrierGravity on 20:1(Igniter) ability BubbleBarrierAbility Duration 0",
+      "261130-052716 t4350 BubbleBarrierGravity on 24:1(Ranid) ability OceanSageRecastAbility Duration 0",
+      "261130-052716 t4432 BubbleBarrierGravity on 24:1(Ranid) ability BubbleBarrierAbility Duration 0",
+      "261130-052716 t4704 BubbleBarrierGravity on 24:1(Ranid) ability OceanSageRecastAbility Duration 0",
+      "261130-052716 t11670 BubbleBarrierGravity on 243:2(Ranid) ability BubbleBarrierAbility Duration 0",
+      "261130-052716 t13210 BubbleBarrierGravity on 243:2(Ranid) ability BubbleBarrierAbility Duration 0"
     ],
     "VolatileWaterCharged|flight:rangeEnd": [
       "240402-051833 t7810 recorded rangeEnd predicted Hit@263057 678:2",
@@ -1739,8 +2075,13 @@
     ],
     "BubbleBarrierArea|duration:Knockback": [
       "240402-051833 t8422 recorded 0.259999990463257 predicted 0.27",
-      "250811-052814 t3301 recorded 0.259999990463257 predicted 0.27",
-      "250811-052814 t3729 recorded 0.259999990463257 predicted 0.27"
+      "250811-052857 t3301 recorded 0.259999990463257 predicted 0.27",
+      "250811-052857 t3729 recorded 0.259999990463257 predicted 0.27",
+      "261130-052716 t2081 recorded 0.259999990463257 predicted 0.27",
+      "261130-052716 t6701 recorded 0.259999990463257 predicted 0.27",
+      "261130-052716 t10345 recorded 0.259999990463257 predicted 0.27",
+      "261130-052716 t13171 recorded 0.259999990463257 predicted 0.27",
+      "261130-052716 t13171 recorded 0.259999990463257 predicted 0.27"
     ],
     "BubbleBarrierArea|knockback:targetWithin0.35": [
       "240402-051833 t8422 err 0.44 |TP-P0| 1.94"
@@ -1755,38 +2096,84 @@
       "240403-051412 t9748 recorded hit 544:3 predicted none",
       "240403-051412 t11068 recorded hit 568:3 predicted Hit@372976 568:3",
       "240403-051412 t11915 recorded hit 568:3 predicted RangeEnd@401827",
-      "250714-051224 t7635 recorded hit 587:2 predicted none",
-      "250714-051224 t10926 recorded hit 391:3 predicted Hit@366138 391:3",
-      "250714-051224 t12427 recorded hit 391:3 predicted none",
-      "250811-052814 t9348 recorded hit 719:2 predicted Hit@314225 719:2",
-      "250811-052814 t12008 recorded hit 467:3 predicted none",
-      "250811-052814 t15360 recorded hit 161:4 predicted none"
+      "250714-051246 t7635 recorded hit 587:2 predicted none",
+      "250714-051246 t7943 recorded hit 594:2 predicted Hit@267573 587:2",
+      "250714-051246 t10926 recorded hit 391:3 predicted Hit@366138 391:3",
+      "250714-051246 t12427 recorded hit 391:3 predicted none",
+      "250811-052857 t9348 recorded hit 719:2 predicted Hit@314225 719:2",
+      "250811-052857 t11946 recorded hit 467:3 predicted none"
     ],
     "Dive|heal(support)": [
       "240403-051412 t6245 26:1 dSupport 6 predicted 17 [Dive-\u003e26:1(Inquisitor):6(SpringWaterSelf), Dive-\u003e20:1(Nomad):11(SpringWater)] rises: 26:1(Inquisitor{ArenaInventoryManagerBuff,Dive})+6/room40",
-      "250811-052814 t3434 38:1 dSupport 6 predicted 24 [Dive-\u003e38:1(Inquisitor):6(SpringWaterSelf), Dive-\u003e32:1(Thorn):18(SpringWater)] rises: 38:1(Inquisitor{ArenaInventoryManagerBuff,Dive})+6/room19",
-      "250811-052814 t7271 787:1 dSupport 6 predicted 8 [Dive-\u003e787:1(Inquisitor):6(SpringWaterSelf), Dive-\u003e781:1(Thorn):2(SpringWater)] rises: 787:1(Inquisitor{ArenaInventoryManagerBuff,Ignite,Dive})+6/room40"
+      "250811-052857 t3434 38:1 dSupport 6 predicted 24 [Dive-\u003e38:1(Inquisitor):6(SpringWaterSelf), Dive-\u003e32:1(Thorn):18(SpringWater)] rises: 38:1(Inquisitor{ArenaInventoryManagerBuff,Dive})+6/room19",
+      "250811-052857 t7271 787:1 dSupport 6 predicted 8 [Dive-\u003e787:1(Inquisitor):6(SpringWaterSelf), Dive-\u003e781:1(Thorn):2(SpringWater)] rises: 787:1(Inquisitor{ArenaInventoryManagerBuff,Ignite,Dive})+6/room40"
     ],
     "TidalWaveTrance|spawn:TsunamiProjectile": [
       "240403-051412 t9604 predicted TsunamiProjectile at {X:6.411064 Y:4.686052} (Tsunami d=7.5); recorded owned spawns: EffectEventSpell",
-      "250811-052814 t6079 predicted TsunamiProjectile at {X:-3.093016 Y:0.9179069} (Tsunami d=7.6); recorded owned spawns: TsunamiProjectile,EffectEventSpell"
+      "250811-052857 t6079 predicted TsunamiProjectile at {X:-3.023046 Y:0.8389276} (Tsunami d=5.9); recorded owned spawns: TsunamiProjectile,EffectEventSpell"
     ],
     "recall:spawn TsunamiProjectile|explained": [
-      "250714-051224 t5358 recorded TsunamiProjectile spawn at  not predicted"
+      "250714-051246 t5358 recorded TsunamiProjectile spawn at  not predicted"
     ],
     "UnstableBubbleArea|knockback:Knockback": [
-      "250714-051224 t7727 predicted Knockback on 803:2(MrStumpy); recorded owned spawns this tick: ",
-      "250714-051224 t7731 predicted Knockback on 587:2(Alchemist); recorded owned spawns this tick: UnstableBubbleGravity-\u003e587:2"
+      "250714-051246 t6644 predicted Knockback on 606:2(ArenaDummy); recorded owned spawns this tick: UnstableBubbleGravity-\u003e606:2",
+      "250714-051246 t6647 predicted Knockback on 609:2(ArenaDummy); recorded owned spawns this tick: UnstableBubbleGravity-\u003e609:2",
+      "250714-051246 t7727 predicted Knockback on 803:2(MrStumpy); recorded owned spawns this tick: ",
+      "250714-051246 t7731 predicted Knockback on 587:2(Alchemist); recorded owned spawns this tick: UnstableBubbleGravity-\u003e587:2",
+      "250714-051246 t9959 predicted Knockback on 443:3(ArenaDummy); recorded owned spawns this tick: UnstableBubbleGravity-\u003e443:3",
+      "250714-051246 t9965 predicted Knockback on 436:3(ArenaDummy); recorded owned spawns this tick: UnstableBubbleGravity-\u003e436:3",
+      "261130-052716 t7730 predicted Knockback on 33:2(RiteOfBonesObject); recorded owned spawns this tick: ",
+      "261130-052716 t7736 predicted Knockback on 653:1(Ranid); recorded owned spawns this tick: UnstableBubbleGravity-\u003e653:1",
+      "261130-052716 t12393 predicted Knockback on 243:2(Ranid); recorded owned spawns this tick: UnstableBubbleGravity-\u003e243:2"
+    ],
+    "TidalWaveTrance|damage": [
+      "250714-051246 t11569 434:3 dDamage 0 predicted 15 [TidalWaveTrance-\u003e407:3(Druid):15]"
+    ],
+    "TsunamiProjectile|flight:hit": [
+      "250714-051246 t11574 recorded hit 407:3 predicted Hit@388040 407:3"
     ],
     "OceanSageWaterBarrierArea|buff:BubbleBarrierGravity": [
       "250728-062729 t3592 predicted BubbleBarrierGravity on 34:1(Psychopomp) (Gravity); recorded owned spawns this tick: Knockback-\u003e34:1",
-      "250728-062729 t3628 predicted BubbleBarrierGravity on 34:1(Psychopomp) (Gravity); recorded owned spawns this tick: EffectEventSpell-\u003e22:1"
+      "250728-062729 t3628 predicted BubbleBarrierGravity on 34:1(Psychopomp) (Gravity); recorded owned spawns this tick: EffectEventSpell-\u003e22:1",
+      "261130-052716 t4351 predicted BubbleBarrierGravity on 24:1(Ranid) (Gravity); recorded owned spawns this tick: ",
+      "261130-052716 t4703 predicted BubbleBarrierGravity on 24:1(Ranid) (Gravity); recorded owned spawns this tick: ",
+      "261130-052716 t11672 predicted BubbleBarrierGravity on 243:2(Ranid) (Gravity); recorded owned spawns this tick: ",
+      "261130-052716 t11686 predicted BubbleBarrierGravity on 243:2(Ranid) (Gravity); recorded owned spawns this tick: ",
+      "261130-052716 t13241 predicted BubbleBarrierGravity on 243:2(Ranid) (Gravity); recorded owned spawns this tick: "
     ],
     "recall:spawn HealingFountainWave|explained": [
       "250728-062729 t3652 recorded HealingFountainWave spawn at  not predicted"
     ],
     "TidalWaveTrance|knockback:targetWithin0.35": [
       "250728-062729 t6757 err 0.36 |TP-P0| 3.46"
+    ],
+    "OceanSageWaterBarrierArea|knockback:Knockback": [
+      "261130-052716 t1995 predicted Knockback on 18:1(Inquisitor); recorded owned spawns this tick: ",
+      "261130-052716 t3092 predicted Knockback on 18:1(Inquisitor); recorded owned spawns this tick: ",
+      "261130-052716 t3505 predicted Knockback on 18:1(Inquisitor); recorded owned spawns this tick: ",
+      "261130-052716 t4168 predicted Knockback on 18:1(Inquisitor); recorded owned spawns this tick: ",
+      "261130-052716 t7219 predicted Knockback on 647:1(Inquisitor); recorded owned spawns this tick: ",
+      "261130-052716 t7525 predicted Knockback on 647:1(Inquisitor); recorded owned spawns this tick: ",
+      "261130-052716 t8091 predicted Knockback on 647:1(Inquisitor); recorded owned spawns this tick: ",
+      "261130-052716 t8337 predicted Knockback on 647:1(Inquisitor); recorded owned spawns this tick: ",
+      "261130-052716 t10185 predicted Knockback on 241:2(Inquisitor); recorded owned spawns this tick: ",
+      "261130-052716 t10784 predicted Knockback on 241:2(Inquisitor); recorded owned spawns this tick: ",
+      "261130-052716 t11176 predicted Knockback on 241:2(Inquisitor); recorded owned spawns this tick: ",
+      "261130-052716 t11590 predicted Knockback on 241:2(Inquisitor); recorded owned spawns this tick: ",
+      "261130-052716 t12588 predicted Knockback on 241:2(Inquisitor); recorded owned spawns this tick: ",
+      "261130-052716 t13322 predicted Knockback on 241:2(Inquisitor); recorded owned spawns this tick: "
+    ],
+    "JawsArea|buff:JawsSwallowedDebuff": [
+      "261130-052716 t11347 predicted JawsSwallowedDebuff on 458:2(RiteOfBonesObject) (Swallowed); recorded owned spawns this tick: JawsRecastBuff-\u003e241:2,JawsSwallowedDebuff-\u003e243:2"
+    ],
+    "TidalWaveTrance|energy": [
+      "261130-052716 t11589 241:2 dEnergy 6 predicted 7 [TidalWaveTrance:7]"
+    ],
+    "recall:UnstableBubbleGravity|explained": [
+      "261130-052716 t12405 UnstableBubbleGravity on 243:2(Ranid) ability UnstableBubbleAbility Duration 0"
+    ],
+    "UnstableBubbleArea|damage": [
+      "261130-052716 t12420 241:2 dDamage 0 predicted 26 [UnstableBubbleArea-\u003e243:2(Ranid):26]"
     ]
   },
   "scripts": [

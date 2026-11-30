@@ -183,6 +183,8 @@ namespace DataHost.Kits.Shifu
             public static bool JavelinWallLeap = true;
             public static float JavelinWallStop = 0.8f;
             /// <summary>ReadiedOffense: the readiness buff (KunjuMeleeAttackBuff) is applied when Fleetfoot ends (else on cast).</summary>
+            /// <summary>Meditation heals allies only, not Shifu (v410 261130-052133: 8/8 Fleetfoot / Tempest Rush casts with Meditation, no Shifu heal while hurt).</summary>
+            public static bool MeditationExcludesSelf = true;
             public static bool ReadinessOnFleetfootEnd = true;
             /// <summary>ReadiedOffense needs a hit during Fleetfoot: 0 no, 1 a SpearSlash-family hit, 2 any hit by Shifu's objects.</summary>
             public static float ReadinessNeedsHit = 1;
@@ -407,7 +409,7 @@ namespace DataHost.Kits.Shifu
 
     // ---------------------------------------------------------------- Fleetfoot / Tempest Rush
     /// <summary>Haste buffs (Effects fold SpeedModifier). ReadiedOffense: readiness (KunjuMeleeAttackBuff) when Fleetfoot ends; SwiftFeet:
-    /// SwiftFeetBuff BonusDuration after it; Meditation heals allies within Radius on the cast.</summary>
+    /// SwiftFeetBuff BonusDuration after it; Meditation heals allies (not Shifu, v410) within Radius on the cast.</summary>
     public sealed class FleetfootScript : KitScript
     {
         readonly ShifuData d;
@@ -421,7 +423,7 @@ namespace DataHost.Kits.Shifu
             {
                 Vector2 p; if (!ctx.TryPosition(o.Owner, out p)) return;
                 foreach (var c in ctx.Characters)
-                    if (c.Team == o.Team && !c.IsDead && d.IsCharacter(c) && V2.Dist(c.Position, p) <= d.MeditationRadius + c.SpellCollisionRadius) d.Heal(ctx, o, c.Id, d.MeditationHeal, "Meditation");
+                    if (c.Team == o.Team && !c.IsDead && d.IsCharacter(c) && !(ShifuKit.Measured.MeditationExcludesSelf && c.Id == o.Owner) && V2.Dist(c.Position, p) <= d.MeditationRadius + c.SpellCollisionRadius) d.Heal(ctx, o, c.Id, d.MeditationHeal, "Meditation");
             }
         }
         public override void OnRemoved(IKitContext ctx, KitObject o, string reason)

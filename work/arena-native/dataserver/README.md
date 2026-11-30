@@ -53,41 +53,80 @@ Reports are `outputs/Data host - <report>`. Kit scripts: `Kits/KitApi.cs` (hooks
 
 Each kit has a replay gate `bin/<Champion>Gate.exe` and report `outputs/Data host - <Champion> kit gate.json` (kit
 table, measured switches with the rate of each alternative, what remains, change requests). v410 evidence for 10
-champions; the other 18 use the v409 replays (gameplay identical; `data/v409/`).
+champions; the other 18 use the v409 replays (gameplay identical; `data/v409/`). Since 2026-11-30 the 12 kits whose evidence column reads
+"v409 ... · v410 ..." read both sets (section "v410 evidence fold" below); their numbers come from the 2026-11-30 run with the
+friend's recordings (`--replays-dir`).
 
 | Champion (retail folder) | Kit-table checks | Evidence |
 | --- | --- | --- |
 | Freya (Ravener) | 1,093/1,102 (99.2%) | v410 |
-| Varesh (Inhibitor) | 1,095/1,109 (98.7%) | v409 extra recordings only |
-| Shifu (Spearmaster) | 3,295/3,375 (97.6%) | v409 |
-| Pearl (Inquisitor) | 4,234/4,347 (97.4%) | v409 |
+| Varesh (Inhibitor) | 1,948/1,991 (97.8%) | v409 1,095/1,109 · v410 853/882 (training 050811; match 053559 via the friend's Varesh client) |
+| Shifu (Spearmaster) | 4,236/4,345 (97.5%) | v409 3,853/3,959 (base 3,295/3,375 + friend) · v410 383/386 |
+| Pearl (Inquisitor) | 5,110/5,282 (96.7%) | v409 4,378/4,500 (base 4,234/4,347 + friend) · v410 732/782 |
 | Lucie (Alchemist) | 1,292/1,327 (97.4%) | v410 |
 | Poloma (Psychopomp) | 3,494/3,590 (97.3%) | v410 |
-| Jumong (Seeker) | 4,953/5,090 (97.3%) | v409 |
-| Shen Rao (DragonLord) | 3,689/3,793 (97.3%) | v409 |
+| Jumong (Seeker) | 5,255/5,408 (97.2%) | v409 4,953/5,090 · v410 302/318 |
+| Shen Rao (DragonLord) | 3,923/4,041 (97.1%) | v409 3,689/3,793 · v410 234/248 |
 | Thorn (Thorn) | 2,706/2,783 (97.2%) | v410 |
-| Ezmo (Stormcaller) | 9,219/9,493 (97.1%) | v409 |
-| Croak (Ranid) | 4,994/5,153 (96.9%) | v409 |
+| Ezmo (Stormcaller) | 10,139/10,448 (97.0%) | v409 9,219/9,493 · v410 920/955 |
+| Croak (Ranid) | 6,020/6,229 (96.6%) | v409 4,994/5,153 · v410 1,026/1,076 (friend's Croak client) |
 | Zander (MirrorMage) | 5,720/5,905 (96.9%) | v410 |
 | Blossom (Druid) | 14,847/15,329 (96.9%) | v409 |
 | Sirius (Astronomer) | 4,030/4,163 (96.8%) | v410 |
-| Taya (Nomad) | 2,620/2,713 (96.6%) | v409 |
+| Taya (Nomad) | 2,796/2,894 (96.6%) | v409 2,627/2,717 (was 2,620/2,713; X-Strike cross fix) · v410 169/177 |
 | Pestilus (BloodPriest) | 14,217/14,705 (96.7%) | v409 |
 | Jade (Gunner) | 38,477/39,985 (96.2%) | v409 (40 recordings) |
-| Destiny (MetalWarden) | 484/503 (96.2%) | v409, one match only |
+| Destiny (MetalWarden) | 653/673 (97.0%) | v409 484/503 (one match) · v410 169/170 (training 050811) |
 | Rook (Glutton) | 4,475/4,662 (96.0%) | v409 |
 | Bakko (Vanguard) | 7,354/7,671 (95.9%) | v409 |
-| Ulric (Paladin) | 1,091/1,142 (95.5%) | v410 |
+| Ulric (Paladin) | 5,259/5,740 (91.6%) | v410 1,106/1,157 (was 1,091/1,142) · v409 4,153/4,583 newly read (team heal/support rows weak) |
 | Raigon (Swordmaster) | 1,185/1,243 (95.3%) | v410 |
-| Iva (Engineer) | 4,749/5,011 (94.8%) | v409 |
-| Ruh Kaan (Harbinger) | 2,160/2,282 (94.7%) | v409 |
+| Iva (Engineer) | 7,060/7,490 (94.3%) | v409 6,713/7,110 (base 4,749/5,011 + the friend's new match 250717-044126) · v410 347/380 (friend's Iva client) |
+| Ruh Kaan (Harbinger) | 2,362/2,492 (94.8%) | v409 2,160/2,282 · v410 202/210 (friend's Ruh Kaan client) |
 | Ashka (Igniter) | 2,620/2,815 (93.1%) | v410 |
 | Jamila (Stalker) | 4,785/5,192 (92.2%) | v409 |
 | Alysia (FrostMage) | 6,076/6,624 (91.7%; 97.8% without per-tick Chill-meter rows) | v410 |
 | Oldur (Herald) | 7,058/7,737 (91.2%) | v409 |
 
-All 28: 162,012/168,844 checks (96.0%). Rites never equipped in any recording are scripted from retail constants
-but unverified; each report lists them.
+All 28: 174,190/181,866 checks (95.8%; the 16 kits not rerun keep their 2026-11-29 numbers). Rites never equipped in any
+recording are scripted from retail constants but unverified; each report lists them.
+
+### v410 evidence fold (2026-11-30)
+
+Seven v410 recordings (`261130-050621` and `-050811` training; `-051444`, `-051734`, `-052127`, `-052716`, `-053559` private 1v1) and the
+friend's recordings (`D:\Battlerite replays\friend-replays`: the other client of the five private matches plus 23 v409 matches from 2025)
+were folded into 12 kit gates (Destiny, Varesh, Ulric, Taya, Ruh Kaan, Shen Rao, Iva, Jumong, Shifu, Pearl, Croak, Ezmo).
+- `Kits/Tools/GateEvidence.cs` (compiled into every gate exe by `Build-Kit`): replay sets v409 (`data/v409` schema) and v410
+  (`NetworkSchema.Default`), `--replays-dir <dir>[,<dir>]` for extra folders, per-version tallies (report `summary.byVersion` = v409 / v410 /
+  combined kit-table and all-attributed totals plus per-check counts). The gates keep their historical v409 list, so the v409 base totals
+  are unchanged (checked for all 12 without `--replays-dir`; Taya improved). Extra-folder recordings are matched by header
+  `MatchIdAsArray`: a recording of a match already counted replaces it only when its client (`LocalUserId`) played the gate's champion
+  (owner-only fields such as AbilityStateSystem), otherwise it is dropped; matches not counted yet are added. Of the friend's 28: 5 v410 and
+  18 v409 are the other client of counted matches, 5 v409 are new matches (250717-041705, -043101, -044126, -045435, -050852). TRAINING
+  and header-less recordings are scanned for every champion (the header lists only the champion picked first; 050811 switches to Destiny
+  and Varesh).
+- ClientReplays rotation: the game keeps the 50 newest recordings. The seven new ones evicted 240124-082340, 240325-061509/062249/063225/
+  064701 and 240402-044051 (restored from `work/native-retail/client/Battlerite/ClientReplays`) and 240124-081552 (Oldur evidence, no
+  copy anywhere: the Oldur gate loses that match on its next run). `data/replays-archive/` (git-ignored) now holds every retail recording,
+  and gates search it right after the installed folder.
+- `build_kit_census.ps1` builds `bin/RiteCensus.exe`: champions, battlerite timeline (draft sets vs sets in play) and spawned objects per
+  rite window; `outputs/Data host - rite census 261130.json`.
+- Kit rules corrected by v410 (v409 totals unchanged or better): Destiny Pinball DamageList index also advances per bounce (11/11); Varesh
+  Shatter/Crush EnergyGain per character hit (3/3 multi-hit ticks); Taya Cross Cut +2 on every X-Strike hit plus +4 on a cross, a cross
+  hit stuns again, the cross window runs half a tick past the 0.1 s mark, Cross Cut +2 on Spinning Boomerang (v409 +7 checks); Shifu
+  Meditation heals allies only (8/8); Jumong Rejuvenating Shot adds Healing 6 to the consume heal (2/2); Ezmo Keep Away pushes along the
+  flight by TargetRange x 1.2 instead of pulling (10/10). Gate fixes: Destiny/Varesh ignore damage on ArenaInvinciDummy/ArenaRangeDummy
+  (the Ulric rule); Destiny Charged Bolt dummy drops use the same 0.13 quantization band as player damage.
+- Data-only rules now confirmed: Varesh Hand of Punishment (18/18), Crush (18/19), Devastation, Return (5 recast releases), Inhibitor
+  swap (39 InihibitorShatterAbility releases); Shen Rao Jet Stream (5/5), Soaring Thunder (6/6); Iva Heavy Rocket slow (3/3), Flip The
+  Switch tractor (6/6); Croak Noxious Reaction = Immobilize 1 s (10/10); Shifu Spear Lunge (43/43); Destiny Transformer (+2 Pinball
+  bounces by object count). Seen but still unscripted: Shen Rao Absorbtion / Grand Arrival / Puppeteer / Regal Aura / Overrule, Iva All
+  Systems Operational (one OilBlasterMachineGun), Varesh Kinetic Corruption (4 unexplained Corruption buffs from Kinetic Energy).
+- Open from v410: Varesh Wuju Reform fly knockback TargetPosition 3/7 (v409 44/44) and an Inhibitor's Guard recast while the old guard
+  lives (shield rise 0); Taya Spinning Boomerang stun missing once; Jumong Black Arrow / Guided Arrow +4 once each (Prowl?); Pearl Ocean
+  Sage / Bubble Barrier gravity one tick late and Knockback Duration 0.26 vs 0.27; Croak Blade Strike hits the gate seeds that deal no
+  damage (Pearl negation not modelled); Ezmo Siphon Life on RiteOfBonesObject deals and heals double; Shen Rao Dismissal knockback and
+  energy missing twice; Ulric v409 team heal/support rows (first time read).
 
 Other gates: isolated drills `build_drills.ps1 -Run` (1,500 scenarios: 1,471 pass / 3 fail / 26 unknown after the 2026-11-29 corrections, each listed with its source (replay, data-only or rig) in `outputs/Data host - drills.md`; the 3 left need two patches outside Kits/Drills: Effects/Damage.cs HitModifiers must not count DirectionalShield DamageFactor as outgoing damage (Blossom Puff, Ezmo ArcaneBarrage), MatchSim must keep constant-less generic objects owned by a kit script alive (Thorn EvilClutch -> Whiplash)), exactness
 pass `build_exact.ps1 -Run` (noise vs real failures), retail-code oracle `build_oracle.ps1`, retail server branches

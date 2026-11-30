@@ -1,14 +1,465 @@
 {
   "scope": "Ulric kit scripts (dataserver/Kits/Ulric; retail folder Characters\\Paladin, champion type 1455985392) replay-seeded against every v410 recording with a Paladin. Effects predicted by the scripts are compared with the recorded server on the same tick. Flights use the Projectile component on the recorded spawn seed; melee hit lists use the recorded TargetsHit; dash contacts, piercing hits, Aegis hits and shield blocks are host events seeded from the recording.",
   "summary": {
-    "kitTableChecks": 1142,
-    "kitTablePass": 1091,
-    "kitTableRate": 95.53,
-    "allAttributedChecks": 1218,
-    "allAttributedPass": 1163,
-    "allAttributedRate": 95.48
+    "byVersion": {
+      "v409": {
+        "recordings": [
+          "240325-064701.clientreplay",
+          "240402-051833.clientreplay",
+          "250714-052104.clientreplay",
+          "250729-184312.clientreplay",
+          "friend-replays\\250717-050852.clientreplay"
+        ],
+        "kitTableChecks": 4583,
+        "kitTablePass": 4153,
+        "kitTableRate": 90.62,
+        "allAttributedChecks": 4905,
+        "allAttributedPass": 4425,
+        "allAttributedRate": 90.21,
+        "checks": {
+          "(none predicted)|damage": "0/35",
+          "(none predicted)|energy": "0/84",
+          "(none predicted)|heal(support)": "0/28",
+          "(not visible to the recorder)|AegisOfValor buff": "1/1",
+          "(not visible to the recorder)|Crusade buff": "2/2",
+          "(not visible to the recorder)|DivineShieldProjectile buff": "21/21",
+          "(not visible to the recorder)|HammerOfJusticeCharged buff": "58/58",
+          "(not visible to the recorder)|Intervene buff": "40/40",
+          "(not visible to the recorder)|InterveneExtended buff": "1/1",
+          "(not visible to the recorder)|LawBringerProjectile buff": "2/2",
+          "(self heal under enemy damage)|DivineShieldBuff": "29/29",
+          "(self heal under enemy damage)|HolyLight": "18/18",
+          "(self heal under enemy damage)|Intervene": "3/3",
+          "(support from absorbed shield)|rise": "124/124",
+          "AegisOfValorBuff|shield": "21/21",
+          "AegisOfValor|buff:Incapacitate": "9/9",
+          "AegisOfValor|damage": "8/9",
+          "AegisOfValor|damage(dummy health)": "0/1",
+          "AegisOfValor|duration:Incapacitate": "9/9",
+          "AegisOfValor|spawn:AegisOfValorInAirSpell": "10/10",
+          "Crusade|buff:HaloShieldBuff": "1/2",
+          "Crusade|buff:Lightbringer": "2/2",
+          "Crusade|damage(dummy health)": "2/2",
+          "Crusade|duration:HaloShieldBuff": "1/1",
+          "Crusade|duration:Lightbringer": "2/2",
+          "Crusade|heal(self health)": "1/1",
+          "Crusade|heal(support)": "1/1",
+          "Crusade|shield": "1/2",
+          "DivineShieldBuff|heal(self health)": "69/96",
+          "DivineShieldBuff|heal(support)": "74/117",
+          "DivineShieldBuff|heal(support, shield live)": "8/8",
+          "DivineShieldBuff|spawn:DivineShieldProjectile": "70/70",
+          "DivineShieldProjectile|buff:BlindingLightBlind": "54/57",
+          "DivineShieldProjectile|buff:RadiantHitBuff": "54/57",
+          "DivineShieldProjectile|damage": "59/62",
+          "DivineShieldProjectile|duration:BlindingLightBlind": "54/54",
+          "DivineShieldProjectile|duration:Knockback": "54/54",
+          "DivineShieldProjectile|energy": "50/53",
+          "DivineShieldProjectile|flight:other(consistent)": "49/50",
+          "DivineShieldProjectile|flight:rangeEnd": "124/130",
+          "DivineShieldProjectile|knockback:Knockback": "54/57",
+          "DivineShieldProjectile|knockback:targetWithin0.35": "54/54",
+          "HammerOfJusticeCharged|buff:Stun": "50/56",
+          "HammerOfJusticeCharged|damage": "74/76",
+          "HammerOfJusticeCharged|damage(dummy health)": "39/49",
+          "HammerOfJusticeCharged|duration:Stun": "50/50",
+          "HammerOfJusticeCharged|energy": "70/90",
+          "HammerOfJusticeSecond|damage": "29/30",
+          "HammerOfJusticeSecond|damage(dummy health)": "60/60",
+          "HammerOfJusticeSecond|energy": "72/73",
+          "HammerOfJustice|damage": "82/88",
+          "HammerOfJustice|damage(dummy health)": "85/85",
+          "HammerOfJustice|energy": "132/136",
+          "HolyLight|energy": "88/125",
+          "HolyLight|heal(self health)": "73/86",
+          "HolyLight|heal(support)": "84/149",
+          "HolyLight|heal(support, shield live)": "5/5",
+          "InterveneExtended|buff:Lightbringer": "0/2",
+          "InterveneExtended|damage": "2/2",
+          "InterveneExtended|duration:Knockback": "1/1",
+          "InterveneExtended|energy": "1/2",
+          "InterveneExtended|heal(self health)": "1/1",
+          "InterveneExtended|heal(support)": "0/1",
+          "InterveneExtended|knockback:Knockback": "1/1",
+          "InterveneExtended|knockback:targetWithin0.35": "1/1",
+          "Intervene|buff:HaloShieldBuff": "20/40",
+          "Intervene|buff:Lightbringer": "130/138",
+          "Intervene|buff:Penitence": "14/14",
+          "Intervene|damage": "76/76",
+          "Intervene|damage(dummy health)": "14/15",
+          "Intervene|duration:HaloShieldBuff": "20/20",
+          "Intervene|duration:Knockback": "62/62",
+          "Intervene|duration:Lightbringer": "130/130",
+          "Intervene|duration:Penitence": "14/14",
+          "Intervene|energy": "102/109",
+          "Intervene|heal(self health)": "61/66",
+          "Intervene|heal(support)": "56/64",
+          "Intervene|heal(support, shield live)": "5/5",
+          "Intervene|knockback:Knockback": "62/63",
+          "Intervene|knockback:targetWithin0.35": "36/62",
+          "Intervene|shield": "20/38",
+          "Intervene|shield(under enemy damage)": "1/2",
+          "LawBringerLeap|spawn:LawBringerProjectile": "26/26",
+          "LawBringerProjectile|buff:LawBringerInAir": "11/11",
+          "LawBringerProjectile|damage": "11/11",
+          "LawBringerProjectile|damage(dummy health)": "2/2",
+          "LawBringerProjectile|duration:LawBringerInAir": "11/11",
+          "LawBringerProjectile|flight:hit": "13/13",
+          "LawBringerProjectile|flight:other(consistent)": "2/2",
+          "LawBringerProjectile|flight:rangeEnd": "11/11",
+          "Sanctuary|buff:SanctuaryShield": "5/5",
+          "Sanctuary|duration:SanctuaryShield": "5/5",
+          "Sanctuary|heal(self health)": "3/3",
+          "Sanctuary|heal(support)": "3/3",
+          "Sanctuary|shield": "5/5",
+          "SmiteBuff|buff:HaloShieldBuff": "102/102",
+          "SmiteBuff|duration:HaloShieldBuff": "102/102",
+          "SmiteBuff|shield": "98/98",
+          "SmiteBuff|shield(under enemy damage)": "4/4",
+          "SmiteProjectileSecond|damage": "50/50",
+          "SmiteProjectileSecond|damage(dummy health)": "11/12",
+          "SmiteProjectileSecond|energy": "53/53",
+          "SmiteProjectileSecond|flight:hit": "58/62",
+          "SmiteProjectileSecond|flight:other(consistent)": "10/12",
+          "SmiteProjectileSecond|flight:rangeEnd": "22/23",
+          "SmiteProjectileThird|damage": "47/49",
+          "SmiteProjectileThird|damage(dummy health)": "23/23",
+          "SmiteProjectileThird|energy": "46/46",
+          "SmiteProjectileThird|flight:hit": "56/60",
+          "SmiteProjectileThird|flight:other(consistent)": "5/5",
+          "SmiteProjectileThird|flight:rangeEnd": "23/25",
+          "SmiteProjectile|damage": "50/51",
+          "SmiteProjectile|damage(dummy health)": "12/12",
+          "SmiteProjectile|energy": "56/56",
+          "SmiteProjectile|flight:hit": "61/63",
+          "SmiteProjectile|flight:other(consistent)": "3/3",
+          "SmiteProjectile|flight:rangeEnd": "32/35",
+          "recall:AegisOfValorInAirSpell|explained": "10/18",
+          "recall:ArenaEquipmentAegisOfSymphonyBuff|explained": "0/3",
+          "recall:ArenaEquipmentAegisOfSymphonyLastStand|explained": "0/10",
+          "recall:ArenaEquipmentHeartOfBoulderPassBuff|explained": "0/2",
+          "recall:ArenaEquipmentHeartOfBoulderPassInvulnerableBuff|explained": "0/2",
+          "recall:BlindingLightBlind|explained": "54/58",
+          "recall:BushStealth|explained": "0/3",
+          "recall:DivineShieldProjectile|explained": "70/70",
+          "recall:HaloShieldBuff|explained": "123/126",
+          "recall:Incapacitate|explained": "9/10",
+          "recall:Knockback|explained": "117/141",
+          "recall:LawBringerInAir|explained": "11/11",
+          "recall:LawBringerProjectile|explained": "26/26",
+          "recall:Lightbringer|explained": "132/160",
+          "recall:Penitence|explained": "14/14",
+          "recall:RadiantHitBuff|explained": "54/59",
+          "recall:SanctuaryShield|explained": "5/5",
+          "recall:Slow|explained": "0/2",
+          "recall:Stun|explained": "50/53"
+        }
+      },
+      "v410": {
+        "recordings": [
+          "261124-060238.clientreplay",
+          "261126-032744.clientreplay",
+          "261130-050621.clientreplay",
+          "261130-050811.clientreplay"
+        ],
+        "kitTableChecks": 1157,
+        "kitTablePass": 1106,
+        "kitTableRate": 95.59,
+        "allAttributedChecks": 1233,
+        "allAttributedPass": 1178,
+        "allAttributedRate": 95.54,
+        "checks": {
+          "(invulnerable training dummy)|Crusade damage": "1/1",
+          "(invulnerable training dummy)|HammerOfJustice damage": "3/3",
+          "(invulnerable training dummy)|HammerOfJusticeCharged damage": "2/2",
+          "(invulnerable training dummy)|HammerOfJusticeSecond damage": "5/5",
+          "(invulnerable training dummy)|SmiteProjectile damage": "2/2",
+          "(invulnerable training dummy)|SmiteProjectileSecond damage": "1/1",
+          "(invulnerable training dummy)|SmiteProjectileThird damage": "1/1",
+          "(none predicted)|damage": "0/9",
+          "(none predicted)|energy": "0/22",
+          "(not visible to the recorder)|AegisOfValor buff": "1/1",
+          "(not visible to the recorder)|Crusade buff": "1/1",
+          "(not visible to the recorder)|DivineShieldProjectile buff": "3/3",
+          "(not visible to the recorder)|HammerOfJusticeCharged buff": "14/14",
+          "(not visible to the recorder)|Intervene buff": "7/7",
+          "(not visible to the recorder)|LawBringerProjectile buff": "1/1",
+          "(self heal under enemy damage)|DivineShieldBuff": "5/5",
+          "(support from absorbed shield)|rise": "44/44",
+          "AegisOfValorBuff|shield": "7/7",
+          "AegisOfValor|buff:Incapacitate": "5/5",
+          "AegisOfValor|damage": "5/5",
+          "AegisOfValor|damage(dummy health)": "0/1",
+          "AegisOfValor|duration:Incapacitate": "5/5",
+          "AegisOfValor|spawn:AegisOfValorInAirSpell": "6/6",
+          "DivineShieldBuff|heal(self health)": "19/22",
+          "DivineShieldBuff|heal(support)": "20/27",
+          "DivineShieldBuff|spawn:DivineShieldProjectile": "16/16",
+          "DivineShieldProjectile|buff:BlindingLightBlind": "12/13",
+          "DivineShieldProjectile|buff:RadiantHitBuff": "12/13",
+          "DivineShieldProjectile|damage": "13/14",
+          "DivineShieldProjectile|duration:BlindingLightBlind": "12/12",
+          "DivineShieldProjectile|duration:Knockback": "12/12",
+          "DivineShieldProjectile|energy": "9/10",
+          "DivineShieldProjectile|flight:other(consistent)": "9/9",
+          "DivineShieldProjectile|flight:rangeEnd": "29/29",
+          "DivineShieldProjectile|knockback:Knockback": "12/13",
+          "DivineShieldProjectile|knockback:targetWithin0.35": "12/12",
+          "HammerOfJusticeCharged|buff:Stun": "17/18",
+          "HammerOfJusticeCharged|damage": "21/22",
+          "HammerOfJusticeCharged|damage(dummy health)": "7/8",
+          "HammerOfJusticeCharged|duration:Stun": "17/17",
+          "HammerOfJusticeCharged|energy": "23/24",
+          "HammerOfJusticeSecond|damage": "9/10",
+          "HammerOfJusticeSecond|damage(dummy health)": "19/19",
+          "HammerOfJusticeSecond|energy": "29/30",
+          "HammerOfJustice|damage": "21/23",
+          "HammerOfJustice|damage(dummy health)": "20/20",
+          "HammerOfJustice|energy": "38/39",
+          "HolyLight|energy": "53/57",
+          "HolyLight|heal(self health)": "32/39",
+          "HolyLight|heal(support)": "67/71",
+          "Intervene|buff:Lightbringer": "17/17",
+          "Intervene|buff:Penitence": "13/13",
+          "Intervene|damage": "14/14",
+          "Intervene|damage(dummy health)": "3/3",
+          "Intervene|duration:Knockback": "13/13",
+          "Intervene|duration:Lightbringer": "17/17",
+          "Intervene|duration:Penitence": "13/13",
+          "Intervene|energy": "19/19",
+          "Intervene|heal(self health)": "9/9",
+          "Intervene|heal(support)": "8/9",
+          "Intervene|knockback:Knockback": "13/13",
+          "Intervene|knockback:targetWithin0.35": "8/13",
+          "LawBringerLeap|spawn:LawBringerProjectile": "9/9",
+          "LawBringerProjectile|buff:LawBringerInAir": "5/5",
+          "LawBringerProjectile|damage": "5/5",
+          "LawBringerProjectile|damage(dummy health)": "1/1",
+          "LawBringerProjectile|duration:LawBringerInAir": "5/5",
+          "LawBringerProjectile|flight:hit": "6/6",
+          "LawBringerProjectile|flight:rangeEnd": "3/3",
+          "Sanctuary|buff:SanctuaryShield": "1/1",
+          "Sanctuary|duration:SanctuaryShield": "1/1",
+          "Sanctuary|heal(self health)": "1/1",
+          "Sanctuary|heal(support)": "1/1",
+          "Sanctuary|shield": "1/1",
+          "SmiteBuff|buff:HaloShieldBuff": "27/27",
+          "SmiteBuff|duration:HaloShieldBuff": "27/27",
+          "SmiteBuff|shield": "26/26",
+          "SmiteBuff|shield(under enemy damage)": "1/1",
+          "SmiteProjectileSecond|damage": "13/13",
+          "SmiteProjectileSecond|energy": "11/11",
+          "SmiteProjectileSecond|flight:hit": "14/14",
+          "SmiteProjectileSecond|flight:other(consistent)": "3/3",
+          "SmiteProjectileSecond|flight:rangeEnd": "9/9",
+          "SmiteProjectileThird|damage": "16/17",
+          "SmiteProjectileThird|energy": "14/14",
+          "SmiteProjectileThird|flight:hit": "17/18",
+          "SmiteProjectileThird|flight:other(consistent)": "2/2",
+          "SmiteProjectileThird|flight:rangeEnd": "1/2",
+          "SmiteProjectile|damage": "15/15",
+          "SmiteProjectile|energy": "14/14",
+          "SmiteProjectile|flight:hit": "17/17",
+          "SmiteProjectile|flight:other(consistent)": "3/3",
+          "SmiteProjectile|flight:rangeEnd": "9/9",
+          "recall:AegisOfValorInAirSpell|explained": "6/6",
+          "recall:BlindingLightBlind|explained": "12/13",
+          "recall:DivineShieldProjectile|explained": "16/16",
+          "recall:HaloShieldBuff|explained": "27/27",
+          "recall:Incapacitate|explained": "5/5",
+          "recall:Knockback|explained": "25/28",
+          "recall:LawBringerInAir|explained": "5/5",
+          "recall:LawBringerProjectile|explained": "9/9",
+          "recall:Lightbringer|explained": "17/17",
+          "recall:Penitence|explained": "13/13",
+          "recall:RadiantHitBuff|explained": "12/13",
+          "recall:SanctuaryShield|explained": "1/1",
+          "recall:Slow|explained": "0/1",
+          "recall:Stun|explained": "17/17"
+        }
+      },
+      "replaysDirs": [
+        "D:\\Battlerite replays\\friend-replays"
+      ],
+      "extraRecordings": [
+        {
+          "recording": "250714-052126.clientreplay",
+          "folder": "D:\\Battlerite replays\\friend-replays",
+          "version": 409,
+          "sameMatchAs": "250714-052104.clientreplay",
+          "decision": "dropped (duplicate perspective of a counted match)"
+        },
+        {
+          "recording": "250717-050852.clientreplay",
+          "folder": "D:\\Battlerite replays\\friend-replays",
+          "version": 409,
+          "decision": "new match"
+        },
+        {
+          "recording": "250729-184341.clientreplay",
+          "folder": "D:\\Battlerite replays\\friend-replays",
+          "version": 409,
+          "sameMatchAs": "250729-184312.clientreplay",
+          "decision": "dropped (duplicate perspective of a counted match)"
+        }
+      ],
+      "combined": {
+        "recordings": 9,
+        "kitTableChecks": 5740,
+        "kitTablePass": 5259,
+        "kitTableRate": 91.62,
+        "allAttributedChecks": 6138,
+        "allAttributedPass": 5603,
+        "allAttributedRate": 91.28
+      }
+    },
+    "kitTableChecks": 5740,
+    "kitTablePass": 5259,
+    "kitTableRate": 91.62,
+    "allAttributedChecks": 6138,
+    "allAttributedPass": 5603,
+    "allAttributedRate": 91.28
   },
   "replays": [
+    {
+      "recording": "240402-051833.clientreplay",
+      "paladin": [
+        "22:1",
+        "678:2",
+        "540:5",
+        "414:6"
+      ],
+      "ticks": 19396,
+      "scriptedObjects": 359,
+      "rites": {
+        "22:1": [
+          "EnchantedWeaponUpgrade",
+          "PenitenceUpgrade",
+          "LightsEmbraceUpgrade",
+          "HaloUpgrade",
+          "HolyFireUpgrade"
+        ],
+        "678:2": [
+          "EnchantedWeaponUpgrade",
+          "PenitenceUpgrade",
+          "LightsEmbraceUpgrade",
+          "HaloUpgrade",
+          "HolyFireUpgrade"
+        ],
+        "540:5": [
+          "EnchantedWeaponUpgrade",
+          "PenitenceUpgrade",
+          "LightsEmbraceUpgrade",
+          "HaloUpgrade",
+          "HolyFireUpgrade"
+        ],
+        "414:6": [
+          "EnchantedWeaponUpgrade",
+          "PenitenceUpgrade",
+          "LightsEmbraceUpgrade",
+          "HaloUpgrade",
+          "HolyFireUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "250714-052104.clientreplay",
+      "paladin": [
+        "32:1",
+        "240:2",
+        "613:3",
+        "529:4",
+        "464:5"
+      ],
+      "ticks": 23101,
+      "scriptedObjects": 441,
+      "rites": {
+        "32:1": [
+          "DevotionUpgrade",
+          "DivineProtectionNewUpgrade",
+          "LightsEmbraceUpgrade",
+          "HaloUpgrade",
+          "HolyFireUpgrade"
+        ],
+        "240:2": [
+          "DevotionUpgrade",
+          "DivineProtectionNewUpgrade",
+          "LightsEmbraceUpgrade",
+          "HaloUpgrade",
+          "HolyFireUpgrade"
+        ],
+        "613:3": [
+          "DevotionUpgrade",
+          "DivineProtectionNewUpgrade",
+          "LightsEmbraceUpgrade",
+          "HaloUpgrade",
+          "HolyFireUpgrade"
+        ],
+        "529:4": [
+          "DevotionUpgrade",
+          "DivineProtectionNewUpgrade",
+          "LightsEmbraceUpgrade",
+          "HaloUpgrade",
+          "HolyFireUpgrade"
+        ],
+        "464:5": [
+          "DevotionUpgrade",
+          "DivineProtectionNewUpgrade",
+          "LightsEmbraceUpgrade",
+          "HaloUpgrade",
+          "HolyFireUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "250729-184312.clientreplay",
+      "paladin": [
+        "20:1",
+        "775:1",
+        "697:2",
+        "522:3",
+        "322:4"
+      ],
+      "ticks": 20799,
+      "scriptedObjects": 335,
+      "rites": {
+        "20:1": [
+          "DevotionUpgrade",
+          "HolyFireUpgrade",
+          "HaloUpgrade",
+          "LightsEmbraceUpgrade",
+          "InitiationUpgrade"
+        ],
+        "775:1": [
+          "DevotionUpgrade",
+          "HolyFireUpgrade",
+          "HaloUpgrade",
+          "LightsEmbraceUpgrade",
+          "InitiationUpgrade"
+        ],
+        "697:2": [
+          "DevotionUpgrade",
+          "HolyFireUpgrade",
+          "HaloUpgrade",
+          "LightsEmbraceUpgrade",
+          "InitiationUpgrade"
+        ],
+        "522:3": [
+          "DevotionUpgrade",
+          "HolyFireUpgrade",
+          "HaloUpgrade",
+          "LightsEmbraceUpgrade",
+          "InitiationUpgrade"
+        ],
+        "322:4": [
+          "DevotionUpgrade",
+          "HolyFireUpgrade",
+          "HaloUpgrade",
+          "LightsEmbraceUpgrade",
+          "InitiationUpgrade"
+        ]
+      }
+    },
     {
       "recording": "261124-060238.clientreplay",
       "paladin": [
@@ -68,6 +519,110 @@
       "rites": {
         
       }
+    },
+    {
+      "recording": "261130-050621.clientreplay",
+      "paladin": [
+        "22:1"
+      ],
+      "ticks": 830,
+      "scriptedObjects": 19,
+      "rites": {
+        
+      }
+    },
+    {
+      "recording": "261130-050811.clientreplay",
+      "paladin": [
+        "21:1"
+      ],
+      "ticks": 8067,
+      "scriptedObjects": 0,
+      "rites": {
+        
+      }
+    },
+    {
+      "recording": "240325-064701.clientreplay",
+      "paladin": [
+        "38:1",
+        "737:1",
+        "43:2"
+      ],
+      "ticks": 12351,
+      "scriptedObjects": 180,
+      "rites": {
+        "38:1": [
+          "DevotionUpgrade",
+          "HolyFireUpgrade",
+          "HaloUpgrade",
+          "LightsEmbraceUpgrade",
+          "InitiationUpgrade"
+        ],
+        "737:1": [
+          "DevotionUpgrade",
+          "HolyFireUpgrade",
+          "HaloUpgrade",
+          "LightsEmbraceUpgrade",
+          "InitiationUpgrade"
+        ],
+        "43:2": [
+          "DevotionUpgrade",
+          "HolyFireUpgrade",
+          "HaloUpgrade",
+          "LightsEmbraceUpgrade",
+          "InitiationUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "250717-050852.clientreplay",
+      "paladin": [
+        "20:1",
+        "561:1",
+        "467:2",
+        "446:3",
+        "303:4"
+      ],
+      "ticks": 21867,
+      "scriptedObjects": 438,
+      "rites": {
+        "20:1": [
+          "DevotionUpgrade",
+          "HolyFireUpgrade",
+          "HaloUpgrade",
+          "LightsEmbraceUpgrade",
+          "InitiationUpgrade"
+        ],
+        "561:1": [
+          "DevotionUpgrade",
+          "HolyFireUpgrade",
+          "HaloUpgrade",
+          "LightsEmbraceUpgrade",
+          "InitiationUpgrade"
+        ],
+        "467:2": [
+          "DevotionUpgrade",
+          "HolyFireUpgrade",
+          "HaloUpgrade",
+          "LightsEmbraceUpgrade",
+          "InitiationUpgrade"
+        ],
+        "446:3": [
+          "DevotionUpgrade",
+          "HolyFireUpgrade",
+          "HaloUpgrade",
+          "LightsEmbraceUpgrade",
+          "InitiationUpgrade"
+        ],
+        "303:4": [
+          "DevotionUpgrade",
+          "HolyFireUpgrade",
+          "HaloUpgrade",
+          "LightsEmbraceUpgrade",
+          "InitiationUpgrade"
+        ]
+      }
     }
   ],
   "measuredSwitches": {
@@ -101,13 +656,13 @@
       "decision": "script",
       "mechanism": "melee hit list (Strikes, Angle 90 / Radius 1.9, one target); Damage 10 + EnergyGain 6; EnchantedWeapon +3 while Lightbringer; x1.25 under AegisOfValorBuff",
       "status": "scripted, gated",
-      "checks": 80,
-      "pass": 77,
-      "rate": 96.25,
+      "checks": 391,
+      "pass": 378,
+      "rate": 96.68,
       "byCheck": {
-        "HammerOfJustice|damage": "21/23",
-        "HammerOfJustice|damage(dummy health)": "19/19",
-        "HammerOfJustice|energy": "37/38"
+        "HammerOfJustice|damage": "103/111",
+        "HammerOfJustice|damage(dummy health)": "105/105",
+        "HammerOfJustice|energy": "170/175"
       }
     },
     {
@@ -116,13 +671,13 @@
       "decision": "script",
       "mechanism": "same script (chain link 2, inherits Damage 10 / EnergyGain 6)",
       "status": "scripted, gated",
-      "checks": 53,
-      "pass": 51,
-      "rate": 96.23,
+      "checks": 222,
+      "pass": 218,
+      "rate": 98.2,
       "byCheck": {
-        "HammerOfJusticeSecond|damage": "9/10",
-        "HammerOfJusticeSecond|damage(dummy health)": "17/17",
-        "HammerOfJusticeSecond|energy": "25/26"
+        "HammerOfJusticeSecond|damage": "38/40",
+        "HammerOfJusticeSecond|damage(dummy health)": "79/79",
+        "HammerOfJusticeSecond|energy": "101/103"
       }
     },
     {
@@ -130,16 +685,16 @@
       "family": "Strikes",
       "decision": "script",
       "mechanism": "JusticeCharge (Rage=1, RageTickTime 8 s; Cast/Vitals) swap; AreaMelee 140/2.4 hit list; primary (nearest) Damage 20 + Stun 0.5, others AreaDamage 12; EnergyGain 5; EnchantedWeapon +3 / +0.2 s stun while Lightbringer",
-      "status": "scripted, gated",
-      "checks": 86,
-      "pass": 82,
-      "rate": 95.35,
+      "status": "scripted, partial",
+      "checks": 410,
+      "pass": 368,
+      "rate": 89.76,
       "byCheck": {
-        "HammerOfJusticeCharged|buff:Stun": "17/18",
-        "HammerOfJusticeCharged|damage": "21/22",
-        "HammerOfJusticeCharged|damage(dummy health)": "6/7",
-        "HammerOfJusticeCharged|duration:Stun": "17/17",
-        "HammerOfJusticeCharged|energy": "21/22"
+        "HammerOfJusticeCharged|buff:Stun": "67/74",
+        "HammerOfJusticeCharged|damage": "95/98",
+        "HammerOfJusticeCharged|damage(dummy health)": "46/57",
+        "HammerOfJusticeCharged|duration:Stun": "67/67",
+        "HammerOfJusticeCharged|energy": "93/114"
       }
     },
     {
@@ -148,13 +703,14 @@
       "decision": "script",
       "mechanism": "throw landing (TimeUntilHit 0.25); ONE recipient: nearest ally/self to TargetPosition inside Radius 1.4 + body; Healing 14 x(1 + 0.15 per Lightbringer carrier); EnergyGain floor(6 x healed / 14); charges + HolyLightCooldownBooster 0.5 s/hit = Cast",
       "status": "scripted, partial",
-      "checks": 165,
-      "pass": 150,
-      "rate": 90.91,
+      "checks": 532,
+      "pass": 402,
+      "rate": 75.56,
       "byCheck": {
-        "HolyLight|energy": "53/57",
-        "HolyLight|heal(self health)": "31/38",
-        "HolyLight|heal(support)": "66/70"
+        "HolyLight|energy": "141/182",
+        "HolyLight|heal(self health)": "105/125",
+        "HolyLight|heal(support)": "151/220",
+        "HolyLight|heal(support, shield live)": "5/5"
       }
     },
     {
@@ -162,23 +718,28 @@
       "family": "Movement",
       "decision": "script",
       "mechanism": "Dash = Movement (UseMinRange clamp [4, 6], Duration*D/Range, ForcedStop); ally contact (HitPlayer without HitEnemy) / dash end within DashEndRadius 2.4: Lightbringer 5.5 s + Healing 9 on Ulric and ally, EnergyGain 5 x ally healed/9; enemy: Damage 12 (+3 Penitence), EnergyGain 5, Knockback 0.6/0.1 along the dash, Penitence 3 s",
-      "status": "scripted, gated",
-      "checks": 151,
-      "pass": 145,
-      "rate": 96.03,
+      "status": "scripted, partial",
+      "checks": 1071,
+      "pass": 970,
+      "rate": 90.57,
       "byCheck": {
-        "Intervene|buff:Lightbringer": "17/17",
-        "Intervene|buff:Penitence": "13/13",
-        "Intervene|damage": "14/14",
-        "Intervene|damage(dummy health)": "2/2",
-        "Intervene|duration:Knockback": "13/13",
-        "Intervene|duration:Lightbringer": "17/17",
-        "Intervene|duration:Penitence": "13/13",
-        "Intervene|energy": "18/18",
-        "Intervene|heal(self health)": "9/9",
-        "Intervene|heal(support)": "8/9",
-        "Intervene|knockback:Knockback": "13/13",
-        "Intervene|knockback:targetWithin0.35": "8/13"
+        "Intervene|buff:HaloShieldBuff": "20/40",
+        "Intervene|buff:Lightbringer": "147/155",
+        "Intervene|buff:Penitence": "27/27",
+        "Intervene|damage": "90/90",
+        "Intervene|damage(dummy health)": "17/18",
+        "Intervene|duration:HaloShieldBuff": "20/20",
+        "Intervene|duration:Knockback": "75/75",
+        "Intervene|duration:Lightbringer": "147/147",
+        "Intervene|duration:Penitence": "27/27",
+        "Intervene|energy": "121/128",
+        "Intervene|heal(self health)": "70/75",
+        "Intervene|heal(support)": "64/73",
+        "Intervene|heal(support, shield live)": "5/5",
+        "Intervene|knockback:Knockback": "75/76",
+        "Intervene|knockback:targetWithin0.35": "44/75",
+        "Intervene|shield": "20/38",
+        "Intervene|shield(under enemy damage)": "1/2"
       }
     },
     {
@@ -186,12 +747,19 @@
       "family": "Movement",
       "decision": "script",
       "mechanism": "Initiation rite variant (Range 8.4, Duration 0.45); Intervene script (no v410 evidence)",
-      "status": "scripted, no v410 checks",
-      "checks": 0,
-      "pass": 0,
-      "rate": null,
+      "status": "scripted, partial",
+      "checks": 11,
+      "pass": 7,
+      "rate": 63.64,
       "byCheck": {
-        
+        "InterveneExtended|buff:Lightbringer": "0/2",
+        "InterveneExtended|damage": "2/2",
+        "InterveneExtended|duration:Knockback": "1/1",
+        "InterveneExtended|energy": "1/2",
+        "InterveneExtended|heal(self health)": "1/1",
+        "InterveneExtended|heal(support)": "0/1",
+        "InterveneExtended|knockback:Knockback": "1/1",
+        "InterveneExtended|knockback:targetWithin0.35": "1/1"
       }
     },
     {
@@ -199,12 +767,19 @@
       "family": "Movement",
       "decision": "script",
       "mechanism": "EX Intervene dash; enemies (Targets list) Damage 12 + GradualSlow 1.5 s; allies Healing 9 + Lightbringer 4 s on both (1 v410 cast)",
-      "status": "scripted, no v410 checks",
-      "checks": 0,
-      "pass": 0,
-      "rate": null,
+      "status": "scripted, partial",
+      "checks": 13,
+      "pass": 11,
+      "rate": 84.62,
       "byCheck": {
-        
+        "Crusade|buff:HaloShieldBuff": "1/2",
+        "Crusade|buff:Lightbringer": "2/2",
+        "Crusade|damage(dummy health)": "2/2",
+        "Crusade|duration:HaloShieldBuff": "1/1",
+        "Crusade|duration:Lightbringer": "2/2",
+        "Crusade|heal(self health)": "1/1",
+        "Crusade|heal(support)": "1/1",
+        "Crusade|shield": "1/2"
       }
     },
     {
@@ -213,13 +788,14 @@
       "decision": "script",
       "mechanism": "DirectionalShield 150 deg, 1.5 s; blocks = ShieldStacks (host); removal: DivineShieldProjectile waves 1 / 3 (stacks \u003e= 2) / 5 (\u003e= 3); LightsEmbrace heal 12/6/3 per stack",
       "status": "scripted, partial",
-      "checks": 65,
-      "pass": 55,
-      "rate": 84.62,
+      "checks": 356,
+      "pass": 276,
+      "rate": 77.53,
       "byCheck": {
-        "DivineShieldBuff|heal(self health)": "19/22",
-        "DivineShieldBuff|heal(support)": "20/27",
-        "DivineShieldBuff|spawn:DivineShieldProjectile": "16/16"
+        "DivineShieldBuff|heal(self health)": "88/118",
+        "DivineShieldBuff|heal(support)": "94/144",
+        "DivineShieldBuff|heal(support, shield live)": "8/8",
+        "DivineShieldBuff|spawn:DivineShieldProjectile": "86/86"
       }
     },
     {
@@ -228,20 +804,20 @@
       "decision": "script",
       "mechanism": "piercing flight = Projectile; per enemy: Damage 12 (+6 vs live RadiantHitBuff), EnergyGain 4, Knockback 0.6/0.1, BlindingLightBlind 2 s, RadiantHitBuff 0.5 s",
       "status": "scripted, gated",
-      "checks": 137,
-      "pass": 132,
-      "rate": 96.35,
+      "checks": 765,
+      "pass": 738,
+      "rate": 96.47,
       "byCheck": {
-        "DivineShieldProjectile|buff:BlindingLightBlind": "12/13",
-        "DivineShieldProjectile|buff:RadiantHitBuff": "12/13",
-        "DivineShieldProjectile|damage": "13/14",
-        "DivineShieldProjectile|duration:BlindingLightBlind": "12/12",
-        "DivineShieldProjectile|duration:Knockback": "12/12",
-        "DivineShieldProjectile|energy": "9/10",
-        "DivineShieldProjectile|flight:other(consistent)": "9/9",
-        "DivineShieldProjectile|flight:rangeEnd": "29/29",
-        "DivineShieldProjectile|knockback:Knockback": "12/13",
-        "DivineShieldProjectile|knockback:targetWithin0.35": "12/12"
+        "DivineShieldProjectile|buff:BlindingLightBlind": "66/70",
+        "DivineShieldProjectile|buff:RadiantHitBuff": "66/70",
+        "DivineShieldProjectile|damage": "72/76",
+        "DivineShieldProjectile|duration:BlindingLightBlind": "66/66",
+        "DivineShieldProjectile|duration:Knockback": "66/66",
+        "DivineShieldProjectile|energy": "59/63",
+        "DivineShieldProjectile|flight:other(consistent)": "58/59",
+        "DivineShieldProjectile|flight:rangeEnd": "153/159",
+        "DivineShieldProjectile|knockback:Knockback": "66/70",
+        "DivineShieldProjectile|knockback:targetWithin0.35": "66/66"
       }
     },
     {
@@ -250,15 +826,15 @@
       "decision": "script",
       "mechanism": "EX Divine Shield PBAoE (impact spawn+1) allies Radius 4: Healing 18 + SanctuaryShield 18 for 2.5 s (1 v410 cast)",
       "status": "scripted, gated",
-      "checks": 5,
-      "pass": 5,
+      "checks": 26,
+      "pass": 26,
       "rate": 100,
       "byCheck": {
-        "Sanctuary|buff:SanctuaryShield": "1/1",
-        "Sanctuary|duration:SanctuaryShield": "1/1",
-        "Sanctuary|heal(self health)": "1/1",
-        "Sanctuary|heal(support)": "1/1",
-        "Sanctuary|shield": "1/1"
+        "Sanctuary|buff:SanctuaryShield": "6/6",
+        "Sanctuary|duration:SanctuaryShield": "6/6",
+        "Sanctuary|heal(self health)": "4/4",
+        "Sanctuary|heal(support)": "4/4",
+        "Sanctuary|shield": "6/6"
       }
     },
     {
@@ -267,14 +843,14 @@
       "decision": "script",
       "mechanism": "Charges 3 / Duration 5 (slot -\u003e SmiteProjectileAbility chain = Cast); Halo: HaloShieldBuff + 12 shield on Ulric",
       "status": "scripted, gated",
-      "checks": 81,
-      "pass": 81,
+      "checks": 387,
+      "pass": 387,
       "rate": 100,
       "byCheck": {
-        "SmiteBuff|buff:HaloShieldBuff": "27/27",
-        "SmiteBuff|duration:HaloShieldBuff": "27/27",
-        "SmiteBuff|shield": "26/26",
-        "SmiteBuff|shield(under enemy damage)": "1/1"
+        "SmiteBuff|buff:HaloShieldBuff": "129/129",
+        "SmiteBuff|duration:HaloShieldBuff": "129/129",
+        "SmiteBuff|shield": "124/124",
+        "SmiteBuff|shield(under enemy damage)": "5/5"
       }
     },
     {
@@ -283,15 +859,16 @@
       "decision": "script",
       "mechanism": "flight = Projectile (Speed 22, Range 8.5); Damage 14 + EnergyGain 7",
       "status": "scripted, gated",
-      "checks": 58,
-      "pass": 58,
-      "rate": 100,
+      "checks": 278,
+      "pass": 272,
+      "rate": 97.84,
       "byCheck": {
-        "SmiteProjectile|damage": "15/15",
-        "SmiteProjectile|energy": "14/14",
-        "SmiteProjectile|flight:hit": "17/17",
-        "SmiteProjectile|flight:other(consistent)": "3/3",
-        "SmiteProjectile|flight:rangeEnd": "9/9"
+        "SmiteProjectile|damage": "65/66",
+        "SmiteProjectile|damage(dummy health)": "12/12",
+        "SmiteProjectile|energy": "70/70",
+        "SmiteProjectile|flight:hit": "78/80",
+        "SmiteProjectile|flight:other(consistent)": "6/6",
+        "SmiteProjectile|flight:rangeEnd": "41/44"
       }
     },
     {
@@ -300,15 +877,16 @@
       "decision": "script",
       "mechanism": "same script; Damage 18",
       "status": "scripted, gated",
-      "checks": 50,
-      "pass": 50,
-      "rate": 100,
+      "checks": 262,
+      "pass": 254,
+      "rate": 96.95,
       "byCheck": {
-        "SmiteProjectileSecond|damage": "13/13",
-        "SmiteProjectileSecond|energy": "11/11",
-        "SmiteProjectileSecond|flight:hit": "14/14",
-        "SmiteProjectileSecond|flight:other(consistent)": "3/3",
-        "SmiteProjectileSecond|flight:rangeEnd": "9/9"
+        "SmiteProjectileSecond|damage": "63/63",
+        "SmiteProjectileSecond|damage(dummy health)": "11/12",
+        "SmiteProjectileSecond|energy": "64/64",
+        "SmiteProjectileSecond|flight:hit": "72/76",
+        "SmiteProjectileSecond|flight:other(consistent)": "13/15",
+        "SmiteProjectileSecond|flight:rangeEnd": "31/32"
       }
     },
     {
@@ -316,16 +894,17 @@
       "family": "Projectile",
       "decision": "script",
       "mechanism": "same script; Damage 22; HolyFire (TriggerSpell): target +BonusDamage 6 (28), other enemy characters AreaDamage 16 within Radius 2.6",
-      "status": "scripted, partial",
-      "checks": 53,
-      "pass": 50,
-      "rate": 94.34,
+      "status": "scripted, gated",
+      "checks": 261,
+      "pass": 250,
+      "rate": 95.79,
       "byCheck": {
-        "SmiteProjectileThird|damage": "16/17",
-        "SmiteProjectileThird|energy": "14/14",
-        "SmiteProjectileThird|flight:hit": "17/18",
-        "SmiteProjectileThird|flight:other(consistent)": "2/2",
-        "SmiteProjectileThird|flight:rangeEnd": "1/2"
+        "SmiteProjectileThird|damage": "63/66",
+        "SmiteProjectileThird|damage(dummy health)": "23/23",
+        "SmiteProjectileThird|energy": "60/60",
+        "SmiteProjectileThird|flight:hit": "73/78",
+        "SmiteProjectileThird|flight:other(consistent)": "7/7",
+        "SmiteProjectileThird|flight:rangeEnd": "24/27"
       }
     },
     {
@@ -334,11 +913,11 @@
       "decision": "script",
       "mechanism": "TravelBuff hop in place (Movement MaxRange 0, Duration 0.7); age \u003e= 0.7 s (no look-ahead): spawns AreaSpell LawBringerProjectile along the aim",
       "status": "scripted, gated",
-      "checks": 9,
-      "pass": 9,
+      "checks": 35,
+      "pass": 35,
       "rate": 100,
       "byCheck": {
-        "LawBringerLeap|spawn:LawBringerProjectile": "9/9"
+        "LawBringerLeap|spawn:LawBringerProjectile": "35/35"
       }
     },
     {
@@ -347,16 +926,17 @@
       "decision": "script",
       "mechanism": "PositionCurve flight = Projectile (Range 6); enemy hit: Damage 10 + LawBringerInAir StunDuration 1.8; Vindicator Intervene cooldown (unverified)",
       "status": "scripted, gated",
-      "checks": 25,
-      "pass": 25,
+      "checks": 86,
+      "pass": 86,
       "rate": 100,
       "byCheck": {
-        "LawBringerProjectile|buff:LawBringerInAir": "5/5",
-        "LawBringerProjectile|damage": "5/5",
-        "LawBringerProjectile|damage(dummy health)": "1/1",
-        "LawBringerProjectile|duration:LawBringerInAir": "5/5",
-        "LawBringerProjectile|flight:hit": "6/6",
-        "LawBringerProjectile|flight:rangeEnd": "3/3"
+        "LawBringerProjectile|buff:LawBringerInAir": "16/16",
+        "LawBringerProjectile|damage": "16/16",
+        "LawBringerProjectile|damage(dummy health)": "3/3",
+        "LawBringerProjectile|duration:LawBringerInAir": "16/16",
+        "LawBringerProjectile|flight:hit": "19/19",
+        "LawBringerProjectile|flight:other(consistent)": "2/2",
+        "LawBringerProjectile|flight:rangeEnd": "14/14"
       }
     },
     {
@@ -365,15 +945,15 @@
       "decision": "script",
       "mechanism": "CurveProjectile (guide = owner); enemy hit (host: enemy at the in-air spawn): damage 28 + 16 x RangeCurve(age/0.7) x 10/11, Incapacitate 2.2 s, AegisOfValorInAirSpell spawned at the hit",
       "status": "scripted, gated",
-      "checks": 22,
-      "pass": 21,
-      "rate": 95.45,
+      "checks": 60,
+      "pass": 57,
+      "rate": 95,
       "byCheck": {
-        "AegisOfValor|buff:Incapacitate": "5/5",
-        "AegisOfValor|damage": "5/5",
-        "AegisOfValor|damage(dummy health)": "0/1",
-        "AegisOfValor|duration:Incapacitate": "5/5",
-        "AegisOfValor|spawn:AegisOfValorInAirSpell": "6/6"
+        "AegisOfValor|buff:Incapacitate": "14/14",
+        "AegisOfValor|damage": "13/14",
+        "AegisOfValor|damage(dummy health)": "0/2",
+        "AegisOfValor|duration:Incapacitate": "14/14",
+        "AegisOfValor|spawn:AegisOfValorInAirSpell": "16/16"
       }
     },
     {
@@ -382,11 +962,11 @@
       "decision": "script",
       "mechanism": "pickup buff: Shield 24 for 5 s; owner damage x1.25 (DamageFactor, applied by UlricData.Dmg); HasteFactor 0.25 = Effects fold",
       "status": "scripted, gated",
-      "checks": 7,
-      "pass": 7,
+      "checks": 28,
+      "pass": 28,
       "rate": 100,
       "byCheck": {
-        "AegisOfValorBuff|shield": "7/7"
+        "AegisOfValorBuff|shield": "28/28"
       }
     },
     {
@@ -394,12 +974,12 @@
       "family": "Strikes",
       "decision": "exception",
       "mechanism": "throw of the returning shield (Strikes T7 removal rule; owner is not a champion pose); spawn scored on the AegisOfValor row",
-      "status": "exception, gated",
-      "checks": 6,
-      "pass": 6,
-      "rate": 100,
+      "status": "exception, partial",
+      "checks": 24,
+      "pass": 16,
+      "rate": 66.67,
       "byCheck": {
-        "recall:AegisOfValorInAirSpell|explained": "6/6"
+        "recall:AegisOfValorInAirSpell|explained": "16/24"
       }
     },
     {
@@ -407,12 +987,12 @@
       "family": "Effects",
       "decision": "exception",
       "mechanism": "favor buff (HealingIncrease 0.15 on this Ulric\u0027s heals; read by UlricData.Heal; EnchantedWeapon condition); applied by Intervene/Crusade",
-      "status": "exception, gated",
-      "checks": 17,
-      "pass": 17,
-      "rate": 100,
+      "status": "exception, partial",
+      "checks": 177,
+      "pass": 149,
+      "rate": 84.18,
       "byCheck": {
-        "recall:Lightbringer|explained": "17/17"
+        "recall:Lightbringer|explained": "149/177"
       }
     },
     {
@@ -421,11 +1001,11 @@
       "decision": "exception",
       "mechanism": "Penitence rite debuff (HealingReduction 0.25 = Effects healing fold); applied by Intervene",
       "status": "exception, gated",
-      "checks": 13,
-      "pass": 13,
+      "checks": 27,
+      "pass": 27,
       "rate": 100,
       "byCheck": {
-        "recall:Penitence|explained": "13/13"
+        "recall:Penitence|explained": "27/27"
       }
     },
     {
@@ -434,11 +1014,11 @@
       "decision": "exception",
       "mechanism": "shield carrier (Halo / DivineProtectionNew); amount comes with the applier\u0027s Shield effect",
       "status": "exception, gated",
-      "checks": 27,
-      "pass": 27,
-      "rate": 100,
+      "checks": 153,
+      "pass": 150,
+      "rate": 98.04,
       "byCheck": {
-        "recall:HaloShieldBuff|explained": "27/27"
+        "recall:HaloShieldBuff|explained": "150/153"
       }
     },
     {
@@ -447,11 +1027,11 @@
       "decision": "exception",
       "mechanism": "marker 0.5 s: read by DivineShieldProjectile (+BonusDamage 6)",
       "status": "exception, partial",
-      "checks": 13,
-      "pass": 12,
-      "rate": 92.31,
+      "checks": 72,
+      "pass": 66,
+      "rate": 91.67,
       "byCheck": {
-        "recall:RadiantHitBuff|explained": "12/13"
+        "recall:RadiantHitBuff|explained": "66/72"
       }
     },
     {
@@ -460,11 +1040,11 @@
       "decision": "generic",
       "mechanism": "BlindDebuff (vision reduction = Effects/BlindDebuff template); applied by DivineShieldProjectile",
       "status": "generic, partial",
-      "checks": 13,
-      "pass": 12,
-      "rate": 92.31,
+      "checks": 71,
+      "pass": 66,
+      "rate": 92.96,
       "byCheck": {
-        "recall:BlindingLightBlind|explained": "12/13"
+        "recall:BlindingLightBlind|explained": "66/71"
       }
     },
     {
@@ -473,11 +1053,11 @@
       "decision": "generic",
       "mechanism": "InAirBuff (airborne stun, Height 2.3) template; applied by LawBringerProjectile",
       "status": "generic, gated",
-      "checks": 5,
-      "pass": 5,
+      "checks": 16,
+      "pass": 16,
       "rate": 100,
       "byCheck": {
-        "recall:LawBringerInAir|explained": "5/5"
+        "recall:LawBringerInAir|explained": "16/16"
       }
     },
     {
@@ -486,11 +1066,11 @@
       "decision": "exception",
       "mechanism": "shield carrier 18 for 2.5 s; amount comes with the Sanctuary Shield effect",
       "status": "exception, gated",
-      "checks": 1,
-      "pass": 1,
+      "checks": 6,
+      "pass": 6,
       "rate": 100,
       "byCheck": {
-        "recall:SanctuaryShield|explained": "1/1"
+        "recall:SanctuaryShield|explained": "6/6"
       }
     },
     {
@@ -814,13 +1394,13 @@
       "rate": 100
     },
     "(invulnerable training dummy)|HammerOfJusticeCharged damage": {
-      "n": 1,
-      "pass": 1,
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
     "(invulnerable training dummy)|HammerOfJusticeSecond damage": {
-      "n": 3,
-      "pass": 3,
+      "n": 5,
+      "pass": 5,
       "rate": 100
     },
     "(invulnerable training dummy)|SmiteProjectile damage": {
@@ -839,560 +1419,740 @@
       "rate": 100
     },
     "(none predicted)|damage": {
-      "n": 9,
+      "n": 44,
       "pass": 0,
       "rate": 0
     },
     "(none predicted)|energy": {
-      "n": 22,
+      "n": 106,
+      "pass": 0,
+      "rate": 0
+    },
+    "(none predicted)|heal(support)": {
+      "n": 28,
       "pass": 0,
       "rate": 0
     },
     "(not visible to the recorder)|AegisOfValor buff": {
-      "n": 1,
-      "pass": 1,
-      "rate": 100
-    },
-    "(not visible to the recorder)|Crusade buff": {
-      "n": 1,
-      "pass": 1,
-      "rate": 100
-    },
-    "(not visible to the recorder)|DivineShieldProjectile buff": {
-      "n": 3,
-      "pass": 3,
-      "rate": 100
-    },
-    "(not visible to the recorder)|HammerOfJusticeCharged buff": {
-      "n": 12,
-      "pass": 12,
-      "rate": 100
-    },
-    "(not visible to the recorder)|Intervene buff": {
-      "n": 6,
-      "pass": 6,
-      "rate": 100
-    },
-    "(not visible to the recorder)|LawBringerProjectile buff": {
-      "n": 1,
-      "pass": 1,
-      "rate": 100
-    },
-    "(self heal under enemy damage)|DivineShieldBuff": {
-      "n": 5,
-      "pass": 5,
-      "rate": 100
-    },
-    "(support from absorbed shield)|rise": {
-      "n": 44,
-      "pass": 44,
-      "rate": 100
-    },
-    "AegisOfValorBuff|shield": {
-      "n": 7,
-      "pass": 7,
-      "rate": 100
-    },
-    "AegisOfValor|buff:Incapacitate": {
-      "n": 5,
-      "pass": 5,
-      "rate": 100
-    },
-    "AegisOfValor|damage": {
-      "n": 5,
-      "pass": 5,
-      "rate": 100
-    },
-    "AegisOfValor|damage(dummy health)": {
-      "n": 1,
-      "pass": 0,
-      "rate": 0
-    },
-    "AegisOfValor|duration:Incapacitate": {
-      "n": 5,
-      "pass": 5,
-      "rate": 100
-    },
-    "AegisOfValor|spawn:AegisOfValorInAirSpell": {
-      "n": 6,
-      "pass": 6,
-      "rate": 100
-    },
-    "DivineShieldBuff|heal(self health)": {
-      "n": 22,
-      "pass": 19,
-      "rate": 86.36
-    },
-    "DivineShieldBuff|heal(support)": {
-      "n": 27,
-      "pass": 20,
-      "rate": 74.07
-    },
-    "DivineShieldBuff|spawn:DivineShieldProjectile": {
-      "n": 16,
-      "pass": 16,
-      "rate": 100
-    },
-    "DivineShieldProjectile|buff:BlindingLightBlind": {
-      "n": 13,
-      "pass": 12,
-      "rate": 92.31
-    },
-    "DivineShieldProjectile|buff:RadiantHitBuff": {
-      "n": 13,
-      "pass": 12,
-      "rate": 92.31
-    },
-    "DivineShieldProjectile|damage": {
-      "n": 14,
-      "pass": 13,
-      "rate": 92.86
-    },
-    "DivineShieldProjectile|duration:BlindingLightBlind": {
-      "n": 12,
-      "pass": 12,
-      "rate": 100
-    },
-    "DivineShieldProjectile|duration:Knockback": {
-      "n": 12,
-      "pass": 12,
-      "rate": 100
-    },
-    "DivineShieldProjectile|energy": {
-      "n": 10,
-      "pass": 9,
-      "rate": 90
-    },
-    "DivineShieldProjectile|flight:other(consistent)": {
-      "n": 9,
-      "pass": 9,
-      "rate": 100
-    },
-    "DivineShieldProjectile|flight:rangeEnd": {
-      "n": 29,
-      "pass": 29,
-      "rate": 100
-    },
-    "DivineShieldProjectile|knockback:Knockback": {
-      "n": 13,
-      "pass": 12,
-      "rate": 92.31
-    },
-    "DivineShieldProjectile|knockback:targetWithin0.35": {
-      "n": 12,
-      "pass": 12,
-      "rate": 100
-    },
-    "HammerOfJusticeCharged|buff:Stun": {
-      "n": 18,
-      "pass": 17,
-      "rate": 94.44
-    },
-    "HammerOfJusticeCharged|damage": {
-      "n": 22,
-      "pass": 21,
-      "rate": 95.45
-    },
-    "HammerOfJusticeCharged|damage(dummy health)": {
-      "n": 7,
-      "pass": 6,
-      "rate": 85.71
-    },
-    "HammerOfJusticeCharged|duration:Stun": {
-      "n": 17,
-      "pass": 17,
-      "rate": 100
-    },
-    "HammerOfJusticeCharged|energy": {
-      "n": 22,
-      "pass": 21,
-      "rate": 95.45
-    },
-    "HammerOfJusticeSecond|damage": {
-      "n": 10,
-      "pass": 9,
-      "rate": 90
-    },
-    "HammerOfJusticeSecond|damage(dummy health)": {
-      "n": 17,
-      "pass": 17,
-      "rate": 100
-    },
-    "HammerOfJusticeSecond|energy": {
-      "n": 26,
-      "pass": 25,
-      "rate": 96.15
-    },
-    "HammerOfJustice|damage": {
-      "n": 23,
-      "pass": 21,
-      "rate": 91.3
-    },
-    "HammerOfJustice|damage(dummy health)": {
-      "n": 19,
-      "pass": 19,
-      "rate": 100
-    },
-    "HammerOfJustice|energy": {
-      "n": 38,
-      "pass": 37,
-      "rate": 97.37
-    },
-    "HolyLight|energy": {
-      "n": 57,
-      "pass": 53,
-      "rate": 92.98
-    },
-    "HolyLight|heal(self health)": {
-      "n": 38,
-      "pass": 31,
-      "rate": 81.58
-    },
-    "HolyLight|heal(support)": {
-      "n": 70,
-      "pass": 66,
-      "rate": 94.29
-    },
-    "Intervene|buff:Lightbringer": {
-      "n": 17,
-      "pass": 17,
-      "rate": 100
-    },
-    "Intervene|buff:Penitence": {
-      "n": 13,
-      "pass": 13,
-      "rate": 100
-    },
-    "Intervene|damage": {
-      "n": 14,
-      "pass": 14,
-      "rate": 100
-    },
-    "Intervene|damage(dummy health)": {
       "n": 2,
       "pass": 2,
       "rate": 100
     },
-    "Intervene|duration:Knockback": {
-      "n": 13,
-      "pass": 13,
+    "(not visible to the recorder)|Crusade buff": {
+      "n": 3,
+      "pass": 3,
       "rate": 100
     },
-    "Intervene|duration:Lightbringer": {
-      "n": 17,
-      "pass": 17,
+    "(not visible to the recorder)|DivineShieldProjectile buff": {
+      "n": 24,
+      "pass": 24,
       "rate": 100
     },
-    "Intervene|duration:Penitence": {
-      "n": 13,
-      "pass": 13,
+    "(not visible to the recorder)|HammerOfJusticeCharged buff": {
+      "n": 72,
+      "pass": 72,
       "rate": 100
     },
-    "Intervene|energy": {
+    "(not visible to the recorder)|Intervene buff": {
+      "n": 47,
+      "pass": 47,
+      "rate": 100
+    },
+    "(not visible to the recorder)|InterveneExtended buff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(not visible to the recorder)|LawBringerProjectile buff": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "(self heal under enemy damage)|DivineShieldBuff": {
+      "n": 34,
+      "pass": 34,
+      "rate": 100
+    },
+    "(self heal under enemy damage)|HolyLight": {
       "n": 18,
       "pass": 18,
       "rate": 100
     },
-    "Intervene|heal(self health)": {
-      "n": 9,
-      "pass": 9,
+    "(self heal under enemy damage)|Intervene": {
+      "n": 3,
+      "pass": 3,
       "rate": 100
     },
-    "Intervene|heal(support)": {
-      "n": 9,
-      "pass": 8,
-      "rate": 88.89
+    "(support from absorbed shield)|rise": {
+      "n": 168,
+      "pass": 168,
+      "rate": 100
     },
-    "Intervene|knockback:Knockback": {
-      "n": 13,
+    "AegisOfValorBuff|shield": {
+      "n": 28,
+      "pass": 28,
+      "rate": 100
+    },
+    "AegisOfValor|buff:Incapacitate": {
+      "n": 14,
+      "pass": 14,
+      "rate": 100
+    },
+    "AegisOfValor|damage": {
+      "n": 14,
       "pass": 13,
-      "rate": 100
+      "rate": 92.86
     },
-    "Intervene|knockback:targetWithin0.35": {
-      "n": 13,
-      "pass": 8,
-      "rate": 61.54
-    },
-    "LawBringerLeap|spawn:LawBringerProjectile": {
-      "n": 9,
-      "pass": 9,
-      "rate": 100
-    },
-    "LawBringerProjectile|buff:LawBringerInAir": {
-      "n": 5,
-      "pass": 5,
-      "rate": 100
-    },
-    "LawBringerProjectile|damage": {
-      "n": 5,
-      "pass": 5,
-      "rate": 100
-    },
-    "LawBringerProjectile|damage(dummy health)": {
-      "n": 1,
-      "pass": 1,
-      "rate": 100
-    },
-    "LawBringerProjectile|duration:LawBringerInAir": {
-      "n": 5,
-      "pass": 5,
-      "rate": 100
-    },
-    "LawBringerProjectile|flight:hit": {
-      "n": 6,
-      "pass": 6,
-      "rate": 100
-    },
-    "LawBringerProjectile|flight:rangeEnd": {
-      "n": 3,
-      "pass": 3,
-      "rate": 100
-    },
-    "Sanctuary|buff:SanctuaryShield": {
-      "n": 1,
-      "pass": 1,
-      "rate": 100
-    },
-    "Sanctuary|duration:SanctuaryShield": {
-      "n": 1,
-      "pass": 1,
-      "rate": 100
-    },
-    "Sanctuary|heal(self health)": {
-      "n": 1,
-      "pass": 1,
-      "rate": 100
-    },
-    "Sanctuary|heal(support)": {
-      "n": 1,
-      "pass": 1,
-      "rate": 100
-    },
-    "Sanctuary|shield": {
-      "n": 1,
-      "pass": 1,
-      "rate": 100
-    },
-    "SmiteBuff|buff:HaloShieldBuff": {
-      "n": 27,
-      "pass": 27,
-      "rate": 100
-    },
-    "SmiteBuff|duration:HaloShieldBuff": {
-      "n": 27,
-      "pass": 27,
-      "rate": 100
-    },
-    "SmiteBuff|shield": {
-      "n": 26,
-      "pass": 26,
-      "rate": 100
-    },
-    "SmiteBuff|shield(under enemy damage)": {
-      "n": 1,
-      "pass": 1,
-      "rate": 100
-    },
-    "SmiteProjectileSecond|damage": {
-      "n": 13,
-      "pass": 13,
-      "rate": 100
-    },
-    "SmiteProjectileSecond|energy": {
-      "n": 11,
-      "pass": 11,
-      "rate": 100
-    },
-    "SmiteProjectileSecond|flight:hit": {
-      "n": 14,
-      "pass": 14,
-      "rate": 100
-    },
-    "SmiteProjectileSecond|flight:other(consistent)": {
-      "n": 3,
-      "pass": 3,
-      "rate": 100
-    },
-    "SmiteProjectileSecond|flight:rangeEnd": {
-      "n": 9,
-      "pass": 9,
-      "rate": 100
-    },
-    "SmiteProjectileThird|damage": {
-      "n": 17,
-      "pass": 16,
-      "rate": 94.12
-    },
-    "SmiteProjectileThird|energy": {
-      "n": 14,
-      "pass": 14,
-      "rate": 100
-    },
-    "SmiteProjectileThird|flight:hit": {
-      "n": 18,
-      "pass": 17,
-      "rate": 94.44
-    },
-    "SmiteProjectileThird|flight:other(consistent)": {
+    "AegisOfValor|damage(dummy health)": {
       "n": 2,
-      "pass": 2,
-      "rate": 100
+      "pass": 0,
+      "rate": 0
     },
-    "SmiteProjectileThird|flight:rangeEnd": {
-      "n": 2,
-      "pass": 1,
-      "rate": 50
-    },
-    "SmiteProjectile|damage": {
-      "n": 15,
-      "pass": 15,
-      "rate": 100
-    },
-    "SmiteProjectile|energy": {
+    "AegisOfValor|duration:Incapacitate": {
       "n": 14,
       "pass": 14,
       "rate": 100
     },
-    "SmiteProjectile|flight:hit": {
-      "n": 17,
-      "pass": 17,
-      "rate": 100
-    },
-    "SmiteProjectile|flight:other(consistent)": {
-      "n": 3,
-      "pass": 3,
-      "rate": 100
-    },
-    "SmiteProjectile|flight:rangeEnd": {
-      "n": 9,
-      "pass": 9,
-      "rate": 100
-    },
-    "recall:AegisOfValorInAirSpell|explained": {
-      "n": 6,
-      "pass": 6,
-      "rate": 100
-    },
-    "recall:BlindingLightBlind|explained": {
-      "n": 13,
-      "pass": 12,
-      "rate": 92.31
-    },
-    "recall:DivineShieldProjectile|explained": {
+    "AegisOfValor|spawn:AegisOfValorInAirSpell": {
       "n": 16,
       "pass": 16,
       "rate": 100
     },
-    "recall:HaloShieldBuff|explained": {
-      "n": 27,
-      "pass": 27,
+    "Crusade|buff:HaloShieldBuff": {
+      "n": 2,
+      "pass": 1,
+      "rate": 50
+    },
+    "Crusade|buff:Lightbringer": {
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
-    "recall:Incapacitate|explained": {
-      "n": 5,
-      "pass": 5,
+    "Crusade|damage(dummy health)": {
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
-    "recall:Knockback|explained": {
-      "n": 28,
-      "pass": 25,
-      "rate": 89.29
-    },
-    "recall:LawBringerInAir|explained": {
-      "n": 5,
-      "pass": 5,
-      "rate": 100
-    },
-    "recall:LawBringerProjectile|explained": {
-      "n": 9,
-      "pass": 9,
-      "rate": 100
-    },
-    "recall:Lightbringer|explained": {
-      "n": 17,
-      "pass": 17,
-      "rate": 100
-    },
-    "recall:Penitence|explained": {
-      "n": 13,
-      "pass": 13,
-      "rate": 100
-    },
-    "recall:RadiantHitBuff|explained": {
-      "n": 13,
-      "pass": 12,
-      "rate": 92.31
-    },
-    "recall:SanctuaryShield|explained": {
+    "Crusade|duration:HaloShieldBuff": {
       "n": 1,
       "pass": 1,
       "rate": 100
     },
-    "recall:Slow|explained": {
+    "Crusade|duration:Lightbringer": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "Crusade|heal(self health)": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "Crusade|heal(support)": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "Crusade|shield": {
+      "n": 2,
+      "pass": 1,
+      "rate": 50
+    },
+    "DivineShieldBuff|heal(self health)": {
+      "n": 118,
+      "pass": 88,
+      "rate": 74.58
+    },
+    "DivineShieldBuff|heal(support)": {
+      "n": 144,
+      "pass": 94,
+      "rate": 65.28
+    },
+    "DivineShieldBuff|heal(support, shield live)": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "DivineShieldBuff|spawn:DivineShieldProjectile": {
+      "n": 86,
+      "pass": 86,
+      "rate": 100
+    },
+    "DivineShieldProjectile|buff:BlindingLightBlind": {
+      "n": 70,
+      "pass": 66,
+      "rate": 94.29
+    },
+    "DivineShieldProjectile|buff:RadiantHitBuff": {
+      "n": 70,
+      "pass": 66,
+      "rate": 94.29
+    },
+    "DivineShieldProjectile|damage": {
+      "n": 76,
+      "pass": 72,
+      "rate": 94.74
+    },
+    "DivineShieldProjectile|duration:BlindingLightBlind": {
+      "n": 66,
+      "pass": 66,
+      "rate": 100
+    },
+    "DivineShieldProjectile|duration:Knockback": {
+      "n": 66,
+      "pass": 66,
+      "rate": 100
+    },
+    "DivineShieldProjectile|energy": {
+      "n": 63,
+      "pass": 59,
+      "rate": 93.65
+    },
+    "DivineShieldProjectile|flight:other(consistent)": {
+      "n": 59,
+      "pass": 58,
+      "rate": 98.31
+    },
+    "DivineShieldProjectile|flight:rangeEnd": {
+      "n": 159,
+      "pass": 153,
+      "rate": 96.23
+    },
+    "DivineShieldProjectile|knockback:Knockback": {
+      "n": 70,
+      "pass": 66,
+      "rate": 94.29
+    },
+    "DivineShieldProjectile|knockback:targetWithin0.35": {
+      "n": 66,
+      "pass": 66,
+      "rate": 100
+    },
+    "HammerOfJusticeCharged|buff:Stun": {
+      "n": 74,
+      "pass": 67,
+      "rate": 90.54
+    },
+    "HammerOfJusticeCharged|damage": {
+      "n": 98,
+      "pass": 95,
+      "rate": 96.94
+    },
+    "HammerOfJusticeCharged|damage(dummy health)": {
+      "n": 57,
+      "pass": 46,
+      "rate": 80.7
+    },
+    "HammerOfJusticeCharged|duration:Stun": {
+      "n": 67,
+      "pass": 67,
+      "rate": 100
+    },
+    "HammerOfJusticeCharged|energy": {
+      "n": 114,
+      "pass": 93,
+      "rate": 81.58
+    },
+    "HammerOfJusticeSecond|damage": {
+      "n": 40,
+      "pass": 38,
+      "rate": 95
+    },
+    "HammerOfJusticeSecond|damage(dummy health)": {
+      "n": 79,
+      "pass": 79,
+      "rate": 100
+    },
+    "HammerOfJusticeSecond|energy": {
+      "n": 103,
+      "pass": 101,
+      "rate": 98.06
+    },
+    "HammerOfJustice|damage": {
+      "n": 111,
+      "pass": 103,
+      "rate": 92.79
+    },
+    "HammerOfJustice|damage(dummy health)": {
+      "n": 105,
+      "pass": 105,
+      "rate": 100
+    },
+    "HammerOfJustice|energy": {
+      "n": 175,
+      "pass": 170,
+      "rate": 97.14
+    },
+    "HolyLight|energy": {
+      "n": 182,
+      "pass": 141,
+      "rate": 77.47
+    },
+    "HolyLight|heal(self health)": {
+      "n": 125,
+      "pass": 105,
+      "rate": 84
+    },
+    "HolyLight|heal(support)": {
+      "n": 220,
+      "pass": 151,
+      "rate": 68.64
+    },
+    "HolyLight|heal(support, shield live)": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "InterveneExtended|buff:Lightbringer": {
+      "n": 2,
+      "pass": 0,
+      "rate": 0
+    },
+    "InterveneExtended|damage": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "InterveneExtended|duration:Knockback": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "InterveneExtended|energy": {
+      "n": 2,
+      "pass": 1,
+      "rate": 50
+    },
+    "InterveneExtended|heal(self health)": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "InterveneExtended|heal(support)": {
       "n": 1,
       "pass": 0,
       "rate": 0
     },
-    "recall:Stun|explained": {
-      "n": 17,
-      "pass": 17,
+    "InterveneExtended|knockback:Knockback": {
+      "n": 1,
+      "pass": 1,
       "rate": 100
+    },
+    "InterveneExtended|knockback:targetWithin0.35": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "Intervene|buff:HaloShieldBuff": {
+      "n": 40,
+      "pass": 20,
+      "rate": 50
+    },
+    "Intervene|buff:Lightbringer": {
+      "n": 155,
+      "pass": 147,
+      "rate": 94.84
+    },
+    "Intervene|buff:Penitence": {
+      "n": 27,
+      "pass": 27,
+      "rate": 100
+    },
+    "Intervene|damage": {
+      "n": 90,
+      "pass": 90,
+      "rate": 100
+    },
+    "Intervene|damage(dummy health)": {
+      "n": 18,
+      "pass": 17,
+      "rate": 94.44
+    },
+    "Intervene|duration:HaloShieldBuff": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "Intervene|duration:Knockback": {
+      "n": 75,
+      "pass": 75,
+      "rate": 100
+    },
+    "Intervene|duration:Lightbringer": {
+      "n": 147,
+      "pass": 147,
+      "rate": 100
+    },
+    "Intervene|duration:Penitence": {
+      "n": 27,
+      "pass": 27,
+      "rate": 100
+    },
+    "Intervene|energy": {
+      "n": 128,
+      "pass": 121,
+      "rate": 94.53
+    },
+    "Intervene|heal(self health)": {
+      "n": 75,
+      "pass": 70,
+      "rate": 93.33
+    },
+    "Intervene|heal(support)": {
+      "n": 73,
+      "pass": 64,
+      "rate": 87.67
+    },
+    "Intervene|heal(support, shield live)": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "Intervene|knockback:Knockback": {
+      "n": 76,
+      "pass": 75,
+      "rate": 98.68
+    },
+    "Intervene|knockback:targetWithin0.35": {
+      "n": 75,
+      "pass": 44,
+      "rate": 58.67
+    },
+    "Intervene|shield": {
+      "n": 38,
+      "pass": 20,
+      "rate": 52.63
+    },
+    "Intervene|shield(under enemy damage)": {
+      "n": 2,
+      "pass": 1,
+      "rate": 50
+    },
+    "LawBringerLeap|spawn:LawBringerProjectile": {
+      "n": 35,
+      "pass": 35,
+      "rate": 100
+    },
+    "LawBringerProjectile|buff:LawBringerInAir": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "LawBringerProjectile|damage": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "LawBringerProjectile|damage(dummy health)": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "LawBringerProjectile|duration:LawBringerInAir": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "LawBringerProjectile|flight:hit": {
+      "n": 19,
+      "pass": 19,
+      "rate": 100
+    },
+    "LawBringerProjectile|flight:other(consistent)": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "LawBringerProjectile|flight:rangeEnd": {
+      "n": 14,
+      "pass": 14,
+      "rate": 100
+    },
+    "Sanctuary|buff:SanctuaryShield": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "Sanctuary|duration:SanctuaryShield": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "Sanctuary|heal(self health)": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "Sanctuary|heal(support)": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "Sanctuary|shield": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "SmiteBuff|buff:HaloShieldBuff": {
+      "n": 129,
+      "pass": 129,
+      "rate": 100
+    },
+    "SmiteBuff|duration:HaloShieldBuff": {
+      "n": 129,
+      "pass": 129,
+      "rate": 100
+    },
+    "SmiteBuff|shield": {
+      "n": 124,
+      "pass": 124,
+      "rate": 100
+    },
+    "SmiteBuff|shield(under enemy damage)": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "SmiteProjectileSecond|damage": {
+      "n": 63,
+      "pass": 63,
+      "rate": 100
+    },
+    "SmiteProjectileSecond|damage(dummy health)": {
+      "n": 12,
+      "pass": 11,
+      "rate": 91.67
+    },
+    "SmiteProjectileSecond|energy": {
+      "n": 64,
+      "pass": 64,
+      "rate": 100
+    },
+    "SmiteProjectileSecond|flight:hit": {
+      "n": 76,
+      "pass": 72,
+      "rate": 94.74
+    },
+    "SmiteProjectileSecond|flight:other(consistent)": {
+      "n": 15,
+      "pass": 13,
+      "rate": 86.67
+    },
+    "SmiteProjectileSecond|flight:rangeEnd": {
+      "n": 32,
+      "pass": 31,
+      "rate": 96.88
+    },
+    "SmiteProjectileThird|damage": {
+      "n": 66,
+      "pass": 63,
+      "rate": 95.45
+    },
+    "SmiteProjectileThird|damage(dummy health)": {
+      "n": 23,
+      "pass": 23,
+      "rate": 100
+    },
+    "SmiteProjectileThird|energy": {
+      "n": 60,
+      "pass": 60,
+      "rate": 100
+    },
+    "SmiteProjectileThird|flight:hit": {
+      "n": 78,
+      "pass": 73,
+      "rate": 93.59
+    },
+    "SmiteProjectileThird|flight:other(consistent)": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "SmiteProjectileThird|flight:rangeEnd": {
+      "n": 27,
+      "pass": 24,
+      "rate": 88.89
+    },
+    "SmiteProjectile|damage": {
+      "n": 66,
+      "pass": 65,
+      "rate": 98.48
+    },
+    "SmiteProjectile|damage(dummy health)": {
+      "n": 12,
+      "pass": 12,
+      "rate": 100
+    },
+    "SmiteProjectile|energy": {
+      "n": 70,
+      "pass": 70,
+      "rate": 100
+    },
+    "SmiteProjectile|flight:hit": {
+      "n": 80,
+      "pass": 78,
+      "rate": 97.5
+    },
+    "SmiteProjectile|flight:other(consistent)": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "SmiteProjectile|flight:rangeEnd": {
+      "n": 44,
+      "pass": 41,
+      "rate": 93.18
+    },
+    "recall:AegisOfValorInAirSpell|explained": {
+      "n": 24,
+      "pass": 16,
+      "rate": 66.67
+    },
+    "recall:ArenaEquipmentAegisOfSymphonyBuff|explained": {
+      "n": 3,
+      "pass": 0,
+      "rate": 0
+    },
+    "recall:ArenaEquipmentAegisOfSymphonyLastStand|explained": {
+      "n": 10,
+      "pass": 0,
+      "rate": 0
+    },
+    "recall:ArenaEquipmentHeartOfBoulderPassBuff|explained": {
+      "n": 2,
+      "pass": 0,
+      "rate": 0
+    },
+    "recall:ArenaEquipmentHeartOfBoulderPassInvulnerableBuff|explained": {
+      "n": 2,
+      "pass": 0,
+      "rate": 0
+    },
+    "recall:BlindingLightBlind|explained": {
+      "n": 71,
+      "pass": 66,
+      "rate": 92.96
+    },
+    "recall:BushStealth|explained": {
+      "n": 3,
+      "pass": 0,
+      "rate": 0
+    },
+    "recall:DivineShieldProjectile|explained": {
+      "n": 86,
+      "pass": 86,
+      "rate": 100
+    },
+    "recall:HaloShieldBuff|explained": {
+      "n": 153,
+      "pass": 150,
+      "rate": 98.04
+    },
+    "recall:Incapacitate|explained": {
+      "n": 15,
+      "pass": 14,
+      "rate": 93.33
+    },
+    "recall:Knockback|explained": {
+      "n": 169,
+      "pass": 142,
+      "rate": 84.02
+    },
+    "recall:LawBringerInAir|explained": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "recall:LawBringerProjectile|explained": {
+      "n": 35,
+      "pass": 35,
+      "rate": 100
+    },
+    "recall:Lightbringer|explained": {
+      "n": 177,
+      "pass": 149,
+      "rate": 84.18
+    },
+    "recall:Penitence|explained": {
+      "n": 27,
+      "pass": 27,
+      "rate": 100
+    },
+    "recall:RadiantHitBuff|explained": {
+      "n": 72,
+      "pass": 66,
+      "rate": 91.67
+    },
+    "recall:SanctuaryShield|explained": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "recall:Slow|explained": {
+      "n": 3,
+      "pass": 0,
+      "rate": 0
+    },
+    "recall:Stun|explained": {
+      "n": 70,
+      "pass": 67,
+      "rate": 95.71
     }
   },
   "distributions": {
     "AegisOfValor hit: target distance to the in-air spawn (m)": {
-      "n": 6,
-      "median": 0.006,
-      "p90": 0.011,
+      "n": 16,
+      "median": 0.008,
+      "p90": 0.01,
       "max": 0.011
     },
     "AegisOfValor removal reason Blocked": {
-      "n": 1,
+      "n": 2,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "AegisOfValor removal reason Expired": {
-      "n": 2,
+      "n": 9,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "AegisOfValor removal reason Other": {
-      "n": 6,
+      "n": 20,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "AegisOfValorBuff removal reason Other": {
-      "n": 7,
+      "n": 28,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "Crusade list hit after spawn (ticks)": {
-      "n": 1,
+      "n": 4,
       "median": 3,
       "p90": 3,
       "max": 3
     },
     "Crusade removal reason Other": {
-      "n": 1,
+      "n": 4,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "DivineShieldBuff removal reason Other": {
-      "n": 27,
+      "n": 146,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "DivineShieldProjectile Knockback TargetPosition error with input influence (m)": {
-      "n": 12,
-      "median": 0.008,
-      "p90": 0.012,
-      "max": 0.098
+      "n": 66,
+      "median": 0.01,
+      "p90": 0.041,
+      "max": 0.192
     },
     "DivineShieldProjectile hit seeded on the removal tick": {
       "n": 1,
@@ -1401,127 +2161,163 @@
       "max": 1
     },
     "DivineShieldProjectile list hit after spawn (ticks)": {
-      "n": 13,
-      "median": 5,
-      "p90": 7,
-      "max": 8.971
+      "n": 77,
+      "median": 4,
+      "p90": 8,
+      "max": 14.971
+    },
+    "DivineShieldProjectile removal reason Blocked": {
+      "n": 2,
+      "median": 1,
+      "p90": 1,
+      "max": 1
     },
     "DivineShieldProjectile removal reason Other": {
-      "n": 38,
+      "n": 216,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "HammerOfJustice removal reason Expired": {
-      "n": 66,
+      "n": 333,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "HammerOfJusticeCharged removal reason Expired": {
-      "n": 41,
+      "n": 211,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "HammerOfJusticeSecond removal reason Expired": {
-      "n": 41,
+      "n": 185,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "HolyLight ally healed edge pre-move (m)": {
-      "n": 32,
-      "median": -1.084,
-      "p90": -0.26,
-      "max": -0.123
+      "n": 67,
+      "median": -0.964,
+      "p90": -0.236,
+      "max": -0.032
     },
     "HolyLight ally not healed edge pre-move (m)": {
-      "n": 39,
-      "median": 2.571,
-      "p90": 11.709,
+      "n": 148,
+      "median": 3.285,
+      "p90": 9.077,
       "max": 32.307
     },
     "HolyLight recipients with Health rise per landing": {
-      "n": 78,
+      "n": 264,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "HolyLight removal reason Expired": {
-      "n": 78,
+      "n": 264,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "HolyLight self healed edge pre-move (m)": {
-      "n": 34,
-      "median": -1.502,
-      "p90": -1.019,
-      "max": -0.258
+      "n": 132,
+      "median": -1.494,
+      "p90": -0.959,
+      "max": 1.535
     },
     "HolyLight self not healed edge pre-move (m)": {
-      "n": 31,
-      "median": 0.906,
-      "p90": 4.873,
+      "n": 86,
+      "median": 1.874,
+      "p90": 5.058,
       "max": 7.418
     },
     "Intervene Knockback TargetPosition error with input influence (m)": {
-      "n": 13,
-      "median": 0.231,
-      "p90": 0.711,
+      "n": 75,
+      "median": 0.253,
+      "p90": 1.06,
       "max": 1.217
     },
     "Intervene ally contact: owner gap post-move (m)": {
-      "n": 8,
-      "median": 0.723,
-      "p90": 1.089,
-      "max": 1.089
+      "n": 60,
+      "median": 0.791,
+      "p90": 1.353,
+      "max": 2.136
     },
     "Intervene enemy contact: owner gap post-move (m)": {
-      "n": 16,
-      "median": 0.533,
-      "p90": 0.916,
-      "max": 1.213
+      "n": 110,
+      "median": 0.566,
+      "p90": 0.969,
+      "max": 2.642
     },
     "Intervene removal reason Blocked": {
-      "n": 4,
+      "n": 5,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "Intervene removal reason Expired": {
-      "n": 36,
+      "n": 237,
+      "median": 1,
+      "p90": 1,
+      "max": 1
+    },
+    "Intervene removal reason Interrupted": {
+      "n": 2,
+      "median": 1,
+      "p90": 1,
+      "max": 1
+    },
+    "Intervene removal reason Other": {
+      "n": 6,
+      "median": 1,
+      "p90": 1,
+      "max": 1
+    },
+    "InterveneExtended Knockback TargetPosition error with input influence (m)": {
+      "n": 1,
+      "median": 0.218,
+      "p90": 0.218,
+      "max": 0.218
+    },
+    "InterveneExtended removal reason Expired": {
+      "n": 4,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "LawBringerLeap removal reason Expired": {
-      "n": 9,
+      "n": 35,
       "median": 1,
       "p90": 1,
       "max": 1
     },
-    "LawBringerProjectile removal reason Other": {
-      "n": 9,
-      "median": 1,
-      "p90": 1,
-      "max": 1
-    },
-    "Sanctuary removal reason Expired": {
+    "LawBringerProjectile removal reason Blocked": {
       "n": 1,
       "median": 1,
       "p90": 1,
       "max": 1
     },
+    "LawBringerProjectile removal reason Other": {
+      "n": 34,
+      "median": 1,
+      "p90": 1,
+      "max": 1
+    },
+    "Sanctuary removal reason Expired": {
+      "n": 4,
+      "median": 1,
+      "p90": 1,
+      "max": 1
+    },
     "SmiteBuff removal reason Expired": {
-      "n": 22,
+      "n": 111,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "SmiteBuff removal reason Other": {
-      "n": 7,
+      "n": 21,
       "median": 1,
       "p90": 1,
       "max": 1
@@ -1533,178 +2329,518 @@
       "max": 1
     },
     "SmiteProjectile removal reason Other": {
-      "n": 27,
+      "n": 128,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "SmiteProjectileSecond removal reason Blocked": {
-      "n": 2,
+      "n": 4,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "SmiteProjectileSecond removal reason Other": {
-      "n": 24,
+      "n": 119,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "SmiteProjectileThird removal reason Other": {
-      "n": 22,
+      "n": 112,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "energy by heal: raw value": {
-      "n": 79,
+      "n": 304,
       "median": 6,
-      "p90": 7.8,
-      "max": 7.8
+      "p90": 7.371,
+      "max": 9.471
     },
     "heal capped fraction": {
-      "n": 117,
+      "n": 584,
       "median": 1,
       "p90": 1,
       "max": 1
     }
   },
   "failures": {
-    "(none predicted)|energy": [
-      "261124-060238 t3421 dEnergy 25 predicted 0 [] heals ",
-      "261124-060238 t3967 dEnergy 8 predicted 0 [] heals ",
-      "261124-060238 t4187 dEnergy 25 predicted 0 [] heals ",
-      "261124-060238 t5678 dEnergy 25 predicted 0 [] heals ",
-      "261124-060238 t6407 dEnergy 1 predicted 0 [] heals ",
-      "261124-060238 t8346 dEnergy 25 predicted 0 [] heals ",
-      "261124-060238 t11581 dEnergy 25 predicted 0 [] heals ",
-      "261124-060238 t11867 dEnergy 8 predicted 0 [] heals ",
-      "261124-060238 t12252 dEnergy 20 predicted 0 [] heals ",
-      "261124-060238 t13430 dEnergy 4 predicted 0 [] heals ",
-      "261124-060238 t16755 dEnergy 25 predicted 0 [] heals ",
-      "261124-060238 t17935 dEnergy 8 predicted 0 [] heals "
+    "Intervene|damage(dummy health)": [
+      "240402-051833 t1999 dummy drop 17.2999992370605 predicted 15"
     ],
-    "SmiteProjectileThird|flight:rangeEnd": [
-      "261124-060238 t3800 recorded rangeEnd predicted Hit@128720 38:1"
+    "HammerOfJusticeCharged|damage(dummy health)": [
+      "240402-051833 t2014 dummy drop 23 predicted 20",
+      "240402-051833 t6664 dummy drop 12 predicted 20",
+      "240402-051833 t6664 dummy drop 20 predicted 12",
+      "250714-052104 t5128 dummy drop 12 predicted 20",
+      "250714-052104 t5128 dummy drop 20 predicted 12",
+      "261126-032744 t1674 dummy drop 24.8999996185303 predicted 25",
+      "240325-064701 t8772 dummy drop 24.9000005722046 predicted 25",
+      "250717-050852 t8563 dummy drop 12 predicted 20",
+      "250717-050852 t8563 dummy drop 20 predicted 12",
+      "250717-050852 t13106 dummy drop 12 predicted 20",
+      "250717-050852 t13106 dummy drop 20 predicted 12"
+    ],
+    "recall:Knockback|explained": [
+      "240402-051833 t3542 Knockback on 16:1 ability SmiteAbility",
+      "240402-051833 t11858 Knockback on 709:2 ability SmiteAbility",
+      "250714-052104 t2781 Knockback on 20:1 ability SmiteAbility",
+      "250714-052104 t6623 Knockback on 250:2 ability SmiteAbility",
+      "250714-052104 t7164 Knockback on 250:2 ability SmiteAbility",
+      "250714-052104 t11917 Knockback on 608:3 ability DivineShieldAbility",
+      "250714-052104 t12932 Knockback on 608:3 ability SmiteAbility",
+      "250714-052104 t13541 Knockback on 608:3 ability SmiteAbility",
+      "250714-052104 t16613 Knockback on 605:4 ability SmiteAbility",
+      "250714-052104 t21049 Knockback on 532:5 ability DivineShieldAbility",
+      "250714-052104 t21839 Knockback on 511:5 ability SmiteAbility",
+      "250714-052104 t21839 Knockback on 532:5 ability SmiteAbility"
+    ],
+    "(none predicted)|energy": [
+      "240402-051833 t3864 dEnergy 25 predicted 0 [] heals ",
+      "240402-051833 t8242 dEnergy 8 predicted 0 [] heals ",
+      "240402-051833 t8268 dEnergy 5 predicted 0 [] heals ",
+      "240402-051833 t8986 dEnergy 5 predicted 0 [] heals ",
+      "240402-051833 t9009 dEnergy 25 predicted 0 [] heals ",
+      "240402-051833 t9769 dEnergy 25 predicted 0 [] heals ",
+      "240402-051833 t11257 dEnergy 25 predicted 0 [] heals ",
+      "240402-051833 t11918 dEnergy 5 predicted 0 [] heals ",
+      "240402-051833 t14560 dEnergy 8 predicted 0 [] heals ",
+      "240402-051833 t14575 dEnergy 8 predicted 0 [] heals ",
+      "250714-052104 t3812 dEnergy 25 predicted 0 [] heals ",
+      "250714-052104 t3841 dEnergy 8 predicted 0 [] heals "
+    ],
+    "HammerOfJusticeCharged|energy": [
+      "240402-051833 t6415 dEnergy 10 predicted 5 [HammerOfJusticeCharged:5] heals ",
+      "240402-051833 t6664 dEnergy 10 predicted 5 [HammerOfJusticeCharged:5] heals ",
+      "250714-052104 t5128 dEnergy 10 predicted 5 [HammerOfJusticeCharged:5] heals ",
+      "250714-052104 t14067 dEnergy 0 predicted 5 [HammerOfJusticeCharged:5] heals ",
+      "250714-052104 t15007 dEnergy 10 predicted 5 [HammerOfJusticeCharged:5] heals ",
+      "250729-184312 t7894 dEnergy 10 predicted 5 [HammerOfJusticeCharged:5] heals ",
+      "261124-060238 t11235 dEnergy 0 predicted 5 [HammerOfJusticeCharged:5] heals ",
+      "240325-064701 t2541 dEnergy 0 predicted 5 [HammerOfJusticeCharged:5] heals ",
+      "240325-064701 t8040 dEnergy 10 predicted 5 [HammerOfJusticeCharged:5] heals ",
+      "240325-064701 t8199 dEnergy 10 predicted 5 [HammerOfJusticeCharged:5] heals ",
+      "240325-064701 t8772 dEnergy 10 predicted 5 [HammerOfJusticeCharged:5] heals ",
+      "250717-050852 t3285 dEnergy 10 predicted 5 [HammerOfJusticeCharged:5] heals "
+    ],
+    "Intervene|knockback:targetWithin0.35": [
+      "240402-051833 t7314 Knockback err 0.79",
+      "240402-051833 t7969 Knockback err 0.73",
+      "240402-051833 t8558 Knockback err 1.16",
+      "240402-051833 t9515 Knockback err 1.20",
+      "240402-051833 t14474 Knockback err 1.08",
+      "240402-051833 t17326 Knockback err 0.93",
+      "250714-052104 t3908 Knockback err 1.06",
+      "250714-052104 t14052 Knockback err 1.20",
+      "250714-052104 t16180 Knockback err 0.78",
+      "250714-052104 t21974 Knockback err 0.46",
+      "250729-184312 t5949 Knockback err 1.20",
+      "250729-184312 t8798 Knockback err 0.76"
+    ],
+    "(none predicted)|damage": [
+      "240402-051833 t7335 dDamage 0.5 predicted 0 []",
+      "240402-051833 t7338 dDamage 0.5 predicted 0 []",
+      "240402-051833 t7342 dDamage 0.5 predicted 0 []",
+      "240402-051833 t7973 dDamage 0.5 predicted 0 []",
+      "240402-051833 t8857 dDamage 2.5 predicted 0 []",
+      "240402-051833 t8891 dDamage 1.5 predicted 0 []",
+      "240402-051833 t9597 dDamage 1.5 predicted 0 []",
+      "240402-051833 t9855 dDamage 1.5 predicted 0 []",
+      "240402-051833 t10169 dDamage 3 predicted 0 []",
+      "240402-051833 t10279 dDamage 2 predicted 0 []",
+      "240402-051833 t10302 dDamage 3 predicted 0 []",
+      "240402-051833 t10316 dDamage 2 predicted 0 []"
+    ],
+    "DivineShieldBuff|heal(self health)": [
+      "240402-051833 t7349 dHealth 13.8 predicted 15.6",
+      "240402-051833 t7748 dHealth 20.7 predicted 15.6",
+      "240402-051833 t7771 dHealth 3.4 predicted 7.8",
+      "240402-051833 t7783 dHealth 0 predicted 3.9",
+      "240402-051833 t7905 dHealth 13.8 predicted 15.6",
+      "240402-051833 t7917 dHealth 6.8 predicted 7.8",
+      "240402-051833 t7991 dHealth 13.8 predicted 15.6",
+      "240402-051833 t9313 dHealth 13.8 predicted 15.6",
+      "240402-051833 t10406 dHealth 13.8 predicted 15.6",
+      "240402-051833 t14157 dHealth 13.8 predicted 15.6",
+      "240402-051833 t14259 dHealth 13.8 predicted 15.6",
+      "240402-051833 t14277 dHealth 6.9 predicted 7.8"
+    ],
+    "DivineShieldBuff|heal(support)": [
+      "240402-051833 t7748 dSupport 23.4 predicted 15.6 [DivineShieldBuff-\u003e678:2:15.6(LightsEmbrace)]",
+      "240402-051833 t7771 dSupport 3.9 predicted 7.8 [DivineShieldBuff-\u003e678:2:7.8(LightsEmbrace)]",
+      "240402-051833 t7783 dSupport 0 predicted 3.9 [DivineShieldBuff-\u003e678:2:3.9(LightsEmbrace)]",
+      "240402-051833 t7905 dSupport 15.6 predicted 31.2 [DivineShieldBuff-\u003e723:2:15.6(LightsEmbrace), DivineShieldBuff-\u003e678:2:15.6(LightsEmbrace)]",
+      "240402-051833 t7917 dSupport 7.7 predicted 15.6 [DivineShieldBuff-\u003e723:2:7.8(LightsEmbrace), DivineShieldBuff-\u003e678:2:7.8(LightsEmbrace)]",
+      "240402-051833 t17074 dSupport 18 predicted 12 [DivineShieldBuff-\u003e414:6:12(LightsEmbrace)]",
+      "240402-051833 t17092 dSupport 3 predicted 6 [DivineShieldBuff-\u003e414:6:6(LightsEmbrace)]",
+      "250714-052104 t3332 dSupport 4.8 predicted 12 [DivineShieldBuff-\u003e32:1:12(LightsEmbrace)]",
+      "250714-052104 t3955 dSupport 4.8 predicted 12 [DivineShieldBuff-\u003e32:1:12(LightsEmbrace)]",
+      "250714-052104 t11882 dSupport 6.5 predicted 3 [DivineShieldBuff-\u003e613:3:0(LightsEmbrace), DivineShieldBuff-\u003e607:3:3(LightsEmbrace)]",
+      "250714-052104 t15985 dSupport 4.7 predicted 12 [DivineShieldBuff-\u003e529:4:12(LightsEmbrace)]",
+      "250714-052104 t21007 dSupport 14.6 predicted 25.6 [DivineShieldBuff-\u003e464:5:15.6(LightsEmbrace), DivineShieldBuff-\u003e508:5:10(LightsEmbrace)]"
+    ],
+    "DivineShieldProjectile|flight:rangeEnd": [
+      "240402-051833 t8541 recorded rangeEnd predicted RangeEnd@287633",
+      "240402-051833 t8984 recorded rangeEnd predicted RangeEnd@301597",
+      "240402-051833 t8984 recorded rangeEnd predicted RangeEnd@301597",
+      "240402-051833 t8984 recorded rangeEnd predicted RangeEnd@301597",
+      "250714-052104 t16447 recorded rangeEnd predicted Wall@551564",
+      "250729-184312 t12931 recorded rangeEnd predicted Wall@433420"
+    ],
+    "recall:Stun|explained": [
+      "240402-051833 t8986 Stun on 720:2 ability HammerOfJusticeChargedAbility",
+      "250717-050852 t6020 Stun on 549:1 ability HammerOfJusticeChargedAbility",
+      "250717-050852 t9495 Stun on 480:2 ability HammerOfJusticeChargedAbility"
+    ],
+    "SmiteProjectile|flight:rangeEnd": [
+      "240402-051833 t9192 recorded rangeEnd predicted Hit@308679 720:2",
+      "250714-052104 t16645 recorded rangeEnd predicted Hit@558240 113:3",
+      "250717-050852 t5100 recorded rangeEnd predicted Wall@171158"
     ],
     "HolyLight|energy": [
-      "261124-060238 t5187 dEnergy 6 predicted 7 [HolyLight:7] heals 20:1:18.2",
-      "261124-060238 t20558 dEnergy 6 predicted 7 [HolyLight:7] heals 658:4:18.2",
-      "261126-032744 t2105 dEnergy 6 predicted 7 [HolyLight:7] heals 147:1:18.2",
-      "261126-032744 t2176 dEnergy 2 predicted 1 [HolyLight:1] heals 147:1:3.8"
+      "240402-051833 t9440 dEnergy 6 predicted 7 [HolyLight:7] heals 723:2:17.2",
+      "240402-051833 t14102 dEnergy 6 predicted 7 [HolyLight:7] heals 540:5:18.2",
+      "250714-052104 t2685 dEnergy 2 predicted 1 [HolyLight:1] heals 26:1:4.4",
+      "250714-052104 t2721 dEnergy 3 predicted 9 [HolyLight:9] heals 32:1:22.1",
+      "250714-052104 t2757 dEnergy 7 predicted 9 [HolyLight:9] heals 32:1:22.1",
+      "250714-052104 t3241 dEnergy 2 predicted 6 [HolyLight:6] heals 32:1:14",
+      "250714-052104 t3271 dEnergy 3 predicted 6 [HolyLight:6] heals 32:1:14",
+      "250714-052104 t3306 dEnergy 2 predicted 6 [HolyLight:6] heals 32:1:14",
+      "250714-052104 t6179 dEnergy 6 predicted 9 [HolyLight:9] heals 240:2:22.1",
+      "250714-052104 t6216 dEnergy 7 predicted 6 [HolyLight:6] heals 240:2:14.3",
+      "250714-052104 t21240 dEnergy 6 predicted 9 [HolyLight:9] heals 464:5:21",
+      "250714-052104 t22073 dEnergy 7 predicted 9 [HolyLight:9] heals 508:5:22.1"
+    ],
+    "HolyLight|heal(support)": [
+      "240402-051833 t9440 dSupport 18.2 predicted 17.2 [HolyLight-\u003e723:2:17.2()]",
+      "240402-051833 t10324 dSupport 0 predicted 14 [HolyLight-\u003e678:2:14()]",
+      "240402-051833 t10615 dSupport 2.1 predicted 0 [HolyLight-\u003e678:2:0()]",
+      "240402-051833 t11717 dSupport 4.7 predicted 2.5 [HolyLight-\u003e678:2:2.5()]",
+      "250714-052104 t2721 dSupport 8.5 predicted 22.1 [HolyLight-\u003e32:1:22.1()]",
+      "250714-052104 t2757 dSupport 18.2 predicted 22.1 [HolyLight-\u003e32:1:22.1()]",
+      "250714-052104 t3241 dSupport 5.6 predicted 14 [HolyLight-\u003e32:1:14()]",
+      "250714-052104 t3271 dSupport 5.6 predicted 14 [HolyLight-\u003e32:1:14()]",
+      "250714-052104 t3306 dSupport 5.6 predicted 14 [HolyLight-\u003e32:1:14()]",
+      "250714-052104 t5512 dSupport 2.5 predicted 0 [HolyLight-\u003e231:2:0()]",
+      "250714-052104 t6179 dSupport 18.2 predicted 22.1 [HolyLight-\u003e240:2:22.1()]",
+      "250714-052104 t6216 dSupport 16.3 predicted 14.3 [HolyLight-\u003e240:2:14.3()]"
+    ],
+    "(none predicted)|heal(support)": [
+      "240402-051833 t9836 dSupport 11 predicted 0 []",
+      "240402-051833 t11953 dSupport 13.8 predicted 0 []",
+      "250714-052104 t6067 dSupport 3.6 predicted 0 []",
+      "250714-052104 t6932 dSupport 3.6 predicted 0 []",
+      "250714-052104 t16071 dSupport 6 predicted 0 []",
+      "250714-052104 t21979 dSupport 18 predicted 0 []",
+      "250729-184312 t12148 dSupport 17 predicted 0 []",
+      "240325-064701 t6492 dSupport 7 predicted 0 []",
+      "240325-064701 t6500 dSupport 5.6 predicted 0 []",
+      "240325-064701 t6521 dSupport 5.6 predicted 0 []",
+      "240325-064701 t6742 dSupport 12 predicted 0 []",
+      "240325-064701 t6754 dSupport 9 predicted 0 []"
+    ],
+    "recall:Lightbringer|explained": [
+      "240402-051833 t9836 Lightbringer on 678:2 ability InterveneAbility",
+      "240402-051833 t9836 Lightbringer on 322:4 ability InterveneAbility",
+      "240402-051833 t11953 Lightbringer on 678:2 ability InterveneAbility",
+      "240402-051833 t11953 Lightbringer on 723:2 ability InterveneAbility",
+      "240402-051833 t16202 Lightbringer on 414:6 ability InterveneAbility",
+      "240402-051833 t16202 Lightbringer on 413:6 ability InterveneAbility",
+      "250714-052104 t6067 Lightbringer on 240:2 ability InterveneAbility",
+      "250714-052104 t6067 Lightbringer on 231:2 ability InterveneAbility",
+      "250714-052104 t6932 Lightbringer on 240:2 ability InterveneAbility",
+      "250714-052104 t6932 Lightbringer on 231:2 ability InterveneAbility",
+      "250714-052104 t21979 Lightbringer on 464:5 ability InterveneAbility",
+      "250714-052104 t21979 Lightbringer on 508:5 ability InterveneAbility"
     ],
     "HolyLight|heal(self health)": [
+      "240402-051833 t10324 dHealth 0 predicted 14",
+      "240402-051833 t10371 dHealth 16.1 predicted 18.2",
+      "240402-051833 t11669 dHealth 16.1 predicted 18.2",
+      "250714-052104 t2757 dHealth 16.1 predicted 22.1",
+      "250714-052104 t6179 dHealth 16.1 predicted 22.1",
+      "250714-052104 t7041 dHealth 16.1 predicted 22.1",
+      "250714-052104 t21240 dHealth 16.1 predicted 21",
       "261124-060238 t5187 dHealth 16.1 predicted 18.2",
       "261124-060238 t5221 dHealth 16.1 predicted 16.9",
       "261124-060238 t5574 dHealth 16.1 predicted 18.2",
       "261124-060238 t5617 dHealth 16.1 predicted 18.2",
-      "261124-060238 t6022 dHealth 16.1 predicted 18.2",
-      "261124-060238 t9372 dHealth 16.1 predicted 18.2",
-      "261124-060238 t9450 dHealth 16.1 predicted 18.2"
+      "261124-060238 t6022 dHealth 16.1 predicted 18.2"
     ],
-    "HolyLight|heal(support)": [
-      "261124-060238 t5221 dSupport 18.2 predicted 16.9 [HolyLight-\u003e20:1:16.9()]",
-      "261126-032744 t2105 dSupport 0 predicted 18.2 [HolyLight-\u003e147:1:18.2()]",
-      "261126-032744 t2139 dSupport 0 predicted 18.2 [HolyLight-\u003e147:1:18.2()]",
-      "261126-032744 t2176 dSupport 0 predicted 3.8 [HolyLight-\u003e147:1:3.8()]"
+    "recall:Incapacitate|explained": [
+      "240402-051833 t10694 Incapacitate on 709:2 ability AegisOfValorAbility"
     ],
-    "DivineShieldBuff|heal(self health)": [
-      "261124-060238 t5253 dHealth 13.8 predicted 15.6",
-      "261124-060238 t13377 dHealth 18 predicted 12",
-      "261124-060238 t13395 dHealth 3 predicted 6"
+    "recall:AegisOfValorInAirSpell|explained": [
+      "240402-051833 t10694 recorded 1 AegisOfValorInAirSpell spawns not predicted",
+      "240402-051833 t12002 recorded 1 AegisOfValorInAirSpell spawns not predicted",
+      "250729-184312 t3806 recorded 1 AegisOfValorInAirSpell spawns not predicted",
+      "250729-184312 t10150 recorded 1 AegisOfValorInAirSpell spawns not predicted",
+      "240325-064701 t12129 recorded 1 AegisOfValorInAirSpell spawns not predicted",
+      "250717-050852 t6911 recorded 1 AegisOfValorInAirSpell spawns not predicted",
+      "250717-050852 t7911 recorded 1 AegisOfValorInAirSpell spawns not predicted",
+      "250717-050852 t18805 recorded 1 AegisOfValorInAirSpell spawns not predicted"
     ],
-    "DivineShieldBuff|heal(support)": [
-      "261124-060238 t5285 dSupport 4.4 predicted 7.8 [DivineShieldBuff-\u003e20:1:7.8(LightsEmbrace)]",
-      "261124-060238 t7933 dSupport 6 predicted 12 [DivineShieldBuff-\u003e219:2:12(LightsEmbrace)]",
-      "261124-060238 t13377 dSupport 18 predicted 12 [DivineShieldBuff-\u003e806:2:12(LightsEmbrace)]",
-      "261124-060238 t13395 dSupport 3 predicted 6 [DivineShieldBuff-\u003e806:2:6(LightsEmbrace)]",
-      "261124-060238 t13737 dSupport 6 predicted 12 [DivineShieldBuff-\u003e806:2:12(LightsEmbrace)]",
-      "261124-060238 t18780 dSupport 6 predicted 12 [DivineShieldBuff-\u003e716:3:12(LightsEmbrace)]",
-      "261124-060238 t18797 dSupport 3 predicted 6 [DivineShieldBuff-\u003e716:3:6(LightsEmbrace)]"
+    "SmiteProjectileThird|flight:hit": [
+      "240402-051833 t11148 recorded hit 709:2 predicted Hit@375399 709:2",
+      "240402-051833 t13253 recorded hit 477:5 predicted Hit@445925 477:5",
+      "261124-060238 t21370 recorded hit 649:4 predicted Wall@717417",
+      "240325-064701 t7033 recorded hit 737:1 predicted Hit@236079 725:1",
+      "250717-050852 t9702 recorded hit 691:2 predicted Hit@325487 691:2"
     ],
-    "Intervene|knockback:targetWithin0.35": [
-      "261124-060238 t9549 Knockback err 1.22",
-      "261124-060238 t12849 Knockback err 0.35",
-      "261124-060238 t17937 Knockback err 0.71",
-      "261124-060238 t18390 Knockback err 0.49",
-      "261124-060238 t21435 Knockback err 0.58"
+    "Intervene|energy": [
+      "240402-051833 t11557 dEnergy 0 predicted 5 [Intervene:5] heals 678:2:9,48:5:9",
+      "240402-051833 t14824 dEnergy 0 predicted 5 [Intervene:5] heals 540:5:9,524:5:9",
+      "240402-051833 t17227 dEnergy 0 predicted 6 [Intervene:6] heals 414:6:11.7,413:6:11.7",
+      "250714-052104 t2644 dEnergy 1 predicted 4 [Intervene:4] heals 32:1:9,26:1:8",
+      "250717-050852 t14713 dEnergy 9 predicted 5 [Intervene:5] heals ",
+      "250717-050852 t14968 dEnergy 0 predicted 5 [Intervene:5] heals 446:3:9,464:3:9",
+      "250717-050852 t15531 dEnergy 0 predicted 5 [Intervene:5] heals 446:3:6,464:3:9"
     ],
-    "(none predicted)|damage": [
-      "261124-060238 t9597 dDamage 3.5 predicted 0 []",
-      "261124-060238 t13430 dDamage 12 predicted 0 []",
-      "261124-060238 t13972 dDamage 1.2 predicted 0 []",
-      "261124-060238 t13980 dDamage 1.3 predicted 0 []",
-      "261124-060238 t13996 dDamage 1.4 predicted 0 []",
-      "261124-060238 t14003 dDamage 1.1 predicted 0 []",
-      "261124-060238 t14008 dDamage 0.7 predicted 0 []",
-      "261124-060238 t16821 dDamage 3.5 predicted 0 []",
-      "261124-060238 t21124 dDamage 3.5 predicted 0 []"
+    "Intervene|heal(self health)": [
+      "240402-051833 t11694 dHealth 10.3 predicted 11.4",
+      "240402-051833 t14824 dHealth 0 predicted 9",
+      "240402-051833 t17227 dHealth 0 predicted 11.7",
+      "250717-050852 t14968 dHealth 0 predicted 9",
+      "250717-050852 t15531 dHealth 0 predicted 6"
     ],
-    "recall:Slow|explained": [
-      "261124-060238 t11072 Slow on 788:2 ability 0"
+    "Intervene|heal(support)": [
+      "240402-051833 t11694 dSupport 11.7 predicted 11.4 [Intervene-\u003e678:2:11.4(favor), Intervene-\u003e723:2:0(favor)]",
+      "240402-051833 t14824 dSupport 0 predicted 18 [Intervene-\u003e540:5:9(favor), Intervene-\u003e524:5:9(favor)]",
+      "240402-051833 t17227 dSupport 0 predicted 23.4 [Intervene-\u003e414:6:11.7(favor), Intervene-\u003e413:6:11.7(favor)]",
+      "250714-052104 t2644 dSupport 7.2 predicted 17 [Intervene-\u003e32:1:9(favor), Intervene-\u003e26:1:8(favor)]",
+      "250729-184312 t9777 dSupport 16.2 predicted 18 [Intervene-\u003e697:2:9(favor), Intervene-\u003e706:2:9(favor)]",
+      "261126-032744 t2046 dSupport 0 predicted 9 [Intervene-\u003e22:1:0(favor), Intervene-\u003e147:1:9(favor)]",
+      "240325-064701 t6812 dSupport 13.5 predicted 18 [Intervene-\u003e737:1:9(favor), Intervene-\u003e731:1:9(favor)]",
+      "250717-050852 t14968 dSupport 0 predicted 18 [Intervene-\u003e446:3:9(favor), Intervene-\u003e464:3:9(favor)]",
+      "250717-050852 t15531 dSupport 0 predicted 15 [Intervene-\u003e446:3:6(favor), Intervene-\u003e464:3:9(favor)]"
     ],
-    "HammerOfJusticeCharged|damage": [
-      "261124-060238 t11235 dDamage 0 predicted 20 [HammerOfJusticeCharged-\u003e788:2(Astronomer/t1):20]"
+    "SmiteProjectileThird|flight:rangeEnd": [
+      "240402-051833 t11940 recorded rangeEnd predicted Hit@401919 709:2",
+      "250714-052104 t11808 recorded rangeEnd predicted Wall@395965",
+      "261124-060238 t3800 recorded rangeEnd predicted Hit@128720 38:1"
     ],
-    "HammerOfJusticeCharged|energy": [
-      "261124-060238 t11235 dEnergy 0 predicted 5 [HammerOfJusticeCharged:5] heals "
+    "Intervene|buff:Lightbringer": [
+      "240402-051833 t14824 predicted Lightbringer on 540:5 (favor); recorded owned spawns this tick: ",
+      "240402-051833 t14824 predicted Lightbringer on 524:5 (favor); recorded owned spawns this tick: ",
+      "240402-051833 t17227 predicted Lightbringer on 414:6 (favor); recorded owned spawns this tick: ",
+      "240402-051833 t17227 predicted Lightbringer on 413:6 (favor); recorded owned spawns this tick: ",
+      "250717-050852 t14968 predicted Lightbringer on 446:3 (favor); recorded owned spawns this tick: ",
+      "250717-050852 t14968 predicted Lightbringer on 464:3 (favor); recorded owned spawns this tick: ",
+      "250717-050852 t15531 predicted Lightbringer on 446:3 (favor); recorded owned spawns this tick: ",
+      "250717-050852 t15531 predicted Lightbringer on 464:3 (favor); recorded owned spawns this tick: "
     ],
-    "HammerOfJusticeCharged|buff:Stun": [
-      "261124-060238 t11235 predicted Stun on 788:2 (stun); recorded owned spawns this tick: "
+    "Intervene|shield(under enemy damage)": [
+      "250714-052104 t2644 dShield 0 predicted +12 enemy damage 10.8"
     ],
-    "recall:RadiantHitBuff|explained": [
-      "261124-060238 t13430 RadiantHitBuff on 788:2 ability DivineShieldAbility"
+    "Intervene|buff:HaloShieldBuff": [
+      "250714-052104 t2644 predicted HaloShieldBuff on 32:1 (DivineProtection (unverified)); recorded owned spawns this tick: Lightbringer-\u003e32:1,Lightbringer-\u003e26:1,HaloShieldBuff-\u003e26:1,EffectEventSpell-\u003e26:1",
+      "250714-052104 t5450 predicted HaloShieldBuff on 240:2 (DivineProtection (unverified)); recorded owned spawns this tick: Lightbringer-\u003e240:2,Lightbringer-\u003e231:2,HaloShieldBuff-\u003e231:2,EffectEventSpell-\u003e231:2",
+      "250714-052104 t6471 predicted HaloShieldBuff on 240:2 (DivineProtection (unverified)); recorded owned spawns this tick: Lightbringer-\u003e240:2,Lightbringer-\u003e231:2,HaloShieldBuff-\u003e231:2,EffectEventSpell-\u003e231:2",
+      "250714-052104 t7727 predicted HaloShieldBuff on 240:2 (DivineProtection (unverified)); recorded owned spawns this tick: Lightbringer-\u003e240:2,Lightbringer-\u003e231:2,HaloShieldBuff-\u003e231:2,EffectEventSpell-\u003e240:2,EffectEventSpell-\u003e231:2",
+      "250714-052104 t8016 predicted HaloShieldBuff on 240:2 (DivineProtection (unverified)); recorded owned spawns this tick: Lightbringer-\u003e240:2,Lightbringer-\u003e231:2,HaloShieldBuff-\u003e231:2,EffectEventSpell-\u003e231:2",
+      "250714-052104 t8553 predicted HaloShieldBuff on 240:2 (DivineProtection (unverified)); recorded owned spawns this tick: Lightbringer-\u003e240:2,Lightbringer-\u003e231:2,HaloShieldBuff-\u003e231:2,EffectEventSpell-\u003e231:2",
+      "250714-052104 t11831 predicted HaloShieldBuff on 613:3 (DivineProtection (unverified)); recorded owned spawns this tick: Lightbringer-\u003e613:3,Lightbringer-\u003e607:3,HaloShieldBuff-\u003e607:3,EffectEventSpell-\u003e607:3",
+      "250714-052104 t12003 predicted HaloShieldBuff on 613:3 (DivineProtection (unverified)); recorded owned spawns this tick: Lightbringer-\u003e613:3,Lightbringer-\u003e607:3,HaloShieldBuff-\u003e607:3,EffectEventSpell-\u003e607:3",
+      "250714-052104 t12854 predicted HaloShieldBuff on 613:3 (DivineProtection (unverified)); recorded owned spawns this tick: Lightbringer-\u003e613:3,Lightbringer-\u003e607:3,HaloShieldBuff-\u003e607:3,EffectEventSpell-\u003e607:3",
+      "250714-052104 t13132 predicted HaloShieldBuff on 613:3 (DivineProtection (unverified)); recorded owned spawns this tick: Lightbringer-\u003e613:3,EffectEventSpell-\u003e607:3,Lightbringer-\u003e607:3,HaloShieldBuff-\u003e607:3",
+      "250714-052104 t13379 predicted HaloShieldBuff on 613:3 (DivineProtection (unverified)); recorded owned spawns this tick: Lightbringer-\u003e613:3,Lightbringer-\u003e607:3,HaloShieldBuff-\u003e607:3,EffectEventSpell-\u003e607:3",
+      "250714-052104 t13714 predicted HaloShieldBuff on 613:3 (DivineProtection (unverified)); recorded owned spawns this tick: Lightbringer-\u003e613:3,Lightbringer-\u003e607:3,HaloShieldBuff-\u003e607:3,EffectEventSpell-\u003e607:3"
     ],
-    "recall:BlindingLightBlind|explained": [
-      "261124-060238 t13430 BlindingLightBlind on 788:2 ability DivineShieldAbility"
+    "Intervene|shield": [
+      "250714-052104 t5450 dShield 0 shield 0 predicted +12",
+      "250714-052104 t6471 dShield 0 shield 0 predicted +12",
+      "250714-052104 t7727 dShield 0 shield 0 predicted +12",
+      "250714-052104 t8016 dShield 0 shield 0 predicted +12",
+      "250714-052104 t11831 dShield 0 shield 0 predicted +12",
+      "250714-052104 t12003 dShield 0 shield 0 predicted +12",
+      "250714-052104 t12854 dShield 0 shield 0 predicted +12",
+      "250714-052104 t13132 dShield 0 shield 18 predicted +12",
+      "250714-052104 t13379 dShield 0 shield 0 predicted +12",
+      "250714-052104 t13714 dShield 0 shield 0 predicted +12",
+      "250714-052104 t14049 dShield 0 shield 0 predicted +12",
+      "250714-052104 t14990 dShield 0 shield 0 predicted +12"
     ],
-    "recall:Knockback|explained": [
-      "261124-060238 t13430 Knockback on 788:2 ability DivineShieldAbility",
-      "261124-060238 t13847 Knockback on 788:2 ability SmiteAbility",
-      "261124-060238 t16820 Knockback on 726:3 ability SmiteAbility"
-    ],
-    "DivineShieldProjectile|damage": [
-      "261124-060238 t13431 dDamage 0 predicted 18 [DivineShieldProjectile-\u003e788:2(Astronomer/t1):18]"
-    ],
-    "DivineShieldProjectile|energy": [
-      "261124-060238 t13431 dEnergy 0 predicted 4 [DivineShieldProjectile:4] heals "
-    ],
-    "DivineShieldProjectile|knockback:Knockback": [
-      "261124-060238 t13431 predicted Knockback on 788:2; recorded owned spawns this tick: "
-    ],
-    "DivineShieldProjectile|buff:BlindingLightBlind": [
-      "261124-060238 t13431 predicted BlindingLightBlind on 788:2 (blind); recorded owned spawns this tick: "
-    ],
-    "DivineShieldProjectile|buff:RadiantHitBuff": [
-      "261124-060238 t13431 predicted RadiantHitBuff on 788:2 (radiant hit); recorded owned spawns this tick: "
+    "recall:HaloShieldBuff|explained": [
+      "250714-052104 t6067 HaloShieldBuff on 231:2 ability InterveneAbility",
+      "250714-052104 t6932 HaloShieldBuff on 231:2 ability InterveneAbility",
+      "250714-052104 t21979 HaloShieldBuff on 508:5 ability InterveneAbility"
     ],
     "HammerOfJustice|damage": [
+      "250714-052104 t6833 dDamage 0 predicted 10 [HammerOfJustice-\u003e250:2(Astronomer/t2):10]",
+      "250714-052104 t8599 dDamage 0 predicted 10 [HammerOfJustice-\u003e250:2(Astronomer/t2):10]",
+      "250714-052104 t17253 dDamage 0 predicted 12.5 [HammerOfJustice-\u003e113:3(Astronomer/t2):12.5]",
+      "250714-052104 t19371 dDamage 0 predicted 10 [HammerOfJustice-\u003e511:5(Astronomer/t2):10]",
       "261124-060238 t13988 dDamage 11.4 predicted 10 [HammerOfJustice-\u003e788:2(Astronomer/t1):10]",
-      "261124-060238 t22530 dDamage 0 predicted 10 [HammerOfJustice-\u003e649:4(Astronomer/t1):10]"
+      "261124-060238 t22530 dDamage 0 predicted 10 [HammerOfJustice-\u003e649:4(Astronomer/t1):10]",
+      "240325-064701 t9684 dDamage 0 predicted 10 [HammerOfJustice-\u003e588:2(Vanguard/t1):10]",
+      "250717-050852 t14928 dDamage 10 predicted 12.5 [HammerOfJustice-\u003e892:3(PolarBarrierProjectileAlt/t1):12.5]"
+    ],
+    "SmiteProjectileThird|damage": [
+      "250714-052104 t7254 dDamage 60 predicted 44 [SmiteProjectileThird-\u003e250:2(Astronomer/t2):28, SmiteProjectileThird-\u003e251:2(Gunner/t2):16(HolyFire)]",
+      "261124-060238 t17400 dDamage 44 predicted 28 [SmiteProjectileThird-\u003e726:3(Astronomer/t1):28]",
+      "250717-050852 t9702 dDamage 60 predicted 44 [SmiteProjectileThird-\u003e691:2(HealthfulBarkMrStumpy/t1):28, SmiteProjectileThird-\u003e479:2(Druid/t1):16(HolyFire)]"
     ],
     "HammerOfJusticeSecond|damage": [
+      "250714-052104 t7495 dDamage 0 predicted 12.5 [HammerOfJusticeSecond-\u003e250:2(Astronomer/t2):12.5]",
       "261124-060238 t17087 dDamage 0 predicted 10 [HammerOfJusticeSecond-\u003e726:3(Astronomer/t1):10]"
     ],
     "HammerOfJusticeSecond|energy": [
+      "250714-052104 t7495 dEnergy 0 predicted 6 [HammerOfJusticeSecond:6] heals ",
       "261124-060238 t17087 dEnergy 0 predicted 6 [HammerOfJusticeSecond:6] heals "
     ],
-    "SmiteProjectileThird|damage": [
-      "261124-060238 t17400 dDamage 44 predicted 28 [SmiteProjectileThird-\u003e726:3(Astronomer/t1):28]"
-    ],
-    "SmiteProjectileThird|flight:hit": [
-      "261124-060238 t21370 recorded hit 649:4 predicted Wall@717417"
+    "SmiteProjectileSecond|flight:rangeEnd": [
+      "250714-052104 t7625 recorded rangeEnd predicted Hit@256712 251:2"
     ],
     "HammerOfJustice|energy": [
-      "261124-060238 t22530 dEnergy 0 predicted 6 [HammerOfJustice:6] heals "
+      "250714-052104 t8599 dEnergy 0 predicted 6 [HammerOfJustice:6] heals ",
+      "250714-052104 t17253 dEnergy 0 predicted 6 [HammerOfJustice:6] heals ",
+      "250714-052104 t19371 dEnergy 0 predicted 6 [HammerOfJustice:6] heals ",
+      "261124-060238 t22530 dEnergy 0 predicted 6 [HammerOfJustice:6] heals ",
+      "240325-064701 t9684 dEnergy 0 predicted 6 [HammerOfJustice:6] heals "
+    ],
+    "SmiteProjectileSecond|flight:other(consistent)": [
+      "250714-052104 t8759 predicted Hit@295021 250:2",
+      "250717-050852 t3741 predicted Hit@125797 32:1"
+    ],
+    "SmiteProjectileSecond|flight:hit": [
+      "250714-052104 t10916 recorded hit 634:3 predicted Hit@365765 634:3",
+      "250714-052104 t14236 recorded hit 608:3 predicted Hit@477450 608:3",
+      "250729-184312 t2885 recorded hit 32:1 predicted none",
+      "240325-064701 t10728 recorded hit 581:2 predicted none"
+    ],
+    "recall:RadiantHitBuff|explained": [
+      "250714-052104 t11917 RadiantHitBuff on 608:3 ability DivineShieldAbility",
+      "250714-052104 t16012 RadiantHitBuff on 113:3 ability DivineShieldAbility",
+      "250714-052104 t21049 RadiantHitBuff on 532:5 ability DivineShieldAbility",
+      "250729-184312 t14912 RadiantHitBuff on 296:4 ability DivineShieldAbility",
+      "261124-060238 t13430 RadiantHitBuff on 788:2 ability DivineShieldAbility",
+      "240325-064701 t6397 RadiantHitBuff on 719:1 ability DivineShieldAbility"
+    ],
+    "recall:BlindingLightBlind|explained": [
+      "250714-052104 t11917 BlindingLightBlind on 608:3 ability DivineShieldAbility",
+      "250714-052104 t21049 BlindingLightBlind on 532:5 ability DivineShieldAbility",
+      "250729-184312 t14912 BlindingLightBlind on 296:4 ability DivineShieldAbility",
+      "261124-060238 t13430 BlindingLightBlind on 788:2 ability DivineShieldAbility",
+      "240325-064701 t6397 BlindingLightBlind on 719:1 ability DivineShieldAbility"
+    ],
+    "DivineShieldProjectile|damage": [
+      "250714-052104 t11918 dDamage 0 predicted 36 [DivineShieldProjectile-\u003e608:3(Astronomer/t2):18, DivineShieldProjectile-\u003e627:3(Gunner/t2):18]",
+      "250729-184312 t14913 dDamage 0 predicted 18 [DivineShieldProjectile-\u003e296:4(Alchemist/t2):18]",
+      "261124-060238 t13431 dDamage 0 predicted 18 [DivineShieldProjectile-\u003e788:2(Astronomer/t1):18]",
+      "240325-064701 t6398 dDamage 0 predicted 18 [DivineShieldProjectile-\u003e719:1(Seeker/t1):18]"
+    ],
+    "DivineShieldProjectile|energy": [
+      "250714-052104 t11918 dEnergy 0 predicted 8 [DivineShieldProjectile:4, DivineShieldProjectile:4] heals ",
+      "250729-184312 t14913 dEnergy 0 predicted 4 [DivineShieldProjectile:4] heals ",
+      "261124-060238 t13431 dEnergy 0 predicted 4 [DivineShieldProjectile:4] heals ",
+      "240325-064701 t6398 dEnergy 0 predicted 4 [DivineShieldProjectile:4] heals "
+    ],
+    "DivineShieldProjectile|knockback:Knockback": [
+      "250714-052104 t11918 predicted Knockback on 608:3; recorded owned spawns this tick: ",
+      "250729-184312 t14913 predicted Knockback on 296:4; recorded owned spawns this tick: ",
+      "261124-060238 t13431 predicted Knockback on 788:2; recorded owned spawns this tick: ",
+      "240325-064701 t6398 predicted Knockback on 719:1; recorded owned spawns this tick: "
+    ],
+    "DivineShieldProjectile|buff:BlindingLightBlind": [
+      "250714-052104 t11918 predicted BlindingLightBlind on 608:3 (blind); recorded owned spawns this tick: ",
+      "250729-184312 t14913 predicted BlindingLightBlind on 296:4 (blind); recorded owned spawns this tick: ",
+      "261124-060238 t13431 predicted BlindingLightBlind on 788:2 (blind); recorded owned spawns this tick: ",
+      "240325-064701 t6398 predicted BlindingLightBlind on 719:1 (blind); recorded owned spawns this tick: "
+    ],
+    "DivineShieldProjectile|buff:RadiantHitBuff": [
+      "250714-052104 t11918 predicted RadiantHitBuff on 608:3 (radiant hit); recorded owned spawns this tick: ",
+      "250729-184312 t14913 predicted RadiantHitBuff on 296:4 (radiant hit); recorded owned spawns this tick: ",
+      "261124-060238 t13431 predicted RadiantHitBuff on 788:2 (radiant hit); recorded owned spawns this tick: ",
+      "240325-064701 t6398 predicted RadiantHitBuff on 719:1 (radiant hit); recorded owned spawns this tick: "
+    ],
+    "HammerOfJusticeCharged|damage": [
+      "250714-052104 t14067 dDamage 0 predicted 32 [HammerOfJusticeCharged-\u003e608:3(Astronomer/t2):20, HammerOfJusticeCharged-\u003e457:4(RiteOfMap7Object/t0):12]",
+      "261124-060238 t11235 dDamage 0 predicted 20 [HammerOfJusticeCharged-\u003e788:2(Astronomer/t1):20]",
+      "240325-064701 t2541 dDamage 0 predicted 20 [HammerOfJusticeCharged-\u003e26:1(Vanguard/t1):20]"
+    ],
+    "HammerOfJusticeCharged|buff:Stun": [
+      "250714-052104 t14067 predicted Stun on 608:3 (stun); recorded owned spawns this tick: ",
+      "250729-184312 t10042 predicted Stun on 721:2 (stun); recorded owned spawns this tick: EffectEventSpell-\u003e721:2",
+      "261124-060238 t11235 predicted Stun on 788:2 (stun); recorded owned spawns this tick: ",
+      "240325-064701 t2541 predicted Stun on 26:1 (stun); recorded owned spawns this tick: ",
+      "250717-050852 t3285 predicted Stun on 32:1 (stun); recorded owned spawns this tick: EffectEventSpell-\u003e38:1,EffectEventSpell-\u003e32:1,EffectEventSpell-\u003e32:1,EffectEventSpell-\u003e351:1,EffectEventSpell-\u003e38:1",
+      "250717-050852 t6020 predicted Stun on 555:1 (stun); recorded owned spawns this tick: Stun-\u003e549:1,EffectEventSpell-\u003e549:1,EffectEventSpell-\u003e555:1,EffectEventSpell-\u003e555:1",
+      "250717-050852 t18265 predicted Stun on 297:4 (stun); recorded owned spawns this tick: EffectEventSpell-\u003e307:4,EffectEventSpell-\u003e307:4,EffectEventSpell-\u003e516:4,EffectEventSpell-\u003e297:4,EffectEventSpell-\u003e297:4"
+    ],
+    "recall:Slow|explained": [
+      "250714-052104 t15810 Slow on 113:3 ability 0",
+      "250714-052104 t15810 Slow on 605:4 ability 0",
+      "261124-060238 t11072 Slow on 788:2 ability 0"
+    ],
+    "Crusade|shield": [
+      "250714-052104 t18693 dShield 0 shield 0 predicted +12"
+    ],
+    "Crusade|buff:HaloShieldBuff": [
+      "250714-052104 t18693 predicted HaloShieldBuff on 464:5 (DivineProtection (unverified)); recorded owned spawns this tick: Lightbringer-\u003e464:5,Lightbringer-\u003e508:5,HaloShieldBuff-\u003e508:5,EffectEventSpell-\u003e508:5"
+    ],
+    "DivineShieldProjectile|flight:other(consistent)": [
+      "250714-052104 t21337 predicted Wall@715717"
     ],
     "AegisOfValor|damage(dummy health)": [
-      "261126-032744 t1604 dummy drop 35.2999992370605 predicted 35.2000007629395"
+      "261126-032744 t1604 dummy drop 35.2999992370605 predicted 35.2000007629395",
+      "240325-064701 t8732 dummy drop 45.8000001907349 predicted 30.7000007629395"
     ],
-    "HammerOfJusticeCharged|damage(dummy health)": [
-      "261126-032744 t1674 dummy drop 24.8999996185303 predicted 25"
+    "recall:ArenaEquipmentAegisOfSymphonyBuff|explained": [
+      "240325-064701 t1994 ArenaEquipmentAegisOfSymphonyBuff on 38:1 ability 0",
+      "240325-064701 t5451 ArenaEquipmentAegisOfSymphonyBuff on 737:1 ability 0",
+      "240325-064701 t8804 ArenaEquipmentAegisOfSymphonyBuff on 43:2 ability 0"
     ],
-    "Intervene|heal(support)": [
-      "261126-032744 t2046 dSupport 0 predicted 9 [Intervene-\u003e22:1:0(favor), Intervene-\u003e147:1:9(favor)]"
+    "recall:BushStealth|explained": [
+      "240325-064701 t3000 BushStealth on 38:1 ability 0",
+      "240325-064701 t7090 BushStealth on 737:1 ability 0",
+      "240325-064701 t9493 BushStealth on 43:2 ability 0"
+    ],
+    "recall:ArenaEquipmentHeartOfBoulderPassBuff|explained": [
+      "240325-064701 t5451 ArenaEquipmentHeartOfBoulderPassBuff on 737:1 ability 0",
+      "240325-064701 t8804 ArenaEquipmentHeartOfBoulderPassBuff on 43:2 ability 0"
+    ],
+    "recall:ArenaEquipmentAegisOfSymphonyLastStand|explained": [
+      "240325-064701 t6444 ArenaEquipmentAegisOfSymphonyLastStand on 731:1 ability 0",
+      "240325-064701 t6459 ArenaEquipmentAegisOfSymphonyLastStand on 731:1 ability 0",
+      "240325-064701 t6835 ArenaEquipmentAegisOfSymphonyLastStand on 731:1 ability 0",
+      "240325-064701 t6984 ArenaEquipmentAegisOfSymphonyLastStand on 731:1 ability 0",
+      "240325-064701 t7061 ArenaEquipmentAegisOfSymphonyLastStand on 731:1 ability 0",
+      "240325-064701 t7168 ArenaEquipmentAegisOfSymphonyLastStand on 731:1 ability 0",
+      "240325-064701 t11760 ArenaEquipmentAegisOfSymphonyLastStand on 599:2 ability 0",
+      "240325-064701 t11842 ArenaEquipmentAegisOfSymphonyLastStand on 599:2 ability 0",
+      "240325-064701 t11876 ArenaEquipmentAegisOfSymphonyLastStand on 599:2 ability 0",
+      "240325-064701 t11908 ArenaEquipmentAegisOfSymphonyLastStand on 599:2 ability 0"
+    ],
+    "recall:ArenaEquipmentHeartOfBoulderPassInvulnerableBuff|explained": [
+      "240325-064701 t6717 ArenaEquipmentHeartOfBoulderPassInvulnerableBuff on 737:1 ability 0",
+      "240325-064701 t9503 ArenaEquipmentHeartOfBoulderPassInvulnerableBuff on 43:2 ability 0"
+    ],
+    "SmiteProjectileSecond|damage(dummy health)": [
+      "240325-064701 t8467 dummy drop 36 predicted 18"
+    ],
+    "SmiteProjectile|flight:hit": [
+      "240325-064701 t9836 recorded hit 588:2 predicted none",
+      "250717-050852 t18111 recorded hit 297:4 predicted RangeEnd@606920"
+    ],
+    "SmiteProjectile|damage": [
+      "250717-050852 t7112 dDamage 14 predicted 17.5 [SmiteProjectile-\u003e67:2(HealthfulBarkMrStumpy/t1):17.5]"
+    ],
+    "Intervene|knockback:Knockback": [
+      "250717-050852 t7671 predicted Knockback on 549:1; recorded owned spawns this tick: Knockback-\u003e555:1,EffectEventSpell-\u003e555:1,EffectEventSpell-\u003e555:1"
+    ],
+    "InterveneExtended|energy": [
+      "250717-050852 t9877 dEnergy 0 predicted 6 [InterveneExtended:6] heals 467:2:0,495:2:11.7"
+    ],
+    "InterveneExtended|heal(support)": [
+      "250717-050852 t9877 dSupport 0 predicted 11.7 [InterveneExtended-\u003e467:2:0(favor), InterveneExtended-\u003e495:2:11.7(favor)]"
+    ],
+    "InterveneExtended|buff:Lightbringer": [
+      "250717-050852 t9877 predicted Lightbringer on 467:2 (favor); recorded owned spawns this tick: ",
+      "250717-050852 t9877 predicted Lightbringer on 495:2 (favor); recorded owned spawns this tick: "
+    ],
+    "AegisOfValor|damage": [
+      "250717-050852 t14799 dDamage 28 predicted 29.4 [AegisOfValor-\u003e432:3(Druid/t1):29.4(dist 1.82 aim 10.97 age 34 ms own 1.84 rc(u) 0.095 rc(u+1f) 0.185 rc(.25) 0.438 rc(.5) 0.750 rc(1) 1.000)]"
     ]
   },
   "scripts": [

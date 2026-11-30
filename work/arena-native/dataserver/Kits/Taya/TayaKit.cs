@@ -151,8 +151,9 @@ namespace DataHost.Kits.Taya
             public static bool TrackingBonus = true;
             public static bool TrackingMaxHits = false;
             public static bool TrackingExtends = true;
-            /// <summary>X-Strike cross window slack (ms) beyond XStrikeHitBuff.Duration.</summary>
-            public static float XStrikeCrossSlackMs = 1;
+            /// <summary>X-Strike cross window slack (ms) beyond XStrikeHitBuff.Duration. The mark is consumed on the tick it would expire (v410
+            /// 261130-051444: cross at 102 ms on a 0.1 s mark, snapshot clock), so the window covers half a tick (17 ms).</summary>
+            public static float XStrikeCrossSlackMs = 17;
             /// <summary>Wind Bomb landing applies BuffType (GradualSlow) SlowDuration to enemies (measured off: no Wind Bomb GradualSlow on the wire).</summary>
             public static bool WindBombSlow = false;
             /// <summary>Wind Bomb pull TargetPosition: 0 = landing point, 1 = target + dir x KnockbackRange, 2 = target + dir x min(KnockbackRange, distance - KnockbackMinDistance).</summary>
@@ -190,6 +191,14 @@ namespace DataHost.Kits.Taya
             /// <summary>Tracking bonus only on unreduced hits (the boomerang's first hit).</summary>
             public static bool TrackingFirstHitOnly = true;
             public static bool XStrikeCrossBonusDamage = true;
+            /// <summary>Cross Cut: +CrossCutBaseDamage on every X-Strike hit and +CrossCutBonusDamage on a cross on top (v410 261130-051444 t1433:
+            /// 24 = 12 + 2 + 4 + XStrikeHitBuff.BonusDamage 6); false = the cross bonus replaces the base bonus (old data-only reading).</summary>
+            public static bool CrossCutAdditive = true;
+            /// <summary>A cross hit stuns again (StunDuration, replacing the first stun; v410 t1433: Stun 0.5 spawned with HitEffect2).</summary>
+            public static bool XStrikeCrossStun = true;
+            /// <summary>Cross Cut (UpgradeAbilitySlot 1 = the X-Strike slot) also adds CrossCutBaseDamage to the EX Spinning Boomerang out pass
+            /// (v410 261130-051444 t3610: 18 = 16 + 2; one sample).</summary>
+            public static bool CrossCutOnSpinning = true;
             /// <summary>Wind Bomb landing: enemies are pulled (Knockback to the landing point) and slowed (BuffType GradualSlow, SlowDuration).</summary>
             public static bool WindBombPull = true;
             /// <summary>Area tests add the target's SpellCollisionRadius.</summary>
@@ -280,7 +289,7 @@ namespace DataHost.Kits.Taya
         public XStrikeScript(TayaData d) { this.d = d; }
         public override string[] Types { get { return new[] { "XStrikeBoomerangLeft", "XStrikeBoomerangRight", "XStrikeEmpoweredBoomerangLeft", "XStrikeEmpoweredBoomerangRight",
             "XStrikeThrowingTechniqueBoomerangLeft", "XStrikeThrowingTechniqueBoomerangRight", "XStrikeEmpoweredThrowingTechniqueBoomerangLeft", "XStrikeEmpoweredThrowingTechniqueBoomerangRight" }; } }
-        public override string Mechanism { get { return "CurveProjectile2 contacts (host); Damage x(1-DamageReduction)^k per earlier hit of the boomerang, EnergyGain per hit; first hit of the cast on a target: Stun + XStrikeHitBuff; cross (other boomerang while the mark lives): +BonusDamage; CrossCut / HeavyBoomerangs"; } }
+        public override string Mechanism { get { return "CurveProjectile2 contacts (host); Damage x(1-DamageReduction)^k per earlier hit of the boomerang, EnergyGain per hit; first hit of the cast on a target: Stun + XStrikeHitBuff; cross (other boomerang while the mark lives): +BonusDamage and a second Stun; CrossCut (base + cross bonus) / HeavyBoomerangs"; } }
         public override void OnHit(IKitContext ctx, KitObject o, CharacterView target, Vector2 at)
         {
             if (!TayaData.Enemy(target, o.Team)) return;
@@ -294,14 +303,16 @@ namespace DataHost.Kits.Taya
             bool stun = TayaKit.Measured.XStrikeFirstHitStun && early && !marked && (isFirst || !TayaKit.Measured.XStrikeStunOnlyFirstHit);
             if (stun) firstHit[skey] = new KeyValuePair<EntityId, int>(o.Id, ctx.NowMillis);
             float dmg = o.Type.Single("Damage"), en = o.Type.Single("EnergyGain");
-            if (ctx.HasRite(o.Owner, d.CrossCutRite)) dmg += cross ? d.CrossCutBonus : d.CrossCutBase;
+            if (ctx.HasRite(o.Owner, d.CrossCutRite)) dmg += TayaKit.Measured.CrossCutAdditive ? d.CrossCutBase + (cross ? d.CrossCutBonus : 0) : cross ? d.CrossCutBonus : d.CrossCutBase;
             if (cross && TayaKit.Measured.XStrikeCrossBonusDamage) dmg += d.XStrikeHitBuff.Single("BonusDamage");
             int n = d.Reduce(o, target.Id, ref dmg, ref en);
             d.Damage(ctx, o, target.Id, d.Round(dmg), (cross ? "cross " : n > 0 ? "hit" + (n + 1) + " " : "") + "age" + (int)Math.Round(age * 1000 / 34.0));
             if (!TayaKit.Measured.EnergyCharactersOnly || d.IsCharacter(target)) d.Energy(ctx, o, en);
-            if (!stun || !d.IsCharacter(target)) return;
+            bool crossStun = cross && TayaKit.Measured.XStrikeCrossStun;
+            if ((!stun && !crossStun) || !d.IsCharacter(target)) return;
             float sd = o.Type.Single("StunDuration") + (ctx.HasRite(o.Owner, d.HeavyBoomerangsRite) ? d.HeavyBaseBonus : 0);
-            d.Buff(ctx, o, target.Id, o.Type.TypeId("Stun"), sd, "XStrikeStun");
+            d.Buff(ctx, o, target.Id, o.Type.TypeId("Stun"), sd, crossStun && !stun ? "XStrikeCrossStun" : "XStrikeStun");
+            if (!stun) return;
             d.Buff(ctx, o, target.Id, o.Type.TypeId("HitBuff"), d.XStrikeHitBuff.Single("Duration"), "XStrikeMark");
         }
     }
@@ -320,7 +331,9 @@ namespace DataHost.Kits.Taya
             bool ret = o.Type.Name.EndsWith("Return", StringComparison.Ordinal);
             var src = ret ? (o.Type.TypeRef("SpinningBoomerangType") ?? o.Type) : o.Type;
             if (ret && o.Type.Name.StartsWith("Tornado", StringComparison.Ordinal)) src = d.Cat.Find("TornadoBoomerang") ?? src;
-            d.Damage(ctx, o, target.Id, ret ? src.Single("DamageReturn") : src.Single("Damage"));
+            float dmg = ret ? src.Single("DamageReturn") : src.Single("Damage");
+            if (!ret && TayaKit.Measured.CrossCutOnSpinning && ctx.HasRite(o.Owner, d.CrossCutRite)) dmg += d.CrossCutBase;
+            d.Damage(ctx, o, target.Id, dmg);
             if (!ret && d.IsCharacter(target)) d.Buff(ctx, o, target.Id, src.TypeId("BuffType"), src.Single("BuffDuration"), "SpinStun");
         }
     }

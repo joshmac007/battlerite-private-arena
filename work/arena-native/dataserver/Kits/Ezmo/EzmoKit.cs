@@ -120,6 +120,10 @@ namespace DataHost.Kits.Ezmo
             public static float GripDestination = 8;
             /// <summary>KeepAway rite: TargetRange x (1 + BonusFactor).</summary>
             public static bool KeepAwayScalesTargetRange = true;
+            /// <summary>KeepAway rite: Chaos Grip pushes the target away instead of pulling it: 0 = off (pull to the usual destination), 1 = target +
+            /// flight Direction x TargetRange x (1 + BonusFactor), 2 = target + (target - Ezmo) direction x the same distance (v410 261130-053559:
+            /// |TargetPosition - P0| = 4.79 = 4 x 1.2 on every grip).</summary>
+            public static float KeepAwayPush = 1;
             /// <summary>Exhaust (measured): two independent counters per (Ezmo, target): ArcaneFire hits (ExhaustDebuff) and ArcaneFireDuplicate hits
             /// (ExhaustMimicDebuff). The first hit of a chain creates its buff, further hits count while that buff lives, and the
             /// ExhaustTriggerValue-th hit applies ExhaustTiggeredDebuff (GradualSlow) for ExhaustDuration (the chain buff ends the same tick).
@@ -310,6 +314,12 @@ namespace DataHost.Kits.Ezmo
             else if (mode == 1) dest = owner + dir * tr;
             else if (mode == 2) dest = owner + V2.Norm(target.Position - owner) * tr;
             else dest = o.State.Vec("StartPosition") + dir * tr;
+            int kp = (int)EzmoKit.Measured.KeepAwayPush;
+            if (kp > 0 && ctx.HasRite(o.Owner, d.KeepAwayRite))
+            {
+                var away = kp == 1 ? dir : V2.Len(target.Position - owner) > 1e-4f ? V2.Norm(target.Position - owner) : dir;
+                dest = target.Position + away * tr;
+            }
             EzmoData.KnockbackTo(ctx, o, target.Id, o.Type.TypeId("KnockbackType"), target.Position, dest, o.Type.Single("KnockbackDuration"));
             if (ctx.HasRite(o.Owner, d.DisruptionRite))
                 EzmoData.Buff(ctx, o, target.Id, d.DisruptionDebuff, d.DisruptionMin + (d.DisruptionMax - d.DisruptionMin) * k, 0, "Disruption");

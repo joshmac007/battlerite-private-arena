@@ -1,4 +1,8 @@
-// DestinyGate.exe [gameRoot] [out.json|-] [--replays a,b] [--variant name=value ...] [--data <v409 dir>] [--trace rec:from-to] [--alternatives]
+// DestinyGate.exe [gameRoot] [out.json|-] [--replays a,b] [--replays-dir <dir>[,<dir>]] [--variant name=value ...] [--data <v409 dir>] [--trace rec:from-to] [--alternatives]
+// 2026-11-30: reads every v409 AND v410 recording with the champion (v410 with the retail schema NetworkSchema.Default) plus any
+// --replays-dir folder (e.g. a friend's recordings of the same matches: a recording of a match already counted replaces it only when its
+// client played this champion, otherwise it is dropped; Kits/Tools/GateEvidence.cs). Report summary.byVersion = v409 / v410 / combined.
+// Statements below that say "no v410 recording" predate this; the v410 evidence notes are in the report findings and dataserver/README.md.
 // --alternatives re-runs the gate once per measured switch value (child processes) and records the rates in measuredAlternatives.
 // Replay-seeded gate for the Destiny kit scripts (Kits/Destiny/DestinyKit.cs; retail folder Characters\MetalWarden, champion type MetalWarden
 // 870711570). Destiny has no v410 recording: the gate runs on every v409 recording with a MetalWarden (header GameplayVersion 409 and
@@ -31,6 +35,7 @@ using System.Web.Script.Serialization;
 using DataHost;
 using DataHost.Components;
 using DataHost.Kits;
+using DataHost.KitGates;
 using DataHost.Kits.Destiny;
 using DataHost.Movement;
 using DataHost.Strikes;
@@ -73,7 +78,7 @@ static class DestinyGate
     sealed class Tally
     {
         public readonly SortedDictionary<string, int[]> C = new SortedDictionary<string, int[]>(StringComparer.Ordinal);
-        public void Add(string k, bool pass) { int[] c; if (!C.TryGetValue(k, out c)) C[k] = c = new int[2]; c[0]++; if (pass) c[1]++; }
+        public void Add(string k, bool pass) { GateEvidence.Record(k, pass); int[] c; if (!C.TryGetValue(k, out c)) C[k] = c = new int[2]; c[0]++; if (pass) c[1]++; }
         public object Json() { return C.ToDictionary(kv => kv.Key, kv => (object)new Dictionary<string, object> { { "n", kv.Value[0] }, { "pass", kv.Value[1] }, { "rate", Rate(kv.Value[1], kv.Value[0]) } }); }
     }
     static object Rate(int p, int n) { return n == 0 ? (object)null : Math.Round(100.0 * p / n, 2); }
@@ -164,7 +169,7 @@ static class DestinyGate
 
     static List<string> FindReplays(string root, string extraDir, string[] filter)
     {
-        var main = Directory.GetFiles(RetailPaths.Replays, "*.clientreplay").OrderBy(f => f).ToList();
+        var main = GateEvidence.BaseFiles(root, false);   // installed + archive copies of rotated-out recordings
         var names = new HashSet<string>(main.Select(Path.GetFileName), StringComparer.OrdinalIgnoreCase);
         var extra = Directory.Exists(extraDir) ? Directory.GetFiles(extraDir, "*.clientreplay").Where(f => !names.Contains(Path.GetFileName(f))).OrderBy(f => f).ToList() : new List<string>();
         var res = new List<string>();
@@ -187,7 +192,7 @@ static class DestinyGate
 
     static int Run(string[] args, string root)
     {
-        string[] filter = null; string dataDir = null;
+        string[] filter = null; string dataDir = null; GateEvidence.ParseArgs(args);
         for (int i = 0; i < args.Length - 1; i++)
         {
             if (args[i] == "--replays") filter = args[i + 1].Split(',');
@@ -196,7 +201,7 @@ static class DestinyGate
         }
         for (int i = 0; i < args.Length - 1; i++) if (args[i] == "--variant") SetVariant(args[i + 1]);
         string repo = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\.."));
-        var opts = new HashSet<string> { "--replays", "--variant", "--data", "--trace" };
+        var opts = new HashSet<string> { "--replays", "--variant", "--data", "--trace", "--replays-dir" };
         var pos = args.Where((a, i) => !a.StartsWith("--") && !(i > 0 && opts.Contains(args[i - 1]))).ToList();
         string outPath = pos.Count > 1 && pos[1] != "-" ? pos[1] : Path.Combine(repo, "outputs", "Data host - Destiny kit gate.json");
         if (dataDir == null) dataDir = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\data\v409"));
@@ -220,19 +225,20 @@ static class DestinyGate
         var kitTypes = new HashSet<int>(cat.Types.Where(t => t.Path != null && t.Path.StartsWith(DestinyData.Folder, StringComparison.Ordinal)).Select(t => t.Id));
         var kitAbilities = new HashSet<int>(cat.Types.Where(t => kitTypes.Contains(t.Id) && t.Is("Ability")).Select(t => t.Id));
         var replayInfo = new List<object>();
-        var files = FindReplays(root, Path.Combine(root, @"Old\409\ClientReplays"), filter);
-        Out.WriteLine("v409 recordings with a MetalWarden: " + files.Count + "; PlasmaPrisonDebuff.BuffType 34 = " + Name(cat, 34));
+        var files = GateEvidence.Find(root, ChampionId, filter, null, FindReplays(root, Path.Combine(root, @"Old\409\ClientReplays"), filter));
+        Out.WriteLine("v409+v410 recordings with a MetalWarden: " + files.Count + "; PlasmaPrisonDebuff.BuffType 34 = " + Name(cat, 34));
 
         foreach (var file in files)
         {
+            GateEvidence.Version = GateEvidence.MetaOf(file).Version; var fschema = GateEvidence.Version == 410 ? NetworkSchema.Default : schema;
             var hdr = ReplayReader.ReadHeader(file); Rec = Path.GetFileNameWithoutExtension(file);
             MapGeometry map = null;
             try { map = new MapGeometry(root, hdr.Map ?? "37bc7bd5353c26b4e93cb844b3c67c12"); map.SetCollision(MapGeometry.SpawnBlock, false); } catch (Exception ex) { Out.WriteLine("map " + hdr.Map + ": " + ex.Message); }
             var msByTick = new List<KeyValuePair<int, int>>();
-            foreach (var env in new ReplayReader(file, schema).Envelopes()) msByTick.Add(new KeyValuePair<int, int>(env.Tick, env.Ms));
+            foreach (var env in new ReplayReader(file, fschema).Envelopes()) msByTick.Add(new KeyValuePair<int, int>(env.Tick, env.Ms));
             var frame = new Dictionary<int, int>(); for (int i = 0; i + 1 < msByTick.Count; i++) frame[msByTick[i].Key] = msByTick[i + 1].Value - msByTick[i].Value;
 
-            var w = new ReplayWorld(file, schema);
+            var w = new ReplayWorld(file, fschema);
             var chars = new Dictionary<EntityId, Char>(); var dest = new HashSet<EntityId>();
             var rites = new Dictionary<EntityId, HashSet<int>>(); var buffs = new Dictionary<EntityId, List<KitBuffView>>();
             var buffEnt = new Dictionary<EntityState, KitBuffView>();
@@ -474,13 +480,14 @@ static class DestinyGate
             }
             catch (Exception ex) { Out.WriteLine(Rec + ": replay aborted: " + ex.GetBaseException().Message + "\n" + ex.GetBaseException().StackTrace); }
             Out.WriteLine(Rec + ": MetalWarden " + string.Join(",", dest) + " ticks " + ticks + " releases " + releases + " scripted objects " + objects);
+            if (dest.Count > 0) GateEvidence.Used(file, GateEvidence.Version);
             if (dest.Count > 0)
                 replayInfo.Add(new Dictionary<string, object> { { "recording", Path.GetFileName(file) }, { "set", file.IndexOf(@"Old\409", StringComparison.OrdinalIgnoreCase) >= 0 ? "Old\\409 extra" : "installed" }, { "gameplayVersion", hdr.GameplayVersion }, { "map", hdr.Map }, { "matchType", hdr.MatchType },
                     { "metalWarden", dest.Select(x => x.ToString()).ToList() }, { "ticks", ticks }, { "releases", releases }, { "scriptedObjects", objects },
                     { "rites", rites.ToDictionary(kv => kv.Key.ToString(), kv => (object)kv.Value.Select(x => Name(cat, x)).ToList()) } });
         }
         LoadDrills(repo);
-        if (args.Contains("--alternatives")) RunAlternatives(root, filter != null ? new[] { "--replays", string.Join(",", filter) } : new string[0]);
+        if (args.Contains("--alternatives")) RunAlternatives(root, (filter != null ? new[] { "--replays", string.Join(",", filter) } : new string[0]).Concat(GateEvidence.ForwardArgs()).ToArray());
         WriteReport(outPath, replayInfo, cat, files.Count);
         return 0;
     }
@@ -606,12 +613,16 @@ static class DestinyGate
             if (!t.Updated.Contains(c.E) && !t.Spawned.Contains(c.E)) { c.Pending = mine; continue; }
             c.Pending = new List<KeyValuePair<string, KitEffect>>();
             Func<EntityId, bool> isDummy = id => { Char x; return chars.TryGetValue(id, out x) && x.Dummy; };
+            // training dummies that never take damage (ArenaInvinciDummy, ArenaRangeDummy): the attacker's Damage stat does not rise (v410 training; Ulric gate rule)
+            Func<EntityId, bool> invuln = id => { Char x; return chars.TryGetValue(id, out x) && (x.E.TypeName == "ArenaInvinciDummy" || x.E.TypeName == "ArenaRangeDummy"); };
+            foreach (var kv in mine.Where(kv => kv.Value.Kind == KitEffectKind.Damage && invuln(kv.Value.Target))) T.Add("(invulnerable training dummy)|" + kv.Key + " damage", true);
+            mine = mine.Where(kv => !(kv.Value.Kind == KitEffectKind.Damage && invuln(kv.Value.Target))).ToList();
             double pd = mine.Where(kv => kv.Value.Kind == KitEffectKind.Damage && !isDummy(kv.Value.Target)).Sum(kv => kv.Value.Amount);
             foreach (var g in mine.Where(kv => kv.Value.Kind == KitEffectKind.Damage && isDummy(kv.Value.Target)).GroupBy(kv => kv.Value.Target))
             {
                 Char dc = chars[g.Key]; double drop = dc.Health - F(dc.E, "Health", dc.Health); double want = g.Sum(kv => kv.Value.Amount);
                 var causes = g.Select(kv => kv.Key).Distinct().ToList(); if (double.IsNaN(drop)) continue;
-                Check(causes.Count == 1 ? causes[0] : "(mixed)", "damage(dummy health)", Math.Abs(drop - want) < 0.11 || (drop > 0 && F(dc.E, "Health", 1) <= 0.01), "t" + t.Number + " dummy drop " + drop + " predicted " + want);
+                Check(causes.Count == 1 ? causes[0] : "(mixed)", "damage(dummy health)", Math.Abs(drop - want) < (causes.Count == 1 && causes[0] == "ChargedBolt" && BoltFractionMidpoint ? 0.11 + 0.13 : 0.11) || (drop > 0 && F(dc.E, "Health", 1) <= 0.01), "t" + t.Number + " dummy drop " + drop + " predicted " + want);
             }
             double pe = mine.Where(kv => kv.Value.Kind == KitEffectKind.Energy && kv.Value.Target == a).Sum(kv => kv.Value.Amount);
             double maxE = F(c.E, "MaxEnergy", 100); if (maxE > 0) pe = Math.Min(pe, Math.Max(0, maxE - c.Energy));
@@ -750,17 +761,17 @@ static class DestinyGate
         new[]{"ReboundUpgrade","script","Magnetic Orb +BonusDamage 6 (7/7), knockback range and duration x(1 + KnockbackBonus 0.25) (duration 6/6)","equipped (v409)"},
         new[]{"HealingPlasmaUpgrade","script","Sky Strike: StartValue 12 shield when the leap buff ends, +ShieldValue 10 per enemy hit by the area","equipped (v409)"},
         new[]{"SizzleUpgrade","script","Plasma Wall leash break: snare SlowFactor 0.5 for BuffDuration 2 + Damage 10; Plasma Prison escape: Damage 10","equipped (v409)"},
-        new[]{"SilencingBlastUpgrade","script","Charged Bolt silence +0.7 s [data only]","drills only"},
-        new[]{"GlobeTrotterUpgrade","exception","Magnetic Orb haste +0.35 for 1 s (not modelled)","drills only"},
-        new[]{"PlasmaRainsFromAboveUpgrade","script","Sky Strike +6 damage [data only]","drills only"},
+        new[]{"SilencingBlastUpgrade","script","Charged Bolt silence +0.7 s [data only]","equipped v410 training (4 Charged Bolts; dummy buffs not visible: unscored)"},
+        new[]{"GlobeTrotterUpgrade","exception","Magnetic Orb haste +0.35 for 1 s (not modelled)","equipped v410 training (no haste object on the wire)"},
+        new[]{"PlasmaRainsFromAboveUpgrade","script","Sky Strike +6 damage [data only]","equipped v410 training (one Sky Strike, no area hit: unscored)"},
         new[]{"IOThrottlingUpgrade","script","Sky Strike IOThrottlingDebuff 2.5 s [data only]","drills only"},
-        new[]{"PlasmaBoosterUpgrade","exception","Plasma Wall ally haste + shield (not modelled)","drills only"},
+        new[]{"PlasmaBoosterUpgrade","exception","Plasma Wall ally haste + shield (not modelled)","equipped v410 training (no ally: unobservable)"},
         new[]{"PlasmaAcceleratorUpgrade","exception","projectiles through Plasma Wall +2 damage / ally speed (not modelled)","drills only"},
         new[]{"LastingPlasmaUpgrade","generic","cooldown / line duration (rite engine; the leash script reads the line's synced Duration)","drills only"},
-        new[]{"PlasmaInfusionUpgrade","exception","Blaster through Plasma Prison becomes BlasterBoosted (not modelled)","drills only"},
+        new[]{"PlasmaInfusionUpgrade","exception","Blaster through Plasma Prison becomes BlasterBoosted (not modelled)","equipped v410 training, no BlasterBoosted spawn"},
         new[]{"ExpansionPackUpgrade","script","Mega Sphere explosion also applies the rite BuffType for Duration [data only]; NOTE GradualSlow is the sphere's own BuffType and lands without the rite (v409 2/2), so the drill's ExpansionPack failure is the Sim missing the explosion, not the rite","drills only"},
         new[]{"BumperBallUpgrade","script","Pinball +8 damage [data only], +2 bounces (Movement)","drills only"},
-        new[]{"TransformerUpgrade","generic","Pinball +2 bounces (Movement)","drills only"},
+        new[]{"TransformerUpgrade","generic","Pinball +2 bounces (Movement)","v410 training: 5 Pinball objects + PinballLast with the rite vs 3 + PinballLast without (consistent)"},
         new[]{"JackpotUpgrade","exception","Pinball debuff (not modelled)","drills only"},
         new[]{"DefenseProtocolUpgrade","script","Defensive Matrix shield 16 (old rite) [data only]","drills only"},
     };
@@ -875,6 +886,7 @@ static class DestinyGate
         {
             var prefixes = row[4].Split(';');
             var keys = T.C.Keys.Where(k => prefixes.Any(p => k.StartsWith(p + "|", StringComparison.Ordinal))).ToList();
+            GateEvidence.Row(keys);
             int n = keys.Sum(k => T.C[k][0]), p2 = keys.Sum(k => T.C[k][1]); tn += n; tp += p2;
             var checks = keys.ToDictionary(k => k, k => (object)(T.C[k][1] + "/" + T.C[k][0]));
             string status = n == 0 ? row[2] + ", no v409 checks" : 100.0 * p2 / n >= 95 ? row[2] + ", gated" : row[2] + ", partial";
@@ -890,7 +902,7 @@ static class DestinyGate
         int allN = T.C.Where(kv => !kv.Key.StartsWith("(")).Sum(kv => kv.Value[0]), allP = T.C.Where(kv => !kv.Key.StartsWith("(")).Sum(kv => kv.Value[1]);
         var report = new Dictionary<string, object> {
             { "scope", "Destiny kit scripts (dataserver/Kits/Destiny; retail folder Characters\\MetalWarden, champion type MetalWarden 870711570) replay-seeded against every v409 recording with a MetalWarden (no v410 evidence exists), decoded with the v409 schema (dataserver/data/v409; v409 gameplay = v410). Effects predicted by the scripts are compared with the recorded server on the same tick. Flights use the Projectile component on the recorded spawn seed; throws the Strikes Throw component; orb / pinball contacts are seeded from the recorded hit effects; Plasma Wall / Prison contacts come from the gate's area finder." },
-            { "summary", new Dictionary<string, object> { { "recordingsWithMetalWarden", files }, { "kitTableChecks", tn }, { "kitTablePass", tp }, { "kitTableRate", Rate(tp, tn) }, { "allAttributedChecks", allN }, { "allAttributedPass", allP }, { "allAttributedRate", Rate(allP, allN) } } },
+            { "summary", new Dictionary<string, object> { { "byVersion", GateEvidence.Summary() }, { "recordingsWithMetalWarden", files }, { "kitTableChecks", tn }, { "kitTablePass", tp }, { "kitTableRate", Rate(tp, tn) }, { "allAttributedChecks", allN }, { "allAttributedPass", allP }, { "allAttributedRate", Rate(allP, allN) } } },
             { "replays", replays }, { "counts", Counts }, { "coverage", Coverage.ToDictionary(kv => kv.Key, kv => (object)new Dictionary<string, object> { { "spawned", kv.Value[0] }, { "scripted", kv.Value[1] } }) },
             { "measuredSwitches", measured }, { "measuredAlternatives", Alternatives }, { "kitTable", table },
             { "riteTable", RiteTable.Select(r => (object)new Dictionary<string, object> { { "rite", r[0] }, { "decision", r[1] }, { "mechanism", r[2] }, { "evidence", r[3] } }).ToList() },
@@ -899,6 +911,7 @@ static class DestinyGate
             { "checks", T.Json() }, { "distributions", dist },
             { "failures", Fails.ToDictionary(kv => kv.Key, kv => (object)kv.Value) }, { "scripts", scripts }, { "findings", Findings }, { "remaining", Remaining }, { "libraryRequests", LibraryRequests }, { "changeRequests", ChangeRequests },
             { "notScored", "'(not visible to the recorder)' rows are predictions whose owner or target was out of the recording client's sight; '(none predicted)' / '(mixed)' rows are stat rises with no or several predicted causes. recall:* rows count recorded Destiny-owned spawns explained by a prediction on the same tick." } };
+        Out.WriteLine(GateEvidence.Line());
         Out.WriteLine("kit table " + tp + "/" + tn + " (" + Rate(tp, tn) + "%), all attributed " + allP + "/" + allN + " (" + Rate(allP, allN) + "%)");
         foreach (var kv in Counts) Out.WriteLine("count " + kv.Key + " " + kv.Value);
         var js = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };

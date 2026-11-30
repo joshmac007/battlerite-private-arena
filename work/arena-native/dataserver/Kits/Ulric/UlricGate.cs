@@ -1,4 +1,8 @@
-// UlricGate.exe [gameRoot] [out.json|-] [--replays a,b] [--variant name=value ...]
+// UlricGate.exe [gameRoot] [out.json|-] [--replays a,b] [--replays-dir <dir>[,<dir>]] [--variant name=value ...]
+// 2026-11-30: reads every v409 AND v410 recording with the champion (v410 with the retail schema NetworkSchema.Default) plus any
+// --replays-dir folder (e.g. a friend's recordings of the same matches: a recording of a match already counted replaces it only when its
+// client played this champion, otherwise it is dropped; Kits/Tools/GateEvidence.cs). Report summary.byVersion = v409 / v410 / combined.
+// Statements below that say "no v410 recording" predate this; the v410 evidence notes are in the report findings and dataserver/README.md.
 // Replay-seeded gate for the Ulric kit scripts (Kits/Ulric/UlricKit.cs) on every v410 recording with a Paladin (Ulric; retail folder
 // Characters\Paladin, champion type id 1455985392 = the ledger champion). 261124-060238 (PRIVATE, 5 Paladin entities, 362 attributed
 // releases, rites EnchantedWeapon/Penitence/LightsEmbrace/Halo/HolyFire) and 261126-032744 (TRAINING, 57 releases, no loadout).
@@ -30,6 +34,7 @@ using System.Web.Script.Serialization;
 using DataHost;
 using DataHost.Components;
 using DataHost.Kits;
+using DataHost.KitGates;
 using DataHost.Kits.Ulric;
 using DataHost.Movement;
 using DataHost.Strikes;
@@ -73,7 +78,7 @@ static class UlricGate
     sealed class Tally
     {
         public readonly SortedDictionary<string, int[]> C = new SortedDictionary<string, int[]>(StringComparer.Ordinal);
-        public void Add(string k, bool pass) { int[] c; if (!C.TryGetValue(k, out c)) C[k] = c = new int[2]; c[0]++; if (pass) c[1]++; }
+        public void Add(string k, bool pass) { GateEvidence.Record(k, pass); int[] c; if (!C.TryGetValue(k, out c)) C[k] = c = new int[2]; c[0]++; if (pass) c[1]++; }
         public object Json() { return C.ToDictionary(kv => kv.Key, kv => (object)new Dictionary<string, object> { { "n", kv.Value[0] }, { "pass", kv.Value[1] }, { "rate", Rate(kv.Value[1], kv.Value[0]) } }); }
     }
     static object Rate(int p, int n) { return n == 0 ? (object)null : Math.Round(100.0 * p / n, 2); }
@@ -123,13 +128,24 @@ static class UlricGate
         public HashSet<EntityId> Seen; public bool HitEnemy, HitPlayer; public int Stacks;
     }
 
+    static NetworkSchema LoadV409(string dataDir)
+    {
+        for (int attempt = 0; ; attempt++)
+        {
+            try { return NetworkSchema.LoadClient(dataDir, new NetworkSchemaOptions { GameplayVersion = 409 }); }
+            catch (IOException ex) { if (attempt > 40) throw; Out.WriteLine("v409 schema busy (" + ex.Message.Split('\n')[0].Trim() + "), retrying"); System.Threading.Thread.Sleep(2000); }
+        }
+    }
+
     static int Run(string[] args, string root)
     {
-        var replays = V410;
+        string[] replays = null; GateEvidence.ParseArgs(args);   // default: every v409/v410 recording with a Paladin (was the 5 v410 recordings)
         for (int i = 0; i < args.Length - 1; i++) if (args[i] == "--replays") replays = args[i + 1].Split(',');
+        string dataDir = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\data\v409"));
+        for (int i = 0; i < args.Length - 1; i++) if (args[i] == "--data") dataDir = args[i + 1];
         for (int i = 0; i < args.Length - 1; i++) if (args[i] == "--variant") SetVariant(args[i + 1]);
         string repo = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\.."));
-        var pos = args.Where((a, i) => !a.StartsWith("--") && !(i > 0 && (args[i - 1] == "--replays" || args[i - 1] == "--variant"))).ToList();
+        var pos = args.Where((a, i) => !a.StartsWith("--") && !(i > 0 && (args[i - 1] == "--replays" || args[i - 1] == "--replays-dir" || args[i - 1] == "--data" || args[i - 1] == "--variant"))).ToList();
         string outPath = pos.Count > 1 && pos[1] != "-" ? pos[1] : Path.Combine(repo, "outputs", "Data host - Ulric kit gate.json");
 
         var cat = RetailCatalog.Load(root);
@@ -140,18 +156,22 @@ static class UlricGate
         var kitTypes = new HashSet<int>(cat.Types.Where(t => t.Path != null && t.Path.StartsWith(UlricData.Folder, StringComparison.Ordinal)).Select(t => t.Id));
         var replayInfo = new List<object>();
 
-        foreach (var rn in replays)
+        var files = GateEvidence.Find(root, GateEvidence.ChampionId(cat, Champion), replays);
+        Out.WriteLine("v409+v410 recordings with a Paladin: " + files.Count);
+        foreach (var file in files)
         {
-            var file = Directory.GetFiles(RetailPaths.Replays, "*.clientreplay").FirstOrDefault(x => Path.GetFileName(x).Contains(rn));
-            if (file == null) { Out.WriteLine("missing " + rn); continue; }
+            var rn = Path.GetFileNameWithoutExtension(file);
+            GateEvidence.Version = GateEvidence.MetaOf(file).Version;
+            // v409 recordings decode with dataserver/data/v409 (gameplay identical; only SharedSeason* types differ), v410 with the retail schema
+            var fschema = GateEvidence.SchemaFor(GateEvidence.Version, () => LoadV409(dataDir));
             var hdr = ReplayReader.ReadHeader(file); Rec = rn;
-            var map = new MapGeometry(root, hdr.Map ?? "37bc7bd5353c26b4e93cb844b3c67c12");
-            map.SetCollision(MapGeometry.SpawnBlock, false);
+            MapGeometry map = null;
+            try { map = new MapGeometry(root, hdr.Map ?? "37bc7bd5353c26b4e93cb844b3c67c12"); map.SetCollision(MapGeometry.SpawnBlock, false); } catch (Exception ex) { Out.WriteLine(rn + ": map " + hdr.Map + ": " + ex.GetBaseException().Message + ", skipped"); continue; }
             var msByTick = new List<KeyValuePair<int, int>>();
-            foreach (var env in new ReplayReader(file, NetworkSchema.Default).Envelopes()) msByTick.Add(new KeyValuePair<int, int>(env.Tick, env.Ms));
+            foreach (var env in new ReplayReader(file, fschema).Envelopes()) msByTick.Add(new KeyValuePair<int, int>(env.Tick, env.Ms));
             var frame = new Dictionary<int, int>(); for (int i = 0; i + 1 < msByTick.Count; i++) frame[msByTick[i].Key] = msByTick[i + 1].Value - msByTick[i].Value;
 
-            var w = new ReplayWorld(file, NetworkSchema.Default);
+            var w = new ReplayWorld(file, fschema);
             var chars = new Dictionary<EntityId, Char>(); var ulric = new HashSet<EntityId>();
             var rites = new Dictionary<EntityId, HashSet<int>>(); var buffs = new Dictionary<EntityId, List<KitBuffView>>();
             var buffEnt = new Dictionary<EntityState, KitBuffView>();
@@ -344,6 +364,7 @@ static class UlricGate
                 Advance(chars, t);
             }
             Out.WriteLine(rn + ": Paladin " + string.Join(",", ulric) + " ticks " + ticks + " scripted objects " + objects);
+            if (ulric.Count > 0) GateEvidence.Used(file, GateEvidence.Version);
             if (ulric.Count > 0)
                 replayInfo.Add(new Dictionary<string, object> { { "recording", Path.GetFileName(file) }, { "paladin", ulric.Select(x => x.ToString()).ToList() }, { "ticks", ticks }, { "scriptedObjects", objects },
                     { "rites", rites.ToDictionary(kv => kv.Key.ToString(), kv => (object)kv.Value.Select(x => { RetailType rt; return cat.TryGet(x, out rt) ? rt.Name : x.ToString(); }).ToList()) } });
@@ -713,6 +734,7 @@ static class UlricGate
         {
             var prefixes = row[4].Split(';');
             var keys = T.C.Keys.Where(k => prefixes.Any(p => p.EndsWith("|") ? k.StartsWith(p, StringComparison.Ordinal) : k.StartsWith(p + "|", StringComparison.Ordinal))).ToList();
+            GateEvidence.Row(keys);
             int n = keys.Sum(k => T.C[k][0]), p2 = keys.Sum(k => T.C[k][1]); tn += n; tp += p2;
             var checks = keys.ToDictionary(k => k, k => (object)(T.C[k][1] + "/" + T.C[k][0]));
             string status = n == 0 ? (row[2] == "script" ? "scripted, no v410 checks" : row[2] + ", no v410 checks") : 100.0 * p2 / n >= 95 ? row[2] == "script" ? "scripted, gated" : row[2] + ", gated" : row[2] == "script" ? "scripted, partial" : row[2] + ", partial";
@@ -730,10 +752,11 @@ static class UlricGate
         int allN = T.C.Where(kv => !kv.Key.StartsWith("(")).Sum(kv => kv.Value[0]), allP = T.C.Where(kv => !kv.Key.StartsWith("(")).Sum(kv => kv.Value[1]);
         var report = new Dictionary<string, object> {
             { "scope", "Ulric kit scripts (dataserver/Kits/Ulric; retail folder Characters\\Paladin, champion type 1455985392) replay-seeded against every v410 recording with a Paladin. Effects predicted by the scripts are compared with the recorded server on the same tick. Flights use the Projectile component on the recorded spawn seed; melee hit lists use the recorded TargetsHit; dash contacts, piercing hits, Aegis hits and shield blocks are host events seeded from the recording." },
-            { "summary", new Dictionary<string, object> { { "kitTableChecks", tn }, { "kitTablePass", tp }, { "kitTableRate", Rate(tp, tn) }, { "allAttributedChecks", allN }, { "allAttributedPass", allP }, { "allAttributedRate", Rate(allP, allN) } } },
+            { "summary", new Dictionary<string, object> { { "byVersion", GateEvidence.Summary() }, { "kitTableChecks", tn }, { "kitTablePass", tp }, { "kitTableRate", Rate(tp, tn) }, { "allAttributedChecks", allN }, { "allAttributedPass", allP }, { "allAttributedRate", Rate(allP, allN) } } },
             { "replays", replays }, { "measuredSwitches", measured }, { "kitTable", table }, { "riteTable", rites }, { "otherObjects", others }, { "checks", T.Json() }, { "distributions", dist },
             { "failures", Fails.ToDictionary(kv => kv.Key, kv => (object)kv.Value) }, { "scripts", scripts }, { "findings", Findings }, { "libraryRequests", LibraryRequests },
             { "notScored", "'(not visible to the recorder)' rows are predictions whose owner or target was out of the recording client's sight; '(none predicted)' / '(mixed)' rows are stat rises with no or several predicted causes; '(cooldown, not on the wire)' counts cooldown reductions; '(support from absorbed shield)' counts Support rises while an Ulric shield lives without a predicted heal. recall:* rows count recorded Ulric-owned spawns explained by a prediction on the same tick." } };
+        Out.WriteLine(GateEvidence.Line());
         Out.WriteLine("kit table " + tp + "/" + tn + " (" + Rate(tp, tn) + "%), all attributed " + allP + "/" + allN + " (" + Rate(allP, allN) + "%)");
         if (outPath != "-")
         {

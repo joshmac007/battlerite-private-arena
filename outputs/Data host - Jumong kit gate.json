@@ -1,102 +1,285 @@
 {
   "scope": "Jumong kit scripts (dataserver/Kits/Jumong; retail folder Characters\\Seeker) replay-seeded against every installed v409 recording with a Seeker (no v410 recording has one; v409 gameplay = v410, only SharedSeason* types differ). Replays decoded with dataserver/data/v409 (NetworkStructure.bin + Gameplay.go.bin); constants from the v410 retail catalog. Effects predicted by the scripts are compared with the recorded server on the same tick. Flights use the Projectile component on the recorded spawn seed; hits use the recorded removal Target, or the component\u0027s own contact for silent removals (HuntingArrow) and carrying flights (DragonSlayer).",
   "summary": {
-    "kitTableChecks": 5090,
-    "kitTablePass": 4953,
-    "kitTableRate": 97.31,
-    "allAttributedChecks": 5231,
-    "allAttributedPass": 5087,
-    "allAttributedRate": 97.25
+    "byVersion": {
+      "v409": {
+        "recordings": [
+          "240325-064701.clientreplay",
+          "240402-053145.clientreplay",
+          "240725-044814.clientreplay",
+          "250728-061428.clientreplay"
+        ],
+        "kitTableChecks": 5090,
+        "kitTablePass": 4953,
+        "kitTableRate": 97.31,
+        "allAttributedChecks": 5231,
+        "allAttributedPass": 5087,
+        "allAttributedRate": 97.25,
+        "checks": {
+          "(mixed)|damage": "4/5",
+          "(mixed)|energy": "5/5",
+          "(none predicted)|damage": "0/90",
+          "(none predicted)|energy": "0/44",
+          "(none predicted)|heal(support)": "0/74",
+          "(none predicted, Jumong not visible)|energy": "0/99",
+          "(not visible to the recorder)|RainOfArrows buff": "7/7",
+          "(not visible to the recorder)|SteadyShot buff": "1/1",
+          "(target killed by the hit)|DragonSlayer buff": "3/3",
+          "(target killed by the hit)|GuidedArrow buff": "1/1",
+          "(target killed by the hit)|RainOfArrows buff": "3/3",
+          "(target killed by the hit)|SteadyShot buff": "8/8",
+          "BearTrap|buff:DisablingTrapDebuff": "130/132",
+          "BearTrap|buff:Immobilize": "132/134",
+          "BearTrap|duration:Immobilize": "132/132",
+          "BearTrap|energy": "91/91",
+          "BlackArrowProjectile|damage": "74/76",
+          "BlackArrowProjectile|energy": "53/53",
+          "BlackArrowProjectile|flight:hit": "74/78",
+          "BlackArrowProjectile|flight:other(consistent)": "18/19",
+          "BlackArrowProjectile|flight:rangeEnd": "104/104",
+          "BlackArrowProjectile|heal(support)": "10/10",
+          "DragonSlayer|buff:DragonSlayerControlDebuff": "2/10",
+          "DragonSlayer|buff:DragonSlayerStun": "6/13",
+          "DragonSlayer|damage": "6/18",
+          "DragonSlayer|duration:DragonSlayerControlDebuff": "2/2",
+          "DragonSlayer|duration:DragonSlayerStun": "6/6",
+          "DragonSlayer|flight:hit": "0/3",
+          "DragonSlayer|flight:other(consistent)": "3/9",
+          "DragonSlayer|flight:rangeEnd": "5/6",
+          "DragonSlayer|flight:silentHit(component)": "2/3",
+          "GuidedArrow|buff:SeekersMarkBuff": "14/14",
+          "GuidedArrow|damage": "13/14",
+          "GuidedArrow|duration:SeekersMarkBuff": "14/14",
+          "GuidedArrow|flight:hit": "7/17",
+          "GuidedArrow|flight:other(consistent)": "0/1",
+          "GuidedArrow|flight:rangeEnd": "2/2",
+          "HuntingArrow|damage": "248/258",
+          "HuntingArrow|energy": "168/171",
+          "HuntingArrow|flight:other(consistent)": "29/29",
+          "HuntingArrow|flight:rangeEnd": "169/173",
+          "HuntingArrow|flight:silentHit(component)": "295/302",
+          "HuntingArrow|heal(support)": "20/20",
+          "ProwlBuff|buff:SeekersMarkBuff": "3/5",
+          "ProwlBuff|duration:SeekersMarkBuff": "3/3",
+          "RainOfArrows|buff:SeekersMarkBuff": "121/123",
+          "RainOfArrows|buff:Slow": "346/348",
+          "RainOfArrows|damage": "277/285",
+          "RainOfArrows|duration:SeekersMarkBuff": "121/121",
+          "RainOfArrows|duration:Slow": "346/346",
+          "RainOfArrows|energy": "204/205",
+          "RainOfArrows|slowFactor:Slow": "346/346",
+          "SeekersArrow|flight:silentHit(component)": "2/2",
+          "SteadyShot|buff:Stun": "65/68",
+          "SteadyShot|damage": "66/70",
+          "SteadyShot|duration:Knockback": "69/69",
+          "SteadyShot|duration:Stun": "65/65",
+          "SteadyShot|energy": "50/50",
+          "SteadyShot|flight:hit": "73/78",
+          "SteadyShot|flight:other(consistent)": "12/13",
+          "SteadyShot|flight:rangeEnd": "54/56",
+          "SteadyShot|heal(support)": "9/10",
+          "SteadyShot|knockback:Knockback": "69/71",
+          "SteadyShot|knockback:targetWithin0.35": "69/69",
+          "recall:ArenaEquipmentHeartOfBoulderPassInvulnerableBuff|explained": "0/1",
+          "recall:ArenaJumpPadSkyDive|explained": "0/2",
+          "recall:BushStealth|explained": "0/2",
+          "recall:DisablingTrapDebuff|explained": "130/134",
+          "recall:DragonSlayerControlDebuff|explained": "2/8",
+          "recall:DragonSlayerStun|explained": "6/6",
+          "recall:Immobilize|explained": "132/136",
+          "recall:Knockback|explained": "69/70",
+          "recall:SeekersMarkBuff|explained": "138/141",
+          "recall:Slow|explained": "346/348",
+          "recall:Stun|explained": "65/66"
+        }
+      },
+      "v410": {
+        "recordings": [
+          "261130-052127.clientreplay"
+        ],
+        "kitTableChecks": 318,
+        "kitTablePass": 302,
+        "kitTableRate": 94.97,
+        "allAttributedChecks": 336,
+        "allAttributedPass": 320,
+        "allAttributedRate": 95.24,
+        "checks": {
+          "(none predicted)|damage": "0/4",
+          "(none predicted)|energy": "0/8",
+          "(none predicted)|heal(support)": "0/12",
+          "BearTrap|buff:DeadlyTrapDebuff": "8/8",
+          "BearTrap|buff:Immobilize": "8/8",
+          "BearTrap|duration:Immobilize": "8/8",
+          "BearTrap|energy": "8/8",
+          "BlackArrowProjectile|damage": "2/3",
+          "BlackArrowProjectile|energy": "3/3",
+          "BlackArrowProjectile|flight:hit": "3/3",
+          "BlackArrowProjectile|flight:other(consistent)": "2/2",
+          "BlackArrowProjectile|flight:rangeEnd": "13/13",
+          "DragonSlayer|flight:rangeEnd": "1/1",
+          "GuidedArrow|buff:SeekersMarkBuff": "4/4",
+          "GuidedArrow|damage": "5/6",
+          "GuidedArrow|duration:SeekersMarkBuff": "4/4",
+          "GuidedArrow|flight:hit": "4/6",
+          "GuidedArrow|flight:other(consistent)": "1/1",
+          "HuntingArrow|damage": "16/16",
+          "HuntingArrow|energy": "7/7",
+          "HuntingArrow|flight:other(consistent)": "2/2",
+          "HuntingArrow|flight:rangeEnd": "6/7",
+          "HuntingArrow|flight:silentHit(component)": "16/16",
+          "RainOfArrows|buff:SeekersMarkBuff": "7/7",
+          "RainOfArrows|buff:Slow": "14/16",
+          "RainOfArrows|damage": "15/17",
+          "RainOfArrows|duration:SeekersMarkBuff": "7/7",
+          "RainOfArrows|duration:Slow": "14/14",
+          "RainOfArrows|energy": "14/16",
+          "RainOfArrows|slowFactor:Slow": "14/14",
+          "SeekersArrow|damage": "1/1",
+          "SeekersArrow|flight:silentHit(component)": "1/1",
+          "SteadyShot|damage": "10/10",
+          "SteadyShot|duration:Knockback": "10/10",
+          "SteadyShot|energy": "7/7",
+          "SteadyShot|flight:hit": "9/10",
+          "SteadyShot|flight:other(consistent)": "1/1",
+          "SteadyShot|flight:rangeEnd": "2/2",
+          "SteadyShot|heal(support)": "3/3",
+          "SteadyShot|knockback:Knockback": "10/10",
+          "SteadyShot|knockback:targetWithin0.35": "9/10",
+          "recall:DeadlyTrapDebuff|explained": "8/8",
+          "recall:Immobilize|explained": "8/8",
+          "recall:Knockback|explained": "10/10",
+          "recall:SeekersMarkBuff|explained": "11/11",
+          "recall:Slow|explained": "14/17"
+        }
+      },
+      "replaysDirs": [
+        "D:\\Battlerite replays\\friend-replays"
+      ],
+      "extraRecordings": [
+        {
+          "recording": "250728-061454.clientreplay",
+          "folder": "D:\\Battlerite replays\\friend-replays",
+          "version": 409,
+          "sameMatchAs": "250728-061428.clientreplay",
+          "decision": "dropped (duplicate perspective of a counted match)"
+        },
+        {
+          "recording": "261130-052133.clientreplay",
+          "folder": "D:\\Battlerite replays\\friend-replays",
+          "version": 410,
+          "sameMatchAs": "261130-052127.clientreplay",
+          "decision": "dropped (duplicate perspective of a counted match)"
+        }
+      ],
+      "combined": {
+        "recordings": 5,
+        "kitTableChecks": 5408,
+        "kitTablePass": 5255,
+        "kitTableRate": 97.17,
+        "allAttributedChecks": 5567,
+        "allAttributedPass": 5407,
+        "allAttributedRate": 97.13
+      }
+    },
+    "kitTableChecks": 5408,
+    "kitTablePass": 5255,
+    "kitTableRate": 97.17,
+    "allAttributedChecks": 5567,
+    "allAttributedPass": 5407,
+    "allAttributedRate": 97.13
   },
   "releases": {
-    "BearTrapAbility": 217,
-    "BlackArrowAbility": 177,
-    "BlackArrowRecastAbility": 37,
-    "DragonSlayerAbility": 25,
+    "BearTrapAbility": 229,
+    "BlackArrowAbility": 192,
+    "BlackArrowRecastAbility": 40,
+    "DragonSlayerAbility": 26,
     "GaloppAbility": 11,
-    "GuidedArrowAbility": 12,
-    "HuntingArrowAbility": 564,
+    "GuidedArrowAbility": 17,
+    "HuntingArrowAbility": 588,
     "MountAbility": 2,
-    "ProwlAbility": 24,
-    "RainOfArrowsAbility": 196,
-    "RainOfArrowsRecastAbility": 19,
-    "SeekersArrowAbility": 4,
-    "SteadyShotAbility": 148,
+    "ProwlAbility": 27,
+    "RainOfArrowsAbility": 205,
+    "RainOfArrowsRecastAbility": 20,
+    "SeekersArrowAbility": 5,
+    "SteadyShotAbility": 160,
     "SteadyShotRecastAbility": 8
   },
   "castObjectSpawns": {
-    "BearTrapThrow": 219,
-    "BlackArrow (scripted)": 214,
-    "DragonSlayer (scripted)": 24,
-    "GuidedArrow (scripted)": 20,
-    "HuntingArrow (scripted)": 506,
-    "ProwlBuff (scripted)": 24,
-    "RainOfArrowsThrow": 217,
-    "SeekersArrow (scripted)": 2,
-    "SteadyShot (scripted)": 147
+    "BearTrapThrow": 231,
+    "BlackArrow (scripted)": 232,
+    "DragonSlayer (scripted)": 25,
+    "GuidedArrow (scripted)": 27,
+    "HuntingArrow (scripted)": 531,
+    "ProwlBuff (scripted)": 27,
+    "RainOfArrowsThrow": 227,
+    "SeekersArrow (scripted)": 3,
+    "SteadyShot (scripted)": 160
   },
   "ownedSpawns": {
-    "AbilityStateSystem": 14,
+    "AbilityStateSystem": 16,
     "ArenaEquipmentCircletOfPowerBuff -\u003eself": 2,
     "ArenaEquipmentCircletOfPowerShieldBuff -\u003eself": 2,
     "ArenaEquipmentHeartOfBoulderPassBuff -\u003eself": 3,
     "ArenaEquipmentHeartOfBoulderPassInvulnerableBuff -\u003eself": 1,
-    "ArenaItemSystem": 15,
+    "ArenaItemSystem": 17,
     "ArenaJumpPadSkyDive -\u003eself": 2,
-    "BattleriteStateSystem": 13,
-    "BearTrap": 409,
-    "BearTrapThrow": 219,
+    "BattleriteStateSystem": 15,
+    "BearTrap": 421,
+    "BearTrapThrow": 231,
     "BearTrapThrowSecond": 217,
-    "BlackArrow -\u003eself": 214,
-    "BlackArrowProjectile": 201,
+    "BlackArrow -\u003eself": 232,
+    "BlackArrowProjectile": 219,
     "BushStealth -\u003eself": 2,
+    "DeadlyTrapDebuff -\u003eother": 8,
     "DisablingTrapDebuff -\u003eother": 134,
-    "DragonSlayer": 24,
+    "DragonSlayer": 25,
     "DragonSlayerControlDebuff -\u003eother": 8,
     "DragonSlayerStun -\u003eother": 6,
-    "EffectEventSpell -\u003eother": 782,
+    "EffectEventSpell -\u003eother": 813,
     "EffectEventSpell -\u003eself": 14,
     "Galopp -\u003eself": 16,
-    "GuidedArrow": 20,
-    "HideCharacterBuff -\u003eself": 3,
-    "HuntingArrow": 506,
-    "Immobilize -\u003eother": 136,
-    "Knockback -\u003eother": 71,
-    "MountBuff -\u003eself": 20,
-    "ProwlBuff -\u003eself": 24,
-    "RainOfArrows": 204,
-    "RainOfArrowsThrow": 217,
-    "RecastBuff -\u003eself": 121,
+    "GuidedArrow": 27,
+    "HideCharacterBuff -\u003eself": 4,
+    "HuntingArrow": 531,
+    "Immobilize -\u003eother": 144,
+    "Knockback -\u003eother": 81,
+    "MountBuff -\u003eself": 23,
+    "ProwlBuff -\u003eself": 27,
+    "RainOfArrows": 214,
+    "RainOfArrowsThrow": 227,
+    "RecastBuff -\u003eself": 127,
     "RoundFinishedCC -\u003eself": 8,
-    "SeekersArrow": 2,
-    "SeekersArrowOrb": 2,
-    "SeekersMarkBuff -\u003eother": 144,
-    "Slow -\u003eother": 352,
-    "SpawnSummonBuff -\u003eself": 13,
-    "SteadyShot": 147,
+    "SeekersArrow": 3,
+    "SeekersArrowOrb": 4,
+    "SeekersMarkBuff -\u003eother": 155,
+    "Slow -\u003eother": 369,
+    "SpawnSummonBuff -\u003eself": 15,
+    "SteadyShot": 160,
     "Stun -\u003eother": 66
   },
   "ownedRemovals": {
-    "AbilityStateSystem Other [1194798476,2018267718]": 11,
+    "AbilityStateSystem Other [1194798476,2018267718]": 12,
     "ArenaEquipmentCircletOfPowerBuff Other [235120126]": 2,
     "ArenaEquipmentCircletOfPowerShieldBuff Other [-194620140]": 2,
     "ArenaEquipmentHeartOfBoulderPassBuff Other [235120126]": 3,
     "ArenaEquipmentHeartOfBoulderPassInvulnerableBuff Duration [Duration]": 1,
-    "ArenaItemSystem Other [235120126]": 15,
+    "ArenaItemSystem Other [235120126]": 17,
     "ArenaJumpPadSkyDive Expired []": 2,
-    "BattleriteStateSystem Other [1194798476,2018267718]": 10,
-    "BearTrap Duration [Duration]": 279,
-    "BearTrap Expired []": 130,
-    "BearTrapThrow Expired []": 219,
+    "BattleriteStateSystem Other [1194798476,2018267718]": 11,
+    "BearTrap Duration [Duration]": 283,
+    "BearTrap Expired []": 138,
+    "BearTrapThrow Expired []": 231,
     "BearTrapThrowSecond Expired []": 217,
-    "BlackArrow Expired []": 213,
+    "BlackArrow Expired []": 231,
     "BlackArrow Other [1117904551,-1133438167,1571808440,-391347891,621683456]": 1,
-    "BlackArrowProjectile Blocked [-1242974177,-19607970,Negated]": 3,
+    "BlackArrowProjectile Blocked [-1242974177,-19607970,Negated]": 4,
     "BlackArrowProjectile Blocked [-1242974177,2083703273,Negated]": 1,
-    "BlackArrowProjectile Hit [Target]": 78,
-    "BlackArrowProjectile Other [-1404948945,262886846,-6723727]": 15,
-    "BlackArrowProjectile RangeEnd [-1913042087,-845891075]": 104,
+    "BlackArrowProjectile Hit [Target]": 81,
+    "BlackArrowProjectile Other [-1404948945,262886846,-6723727]": 16,
+    "BlackArrowProjectile RangeEnd [-1913042087,-845891075]": 117,
     "BushStealth Expired []": 2,
+    "DeadlyTrapDebuff Duration [Duration]": 6,
+    "DeadlyTrapDebuff Other [1117904551,-1133438167,1571808440,-391347891]": 2,
     "DisablingTrapDebuff Duration [Duration]": 81,
     "DisablingTrapDebuff Other [1117904551,-1133438167,1571808440,-391347891,621683456]": 1,
     "DisablingTrapDebuff Other [1117904551,-1133438167,1571808440,-391347891]": 24,
@@ -106,54 +289,55 @@
     "DragonSlayer Hit [1661145854,-845891075,LastTargetHit]": 3,
     "DragonSlayer Hit [Target]": 1,
     "DragonSlayer Other [-1404948945,262886846,-6723727]": 7,
-    "DragonSlayer RangeEnd [-1913042087,-845891075]": 6,
+    "DragonSlayer RangeEnd [-1913042087,-845891075]": 7,
     "DragonSlayerControlDebuff Expired []": 8,
     "DragonSlayerStun Duration [Duration]": 6,
-    "EffectEventSpell Expired []": 796,
+    "EffectEventSpell Expired []": 827,
     "Galopp Duration [Duration]": 15,
     "Galopp Expired []": 1,
-    "GuidedArrow Hit [-1822056593,Target]": 9,
-    "GuidedArrow Hit [-845891075,Target]": 8,
-    "GuidedArrow Other [-1404948945,262886846,-6723727]": 1,
+    "GuidedArrow Hit [-1822056593,Target]": 11,
+    "GuidedArrow Hit [-845891075,Target]": 12,
+    "GuidedArrow Other [-1404948945,262886846,-6723727]": 2,
     "GuidedArrow RangeEnd [-1913042087,-845891075]": 2,
-    "HideCharacterBuff Expired []": 3,
-    "HuntingArrow Blocked [-1242974177,-19607970,Negated]": 9,
+    "HideCharacterBuff Expired []": 4,
+    "HuntingArrow Blocked [-1242974177,-19607970,Negated]": 10,
     "HuntingArrow Blocked [-1242974177,2083703273,Negated]": 4,
-    "HuntingArrow Expired []": 304,
-    "HuntingArrow Other [-1404948945,262886846,-6723727]": 16,
-    "HuntingArrow RangeEnd [-1913042087,-845891075]": 173,
-    "Immobilize Duration [Duration]": 76,
+    "HuntingArrow Expired []": 320,
+    "HuntingArrow Other [-1404948945,262886846,-6723727]": 17,
+    "HuntingArrow RangeEnd [-1913042087,-845891075]": 180,
+    "Immobilize Duration [Duration]": 82,
     "Immobilize Other [1117904551,-1133438167,1571808440,-391347891,621683456]": 1,
-    "Immobilize Other [1117904551,-1133438167,1571808440,-391347891]": 31,
+    "Immobilize Other [1117904551,-1133438167,1571808440,-391347891]": 33,
     "Immobilize Replaced [-103042966,236468642]": 28,
-    "Knockback Duration [Duration]": 70,
+    "Knockback Duration [Duration]": 80,
     "Knockback Expired []": 1,
-    "MountBuff Expired []": 20,
-    "ProwlBuff Duration [Duration]": 24,
-    "RainOfArrows Expired []": 204,
-    "RainOfArrowsThrow Expired []": 217,
-    "RecastBuff Expired []": 42,
+    "MountBuff Expired []": 23,
+    "ProwlBuff Duration [Duration]": 27,
+    "RainOfArrows Expired []": 214,
+    "RainOfArrowsThrow Expired []": 227,
+    "RecastBuff Expired []": 44,
     "RecastBuff Other [1117904551,-1133438167,1571808440,-391347891,621683456]": 2,
-    "RecastBuff Other [RecastOver]": 77,
+    "RecastBuff Other [RecastOver]": 81,
     "RoundFinishedCC Other [1194798476,2018267718]": 6,
-    "SeekersArrow Expired []": 2,
-    "SeekersArrowOrb Expired []": 1,
+    "SeekersArrow Expired []": 3,
+    "SeekersArrowOrb Expired []": 3,
     "SeekersArrowOrb Other [-6723727]": 1,
-    "SeekersMarkBuff Duration [Duration]": 58,
+    "SeekersMarkBuff Duration [Duration]": 62,
+    "SeekersMarkBuff Other [-985782503,Damage]": 3,
     "SeekersMarkBuff Other [1117904551,-1133438167,1571808440,-391347891,621683456]": 2,
-    "SeekersMarkBuff Other [1117904551,-1133438167,1571808440,-391347891]": 13,
+    "SeekersMarkBuff Other [1117904551,-1133438167,1571808440,-391347891]": 15,
     "SeekersMarkBuff Other [Damage]": 61,
-    "SeekersMarkBuff Replaced [-103042966,236468642]": 10,
-    "Slow Duration [Duration]": 119,
+    "SeekersMarkBuff Replaced [-103042966,236468642]": 12,
+    "Slow Duration [Duration]": 129,
     "Slow Other [1117904551,-1133438167,1571808440,-391347891,621683456]": 8,
     "Slow Other [1117904551,-1133438167,1571808440,-391347891]": 21,
-    "Slow Replaced [-103042966,236468642]": 204,
-    "SpawnSummonBuff Duration [Duration]": 13,
+    "Slow Replaced [-103042966,236468642]": 211,
+    "SpawnSummonBuff Duration [Duration]": 15,
     "SteadyShot Blocked [-1242974177,-19607970,Negated]": 1,
     "SteadyShot Blocked [-1242974177,2083703273,Negated]": 2,
-    "SteadyShot Hit [Target]": 78,
-    "SteadyShot Other [-1404948945,262886846,-6723727]": 10,
-    "SteadyShot RangeEnd [-1913042087,-845891075]": 56,
+    "SteadyShot Hit [Target]": 88,
+    "SteadyShot Other [-1404948945,262886846,-6723727]": 11,
+    "SteadyShot RangeEnd [-1913042087,-845891075]": 58,
     "Stun Duration [Duration]": 65,
     "Stun Other [1117904551,-1133438167,1571808440,-391347891]": 1
   },
@@ -161,15 +345,15 @@
     "DragonSlayer component": 2,
     "DragonSlayer nearest": 1,
     "DragonSlayer none": 3,
-    "HuntingArrow component": 295,
+    "HuntingArrow component": 311,
     "HuntingArrow nearest": 7,
     "HuntingArrow none": 2,
-    "SeekersArrow component": 2
+    "SeekersArrow component": 3
   },
   "replays": [
     {
       "recording": "240325-064701.clientreplay",
-      "folder": "Battlerite\\ClientReplays",
+      "folder": "data\\replays-archive",
       "gameplayVersion": 409,
       "matchType": "PRIVATE",
       "seeker": [
@@ -723,11 +907,55 @@
           "PummelRushUpgrade"
         ]
       }
+    },
+    {
+      "recording": "261130-052127.clientreplay",
+      "folder": "Battlerite\\ClientReplays",
+      "gameplayVersion": 410,
+      "matchType": "PRIVATE",
+      "seeker": [
+        "18:1",
+        "371:1"
+      ],
+      "ticks": 8696,
+      "releases": 86,
+      "scriptedObjects": 110,
+      "rites": {
+        "24:1": [
+          "SpearLungeUpgrade",
+          "MeditationUpgrade",
+          "FerociousStanceUpgrade",
+          "DirtyTricksUpgrade",
+          "WhirlingBladeUpgrade"
+        ],
+        "18:1": [
+          "RejuvenatingShotUpgrade",
+          "DeadlyTrapUpgrade",
+          "PantherUpgrade",
+          "DeadeyeUpgrade",
+          "DeathMarkUpgrade"
+        ],
+        "371:1": [
+          "RejuvenatingShotUpgrade",
+          "DeadlyTrapUpgrade",
+          "PantherUpgrade",
+          "DeadeyeUpgrade",
+          "DeathMarkUpgrade"
+        ],
+        "377:1": [
+          "SpearLungeUpgrade",
+          "MeditationUpgrade",
+          "FerociousStanceUpgrade",
+          "DirtyTricksUpgrade",
+          "WhirlingBladeUpgrade"
+        ]
+      }
     }
   ],
   "measuredSwitches": {
     "MarkAnyOwner": false,
     "MarkDurationFromData": true,
+    "RejuvenatingMode": 2,
     "EnergyOnCharactersOnly": true,
     "BlackArrowConsumes": true,
     "SteadyShotKnockbackByTravel": true,
@@ -752,15 +980,15 @@
       "decision": "script",
       "mechanism": "flight = Projectile; hit Damage 16 + EnergyGain 8 (characters); consumes Hunter\u0027s Mark: owner heals Mark.Healing 12, DeathMark +3 damage. Hits are silent removals (no payload): the host\u0027s own contact",
       "status": "script, gated",
-      "checks": 953,
-      "pass": 929,
-      "rate": 97.48,
+      "checks": 1001,
+      "pass": 976,
+      "rate": 97.5,
       "byCheck": {
-        "HuntingArrow|damage": "248/258",
-        "HuntingArrow|energy": "168/171",
-        "HuntingArrow|flight:other(consistent)": "29/29",
-        "HuntingArrow|flight:rangeEnd": "169/173",
-        "HuntingArrow|flight:silentHit(component)": "295/302",
+        "HuntingArrow|damage": "264/274",
+        "HuntingArrow|energy": "175/178",
+        "HuntingArrow|flight:other(consistent)": "31/31",
+        "HuntingArrow|flight:rangeEnd": "175/180",
+        "HuntingArrow|flight:silentHit(component)": "311/318",
         "HuntingArrow|heal(support)": "20/20"
       }
     },
@@ -770,21 +998,21 @@
       "decision": "script",
       "mechanism": "flight = Projectile; hit Damage 28 + EnergyGain 12, Knockback 0.15 s along Direction, distance lerp(MaxKnockbackRange 0.8 -\u003e MinKnockbackRange 0.4) by travel/Range; consumes the mark; PerfectShot Stun 0.5 s",
       "status": "script, gated",
-      "checks": 619,
-      "pass": 601,
-      "rate": 97.09,
+      "checks": 682,
+      "pass": 662,
+      "rate": 97.07,
       "byCheck": {
         "SteadyShot|buff:Stun": "65/68",
-        "SteadyShot|damage": "66/70",
-        "SteadyShot|duration:Knockback": "69/69",
+        "SteadyShot|damage": "76/80",
+        "SteadyShot|duration:Knockback": "79/79",
         "SteadyShot|duration:Stun": "65/65",
-        "SteadyShot|energy": "50/50",
-        "SteadyShot|flight:hit": "73/78",
-        "SteadyShot|flight:other(consistent)": "12/13",
-        "SteadyShot|flight:rangeEnd": "54/56",
-        "SteadyShot|heal(support)": "9/10",
-        "SteadyShot|knockback:Knockback": "69/71",
-        "SteadyShot|knockback:targetWithin0.35": "69/69"
+        "SteadyShot|energy": "57/57",
+        "SteadyShot|flight:hit": "82/88",
+        "SteadyShot|flight:other(consistent)": "13/14",
+        "SteadyShot|flight:rangeEnd": "56/58",
+        "SteadyShot|heal(support)": "12/13",
+        "SteadyShot|knockback:Knockback": "79/81",
+        "SteadyShot|knockback:targetWithin0.35": "78/79"
       }
     },
     {
@@ -793,15 +1021,15 @@
       "decision": "script",
       "mechanism": "flight = Projectile (spawned by the BlackArrow hop); hit Damage 8 + EnergyGain 6; consumes a live mark (BuffTypeConsume); does not apply one",
       "status": "script, gated",
-      "checks": 340,
-      "pass": 333,
-      "rate": 97.94,
+      "checks": 364,
+      "pass": 356,
+      "rate": 97.8,
       "byCheck": {
-        "BlackArrowProjectile|damage": "74/76",
-        "BlackArrowProjectile|energy": "53/53",
-        "BlackArrowProjectile|flight:hit": "74/78",
-        "BlackArrowProjectile|flight:other(consistent)": "18/19",
-        "BlackArrowProjectile|flight:rangeEnd": "104/104",
+        "BlackArrowProjectile|damage": "76/79",
+        "BlackArrowProjectile|energy": "56/56",
+        "BlackArrowProjectile|flight:hit": "77/81",
+        "BlackArrowProjectile|flight:other(consistent)": "20/21",
+        "BlackArrowProjectile|flight:rangeEnd": "117/117",
         "BlackArrowProjectile|heal(support)": "10/10"
       }
     },
@@ -811,15 +1039,15 @@
       "decision": "script",
       "mechanism": "BouncingProjectile legs (each its own entity); hit Damage 6 + Hunter\u0027s Mark 3 s",
       "status": "script, partial",
-      "checks": 62,
-      "pass": 50,
-      "rate": 80.65,
+      "checks": 83,
+      "pass": 68,
+      "rate": 81.93,
       "byCheck": {
-        "GuidedArrow|buff:SeekersMarkBuff": "14/14",
-        "GuidedArrow|damage": "13/14",
-        "GuidedArrow|duration:SeekersMarkBuff": "14/14",
-        "GuidedArrow|flight:hit": "7/17",
-        "GuidedArrow|flight:other(consistent)": "0/1",
+        "GuidedArrow|buff:SeekersMarkBuff": "18/18",
+        "GuidedArrow|damage": "18/20",
+        "GuidedArrow|duration:SeekersMarkBuff": "18/18",
+        "GuidedArrow|flight:hit": "11/23",
+        "GuidedArrow|flight:other(consistent)": "1/2",
         "GuidedArrow|flight:rangeEnd": "2/2"
       }
     },
@@ -829,18 +1057,18 @@
       "decision": "script",
       "mechanism": "Throw creates it; 4 ticks at k x 1.8/3 s from the tick after the spawn; per tick Damage 20/4 + Slow 1 s (SlowFactor 0.2, Hail 0.4) to enemies in Radius 2; first tick Hunter\u0027s Mark; energy per target: 3 on its first hit, 1 on later hits",
       "status": "script, gated",
-      "checks": 2122,
-      "pass": 2107,
-      "rate": 99.29,
+      "checks": 2230,
+      "pass": 2206,
+      "rate": 98.92,
       "byCheck": {
-        "RainOfArrows|buff:SeekersMarkBuff": "121/123",
-        "RainOfArrows|buff:Slow": "346/348",
-        "RainOfArrows|damage": "277/285",
-        "RainOfArrows|duration:SeekersMarkBuff": "121/121",
-        "RainOfArrows|duration:Slow": "346/346",
-        "RainOfArrows|energy": "204/205",
-        "RainOfArrows|slowFactor:Slow": "346/346",
-        "recall:Slow|explained": "346/348"
+        "RainOfArrows|buff:SeekersMarkBuff": "128/130",
+        "RainOfArrows|buff:Slow": "360/364",
+        "RainOfArrows|damage": "292/302",
+        "RainOfArrows|duration:SeekersMarkBuff": "128/128",
+        "RainOfArrows|duration:Slow": "360/360",
+        "RainOfArrows|energy": "218/221",
+        "RainOfArrows|slowFactor:Slow": "360/360",
+        "recall:Slow|explained": "360/365"
       }
     },
     {
@@ -849,16 +1077,17 @@
       "decision": "script",
       "mechanism": "BearTrapThrow(/Second, Trapper) creates it; on its silent removal every enemy within EnterRadius 1.2 (+SpellCollisionRadius, pre-move poses): Immobilize 1.8 s + EnergyGain 5 each; DisablingTrap / DeadlyTrap / MarkedPrey debuffs",
       "status": "script, gated",
-      "checks": 759,
-      "pass": 747,
-      "rate": 98.42,
+      "checks": 799,
+      "pass": 787,
+      "rate": 98.5,
       "byCheck": {
+        "BearTrap|buff:DeadlyTrapDebuff": "8/8",
         "BearTrap|buff:DisablingTrapDebuff": "130/132",
-        "BearTrap|buff:Immobilize": "132/134",
-        "BearTrap|duration:Immobilize": "132/132",
-        "BearTrap|energy": "91/91",
+        "BearTrap|buff:Immobilize": "140/142",
+        "BearTrap|duration:Immobilize": "140/140",
+        "BearTrap|energy": "99/99",
         "recall:DisablingTrapDebuff|explained": "130/134",
-        "recall:Immobilize|explained": "132/136"
+        "recall:Immobilize|explained": "140/144"
       }
     },
     {
@@ -881,9 +1110,9 @@
       "decision": "script",
       "mechanism": "carrying projectile: first enemy hit takes MinDamage 45 + 15 x ChargeupFraction and DragonSlayerControlDebuff 3 s (carried); flight end: DragonSlayerStun 1.2 s; later contacts TargetDamage 30",
       "status": "script, partial",
-      "checks": 84,
-      "pass": 40,
-      "rate": 47.62,
+      "checks": 85,
+      "pass": 41,
+      "rate": 48.24,
       "byCheck": {
         "DragonSlayer|buff:DragonSlayerControlDebuff": "2/10",
         "DragonSlayer|buff:DragonSlayerStun": "6/13",
@@ -892,7 +1121,7 @@
         "DragonSlayer|duration:DragonSlayerStun": "6/6",
         "DragonSlayer|flight:hit": "0/3",
         "DragonSlayer|flight:other(consistent)": "3/9",
-        "DragonSlayer|flight:rangeEnd": "5/6",
+        "DragonSlayer|flight:rangeEnd": "6/7",
         "DragonSlayer|flight:silentHit(component)": "2/3",
         "recall:DragonSlayerControlDebuff|explained": "2/8",
         "recall:DragonSlayerStun|explained": "6/6"
@@ -904,11 +1133,12 @@
       "decision": "script",
       "mechanism": "EX M2 (4 releases): Damage 12, consumes the mark; orb GradualSlow",
       "status": "script, gated",
-      "checks": 2,
-      "pass": 2,
+      "checks": 4,
+      "pass": 4,
       "rate": 100,
       "byCheck": {
-        "SeekersArrow|flight:silentHit(component)": "2/2"
+        "SeekersArrow|damage": "1/1",
+        "SeekersArrow|flight:silentHit(component)": "3/3"
       }
     },
     {
@@ -917,11 +1147,11 @@
       "decision": "script (helper)",
       "mechanism": "Hunter\u0027s Mark: applied by Rain first tick / Guided Arrow / Prowl / MarkedPrey; consumed (removal payload Damage) by Hunting Arrow, Steady Shot, Black Arrow, Seeker\u0027s Arrow",
       "status": "script (helper), gated",
-      "checks": 141,
-      "pass": 138,
-      "rate": 97.87,
+      "checks": 152,
+      "pass": 149,
+      "rate": 98.03,
       "byCheck": {
-        "recall:SeekersMarkBuff|explained": "138/141"
+        "recall:SeekersMarkBuff|explained": "149/152"
       }
     }
   ],
@@ -959,7 +1189,7 @@
     {
       "rite": "RejuvenatingShotUpgrade",
       "decision": "script, unmeasured",
-      "mechanism": "SteadyShotScript: mark heal + BonusHealing 10 (Healing 6 unused; no recording)"
+      "mechanism": "SteadyShotScript: mark heal + BonusHealing 10 + Healing 6 on the consume (v410 2/2 consume heals 28)"
     },
     {
       "rite": "ViperUpgrade",
@@ -1041,17 +1271,17 @@
       "rate": 100
     },
     "(none predicted)|damage": {
-      "n": 90,
+      "n": 94,
       "pass": 0,
       "rate": 0
     },
     "(none predicted)|energy": {
-      "n": 44,
+      "n": 52,
       "pass": 0,
       "rate": 0
     },
     "(none predicted)|heal(support)": {
-      "n": 74,
+      "n": 86,
       "pass": 0,
       "rate": 0
     },
@@ -1090,49 +1320,54 @@
       "pass": 8,
       "rate": 100
     },
+    "BearTrap|buff:DeadlyTrapDebuff": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
     "BearTrap|buff:DisablingTrapDebuff": {
       "n": 132,
       "pass": 130,
       "rate": 98.48
     },
     "BearTrap|buff:Immobilize": {
-      "n": 134,
-      "pass": 132,
-      "rate": 98.51
+      "n": 142,
+      "pass": 140,
+      "rate": 98.59
     },
     "BearTrap|duration:Immobilize": {
-      "n": 132,
-      "pass": 132,
+      "n": 140,
+      "pass": 140,
       "rate": 100
     },
     "BearTrap|energy": {
-      "n": 91,
-      "pass": 91,
+      "n": 99,
+      "pass": 99,
       "rate": 100
     },
     "BlackArrowProjectile|damage": {
-      "n": 76,
-      "pass": 74,
-      "rate": 97.37
+      "n": 79,
+      "pass": 76,
+      "rate": 96.2
     },
     "BlackArrowProjectile|energy": {
-      "n": 53,
-      "pass": 53,
+      "n": 56,
+      "pass": 56,
       "rate": 100
     },
     "BlackArrowProjectile|flight:hit": {
-      "n": 78,
-      "pass": 74,
-      "rate": 94.87
+      "n": 81,
+      "pass": 77,
+      "rate": 95.06
     },
     "BlackArrowProjectile|flight:other(consistent)": {
-      "n": 19,
-      "pass": 18,
-      "rate": 94.74
+      "n": 21,
+      "pass": 20,
+      "rate": 95.24
     },
     "BlackArrowProjectile|flight:rangeEnd": {
-      "n": 104,
-      "pass": 104,
+      "n": 117,
+      "pass": 117,
       "rate": 100
     },
     "BlackArrowProjectile|heal(support)": {
@@ -1176,9 +1411,9 @@
       "rate": 33.33
     },
     "DragonSlayer|flight:rangeEnd": {
-      "n": 6,
-      "pass": 5,
-      "rate": 83.33
+      "n": 7,
+      "pass": 6,
+      "rate": 85.71
     },
     "DragonSlayer|flight:silentHit(component)": {
       "n": 3,
@@ -1186,29 +1421,29 @@
       "rate": 66.67
     },
     "GuidedArrow|buff:SeekersMarkBuff": {
-      "n": 14,
-      "pass": 14,
+      "n": 18,
+      "pass": 18,
       "rate": 100
     },
     "GuidedArrow|damage": {
-      "n": 14,
-      "pass": 13,
-      "rate": 92.86
+      "n": 20,
+      "pass": 18,
+      "rate": 90
     },
     "GuidedArrow|duration:SeekersMarkBuff": {
-      "n": 14,
-      "pass": 14,
+      "n": 18,
+      "pass": 18,
       "rate": 100
     },
     "GuidedArrow|flight:hit": {
-      "n": 17,
-      "pass": 7,
-      "rate": 41.18
+      "n": 23,
+      "pass": 11,
+      "rate": 47.83
     },
     "GuidedArrow|flight:other(consistent)": {
-      "n": 1,
-      "pass": 0,
-      "rate": 0
+      "n": 2,
+      "pass": 1,
+      "rate": 50
     },
     "GuidedArrow|flight:rangeEnd": {
       "n": 2,
@@ -1216,29 +1451,29 @@
       "rate": 100
     },
     "HuntingArrow|damage": {
-      "n": 258,
-      "pass": 248,
-      "rate": 96.12
+      "n": 274,
+      "pass": 264,
+      "rate": 96.35
     },
     "HuntingArrow|energy": {
-      "n": 171,
-      "pass": 168,
-      "rate": 98.25
+      "n": 178,
+      "pass": 175,
+      "rate": 98.31
     },
     "HuntingArrow|flight:other(consistent)": {
-      "n": 29,
-      "pass": 29,
+      "n": 31,
+      "pass": 31,
       "rate": 100
     },
     "HuntingArrow|flight:rangeEnd": {
-      "n": 173,
-      "pass": 169,
-      "rate": 97.69
+      "n": 180,
+      "pass": 175,
+      "rate": 97.22
     },
     "HuntingArrow|flight:silentHit(component)": {
-      "n": 302,
-      "pass": 295,
-      "rate": 97.68
+      "n": 318,
+      "pass": 311,
+      "rate": 97.8
     },
     "HuntingArrow|heal(support)": {
       "n": 20,
@@ -1256,43 +1491,48 @@
       "rate": 100
     },
     "RainOfArrows|buff:SeekersMarkBuff": {
-      "n": 123,
-      "pass": 121,
-      "rate": 98.37
+      "n": 130,
+      "pass": 128,
+      "rate": 98.46
     },
     "RainOfArrows|buff:Slow": {
-      "n": 348,
-      "pass": 346,
-      "rate": 99.43
+      "n": 364,
+      "pass": 360,
+      "rate": 98.9
     },
     "RainOfArrows|damage": {
-      "n": 285,
-      "pass": 277,
-      "rate": 97.19
+      "n": 302,
+      "pass": 292,
+      "rate": 96.69
     },
     "RainOfArrows|duration:SeekersMarkBuff": {
-      "n": 121,
-      "pass": 121,
+      "n": 128,
+      "pass": 128,
       "rate": 100
     },
     "RainOfArrows|duration:Slow": {
-      "n": 346,
-      "pass": 346,
+      "n": 360,
+      "pass": 360,
       "rate": 100
     },
     "RainOfArrows|energy": {
-      "n": 205,
-      "pass": 204,
-      "rate": 99.51
+      "n": 221,
+      "pass": 218,
+      "rate": 98.64
     },
     "RainOfArrows|slowFactor:Slow": {
-      "n": 346,
-      "pass": 346,
+      "n": 360,
+      "pass": 360,
+      "rate": 100
+    },
+    "SeekersArrow|damage": {
+      "n": 1,
+      "pass": 1,
       "rate": 100
     },
     "SeekersArrow|flight:silentHit(component)": {
-      "n": 2,
-      "pass": 2,
+      "n": 3,
+      "pass": 3,
       "rate": 100
     },
     "SteadyShot|buff:Stun": {
@@ -1301,13 +1541,13 @@
       "rate": 95.59
     },
     "SteadyShot|damage": {
-      "n": 70,
-      "pass": 66,
-      "rate": 94.29
+      "n": 80,
+      "pass": 76,
+      "rate": 95
     },
     "SteadyShot|duration:Knockback": {
-      "n": 69,
-      "pass": 69,
+      "n": 79,
+      "pass": 79,
       "rate": 100
     },
     "SteadyShot|duration:Stun": {
@@ -1316,39 +1556,39 @@
       "rate": 100
     },
     "SteadyShot|energy": {
-      "n": 50,
-      "pass": 50,
+      "n": 57,
+      "pass": 57,
       "rate": 100
     },
     "SteadyShot|flight:hit": {
-      "n": 78,
-      "pass": 73,
-      "rate": 93.59
+      "n": 88,
+      "pass": 82,
+      "rate": 93.18
     },
     "SteadyShot|flight:other(consistent)": {
+      "n": 14,
+      "pass": 13,
+      "rate": 92.86
+    },
+    "SteadyShot|flight:rangeEnd": {
+      "n": 58,
+      "pass": 56,
+      "rate": 96.55
+    },
+    "SteadyShot|heal(support)": {
       "n": 13,
       "pass": 12,
       "rate": 92.31
     },
-    "SteadyShot|flight:rangeEnd": {
-      "n": 56,
-      "pass": 54,
-      "rate": 96.43
-    },
-    "SteadyShot|heal(support)": {
-      "n": 10,
-      "pass": 9,
-      "rate": 90
-    },
     "SteadyShot|knockback:Knockback": {
-      "n": 71,
-      "pass": 69,
-      "rate": 97.18
+      "n": 81,
+      "pass": 79,
+      "rate": 97.53
     },
     "SteadyShot|knockback:targetWithin0.35": {
-      "n": 69,
-      "pass": 69,
-      "rate": 100
+      "n": 79,
+      "pass": 78,
+      "rate": 98.73
     },
     "recall:ArenaEquipmentHeartOfBoulderPassInvulnerableBuff|explained": {
       "n": 1,
@@ -1364,6 +1604,11 @@
       "n": 2,
       "pass": 0,
       "rate": 0
+    },
+    "recall:DeadlyTrapDebuff|explained": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
     },
     "recall:DisablingTrapDebuff|explained": {
       "n": 134,
@@ -1381,24 +1626,24 @@
       "rate": 100
     },
     "recall:Immobilize|explained": {
-      "n": 136,
-      "pass": 132,
-      "rate": 97.06
+      "n": 144,
+      "pass": 140,
+      "rate": 97.22
     },
     "recall:Knockback|explained": {
-      "n": 70,
-      "pass": 69,
-      "rate": 98.57
+      "n": 80,
+      "pass": 79,
+      "rate": 98.75
     },
     "recall:SeekersMarkBuff|explained": {
-      "n": 141,
-      "pass": 138,
-      "rate": 97.87
+      "n": 152,
+      "pass": 149,
+      "rate": 98.03
     },
     "recall:Slow|explained": {
-      "n": 348,
-      "pass": 346,
-      "rate": 99.43
+      "n": 365,
+      "pass": 360,
+      "rate": 98.63
     },
     "recall:Stun|explained": {
       "n": 66,
@@ -1408,19 +1653,19 @@
   },
   "distributions": {
     "SteadyShot knockback TargetPosition error (m)": {
-      "n": 69,
-      "median": 0.03,
+      "n": 79,
+      "median": 0.037,
       "p90": 0.123,
-      "max": 0.224
+      "max": 0.566
     },
     "SteadyShot knockback TargetPosition error without input influence (m)": {
-      "n": 69,
+      "n": 79,
       "median": 0.215,
-      "p90": 0.331,
-      "max": 0.366
+      "p90": 0.336,
+      "max": 0.418
     },
     "SteadyShot knockback |TargetPosition - P0post| (m)": {
-      "n": 69,
+      "n": 79,
       "median": 0.556,
       "p90": 0.764,
       "max": 1.096
@@ -1512,7 +1757,9 @@
     ],
     "RainOfArrows|buff:Slow": [
       "240325-064701 t3845 predicted Slow on 32:1(FrostMage) (Slow); recorded owned spawns this tick: EffectEventSpell-\u003e32:1",
-      "240725-044814 t3451 predicted Slow on 26:1(Vanguard) (Slow); recorded owned spawns this tick: SeekersMarkBuff-\u003e26:1,Slow-\u003e26:1,EffectEventSpell-\u003e26:1,EffectEventSpell-\u003e767:1,EffectEventSpell-\u003e26:1"
+      "240725-044814 t3451 predicted Slow on 26:1(Vanguard) (Slow); recorded owned spawns this tick: SeekersMarkBuff-\u003e26:1,Slow-\u003e26:1,EffectEventSpell-\u003e26:1,EffectEventSpell-\u003e767:1,EffectEventSpell-\u003e26:1",
+      "261130-052127 t2217 predicted Slow on 24:1(Spearmaster) (Slow); recorded owned spawns this tick: ",
+      "261130-052127 t3251 predicted Slow on 24:1(Spearmaster) (Slow); recorded owned spawns this tick: "
     ],
     "RainOfArrows|buff:SeekersMarkBuff": [
       "240325-064701 t3845 predicted SeekersMarkBuff on 32:1(FrostMage) (mark); recorded owned spawns this tick: EffectEventSpell-\u003e32:1",
@@ -1551,7 +1798,9 @@
       "240325-064701 t10010 581:2 dDamage 11.5 predicted 10 [RainOfArrows-\u003e43:2(Paladin):5(tick0), RainOfArrows-\u003e599:2(FrostMage):5(tick0)]",
       "240325-064701 t10026 581:2 dDamage 11.7 predicted 5 [RainOfArrows-\u003e599:2(FrostMage):5(tick1)]",
       "240325-064701 t10062 581:2 dDamage 5.8 predicted 5 [RainOfArrows-\u003e599:2(FrostMage):5(tick3)]",
-      "250728-061428 t14124 737:5 dDamage 0 predicted 5 [RainOfArrows-\u003e137:7(RiteOfBonesObject):5(tick3)]"
+      "250728-061428 t14124 737:5 dDamage 0 predicted 5 [RainOfArrows-\u003e137:7(RiteOfBonesObject):5(tick3)]",
+      "261130-052127 t2217 18:1 dDamage 0 predicted 5 [RainOfArrows-\u003e24:1(Spearmaster):5(tick2)]",
+      "261130-052127 t3251 18:1 dDamage 0 predicted 5 [RainOfArrows-\u003e24:1(Spearmaster):5(tick3)]"
     ],
     "HuntingArrow|damage": [
       "240325-064701 t6116 719:1 dDamage 18.4 predicted 16 [HuntingArrow-\u003e731:1(FrostMage):16]",
@@ -1578,7 +1827,8 @@
     ],
     "BlackArrowProjectile|damage": [
       "240325-064701 t9416 581:2 dDamage 9.2 predicted 8 [BlackArrowProjectile-\u003e43:2(Paladin):8]",
-      "240325-064701 t9695 581:2 dDamage 9.2 predicted 8 [BlackArrowProjectile-\u003e43:2(Paladin):8]"
+      "240325-064701 t9695 581:2 dDamage 9.2 predicted 8 [BlackArrowProjectile-\u003e43:2(Paladin):8]",
+      "261130-052127 t3839 18:1 dDamage 12 predicted 8 [BlackArrowProjectile-\u003e24:1(Spearmaster):8]"
     ],
     "(mixed)|damage": [
       "240325-064701 t10044 581:2 dDamage 27.6 predicted 24 [RainOfArrows-\u003e599:2(FrostMage):5(tick2), HuntingArrow-\u003e43:2(Paladin):16, HuntingArrow-\u003e43:2(Paladin):3(DeathMark)]"
@@ -1596,7 +1846,9 @@
       "250728-061428 t4399 recorded hit 52:1 predicted Hit@147155 22:1",
       "250728-061428 t4409 recorded hit 46:1 predicted Hit@147426 52:1",
       "250728-061428 t6555 recorded hit 63:3 predicted Hit@219306 101:3",
-      "250728-061428 t6564 recorded hit 126:3 predicted Hit@219644 63:3"
+      "250728-061428 t6564 recorded hit 126:3 predicted Hit@219644 63:3",
+      "261130-052127 t6755 recorded hit 377:1 predicted Hit@228531 525:1",
+      "261130-052127 t6778 recorded hit 377:1 predicted Hit@229346 525:1"
     ],
     "DragonSlayer|buff:DragonSlayerStun": [
       "240325-064701 t12260 predicted DragonSlayerStun on 714:3(?) (stun); recorded owned spawns this tick: ",
@@ -1643,7 +1895,8 @@
       "240402-053145 t11872 recorded rangeEnd predicted Hit@399992 693:2",
       "240725-044814 t4965 recorded rangeEnd predicted Wall@168050",
       "240725-044814 t8155 recorded rangeEnd predicted Hit@274517 728:2",
-      "240725-044814 t9040 recorded rangeEnd predicted Hit@304697 731:2"
+      "240725-044814 t9040 recorded rangeEnd predicted Hit@304697 731:2",
+      "261130-052127 t2920 recorded rangeEnd predicted Hit@99071 204:1"
     ],
     "recall:SeekersMarkBuff|explained": [
       "240402-053145 t12422 SeekersMarkBuff on 693:2(Psychopomp) ability ProwlAbility Duration 3",
@@ -1656,10 +1909,15 @@
     ],
     "recall:Slow|explained": [
       "240402-053145 t15322 Slow on 548:4(Psychopomp) ability RainOfArrowsAbility Duration 1",
-      "240725-044814 t12805 Slow on 465:4(Vanguard) ability 0 Duration 3"
+      "240725-044814 t12805 Slow on 465:4(Vanguard) ability 0 Duration 3",
+      "261130-052127 t2218 Slow on 24:1(Spearmaster) ability RainOfArrowsAbility Duration 1",
+      "261130-052127 t3252 Slow on 24:1(Spearmaster) ability RainOfArrowsAbility Duration 1",
+      "261130-052127 t5551 Slow on 377:1(Spearmaster) ability 0 Duration 3"
     ],
     "RainOfArrows|energy": [
-      "240402-053145 t15340 546:4 dEnergy 1 predicted 3 [RainOfArrows:3]"
+      "240402-053145 t15340 546:4 dEnergy 1 predicted 3 [RainOfArrows:3]",
+      "261130-052127 t2217 18:1 dEnergy 0 predicted 1 [RainOfArrows:1]",
+      "261130-052127 t3251 18:1 dEnergy 0 predicted 1 [RainOfArrows:1]"
     ],
     "recall:ArenaJumpPadSkyDive|explained": [
       "240402-053145 t15406 ArenaJumpPadSkyDive on 546:4(Seeker) ability 0 Duration 0",
@@ -1700,7 +1958,8 @@
       "240725-044814 t6538 recorded hit 749:2 predicted none",
       "240725-044814 t8541 recorded hit 731:2 predicted Hit@287945 731:2",
       "250728-061428 t3715 recorded hit 22:1 predicted Hit@125853 22:1",
-      "250728-061428 t15795 recorded hit 410:7 predicted Hit@524310 410:7"
+      "250728-061428 t15795 recorded hit 410:7 predicted Hit@524310 410:7",
+      "261130-052127 t1978 recorded hit 24:1 predicted Hit@67197 24:1"
     ],
     "HuntingArrow|energy": [
       "240725-044814 t7873 609:2 dEnergy 0 predicted 8 [HuntingArrow:8]",
@@ -1719,10 +1978,14 @@
       "240725-044814 t15458 silent removal; component Hit@520647 465:4"
     ],
     "GuidedArrow|damage": [
-      "250728-061428 t4399 28:1 dDamage 12.5 predicted 6 [GuidedArrow-\u003e52:1(Gunner):6]"
+      "250728-061428 t4399 28:1 dDamage 12.5 predicted 6 [GuidedArrow-\u003e52:1(Gunner):6]",
+      "261130-052127 t4143 18:1 dDamage 10 predicted 6 [GuidedArrow-\u003e24:1(Spearmaster):6]"
     ],
     "SteadyShot|heal(support)": [
       "250728-061428 t9651 421:4 dSupport 16 predicted 12 [SteadyShot-\u003e421:4(Seeker):12(mark)] rises: 290:4(Astronomer{ArenaInventoryManagerBuff,AstralBeamBuff,AstralSelfBuff,Knockback})-4/room12.3 436:4(Glutton{ArenaInventoryManagerBuff})-6/room40 421:4(Seeker{ArenaInventoryManagerBuff,RecastBuff})+12/room23 dmg+36"
+    ],
+    "SteadyShot|knockback:targetWithin0.35": [
+      "261130-052127 t5959 err 0.57 |TP-P0| 0.95"
     ]
   },
   "scripts": [

@@ -131,6 +131,9 @@ namespace DataHost.Kits.Jumong
             /// <summary>ApplyBuff of the mark carries Mark.Duration (3 s).</summary>
             public static bool MarkDurationFromData = true;
             /// <summary>EnergyGain only for hits on characters (champions / dummies), not Living objects.</summary>
+            /// <summary>Rejuvenating Shot heals Jumong: 0 = only BonusHealing on a mark consume (old data-only reading), 1 = Healing 6 on every Steady Shot
+            /// character hit + BonusHealing 10 on a consume, 2 = Healing + BonusHealing both on a consume only (v410 261130-052127: consume heal 28 = 12 + 10 + 6).</summary>
+            public static float RejuvenatingMode = 2;
             public static bool EnergyOnCharactersOnly = true;
             /// <summary>Black Arrow consumes an existing mark (BuffTypeConsume) before re-applying it.</summary>
             public static bool BlackArrowConsumes = true;
@@ -244,7 +247,9 @@ namespace DataHost.Kits.Jumong
             }
             JumongData.Knockback(ctx, o, target, o.Type.TypeId("KnockbackType"), o.State.Vec("Direction"), range, dur, power ? "PowerShot" : null);
             if (!ch) return;
-            d.Consume(ctx, o, target, ctx.HasRite(o.Owner, d.RejuvenatingShotRite) ? d.RejuvenatingBonusHealing : 0);
+            bool rejuv = ctx.HasRite(o.Owner, d.RejuvenatingShotRite); int rm = (int)JumongKit.Measured.RejuvenatingMode;
+            if (rejuv && rm == 1) JumongData.Heal(ctx, o, o.Owner, d.RejuvenatingHealing, "RejuvenatingShot");
+            d.Consume(ctx, o, target, rejuv ? d.RejuvenatingBonusHealing + (rm == 2 ? d.RejuvenatingHealing : 0) : 0);
             if (ctx.HasRite(o.Owner, d.PerfectShotRite)) JumongData.Buff(ctx, o, target.Id, d.PerfectShotBuff, d.PerfectShotStun, 0, "PerfectShot");
         }
     }

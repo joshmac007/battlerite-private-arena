@@ -1,12 +1,270 @@
 {
   "scope": "Croak kit scripts (dataserver/Kits/Croak; retail folder Characters\\Ranid, champion type Ranid 1208445212) replay-seeded against the five v409 recordings with a Ranid (decoded with dataserver/data/v409; v409 gameplay = v410). Effects predicted by the scripts are compared with the recorded server on the same tick. Melee hit lists use the recorded TargetsHit; Toxin Muck landings use the Strikes Throw component on the recorded spawn seed; Frog Leap landings and dash contacts are found by the scripts from mirrored poses.",
   "summary": {
-    "kitTableChecks": 5153,
-    "kitTablePass": 4994,
-    "kitTableRate": 96.91,
-    "allAttributedChecks": 5333,
-    "allAttributedPass": 5165,
-    "allAttributedRate": 96.85
+    "byVersion": {
+      "v409": {
+        "recordings": [
+          "240402-051833.clientreplay",
+          "240724-044201.clientreplay",
+          "240725-043318.clientreplay",
+          "250728-062729.clientreplay",
+          "251029-045443.clientreplay"
+        ],
+        "kitTableChecks": 5153,
+        "kitTablePass": 4994,
+        "kitTableRate": 96.91,
+        "allAttributedChecks": 5333,
+        "allAttributedPass": 5165,
+        "allAttributedRate": 96.85,
+        "checks": {
+          "(heal capped by MaxHealth)|(mixed)": "1/1",
+          "(heal capped by MaxHealth)|BladeStrike": "8/8",
+          "(heal capped by MaxHealth)|BladeStrikeCharged": "3/3",
+          "(heal capped by MaxHealth)|BladeStrikeSecond": "6/6",
+          "(heal capped by MaxHealth)|FrogLeap": "20/20",
+          "(heal capped by MaxHealth)|FrogLeapRecast": "19/19",
+          "(heal capped by MaxHealth)|Toxin": "100/100",
+          "(heal capped by MaxHealth)|ToxinMuck": "31/31",
+          "(heal target not updated this tick)|BladeStrike": "4/4",
+          "(heal target not updated this tick)|BladeStrikeCharged": "1/1",
+          "(heal target not updated this tick)|FrogLeap": "3/3",
+          "(heal target not updated this tick)|Toxin": "3/3",
+          "(mixed)|damage": "10/10",
+          "(mixed)|damage(dummy health)": "1/1",
+          "(mixed)|energy": "1/1",
+          "(mixed)|heal": "2/2",
+          "(negated by a counter buff: no OnHit)|BladeStrike": "5/5",
+          "(negated by a counter buff: no OnHit)|BladeStrikeCharged": "6/6",
+          "(negated by a counter buff: no OnHit)|BladeStrikeSecond": "3/3",
+          "(negated by a counter buff: no OnHit)|FrogSliceNew": "6/6",
+          "(negated by a counter buff: no OnHit)|ToxinMuck": "2/2",
+          "(none predicted)|damage": "0/41",
+          "(none predicted)|energy": "0/22",
+          "(none predicted, no damage: hit objects not on the wire)|energy": "0/234",
+          "(not visible to the recorder)|BladeStrike buff": "7/7",
+          "(not visible to the recorder)|BladeStrikeCharged buff": "54/54",
+          "(not visible to the recorder)|BladeStrikeSecond buff": "5/5",
+          "(not visible to the recorder)|NewCamouflage buff": "9/9",
+          "(not visible to the recorder)|ToxinMuck buff": "14/14",
+          "(not visible to the recorder)|VenomWind buff": "3/3",
+          "(target killed by the hit)|ToxinMuck buff": "1/1",
+          "BladeStrikeCharged|buff:BladeStrikeHasteBuff": "132/134",
+          "BladeStrikeCharged|buff:Stun": "55/60",
+          "BladeStrikeCharged|buff:Toxin": "20/20",
+          "BladeStrikeCharged|buff:VenomStrikeUpgradeDebuff": "7/8",
+          "BladeStrikeCharged|consume:TwinStrikesBuff": "1/1",
+          "BladeStrikeCharged|damage": "160/166",
+          "BladeStrikeCharged|damage(dummy health)": "29/30",
+          "BladeStrikeCharged|duration:BladeStrikeHasteBuff": "132/132",
+          "BladeStrikeCharged|duration:Stun": "55/55",
+          "BladeStrikeCharged|duration:Toxin": "20/20",
+          "BladeStrikeCharged|duration:VenomStrikeUpgradeDebuff": "7/7",
+          "BladeStrikeCharged|energy": "165/171",
+          "BladeStrikeCharged|heal": "18/19",
+          "BladeStrikeSecond|buff:Toxin": "11/11",
+          "BladeStrikeSecond|consume:TwinStrikesBuff": "4/4",
+          "BladeStrikeSecond|damage": "99/100",
+          "BladeStrikeSecond|damage(dummy health)": "55/55",
+          "BladeStrikeSecond|duration:Toxin": "11/11",
+          "BladeStrikeSecond|energy": "141/142",
+          "BladeStrikeSecond|heal": "9/10",
+          "BladeStrike|buff:Toxin": "23/24",
+          "BladeStrike|consume:TwinStrikesBuff": "3/3",
+          "BladeStrike|damage": "216/223",
+          "BladeStrike|damage(dummy health)": "93/93",
+          "BladeStrike|duration:Toxin": "23/23",
+          "BladeStrike|energy": "278/285",
+          "BladeStrike|heal": "16/18",
+          "FrogLeapRecast|buff:TwinStrikesBuff": "25/25",
+          "FrogLeapRecast|damage": "24/30",
+          "FrogLeapRecast|damage(dummy health)": "5/5",
+          "FrogLeapRecast|duration:TwinStrikesBuff": "25/25",
+          "FrogLeapRecast|energy": "24/29",
+          "FrogLeapRecast|heal": "11/15",
+          "FrogLeapRecast|landing:targets": "148/162",
+          "FrogLeap|buff:TwinStrikesBuff": "27/27",
+          "FrogLeap|damage": "36/36",
+          "FrogLeap|damage(dummy health)": "7/7",
+          "FrogLeap|duration:TwinStrikesBuff": "27/27",
+          "FrogLeap|energy": "39/39",
+          "FrogLeap|heal": "15/18",
+          "FrogLeap|landing:targets": "201/211",
+          "FrogSliceNew|contact:noExtra": "156/167",
+          "FrogSliceNew|contact:recordedHitFound(+-1 tick)": "102/106",
+          "FrogSliceNew|damage": "96/96",
+          "FrogSliceNew|energy": "72/72",
+          "NewCamouflage|buff:GradualHaste": "140/140",
+          "NewCamouflage|duration:GradualHaste": "140/140",
+          "NoxiousLunge|contact:noExtra": "39/41",
+          "NoxiousLunge|contact:recordedHitFound(+-1 tick)": "29/29",
+          "NoxiousLunge|damage": "17/17",
+          "NoxiousLunge|damage(dummy health)": "12/12",
+          "NoxiousLunge|energy": "28/28",
+          "ToxinMuck|buff:Toxin": "100/102",
+          "ToxinMuck|damage": "101/103",
+          "ToxinMuck|damage(dummy health)": "13/13",
+          "ToxinMuck|duration:Toxin": "100/100",
+          "ToxinMuck|energy": "86/88",
+          "ToxinMuck|heal": "72/80",
+          "ToxinMuck|landing:tick": "222/222",
+          "Toxin|damage": "384/386",
+          "Toxin|damage(dummy health)": "15/18",
+          "Toxin|heal": "176/187",
+          "VenomWindDebuff|damage": "56/69",
+          "VenomWindDebuff|damage(dummy health)": "10/12",
+          "VenomWind|buff:VenomWindDebuff": "17/20",
+          "VenomWind|buff:VenomWindMomentumBuff": "1/1",
+          "VenomWind|duration:VenomWindDebuff": "17/17",
+          "VenomWind|duration:VenomWindMomentumBuff": "1/1",
+          "recall:BladeStrikeHasteBuff|explained": "132/142",
+          "recall:GradualHaste|explained": "140/140",
+          "recall:Slow|explained": "0/1",
+          "recall:Stun|explained": "55/55",
+          "recall:Toxin|explained": "154/158",
+          "recall:TwinStrikesBuff|explained": "52/52",
+          "recall:VenomStrikeUpgradeDebuff|explained": "7/7",
+          "recall:VenomWindDebuff|explained": "17/21",
+          "recall:VenomWindMomentumBuff|explained": "1/1",
+          "recall:consume TwinStrikesBuff|explained": "8/8"
+        }
+      },
+      "v410": {
+        "recordings": [
+          "friend-replays\\261130-052723.clientreplay"
+        ],
+        "kitTableChecks": 1076,
+        "kitTablePass": 1026,
+        "kitTableRate": 95.35,
+        "allAttributedChecks": 1151,
+        "allAttributedPass": 1090,
+        "allAttributedRate": 94.7,
+        "checks": {
+          "(heal capped by MaxHealth)|BladeFlurry_Deceit": "1/1",
+          "(heal capped by MaxHealth)|BladeStrike": "5/5",
+          "(heal capped by MaxHealth)|BladeStrikeCharged": "2/2",
+          "(heal capped by MaxHealth)|BladeStrikeSecond": "3/3",
+          "(heal capped by MaxHealth)|ToxinMuck": "2/2",
+          "(mixed)|damage": "1/1",
+          "(none predicted)|damage": "0/7",
+          "(none predicted, no damage: hit objects not on the wire)|energy": "0/16",
+          "(not visible to the recorder)|BladeFlurry_Deceit buff": "1/1",
+          "(not visible to the recorder)|BladeStrike buff": "5/5",
+          "(not visible to the recorder)|BladeStrikeCharged buff": "4/4",
+          "(not visible to the recorder)|BladeStrikeSecond buff": "2/2",
+          "(not visible to the recorder)|NoxiousLunge buff": "2/2",
+          "(not visible to the recorder)|ToxinMuck buff": "2/2",
+          "BladeFlurry_Deceit|damage(dummy health)": "0/1",
+          "BladeStrikeCharged|buff:BladeStrikeHasteBuff": "31/36",
+          "BladeStrikeCharged|buff:Stun": "5/7",
+          "BladeStrikeCharged|buff:Toxin": "10/10",
+          "BladeStrikeCharged|buff:VenomStrikeUpgradeDebuff": "5/7",
+          "BladeStrikeCharged|damage": "23/28",
+          "BladeStrikeCharged|damage(dummy health)": "11/11",
+          "BladeStrikeCharged|duration:BladeStrikeHasteBuff": "31/31",
+          "BladeStrikeCharged|duration:Stun": "5/5",
+          "BladeStrikeCharged|duration:Toxin": "10/10",
+          "BladeStrikeCharged|duration:VenomStrikeUpgradeDebuff": "5/5",
+          "BladeStrikeCharged|energy": "31/36",
+          "BladeStrikeCharged|heal": "10/10",
+          "BladeStrikeSecond|buff:Toxin": "9/9",
+          "BladeStrikeSecond|consume:TwinStrikesBuff": "4/5",
+          "BladeStrikeSecond|damage": "28/31",
+          "BladeStrikeSecond|damage(dummy health)": "18/18",
+          "BladeStrikeSecond|duration:Toxin": "9/9",
+          "BladeStrikeSecond|energy": "38/41",
+          "BladeStrikeSecond|heal": "8/8",
+          "BladeStrike|buff:Toxin": "16/17",
+          "BladeStrike|consume:TwinStrikesBuff": "3/3",
+          "BladeStrike|damage": "55/60",
+          "BladeStrike|damage(dummy health)": "34/34",
+          "BladeStrike|duration:Toxin": "16/16",
+          "BladeStrike|energy": "76/81",
+          "BladeStrike|heal": "16/17",
+          "FrogLeapRecast|buff:TwinStrikesBuff": "2/2",
+          "FrogLeapRecast|duration:TwinStrikesBuff": "2/2",
+          "FrogLeapRecast|landing:targets": "2/2",
+          "FrogLeap|buff:TwinStrikesBuff": "23/23",
+          "FrogLeap|damage": "4/4",
+          "FrogLeap|damage(dummy health)": "3/3",
+          "FrogLeap|duration:TwinStrikesBuff": "23/23",
+          "FrogLeap|energy": "7/7",
+          "FrogLeap|landing:targets": "23/24",
+          "NewCamouflage|buff:GradualHaste": "19/19",
+          "NewCamouflage|duration:GradualHaste": "19/19",
+          "NoxiousLunge|buff:Immobilize": "10/10",
+          "NoxiousLunge|contact:noExtra": "23/23",
+          "NoxiousLunge|contact:recordedHitFound(+-1 tick)": "14/14",
+          "NoxiousLunge|damage": "12/12",
+          "NoxiousLunge|damage(dummy health)": "2/2",
+          "NoxiousLunge|duration:Immobilize": "10/10",
+          "NoxiousLunge|energy": "12/12",
+          "ToxinMuck|buff:Toxin": "18/18",
+          "ToxinMuck|damage": "19/20",
+          "ToxinMuck|damage(dummy health)": "1/1",
+          "ToxinMuck|duration:Toxin": "18/18",
+          "ToxinMuck|energy": "19/20",
+          "ToxinMuck|heal": "19/19",
+          "ToxinMuck|landing:tick": "39/39",
+          "Toxin|damage": "76/76",
+          "Toxin|damage(dummy health)": "4/4",
+          "VenomWindDebuff|damage": "2/3",
+          "VenomWind|buff:VenomWindDebuff": "1/3",
+          "VenomWind|duration:VenomWindDebuff": "1/1",
+          "recall:BladeStrikeHasteBuff|explained": "31/34",
+          "recall:Deceit|explained": "0/3",
+          "recall:GradualHaste|explained": "19/22",
+          "recall:Immobilize|explained": "10/10",
+          "recall:SludgeSpitDebuff|explained": "0/1",
+          "recall:Stun|explained": "5/5",
+          "recall:Toxin|explained": "53/59",
+          "recall:TwinStrikesBuff|explained": "25/25",
+          "recall:VenomStrikeUpgradeDebuff|explained": "5/5",
+          "recall:VenomWindDebuff|explained": "1/1",
+          "recall:consume TwinStrikesBuff|explained": "7/7"
+        }
+      },
+      "replaysDirs": [
+        "D:\\Battlerite replays\\friend-replays"
+      ],
+      "extraRecordings": [
+        {
+          "recording": "250728-062755.clientreplay",
+          "folder": "D:\\Battlerite replays\\friend-replays",
+          "version": 409,
+          "sameMatchAs": "250728-062729.clientreplay",
+          "decision": "dropped (duplicate perspective of a counted match)"
+        },
+        {
+          "recording": "251029-045445.clientreplay",
+          "folder": "D:\\Battlerite replays\\friend-replays",
+          "version": 409,
+          "sameMatchAs": "251029-045443.clientreplay",
+          "decision": "dropped (duplicate perspective of a counted match)"
+        },
+        {
+          "recording": "261130-052723.clientreplay",
+          "folder": "D:\\Battlerite replays\\friend-replays",
+          "version": 410,
+          "sameMatchAs": "261130-052716.clientreplay",
+          "decision": "replaces (its client played the champion: owner-only fields)"
+        }
+      ],
+      "combined": {
+        "recordings": 6,
+        "kitTableChecks": 6229,
+        "kitTablePass": 6020,
+        "kitTableRate": 96.64,
+        "allAttributedChecks": 6484,
+        "allAttributedPass": 6255,
+        "allAttributedRate": 96.47
+      }
+    },
+    "kitTableChecks": 6229,
+    "kitTablePass": 6020,
+    "kitTableRate": 96.64,
+    "allAttributedChecks": 6484,
+    "allAttributedPass": 6255,
+    "allAttributedRate": 96.47
   },
   "replays": [
     {
@@ -236,32 +494,71 @@
           "LethalToxinsUpgrade"
         ]
       }
+    },
+    {
+      "recording": "261130-052723.clientreplay",
+      "gameplayVersion": 410,
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "ranid": [
+        "24:1",
+        "653:1",
+        "243:2"
+      ],
+      "ticks": 13703,
+      "releases": 454,
+      "scriptedObjects": 532,
+      "rites": {
+        "24:1": [
+          "SpitSpitSpitUpgrade",
+          "TwinStrikesUpgrade",
+          "VenomStrikeUpgrade",
+          "NoxiousReactionUpgrade",
+          "ToxinTippedUpgrade"
+        ],
+        "653:1": [
+          "SpitSpitSpitUpgrade",
+          "TwinStrikesUpgrade",
+          "VenomStrikeUpgrade",
+          "NoxiousReactionUpgrade",
+          "ToxinTippedUpgrade"
+        ],
+        "243:2": [
+          "SpitSpitSpitUpgrade",
+          "TwinStrikesUpgrade",
+          "VenomStrikeUpgrade",
+          "NoxiousReactionUpgrade",
+          "ToxinTippedUpgrade"
+        ]
+      }
     }
   ],
   "counts": {
-    "FrogLeap landing: recorded targets 0, cone candidates 0": 158,
-    "FrogLeap landing: recorded targets 1, cone candidates 0": 9,
-    "FrogLeap landing: recorded targets 1, cone candidates 1": 44,
-    "FrogLeapRecast landing: recorded targets 0, cone candidates 0": 121,
+    "FrogLeap landing: recorded targets 0, cone candidates 0": 174,
+    "FrogLeap landing: recorded targets 1, cone candidates 0": 10,
+    "FrogLeap landing: recorded targets 1, cone candidates 1": 51,
+    "FrogLeapRecast landing: recorded targets 0, cone candidates 0": 123,
     "FrogLeapRecast landing: recorded targets 0, cone candidates 1": 6,
     "FrogLeapRecast landing: recorded targets 1, cone candidates 0": 6,
     "FrogLeapRecast landing: recorded targets 1, cone candidates 1": 29,
     "release 0": 2,
-    "release BladeStrikeAbility": 300,
-    "release BladeStrikeChargedAbility": 322,
-    "release BladeStrikeHasteAbility": 326,
-    "release BladeStrikeHasteSecondAbility": 160,
-    "release BladeStrikeSecondAbility": 138,
-    "release FrogLeapAbility": 211,
-    "release FrogLeapRecastAbility": 162,
+    "release BladeFlurry_Deceit_Ability": 3,
+    "release BladeStrikeAbility": 409,
+    "release BladeStrikeChargedAbility": 383,
+    "release BladeStrikeHasteAbility": 381,
+    "release BladeStrikeHasteSecondAbility": 188,
+    "release BladeStrikeSecondAbility": 206,
+    "release DeceitAbility": 3,
+    "release FrogLeapAbility": 235,
+    "release FrogLeapRecastAbility": 164,
     "release FrogSliceNewAbility": 152,
-    "release GaloppAbility": 14,
+    "release GaloppAbility": 15,
     "release MountAbility": 2,
-    "release NewCamouflageAbility": 149,
-    "release NoxiousLungeAbility": 34,
-    "release ToxinBladesAbility": 30,
-    "release ToxinMuckAbility": 222,
-    "release VenomWindAbility": 23
+    "release NewCamouflageAbility": 167,
+    "release NoxiousLungeAbility": 56,
+    "release SludgeSpitAbility": 6,
+    "release ToxinBladesAbility": 41,
+    "release ToxinMuckAbility": 261,
+    "release VenomWindAbility": 27
   },
   "measuredSwitches": {
     "ChargedStunOnlyFromStealth": true,
@@ -292,17 +589,17 @@
       "decision": "script",
       "mechanism": "melee hit list (Strikes); Damage 6 + EnergyGain 3 per enemy character; Toxin Blades: +BonusDamage 2 (+FrenzyBonusDamage 1 with Toxin Tipped), Toxin on hit, Croak heals BonusHealing 2; Twin Strikes: +2 for MaxHits 3 swings (consumed)",
       "status": "script, gated",
-      "checks": 669,
-      "pass": 652,
-      "rate": 97.46,
+      "checks": 897,
+      "pass": 868,
+      "rate": 96.77,
       "byCheck": {
-        "BladeStrike|buff:Toxin": "23/24",
-        "BladeStrike|consume:TwinStrikesBuff": "3/3",
-        "BladeStrike|damage": "216/223",
-        "BladeStrike|damage(dummy health)": "93/93",
-        "BladeStrike|duration:Toxin": "23/23",
-        "BladeStrike|energy": "278/285",
-        "BladeStrike|heal": "16/18"
+        "BladeStrike|buff:Toxin": "39/41",
+        "BladeStrike|consume:TwinStrikesBuff": "6/6",
+        "BladeStrike|damage": "271/283",
+        "BladeStrike|damage(dummy health)": "127/127",
+        "BladeStrike|duration:Toxin": "39/39",
+        "BladeStrike|energy": "354/366",
+        "BladeStrike|heal": "32/35"
       }
     },
     {
@@ -311,17 +608,17 @@
       "decision": "script",
       "mechanism": "same script (Damage 6)",
       "status": "script, gated",
-      "checks": 333,
-      "pass": 330,
-      "rate": 99.1,
+      "checks": 454,
+      "pass": 444,
+      "rate": 97.8,
       "byCheck": {
-        "BladeStrikeSecond|buff:Toxin": "11/11",
-        "BladeStrikeSecond|consume:TwinStrikesBuff": "4/4",
-        "BladeStrikeSecond|damage": "99/100",
-        "BladeStrikeSecond|damage(dummy health)": "55/55",
-        "BladeStrikeSecond|duration:Toxin": "11/11",
-        "BladeStrikeSecond|energy": "141/142",
-        "BladeStrikeSecond|heal": "9/10"
+        "BladeStrikeSecond|buff:Toxin": "20/20",
+        "BladeStrikeSecond|consume:TwinStrikesBuff": "8/9",
+        "BladeStrikeSecond|damage": "127/131",
+        "BladeStrikeSecond|damage(dummy health)": "73/73",
+        "BladeStrikeSecond|duration:Toxin": "20/20",
+        "BladeStrikeSecond|energy": "179/183",
+        "BladeStrikeSecond|heal": "17/18"
       }
     },
     {
@@ -330,23 +627,23 @@
       "decision": "script",
       "mechanism": "Rage-charged strike: first enemy hit grants AttackHasteBuff 0.7 s; Damage 12 + EnergyGain 6 (+Toxin Blades); from stealth: Stun 1 s and the Venom Strike debuff",
       "status": "script, gated",
-      "checks": 823,
-      "pass": 801,
-      "rate": 97.33,
+      "checks": 1019,
+      "pass": 978,
+      "rate": 95.98,
       "byCheck": {
-        "BladeStrikeCharged|buff:BladeStrikeHasteBuff": "132/134",
-        "BladeStrikeCharged|buff:Stun": "55/60",
-        "BladeStrikeCharged|buff:Toxin": "20/20",
-        "BladeStrikeCharged|buff:VenomStrikeUpgradeDebuff": "7/8",
+        "BladeStrikeCharged|buff:BladeStrikeHasteBuff": "163/170",
+        "BladeStrikeCharged|buff:Stun": "60/67",
+        "BladeStrikeCharged|buff:Toxin": "30/30",
+        "BladeStrikeCharged|buff:VenomStrikeUpgradeDebuff": "12/15",
         "BladeStrikeCharged|consume:TwinStrikesBuff": "1/1",
-        "BladeStrikeCharged|damage": "160/166",
-        "BladeStrikeCharged|damage(dummy health)": "29/30",
-        "BladeStrikeCharged|duration:BladeStrikeHasteBuff": "132/132",
-        "BladeStrikeCharged|duration:Stun": "55/55",
-        "BladeStrikeCharged|duration:Toxin": "20/20",
-        "BladeStrikeCharged|duration:VenomStrikeUpgradeDebuff": "7/7",
-        "BladeStrikeCharged|energy": "165/171",
-        "BladeStrikeCharged|heal": "18/19"
+        "BladeStrikeCharged|damage": "183/194",
+        "BladeStrikeCharged|damage(dummy health)": "40/41",
+        "BladeStrikeCharged|duration:BladeStrikeHasteBuff": "163/163",
+        "BladeStrikeCharged|duration:Stun": "60/60",
+        "BladeStrikeCharged|duration:Toxin": "30/30",
+        "BladeStrikeCharged|duration:VenomStrikeUpgradeDebuff": "12/12",
+        "BladeStrikeCharged|energy": "196/207",
+        "BladeStrikeCharged|heal": "28/29"
       }
     },
     {
@@ -355,17 +652,17 @@
       "decision": "script",
       "mechanism": "Throw landing (Strikes Throw, kit rule: affects enemies + allies); per enemy: Damage 6, Croak heals Healing 6, Toxin (characters), EnergyGain 5 (characters); allies not healed",
       "status": "script, gated",
-      "checks": 708,
-      "pass": 694,
-      "rate": 98.02,
+      "checks": 843,
+      "pass": 827,
+      "rate": 98.1,
       "byCheck": {
-        "ToxinMuck|buff:Toxin": "100/102",
-        "ToxinMuck|damage": "101/103",
-        "ToxinMuck|damage(dummy health)": "13/13",
-        "ToxinMuck|duration:Toxin": "100/100",
-        "ToxinMuck|energy": "86/88",
-        "ToxinMuck|heal": "72/80",
-        "ToxinMuck|landing:tick": "222/222"
+        "ToxinMuck|buff:Toxin": "118/120",
+        "ToxinMuck|damage": "120/123",
+        "ToxinMuck|damage(dummy health)": "14/14",
+        "ToxinMuck|duration:Toxin": "118/118",
+        "ToxinMuck|energy": "105/108",
+        "ToxinMuck|heal": "91/99",
+        "ToxinMuck|landing:tick": "261/261"
       }
     },
     {
@@ -374,12 +671,12 @@
       "decision": "script",
       "mechanism": "Ticks 4 over 5 s (Effects timing): (Damage 8 + Lethal Toxins 4) / 4 per tick; Mending Toxin heals Croak (Healing 8 + HealingBonus 8) / 4 per tick",
       "status": "script, gated",
-      "checks": 591,
-      "pass": 575,
-      "rate": 97.29,
+      "checks": 671,
+      "pass": 655,
+      "rate": 97.62,
       "byCheck": {
-        "Toxin|damage": "384/386",
-        "Toxin|damage(dummy health)": "15/18",
+        "Toxin|damage": "460/462",
+        "Toxin|damage(dummy health)": "19/22",
         "Toxin|heal": "176/187"
       }
     },
@@ -389,17 +686,17 @@
       "decision": "script",
       "mechanism": "TravelBuff leap (Movement); lands on the first tick with age \u003e= Duration 0.55 (post-move): one enemy in the Radius 1.6 / Angle 90 cone (smallest angle) takes Damage 16 + EnergyGain 5; Jungle Toad heals 12 on a hit; Twin Strikes buff on landing",
       "status": "script, gated",
-      "checks": 365,
-      "pass": 352,
-      "rate": 96.44,
+      "checks": 449,
+      "pass": 435,
+      "rate": 96.88,
       "byCheck": {
-        "FrogLeap|buff:TwinStrikesBuff": "27/27",
-        "FrogLeap|damage": "36/36",
-        "FrogLeap|damage(dummy health)": "7/7",
-        "FrogLeap|duration:TwinStrikesBuff": "27/27",
-        "FrogLeap|energy": "39/39",
+        "FrogLeap|buff:TwinStrikesBuff": "50/50",
+        "FrogLeap|damage": "40/40",
+        "FrogLeap|damage(dummy health)": "10/10",
+        "FrogLeap|duration:TwinStrikesBuff": "50/50",
+        "FrogLeap|energy": "46/46",
         "FrogLeap|heal": "15/18",
-        "FrogLeap|landing:targets": "201/211"
+        "FrogLeap|landing:targets": "224/235"
       }
     },
     {
@@ -408,17 +705,17 @@
       "decision": "script",
       "mechanism": "same script (recast)",
       "status": "script, partial",
-      "checks": 291,
-      "pass": 262,
-      "rate": 90.03,
+      "checks": 297,
+      "pass": 268,
+      "rate": 90.24,
       "byCheck": {
-        "FrogLeapRecast|buff:TwinStrikesBuff": "25/25",
+        "FrogLeapRecast|buff:TwinStrikesBuff": "27/27",
         "FrogLeapRecast|damage": "24/30",
         "FrogLeapRecast|damage(dummy health)": "5/5",
-        "FrogLeapRecast|duration:TwinStrikesBuff": "25/25",
+        "FrogLeapRecast|duration:TwinStrikesBuff": "27/27",
         "FrogLeapRecast|energy": "24/29",
         "FrogLeapRecast|heal": "11/15",
-        "FrogLeapRecast|landing:targets": "148/162"
+        "FrogLeapRecast|landing:targets": "150/164"
       }
     },
     {
@@ -427,15 +724,17 @@
       "decision": "script",
       "mechanism": "piercing Dash (Movement); host dash contacts (OnHit): Damage 14 once per enemy, EnergyGain 4 per character; contact rule = DashSweep (previous step, Radius 1 + 0.3)",
       "status": "script, gated",
-      "checks": 127,
-      "pass": 125,
-      "rate": 98.43,
+      "checks": 210,
+      "pass": 208,
+      "rate": 99.05,
       "byCheck": {
-        "NoxiousLunge|contact:noExtra": "39/41",
-        "NoxiousLunge|contact:recordedHitFound(+-1 tick)": "29/29",
-        "NoxiousLunge|damage": "17/17",
-        "NoxiousLunge|damage(dummy health)": "12/12",
-        "NoxiousLunge|energy": "28/28"
+        "NoxiousLunge|buff:Immobilize": "10/10",
+        "NoxiousLunge|contact:noExtra": "62/64",
+        "NoxiousLunge|contact:recordedHitFound(+-1 tick)": "43/43",
+        "NoxiousLunge|damage": "29/29",
+        "NoxiousLunge|damage(dummy health)": "14/14",
+        "NoxiousLunge|duration:Immobilize": "10/10",
+        "NoxiousLunge|energy": "40/40"
       }
     },
     {
@@ -473,13 +772,13 @@
       "decision": "script",
       "mechanism": "EX piercing Dash; contacts (DashSweep previous step, Radius 1 + 0.6) get VenomWindDebuff 2 s; Momentum haste buff when the dash ends",
       "status": "script, partial",
-      "checks": 39,
-      "pass": 36,
-      "rate": 92.31,
+      "checks": 43,
+      "pass": 38,
+      "rate": 88.37,
       "byCheck": {
-        "VenomWind|buff:VenomWindDebuff": "17/20",
+        "VenomWind|buff:VenomWindDebuff": "18/23",
         "VenomWind|buff:VenomWindMomentumBuff": "1/1",
-        "VenomWind|duration:VenomWindDebuff": "17/17",
+        "VenomWind|duration:VenomWindDebuff": "18/18",
         "VenomWind|duration:VenomWindMomentumBuff": "1/1"
       }
     },
@@ -489,11 +788,11 @@
       "decision": "script",
       "mechanism": "Damage 6 on the frame after spawn, at age 0.87 s and 1.81 s (measured, not Ticks nominal 1/2 s); on Duration expiry AreaDamage 38 to every enemy within Radius 2 of the holder",
       "status": "script, partial",
-      "checks": 81,
-      "pass": 66,
-      "rate": 81.48,
+      "checks": 84,
+      "pass": 68,
+      "rate": 80.95,
       "byCheck": {
-        "VenomWindDebuff|damage": "56/69",
+        "VenomWindDebuff|damage": "58/72",
         "VenomWindDebuff|damage(dummy health)": "10/12"
       }
     },
@@ -503,12 +802,12 @@
       "decision": "script",
       "mechanism": "stealth buff; GradualHaste on Croak at spawn (1 s / 0.4; Time To Strike: 2 s / 0.45); Slippery Skin buff (no evidence)",
       "status": "script, gated",
-      "checks": 280,
-      "pass": 280,
+      "checks": 318,
+      "pass": 318,
       "rate": 100,
       "byCheck": {
-        "NewCamouflage|buff:GradualHaste": "140/140",
-        "NewCamouflage|duration:GradualHaste": "140/140"
+        "NewCamouflage|buff:GradualHaste": "159/159",
+        "NewCamouflage|duration:GradualHaste": "159/159"
       }
     },
     {
@@ -530,12 +829,12 @@
       "decision": "script",
       "mechanism": "+BonusDamage 2 on Blade Strike hits, consumed after MaxHits 3 swings",
       "status": "script, gated",
-      "checks": 60,
-      "pass": 60,
+      "checks": 92,
+      "pass": 92,
       "rate": 100,
       "byCheck": {
-        "recall:TwinStrikesBuff|explained": "52/52",
-        "recall:consume TwinStrikesBuff|explained": "8/8"
+        "recall:TwinStrikesBuff|explained": "77/77",
+        "recall:consume TwinStrikesBuff|explained": "15/15"
       }
     },
     {
@@ -544,11 +843,11 @@
       "decision": "exception",
       "mechanism": "AttackHaste: slot 1 -\u003e BladeStrikeHasteAbility for 0.7 s (cast pipeline swap); applied by BladeStrikeCharged",
       "status": "exception, partial",
-      "checks": 142,
-      "pass": 132,
-      "rate": 92.96,
+      "checks": 176,
+      "pass": 163,
+      "rate": 92.61,
       "byCheck": {
-        "recall:BladeStrikeHasteBuff|explained": "132/142"
+        "recall:BladeStrikeHasteBuff|explained": "163/176"
       }
     },
     {
@@ -570,11 +869,11 @@
       "decision": "generic",
       "mechanism": "Stun 34 from BladeStrikeCharged (BuffType, StunDuration)",
       "status": "generic, gated",
-      "checks": 55,
-      "pass": 55,
+      "checks": 60,
+      "pass": 60,
       "rate": 100,
       "byCheck": {
-        "recall:Stun|explained": "55/55"
+        "recall:Stun|explained": "60/60"
       }
     },
     {
@@ -583,11 +882,11 @@
       "decision": "script",
       "mechanism": "Venom Strike rite debuff from a stealth charged strike",
       "status": "script, gated",
-      "checks": 7,
-      "pass": 7,
+      "checks": 12,
+      "pass": 12,
       "rate": 100,
       "byCheck": {
-        "recall:VenomStrikeUpgradeDebuff|explained": "7/7"
+        "recall:VenomStrikeUpgradeDebuff|explained": "12/12"
       }
     },
     {
@@ -596,11 +895,11 @@
       "decision": "generic",
       "mechanism": "haste ramp (Effects fold) applied by the Camouflage script",
       "status": "generic, gated",
-      "checks": 140,
-      "pass": 140,
-      "rate": 100,
+      "checks": 162,
+      "pass": 159,
+      "rate": 98.15,
       "byCheck": {
-        "recall:GradualHaste|explained": "140/140"
+        "recall:GradualHaste|explained": "159/162"
       }
     },
     {
@@ -687,8 +986,8 @@
     {
       "rite": "NoxiousReactionUpgrade",
       "decision": "script",
-      "mechanism": "Noxious Lunge hit: NoxiousReactionDebuffType 1 s",
-      "evidence": "no v409 evidence"
+      "mechanism": "Noxious Lunge hit: NoxiousReactionDebuffType (Immobilize) 1 s",
+      "evidence": "v410 confirmed: Immobilize 10/10 + duration 10/10"
     },
     {
       "rite": "MaimingCutUpgrade",
@@ -905,19 +1204,24 @@
       "pass": 1,
       "rate": 100
     },
+    "(heal capped by MaxHealth)|BladeFlurry_Deceit": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
     "(heal capped by MaxHealth)|BladeStrike": {
-      "n": 8,
-      "pass": 8,
+      "n": 13,
+      "pass": 13,
       "rate": 100
     },
     "(heal capped by MaxHealth)|BladeStrikeCharged": {
-      "n": 3,
-      "pass": 3,
+      "n": 5,
+      "pass": 5,
       "rate": 100
     },
     "(heal capped by MaxHealth)|BladeStrikeSecond": {
-      "n": 6,
-      "pass": 6,
+      "n": 9,
+      "pass": 9,
       "rate": 100
     },
     "(heal capped by MaxHealth)|FrogLeap": {
@@ -936,8 +1240,8 @@
       "rate": 100
     },
     "(heal capped by MaxHealth)|ToxinMuck": {
-      "n": 31,
-      "pass": 31,
+      "n": 33,
+      "pass": 33,
       "rate": 100
     },
     "(heal target not updated this tick)|BladeStrike": {
@@ -961,8 +1265,8 @@
       "rate": 100
     },
     "(mixed)|damage": {
-      "n": 10,
-      "pass": 10,
+      "n": 11,
+      "pass": 11,
       "rate": 100
     },
     "(mixed)|damage(dummy health)": {
@@ -1006,7 +1310,7 @@
       "rate": 100
     },
     "(none predicted)|damage": {
-      "n": 41,
+      "n": 48,
       "pass": 0,
       "rate": 0
     },
@@ -1016,23 +1320,28 @@
       "rate": 0
     },
     "(none predicted, no damage: hit objects not on the wire)|energy": {
-      "n": 234,
+      "n": 250,
       "pass": 0,
       "rate": 0
     },
+    "(not visible to the recorder)|BladeFlurry_Deceit buff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
     "(not visible to the recorder)|BladeStrike buff": {
-      "n": 7,
-      "pass": 7,
+      "n": 12,
+      "pass": 12,
       "rate": 100
     },
     "(not visible to the recorder)|BladeStrikeCharged buff": {
-      "n": 54,
-      "pass": 54,
+      "n": 58,
+      "pass": 58,
       "rate": 100
     },
     "(not visible to the recorder)|BladeStrikeSecond buff": {
-      "n": 5,
-      "pass": 5,
+      "n": 7,
+      "pass": 7,
       "rate": 100
     },
     "(not visible to the recorder)|NewCamouflage buff": {
@@ -1040,9 +1349,14 @@
       "pass": 9,
       "rate": 100
     },
+    "(not visible to the recorder)|NoxiousLunge buff": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
     "(not visible to the recorder)|ToxinMuck buff": {
-      "n": 14,
-      "pass": 14,
+      "n": 16,
+      "pass": 16,
       "rate": 100
     },
     "(not visible to the recorder)|VenomWind buff": {
@@ -1055,25 +1369,30 @@
       "pass": 1,
       "rate": 100
     },
+    "BladeFlurry_Deceit|damage(dummy health)": {
+      "n": 1,
+      "pass": 0,
+      "rate": 0
+    },
     "BladeStrikeCharged|buff:BladeStrikeHasteBuff": {
-      "n": 134,
-      "pass": 132,
-      "rate": 98.51
+      "n": 170,
+      "pass": 163,
+      "rate": 95.88
     },
     "BladeStrikeCharged|buff:Stun": {
-      "n": 60,
-      "pass": 55,
-      "rate": 91.67
+      "n": 67,
+      "pass": 60,
+      "rate": 89.55
     },
     "BladeStrikeCharged|buff:Toxin": {
-      "n": 20,
-      "pass": 20,
+      "n": 30,
+      "pass": 30,
       "rate": 100
     },
     "BladeStrikeCharged|buff:VenomStrikeUpgradeDebuff": {
-      "n": 8,
-      "pass": 7,
-      "rate": 87.5
+      "n": 15,
+      "pass": 12,
+      "rate": 80
     },
     "BladeStrikeCharged|consume:TwinStrikesBuff": {
       "n": 1,
@@ -1081,118 +1400,118 @@
       "rate": 100
     },
     "BladeStrikeCharged|damage": {
-      "n": 166,
-      "pass": 160,
-      "rate": 96.39
+      "n": 194,
+      "pass": 183,
+      "rate": 94.33
     },
     "BladeStrikeCharged|damage(dummy health)": {
-      "n": 30,
-      "pass": 29,
-      "rate": 96.67
+      "n": 41,
+      "pass": 40,
+      "rate": 97.56
     },
     "BladeStrikeCharged|duration:BladeStrikeHasteBuff": {
-      "n": 132,
-      "pass": 132,
+      "n": 163,
+      "pass": 163,
       "rate": 100
     },
     "BladeStrikeCharged|duration:Stun": {
-      "n": 55,
-      "pass": 55,
+      "n": 60,
+      "pass": 60,
       "rate": 100
     },
     "BladeStrikeCharged|duration:Toxin": {
+      "n": 30,
+      "pass": 30,
+      "rate": 100
+    },
+    "BladeStrikeCharged|duration:VenomStrikeUpgradeDebuff": {
+      "n": 12,
+      "pass": 12,
+      "rate": 100
+    },
+    "BladeStrikeCharged|energy": {
+      "n": 207,
+      "pass": 196,
+      "rate": 94.69
+    },
+    "BladeStrikeCharged|heal": {
+      "n": 29,
+      "pass": 28,
+      "rate": 96.55
+    },
+    "BladeStrikeSecond|buff:Toxin": {
       "n": 20,
       "pass": 20,
       "rate": 100
     },
-    "BladeStrikeCharged|duration:VenomStrikeUpgradeDebuff": {
-      "n": 7,
-      "pass": 7,
-      "rate": 100
-    },
-    "BladeStrikeCharged|energy": {
-      "n": 171,
-      "pass": 165,
-      "rate": 96.49
-    },
-    "BladeStrikeCharged|heal": {
-      "n": 19,
-      "pass": 18,
-      "rate": 94.74
-    },
-    "BladeStrikeSecond|buff:Toxin": {
-      "n": 11,
-      "pass": 11,
-      "rate": 100
-    },
     "BladeStrikeSecond|consume:TwinStrikesBuff": {
-      "n": 4,
-      "pass": 4,
-      "rate": 100
+      "n": 9,
+      "pass": 8,
+      "rate": 88.89
     },
     "BladeStrikeSecond|damage": {
-      "n": 100,
-      "pass": 99,
-      "rate": 99
+      "n": 131,
+      "pass": 127,
+      "rate": 96.95
     },
     "BladeStrikeSecond|damage(dummy health)": {
-      "n": 55,
-      "pass": 55,
+      "n": 73,
+      "pass": 73,
       "rate": 100
     },
     "BladeStrikeSecond|duration:Toxin": {
-      "n": 11,
-      "pass": 11,
+      "n": 20,
+      "pass": 20,
       "rate": 100
     },
     "BladeStrikeSecond|energy": {
-      "n": 142,
-      "pass": 141,
-      "rate": 99.3
+      "n": 183,
+      "pass": 179,
+      "rate": 97.81
     },
     "BladeStrikeSecond|heal": {
-      "n": 10,
-      "pass": 9,
-      "rate": 90
+      "n": 18,
+      "pass": 17,
+      "rate": 94.44
     },
     "BladeStrike|buff:Toxin": {
-      "n": 24,
-      "pass": 23,
-      "rate": 95.83
+      "n": 41,
+      "pass": 39,
+      "rate": 95.12
     },
     "BladeStrike|consume:TwinStrikesBuff": {
-      "n": 3,
-      "pass": 3,
+      "n": 6,
+      "pass": 6,
       "rate": 100
     },
     "BladeStrike|damage": {
-      "n": 223,
-      "pass": 216,
-      "rate": 96.86
+      "n": 283,
+      "pass": 271,
+      "rate": 95.76
     },
     "BladeStrike|damage(dummy health)": {
-      "n": 93,
-      "pass": 93,
+      "n": 127,
+      "pass": 127,
       "rate": 100
     },
     "BladeStrike|duration:Toxin": {
-      "n": 23,
-      "pass": 23,
+      "n": 39,
+      "pass": 39,
       "rate": 100
     },
     "BladeStrike|energy": {
-      "n": 285,
-      "pass": 278,
-      "rate": 97.54
+      "n": 366,
+      "pass": 354,
+      "rate": 96.72
     },
     "BladeStrike|heal": {
-      "n": 18,
-      "pass": 16,
-      "rate": 88.89
+      "n": 35,
+      "pass": 32,
+      "rate": 91.43
     },
     "FrogLeapRecast|buff:TwinStrikesBuff": {
-      "n": 25,
-      "pass": 25,
+      "n": 27,
+      "pass": 27,
       "rate": 100
     },
     "FrogLeapRecast|damage": {
@@ -1206,8 +1525,8 @@
       "rate": 100
     },
     "FrogLeapRecast|duration:TwinStrikesBuff": {
-      "n": 25,
-      "pass": 25,
+      "n": 27,
+      "pass": 27,
       "rate": 100
     },
     "FrogLeapRecast|energy": {
@@ -1221,33 +1540,33 @@
       "rate": 73.33
     },
     "FrogLeapRecast|landing:targets": {
-      "n": 162,
-      "pass": 148,
-      "rate": 91.36
+      "n": 164,
+      "pass": 150,
+      "rate": 91.46
     },
     "FrogLeap|buff:TwinStrikesBuff": {
-      "n": 27,
-      "pass": 27,
+      "n": 50,
+      "pass": 50,
       "rate": 100
     },
     "FrogLeap|damage": {
-      "n": 36,
-      "pass": 36,
+      "n": 40,
+      "pass": 40,
       "rate": 100
     },
     "FrogLeap|damage(dummy health)": {
-      "n": 7,
-      "pass": 7,
+      "n": 10,
+      "pass": 10,
       "rate": 100
     },
     "FrogLeap|duration:TwinStrikesBuff": {
-      "n": 27,
-      "pass": 27,
+      "n": 50,
+      "pass": 50,
       "rate": 100
     },
     "FrogLeap|energy": {
-      "n": 39,
-      "pass": 39,
+      "n": 46,
+      "pass": 46,
       "rate": 100
     },
     "FrogLeap|heal": {
@@ -1256,9 +1575,9 @@
       "rate": 83.33
     },
     "FrogLeap|landing:targets": {
-      "n": 211,
-      "pass": 201,
-      "rate": 95.26
+      "n": 235,
+      "pass": 224,
+      "rate": 95.32
     },
     "FrogSliceNew|contact:noExtra": {
       "n": 167,
@@ -1281,84 +1600,94 @@
       "rate": 100
     },
     "NewCamouflage|buff:GradualHaste": {
-      "n": 140,
-      "pass": 140,
+      "n": 159,
+      "pass": 159,
       "rate": 100
     },
     "NewCamouflage|duration:GradualHaste": {
-      "n": 140,
-      "pass": 140,
+      "n": 159,
+      "pass": 159,
+      "rate": 100
+    },
+    "NoxiousLunge|buff:Immobilize": {
+      "n": 10,
+      "pass": 10,
       "rate": 100
     },
     "NoxiousLunge|contact:noExtra": {
-      "n": 41,
-      "pass": 39,
-      "rate": 95.12
+      "n": 64,
+      "pass": 62,
+      "rate": 96.88
     },
     "NoxiousLunge|contact:recordedHitFound(+-1 tick)": {
+      "n": 43,
+      "pass": 43,
+      "rate": 100
+    },
+    "NoxiousLunge|damage": {
       "n": 29,
       "pass": 29,
       "rate": 100
     },
-    "NoxiousLunge|damage": {
-      "n": 17,
-      "pass": 17,
+    "NoxiousLunge|damage(dummy health)": {
+      "n": 14,
+      "pass": 14,
       "rate": 100
     },
-    "NoxiousLunge|damage(dummy health)": {
-      "n": 12,
-      "pass": 12,
+    "NoxiousLunge|duration:Immobilize": {
+      "n": 10,
+      "pass": 10,
       "rate": 100
     },
     "NoxiousLunge|energy": {
-      "n": 28,
-      "pass": 28,
+      "n": 40,
+      "pass": 40,
       "rate": 100
     },
     "ToxinMuck|buff:Toxin": {
-      "n": 102,
-      "pass": 100,
-      "rate": 98.04
+      "n": 120,
+      "pass": 118,
+      "rate": 98.33
     },
     "ToxinMuck|damage": {
-      "n": 103,
-      "pass": 101,
-      "rate": 98.06
+      "n": 123,
+      "pass": 120,
+      "rate": 97.56
     },
     "ToxinMuck|damage(dummy health)": {
-      "n": 13,
-      "pass": 13,
+      "n": 14,
+      "pass": 14,
       "rate": 100
     },
     "ToxinMuck|duration:Toxin": {
-      "n": 100,
-      "pass": 100,
+      "n": 118,
+      "pass": 118,
       "rate": 100
     },
     "ToxinMuck|energy": {
-      "n": 88,
-      "pass": 86,
-      "rate": 97.73
+      "n": 108,
+      "pass": 105,
+      "rate": 97.22
     },
     "ToxinMuck|heal": {
-      "n": 80,
-      "pass": 72,
-      "rate": 90
+      "n": 99,
+      "pass": 91,
+      "rate": 91.92
     },
     "ToxinMuck|landing:tick": {
-      "n": 222,
-      "pass": 222,
+      "n": 261,
+      "pass": 261,
       "rate": 100
     },
     "Toxin|damage": {
-      "n": 386,
-      "pass": 384,
-      "rate": 99.48
+      "n": 462,
+      "pass": 460,
+      "rate": 99.57
     },
     "Toxin|damage(dummy health)": {
-      "n": 18,
-      "pass": 15,
-      "rate": 83.33
+      "n": 22,
+      "pass": 19,
+      "rate": 86.36
     },
     "Toxin|heal": {
       "n": 187,
@@ -1366,9 +1695,9 @@
       "rate": 94.12
     },
     "VenomWindDebuff|damage": {
-      "n": 69,
-      "pass": 56,
-      "rate": 81.16
+      "n": 72,
+      "pass": 58,
+      "rate": 80.56
     },
     "VenomWindDebuff|damage(dummy health)": {
       "n": 12,
@@ -1376,9 +1705,9 @@
       "rate": 83.33
     },
     "VenomWind|buff:VenomWindDebuff": {
-      "n": 20,
-      "pass": 17,
-      "rate": 85
+      "n": 23,
+      "pass": 18,
+      "rate": 78.26
     },
     "VenomWind|buff:VenomWindMomentumBuff": {
       "n": 1,
@@ -1386,8 +1715,8 @@
       "rate": 100
     },
     "VenomWind|duration:VenomWindDebuff": {
-      "n": 17,
-      "pass": 17,
+      "n": 18,
+      "pass": 18,
       "rate": 100
     },
     "VenomWind|duration:VenomWindMomentumBuff": {
@@ -1396,13 +1725,23 @@
       "rate": 100
     },
     "recall:BladeStrikeHasteBuff|explained": {
-      "n": 142,
-      "pass": 132,
-      "rate": 92.96
+      "n": 176,
+      "pass": 163,
+      "rate": 92.61
+    },
+    "recall:Deceit|explained": {
+      "n": 3,
+      "pass": 0,
+      "rate": 0
     },
     "recall:GradualHaste|explained": {
-      "n": 140,
-      "pass": 140,
+      "n": 162,
+      "pass": 159,
+      "rate": 98.15
+    },
+    "recall:Immobilize|explained": {
+      "n": 10,
+      "pass": 10,
       "rate": 100
     },
     "recall:Slow|explained": {
@@ -1410,30 +1749,35 @@
       "pass": 0,
       "rate": 0
     },
+    "recall:SludgeSpitDebuff|explained": {
+      "n": 1,
+      "pass": 0,
+      "rate": 0
+    },
     "recall:Stun|explained": {
-      "n": 55,
-      "pass": 55,
+      "n": 60,
+      "pass": 60,
       "rate": 100
     },
     "recall:Toxin|explained": {
-      "n": 158,
-      "pass": 154,
-      "rate": 97.47
+      "n": 217,
+      "pass": 207,
+      "rate": 95.39
     },
     "recall:TwinStrikesBuff|explained": {
-      "n": 52,
-      "pass": 52,
+      "n": 77,
+      "pass": 77,
       "rate": 100
     },
     "recall:VenomStrikeUpgradeDebuff|explained": {
-      "n": 7,
-      "pass": 7,
+      "n": 12,
+      "pass": 12,
       "rate": 100
     },
     "recall:VenomWindDebuff|explained": {
-      "n": 21,
-      "pass": 17,
-      "rate": 80.95
+      "n": 22,
+      "pass": 18,
+      "rate": 81.82
     },
     "recall:VenomWindMomentumBuff|explained": {
       "n": 1,
@@ -1441,8 +1785,8 @@
       "rate": 100
     },
     "recall:consume TwinStrikesBuff|explained": {
-      "n": 8,
-      "pass": 8,
+      "n": 15,
+      "pass": 15,
       "rate": 100
     }
   },
@@ -1455,21 +1799,21 @@
       "max": 0
     },
     "BladeStrike heal: Health rise - predicted": {
-      "n": 18,
+      "n": 35,
       "median": 0,
-      "p10": -0.6,
+      "p10": 0,
       "p90": 0,
       "max": 0
     },
     "BladeStrikeCharged heal: Health rise - predicted": {
-      "n": 19,
+      "n": 29,
       "median": 0,
       "p10": 0,
       "p90": 0,
       "max": 0
     },
     "BladeStrikeSecond heal: Health rise - predicted": {
-      "n": 10,
+      "n": 18,
       "median": 0,
       "p10": 0,
       "p90": 0,
@@ -1483,15 +1827,15 @@
       "max": 0
     },
     "FrogLeap landing dist hit": {
-      "n": 42,
-      "median": 1.296,
-      "p10": 0.89,
+      "n": 46,
+      "median": 1.272,
+      "p10": 0.803,
       "p90": 2.162,
       "max": 2.366
     },
     "FrogLeap landing dist hit (hidden)": {
-      "n": 11,
-      "median": 1.496,
+      "n": 15,
+      "median": 0.967,
       "p10": 0.774,
       "p90": 1.918,
       "max": 2.047
@@ -1546,10 +1890,10 @@
       "max": 2
     },
     "NoxiousLunge contact tick: finder - recorded": {
-      "n": 29,
+      "n": 43,
       "median": 0,
       "p10": -1,
-      "p90": 1,
+      "p90": 0,
       "max": 1
     },
     "Toxin heal: Health rise - predicted": {
@@ -1560,11 +1904,11 @@
       "max": 12
     },
     "ToxinMuck heal: Health rise - predicted": {
-      "n": 80,
+      "n": 99,
       "median": 0,
       "p10": 0,
       "p90": 0,
-      "max": 0
+      "max": 0.1
     }
   },
   "failures": {
@@ -1600,7 +1944,10 @@
       "240725-043318 t18381 BladeStrikeHasteBuff on 301:5 ability BladeStrikeChargedAbility",
       "251029-045443 t2351 BladeStrikeHasteBuff on 22:1 ability BladeStrikeChargedAbility",
       "251029-045443 t8080 BladeStrikeHasteBuff on 320:2 ability BladeStrikeChargedAbility",
-      "251029-045443 t14670 BladeStrikeHasteBuff on 215:6 ability BladeStrikeChargedAbility"
+      "251029-045443 t14670 BladeStrikeHasteBuff on 215:6 ability BladeStrikeChargedAbility",
+      "261130-052723 t2459 BladeStrikeHasteBuff on 24:1 ability BladeStrikeChargedAbility",
+      "261130-052723 t3716 BladeStrikeHasteBuff on 24:1 ability BladeStrikeChargedAbility",
+      "261130-052723 t6902 BladeStrikeHasteBuff on 653:1 ability BladeStrikeChargedAbility"
     ],
     "FrogSliceNew|contact:noExtra": [
       "240402-051833 t4782 finder contact on 34:1 not recorded",
@@ -1682,7 +2029,13 @@
       "240402-051833 t7767 Toxin on 678:2 ability ToxinMuckAbility",
       "240402-051833 t9597 Toxin on 678:2 ability ToxinMuckAbility",
       "240402-051833 t11891 Toxin on 189:5 ability ToxinMuckAbility",
-      "240402-051833 t12030 Toxin on 189:5 ability ToxinMuckAbility"
+      "240402-051833 t12030 Toxin on 189:5 ability ToxinMuckAbility",
+      "261130-052723 t2343 Toxin on 18:1 ability NoxiousLungeAbility",
+      "261130-052723 t4449 Toxin on 18:1 ability NoxiousLungeAbility",
+      "261130-052723 t8315 Toxin on 647:1 ability NoxiousLungeAbility",
+      "261130-052723 t10595 Toxin on 241:2 ability SludgeSpitAbility",
+      "261130-052723 t12926 Toxin on 241:2 ability NoxiousLungeAbility",
+      "261130-052723 t13245 Toxin on 241:2 ability NoxiousLungeAbility"
     ],
     "BladeStrikeCharged|heal": [
       "240402-051833 t7973 709:2 Health rise 1.5 predicted 2 [ToxinBlades]"
@@ -1702,7 +2055,8 @@
       "251029-045443 t5349 predicted {} recorded {333:2(d2.24 a48)} near {}",
       "251029-045443 t6921 predicted {} recorded {348:2(d1.01 a89)} near {333:2(d1.27 a78)}",
       "251029-045443 t8452 predicted {} recorded {333:2(d0.89 a93)} near {348:2(d2.51 a44)}",
-      "251029-045443 t10776 predicted {527:4(d2.19 a31)} recorded {598:4(d1.28 a58)} near {}"
+      "251029-045443 t10776 predicted {527:4(d2.19 a31)} recorded {598:4(d1.28 a58)} near {}",
+      "261130-052723 t5341 predicted {} recorded {667:1(d0.94 a89 H)} near {664:1(d1.82 a127 H)}"
     ],
     "ToxinMuck|heal": [
       "240402-051833 t9855 709:2 Health rise 4.5 predicted 6 [MuckDrain]",
@@ -1729,13 +2083,20 @@
     ],
     "BladeStrike|heal": [
       "240724-044201 t2362 20:1 Health rise -8 predicted 2 [ToxinBlades]",
-      "251029-045443 t12462 547:4 Health rise 1.4 predicted 2 [ToxinBlades]"
+      "251029-045443 t12462 547:4 Health rise 1.4 predicted 2 [ToxinBlades]",
+      "261130-052723 t7218 653:1 Health rise -15 predicted 2 [ToxinBlades]"
     ],
     "BladeStrikeSecond|damage": [
-      "240724-044201 t6124 691:1 dDamage 0 predicted 6 [BladeStrikeSecond:6-\u003e703:1]"
+      "240724-044201 t6124 691:1 dDamage 0 predicted 6 [BladeStrikeSecond:6-\u003e703:1]",
+      "261130-052723 t1994 24:1 dDamage 0 predicted 8 [BladeStrikeSecond:8-\u003e18:1]",
+      "261130-052723 t7524 653:1 dDamage 0 predicted 6 [BladeStrikeSecond:6-\u003e647:1]",
+      "261130-052723 t10783 243:2 dDamage 0 predicted 8 [BladeStrikeSecond:8-\u003e241:2]"
     ],
     "BladeStrikeSecond|energy": [
-      "240724-044201 t6124 691:1 dEnergy 0 predicted 3"
+      "240724-044201 t6124 691:1 dEnergy 0 predicted 3",
+      "261130-052723 t1994 24:1 dEnergy 0 predicted 3",
+      "261130-052723 t7524 653:1 dEnergy 0 predicted 3",
+      "261130-052723 t10783 243:2 dEnergy 0 predicted 3"
     ],
     "BladeStrikeCharged|damage": [
       "240724-044201 t6192 691:1 dDamage 0 predicted 12 [BladeStrikeCharged:12-\u003e709:1]",
@@ -1743,7 +2104,12 @@
       "240724-044201 t7851 691:1 dDamage 0 predicted 12 [BladeStrikeCharged:12-\u003e703:1]",
       "240725-043318 t3656 32:1 dDamage 0 predicted 12 [BladeStrikeCharged:12-\u003e20:1]",
       "240725-043318 t7978 389:2 dDamage 0 predicted 12 [BladeStrikeCharged:12-\u003e382:2]",
-      "251029-045443 t7837 320:2 dDamage 0 predicted 12 [BladeStrikeCharged:12-\u003e314:2]"
+      "251029-045443 t7837 320:2 dDamage 0 predicted 12 [BladeStrikeCharged:12-\u003e314:2]",
+      "261130-052723 t3091 24:1 dDamage 0 predicted 12 [BladeStrikeCharged:12-\u003e18:1]",
+      "261130-052723 t8090 653:1 dDamage 0 predicted 12 [BladeStrikeCharged:12-\u003e647:1]",
+      "261130-052723 t8336 653:1 dDamage 0 predicted 12 [BladeStrikeCharged:12-\u003e647:1]",
+      "261130-052723 t10184 243:2 dDamage 0 predicted 12 [BladeStrikeCharged:12-\u003e241:2]",
+      "261130-052723 t13321 243:2 dDamage 0 predicted 12 [BladeStrikeCharged:12-\u003e241:2]"
     ],
     "BladeStrikeCharged|energy": [
       "240724-044201 t6192 691:1 dEnergy 0 predicted 6",
@@ -1751,25 +2117,34 @@
       "240724-044201 t7851 691:1 dEnergy 0 predicted 6",
       "240725-043318 t3656 32:1 dEnergy 0 predicted 6",
       "240725-043318 t7978 389:2 dEnergy 0 predicted 6",
-      "251029-045443 t7837 320:2 dEnergy 0 predicted 6"
+      "251029-045443 t7837 320:2 dEnergy 0 predicted 6",
+      "261130-052723 t3091 24:1 dEnergy 0 predicted 6",
+      "261130-052723 t8090 653:1 dEnergy 0 predicted 6",
+      "261130-052723 t8336 653:1 dEnergy 0 predicted 6",
+      "261130-052723 t10184 243:2 dEnergy 0 predicted 6",
+      "261130-052723 t13321 243:2 dEnergy 0 predicted 3"
     ],
     "BladeStrikeCharged|buff:Stun": [
       "240724-044201 t6192 predicted Stun on 709:1 (Stun); recorded owned spawns this tick: ",
       "240724-044201 t7003 predicted Stun on 703:1 (Stun); recorded owned spawns this tick: ",
       "240724-044201 t7851 predicted Stun on 703:1 (Stun); recorded owned spawns this tick: ",
       "240725-043318 t7978 predicted Stun on 382:2 (Stun); recorded owned spawns this tick: ",
-      "251029-045443 t7837 predicted Stun on 314:2 (Stun); recorded owned spawns this tick: "
+      "251029-045443 t7837 predicted Stun on 314:2 (Stun); recorded owned spawns this tick: ",
+      "261130-052723 t8090 predicted Stun on 647:1 (Stun); recorded owned spawns this tick: ",
+      "261130-052723 t10184 predicted Stun on 241:2 (Stun); recorded owned spawns this tick: "
     ],
     "BladeStrikeSecond|heal": [
       "240724-044201 t8004 691:1 Health rise -8 predicted 2 [ToxinBlades]"
     ],
     "ToxinMuck|damage": [
       "240724-044201 t10005 456:2 dDamage 6 predicted 12 [ToxinMuck:6-\u003e475:2, ToxinMuck:6-\u003e455:2]",
-      "240725-043318 t3451 32:1 dDamage 0 predicted 6 [ToxinMuck:6-\u003e26:1]"
+      "240725-043318 t3451 32:1 dDamage 0 predicted 6 [ToxinMuck:6-\u003e26:1]",
+      "261130-052723 t6270 653:1 dDamage 0 predicted 6 [ToxinMuck:6-\u003e647:1]"
     ],
     "ToxinMuck|energy": [
       "240724-044201 t10005 456:2 dEnergy 5 predicted 10",
-      "240725-043318 t3451 32:1 dEnergy 0 predicted 5"
+      "240725-043318 t3451 32:1 dEnergy 0 predicted 5",
+      "261130-052723 t6270 653:1 dEnergy 0 predicted 5"
     ],
     "ToxinMuck|buff:Toxin": [
       "240724-044201 t10005 predicted Toxin on 475:2 (Muck); recorded owned spawns this tick: Toxin-\u003e455:2,EffectEventSpell-\u003e455:2",
@@ -1786,7 +2161,12 @@
       "240725-043318 t3669 32:1 dDamage 0 predicted 6 [BladeStrike:6-\u003e20:1]",
       "240725-043318 t7991 389:2 dDamage 0 predicted 6 [BladeStrike:6-\u003e382:2]",
       "240725-043318 t15683 218:4 dDamage 0 predicted 6 [BladeStrike:6-\u003e217:4]",
-      "240725-043318 t15695 218:4 dDamage 0 predicted 6 [BladeStrike:6-\u003e217:4]"
+      "240725-043318 t15695 218:4 dDamage 0 predicted 6 [BladeStrike:6-\u003e217:4]",
+      "261130-052723 t3504 24:1 dDamage 0 predicted 6 [BladeStrike:6-\u003e18:1]",
+      "261130-052723 t4167 24:1 dDamage 0 predicted 6 [BladeStrike:6-\u003e18:1]",
+      "261130-052723 t7218 653:1 dDamage 0 predicted 9 [BladeStrike:9-\u003e647:1]",
+      "261130-052723 t11589 243:2 dDamage 0 predicted 8 [BladeStrike:8-\u003e241:2]",
+      "261130-052723 t12587 243:2 dDamage 0 predicted 6 [BladeStrike:6-\u003e241:2]"
     ],
     "BladeStrike|energy": [
       "240724-044201 t10379 456:2 dEnergy 0 predicted 1",
@@ -1795,10 +2175,16 @@
       "240725-043318 t3669 32:1 dEnergy 0 predicted 3",
       "240725-043318 t7991 389:2 dEnergy 0 predicted 3",
       "240725-043318 t15683 218:4 dEnergy 0 predicted 3",
-      "240725-043318 t15695 218:4 dEnergy 0 predicted 3"
+      "240725-043318 t15695 218:4 dEnergy 0 predicted 3",
+      "261130-052723 t3504 24:1 dEnergy 0 predicted 3",
+      "261130-052723 t4167 24:1 dEnergy 0 predicted 3",
+      "261130-052723 t7218 653:1 dEnergy 0 predicted 3",
+      "261130-052723 t11589 243:2 dEnergy 0 predicted 3",
+      "261130-052723 t12587 243:2 dEnergy 0 predicted 3"
     ],
     "BladeStrike|buff:Toxin": [
-      "240724-044201 t10595 predicted Toxin on 455:2 (ToxinBlades); recorded owned spawns this tick: "
+      "240724-044201 t10595 predicted Toxin on 455:2 (ToxinBlades); recorded owned spawns this tick: ",
+      "261130-052723 t7218 predicted Toxin on 647:1 (ToxinBlades); recorded owned spawns this tick: "
     ],
     "VenomWindDebuff|damage": [
       "240724-044201 t13213 807:2 dDamage 0 predicted 6 [VenomWindDebuff:6-\u003e795:2(tick)]",
@@ -1813,7 +2199,8 @@
       "251029-045443 t15933 215:6 dDamage 0 predicted 6 [VenomWindDebuff:6-\u003e208:6(tick)]",
       "251029-045443 t17098 215:6 dDamage 0 predicted 12 [VenomWindDebuff:6-\u003e213:6(tick), VenomWindDebuff:6-\u003e258:6(tick)]",
       "251029-045443 t19466 893:7 dDamage 0 predicted 6 [VenomWindDebuff:6-\u003e865:7(tick)]",
-      "251029-045443 t19471 893:7 dDamage 76 predicted 38 [VenomWindDebuff:38-\u003e865:7(burst)]"
+      "251029-045443 t19471 893:7 dDamage 76 predicted 38 [VenomWindDebuff:38-\u003e865:7(burst)]",
+      "261130-052723 t4886 24:1 dDamage 0 predicted 6 [VenomWindDebuff:6-\u003e18:1(tick)]"
     ],
     "Toxin|damage(dummy health)": [
       "240725-043318 t939 dummy 13:1 drop 1 predicted 2",
@@ -1826,7 +2213,12 @@
     ],
     "BladeStrikeCharged|buff:BladeStrikeHasteBuff": [
       "240725-043318 t3656 predicted BladeStrikeHasteBuff on 32:1 (AttackHaste); recorded owned spawns this tick: ",
-      "240725-043318 t7978 predicted BladeStrikeHasteBuff on 389:2 (AttackHaste); recorded owned spawns this tick: "
+      "240725-043318 t7978 predicted BladeStrikeHasteBuff on 389:2 (AttackHaste); recorded owned spawns this tick: ",
+      "261130-052723 t3091 predicted BladeStrikeHasteBuff on 24:1 (AttackHaste); recorded owned spawns this tick: ",
+      "261130-052723 t8090 predicted BladeStrikeHasteBuff on 653:1 (AttackHaste); recorded owned spawns this tick: ",
+      "261130-052723 t8336 predicted BladeStrikeHasteBuff on 653:1 (AttackHaste); recorded owned spawns this tick: ",
+      "261130-052723 t10184 predicted BladeStrikeHasteBuff on 243:2 (AttackHaste); recorded owned spawns this tick: ",
+      "261130-052723 t13321 predicted BladeStrikeHasteBuff on 243:2 (AttackHaste); recorded owned spawns this tick: "
     ],
     "FrogLeapRecast|heal": [
       "240725-043318 t3798 32:1 Health rise 0 predicted 12 [JungleToad]",
@@ -1839,7 +2231,9 @@
       "240725-043318 t8365 finder contact on 382:2 not recorded"
     ],
     "BladeStrikeCharged|buff:VenomStrikeUpgradeDebuff": [
-      "240725-043318 t7978 predicted VenomStrikeUpgradeDebuff on 382:2 (VenomStrike); recorded owned spawns this tick: "
+      "240725-043318 t7978 predicted VenomStrikeUpgradeDebuff on 382:2 (VenomStrike); recorded owned spawns this tick: ",
+      "261130-052723 t8090 predicted VenomStrikeUpgradeDebuff on 647:1 (VenomStrike); recorded owned spawns this tick: ",
+      "261130-052723 t10184 predicted VenomStrikeUpgradeDebuff on 241:2 (VenomStrike); recorded owned spawns this tick: "
     ],
     "BladeStrikeCharged|damage(dummy health)": [
       "250728-062729 t5235 dummy 785:2 drop 27 predicted 12"
@@ -1853,10 +2247,31 @@
     "VenomWind|buff:VenomWindDebuff": [
       "251029-045443 t3137 predicted VenomWindDebuff on 46:1 (VenomWind); recorded owned spawns this tick: ",
       "251029-045443 t8649 predicted VenomWindDebuff on 333:2 (VenomWind); recorded owned spawns this tick: ",
-      "251029-045443 t19413 predicted VenomWindDebuff on 865:7 (VenomWind); recorded owned spawns this tick: "
+      "251029-045443 t19413 predicted VenomWindDebuff on 865:7 (VenomWind); recorded owned spawns this tick: ",
+      "261130-052723 t8615 predicted VenomWindDebuff on 647:1 (VenomWind); recorded owned spawns this tick: ",
+      "261130-052723 t13418 predicted VenomWindDebuff on 241:2 (VenomWind); recorded owned spawns this tick: "
     ],
     "recall:Slow|explained": [
       "251029-045443 t18642 Slow on 840:7 ability 0"
+    ],
+    "recall:Deceit|explained": [
+      "261130-052723 t5734 Deceit on 653:1 ability DeceitAbility",
+      "261130-052723 t11131 Deceit on 243:2 ability DeceitAbility",
+      "261130-052723 t12405 Deceit on 243:2 ability DeceitAbility"
+    ],
+    "recall:GradualHaste|explained": [
+      "261130-052723 t5734 GradualHaste on 653:1 ability DeceitAbility",
+      "261130-052723 t11131 GradualHaste on 243:2 ability DeceitAbility",
+      "261130-052723 t12405 GradualHaste on 243:2 ability DeceitAbility"
+    ],
+    "BladeFlurry_Deceit|damage(dummy health)": [
+      "261130-052723 t5755 dummy 694:1 drop 2 predicted 3"
+    ],
+    "recall:SludgeSpitDebuff|explained": [
+      "261130-052723 t10595 SludgeSpitDebuff on 241:2 ability SludgeSpitAbility"
+    ],
+    "BladeStrikeSecond|consume:TwinStrikesBuff": [
+      "261130-052723 t10783 predicted consume of TwinStrikesBuff on 243:2"
     ]
   },
   "scripts": [

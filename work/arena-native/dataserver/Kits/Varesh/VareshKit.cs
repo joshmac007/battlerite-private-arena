@@ -130,8 +130,9 @@ namespace DataHost.Kits.Varesh
         /// <summary>Measured switches (settled by VareshGate; defaults are the measured winners, see the report for alternative rates).</summary>
         public static class Measured
         {
-            /// <summary>Shatter / Crush EnergyGain is credited once per object (first enemy character hit); false = per enemy character hit.</summary>
-            public static bool ShatterEnergyOncePerObject = true;
+            /// <summary>Shatter / Crush EnergyGain is credited once per object (first enemy character hit); false = per enemy character hit.
+            /// Settled by v410 (2026-11-30): a Shatter hitting two dummies gives 10 (3/3 multi-hit ticks, 261130-053605); v409 had no multi-hit.</summary>
+            public static bool ShatterEnergyOncePerObject = false;
             /// <summary>Fracture rite: every Shatter hit deals +BonusDamage (2): 14 on a corrupted target, 20 on a judged one (12 + 2 + 6).
             /// False = no bonus (data-only reading "Shatter gains charges").</summary>
             public static bool FractureAddsDamage = true;
@@ -233,13 +234,13 @@ namespace DataHost.Kits.Varesh
 
     // ---------------------------------------------------------------- Shatter / Crush (Throw)
     /// <summary>Landing = Strikes Throw (TimeUntilHit 0.7 / 0.6, Radius 1.5 / 1.75; affected list). Bespoke per enemy: Damage 12 (+Fracture 2)
-    /// + the consume (Judgement: +6 and Silence; Corruption: GradualSlow and Varesh heals 6); EnergyGain 5 once; Crush knocks back 5 m / 0.45 s.</summary>
+    /// + the consume (Judgement: +6 and Silence; Corruption: GradualSlow and Varesh heals 6); EnergyGain 5 per character hit (v410); Crush knocks back 5 m / 0.45 s.</summary>
     public sealed class ShatterScript : KitScript
     {
         readonly VareshData d;
         public ShatterScript(VareshData d) { this.d = d; }
         public override string[] Types { get { return new[] { "Shatter", "Crush" }; } }
-        public override string Mechanism { get { return "Throw landing (Strikes); Damage (+Fracture) + Shatter consume (Judgement +BonusDamage, Silence; Corruption GradualSlow, heal BonusHealing); EnergyGain once; Crush knockback"; } }
+        public override string Mechanism { get { return "Throw landing (Strikes); Damage (+Fracture) + Shatter consume (Judgement +BonusDamage, Silence; Corruption GradualSlow, heal BonusHealing); EnergyGain per character hit; Crush knockback"; } }
         public override void OnHit(IKitContext ctx, KitObject o, CharacterView target, Vector2 at)
         {
             if (!VareshData.Enemy(target, o.Team)) return;

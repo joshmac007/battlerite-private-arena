@@ -1,4 +1,8 @@
-﻿// IvaGate.exe [gameRoot] [out.json|-] [--replays a,b] [--max N] [--variant name=value ...] [--data <v409 dir>] [--trace <replay>:<from>-<to>]
+﻿// IvaGate.exe [gameRoot] [out.json|-] [--replays a,b] [--replays-dir <dir>[,<dir>]] [--max N] [--variant name=value ...] [--data <v409 dir>] [--trace <replay>:<from>-<to>]
+// 2026-11-30: reads every v409 AND v410 recording with the champion (v410 with the retail schema NetworkSchema.Default) plus any
+// --replays-dir folder (e.g. a friend's recordings of the same matches: a recording of a match already counted replaces it only when its
+// client played this champion, otherwise it is dropped; Kits/Tools/GateEvidence.cs). Report summary.byVersion = v409 / v410 / combined.
+// Statements below that say "no v410 recording" predate this; the v410 evidence notes are in the report findings and dataserver/README.md.
 // Replay-seeded gate for the Iva kit scripts (Kits/Iva/IvaKit.cs; retail folder Characters\Engineer, champion type Engineer 842211418).
 // Iva has no v410 recording: the gate runs on the v409 recordings (header GameplayVersion 409, installed ClientReplays plus the extra
 // Old\409\ClientReplays copies) decoded with the v409 schema in dataserver/data/v409 (NetworkStructure.bin + Gameplay.go.bin). v409 and
@@ -30,6 +34,7 @@ using System.Web.Script.Serialization;
 using DataHost;
 using DataHost.Components;
 using DataHost.Kits;
+using DataHost.KitGates;
 using DataHost.Kits.Iva;
 using DataHost.Movement;
 using DataHost.Strikes;
@@ -72,7 +77,7 @@ static class IvaGate
     sealed class Tally
     {
         public readonly SortedDictionary<string, int[]> C = new SortedDictionary<string, int[]>(StringComparer.Ordinal);
-        public void Add(string k, bool pass) { int[] c; if (!C.TryGetValue(k, out c)) C[k] = c = new int[2]; c[0]++; if (pass) c[1]++; }
+        public void Add(string k, bool pass) { GateEvidence.Record(k, pass); int[] c; if (!C.TryGetValue(k, out c)) C[k] = c = new int[2]; c[0]++; if (pass) c[1]++; }
         public object Json() { return C.ToDictionary(kv => kv.Key, kv => (object)new Dictionary<string, object> { { "n", kv.Value[0] }, { "pass", kv.Value[1] }, { "rate", Rate(kv.Value[1], kv.Value[0]) } }); }
     }
     static object Rate(int p, int n) { return n == 0 ? (object)null : Math.Round(100.0 * p / n, 2); }
@@ -123,7 +128,7 @@ static class IvaGate
 
     static List<string> FindReplays(string root, string extraDir, string[] filter, int max)
     {
-        var main = Directory.GetFiles(RetailPaths.Replays, "*.clientreplay").OrderBy(f => f).ToList();
+        var main = GateEvidence.BaseFiles(root, false);   // installed + archive copies of rotated-out recordings
         var names = new HashSet<string>(main.Select(Path.GetFileName), StringComparer.OrdinalIgnoreCase);
         var extra = Directory.Exists(extraDir) ? Directory.GetFiles(extraDir, "*.clientreplay").Where(f => !names.Contains(Path.GetFileName(f))).OrderBy(f => f).ToList() : new List<string>();
         var res = new List<string>();
@@ -144,7 +149,7 @@ static class IvaGate
 
     static int Run(string[] args, string root)
     {
-        string[] filter = null; int max = 0; string dataDir = null;
+        string[] filter = null; int max = 0; string dataDir = null; GateEvidence.ParseArgs(args);
         for (int i = 0; i < args.Length - 1; i++)
         {
             if (args[i] == "--replays") filter = args[i + 1].Split(',');
@@ -154,7 +159,7 @@ static class IvaGate
             if (args[i] == "--trace") { var p = args[i + 1].Split(':', '-'); TraceRec = p[0] + "-" + p[1]; TraceFrom = int.Parse(p[2]); TraceTo = int.Parse(p[3]); }
         }
         string repo = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\.."));
-        var opts = new HashSet<string> { "--replays", "--variant", "--max", "--data", "--trace" };
+        var opts = new HashSet<string> { "--replays-dir", "--replays", "--variant", "--max", "--data", "--trace" };
         var pos = args.Where((a, i) => !a.StartsWith("--") && !(i > 0 && opts.Contains(args[i - 1]))).ToList();
         string outPath = pos.Count > 1 && pos[1] != "-" ? pos[1] : Path.Combine(repo, "outputs", "Data host - Iva kit gate.json");
         if (dataDir == null) dataDir = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\data\v409"));
@@ -176,19 +181,20 @@ static class IvaGate
         var kitTypes = new HashSet<int>(cat.Types.Where(t => t.Path != null && t.Path.StartsWith(IvaData.Folder, StringComparison.Ordinal)).Select(t => t.Id));
         var kitAbilities = new HashSet<int>(cat.Types.Where(t => kitTypes.Contains(t.Id) && t.Is("Ability")).Select(t => t.Id));
         var replayInfo = new List<object>();
-        var files = FindReplays(root, Path.Combine(root, @"Old\409\ClientReplays"), filter, max);
+        var files = GateEvidence.Find(root, ChampionId, filter, null, FindReplays(root, Path.Combine(root, @"Old\409\ClientReplays"), filter, max));
         Out.WriteLine("v409 recordings with an Engineer: " + files.Count);
 
         foreach (var file in files)
         {
+            GateEvidence.Version = GateEvidence.MetaOf(file).Version; var fschema = GateEvidence.Version == 410 ? NetworkSchema.Default : schema;
             var hdr = ReplayReader.ReadHeader(file); Rec = Path.GetFileNameWithoutExtension(file);
             MapGeometry map = null;
             try { map = new MapGeometry(root, hdr.Map ?? "37bc7bd5353c26b4e93cb844b3c67c12"); map.SetCollision(MapGeometry.SpawnBlock, false); } catch (Exception ex) { Out.WriteLine("map " + hdr.Map + ": " + ex.Message); }
             var msByTick = new List<KeyValuePair<int, int>>();
-            foreach (var env in new ReplayReader(file, schema).Envelopes()) msByTick.Add(new KeyValuePair<int, int>(env.Tick, env.Ms));
+            foreach (var env in new ReplayReader(file, fschema).Envelopes()) msByTick.Add(new KeyValuePair<int, int>(env.Tick, env.Ms));
             var frame = new Dictionary<int, int>(); for (int i = 0; i + 1 < msByTick.Count; i++) frame[msByTick[i].Key] = msByTick[i + 1].Value - msByTick[i].Value;
 
-            var w = new ReplayWorld(file, schema);
+            var w = new ReplayWorld(file, fschema);
             var chars = new Dictionary<EntityId, Char>(); var iva = new HashSet<EntityId>();
             var rites = new Dictionary<EntityId, HashSet<int>>(); var buffs = new Dictionary<EntityId, List<KitBuffView>>();
             var buffEnt = new Dictionary<EntityState, KitBuffView>();
@@ -359,6 +365,7 @@ static class IvaGate
             }
             catch (Exception ex) { Out.WriteLine(Rec + ": replay aborted: " + ex.GetBaseException().Message); }
             Out.WriteLine(Rec + ": Engineer " + string.Join(",", iva) + " ticks " + ticks + " scripted objects " + objects);
+            if (iva.Count > 0) GateEvidence.Used(file, GateEvidence.Version);
             if (iva.Count > 0)
                 replayInfo.Add(new Dictionary<string, object> { { "recording", Path.GetFileName(file) }, { "set", file.IndexOf(@"Old\409", StringComparison.OrdinalIgnoreCase) >= 0 ? "Old\\409 extra" : "installed" }, { "map", hdr.Map }, { "matchType", hdr.MatchType },
                     { "engineer", iva.Select(x => x.ToString()).ToList() }, { "ticks", ticks }, { "scriptedObjects", objects },
@@ -669,7 +676,7 @@ static class IvaGate
         new[]{"UTurnUpgrade","generic","UTurnRecastBuff recast (Cast pipeline RecastBuff)"},
         new[]{"RocketBoostersUpgrade","script","JetPack landing: RocketBoostersBuff (Haste, RocketBoostersFactor 0.3) for RocketBoostersDuration 2 (79/79)"},
         new[]{"OilBlasterUpgrade","script","JetPack landing grants OilBlasterBuff; the next Boomstick fires OilBlaster and consumes it"},
-        new[]{"HeavyRocketUpgrade","script","Rocket SlowDebuff SlowDuration 1.5 direct / SlowDurationMinor 0.7 area (not equipped in the recordings)"},
+        new[]{"HeavyRocketUpgrade","script","Rocket SlowDebuff SlowDuration 1.5 direct / SlowDurationMinor 0.7 area (v410 confirmed: GradualSlow 3/3 + duration 3/3)"},
         new[]{"BoomUpgrade","script","Rocket +BonusDamage 4 on the direct hit and on the AoE ring"},
         new[]{"StockpileNewUpgrade","generic","Rocket charges (Cast pipeline AbilityWithCharges)"},
         new[]{"BlastShieldUpgradeEngi","exception","Zap end knockback (BlastShieldRadius 2.5, knockback 2.8 / 0.3): not modelled, not seen"},
@@ -679,8 +686,8 @@ static class IvaGate
         new[]{"IgnitingSparkUpgrade","script","Tazer hit ignites oil; TazerDebuff landing deals Damage 8"},
         new[]{"EMPUpgrade","exception","Tazer dispel (EMPDispelRadius 2.3): not modelled"},
         new[]{"TractorPulseUpgrade","exception","Tractor end stun BuffType 34 for 0.7 s: not modelled"},
-        new[]{"AllSystemsOperationalUpgrade","exception","Machine Gun mixes OilBlasterMachineGun / Rocket projectiles: not modelled, not seen"},
-        new[]{"FlipTheSwitchUpgrade","generic","ability swap to TractorBeamMovingAbility (Rites engine); TractorBeamScript covers TractorBeamMoving"},
+        new[]{"AllSystemsOperationalUpgrade","exception","Machine Gun mixes OilBlasterMachineGun / Rocket projectiles: not modelled; v410 seen once (OilBlasterMachineGun during a Machine Gun channel)"},
+        new[]{"FlipTheSwitchUpgrade","generic","ability swap to TractorBeamMovingAbility (Rites engine); TractorBeamScript covers TractorBeamMoving (v410 6/6 TractorBuff)"},
     };
 
     static readonly List<string> Findings = new List<string> {
@@ -725,6 +732,7 @@ static class IvaGate
         {
             var prefixes = row[4].Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries);
             var keys = T.C.Keys.Where(k => prefixes.Any(p => k.StartsWith(p + "|", StringComparison.Ordinal))).ToList();
+            GateEvidence.Row(keys);
             int n = keys.Sum(k => T.C[k][0]), p2 = keys.Sum(k => T.C[k][1]); tn += n; tp += p2;
             var checks = keys.ToDictionary(k => k, k => (object)(T.C[k][1] + "/" + T.C[k][0]));
             int[] cv; Coverage.TryGetValue(row[0], out cv);
@@ -743,10 +751,11 @@ static class IvaGate
         var cov = Coverage.ToDictionary(kv => kv.Key, kv => (object)new Dictionary<string, object> { { "spawned", kv.Value[0] }, { "scripted", kv.Value[1] } });
         var report = new Dictionary<string, object> {
             { "scope", "Iva kit scripts (dataserver/Kits/Iva; retail folder Characters\\Engineer, champion type Engineer 842211418) replay-seeded against the v409 recordings with an Engineer (no v410 evidence exists), decoded with the v409 schema (dataserver/data/v409). Effects predicted by the scripts are compared with the recorded server on the same tick. Flights use the Projectile component on the recorded spawn seed; pierce hits use the synced Targets list; melee hits use the recorded TargetsHit list." },
-            { "summary", new Dictionary<string, object> { { "recordings", nFiles }, { "kitTableChecks", tn }, { "kitTablePass", tp }, { "kitTableRate", Rate(tp, tn) }, { "allAttributedChecks", allN }, { "allAttributedPass", allP }, { "allAttributedRate", Rate(allP, allN) } } },
+            { "summary", new Dictionary<string, object> { { "byVersion", GateEvidence.Summary() }, { "recordings", nFiles }, { "kitTableChecks", tn }, { "kitTablePass", tp }, { "kitTableRate", Rate(tp, tn) }, { "allAttributedChecks", allN }, { "allAttributedPass", allP }, { "allAttributedRate", Rate(allP, allN) } } },
             { "coverage", cov }, { "replays", replays }, { "measuredSwitches", measured }, { "switchAlternatives", Alternatives }, { "kitTable", table }, { "riteTable", rites }, { "otherObjects", others }, { "checks", T.Json() }, { "distributions", dist },
             { "failures", Fails.ToDictionary(kv => kv.Key, kv => (object)kv.Value) }, { "scripts", scripts }, { "findings", Findings }, { "libraryRequests", LibraryRequests },
             { "notScored", "'(not visible to the recorder)' rows are predictions whose owner or target was out of the recording client's sight; '(none predicted)' / '(mixed)' rows are stat rises with no or several predicted causes; '(cooldown, not on the wire)' counts cooldown reductions. recall:* rows count recorded Iva-owned kit spawns explained by a prediction on the same tick." } };
+        Out.WriteLine(GateEvidence.Line());
         Out.WriteLine("kit table " + tp + "/" + tn + " (" + Rate(tp, tn) + "%), all attributed " + allP + "/" + allN + " (" + Rate(allP, allN) + "%)");
         var js = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
         File.WriteAllText(outPath, Pretty(js.Serialize(report)) + "\n", new UTF8Encoding(false));

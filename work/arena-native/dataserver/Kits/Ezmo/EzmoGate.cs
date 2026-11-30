@@ -1,4 +1,8 @@
-// EzmoGate.exe [gameRoot] [out.json|-] [--replays a,b] [--variant name=value ...] [--data <v409 dir>]
+// EzmoGate.exe [gameRoot] [out.json|-] [--replays a,b] [--replays-dir <dir>[,<dir>]] [--variant name=value ...] [--data <v409 dir>]
+// 2026-11-30: reads every v409 AND v410 recording with the champion (v410 with the retail schema NetworkSchema.Default) plus any
+// --replays-dir folder (e.g. a friend's recordings of the same matches: a recording of a match already counted replaces it only when its
+// client played this champion, otherwise it is dropped; Kits/Tools/GateEvidence.cs). Report summary.byVersion = v409 / v410 / combined.
+// Statements below that say "no v410 recording" predate this; the v410 evidence notes are in the report findings and dataserver/README.md.
 // Replay-seeded gate for the Ezmo kit scripts (Kits/Ezmo/EzmoKit.cs; retail folder Characters\Stormcaller, champion type Stormcaller 1377055301).
 // Ezmo has no v410 recording: the evidence is the v409 recordings (installed ClientReplays + Old\409\ClientReplays) decoded with the v409 schema in
 // dataserver/data/v409 (NetworkStructure.bin + Gameplay.go.bin). v409 -> v410 changes only SharedSeason* types (Data host - v409 round trip.json), so the
@@ -25,6 +29,7 @@ using System.Web.Script.Serialization;
 using DataHost;
 using DataHost.Components;
 using DataHost.Kits;
+using DataHost.KitGates;
 using DataHost.Kits.Ezmo;
 using DataHost.Strikes;
 using DataHost.Movement;
@@ -69,7 +74,7 @@ static class EzmoGate
     sealed class Tally
     {
         public readonly SortedDictionary<string, int[]> C = new SortedDictionary<string, int[]>(StringComparer.Ordinal);
-        public void Add(string k, bool pass) { int[] c; if (!C.TryGetValue(k, out c)) C[k] = c = new int[2]; c[0]++; if (pass) c[1]++; }
+        public void Add(string k, bool pass) { GateEvidence.Record(k, pass); int[] c; if (!C.TryGetValue(k, out c)) C[k] = c = new int[2]; c[0]++; if (pass) c[1]++; }
         public object Json() { return C.ToDictionary(kv => kv.Key, kv => (object)new Dictionary<string, object> { { "n", kv.Value[0] }, { "pass", kv.Value[1] }, { "rate", Rate(kv.Value[1], kv.Value[0]) } }); }
     }
     static object Rate(int p, int n) { return n == 0 ? (object)null : Math.Round(100.0 * p / n, 2); }
@@ -146,7 +151,7 @@ static class EzmoGate
 
     static string FindReplay(string root, string rn)
     {
-        foreach (var dir in new[] { RetailPaths.Replays, Path.Combine(root, @"Old\409\ClientReplays") })
+        foreach (var dir in GateEvidence.BaseDirs(root))
         {
             if (!Directory.Exists(dir)) continue;
             var f = Directory.GetFiles(dir, "*.clientreplay").FirstOrDefault(x => Path.GetFileName(x).Contains(rn));
@@ -157,7 +162,7 @@ static class EzmoGate
 
     static int Run(string[] args, string root)
     {
-        var replays = V409;
+        var replays = V409; GateEvidence.ParseArgs(args);
         for (int i = 0; i < args.Length - 1; i++) if (args[i] == "--replays") replays = args[i + 1].Split(',');
         for (int i = 0; i < args.Length - 1; i++) if (args[i] == "--variant") SetVariant(args[i + 1]);
         string dataDir = null; for (int i = 0; i < args.Length - 1; i++) if (args[i] == "--data") dataDir = args[i + 1];
@@ -165,7 +170,7 @@ static class EzmoGate
         if (dataDir == null) dataDir = Path.GetFullPath(Path.Combine(exeDir, @"..\data\v409"));
         if (!File.Exists(Path.Combine(dataDir, "NetworkStructure.bin"))) dataDir = Path.Combine(root, @"Old\409");
         string repo = Path.GetFullPath(Path.Combine(exeDir, @"..\..\..\.."));
-        var pos = args.Where((a, i) => !a.StartsWith("--") && !(i > 0 && (args[i - 1] == "--replays" || args[i - 1] == "--variant" || args[i - 1] == "--data"))).ToList();
+        var pos = args.Where((a, i) => !a.StartsWith("--") && !(i > 0 && (args[i - 1] == "--replays" || args[i - 1] == "--replays-dir" || args[i - 1] == "--variant" || args[i - 1] == "--data"))).ToList();
         string outPath = pos.Count > 1 && pos[1] != "-" ? pos[1] : Path.Combine(repo, "outputs", "Data host - Ezmo kit gate.json");
 
         var schema = NetworkSchema.LoadClient(dataDir, new NetworkSchemaOptions { GameplayVersion = 409 });
@@ -179,20 +184,27 @@ static class EzmoGate
         foreach (var t in cat.Types.Where(t => kitTypes.Contains(t.Id) && t.Is("Ability"))) { int co = t.TypeId("CastObject"); if (co != 0) abilityCast[t.Id] = co; }
         var replayInfo = new List<object>();
 
+        var baseFiles = new List<string>();
         foreach (var rn in replays)
         {
             var file = FindReplay(root, rn);
             if (file == null) { Out.WriteLine("missing " + rn); continue; }
+            if (GateEvidence.MetaOf(file).Version == 409) baseFiles.Add(file);
+        }
+        var files = GateEvidence.Find(root, GateEvidence.ChampionId(cat, Champion), ReferenceEquals(replays, V409) ? null : replays, null, baseFiles);
+        foreach (var file in files)
+        {
+            var rn = Path.GetFileNameWithoutExtension(file);
+            GateEvidence.Version = GateEvidence.MetaOf(file).Version; var fschema = GateEvidence.Version == 410 ? NetworkSchema.Default : schema;
             var hdr = ReplayReader.ReadHeader(file); Rec = rn;
-            if (hdr.GameplayVersion != 409) { Out.WriteLine(rn + ": GameplayVersion " + hdr.GameplayVersion + ", skipped"); continue; }
             MapGeometry map = null;
             try { map = new MapGeometry(root, hdr.Map ?? "37bc7bd5353c26b4e93cb844b3c67c12"); map.SetCollision(MapGeometry.SpawnBlock, false); }
             catch (Exception ex) { Out.WriteLine(rn + ": map " + hdr.Map + " not loaded (" + ex.GetType().Name + "); walls off"); map = null; }
             var msByTick = new List<KeyValuePair<int, int>>();
-            foreach (var env in new ReplayReader(file, schema).Envelopes()) msByTick.Add(new KeyValuePair<int, int>(env.Tick, env.Ms));
+            foreach (var env in new ReplayReader(file, fschema).Envelopes()) msByTick.Add(new KeyValuePair<int, int>(env.Tick, env.Ms));
             var frame = new Dictionary<int, int>(); for (int i = 0; i + 1 < msByTick.Count; i++) frame[msByTick[i].Key] = msByTick[i + 1].Value - msByTick[i].Value;
 
-            var w = new ReplayWorld(file, schema);
+            var w = new ReplayWorld(file, fschema);
             var chars = new Dictionary<EntityId, Char>(); var ezmo = new HashSet<EntityId>();
             var rites = new Dictionary<EntityId, HashSet<int>>(); var buffs = new Dictionary<EntityId, List<KitBuffView>>();
             var buffEnt = new Dictionary<EntityState, KitBuffView>();
@@ -329,6 +341,7 @@ static class EzmoGate
                 Advance(chars, t);
             }
             Out.WriteLine(rn + ": Stormcaller " + string.Join(",", ezmo) + " ticks " + ticks + " releases " + releases + " scripted objects " + objects + (map == null ? " (no map)" : ""));
+            if (ezmo.Count > 0) GateEvidence.Used(file, GateEvidence.Version);
             if (ezmo.Count > 0)
                 replayInfo.Add(new Dictionary<string, object> { { "recording", Path.GetFileName(file) }, { "folder", Path.GetFileName(Path.GetDirectoryName(Path.GetDirectoryName(file))) + "\\" + Path.GetFileName(Path.GetDirectoryName(file)) }, { "gameplayVersion", hdr.GameplayVersion }, { "matchType", hdr.MatchType }, { "stormcaller", ezmo.Select(x => x.ToString()).ToList() }, { "ticks", ticks }, { "releases", releases }, { "scriptedObjects", objects },
                     { "rites", rites.ToDictionary(kv => kv.Key.ToString(), kv => (object)kv.Value.Select(x => { RetailType rt; return cat.TryGet(x, out rt) ? rt.Name : x.ToString(); }).ToList()) } });
@@ -605,7 +618,7 @@ static class EzmoGate
         new[]{"UndermineUpgrade","script","ShackleScript: UndermineDebuff (Weaken 0.4) UndermineDuration 3"},
         new[]{"CollapseUpgrade","script","ChaosGripScript +lerp(MinDamageBonus 4, MaxDamageBonus 8, ChargeupFraction)"},
         new[]{"DisruptionUpgrade","script","ChaosGripScript: DisruptionDebuff (Silence) lerp(MinDuration 0.3, MaxDuration 0.6, ChargeupFraction)"},
-        new[]{"KeepAwayUpgrade","script","ChaosGripScript: TargetRange x (1 + BonusFactor 0.2) (measured switch)"},
+        new[]{"KeepAwayUpgrade","script","ChaosGripScript: pushes the target along the flight by TargetRange x (1 + BonusFactor 0.2) instead of pulling (v410 corrected: 10/10 TargetPositions)"},
         new[]{"WreakHavocUpgrade","script","DisplaceScript: WreakHavocBuff WreakHavocDuration 2.5 (ammo/ability swap ArcaneFireHavocAbility: cast pipeline)"},
         new[]{"WhizzUpgrade","script","DisplaceScript: WhizzBuff (GradualHaste) WhizzFactor 0.5 for WhizzDuration 2"},
         new[]{"TomeOfRestorationUpgrade","script","TomeOfDestructionScript: TomeOfRestorationBuff (HoT 16 / 8 ticks / 3.5 s, leash) to allies within Radius 4"},
@@ -676,6 +689,7 @@ static class EzmoGate
         {
             var prefixes = row[4].Split(';');
             var keys = T.C.Keys.Where(k => prefixes.Any(p => k.StartsWith(p + "|", StringComparison.Ordinal))).Distinct().ToList();
+            GateEvidence.Row(keys);
             int n = keys.Sum(k => T.C[k][0]), p2 = keys.Sum(k => T.C[k][1]); tn += n; tp += p2;
             var checks = keys.ToDictionary(k => k, k => (object)(T.C[k][1] + "/" + T.C[k][0]));
             string st = n == 0 ? row[2] + ", no v409 checks" : (100.0 * p2 / n >= 95 ? row[2] + ", gated" : row[2] + ", partial");
@@ -689,13 +703,14 @@ static class EzmoGate
         int allN = T.C.Where(kv => !kv.Key.StartsWith("(")).Sum(kv => kv.Value[0]), allP = T.C.Where(kv => !kv.Key.StartsWith("(")).Sum(kv => kv.Value[1]);
         var report = new Dictionary<string, object> {
             { "scope", "Ezmo kit scripts (dataserver/Kits/Ezmo; retail folder Characters\\Stormcaller) replay-seeded against every v409 recording with a Stormcaller (no v410 recording has one; v409 gameplay = v410, only SharedSeason* types differ). Replays decoded with dataserver/data/v409 (NetworkStructure.bin + Gameplay.go.bin); constants from the v410 retail catalog. Effects predicted by the scripts are compared with the recorded server on the same tick. Flights use the Projectile component on the recorded spawn seed; hits use the recorded removal Target; throws and areas land on their recorded removal tick." },
-            { "summary", new Dictionary<string, object> { { "kitTableChecks", tn }, { "kitTablePass", tp }, { "kitTableRate", Rate(tp, tn) }, { "allAttributedChecks", allN }, { "allAttributedPass", allP }, { "allAttributedRate", Rate(allP, allN) } } },
+            { "summary", new Dictionary<string, object> { { "byVersion", GateEvidence.Summary() }, { "kitTableChecks", tn }, { "kitTablePass", tp }, { "kitTableRate", Rate(tp, tn) }, { "allAttributedChecks", allN }, { "allAttributedPass", allP }, { "allAttributedRate", Rate(allP, allN) } } },
             { "releases", Releases }, { "castObjectSpawns", CastObjectSpawns },
             { "replays", replays }, { "measuredSwitches", measured }, { "measuredAlternatives", Alternatives }, { "kitTable", table },
             { "riteTable", RiteTable.Select(r => (object)new Dictionary<string, object> { { "rite", r[0] }, { "decision", r[1] }, { "mechanism", r[2] } }).ToList() },
             { "otherObjects", OtherObjects.Select(r => (object)new Dictionary<string, object> { { "object", r[0] }, { "family", r[1] }, { "note", r[2] } }).ToList() },
             { "checks", T.Json() }, { "distributions", dist }, { "failures", Fails.ToDictionary(kv => kv.Key, kv => (object)kv.Value) }, { "scripts", scripts }, { "findings", Findings }, { "libraryRequests", LibraryRequests },
             { "notScored", "'(not visible to the recorder)' rows are predictions whose owner or target was out of the recording client's sight; '(none predicted)' / '(mixed)' rows are stat rises with no or several predicted causes (they count in allAttributed, not in the kit table). recall:* rows count recorded Ezmo-owned spawns explained by a prediction on the same tick." } };
+        Out.WriteLine(GateEvidence.Line());
         Out.WriteLine("kit table " + tp + "/" + tn + " (" + Rate(tp, tn) + "%), all attributed " + allP + "/" + allN + " (" + Rate(allP, allN) + "%)");
         Out.WriteLine("releases: " + string.Join(", ", Releases.Select(kv => kv.Key + " " + kv.Value)));
         Out.WriteLine("cast objects: " + string.Join(", ", CastObjectSpawns.Select(kv => kv.Key + " " + kv.Value)));

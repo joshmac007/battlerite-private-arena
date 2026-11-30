@@ -1,4 +1,8 @@
-// VareshGate.exe [gameRoot] [out.json|-] [--replays a,b] [--variant name=value ...] [--data <v409 dir>] [--trace rec:from-to]
+// VareshGate.exe [gameRoot] [out.json|-] [--replays a,b] [--replays-dir <dir>[,<dir>]] [--variant name=value ...] [--data <v409 dir>] [--trace rec:from-to]
+// 2026-11-30: reads every v409 AND v410 recording with the champion (v410 with the retail schema NetworkSchema.Default) plus any
+// --replays-dir folder (e.g. a friend's recordings of the same matches: a recording of a match already counted replaces it only when its
+// client played this champion, otherwise it is dropped; Kits/Tools/GateEvidence.cs). Report summary.byVersion = v409 / v410 / combined.
+// Statements below that say "no v410 recording" predate this; the v410 evidence notes are in the report findings and dataserver/README.md.
 // Replay-seeded gate for the Varesh kit scripts (Kits/Varesh/VareshKit.cs; retail folder Characters\Inhibitor, champion type Inhibitor
 // 369797039 = roster ledger Varesh id). Varesh has no v410 recording and no installed v409 recording: the only evidence is three v409
 // recordings in Battlerite\Old\409\ClientReplays (260428-084534, 260428-085036, 260428-160908; ~550 releases; provenance of that folder is
@@ -30,6 +34,7 @@ using System.Web.Script.Serialization;
 using DataHost;
 using DataHost.Components;
 using DataHost.Kits;
+using DataHost.KitGates;
 using DataHost.Kits.Varesh;
 using DataHost.Strikes;
 using Gameplay;
@@ -70,7 +75,7 @@ static class VareshGate
     sealed class Tally
     {
         public readonly SortedDictionary<string, int[]> C = new SortedDictionary<string, int[]>(StringComparer.Ordinal);
-        public void Add(string k, bool pass) { int[] c; if (!C.TryGetValue(k, out c)) C[k] = c = new int[2]; c[0]++; if (pass) c[1]++; }
+        public void Add(string k, bool pass) { GateEvidence.Record(k, pass); int[] c; if (!C.TryGetValue(k, out c)) C[k] = c = new int[2]; c[0]++; if (pass) c[1]++; }
         public object Json() { return C.ToDictionary(kv => kv.Key, kv => (object)new Dictionary<string, object> { { "n", kv.Value[0] }, { "pass", kv.Value[1] }, { "rate", Rate(kv.Value[1], kv.Value[0]) } }); }
     }
     static object Rate(int p, int n) { return n == 0 ? (object)null : Math.Round(100.0 * p / n, 2); }
@@ -161,7 +166,7 @@ static class VareshGate
 
     static List<string> FindReplays(string root, string[] filter)
     {
-        var dirs = new[] { RetailPaths.Replays, Path.Combine(root, @"Old\409\ClientReplays") };
+        var dirs = GateEvidence.BaseDirs(root);
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase); var res = new List<string>();
         foreach (var d in dirs.Where(Directory.Exists))
             foreach (var f in Directory.GetFiles(d, "*.clientreplay").OrderBy(x => x))
@@ -177,7 +182,7 @@ static class VareshGate
 
     static int Run(string[] args, string root)
     {
-        string[] filter = null;
+        string[] filter = null; GateEvidence.ParseArgs(args);
         string dataDir = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\data\v409"));
         for (int i = 0; i < args.Length - 1; i++)
         {
@@ -186,7 +191,7 @@ static class VareshGate
         }
         for (int i = 0; i < args.Length - 1; i++) if (args[i] == "--variant") SetVariant(args[i + 1]);
         string repo = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\.."));
-        var opts = new HashSet<string> { "--replays", "--variant", "--data", "--trace" };
+        var opts = new HashSet<string> { "--replays-dir", "--replays", "--variant", "--data", "--trace" };
         var pos = args.Where((a, i) => !a.StartsWith("--") && !(i > 0 && opts.Contains(args[i - 1]))).ToList();
         string outPath = pos.Count > 1 && pos[1] != "-" ? pos[1] : Path.Combine(repo, "outputs", "Data host - Varesh kit gate.json");
 
@@ -208,19 +213,20 @@ static class VareshGate
         var D = VareshKit.Data;
         var kitTypes = new HashSet<int>(cat.Types.Where(x => x.Path != null && x.Path.StartsWith(VareshData.Folder, StringComparison.Ordinal)).Select(x => x.Id));
         var replayInfo = new List<object>();
-        var files = FindReplays(root, filter);
+        var files = GateEvidence.Find(root, ChampionId, filter, null, FindReplays(root, filter));
         Out.WriteLine("v409 recordings with an Inhibitor: " + string.Join(", ", files.Select(Path.GetFileName)));
 
         foreach (var file in files)
         {
+            GateEvidence.Version = GateEvidence.MetaOf(file).Version; var fschema = GateEvidence.Version == 410 ? NetworkSchema.Default : schema;
             var hdr = ReplayReader.ReadHeader(file); string rn = Path.GetFileNameWithoutExtension(file); Rec = rn;
             MapGeometry map = null;
             try { map = new MapGeometry(root, hdr.Map ?? "37bc7bd5353c26b4e93cb844b3c67c12"); map.SetCollision(MapGeometry.SpawnBlock, false); } catch (Exception ex) { Out.WriteLine("map " + hdr.Map + ": " + ex.GetBaseException().Message); }
             var msByTick = new List<KeyValuePair<int, int>>();
-            foreach (var env in new ReplayReader(file, schema).Envelopes()) msByTick.Add(new KeyValuePair<int, int>(env.Tick, env.Ms));
+            foreach (var env in new ReplayReader(file, fschema).Envelopes()) msByTick.Add(new KeyValuePair<int, int>(env.Tick, env.Ms));
             var frame = new Dictionary<int, int>(); for (int i = 0; i + 1 < msByTick.Count; i++) frame[msByTick[i].Key] = msByTick[i + 1].Value - msByTick[i].Value;
 
-            var w = new ReplayWorld(file, schema);
+            var w = new ReplayWorld(file, fschema);
             var chars = new Dictionary<EntityId, Char>(); var varesh = new HashSet<EntityId>();
             var rites = new Dictionary<EntityId, HashSet<int>>(); var buffs = new Dictionary<EntityId, List<KitBuffView>>();
             var buffEnt = new Dictionary<EntityState, KitBuffView>();
@@ -447,6 +453,7 @@ static class VareshGate
                 Advance(chars, t);
             }
             Out.WriteLine(rn + ": Inhibitor " + string.Join(",", varesh) + " ticks " + ticks + " releases " + releases + " scripted objects " + objects);
+            if (varesh.Count > 0) GateEvidence.Used(file, GateEvidence.Version);
             if (varesh.Count > 0)
                 replayInfo.Add(new Dictionary<string, object> { { "recording", Path.GetFileName(file) }, { "folder", Path.GetDirectoryName(file) }, { "gameplayVersion", hdr.GameplayVersion }, { "map", hdr.Map }, { "inhibitor", varesh.Select(x => x.ToString()).ToList() }, { "ticks", ticks }, { "releases", releases }, { "scriptedObjects", objects },
                     { "rites", rites.ToDictionary(kv => kv.Key.ToString(), kv => (object)kv.Value.Select(x => Name(cat, x)).ToList()) } });
@@ -582,6 +589,10 @@ static class VareshGate
             if (!t.Updated.Contains(c.E) && !t.Spawned.Contains(c.E)) { c.Pending = mine; continue; }
             c.Pending = new List<KeyValuePair<string, KitEffect>>();
             Func<EntityId, bool> isDummy = id => { Char x; return chars.TryGetValue(id, out x) && x.Dummy; };
+            // training dummies that never take damage (ArenaInvinciDummy, ArenaRangeDummy): the attacker's Damage stat does not rise (v410 training; Ulric gate rule)
+            Func<EntityId, bool> invuln = id => { Char x; return chars.TryGetValue(id, out x) && (x.E.TypeName == "ArenaInvinciDummy" || x.E.TypeName == "ArenaRangeDummy"); };
+            foreach (var kv in mine.Where(kv => kv.Value.Kind == KitEffectKind.Damage && invuln(kv.Value.Target))) T.Add("(invulnerable training dummy)|" + kv.Key + " damage", true);
+            mine = mine.Where(kv => !(kv.Value.Kind == KitEffectKind.Damage && invuln(kv.Value.Target))).ToList();
             foreach (var g in mine.Where(kv => kv.Value.Kind == KitEffectKind.Damage && isDummy(kv.Value.Target)).GroupBy(kv => kv.Value.Target))
             {
                 Char dc = chars[g.Key]; double drop = dc.Health - F(dc.E, "Health", dc.Health); double want = g.Sum(kv => kv.Value.Amount);
@@ -696,9 +707,9 @@ static class VareshGate
         // object, family, decision, mechanism, check prefix(es) separated by ';'
         new[]{"HandOfCorruption","Projectile","script","M1 flight = Projectile (consumed by the first hit); Damage 14 + EnergyGain 8; Corruption (HandOfCorruptionBuff, Weaken 0.15) DebuffDuration 5 (replaces the previous one)","HandOfCorruption;recall:HandOfCorruptionBuff"},
         new[]{"HandOfJudgement","Projectile","script","M2 flight = Projectile; Damage 22 (+Devastation 3) + EnergyGain 10; Judgement (HandOfJudgementBuff, Amplify 0.15) DebuffDuration 5","HandOfJudgement;recall:HandOfJudgementBuff"},
-        new[]{"HandOfPunishment","Projectile","script","EX M2 flight; Damage 16, Judgement + Corruption 5 s, Varesh heals Healing 6 (data-only: no release in the evidence)","HandOfPunishment"},
+        new[]{"HandOfPunishment","Projectile","script","EX M2 flight; Damage 16, Judgement + Corruption 5 s, Varesh heals Healing 6 (v410 confirmed: 7 releases in 261130-050811/053559, 18/18 checks)","HandOfPunishment"},
         new[]{"Shatter","Strikes","script","Throw landing (TimeUntilHit 0.7, Radius 1.5); per enemy Damage 12 + Fracture 2 + consume (Judgement: +BonusDamage 6, Silence BuffTypeDuration / Mute 1 s; Corruption: GradualSlow 1 s, Varesh heals 6); EnergyGain 5 once","Shatter;recall:Silence;recall:GradualSlow;recall:consume HandOfJudgementBuff;recall:consume HandOfCorruptionBuff"},
-        new[]{"Crush","Strikes","script","EX Shatter: same script, Radius 1.75, TimeUntilHit 0.6, Knockback 5 m / 0.45 s from the landing point (data-only: no release in the evidence)","Crush"},
+        new[]{"Crush","Strikes","script","EX Shatter: same script, Radius 1.75, TimeUntilHit 0.6, Knockback 5 m / 0.45 s from the landing point (v410 confirmed: 5 releases, 18/19; one knockback TargetPosition 0.9 m off)","Crush"},
         new[]{"KineticEnergyTravel","Movement","script","EX travel (fixed 7 m); spawns ImpactObject Shatter at TargetPosition at age PreWaitTime + Duration - 0.1 s (measured)","KineticEnergyTravel;recall:KineticEnergy impact Shatter"},
         new[]{"WujuReformTrance","Effects","script","counter trance 1.2 s (DirectHitCounter); on a negated hit: EnergyGain 5 + TriggerBuff WujuReformFly on Varesh","WujuReformTrance;recall:WujuReformFly"},
         new[]{"WujuReformFly","Movement","script","TravelBuff; landing at age PreWaitTime + Duration (0.8 s, post-move): every enemy within Radius 2: Knockback 3.5 m / 0.3 s away from the landing pose + Shatter consume (bonus damage 6 on Judgement only, no base damage)","WujuReformFly;recall:Knockback"},
@@ -714,16 +725,16 @@ static class VareshGate
         new[]{"WonderUpgrade","script","Inhibitor's Guard shield +WonderHealth 10 (38 observed)","equipped"},
         new[]{"RuinUpgrade","exception","Wuju Reform: Shatter cooldown -1.5 s (cooldowns not on the wire)","equipped, not observable"},
         new[]{"AbsolutePowerUpgrade","generic","Powers Combined MaxRecasts 3 (cast pipeline): 3 recast flies observed","equipped"},
-        new[]{"DevastationUpgrade","script","Hand of Judgement / Punishment +BonusDamage 3 (CooldownReduction 1 not modelled)","no evidence"},
-        new[]{"PerpetuityUpgrade","script","consume GradualSlow +SnareBonusDuration 0.25 (data-only reading)","no evidence"},
+        new[]{"DevastationUpgrade","script","Hand of Judgement / Punishment +BonusDamage 3 (CooldownReduction 1 not modelled)","equipped v410 (261130-053559 both clients): Judgement damage checks pass"},
+        new[]{"PerpetuityUpgrade","script","consume GradualSlow +SnareBonusDuration 0.25 (data-only reading)","equipped v410 training (no Shatter consume while equipped: unexercised)"},
         new[]{"FervorUpgrade","script","Hand of Corruption hit grants FervorBuff (haste stacks) 5 s (data-only)","no evidence"},
-        new[]{"ZealNewUpgrade","exception","Inhibitor's Guard: consume on ZealRadius 2.4 / heal 16 (trigger unknown; not modelled)","no evidence"},
-        new[]{"CelerityUpgrade","exception","Inhibitor's Guard haste / damage factor (not modelled)","no evidence"},
-        new[]{"ReturnUpgrade","exception","Wuju Reform recast ability for 3 s (cast pipeline swap; WujuReformRecastAbility objects share the scripts)","no evidence"},
-        new[]{"LawBenderUpgrade","exception","Shatter: Inhibitor's Guard cooldown -4 s (not on the wire)","no evidence"},
-        new[]{"KineticCorruptionUpgrade","exception","Kinetic Energy: Corruption debuff + cooldown (trigger unknown; not modelled)","no evidence"},
+        new[]{"ZealNewUpgrade","exception","Inhibitor's Guard: consume on ZealRadius 2.4 / heal 16 (trigger unknown; not modelled)","equipped v410 training (3 Guards; no consume seen)"},
+        new[]{"CelerityUpgrade","exception","Inhibitor's Guard haste / damage factor (not modelled)","equipped v410 (053559); candidate cause of Hand of Corruption damage +1.2 / +2.1 above prediction (2 ticks)"},
+        new[]{"ReturnUpgrade","exception","Wuju Reform recast ability for 3 s (cast pipeline swap; WujuReformRecastAbility objects share the scripts)","v410 confirmed: 5 WujuReformRecastAbility releases"},
+        new[]{"LawBenderUpgrade","exception","Shatter: Inhibitor's Guard cooldown -4 s (not on the wire)","equipped v410 training only briefly (4 Shatters)"},
+        new[]{"KineticCorruptionUpgrade","exception","Kinetic Energy: Corruption debuff + cooldown (trigger unknown; not modelled)","equipped v410 (053559): 4 Hand of Corruption buffs from KineticEnergyAbility unexplained (recall) = this rite"},
         new[]{"SynergyUpgrade","exception","Judgement / Corruption BonusFactor 0.07 (not modelled)","no evidence"},
-        new[]{"InhibitorUpgrade","generic","ability swap Shatter -> InihibitorShatterAbility (move while casting; cast pipeline)","no evidence"},
+        new[]{"InhibitorUpgrade","generic","ability swap Shatter -> InihibitorShatterAbility (move while casting; cast pipeline)","v410 confirmed: 39 InihibitorShatterAbility releases"},
     };
 
     static readonly List<string> Findings = new List<string> {
@@ -753,6 +764,7 @@ static class VareshGate
             var prefixes = row[4].Split(';');
             var keys = T.C.Keys.Where(k => prefixes.Any(p => k.StartsWith(p + "|", StringComparison.Ordinal))).ToList();
             bool info = row[4].StartsWith("(");
+            if (!info) GateEvidence.Row(keys);
             int n = keys.Sum(k => T.C[k][0]), p2 = keys.Sum(k => T.C[k][1]);
             if (!info) { tn += n; tp += p2; }
             var checks = keys.ToDictionary(k => k, k => (object)(T.C[k][1] + "/" + T.C[k][0]));
@@ -769,12 +781,13 @@ static class VareshGate
         int allN = T.C.Where(kv => !kv.Key.StartsWith("(")).Sum(kv => kv.Value[0]), allP = T.C.Where(kv => !kv.Key.StartsWith("(")).Sum(kv => kv.Value[1]);
         var report = new Dictionary<string, object> {
             { "scope", "Varesh kit scripts (dataserver/Kits/Varesh; retail folder Characters\\Inhibitor, champion type Inhibitor 369797039) replay-seeded against the three v409 recordings with an Inhibitor (Battlerite\\Old\\409\\ClientReplays; provenance of that folder unknown), decoded with dataserver/data/v409 (v409 gameplay = v410). Effects predicted by the scripts are compared with the recorded server on the same tick. Hand flights use the Projectile component on the recorded spawn seed and the recorded removal Target as the hit; Shatter landings use the Strikes Throw component; Powers Combined contacts are the recorded hit effects; the Wuju Reform negate event is the recorded trigger removal." },
-            { "summary", new Dictionary<string, object> { { "kitTableChecks", tn }, { "kitTablePass", tp }, { "kitTableRate", Rate(tp, tn) }, { "allAttributedChecks", allN }, { "allAttributedPass", allP }, { "allAttributedRate", Rate(allP, allN) } } },
+            { "summary", new Dictionary<string, object> { { "byVersion", GateEvidence.Summary() }, { "kitTableChecks", tn }, { "kitTablePass", tp }, { "kitTableRate", Rate(tp, tn) }, { "allAttributedChecks", allN }, { "allAttributedPass", allP }, { "allAttributedRate", Rate(allP, allN) } } },
             { "replays", replays }, { "counts", Counts }, { "measuredSwitches", measured }, { "switchAlternatives", Alternatives }, { "kitTable", table }, { "riteTable", RiteTable.Select(r => (object)new Dictionary<string, object> { { "rite", r[0] }, { "decision", r[1] }, { "mechanism", r[2] }, { "evidence", r[3] } }).ToList() },
             { "otherObjects", cat.Types.Where(x => x.Path != null && x.Path.StartsWith(VareshData.Folder, StringComparison.Ordinal) && !KitTable.Any(r => r[0] == x.Name) && !RiteTable.Any(r => r[0] == x.Name)).OrderBy(x => x.Name).Select(x => (object)new Dictionary<string, object> { { "object", x.Name }, { "decision", x.Name == "Inhibitor" ? "champion" : x.Is("Ability") ? "generic (Cast pipeline)" : "no v409 evidence (legacy / rite variant; scripts registered where named)" } }).ToList() },
             { "checks", T.Json() }, { "distributions", dist },
             { "failures", Fails.ToDictionary(kv => kv.Key, kv => (object)kv.Value) }, { "scripts", scripts }, { "findings", Findings }, { "secondaryEvidence", SecondaryEvidence }, { "remaining", Remaining }, { "libraryRequests", LibraryRequests },
             { "notScored", "'(not visible to the recorder)' rows are predictions whose target was out of the recording client's sight; '(none predicted)' / '(mixed)' rows are stat rises with no or several predicted causes. recall:* rows count recorded Varesh-owned spawns / consumptions explained by a prediction on the same tick. Rows starting with '(' are excluded from the attributed totals." } };
+        Out.WriteLine(GateEvidence.Line());
         Out.WriteLine("kit table " + tp + "/" + tn + " (" + Rate(tp, tn) + "%), all attributed " + allP + "/" + allN + " (" + Rate(allP, allN) + "%)");
         foreach (var kv in Counts) Out.WriteLine("count " + kv.Key + " " + kv.Value);
         var js = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
@@ -812,7 +825,7 @@ static class VareshGate
         "Kinetic Energy contact: impact = first enemy the travel body touches (recorded hit effect); a script-side finder (Radius 0.75 + target radius) gets 5/11 ticks right, so a host travel-contact rule is still to be measured. Travels that touch nobody spawn no Shatter (13/13). 13 impacts on warm-up dummies whose entities are not mirrored are not scored.",
         "Powers Combined contacts are the recorded hit effects (5 contacts); a travel contact finder (Radius 0.75) is not scored.",
         "Wuju Reform: the negate event is the recorded trigger removal; which hits the trance negates (projectiles, melee, areas?) is the host's DirectHitCounter rule and is not scored here. 11 trances expired without trigger.",
-        "Shatter t3216 (260428-084534): two consume targets predicted by the Throw area, one recorded (edge contact); Shatter EnergyGain once vs per character not settled.",
+        "Shatter t3216 (260428-084534): two consume targets predicted by the Throw area, one recorded (edge contact); Shatter EnergyGain once vs per character settled by v410: per character hit (261130-053605: 10 for two dummies, 3/3).",
         "Hand flights: 1 wall and 1 range end mis-timed, 2 hits on the wrong tick (Projectile component).",
         "Cooldown rites (Ruin, Law Bender, Devastation CooldownReduction) are not on the wire.",
     };

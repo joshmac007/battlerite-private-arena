@@ -1,27 +1,250 @@
 {
   "scope": "Ruh Kaan kit scripts (dataserver/Kits/RuhKaan; retail folder Characters\\Harbinger, champion type Harbinger 550061327) replay-seeded against the five v409 recordings with a Harbinger (no v410 recording has Ruh Kaan; v409 gameplay = v410). Decoded with the v409 schema (dataserver/data/v409), scored against v410 catalog constants. Effects predicted by the scripts are compared with the recorded server on the same tick. Flights use the Projectile component on the recorded spawn seed; melee hit lists use the recorded TargetsHit; Consume negations use recorded enemy hits on Ruh Kaan; leap landings and channel ticks are found by the scripts from mirrored poses.",
   "summary": {
-    "kitTableChecks": 2282,
-    "kitTablePass": 2160,
-    "kitTableRate": 94.65,
-    "allAttributedChecks": 2282,
-    "allAttributedPass": 2160,
-    "allAttributedRate": 94.65
+    "byVersion": {
+      "v409": {
+        "recordings": [
+          "240403-053732.clientreplay",
+          "250728-062729.clientreplay",
+          "260424-143941.clientreplay",
+          "260428-175134.clientreplay",
+          "260502-144920.clientreplay"
+        ],
+        "kitTableChecks": 2282,
+        "kitTablePass": 2160,
+        "kitTableRate": 94.65,
+        "allAttributedChecks": 2282,
+        "allAttributedPass": 2160,
+        "allAttributedRate": 94.65,
+        "checks": {
+          "(foreign owner chain)|recall BushStealth": "1/1",
+          "(foreign owner chain)|recall Slow": "1/1",
+          "(host) untargeted removal resolved from the recorded hit effect|ShadowBolt": "1/1",
+          "(negated by a counter buff: no OnHit)|FangOfTheFaceless": "1/1",
+          "(negated by a counter buff: no OnHit)|FangOfTheFacelessSecond": "1/1",
+          "(none predicted)|damage": "42630/42642",
+          "(none predicted)|energy": "0/2",
+          "(none predicted, no damage: hit objects not on the wire)|energy": "0/178",
+          "(not visible to the recorder)|ChargedDefiledBlade buff": "6/6",
+          "(not visible to the recorder)|ClawOfTheWicked buff": "14/14",
+          "(not visible to the recorder)|FangOfTheFaceless buff": "5/5",
+          "(not visible to the recorder)|FangOfTheFacelessSecond buff": "4/4",
+          "(not visible to the recorder)|ShadowBolt buff": "7/7",
+          "(not visible to the recorder)|ShadowClaw buff": "6/6",
+          "(not visible to the recorder)|SinisterStrike buff": "36/36",
+          "(not visible to the recorder)|damage(target health)": "48/48",
+          "(target killed by the hit)|ClawOfTheWicked buff": "1/1",
+          "(target killed by the hit)|FangOfTheFaceless buff": "1/1",
+          "(target killed by the hit)|ShadowBolt buff": "2/2",
+          "(target killed by the hit)|ShadowClaw buff": "1/1",
+          "(target killed by the hit)|SinisterStrike buff": "2/2",
+          "ChargedDefiledBlade|buff:Curse": "32/33",
+          "ChargedDefiledBlade|buff:Silence": "32/33",
+          "ChargedDefiledBlade|damage": "38/38",
+          "ChargedDefiledBlade|duration:Curse": "32/32",
+          "ChargedDefiledBlade|duration:Silence": "32/32",
+          "ChargedDefiledBlade|energy": "28/28",
+          "ChargedDefiledBlade|heal": "40/40",
+          "ChargedDefiledBlade|heal(under enemy damage)": "1/1",
+          "ClawOfTheWicked|buff:Curse": "7/7",
+          "ClawOfTheWicked|buff:Immobilize": "7/7",
+          "ClawOfTheWicked|damage": "94/94",
+          "ClawOfTheWicked|duration:ClawOfTheWickedKnockback": "70/78",
+          "ClawOfTheWicked|duration:Curse": "7/7",
+          "ClawOfTheWicked|duration:Immobilize": "7/7",
+          "ClawOfTheWicked|energy": "60/60",
+          "ClawOfTheWicked|flight:hit": "91/99",
+          "ClawOfTheWicked|flight:other(consistent)": "8/9",
+          "ClawOfTheWicked|flight:rangeEnd": "60/63",
+          "ClawOfTheWicked|heal": "87/89",
+          "ClawOfTheWicked|heal(under enemy damage)": "6/6",
+          "ClawOfTheWicked|knockback:ClawOfTheWickedKnockback": "78/82",
+          "ClawOfTheWicked|knockback:targetWithin0.35": "43/78",
+          "ConsumeBuff|buff:GradualSlow": "29/29",
+          "ConsumeBuff|duration:GradualSlow": "29/29",
+          "ConsumeBuff|negation:hitFinderFound": "13/29",
+          "DefiledBladeSecond|damage": "13/13",
+          "DefiledBladeSecond|energy": "16/16",
+          "DefiledBladeSecond|heal": "11/11",
+          "DefiledBladeSecond|heal(under enemy damage)": "1/1",
+          "DefiledBlade|damage": "37/37",
+          "DefiledBlade|energy": "35/35",
+          "DefiledBlade|heal": "28/28",
+          "FangOfTheFacelessSecond|damage": "5/5",
+          "FangOfTheFacelessSecond|duration:Knockback": "5/5",
+          "FangOfTheFacelessSecond|heal": "7/7",
+          "FangOfTheFacelessSecond|heal(under enemy damage)": "2/2",
+          "FangOfTheFacelessSecond|knockback:Knockback": "5/5",
+          "FangOfTheFacelessSecond|knockback:targetWithin0.35": "4/5",
+          "FangOfTheFaceless|damage": "7/7",
+          "FangOfTheFaceless|duration:Knockback": "8/8",
+          "FangOfTheFaceless|heal": "10/10",
+          "FangOfTheFaceless|heal(under enemy damage)": "1/1",
+          "FangOfTheFaceless|knockback:Knockback": "8/8",
+          "FangOfTheFaceless|knockback:targetWithin0.35": "5/8",
+          "NetherVoidTravelBuff|landing:targets": "4/4",
+          "ShadowBolt|damage": "24/24",
+          "ShadowBolt|duration:Knockback": "17/17",
+          "ShadowBolt|energy": "18/18",
+          "ShadowBolt|flight:other(consistent)": "31/31",
+          "ShadowBolt|flight:rangeEnd": "9/9",
+          "ShadowBolt|flight:untargetedRemovalIsComponentHit": "26/27",
+          "ShadowBolt|knockback:Knockback": "17/17",
+          "ShadowBolt|knockback:targetWithin0.35": "14/17",
+          "ShadowClaw|damage": "17/17",
+          "ShadowClaw|duration:Knockback": "10/11",
+          "ShadowClaw|flight:hit": "18/20",
+          "ShadowClaw|flight:other(consistent)": "1/1",
+          "ShadowClaw|flight:rangeEnd": "8/8",
+          "ShadowClaw|heal": "18/18",
+          "ShadowClaw|heal(under enemy damage)": "1/1",
+          "ShadowClaw|knockback:Knockback": "11/12",
+          "ShadowClaw|knockback:targetWithin0.35": "9/11",
+          "SinisterStrike|buff:Curse": "40/43",
+          "SinisterStrike|damage": "57/63",
+          "SinisterStrike|duration:Curse": "40/40",
+          "SinisterStrike|duration:Knockback": "48/48",
+          "SinisterStrike|energy": "35/39",
+          "SinisterStrike|knockback:Knockback": "48/51",
+          "SinisterStrike|knockback:targetWithin0.35": "46/48",
+          "SinisterStrike|landing:targets": "140/144",
+          "recall:ClawOfTheWickedKnockback|explained": "78/78",
+          "recall:Curse|explained": "79/82",
+          "recall:GradualSlow|explained": "29/29",
+          "recall:Immobilize|explained": "7/7",
+          "recall:Knockback|explained": "89/93",
+          "recall:Silence|explained": "32/32"
+        }
+      },
+      "v410": {
+        "recordings": [
+          "friend-replays\\261130-051452.clientreplay"
+        ],
+        "kitTableChecks": 210,
+        "kitTablePass": 202,
+        "kitTableRate": 96.19,
+        "allAttributedChecks": 210,
+        "allAttributedPass": 202,
+        "allAttributedRate": 96.19,
+        "checks": {
+          "(host) untargeted removal resolved from the recorded hit effect|ShadowBolt": "1/1",
+          "(none predicted)|damage": "3989/3989",
+          "(none predicted, no damage: hit objects not on the wire)|energy": "0/2",
+          "(not visible to the recorder)|ShadowBolt buff": "2/2",
+          "ChargedDefiledBlade|buff:Curse": "6/6",
+          "ChargedDefiledBlade|buff:Silence": "6/6",
+          "ChargedDefiledBlade|damage": "8/8",
+          "ChargedDefiledBlade|duration:Curse": "6/6",
+          "ChargedDefiledBlade|duration:Silence": "6/6",
+          "ChargedDefiledBlade|energy": "6/6",
+          "ChargedDefiledBlade|heal": "8/8",
+          "ClawOfTheWicked|buff:Curse": "5/5",
+          "ClawOfTheWicked|buff:Immobilize": "5/5",
+          "ClawOfTheWicked|damage": "5/5",
+          "ClawOfTheWicked|duration:ClawOfTheWickedKnockback": "4/5",
+          "ClawOfTheWicked|duration:Curse": "5/5",
+          "ClawOfTheWicked|duration:Immobilize": "5/5",
+          "ClawOfTheWicked|energy": "5/5",
+          "ClawOfTheWicked|flight:hit": "5/5",
+          "ClawOfTheWicked|flight:rangeEnd": "1/1",
+          "ClawOfTheWicked|heal": "5/5",
+          "ClawOfTheWicked|knockback:ClawOfTheWickedKnockback": "5/5",
+          "ClawOfTheWicked|knockback:targetWithin0.35": "1/5",
+          "ConsumeBuff|buff:GradualSlow": "1/1",
+          "ConsumeBuff|duration:GradualSlow": "1/1",
+          "ConsumeBuff|negation:hitFinderFound": "0/1",
+          "DefiledBladeSecond|damage": "5/5",
+          "DefiledBladeSecond|energy": "2/2",
+          "DefiledBladeSecond|heal": "2/2",
+          "DefiledBlade|damage": "6/6",
+          "DefiledBlade|energy": "3/3",
+          "DefiledBlade|heal": "3/3",
+          "FangOfTheFaceless|damage": "1/1",
+          "FangOfTheFaceless|duration:Knockback": "1/1",
+          "FangOfTheFaceless|heal": "1/1",
+          "FangOfTheFaceless|knockback:Knockback": "1/1",
+          "FangOfTheFaceless|knockback:targetWithin0.35": "0/1",
+          "NetherVoidTravelBuff|landing:targets": "3/3",
+          "ShadowBolt|damage": "3/3",
+          "ShadowBolt|duration:Knockback": "1/1",
+          "ShadowBolt|energy": "1/1",
+          "ShadowBolt|flight:other(consistent)": "3/3",
+          "ShadowBolt|flight:rangeEnd": "3/3",
+          "ShadowBolt|flight:untargetedRemovalIsComponentHit": "2/3",
+          "ShadowBolt|knockback:Knockback": "1/1",
+          "ShadowBolt|knockback:targetWithin0.35": "1/1",
+          "ShadowClaw|damage": "1/1",
+          "ShadowClaw|duration:Knockback": "1/1",
+          "ShadowClaw|flight:hit": "1/1",
+          "ShadowClaw|heal": "1/1",
+          "ShadowClaw|knockback:Knockback": "1/1",
+          "ShadowClaw|knockback:targetWithin0.35": "1/1",
+          "SinisterStrike|buff:Curse": "2/2",
+          "SinisterStrike|damage": "2/2",
+          "SinisterStrike|duration:Curse": "2/2",
+          "SinisterStrike|duration:Knockback": "2/2",
+          "SinisterStrike|energy": "2/2",
+          "SinisterStrike|knockback:Knockback": "2/2",
+          "SinisterStrike|knockback:targetWithin0.35": "2/2",
+          "SinisterStrike|landing:targets": "5/5",
+          "recall:ClawOfTheWickedKnockback|explained": "5/5",
+          "recall:Curse|explained": "13/13",
+          "recall:GradualSlow|explained": "1/1",
+          "recall:Immobilize|explained": "5/5",
+          "recall:Knockback|explained": "5/5",
+          "recall:Silence|explained": "6/6"
+        }
+      },
+      "replaysDirs": [
+        "D:\\Battlerite replays\\friend-replays"
+      ],
+      "extraRecordings": [
+        {
+          "recording": "250728-062755.clientreplay",
+          "folder": "D:\\Battlerite replays\\friend-replays",
+          "version": 409,
+          "sameMatchAs": "250728-062729.clientreplay",
+          "decision": "dropped (duplicate perspective of a counted match)"
+        },
+        {
+          "recording": "261130-051452.clientreplay",
+          "folder": "D:\\Battlerite replays\\friend-replays",
+          "version": 410,
+          "sameMatchAs": "261130-051444.clientreplay",
+          "decision": "replaces (its client played the champion: owner-only fields)"
+        }
+      ],
+      "combined": {
+        "recordings": 6,
+        "kitTableChecks": 2492,
+        "kitTablePass": 2362,
+        "kitTableRate": 94.78,
+        "allAttributedChecks": 2492,
+        "allAttributedPass": 2362,
+        "allAttributedRate": 94.78
+      }
+    },
+    "kitTableChecks": 2492,
+    "kitTablePass": 2362,
+    "kitTableRate": 94.78,
+    "allAttributedChecks": 2492,
+    "allAttributedPass": 2362,
+    "allAttributedRate": 94.78
   },
   "releases": {
-    "ChargedDefiledBladeAbility": 94,
-    "ClawOfTheWickedAbility": 209,
-    "ConsumeAbility": 56,
-    "DefiledBladeAbility": 155,
-    "DefiledBladeSecondAbility": 85,
-    "FangOfTheFacelessAbility": 28,
-    "FangOfTheFacelessSecondAbility": 19,
+    "ChargedDefiledBladeAbility": 104,
+    "ClawOfTheWickedAbility": 215,
+    "ConsumeAbility": 62,
+    "DefiledBladeAbility": 176,
+    "DefiledBladeSecondAbility": 97,
+    "FangOfTheFacelessAbility": 29,
+    "FangOfTheFacelessSecondAbility": 20,
     "GaloppAbility": 5,
-    "NetherVoidAbility": 4,
-    "ShadowBeastAbility": 16,
-    "ShadowBoltAbility": 52,
-    "ShadowClawAbility": 31,
-    "SinisterStrikeAbility": 143
+    "NetherVoidAbility": 7,
+    "ShadowBeastAbility": 17,
+    "ShadowBoltAbility": 58,
+    "ShadowClawAbility": 32,
+    "SinisterStrikeAbility": 148
   },
   "replays": [
     {
@@ -206,6 +429,38 @@
         "FangOfTheFacelessAbility": 5,
         "FangOfTheFacelessSecondAbility": 3,
         "ShadowBoltAbility": 11
+      },
+      "rites": {
+        "24:1": [
+          "LeechBladeUpgrade",
+          "AgonyUpgrade",
+          "NetherChainsUpgrade",
+          "GorgeUpgrade",
+          "ColdEmbraceUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "261130-051452.clientreplay",
+      "folder": "D:\\Battlerite replays\\friend-replays",
+      "harbinger": [
+        "24:1"
+      ],
+      "ticks": 4042,
+      "scriptedObjects": 72,
+      "releases": {
+        "ChargedDefiledBladeAbility": 10,
+        "DefiledBladeAbility": 21,
+        "DefiledBladeSecondAbility": 12,
+        "ClawOfTheWickedAbility": 6,
+        "SinisterStrikeAbility": 5,
+        "ShadowBoltAbility": 6,
+        "ConsumeAbility": 6,
+        "NetherVoidAbility": 3,
+        "ShadowBeastAbility": 1,
+        "FangOfTheFacelessAbility": 1,
+        "FangOfTheFacelessSecondAbility": 1,
+        "ShadowClawAbility": 1
       },
       "rites": {
         "24:1": [
@@ -429,17 +684,17 @@
       "decision": "script",
       "mechanism": "melee hit list (Strikes); Damage 8 + EnergyGain 5 per enemy character; on a Curse holder +BonusDamage 2 and Ruh Kaan heals BonusHealing 6 (+Leech Blade HealingPerCurseHit 2); the Curse stays",
       "status": "scripted, gated",
-      "checks": 141,
-      "pass": 141,
+      "checks": 162,
+      "pass": 162,
       "rate": 100,
       "byCheck": {
-        "DefiledBladeSecond|damage": "13/13",
-        "DefiledBladeSecond|energy": "16/16",
-        "DefiledBladeSecond|heal": "11/11",
+        "DefiledBladeSecond|damage": "18/18",
+        "DefiledBladeSecond|energy": "18/18",
+        "DefiledBladeSecond|heal": "13/13",
         "DefiledBladeSecond|heal(under enemy damage)": "1/1",
-        "DefiledBlade|damage": "37/37",
-        "DefiledBlade|energy": "35/35",
-        "DefiledBlade|heal": "28/28"
+        "DefiledBlade|damage": "43/43",
+        "DefiledBlade|energy": "38/38",
+        "DefiledBlade|heal": "31/31"
       }
     },
     {
@@ -448,19 +703,19 @@
       "decision": "script",
       "mechanism": "Shadow Energy swing (melee hit list): Damage 18 (+Grim Edge 5) + EnergyGain 5, Curse 2.5 s, Silence SilenceDuration 0.3 (Wicked Strike: rite Duration 0.8); Ruh Kaan heals Healing 12 (+Leech Blade 6); on a Curse holder also +BonusDamage 2 / +BonusHealing 6 (+Leech 2)",
       "status": "scripted, gated",
-      "checks": 269,
-      "pass": 267,
-      "rate": 99.26,
+      "checks": 321,
+      "pass": 319,
+      "rate": 99.38,
       "byCheck": {
-        "ChargedDefiledBlade|buff:Curse": "32/33",
-        "ChargedDefiledBlade|buff:Silence": "32/33",
-        "ChargedDefiledBlade|damage": "38/38",
-        "ChargedDefiledBlade|duration:Curse": "32/32",
-        "ChargedDefiledBlade|duration:Silence": "32/32",
-        "ChargedDefiledBlade|energy": "28/28",
-        "ChargedDefiledBlade|heal": "40/40",
+        "ChargedDefiledBlade|buff:Curse": "38/39",
+        "ChargedDefiledBlade|buff:Silence": "38/39",
+        "ChargedDefiledBlade|damage": "46/46",
+        "ChargedDefiledBlade|duration:Curse": "38/38",
+        "ChargedDefiledBlade|duration:Silence": "38/38",
+        "ChargedDefiledBlade|energy": "34/34",
+        "ChargedDefiledBlade|heal": "48/48",
         "ChargedDefiledBlade|heal(under enemy damage)": "1/1",
-        "recall:Silence|explained": "32/32"
+        "recall:Silence|explained": "38/38"
       }
     },
     {
@@ -469,11 +724,11 @@
       "decision": "generic",
       "mechanism": "debuff 2.5 s (Duration from data) applied by Charged Defiled Blade, Sinister Strike (Nether Chains), Claw (Cold Embrace), Nether Void; read by the scripts\u0027 curse bonuses",
       "status": "generic, gated",
-      "checks": 82,
-      "pass": 79,
-      "rate": 96.34,
+      "checks": 95,
+      "pass": 92,
+      "rate": 96.84,
       "byCheck": {
-        "recall:Curse|explained": "79/82"
+        "recall:Curse|explained": "92/95"
       }
     },
     {
@@ -482,18 +737,18 @@
       "decision": "script",
       "mechanism": "flight = Projectile; hit Damage 30 (+Agony 6 on every hit) + EnergyGain 9, knockback 0.8/0.2 along the flight (KnockbackRules); hit removal (payload -613507725) names no Target: the component hit decides; Affliction debuff (no evidence)",
       "status": "scripted, gated",
-      "checks": 160,
-      "pass": 156,
-      "rate": 97.5,
+      "checks": 176,
+      "pass": 171,
+      "rate": 97.16,
       "byCheck": {
-        "ShadowBolt|damage": "24/24",
-        "ShadowBolt|duration:Knockback": "17/17",
-        "ShadowBolt|energy": "18/18",
-        "ShadowBolt|flight:other(consistent)": "31/31",
-        "ShadowBolt|flight:rangeEnd": "9/9",
-        "ShadowBolt|flight:untargetedRemovalIsComponentHit": "26/27",
-        "ShadowBolt|knockback:Knockback": "17/17",
-        "ShadowBolt|knockback:targetWithin0.35": "14/17"
+        "ShadowBolt|damage": "27/27",
+        "ShadowBolt|duration:Knockback": "18/18",
+        "ShadowBolt|energy": "19/19",
+        "ShadowBolt|flight:other(consistent)": "34/34",
+        "ShadowBolt|flight:rangeEnd": "12/12",
+        "ShadowBolt|flight:untargetedRemovalIsComponentHit": "28/30",
+        "ShadowBolt|knockback:Knockback": "18/18",
+        "ShadowBolt|knockback:targetWithin0.35": "15/18"
       }
     },
     {
@@ -502,26 +757,26 @@
       "decision": "script",
       "mechanism": "flight = Projectile; hit Damage 12 (+Tenacious Demon Drain 3) + EnergyGain 7, Ruh Kaan heals Healing 12 (+Drain 3), pull to KnockbackMinDist 1.6 of Ruh Kaan (distance |owner-target| - 1.6, cap R - 1.6; Duration 0.4 x (0.5 + 0.5 x d/R), R = 7 x 1.12 with Tenacious Demon); Cold Embrace: Curse + Immobilize 1.2 s on every hit",
       "status": "scripted, partial",
-      "checks": 771,
-      "pass": 710,
-      "rate": 92.09,
+      "checks": 837,
+      "pass": 771,
+      "rate": 92.11,
       "byCheck": {
-        "ClawOfTheWicked|buff:Curse": "7/7",
-        "ClawOfTheWicked|buff:Immobilize": "7/7",
-        "ClawOfTheWicked|damage": "94/94",
-        "ClawOfTheWicked|duration:ClawOfTheWickedKnockback": "70/78",
-        "ClawOfTheWicked|duration:Curse": "7/7",
-        "ClawOfTheWicked|duration:Immobilize": "7/7",
-        "ClawOfTheWicked|energy": "60/60",
-        "ClawOfTheWicked|flight:hit": "91/99",
+        "ClawOfTheWicked|buff:Curse": "12/12",
+        "ClawOfTheWicked|buff:Immobilize": "12/12",
+        "ClawOfTheWicked|damage": "99/99",
+        "ClawOfTheWicked|duration:ClawOfTheWickedKnockback": "74/83",
+        "ClawOfTheWicked|duration:Curse": "12/12",
+        "ClawOfTheWicked|duration:Immobilize": "12/12",
+        "ClawOfTheWicked|energy": "65/65",
+        "ClawOfTheWicked|flight:hit": "96/104",
         "ClawOfTheWicked|flight:other(consistent)": "8/9",
-        "ClawOfTheWicked|flight:rangeEnd": "60/63",
-        "ClawOfTheWicked|heal": "87/89",
+        "ClawOfTheWicked|flight:rangeEnd": "61/64",
+        "ClawOfTheWicked|heal": "92/94",
         "ClawOfTheWicked|heal(under enemy damage)": "6/6",
-        "ClawOfTheWicked|knockback:ClawOfTheWickedKnockback": "78/82",
-        "ClawOfTheWicked|knockback:targetWithin0.35": "43/78",
-        "recall:ClawOfTheWickedKnockback|explained": "78/78",
-        "recall:Immobilize|explained": "7/7"
+        "ClawOfTheWicked|knockback:ClawOfTheWickedKnockback": "83/87",
+        "ClawOfTheWicked|knockback:targetWithin0.35": "44/83",
+        "recall:ClawOfTheWickedKnockback|explained": "83/83",
+        "recall:Immobilize|explained": "12/12"
       }
     },
     {
@@ -543,14 +798,14 @@
       "decision": "script",
       "mechanism": "DirectionalShield counter 1.5 s: each negated direct hit -\u003e GradualSlow (Debuff) 1.5 s on the attacker (re-applied per negation); Shadow Fury buff (no evidence)",
       "status": "scripted, partial",
-      "checks": 116,
-      "pass": 100,
-      "rate": 86.21,
+      "checks": 120,
+      "pass": 103,
+      "rate": 85.83,
       "byCheck": {
-        "ConsumeBuff|buff:GradualSlow": "29/29",
-        "ConsumeBuff|duration:GradualSlow": "29/29",
-        "ConsumeBuff|negation:hitFinderFound": "13/29",
-        "recall:GradualSlow|explained": "29/29"
+        "ConsumeBuff|buff:GradualSlow": "30/30",
+        "ConsumeBuff|duration:GradualSlow": "30/30",
+        "ConsumeBuff|negation:hitFinderFound": "13/30",
+        "recall:GradualSlow|explained": "30/30"
       }
     },
     {
@@ -572,19 +827,19 @@
       "decision": "script",
       "mechanism": "TravelBuff; lands on the first tick with age \u003e= synced Duration (post-move): enemies within Radius 2 + SpellCollisionRadius of the landing pose take Damage 12 (+Nether Chains 6 and Curse on every hit) + EnergyGain 6 per character, knockback 0.8/0.2 owner -\u003e target",
       "status": "scripted, gated",
-      "checks": 569,
-      "pass": 543,
-      "rate": 95.43,
+      "checks": 593,
+      "pass": 567,
+      "rate": 95.62,
       "byCheck": {
-        "SinisterStrike|buff:Curse": "40/43",
-        "SinisterStrike|damage": "57/63",
-        "SinisterStrike|duration:Curse": "40/40",
-        "SinisterStrike|duration:Knockback": "48/48",
-        "SinisterStrike|energy": "35/39",
-        "SinisterStrike|knockback:Knockback": "48/51",
-        "SinisterStrike|knockback:targetWithin0.35": "46/48",
-        "SinisterStrike|landing:targets": "140/144",
-        "recall:Knockback|explained": "89/93"
+        "SinisterStrike|buff:Curse": "42/45",
+        "SinisterStrike|damage": "59/65",
+        "SinisterStrike|duration:Curse": "42/42",
+        "SinisterStrike|duration:Knockback": "50/50",
+        "SinisterStrike|energy": "37/41",
+        "SinisterStrike|knockback:Knockback": "50/53",
+        "SinisterStrike|knockback:targetWithin0.35": "48/50",
+        "SinisterStrike|landing:targets": "145/149",
+        "recall:Knockback|explained": "94/98"
       }
     },
     {
@@ -593,11 +848,11 @@
       "decision": "script",
       "mechanism": "TravelBuff leap (PreWait 0.6 + Duration 0.2): landing Radius 1.6 Curse on enemy characters (4 releases, no enemy in range)",
       "status": "scripted, gated",
-      "checks": 4,
-      "pass": 4,
+      "checks": 7,
+      "pass": 7,
       "rate": 100,
       "byCheck": {
-        "NetherVoidTravelBuff|landing:targets": "4/4"
+        "NetherVoidTravelBuff|landing:targets": "7/7"
       }
     },
     {
@@ -606,9 +861,9 @@
       "decision": "script",
       "mechanism": "Shadow Beast AreaMelee hit list: Damage 20, knockback 1/0.25 along the aim (KnockbackRules), Ruh Kaan heals Healing 16 per hit; Parry negates",
       "status": "scripted, partial",
-      "checks": 71,
-      "pass": 67,
-      "rate": 94.37,
+      "checks": 76,
+      "pass": 71,
+      "rate": 93.42,
       "byCheck": {
         "FangOfTheFacelessSecond|damage": "5/5",
         "FangOfTheFacelessSecond|duration:Knockback": "5/5",
@@ -616,12 +871,12 @@
         "FangOfTheFacelessSecond|heal(under enemy damage)": "2/2",
         "FangOfTheFacelessSecond|knockback:Knockback": "5/5",
         "FangOfTheFacelessSecond|knockback:targetWithin0.35": "4/5",
-        "FangOfTheFaceless|damage": "7/7",
-        "FangOfTheFaceless|duration:Knockback": "8/8",
-        "FangOfTheFaceless|heal": "10/10",
+        "FangOfTheFaceless|damage": "8/8",
+        "FangOfTheFaceless|duration:Knockback": "9/9",
+        "FangOfTheFaceless|heal": "11/11",
         "FangOfTheFaceless|heal(under enemy damage)": "1/1",
-        "FangOfTheFaceless|knockback:Knockback": "8/8",
-        "FangOfTheFaceless|knockback:targetWithin0.35": "5/8"
+        "FangOfTheFaceless|knockback:Knockback": "9/9",
+        "FangOfTheFaceless|knockback:targetWithin0.35": "5/9"
       }
     },
     {
@@ -630,19 +885,19 @@
       "decision": "script",
       "mechanism": "Shadow Beast projectile: Damage 20, Ruh Kaan heals 16, pull toward Ruh Kaan (distance |owner-target| - 1.6 capped at Range 4, Duration 0.33 x (0.5 + 0.5 x d/4), input influence)",
       "status": "scripted, partial",
-      "checks": 99,
-      "pass": 93,
-      "rate": 93.94,
+      "checks": 105,
+      "pass": 99,
+      "rate": 94.29,
       "byCheck": {
-        "ShadowClaw|damage": "17/17",
-        "ShadowClaw|duration:Knockback": "10/11",
-        "ShadowClaw|flight:hit": "18/20",
+        "ShadowClaw|damage": "18/18",
+        "ShadowClaw|duration:Knockback": "11/12",
+        "ShadowClaw|flight:hit": "19/21",
         "ShadowClaw|flight:other(consistent)": "1/1",
         "ShadowClaw|flight:rangeEnd": "8/8",
-        "ShadowClaw|heal": "18/18",
+        "ShadowClaw|heal": "19/19",
         "ShadowClaw|heal(under enemy damage)": "1/1",
-        "ShadowClaw|knockback:Knockback": "11/12",
-        "ShadowClaw|knockback:targetWithin0.35": "9/11"
+        "ShadowClaw|knockback:Knockback": "12/13",
+        "ShadowClaw|knockback:targetWithin0.35": "10/12"
       }
     }
   ],
@@ -900,8 +1155,8 @@
       "rate": 100
     },
     "(host) untargeted removal resolved from the recorded hit effect|ShadowBolt": {
-      "n": 1,
-      "pass": 1,
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
     "(negated by a counter buff: no OnHit)|FangOfTheFaceless": {
@@ -915,8 +1170,8 @@
       "rate": 100
     },
     "(none predicted)|damage": {
-      "n": 42642,
-      "pass": 42630,
+      "n": 46631,
+      "pass": 46619,
       "rate": 99.97
     },
     "(none predicted)|energy": {
@@ -925,7 +1180,7 @@
       "rate": 0
     },
     "(none predicted, no damage: hit objects not on the wire)|energy": {
-      "n": 178,
+      "n": 180,
       "pass": 0,
       "rate": 0
     },
@@ -950,8 +1205,8 @@
       "rate": 100
     },
     "(not visible to the recorder)|ShadowBolt buff": {
-      "n": 7,
-      "pass": 7,
+      "n": 9,
+      "pass": 9,
       "rate": 100
     },
     "(not visible to the recorder)|ShadowClaw buff": {
@@ -995,38 +1250,38 @@
       "rate": 100
     },
     "ChargedDefiledBlade|buff:Curse": {
-      "n": 33,
-      "pass": 32,
-      "rate": 96.97
+      "n": 39,
+      "pass": 38,
+      "rate": 97.44
     },
     "ChargedDefiledBlade|buff:Silence": {
-      "n": 33,
-      "pass": 32,
-      "rate": 96.97
+      "n": 39,
+      "pass": 38,
+      "rate": 97.44
     },
     "ChargedDefiledBlade|damage": {
+      "n": 46,
+      "pass": 46,
+      "rate": 100
+    },
+    "ChargedDefiledBlade|duration:Curse": {
       "n": 38,
       "pass": 38,
       "rate": 100
     },
-    "ChargedDefiledBlade|duration:Curse": {
-      "n": 32,
-      "pass": 32,
-      "rate": 100
-    },
     "ChargedDefiledBlade|duration:Silence": {
-      "n": 32,
-      "pass": 32,
+      "n": 38,
+      "pass": 38,
       "rate": 100
     },
     "ChargedDefiledBlade|energy": {
-      "n": 28,
-      "pass": 28,
+      "n": 34,
+      "pass": 34,
       "rate": 100
     },
     "ChargedDefiledBlade|heal": {
-      "n": 40,
-      "pass": 40,
+      "n": 48,
+      "pass": 48,
       "rate": 100
     },
     "ChargedDefiledBlade|heal(under enemy damage)": {
@@ -1035,44 +1290,44 @@
       "rate": 100
     },
     "ClawOfTheWicked|buff:Curse": {
-      "n": 7,
-      "pass": 7,
+      "n": 12,
+      "pass": 12,
       "rate": 100
     },
     "ClawOfTheWicked|buff:Immobilize": {
-      "n": 7,
-      "pass": 7,
+      "n": 12,
+      "pass": 12,
       "rate": 100
     },
     "ClawOfTheWicked|damage": {
-      "n": 94,
-      "pass": 94,
+      "n": 99,
+      "pass": 99,
       "rate": 100
     },
     "ClawOfTheWicked|duration:ClawOfTheWickedKnockback": {
-      "n": 78,
-      "pass": 70,
-      "rate": 89.74
+      "n": 83,
+      "pass": 74,
+      "rate": 89.16
     },
     "ClawOfTheWicked|duration:Curse": {
-      "n": 7,
-      "pass": 7,
+      "n": 12,
+      "pass": 12,
       "rate": 100
     },
     "ClawOfTheWicked|duration:Immobilize": {
-      "n": 7,
-      "pass": 7,
+      "n": 12,
+      "pass": 12,
       "rate": 100
     },
     "ClawOfTheWicked|energy": {
-      "n": 60,
-      "pass": 60,
+      "n": 65,
+      "pass": 65,
       "rate": 100
     },
     "ClawOfTheWicked|flight:hit": {
-      "n": 99,
-      "pass": 91,
-      "rate": 91.92
+      "n": 104,
+      "pass": 96,
+      "rate": 92.31
     },
     "ClawOfTheWicked|flight:other(consistent)": {
       "n": 9,
@@ -1080,14 +1335,14 @@
       "rate": 88.89
     },
     "ClawOfTheWicked|flight:rangeEnd": {
-      "n": 63,
-      "pass": 60,
-      "rate": 95.24
+      "n": 64,
+      "pass": 61,
+      "rate": 95.31
     },
     "ClawOfTheWicked|heal": {
-      "n": 89,
-      "pass": 87,
-      "rate": 97.75
+      "n": 94,
+      "pass": 92,
+      "rate": 97.87
     },
     "ClawOfTheWicked|heal(under enemy damage)": {
       "n": 6,
@@ -1095,43 +1350,43 @@
       "rate": 100
     },
     "ClawOfTheWicked|knockback:ClawOfTheWickedKnockback": {
-      "n": 82,
-      "pass": 78,
-      "rate": 95.12
+      "n": 87,
+      "pass": 83,
+      "rate": 95.4
     },
     "ClawOfTheWicked|knockback:targetWithin0.35": {
-      "n": 78,
-      "pass": 43,
-      "rate": 55.13
+      "n": 83,
+      "pass": 44,
+      "rate": 53.01
     },
     "ConsumeBuff|buff:GradualSlow": {
-      "n": 29,
-      "pass": 29,
+      "n": 30,
+      "pass": 30,
       "rate": 100
     },
     "ConsumeBuff|duration:GradualSlow": {
-      "n": 29,
-      "pass": 29,
+      "n": 30,
+      "pass": 30,
       "rate": 100
     },
     "ConsumeBuff|negation:hitFinderFound": {
-      "n": 29,
+      "n": 30,
       "pass": 13,
-      "rate": 44.83
+      "rate": 43.33
     },
     "DefiledBladeSecond|damage": {
-      "n": 13,
-      "pass": 13,
+      "n": 18,
+      "pass": 18,
       "rate": 100
     },
     "DefiledBladeSecond|energy": {
-      "n": 16,
-      "pass": 16,
+      "n": 18,
+      "pass": 18,
       "rate": 100
     },
     "DefiledBladeSecond|heal": {
-      "n": 11,
-      "pass": 11,
+      "n": 13,
+      "pass": 13,
       "rate": 100
     },
     "DefiledBladeSecond|heal(under enemy damage)": {
@@ -1140,18 +1395,18 @@
       "rate": 100
     },
     "DefiledBlade|damage": {
-      "n": 37,
-      "pass": 37,
+      "n": 43,
+      "pass": 43,
       "rate": 100
     },
     "DefiledBlade|energy": {
-      "n": 35,
-      "pass": 35,
+      "n": 38,
+      "pass": 38,
       "rate": 100
     },
     "DefiledBlade|heal": {
-      "n": 28,
-      "pass": 28,
+      "n": 31,
+      "pass": 31,
       "rate": 100
     },
     "FangOfTheFacelessSecond|damage": {
@@ -1185,18 +1440,18 @@
       "rate": 80
     },
     "FangOfTheFaceless|damage": {
-      "n": 7,
-      "pass": 7,
-      "rate": 100
-    },
-    "FangOfTheFaceless|duration:Knockback": {
       "n": 8,
       "pass": 8,
       "rate": 100
     },
+    "FangOfTheFaceless|duration:Knockback": {
+      "n": 9,
+      "pass": 9,
+      "rate": 100
+    },
     "FangOfTheFaceless|heal": {
-      "n": 10,
-      "pass": 10,
+      "n": 11,
+      "pass": 11,
       "rate": 100
     },
     "FangOfTheFaceless|heal(under enemy damage)": {
@@ -1205,74 +1460,74 @@
       "rate": 100
     },
     "FangOfTheFaceless|knockback:Knockback": {
-      "n": 8,
-      "pass": 8,
-      "rate": 100
-    },
-    "FangOfTheFaceless|knockback:targetWithin0.35": {
-      "n": 8,
-      "pass": 5,
-      "rate": 62.5
-    },
-    "NetherVoidTravelBuff|landing:targets": {
-      "n": 4,
-      "pass": 4,
-      "rate": 100
-    },
-    "ShadowBolt|damage": {
-      "n": 24,
-      "pass": 24,
-      "rate": 100
-    },
-    "ShadowBolt|duration:Knockback": {
-      "n": 17,
-      "pass": 17,
-      "rate": 100
-    },
-    "ShadowBolt|energy": {
-      "n": 18,
-      "pass": 18,
-      "rate": 100
-    },
-    "ShadowBolt|flight:other(consistent)": {
-      "n": 31,
-      "pass": 31,
-      "rate": 100
-    },
-    "ShadowBolt|flight:rangeEnd": {
       "n": 9,
       "pass": 9,
       "rate": 100
     },
-    "ShadowBolt|flight:untargetedRemovalIsComponentHit": {
+    "FangOfTheFaceless|knockback:targetWithin0.35": {
+      "n": 9,
+      "pass": 5,
+      "rate": 55.56
+    },
+    "NetherVoidTravelBuff|landing:targets": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "ShadowBolt|damage": {
       "n": 27,
-      "pass": 26,
-      "rate": 96.3
+      "pass": 27,
+      "rate": 100
+    },
+    "ShadowBolt|duration:Knockback": {
+      "n": 18,
+      "pass": 18,
+      "rate": 100
+    },
+    "ShadowBolt|energy": {
+      "n": 19,
+      "pass": 19,
+      "rate": 100
+    },
+    "ShadowBolt|flight:other(consistent)": {
+      "n": 34,
+      "pass": 34,
+      "rate": 100
+    },
+    "ShadowBolt|flight:rangeEnd": {
+      "n": 12,
+      "pass": 12,
+      "rate": 100
+    },
+    "ShadowBolt|flight:untargetedRemovalIsComponentHit": {
+      "n": 30,
+      "pass": 28,
+      "rate": 93.33
     },
     "ShadowBolt|knockback:Knockback": {
-      "n": 17,
-      "pass": 17,
+      "n": 18,
+      "pass": 18,
       "rate": 100
     },
     "ShadowBolt|knockback:targetWithin0.35": {
-      "n": 17,
-      "pass": 14,
-      "rate": 82.35
+      "n": 18,
+      "pass": 15,
+      "rate": 83.33
     },
     "ShadowClaw|damage": {
-      "n": 17,
-      "pass": 17,
+      "n": 18,
+      "pass": 18,
       "rate": 100
     },
     "ShadowClaw|duration:Knockback": {
-      "n": 11,
-      "pass": 10,
-      "rate": 90.91
+      "n": 12,
+      "pass": 11,
+      "rate": 91.67
     },
     "ShadowClaw|flight:hit": {
-      "n": 20,
-      "pass": 18,
-      "rate": 90
+      "n": 21,
+      "pass": 19,
+      "rate": 90.48
     },
     "ShadowClaw|flight:other(consistent)": {
       "n": 1,
@@ -1285,8 +1540,8 @@
       "rate": 100
     },
     "ShadowClaw|heal": {
-      "n": 18,
-      "pass": 18,
+      "n": 19,
+      "pass": 19,
       "rate": 100
     },
     "ShadowClaw|heal(under enemy damage)": {
@@ -1295,167 +1550,167 @@
       "rate": 100
     },
     "ShadowClaw|knockback:Knockback": {
-      "n": 12,
-      "pass": 11,
-      "rate": 91.67
+      "n": 13,
+      "pass": 12,
+      "rate": 92.31
     },
     "ShadowClaw|knockback:targetWithin0.35": {
-      "n": 11,
-      "pass": 9,
-      "rate": 81.82
+      "n": 12,
+      "pass": 10,
+      "rate": 83.33
     },
     "SinisterStrike|buff:Curse": {
-      "n": 43,
-      "pass": 40,
-      "rate": 93.02
+      "n": 45,
+      "pass": 42,
+      "rate": 93.33
     },
     "SinisterStrike|damage": {
-      "n": 63,
-      "pass": 57,
-      "rate": 90.48
+      "n": 65,
+      "pass": 59,
+      "rate": 90.77
     },
     "SinisterStrike|duration:Curse": {
-      "n": 40,
-      "pass": 40,
+      "n": 42,
+      "pass": 42,
       "rate": 100
     },
     "SinisterStrike|duration:Knockback": {
-      "n": 48,
-      "pass": 48,
+      "n": 50,
+      "pass": 50,
       "rate": 100
     },
     "SinisterStrike|energy": {
-      "n": 39,
-      "pass": 35,
-      "rate": 89.74
+      "n": 41,
+      "pass": 37,
+      "rate": 90.24
     },
     "SinisterStrike|knockback:Knockback": {
-      "n": 51,
-      "pass": 48,
-      "rate": 94.12
+      "n": 53,
+      "pass": 50,
+      "rate": 94.34
     },
     "SinisterStrike|knockback:targetWithin0.35": {
-      "n": 48,
-      "pass": 46,
-      "rate": 95.83
+      "n": 50,
+      "pass": 48,
+      "rate": 96
     },
     "SinisterStrike|landing:targets": {
-      "n": 144,
-      "pass": 140,
-      "rate": 97.22
+      "n": 149,
+      "pass": 145,
+      "rate": 97.32
     },
     "recall:ClawOfTheWickedKnockback|explained": {
-      "n": 78,
-      "pass": 78,
+      "n": 83,
+      "pass": 83,
       "rate": 100
     },
     "recall:Curse|explained": {
-      "n": 82,
-      "pass": 79,
-      "rate": 96.34
+      "n": 95,
+      "pass": 92,
+      "rate": 96.84
     },
     "recall:GradualSlow|explained": {
-      "n": 29,
-      "pass": 29,
+      "n": 30,
+      "pass": 30,
       "rate": 100
     },
     "recall:Immobilize|explained": {
-      "n": 7,
-      "pass": 7,
+      "n": 12,
+      "pass": 12,
       "rate": 100
     },
     "recall:Knockback|explained": {
-      "n": 93,
-      "pass": 89,
-      "rate": 95.7
+      "n": 98,
+      "pass": 94,
+      "rate": 95.92
     },
     "recall:Silence|explained": {
-      "n": 32,
-      "pass": 32,
+      "n": 38,
+      "pass": 38,
       "rate": 100
     }
   },
   "distributions": {
     "ClawOfTheWicked -\u003e ClawOfTheWickedKnockback recorded at age (ms)": {
-      "n": 80,
+      "n": 85,
       "median": 169,
-      "p90": 272,
+      "p90": 271,
       "max": 340
     },
     "ClawOfTheWicked -\u003e Curse recorded at age (ms)": {
-      "n": 8,
+      "n": 13,
       "median": 171,
-      "p90": 272,
+      "p90": 237,
       "max": 272
     },
     "ClawOfTheWicked -\u003e Immobilize recorded at age (ms)": {
-      "n": 8,
+      "n": 13,
       "median": 171,
-      "p90": 272,
+      "p90": 237,
       "max": 272
     },
     "ClawOfTheWicked ClawOfTheWickedKnockback TargetPosition error (m)": {
-      "n": 78,
-      "median": 0.319,
+      "n": 83,
+      "median": 0.32,
       "p90": 0.608,
       "max": 1
     },
     "ClawOfTheWicked ClawOfTheWickedKnockback push angle vs ownerPost-\u003etarget (deg)": {
-      "n": 76,
-      "median": 174.156,
-      "p90": 178.963,
+      "n": 81,
+      "median": 173.785,
+      "p90": 178.95,
       "max": 179.921
     },
     "ClawOfTheWicked ClawOfTheWickedKnockback push angle vs ownerPre-\u003etarget (deg)": {
-      "n": 76,
-      "median": 174.083,
-      "p90": 179.319,
+      "n": 81,
+      "median": 173.849,
+      "p90": 179.211,
       "max": 179.907
     },
     "ClawOfTheWicked ClawOfTheWickedKnockback push angle vs predicted dir (deg)": {
-      "n": 76,
+      "n": 81,
       "median": 6.151,
-      "p90": 13.076,
+      "p90": 12.715,
       "max": 41.827
     },
     "ClawOfTheWicked ClawOfTheWickedKnockback |TargetPosition - P0post| (m)": {
-      "n": 78,
+      "n": 83,
       "median": 2.662,
-      "p90": 5.706,
+      "p90": 5.692,
       "max": 6.165
     },
     "ConsumeBuff -\u003e GradualSlow recorded at age (ms)": {
-      "n": 28,
-      "median": 747,
+      "n": 29,
+      "median": 745,
       "p90": 1355,
       "max": 1389
     },
     "FangOfTheFaceless Knockback TargetPosition error (m)": {
-      "n": 8,
+      "n": 9,
       "median": 0.321,
       "p90": 2.138,
       "max": 2.138
     },
     "FangOfTheFaceless Knockback push angle vs ownerPost-\u003etarget (deg)": {
-      "n": 8,
-      "median": 22.925,
+      "n": 9,
+      "median": 17.363,
       "p90": 26.807,
       "max": 26.807
     },
     "FangOfTheFaceless Knockback push angle vs ownerPre-\u003etarget (deg)": {
-      "n": 8,
-      "median": 19.373,
+      "n": 9,
+      "median": 18.505,
       "p90": 28.021,
       "max": 28.021
     },
     "FangOfTheFaceless Knockback push angle vs predicted dir (deg)": {
-      "n": 8,
+      "n": 9,
       "median": 21.852,
       "p90": 87.663,
       "max": 87.663
     },
     "FangOfTheFaceless Knockback |TargetPosition - P0post| (m)": {
-      "n": 8,
+      "n": 9,
       "median": 1.133,
       "p90": 1.532,
       "max": 1.532
@@ -1491,163 +1746,163 @@
       "max": 1.494
     },
     "NetherVoidTravelBuff landing dist miss": {
-      "n": 3,
-      "median": 3.132,
+      "n": 4,
+      "median": 3.388,
       "p90": 3.494,
       "max": 3.494
     },
     "ShadowBolt -\u003e Knockback recorded at age (ms)": {
-      "n": 21,
+      "n": 22,
       "median": 203,
       "p90": 373,
       "max": 406
     },
     "ShadowBolt Knockback TargetPosition error (m)": {
-      "n": 17,
-      "median": 0.106,
+      "n": 18,
+      "median": 0.114,
       "p90": 0.449,
       "max": 0.579
     },
     "ShadowBolt Knockback push angle vs ownerPost-\u003etarget (deg)": {
-      "n": 17,
-      "median": 23.808,
+      "n": 18,
+      "median": 26.383,
       "p90": 29.652,
       "max": 29.685
     },
     "ShadowBolt Knockback push angle vs ownerPre-\u003etarget (deg)": {
-      "n": 17,
-      "median": 23.808,
+      "n": 18,
+      "median": 26.275,
       "p90": 29.685,
       "max": 30.362
     },
     "ShadowBolt Knockback push angle vs predicted dir (deg)": {
-      "n": 17,
-      "median": 24.536,
+      "n": 18,
+      "median": 27.304,
       "p90": 48.493,
       "max": 56.369
     },
     "ShadowBolt Knockback |TargetPosition - P0post| (m)": {
-      "n": 17,
-      "median": 0.78,
+      "n": 18,
+      "median": 0.805,
       "p90": 1.19,
       "max": 1.356
     },
     "ShadowClaw -\u003e Knockback recorded at age (ms)": {
-      "n": 11,
+      "n": 12,
       "median": 203,
       "p90": 339,
       "max": 339
     },
     "ShadowClaw Knockback TargetPosition error (m)": {
-      "n": 11,
-      "median": 0.21,
+      "n": 12,
+      "median": 0.242,
       "p90": 0.587,
       "max": 0.615
     },
     "ShadowClaw Knockback push angle vs ownerPost-\u003etarget (deg)": {
-      "n": 11,
+      "n": 12,
       "median": 162.92,
       "p90": 172.263,
       "max": 177.103
     },
     "ShadowClaw Knockback push angle vs ownerPre-\u003etarget (deg)": {
-      "n": 11,
+      "n": 12,
       "median": 162.785,
       "p90": 172.354,
       "max": 177.169
     },
     "ShadowClaw Knockback push angle vs predicted dir (deg)": {
-      "n": 11,
-      "median": 16.991,
-      "p90": 23.368,
-      "max": 30.597
+      "n": 12,
+      "median": 17.709,
+      "p90": 30.597,
+      "max": 44.748
     },
     "ShadowClaw Knockback |TargetPosition - P0post| (m)": {
-      "n": 11,
+      "n": 12,
       "median": 3.238,
       "p90": 4.341,
       "max": 4.957
     },
     "SinisterStrike -\u003e Curse recorded at age (ms)": {
-      "n": 48,
+      "n": 50,
       "median": 305,
       "p90": 306,
       "max": 308
     },
     "SinisterStrike -\u003e Knockback recorded at age (ms)": {
-      "n": 60,
+      "n": 62,
       "median": 305,
-      "p90": 307,
+      "p90": 306,
       "max": 339
     },
     "SinisterStrike Knockback TargetPosition error (m)": {
-      "n": 48,
-      "median": 0.045,
+      "n": 50,
+      "median": 0.059,
       "p90": 0.238,
       "max": 2.098
     },
     "SinisterStrike Knockback push angle vs ownerPost-\u003etarget (deg)": {
-      "n": 48,
-      "median": 19.556,
+      "n": 50,
+      "median": 19.085,
       "p90": 34.514,
       "max": 117.789
     },
     "SinisterStrike Knockback push angle vs ownerPre-\u003etarget (deg)": {
-      "n": 48,
-      "median": 16.1,
+      "n": 50,
+      "median": 15.424,
       "p90": 39.433,
       "max": 117.789
     },
     "SinisterStrike Knockback push angle vs predicted dir (deg)": {
-      "n": 48,
-      "median": 19.556,
+      "n": 50,
+      "median": 19.085,
       "p90": 34.514,
       "max": 117.789
     },
     "SinisterStrike Knockback |TargetPosition - P0post| (m)": {
-      "n": 48,
-      "median": 0.905,
+      "n": 50,
+      "median": 0.975,
       "p90": 1.164,
       "max": 2.025
     },
     "SinisterStrike landing dist hit": {
-      "n": 83,
+      "n": 85,
       "median": 1.584,
-      "p90": 2.364,
+      "p90": 2.365,
       "max": 2.775
     },
     "SinisterStrike landing dist miss": {
-      "n": 94,
+      "n": 95,
       "median": 2.987,
-      "p90": 3.708,
+      "p90": 3.716,
       "max": 3.991
     },
     "SinisterStrike recorded hit tick - predicted landing tick": {
-      "n": 83,
+      "n": 85,
       "median": 0,
       "p90": 0,
       "max": 1
     }
   },
   "removalPayloads": {
-    "ClawOfTheWicked -\u003e ClawOfTheWickedKnockback on its removal tick (removal tick Target)": 80,
-    "ClawOfTheWicked -\u003e Curse on its removal tick (removal tick Target)": 8,
-    "ClawOfTheWicked -\u003e Immobilize on its removal tick (removal tick Target)": 8,
+    "ClawOfTheWicked -\u003e ClawOfTheWickedKnockback on its removal tick (removal tick Target)": 85,
+    "ClawOfTheWicked -\u003e Curse on its removal tick (removal tick Target)": 13,
+    "ClawOfTheWicked -\u003e Immobilize on its removal tick (removal tick Target)": 13,
     "Consume negation source BladeStrike": 1,
     "Consume negation source SlicingWinds": 7,
     "Consume negation source SlicingWindsSecond": 1,
     "Consume negation source SwordSlash": 2,
     "Consume negation source SwordSlashSecond": 4,
     "Consume negation source VolatileWaterHeavy": 1,
-    "ShadowBolt -\u003e Knockback on its removal tick (removal tick -613507725)": 21,
-    "ShadowClaw -\u003e Knockback on its removal tick (removal tick Target)": 11,
+    "ShadowBolt -\u003e Knockback on its removal tick (removal tick -613507725)": 22,
+    "ShadowClaw -\u003e Knockback on its removal tick (removal tick Target)": 12,
     "SinisterStrike landing: synced Duration 0.23 recorded at age 7.0 ticks (238 ms)": 1,
     "SinisterStrike landing: synced Duration 0.23 recorded at age 7.0 ticks (239 ms)": 1,
-    "SinisterStrike landing: synced Duration 0.25 recorded at age 8.0 ticks (271 ms)": 3,
+    "SinisterStrike landing: synced Duration 0.25 recorded at age 8.0 ticks (271 ms)": 4,
     "SinisterStrike landing: synced Duration 0.25 recorded at age 8.0 ticks (273 ms)": 3,
     "SinisterStrike landing: synced Duration 0.25 recorded at age 8.1 ticks (274 ms)": 2,
     "SinisterStrike landing: synced Duration 0.26 recorded at age 8.0 ticks (271 ms)": 6,
-    "SinisterStrike landing: synced Duration 0.26 recorded at age 8.0 ticks (272 ms)": 1,
+    "SinisterStrike landing: synced Duration 0.26 recorded at age 8.0 ticks (272 ms)": 2,
     "SinisterStrike landing: synced Duration 0.27 recorded at age 9.0 ticks (305 ms)": 1,
     "SinisterStrike landing: synced Duration 0.28 recorded at age 9.0 ticks (305 ms)": 1,
     "SinisterStrike landing: synced Duration 0.29 recorded at age 9.0 ticks (305 ms)": 4,
@@ -1658,76 +1913,76 @@
     "SinisterStrike landing: synced Duration 0.30 recorded at age 9.0 ticks (305 ms)": 25,
     "SinisterStrike landing: synced Duration 0.30 recorded at age 9.0 ticks (306 ms)": 6,
     "SinisterStrike landing: synced Duration 0.30 recorded at age 9.0 ticks (307 ms)": 2,
-    "fields ChargedDefiledBlade [TargetsHit,Team,ServerCreateTime,Owner,AbilityType]": 64,
-    "fields ClawOfTheWicked [Range,StartPosition,Direction,OriginalOwner,Team,ServerCreateTime,Owner,AbilityType]": 171,
-    "fields ClawOfTheWickedKnockback [TargetPosition,Duration,Team,ServerCreateTime,Target,Owner,AbilityType]": 80,
-    "fields ConsumeBuff [Duration,Team,ServerCreateTime,Target,Owner,AbilityType]": 56,
-    "fields Curse [Duration,Team,ServerCreateTime,Target,Owner,AbilityType]": 91,
-    "fields DefiledBlade [TargetsHit,Team,ServerCreateTime,Owner,AbilityType]": 88,
-    "fields DefiledBladeSecond [TargetsHit,Team,ServerCreateTime,Owner,AbilityType]": 37,
-    "fields FangOfTheFaceless [TargetsHit,Team,ServerCreateTime,Owner,AbilityType]": 17,
-    "fields FangOfTheFacelessSecond [TargetsHit,Team,ServerCreateTime,Owner,AbilityType]": 12,
-    "fields NetherVoidTravelBuff [TargetPosition,Direction,Duration,Team,ServerCreateTime,Target,Owner,AbilityType]": 4,
-    "fields ShadowBeastBuff [Duration,Team,ServerCreateTime,Target,Owner,AbilityType]": 16,
-    "fields ShadowBolt [Range,StartPosition,Direction,OriginalOwner,Team,ServerCreateTime,Owner,AbilityType]": 40,
-    "fields ShadowClaw [Range,StartPosition,Direction,OriginalOwner,Team,ServerCreateTime,Owner,AbilityType]": 29,
-    "fields SinisterStrike [TargetPosition,Direction,Duration,Team,ServerCreateTime,Target,Owner,AbilityType]": 145,
-    "payload ChargedDefiledBlade: []": 64,
+    "fields ChargedDefiledBlade [TargetsHit,Team,ServerCreateTime,Owner,AbilityType]": 74,
+    "fields ClawOfTheWicked [Range,StartPosition,Direction,OriginalOwner,Team,ServerCreateTime,Owner,AbilityType]": 177,
+    "fields ClawOfTheWickedKnockback [TargetPosition,Duration,Team,ServerCreateTime,Target,Owner,AbilityType]": 85,
+    "fields ConsumeBuff [Duration,Team,ServerCreateTime,Target,Owner,AbilityType]": 62,
+    "fields Curse [Duration,Team,ServerCreateTime,Target,Owner,AbilityType]": 104,
+    "fields DefiledBlade [TargetsHit,Team,ServerCreateTime,Owner,AbilityType]": 109,
+    "fields DefiledBladeSecond [TargetsHit,Team,ServerCreateTime,Owner,AbilityType]": 49,
+    "fields FangOfTheFaceless [TargetsHit,Team,ServerCreateTime,Owner,AbilityType]": 18,
+    "fields FangOfTheFacelessSecond [TargetsHit,Team,ServerCreateTime,Owner,AbilityType]": 13,
+    "fields NetherVoidTravelBuff [TargetPosition,Direction,Duration,Team,ServerCreateTime,Target,Owner,AbilityType]": 7,
+    "fields ShadowBeastBuff [Duration,Team,ServerCreateTime,Target,Owner,AbilityType]": 17,
+    "fields ShadowBolt [Range,StartPosition,Direction,OriginalOwner,Team,ServerCreateTime,Owner,AbilityType]": 46,
+    "fields ShadowClaw [Range,StartPosition,Direction,OriginalOwner,Team,ServerCreateTime,Owner,AbilityType]": 30,
+    "fields SinisterStrike [TargetPosition,Direction,Duration,Team,ServerCreateTime,Target,Owner,AbilityType]": 150,
+    "payload ChargedDefiledBlade: []": 74,
     "payload ClawOfTheWicked: [-1242974177,Negated]": 2,
     "payload ClawOfTheWicked: [-1404948945,262886846,-6723727]": 7,
-    "payload ClawOfTheWicked: [-1913042087,-845891075]": 63,
-    "payload ClawOfTheWicked: [Target]": 99,
-    "payload ConsumeBuff: [-1335249111,-436697301]": 12,
-    "payload ConsumeBuff: [-1335249111]": 25,
-    "payload ConsumeBuff: [Duration]": 19,
-    "payload DefiledBlade: []": 88,
-    "payload DefiledBladeSecond: []": 37,
-    "payload FangOfTheFaceless: []": 17,
-    "payload FangOfTheFacelessSecond: []": 12,
-    "payload NetherVoidTravelBuff: []": 4,
+    "payload ClawOfTheWicked: [-1913042087,-845891075]": 64,
+    "payload ClawOfTheWicked: [Target]": 104,
+    "payload ConsumeBuff: [-1335249111,-436697301]": 13,
+    "payload ConsumeBuff: [-1335249111]": 26,
+    "payload ConsumeBuff: [Duration]": 23,
+    "payload DefiledBlade: []": 109,
+    "payload DefiledBladeSecond: []": 49,
+    "payload FangOfTheFaceless: []": 18,
+    "payload FangOfTheFacelessSecond: []": 13,
+    "payload NetherVoidTravelBuff: []": 7,
     "payload ShadowBolt: [-1404948945,262886846,-6723727]": 4,
-    "payload ShadowBolt: [-1913042087,-845891075]": 9,
-    "payload ShadowBolt: [-613507725]": 27,
+    "payload ShadowBolt: [-1913042087,-845891075]": 12,
+    "payload ShadowBolt: [-613507725]": 30,
     "payload ShadowClaw: [-1404948945,262886846,-6723727]": 1,
     "payload ShadowClaw: [-1913042087,-845891075]": 8,
-    "payload ShadowClaw: [Target]": 20,
-    "payload SinisterStrike: []": 145,
-    "spawn AbilityStateSystem ability 0": 8,
-    "spawn ArenaItemSystem ability 0": 10,
-    "spawn BattleriteStateSystem ability 0": 7,
+    "payload ShadowClaw: [Target]": 21,
+    "payload SinisterStrike: []": 150,
+    "spawn AbilityStateSystem ability 0": 9,
+    "spawn ArenaItemSystem ability 0": 11,
+    "spawn BattleriteStateSystem ability 0": 8,
     "spawn BushStealth ability 0 on self": 1,
-    "spawn ChargedDefiledBlade ability ChargedDefiledBladeAbility": 64,
-    "spawn ClawOfTheWicked ability ClawOfTheWickedAbility": 171,
-    "spawn ClawOfTheWickedKnockback ability ClawOfTheWickedAbility on other": 80,
-    "spawn ConsumeBuff ability ConsumeAbility on self": 56,
-    "spawn Curse ability ChargedDefiledBladeAbility on other": 35,
-    "spawn Curse ability ClawOfTheWickedAbility on other": 8,
-    "spawn Curse ability SinisterStrikeAbility on other": 48,
-    "spawn DefiledBlade ability DefiledBladeAbility": 88,
-    "spawn DefiledBladeSecond ability DefiledBladeSecondAbility": 37,
-    "spawn EffectEventSpell ability 0 on other": 269,
-    "spawn EffectEventSpell ability 0 on self": 80,
-    "spawn FangOfTheFaceless ability FangOfTheFacelessAbility": 17,
-    "spawn FangOfTheFacelessSecond ability FangOfTheFacelessSecondAbility": 12,
+    "spawn ChargedDefiledBlade ability ChargedDefiledBladeAbility": 74,
+    "spawn ClawOfTheWicked ability ClawOfTheWickedAbility": 177,
+    "spawn ClawOfTheWickedKnockback ability ClawOfTheWickedAbility on other": 85,
+    "spawn ConsumeBuff ability ConsumeAbility on self": 62,
+    "spawn Curse ability ChargedDefiledBladeAbility on other": 41,
+    "spawn Curse ability ClawOfTheWickedAbility on other": 13,
+    "spawn Curse ability SinisterStrikeAbility on other": 50,
+    "spawn DefiledBlade ability DefiledBladeAbility": 109,
+    "spawn DefiledBladeSecond ability DefiledBladeSecondAbility": 49,
+    "spawn EffectEventSpell ability 0 on other": 274,
+    "spawn EffectEventSpell ability 0 on self": 88,
+    "spawn FangOfTheFaceless ability FangOfTheFacelessAbility": 18,
+    "spawn FangOfTheFacelessSecond ability FangOfTheFacelessSecondAbility": 13,
     "spawn Galopp ability GaloppAbility on self": 5,
-    "spawn GradualSlow ability ConsumeAbility on other": 29,
-    "spawn HideCharacterBuff ability 0 on self": 1,
-    "spawn Immobilize ability ClawOfTheWickedAbility on other": 8,
-    "spawn Knockback ability FangOfTheFacelessAbility on other": 12,
+    "spawn GradualSlow ability ConsumeAbility on other": 30,
+    "spawn HideCharacterBuff ability 0 on self": 2,
+    "spawn Immobilize ability ClawOfTheWickedAbility on other": 13,
+    "spawn Knockback ability FangOfTheFacelessAbility on other": 13,
     "spawn Knockback ability FangOfTheFacelessSecondAbility on other": 7,
-    "spawn Knockback ability ShadowBoltAbility on other": 23,
-    "spawn Knockback ability ShadowClawAbility on other": 11,
-    "spawn Knockback ability SinisterStrikeAbility on other": 61,
-    "spawn MountBuff ability 0 on self": 13,
-    "spawn NetherVoidTravelBuff ability NetherVoidAbility on self": 4,
-    "spawn RoundFinishedCC ability 0 on self": 5,
-    "spawn ShadowBeastBuff ability ShadowBeastAbility on self": 16,
-    "spawn ShadowBolt ability ShadowBoltAbility": 40,
-    "spawn ShadowClaw ability ShadowClawAbility": 29,
-    "spawn Silence ability ChargedDefiledBladeAbility on other": 35,
-    "spawn SinisterStrike ability SinisterStrikeAbility on self": 145,
+    "spawn Knockback ability ShadowBoltAbility on other": 24,
+    "spawn Knockback ability ShadowClawAbility on other": 12,
+    "spawn Knockback ability SinisterStrikeAbility on other": 63,
+    "spawn MountBuff ability 0 on self": 15,
+    "spawn NetherVoidTravelBuff ability NetherVoidAbility on self": 7,
+    "spawn RoundFinishedCC ability 0 on self": 6,
+    "spawn ShadowBeastBuff ability ShadowBeastAbility on self": 17,
+    "spawn ShadowBolt ability ShadowBoltAbility": 46,
+    "spawn ShadowClaw ability ShadowClawAbility": 30,
+    "spawn Silence ability ChargedDefiledBladeAbility on other": 41,
+    "spawn SinisterStrike ability SinisterStrikeAbility on self": 150,
     "spawn Slow ability MountAbility on other": 1,
-    "spawn SpawnSummonBuff ability 0 on self": 4
+    "spawn SpawnSummonBuff ability 0 on self": 5
   },
   "failures": {
     "(none predicted, no damage: hit objects not on the wire)|energy": [
@@ -1849,7 +2104,8 @@
     "FangOfTheFaceless|knockback:targetWithin0.35": [
       "240403-053732 t7823 Knockback err 2.14",
       "240403-053732 t16056 Knockback err 0.71",
-      "250728-062729 t9512 Knockback err 0.39"
+      "250728-062729 t9512 Knockback err 0.39",
+      "261130-051452 t3627 Knockback err 0.47"
     ],
     "SinisterStrike|knockback:targetWithin0.35": [
       "240403-053732 t8110 Knockback err 2.10",
@@ -1892,13 +2148,15 @@
       "260428-175134 t2168 recorded 0.310000002384186 predicted 0.3309412",
       "260428-175134 t2518 recorded 0.270000010728836 predicted 0.2848148",
       "260428-175134 t2694 recorded 0.259999990463257 predicted 0.2767026",
-      "260502-144920 t7452 recorded 0.310000002384186 predicted 0.3238514"
+      "260502-144920 t7452 recorded 0.310000002384186 predicted 0.3238514",
+      "261130-051452 t1691 recorded 0.28999999165535 predicted 0.3082238"
     ],
     "ShadowClaw|duration:Knockback": [
       "250728-062729 t3487 recorded 0.270000010728836 predicted 0.2814449"
     ],
     "ShadowBolt|flight:untargetedRemovalIsComponentHit": [
-      "250728-062729 t3554 predicted none recorded hit effect on 22:1"
+      "250728-062729 t3554 predicted none recorded hit effect on 22:1",
+      "261130-051452 t1567 predicted none recorded hit effect on 18:1"
     ],
     "FangOfTheFacelessSecond|knockback:targetWithin0.35": [
       "250728-062729 t9471 Knockback err 0.37"

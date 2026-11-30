@@ -166,6 +166,10 @@ namespace DataHost.Kits.Destiny
             public static float BounceRespawnExtra = 0.0f;
             /// <summary>Pinball contact damage = DamageList[k] (40, 32, 24, 16, 8) with k counted over the whole ultimate (bounces included).</summary>
             public static bool PinballDamageList = true;
+            /// <summary>Each bounce (a new Pinball / PinballLast object inside the same ultimate) also advances the DamageList index, on top of
+            /// every contact (v410 261130-050811: 40, 32, bounce, 16, bounce, 8; 40, bounce, 24). false = contacts only (v409's one release
+            /// cannot tell the two apart).</summary>
+            public static bool PinballBounceAdvances = true;
             /// <summary>Pinball contacts knock the target back (measured: FlyingStun only, no Knockback spawn).</summary>
             public static bool PinballKnockback = false;
             /// <summary>Plasma Wall leash breaking (leash removed without payload before the line ends) applies the snare (Sizzle: SlowFactor 0.5 for
@@ -623,7 +627,7 @@ namespace DataHost.Kits.Destiny
 
     // ---------------------------------------------------------------- Pinball (ultimate dash with bounces)
     /// <summary>Piercing Dash (Movement; bounces = new Pinball / PinballLast objects). Bespoke contact (host event, once per enemy per object):
-    /// Damage DamageList[k] (40/32/24/16/8, k counted over the whole ultimate; Bumper Ball +8 [data only]), FlyingStun (BuffTypeStun) 0.6 s.
+    /// Damage DamageList[k] (40/32/24/16/8, k counted over the whole ultimate: +1 per contact and +1 per bounce, v410; Bumper Ball +8 [data only]), FlyingStun (BuffTypeStun) 0.6 s.
     /// No knockback spawn (measured).</summary>
     public sealed class PinballScript : KitScript
     {
@@ -635,6 +639,7 @@ namespace DataHost.Kits.Destiny
         public override void OnSpawn(IKitContext ctx, KitObject o)
         {
             int[] c; if (!chain.TryGetValue(o.Owner, out c) || ctx.NowMillis - c[1] > 1500) chain[o.Owner] = c = new int[2];
+            else if (DestinyKit.Measured.PinballBounceAdvances) c[0]++;   // a bounce inside the same ultimate
             c[1] = ctx.NowMillis;
         }
         public override void OnHit(IKitContext ctx, KitObject o, CharacterView target, Vector2 at)

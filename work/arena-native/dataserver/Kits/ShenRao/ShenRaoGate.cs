@@ -1,4 +1,8 @@
-﻿// ShenRaoGate.exe [gameRoot] [out.json|-] [--replays a,b] [--max N] [--variant name=value ...] [--data <v409 dir>]
+﻿// ShenRaoGate.exe [gameRoot] [out.json|-] [--replays a,b] [--replays-dir <dir>[,<dir>]] [--max N] [--variant name=value ...] [--data <v409 dir>]
+// 2026-11-30: reads every v409 AND v410 recording with the champion (v410 with the retail schema NetworkSchema.Default) plus any
+// --replays-dir folder (e.g. a friend's recordings of the same matches: a recording of a match already counted replaces it only when its
+// client played this champion, otherwise it is dropped; Kits/Tools/GateEvidence.cs). Report summary.byVersion = v409 / v410 / combined.
+// Statements below that say "no v410 recording" predate this; the v410 evidence notes are in the report findings and dataserver/README.md.
 // Replay-seeded gate for the Shen Rao kit scripts (Kits/ShenRao/ShenRaoKit.cs; retail folder Characters\DragonLord, champion type DragonLord
 // 2139904082 = roster ledger Shen Rao id). Shen Rao has no v410 recording: the gate runs on the v409 recordings (header GameplayVersion 409,
 // installed ClientReplays plus the extra Old\409\ClientReplays copies) decoded with the v409 schema in dataserver/data/v409. v409 and v410
@@ -29,6 +33,7 @@ using System.Web.Script.Serialization;
 using DataHost;
 using DataHost.Components;
 using DataHost.Kits;
+using DataHost.KitGates;
 using DataHost.Kits.ShenRao;
 using DataHost.Movement;
 using DataHost.Strikes;
@@ -71,7 +76,7 @@ static class ShenRaoGate
     sealed class Tally
     {
         public readonly SortedDictionary<string, int[]> C = new SortedDictionary<string, int[]>(StringComparer.Ordinal);
-        public void Add(string k, bool pass) { int[] c; if (!C.TryGetValue(k, out c)) C[k] = c = new int[2]; c[0]++; if (pass) c[1]++; }
+        public void Add(string k, bool pass) { GateEvidence.Record(k, pass); int[] c; if (!C.TryGetValue(k, out c)) C[k] = c = new int[2]; c[0]++; if (pass) c[1]++; }
         public object Json() { return C.ToDictionary(kv => kv.Key, kv => (object)new Dictionary<string, object> { { "n", kv.Value[0] }, { "pass", kv.Value[1] }, { "rate", Rate(kv.Value[1], kv.Value[0]) } }); }
     }
     static object Rate(int p, int n) { return n == 0 ? (object)null : Math.Round(100.0 * p / n, 2); }
@@ -122,7 +127,7 @@ static class ShenRaoGate
 
     static List<string> FindReplays(string root, string extraDir, string[] filter, int max)
     {
-        var main = Directory.GetFiles(RetailPaths.Replays, "*.clientreplay").OrderBy(f => f).ToList();
+        var main = GateEvidence.BaseFiles(root, false);   // installed + archive copies of rotated-out recordings
         var names = new HashSet<string>(main.Select(Path.GetFileName), StringComparer.OrdinalIgnoreCase);
         var extra = Directory.Exists(extraDir) ? Directory.GetFiles(extraDir, "*.clientreplay").Where(f => !names.Contains(Path.GetFileName(f))).OrderBy(f => f).ToList() : new List<string>();
         var res = new List<string>();
@@ -143,7 +148,7 @@ static class ShenRaoGate
 
     static int Run(string[] args, string root)
     {
-        string[] filter = null; int max = 0; string dataDir = null;
+        string[] filter = null; int max = 0; string dataDir = null; GateEvidence.ParseArgs(args);
         for (int i = 0; i < args.Length - 1; i++)
         {
             if (args[i] == "--replays") filter = args[i + 1].Split(',');
@@ -152,7 +157,7 @@ static class ShenRaoGate
             if (args[i] == "--variant") SetVariant(args[i + 1]);
         }
         string repo = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\.."));
-        var opts = new HashSet<string> { "--replays", "--variant", "--max", "--data" };
+        var opts = new HashSet<string> { "--replays-dir", "--replays", "--variant", "--max", "--data" };
         var pos = args.Where((a, i) => !a.StartsWith("--") && !(i > 0 && opts.Contains(args[i - 1]))).ToList();
         string outPath = pos.Count > 1 && pos[1] != "-" ? pos[1] : Path.Combine(repo, "outputs", "Data host - ShenRao kit gate.json");
         if (dataDir == null) dataDir = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\data\v409"));
@@ -171,19 +176,20 @@ static class ShenRaoGate
         var kitTypes = new HashSet<int>(cat.Types.Where(t => t.Path != null && t.Path.StartsWith(ShenRaoData.Folder, StringComparison.Ordinal)).Select(t => t.Id));
         var kitAbilities = new HashSet<int>(cat.Types.Where(t => kitTypes.Contains(t.Id) && t.Is("Ability")).Select(t => t.Id));
         var replayInfo = new List<object>();
-        var files = FindReplays(root, Path.Combine(root, @"Old\409\ClientReplays"), filter, max);
+        var files = GateEvidence.Find(root, ChampionId, filter, null, FindReplays(root, Path.Combine(root, @"Old\409\ClientReplays"), filter, max));
         Out.WriteLine("v409 recordings with a DragonLord: " + files.Count);
 
         foreach (var file in files)
         {
+            GateEvidence.Version = GateEvidence.MetaOf(file).Version; var fschema = GateEvidence.Version == 410 ? NetworkSchema.Default : schema;
             var hdr = ReplayReader.ReadHeader(file); Rec = Path.GetFileNameWithoutExtension(file);
             MapGeometry map = null;
             try { map = new MapGeometry(root, hdr.Map ?? "37bc7bd5353c26b4e93cb844b3c67c12"); map.SetCollision(MapGeometry.SpawnBlock, false); } catch (Exception ex) { Out.WriteLine("map " + hdr.Map + ": " + ex.Message); }
             var msByTick = new List<KeyValuePair<int, int>>();
-            foreach (var env in new ReplayReader(file, schema).Envelopes()) msByTick.Add(new KeyValuePair<int, int>(env.Tick, env.Ms));
+            foreach (var env in new ReplayReader(file, fschema).Envelopes()) msByTick.Add(new KeyValuePair<int, int>(env.Tick, env.Ms));
             var frame = new Dictionary<int, int>(); for (int i = 0; i + 1 < msByTick.Count; i++) frame[msByTick[i].Key] = msByTick[i + 1].Value - msByTick[i].Value;
 
-            var w = new ReplayWorld(file, schema);
+            var w = new ReplayWorld(file, fschema);
             var chars = new Dictionary<EntityId, Char>(); var shen = new HashSet<EntityId>();
             var rites = new Dictionary<EntityId, HashSet<int>>(); var buffs = new Dictionary<EntityId, List<KitBuffView>>();
             var buffEnt = new Dictionary<EntityState, KitBuffView>();
@@ -390,6 +396,7 @@ static class ShenRaoGate
             }
             catch (Exception ex) { Out.WriteLine(Rec + ": replay aborted: " + ex.GetBaseException().Message); }
             Out.WriteLine(Rec + ": DragonLord " + string.Join(",", shen) + " ticks " + ticks + " scripted objects " + objects);
+            if (shen.Count > 0) GateEvidence.Used(file, GateEvidence.Version);
             if (shen.Count > 0)
                 replayInfo.Add(new Dictionary<string, object> { { "recording", Path.GetFileName(file) }, { "set", file.IndexOf(@"Old\409", StringComparison.OrdinalIgnoreCase) >= 0 ? "Old\\409 extra" : "installed" }, { "map", hdr.Map }, { "matchType", hdr.MatchType },
                     { "dragonLord", shen.Select(x => x.ToString()).ToList() }, { "ticks", ticks }, { "scriptedObjects", objects },
@@ -621,8 +628,8 @@ static class ShenRaoGate
         new[]{"DismissalArea","Effects","script","spawned when DismissalDirectional (DirectionalShield, host) ends: owner self knockback 0.7 / 0.3 s backwards; enemies in the cone knocked back 6.5 / 0.4 s + EnergyGain 5","DismissalArea"},
         new[]{"Dominion","Effects","script","EX Ticks area (3 s, 4 ticks on impact, Radius 2.7): heal allies Healing/TickCount; DominionFortify on allies inside (remaining Duration)","Dominion"},
         new[]{"DragonStormBarrage","Projectile","script","ultimate barrage: piercing flight = Projectile; Damage 15 + Slow 0.15 / 1 s per enemy, no energy","DragonStormBarrage"},
-        new[]{"JetStream","Projectile","script","EX Ascension: piercing flight; Knockback 1.5 / 0.2 s along the flight; owner self knockback 2.5 / 0.35 s (not seen in v409)","JetStream"},
-        new[]{"SoaringThunder","Throw","script","EX Dragon Roar: throw landings Damage 15, then SoaringThunderSecond Damage 25 + Stun 1.2 s (not seen in v409)","SoaringThunder;SoaringThunderSecond"},
+        new[]{"JetStream","Projectile","script","EX Ascension: piercing flight; Knockback 1.5 / 0.2 s along the flight; owner self knockback 2.5 / 0.35 s (v410 confirmed 5/5)","JetStream"},
+        new[]{"SoaringThunder","Throw","script","EX Dragon Roar: throw landings Damage 15, then SoaringThunderSecond Damage 25 + Stun 1.2 s (v410 confirmed 6/6)","SoaringThunder;SoaringThunderSecond"},
         new[]{"Retort","Projectile","script","Retort rite piercing projectile: Damage 6 + Slow 0.25 / 2.5 s (not seen in v409)","Retort"},
         new[]{"StormStruckDebuff","Effects","exception","debuff applied by StormBolt (rows on StormBolt); its forced movement (Speed 3.4, SpinSpeed) is Movement/Effects","recall:StormStruckDebuff"},
         new[]{"FlamingPearlsBuff","Effects","script","DragonForce rite: granted (Duration 4.5) by an enemy character hit of any non-ShockBlast ability when none is live (ForceCharges 1, one per tick); consumed (removal without payload) by the next ShockBlast spawn (ShockBlast script)","recall:FlamingPearlsBuff;recall:consume FlamingPearlsBuff"},
@@ -642,17 +649,17 @@ static class ShenRaoGate
         new[]{"HeavenlyGraceUpgrade","exception","Ascension heal Healing 14 within Radius 2.5: trigger not identified"},
         new[]{"UntouchableUpgrade","exception","Dominion UntouchableBuff BuffDuration 1: not scripted"},
         new[]{"SphereOfInfluenceUpgrade","exception","Dominion pearls (Pearls 3) / radius +30%: not scripted"},
-        new[]{"AbsorbtionUpgrade","exception","Dismissal grants Pearls 2 (FlamingPearlsBuff): not scripted"},
+        new[]{"AbsorbtionUpgrade","exception","Dismissal grants Pearls 2 (FlamingPearlsBuff): not scripted; v410 seen (FlamingPearlsBuff spawned with a Dismissal, recall row)"},
         new[]{"SacredPearlsUpgrade","generic","Dragon Storm +BonusPearls 1 (AttackCount on the barrage channel = Cast pipeline)"},
         new[]{"DragonForceUpgrade","exception","ForceBuffType FlamingPearlsBuff / ForceCharges 1 on ShockBlast: not scripted"},
         new[]{"OverruleUpgrade","exception","Dismissal Damage 5 + dispel: not scripted"},
         new[]{"EffortlessDefenseUpgrade","generic","Dismissal CooldownReduction 2 (Cast pipeline, not on the wire)"},
         new[]{"BoomingVoiceUpgrade","generic","StormBolt BonusRange (synced Range from the replay seed)"},
         new[]{"DauntUpgrade","exception","StormBolt Duration 0.5 / Factor 0.2 effect: not scripted"},
-        new[]{"GrandArrivalUpgrade","exception","Ascension recast GrandArrival leap (Damage 10, Radius 1.7): not scripted"},
+        new[]{"GrandArrivalUpgrade","exception","Ascension recast GrandArrival leap (Damage 10, Radius 1.7): not scripted; v410 seen (3 GrandArrival)"},
         new[]{"JudgementUpgrade","generic","Dragon Roar ability swap JudgementDragonsAbility (Rites engine)"},
-        new[]{"PuppeteerUpgrade","exception","StormBolt recast Puppeteer: not scripted"},
-        new[]{"RegalAuraUpgrade","exception","Dragon Roar RegalAura area (projectile slow area): not scripted"},
+        new[]{"PuppeteerUpgrade","exception","StormBolt recast Puppeteer: not scripted; v410 seen (2 Puppeteer, 7 PuppeteerRecastBuff)"},
+        new[]{"RegalAuraUpgrade","exception","Dragon Roar RegalAura area (projectile slow area): not scripted; v410 seen (8 RegalAura)"},
         new[]{"RelocateUpgrade","script","StormBolt recast RelocateTravelBuff (AscensionTravel script: landing applies its BuffType)"},
         new[]{"RetortUpgrade","script","Dismissal Retort projectile (Retort script)"},
     };
@@ -693,6 +700,7 @@ static class ShenRaoGate
         {
             var prefixes = row[4].Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries);
             var keys = T.C.Keys.Where(k => prefixes.Any(p => k.StartsWith(p + "|", StringComparison.Ordinal))).ToList();
+            GateEvidence.Row(keys);
             int n = keys.Sum(k => T.C[k][0]), p2 = keys.Sum(k => T.C[k][1]); tn += n; tp += p2;
             var checks = keys.ToDictionary(k => k, k => (object)(T.C[k][1] + "/" + T.C[k][0]));
             int[] cv; Coverage.TryGetValue(row[0], out cv);
@@ -711,10 +719,11 @@ static class ShenRaoGate
         var cov = Coverage.ToDictionary(kv => kv.Key, kv => (object)new Dictionary<string, object> { { "spawned", kv.Value[0] }, { "scripted", kv.Value[1] } });
         var report = new Dictionary<string, object> {
             { "scope", "Shen Rao kit scripts (dataserver/Kits/ShenRao; retail folder Characters\\DragonLord, champion type DragonLord 2139904082) replay-seeded against the v409 recordings with a DragonLord (no v410 evidence exists), decoded with the v409 schema (dataserver/data/v409). Effects predicted by the scripts are compared with the recorded server on the same tick. Flights use the Projectile component on the recorded spawn seed; pierce hits use the synced Targets list; throws use the Strikes Throw component on the recorded seed." },
-            { "summary", new Dictionary<string, object> { { "recordings", nFiles }, { "kitTableChecks", tn }, { "kitTablePass", tp }, { "kitTableRate", Rate(tp, tn) }, { "allAttributedChecks", allN }, { "allAttributedPass", allP }, { "allAttributedRate", Rate(allP, allN) } } },
+            { "summary", new Dictionary<string, object> { { "byVersion", GateEvidence.Summary() }, { "recordings", nFiles }, { "kitTableChecks", tn }, { "kitTablePass", tp }, { "kitTableRate", Rate(tp, tn) }, { "allAttributedChecks", allN }, { "allAttributedPass", allP }, { "allAttributedRate", Rate(allP, allN) } } },
             { "coverage", cov }, { "replays", replays }, { "measuredSwitches", measured }, { "kitTable", table }, { "riteTable", rites }, { "otherObjects", others }, { "checks", T.Json() }, { "distributions", dist },
             { "failures", Fails.ToDictionary(kv => kv.Key, kv => (object)kv.Value) }, { "scripts", scripts }, { "findings", Findings }, { "remaining", Remaining }, { "libraryRequests", LibraryRequests },
             { "notScored", "'(not visible to the recorder)' rows are predictions whose owner or target was out of the recording client's sight; '(none predicted)' / '(mixed)' rows are stat rises with no or several predicted causes; recall:* rows count recorded DragonLord-owned kit spawns explained by a prediction on the same tick." } };
+        Out.WriteLine(GateEvidence.Line());
         Out.WriteLine("kit table " + tp + "/" + tn + " (" + Rate(tp, tn) + "%), all attributed " + allP + "/" + allN + " (" + Rate(allP, allN) + "%)");
         var js = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
         File.WriteAllText(outPath, Pretty(js.Serialize(report)) + "\n", new UTF8Encoding(false));

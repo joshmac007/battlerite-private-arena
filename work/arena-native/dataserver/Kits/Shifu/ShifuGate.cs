@@ -1,4 +1,8 @@
-// ShifuGate.exe [gameRoot] [out.json|-] [--replays a,b] [--variant name=value ...] [--data <v409 dir>]
+// ShifuGate.exe [gameRoot] [out.json|-] [--replays a,b] [--replays-dir <dir>[,<dir>]] [--variant name=value ...] [--data <v409 dir>]
+// 2026-11-30: reads every v409 AND v410 recording with the champion (v410 with the retail schema NetworkSchema.Default) plus any
+// --replays-dir folder (e.g. a friend's recordings of the same matches: a recording of a match already counted replaces it only when its
+// client played this champion, otherwise it is dropped; Kits/Tools/GateEvidence.cs). Report summary.byVersion = v409 / v410 / combined.
+// Statements below that say "no v410 recording" predate this; the v410 evidence notes are in the report findings and dataserver/README.md.
 // Replay-seeded gate for the Shifu kit scripts (Kits/Shifu/ShifuKit.cs; retail folder Characters\Spearmaster, champion type Spearmaster
 // 763360732 = ledger id). Shifu has no v410 recording: the evidence is the 4 installed v409 recordings with a Spearmaster, decoded with the
 // v409 schema in dataserver/data/v409 (NetworkStructure.bin + Gameplay.go.bin). v409 -> v410 changes only SharedSeason* types
@@ -28,6 +32,7 @@ using System.Web.Script.Serialization;
 using DataHost;
 using DataHost.Components;
 using DataHost.Kits;
+using DataHost.KitGates;
 using DataHost.Kits.Shifu;
 using DataHost.Strikes;
 using DataHost.Movement;
@@ -76,7 +81,7 @@ static class ShifuGate
     sealed class Tally
     {
         public readonly SortedDictionary<string, int[]> C = new SortedDictionary<string, int[]>(StringComparer.Ordinal);
-        public void Add(string k, bool pass) { int[] c; if (!C.TryGetValue(k, out c)) C[k] = c = new int[2]; c[0]++; if (pass) c[1]++; }
+        public void Add(string k, bool pass) { GateEvidence.Record(k, pass); int[] c; if (!C.TryGetValue(k, out c)) C[k] = c = new int[2]; c[0]++; if (pass) c[1]++; }
         public object Json() { return C.ToDictionary(kv => kv.Key, kv => (object)new Dictionary<string, object> { { "n", kv.Value[0] }, { "pass", kv.Value[1] }, { "rate", Rate(kv.Value[1], kv.Value[0]) } }); }
     }
     static object Rate(int p, int n) { return n == 0 ? (object)null : Math.Round(100.0 * p / n, 2); }
@@ -144,7 +149,7 @@ static class ShifuGate
 
     static string FindReplay(string root, string rn)
     {
-        foreach (var dir in new[] { RetailPaths.Replays, Path.Combine(root, @"Old\409\ClientReplays") })
+        foreach (var dir in GateEvidence.BaseDirs(root))
         {
             if (!Directory.Exists(dir)) continue;
             var f = Directory.GetFiles(dir, "*.clientreplay").FirstOrDefault(x => Path.GetFileName(x).Contains(rn));
@@ -155,7 +160,7 @@ static class ShifuGate
 
     static int Run(string[] args, string root)
     {
-        var replays = V409;
+        var replays = V409; GateEvidence.ParseArgs(args);
         for (int i = 0; i < args.Length - 1; i++) if (args[i] == "--replays") replays = args[i + 1].Split(',');
         for (int i = 0; i < args.Length - 1; i++) if (args[i] == "--variant") SetVariant(args[i + 1]);
         string dataDir = null; for (int i = 0; i < args.Length - 1; i++) if (args[i] == "--data") dataDir = args[i + 1];
@@ -163,7 +168,7 @@ static class ShifuGate
         if (dataDir == null) dataDir = Path.GetFullPath(Path.Combine(exeDir, @"..\data\v409"));
         if (!File.Exists(Path.Combine(dataDir, "NetworkStructure.bin"))) dataDir = Path.Combine(root, @"Old\409");
         string repo = Path.GetFullPath(Path.Combine(exeDir, @"..\..\..\.."));
-        var pos = args.Where((a, i) => !a.StartsWith("--") && !(i > 0 && (args[i - 1] == "--replays" || args[i - 1] == "--variant" || args[i - 1] == "--data"))).ToList();
+        var pos = args.Where((a, i) => !a.StartsWith("--") && !(i > 0 && (args[i - 1] == "--replays" || args[i - 1] == "--replays-dir" || args[i - 1] == "--variant" || args[i - 1] == "--data"))).ToList();
         string outPath = pos.Count > 1 && pos[1] != "-" ? pos[1] : Path.Combine(repo, "outputs", "Data host - Shifu kit gate.json");
 
         var schema = NetworkSchema.LoadClient(dataDir, new NetworkSchemaOptions { GameplayVersion = 409 });
@@ -178,20 +183,27 @@ static class ShifuGate
         foreach (var t in cat.Types.Where(t => kitTypes.Contains(t.Id) && t.Is("Ability"))) { int co = t.TypeId("CastObject"); if (co != 0) abilityCast[t.Id] = co; }
         var replayInfo = new List<object>();
 
+        var baseFiles = new List<string>();
         foreach (var rn in replays)
         {
             var file = FindReplay(root, rn);
             if (file == null) { Out.WriteLine("missing " + rn); continue; }
+            if (GateEvidence.MetaOf(file).Version == 409) baseFiles.Add(file);
+        }
+        var files = GateEvidence.Find(root, GateEvidence.ChampionId(cat, Champion), ReferenceEquals(replays, V409) ? null : replays, null, baseFiles);
+        foreach (var file in files)
+        {
+            var rn = Path.GetFileNameWithoutExtension(file);
+            GateEvidence.Version = GateEvidence.MetaOf(file).Version; var fschema = GateEvidence.Version == 410 ? NetworkSchema.Default : schema;
             var hdr = ReplayReader.ReadHeader(file); Rec = rn;
-            if (hdr.GameplayVersion != 409) { Out.WriteLine(rn + ": GameplayVersion " + hdr.GameplayVersion + ", skipped"); continue; }
             MapGeometry map = null;
             try { map = new MapGeometry(root, hdr.Map ?? "37bc7bd5353c26b4e93cb844b3c67c12"); map.SetCollision(MapGeometry.SpawnBlock, false); }
             catch (Exception ex) { Out.WriteLine(rn + ": map " + hdr.Map + " not loaded (" + ex.GetType().Name + "); walls off"); map = null; }
             var msByTick = new List<KeyValuePair<int, int>>();
-            foreach (var env in new ReplayReader(file, schema).Envelopes()) msByTick.Add(new KeyValuePair<int, int>(env.Tick, env.Ms));
+            foreach (var env in new ReplayReader(file, fschema).Envelopes()) msByTick.Add(new KeyValuePair<int, int>(env.Tick, env.Ms));
             var frame = new Dictionary<int, int>(); for (int i = 0; i + 1 < msByTick.Count; i++) frame[msByTick[i].Key] = msByTick[i + 1].Value - msByTick[i].Value;
 
-            var w = new ReplayWorld(file, schema);
+            var w = new ReplayWorld(file, fschema);
             var chars = new Dictionary<EntityId, Char>(); var shifu = new HashSet<EntityId>();
             var rites = new Dictionary<EntityId, HashSet<int>>(); var buffs = new Dictionary<EntityId, List<KitBuffView>>();
             var buffEnt = new Dictionary<EntityState, KitBuffView>();
@@ -364,6 +376,7 @@ static class ShifuGate
                 Advance(chars, t);
             }
             Out.WriteLine(rn + ": Spearmaster " + string.Join(",", shifu) + " ticks " + ticks + " releases " + releases + " scripted objects " + objects + (map == null ? " (no map)" : ""));
+            if (shifu.Count > 0) GateEvidence.Used(file, GateEvidence.Version);
             if (shifu.Count > 0)
                 replayInfo.Add(new Dictionary<string, object> { { "recording", Path.GetFileName(file) }, { "folder", Path.GetFileName(Path.GetDirectoryName(Path.GetDirectoryName(file))) + "\\" + Path.GetFileName(Path.GetDirectoryName(file)) }, { "gameplayVersion", hdr.GameplayVersion }, { "matchType", hdr.MatchType }, { "spearmaster", shifu.Select(x => x.ToString()).ToList() }, { "ticks", ticks }, { "releases", releases }, { "scriptedObjects", objects },
                     { "rites", rites.ToDictionary(kv => kv.Key.ToString(), kv => (object)kv.Value.Select(x => { RetailType rt; return cat.TryGet(x, out rt) ? rt.Name : x.ToString(); }).ToList()) } });
@@ -703,10 +716,10 @@ static class ShifuGate
     };
     static readonly string[][] RiteTable = {
         new[]{"ThrustUpgrade","script","ImpaleScript +BonusDamage (+BonusDamagePerCharge x Rage)"},
-        new[]{"SpearLungeUpgrade","generic","Impale -> SpearLungeImpale ability swap (Rites engine)"},
+        new[]{"SpearLungeUpgrade","generic","Impale -> SpearLungeImpale ability swap (Rites engine; v410 43/43 SpearLungeImpale checks)"},
         new[]{"CeremonialSpearUpgrade","script","ImpaleScript: heal CeremonialSpearHealingBonus + PerCharge x Rage on a hit"},
         new[]{"TheSpearIsTheWayUpgrade","exception","BonusEnergy 8 with Fleetfoot/TempestRush (trigger not scripted)"},
-        new[]{"MeditationUpgrade","script","FleetfootScript: Healing 14 to allies within Radius 4 on the cast"},
+        new[]{"MeditationUpgrade","script","FleetfootScript: Healing 14 to allies within Radius 4 on the cast, not Shifu (v410 corrected: 8/8 casts, no self heal)"},
         new[]{"SkewerUpgrade","script","ImpaleScript: BuffType slow SlowDurationBase + SlowDurationBonus x Rage"},
         new[]{"PoisedToStrikeUpgrade","script","SpearSlashScript: charged slash +PoisedToStrikeBonusDamage"},
         new[]{"MantraUpgrade","script","KunjuBuffScript: +MantraHealing on the trigger"},
@@ -777,6 +790,7 @@ static class ShifuGate
         {
             var prefixes = row[4].Split(';');
             var keys = T.C.Keys.Where(k => prefixes.Any(p => k.StartsWith(p + "|", StringComparison.Ordinal))).Distinct().ToList();
+            GateEvidence.Row(keys);
             int n = keys.Sum(k => T.C[k][0]), p2 = keys.Sum(k => T.C[k][1]); tn += n; tp += p2;
             var checks = keys.ToDictionary(k => k, k => (object)(T.C[k][1] + "/" + T.C[k][0]));
             string st = n == 0 ? row[2] + ", no v409 checks" : (100.0 * p2 / n >= 95 ? row[2] + ", gated" : row[2] + ", partial");
@@ -790,13 +804,14 @@ static class ShifuGate
         int allN = T.C.Where(kv => !kv.Key.StartsWith("(")).Sum(kv => kv.Value[0]), allP = T.C.Where(kv => !kv.Key.StartsWith("(")).Sum(kv => kv.Value[1]);
         var report = new Dictionary<string, object> {
             { "scope", "Shifu kit scripts (dataserver/Kits/Shifu; retail folder Characters\\Spearmaster) replay-seeded against every installed v409 recording with a Spearmaster (no v410 recording has one; v409 gameplay = v410, only SharedSeason* types differ). Replays decoded with dataserver/data/v409 (NetworkStructure.bin + Gameplay.go.bin); constants from the v410 retail catalog. Effects predicted by the scripts are compared with the recorded server on the same tick. Flights use the Projectile component on the recorded spawn seed; melee hits use the recorded TargetsHit lists; Impale contacts the recorded ImpactEffect events; Kunju triggers enemy-side evidence (negated projectile / melee hit list)." },
-            { "summary", new Dictionary<string, object> { { "kitTableChecks", tn }, { "kitTablePass", tp }, { "kitTableRate", Rate(tp, tn) }, { "allAttributedChecks", allN }, { "allAttributedPass", allP }, { "allAttributedRate", Rate(allP, allN) } } },
+            { "summary", new Dictionary<string, object> { { "byVersion", GateEvidence.Summary() }, { "kitTableChecks", tn }, { "kitTablePass", tp }, { "kitTableRate", Rate(tp, tn) }, { "allAttributedChecks", allN }, { "allAttributedPass", allP }, { "allAttributedRate", Rate(allP, allN) } } },
             { "releases", Releases }, { "castObjectSpawns", CastObjectSpawns },
             { "replays", replays }, { "measuredSwitches", measured }, { "measuredSwitchAlternatives(kitTableRate)", SwitchAlternatives }, { "whatRemains", Remains }, { "kunjuTriggerEvidence", TriggerKinds }, { "kitTable", table },
             { "riteTable", RiteTable.Select(r => (object)new Dictionary<string, object> { { "rite", r[0] }, { "decision", r[1] }, { "mechanism", r[2] } }).ToList() },
             { "otherObjects", OtherObjects.Select(r => (object)new Dictionary<string, object> { { "object", r[0] }, { "family", r[1] }, { "note", r[2] } }).ToList() },
             { "checks", T.Json() }, { "distributions", dist }, { "failures", Fails.ToDictionary(kv => kv.Key, kv => (object)kv.Value) }, { "scripts", scripts }, { "findings", Findings }, { "libraryRequests", LibraryRequests },
             { "notScored", "'(not visible to the recorder)' rows are predictions whose owner or target was out of the recording client's sight; '(none predicted)' / '(mixed)' rows are stat rises with no or several predicted causes (they count in allAttributed, not in the kit table). recall:* rows count recorded Shifu-owned spawns explained by a prediction on the same tick." } };
+        Out.WriteLine(GateEvidence.Line());
         Out.WriteLine("kit table " + tp + "/" + tn + " (" + Rate(tp, tn) + "%), all attributed " + allP + "/" + allN + " (" + Rate(allP, allN) + "%)");
         Out.WriteLine("releases: " + string.Join(", ", Releases.Select(kv => kv.Key + " " + kv.Value)));
         Out.WriteLine("cast objects: " + string.Join(", ", CastObjectSpawns.Select(kv => kv.Key + " " + kv.Value)));

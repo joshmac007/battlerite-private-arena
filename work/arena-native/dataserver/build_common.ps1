@@ -83,7 +83,8 @@ function Build-Kit([string]$here, [string]$Game, [string]$Champion, [string]$Lib
     $lib = "$bin\$LibName"
     Invoke-AtomicCsc $csc $lib (@($common) + '-target:library' + $refs + $src)
     $exe = "$bin\${Champion}Gate.exe"
-    Invoke-AtomicCsc $csc $exe (@($common) + '-target:exe' + $refs + "-r:$lib" + '-r:System.Web.Extensions.dll' + (Join-Path $dir "${Champion}Gate.cs"))
+    # Kits/Tools/GateEvidence.cs (replay sets v409+v410, --replays-dir, per-version tallies) is compiled into every gate exe
+    Invoke-AtomicCsc $csc $exe (@($common) + '-target:exe' + $refs + "-r:$lib" + '-r:System.Web.Extensions.dll' + (Join-Path $dir "${Champion}Gate.cs") + (Join-Path $here 'Kits/Tools/GateEvidence.cs'))
     Write-Host "built $lib and $exe"
     $exe
 }
