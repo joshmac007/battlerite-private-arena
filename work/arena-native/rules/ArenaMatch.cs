@@ -96,8 +96,8 @@ public sealed class ArenaMatch
     {
         if (world == null) throw new ArgumentNullException("world");
         if (firstTick < 0) throw new ArgumentOutOfRangeException("firstTick");
-        if (teamBySeat == null || (teamBySeat.Length != 4 && teamBySeat.Length != 6))
-            throw new ArgumentException("Supply four or six seats.", "teamBySeat");
+        if (teamBySeat == null || (teamBySeat.Length != 2 && teamBySeat.Length != 4 && teamBySeat.Length != 6))
+            throw new ArgumentException("Supply two, four or six seats.", "teamBySeat");
         int blue = 0;
         foreach (int team in teamBySeat)
         {

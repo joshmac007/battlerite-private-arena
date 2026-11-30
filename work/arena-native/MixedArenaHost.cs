@@ -67,7 +67,7 @@ internal sealed partial class MixedArenaHost
     MixedArenaHost(string[] args)
     {
         DataArgs(args);
-        n=int.Parse(args[3]);if(n!=4 && n!=6) throw new ArgumentException("Expected four or six seats.");
+        n=int.Parse(args[3]);if(n!=2 && n!=4 && n!=6) throw new ArgumentException("Expected two, four or six seats.");
         generatedOpening=args[2]=="--local-opening";
         string data=Path.Combine(args[0],"Battlerite");
         maps=Path.Combine(data,"Maps");
@@ -144,6 +144,9 @@ internal sealed partial class MixedArenaHost
     // Sim-mode roster from retail data (DataHostHook): seats outside the ArenaChampion enum (erased in the default build).
     partial void DataArgs(string[] args);
     partial void DataSeats(string game,string registry);
+    // Sim-mode snapshot delivery (DataHostHook): per-recipient world envelope channel; send=false drops the envelope
+    // (acked-baseline snapshots resend what a dropped envelope carried). Erased in the default build (ReliableOrdered).
+    partial void DataSend(int recipient,bool init,ref NetDeliveryMethod method,ref bool send);
     NetOutgoingMessage Wrap(byte[] bytes,int bits)
     {
         var m=net.CreateMessage(4+bytes.Length);m.Write(bits);m.Write(bytes);return m;
@@ -806,7 +809,9 @@ internal sealed partial class MixedArenaHost
         for(int i=0;i<n;i++) {
             var data=NativeTrainingFrames.BattleFrame(tick,millis,heroes,types,vitals,schemas,wire,phases,swings,removed,launched,stopped,i,init,OwnerAbilities(i,millis,init),statusReplacements,generatedOpening,fistContacts,naturalExpiries,destroyedOrbs,dispels);
             DataEnvelope(i,init,ref data);
-            net.SendMessage(Wrap(data,data.Length*8),peers[i],NetDeliveryMethod.ReliableOrdered);
+            var method=NetDeliveryMethod.ReliableOrdered;bool send=true;
+            DataSend(i,init,ref method,ref send);
+            if(send)net.SendMessage(Wrap(data,data.Length*8),peers[i],method);
         }
         foreach(var id in removed)naturalExpiries.Remove(id);
         destroyedOrbs.Clear();dispels.Clear();

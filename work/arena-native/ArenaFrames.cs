@@ -55,7 +55,7 @@ internal static partial class NativeTrainingFrames
         ArenaActor[] roster,bool assign,bool updatePoses,Action<Bits> removals,
         Func<Bits,int,bool> replacePose,int extraCount,Action<Bits> append)
     {
-        if(roster==null || (roster.Length!=4 && roster.Length!=6) || recipient<0 || recipient>=roster.Length)
+        if(roster==null || (roster.Length!=2 && roster.Length!=4 && roster.Length!=6) || recipient<0 || recipient>=roster.Length)
             throw new ArgumentException("A complete Arena roster and a recipient seat are required.");
         var world=new Bits();
         world.Write(1,1);world.Write(tick,17);world.Write(millis,22);

@@ -80,7 +80,7 @@ public sealed class ArenaHudProjection
     public ArenaHudProjection(int arenaIndex, int arenaGeneration, int bootstrapPhaseIndex,
         int bootstrapPhaseGeneration, int teamSize, int fogMapObject = 67, ArenaHudId[][] teamActors = null)
     {
-        if (teamSize != 2 && teamSize != 3) throw new ArgumentOutOfRangeException("teamSize");
+        if (teamSize < 1 || teamSize > 3) throw new ArgumentOutOfRangeException("teamSize");
         if (fogMapObject < 0 || fogMapObject > 4000) throw new ArgumentOutOfRangeException("fogMapObject");
         arena = new ArenaHudId(arenaIndex, arenaGeneration);
         phaseId = new ArenaHudId(bootstrapPhaseIndex, bootstrapPhaseGeneration);

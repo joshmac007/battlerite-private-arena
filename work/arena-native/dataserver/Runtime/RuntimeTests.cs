@@ -42,6 +42,7 @@ namespace DataHost
             RemoveId();
             Projection();
             Encoding();
+            AckedTicks();
             Out.WriteLine("RuntimeTests: "+pass+" passed, "+fail+" failed");
             return fail==0?0:1;
         }
@@ -276,6 +277,29 @@ namespace DataHost
             e.VisibleOnlyTo(0);
             w.BeginFrame();e.Set(boolSlot2,B(false));
             Check("VisibleOnlyTo(0)",w.BuildSnapshot(c1).Entries.All(x=>x.Index!=706) && w.BuildSnapshot(c0).Entries.Any(x=>x.Index==706));
+        }
+
+        static void AckedTicks()
+        {
+            Out.WriteLine("8 acked baselines by envelope tick (unreliable delivery)");
+            var w=NewWorld();var c=w.AddClient(0,false);
+            w.BeginFrame(1000,0);var e=w.Spawn(boolType,712,1);
+            var s1=w.BuildSnapshot(c);
+            Check("spawn sent",Only(s1,712)!=null && Only(s1,712).Spawn && w.NeedsResend(c,e));
+            w.BeginFrame(1001,34);var s2=w.BuildSnapshot(c);
+            Check("unacked spawn is sent again",Only(s2,712)!=null && Only(s2,712).Spawn);
+            Check("AckTick of the second envelope",c.AckTick(1001) && !w.NeedsResend(c,e) && !c.AckTick(1000));
+            w.BeginFrame(1002,68);e.Set(boolSlot,B(!e.Get(boolSlot).Equals(B(true))));var s3=w.BuildSnapshot(c);
+            Check("change sent as a delta",Only(s3,712)!=null && !Only(s3,712).Spawn && w.NeedsResend(c,e));
+            w.BeginFrame(1003,102);var s4=w.BuildSnapshot(c,new SnapshotOptions{Include=new List<int>()});
+            Check("explicit Include without the entity: nothing (host adds NeedsResend entities)",Only(s4,712)==null && w.NeedsResend(c,e));
+            w.BeginFrame(1004,136);var s5=w.BuildSnapshot(c);
+            Check("lost change resent against the acked baseline",Only(s5,712)!=null && !Only(s5,712).Spawn);
+            c.AckTick(1004);w.BeginFrame(1005,170);
+            Check("acked: nothing to send",Only(w.BuildSnapshot(c),712)==null && !w.NeedsResend(c,e));
+            w.RemoveId(600,3);for(int k=0;k<3;k++){w.BeginFrame(1006+k,204+34*k);Check("removal repeated until acked "+k,w.BuildSnapshot(c,new SnapshotOptions{MaxRemovals=k==2?0:63}).Removals.Count==(k==2?0:1));}
+            c.AckTick(1007);w.BeginFrame(1010,340);
+            Check("removal acked",w.BuildSnapshot(c).Removals.Count==0);
         }
 
         static void Encoding()

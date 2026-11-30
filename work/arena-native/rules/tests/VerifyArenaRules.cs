@@ -127,7 +127,8 @@ static class VerifyArenaRules
             Require(match.Phase == ArenaMatchPhase.Fighting && match.TicksRemaining == 2700, "Round starts on correct tick.");
             Require(world.Health.All(h => h == 190), "All seats restored between rounds.");
             int[] losingSeats = Enumerable.Range(0, teams.Length).Where(i => teams[i] != winner).ToArray();
-            match.Advance(begin + 1, tick => world.Health[losingSeats[0]] = 0);
+            // 1v1: one death is a wipe, so the partial-death step only applies to team sizes 2 and 3.
+            match.Advance(begin + 1, tick => { if (teams.Length > 2) world.Health[losingSeats[0]] = 0; });
             Require(match.Phase == ArenaMatchPhase.Fighting, "One death is insufficient to end a team round.");
             int wipe = begin + 2;
             match.Advance(wipe, tick => { foreach (int i in losingSeats) world.Health[i] = 0; });
@@ -197,7 +198,9 @@ static class VerifyArenaRules
     {
         VerifyRetail(args[0]);
         Throws(() => new ArenaMatch(new[] { 1, 1, 1, 2 }, 0, new World(4)));
-        Throws(() => new ArenaMatch(new[] { 1, 2 }, 0, new World(2)));
+        Throws(() => new ArenaMatch(new[] { 1, 2, 1 }, 0, new World(3)));
+        Throws(() => new ArenaMatch(new[] { 1, 1 }, 0, new World(2)));
+        VerifySeries(new[] { 1, 2 });
         VerifySeries(new[] { 2, 1, 1, 2 });
         VerifySeries(new[] { 1, 2, 1, 2, 1, 2 });
         VerifyVortex();

@@ -42,6 +42,13 @@ namespace DataHost.Host
         public World World{get{return W;}}
         // Entities a caller changed outside the legacy feed this frame, per recipient (sim mode: the owner HUD child).
         public readonly Dictionary<int,List<int>> ExtraInclude=new Dictionary<int,List<int>>();
+        // Acked-baseline snapshots (sim mode, unreliable delivery): each recipient's baseline is the snapshot it acknowledged
+        // (ClientView.AckTick from the client's newest world tick); entities whose acknowledged state is behind are added to the
+        // recipient's include list, so a change carried only by a lost envelope is sent again.
+        public bool AckedClients;
+        public long Resent,AcksApplied,AcksUnmatched;
+        public void AckTick(int r,int tick){if(C==null || r<0 || r>=C.Length)return;if(C[r].AckTick(tick))AcksApplied++;else AcksUnmatched++;}
+        public int Pending(int r){return C==null || r<0 || r>=C.Length?0:C[r].PendingCount;}
 
         public HostAll(Action<string> logLine,NetworkSchema s)
         {
@@ -53,7 +60,7 @@ namespace DataHost.Host
             if(W!=null)return;
             W=new World(schema){QuantizedValues=true,SpawnSendsEmptyLists=false,HiddenChangesMarkGroups=false};
             C=new ClientView[n];
-            for(int i=0;i<n;i++)C[i]=W.AddClient(i,true);
+            for(int i=0;i<n;i++)C[i]=W.AddClient(i,!AckedClients);
             feed=new HostFeed(W);
         }
 
@@ -78,7 +85,8 @@ namespace DataHost.Host
                         if(en==null){Count("seed: undecodable entry "+parts.EntryIndex[k]);continue;}
                         if(feed.Feed(C[r],en)!=null)include.Add(en.Index);
                     }
-                    W.BuildSnapshot(C[r],new SnapshotOptions{Include=include,IncludeUnchanged=true,Encode=false});
+                    var seedSnap=W.BuildSnapshot(C[r],new SnapshotOptions{Include=include,IncludeUnchanged=true,Encode=false});
+                    if(!C[r].Reliable)C[r].Ack(seedSnap.Seq);   // the opening went reliable: the client holds it
                 }
             }
         }
@@ -181,6 +189,10 @@ namespace DataHost.Host
             }
             List<int> extra;
             if(ExtraInclude.TryGetValue(r,out extra)){foreach(int idx in extra)if(W[idx]!=null && !include.Contains(idx))include.Add(idx);ExtraInclude.Remove(r);}
+            if(AckedClients && !c.Reliable){
+                var have=new HashSet<int>(include);
+                foreach(var e in W.Entities)if(!have.Contains(e.Index) && W.NeedsResend(c,e)){include.Add(e.Index);Resent++;}
+            }
             var snap=W.BuildSnapshot(c,new SnapshotOptions{Include=include,IncludeUnchanged=true});
             var packet=snap.Packet();
             // Compare.
@@ -227,7 +239,7 @@ namespace DataHost.Host
 
         public string SummaryJson()
         {
-            return "\"all\":{\"worlds\":1,\"wardrobeRows\":"+WardrobeRows+",\"envelopes\":"+Envelopes+",\"envelopesIdentical\":"+Identical+",\"legacyFallbacks\":"+Fallbacks+",\"entries\":"+Entries+",\"entriesIdentical\":"+EntriesIdentical+
+            return "\"all\":{\"worlds\":1,\"ackedClients\":"+(AckedClients?"true":"false")+",\"resentEntries\":"+Resent+",\"acksApplied\":"+AcksApplied+",\"acksUnmatched\":"+AcksUnmatched+",\"wardrobeRows\":"+WardrobeRows+",\"envelopes\":"+Envelopes+",\"envelopesIdentical\":"+Identical+",\"legacyFallbacks\":"+Fallbacks+",\"entries\":"+Entries+",\"entriesIdentical\":"+EntriesIdentical+
                 ",\"unknownUpdates\":"+UnknownUpdates+",\"unknownRemovals\":"+UnknownRemovals+
                 ",\"byType\":{"+string.Join(",",ByType.OrderByDescending(k=>k.Value[0]).Select(k=>HostMirror.Json(k.Key)+":{\"compared\":"+k.Value[0]+",\"identical\":"+k.Value[1]+"}"))+"}"+
                 ",\"notes\":{"+string.Join(",",Fail.OrderByDescending(k=>k.Value).Take(30).Select(k=>HostMirror.Json(k.Key)+":"+k.Value))+"}}";

@@ -48,6 +48,9 @@ internal sealed partial class MixedArenaHost
                 if(init)dataHost.SeedOpening(n,opening.Select(o=>Tuple.Create(o.Data,o.Bits)));
                 dataHost.BeginTick(tick,ms,init,n,dataHostRows,dataHostShots);
             }
+            if(clientWorldAck!=null && recipient<clientWorldAck.Length && clientWorldAck[recipient]>appliedWorldAck[recipient]){
+                appliedWorldAck[recipient]=clientWorldAck[recipient];dataHost.AckTick(recipient,clientWorldAck[recipient]);
+            }
             data=dataHost.Envelope(recipient,init,data);
         }catch(Exception ex){data=legacy;dataHost.Fail(ex);}
     }
@@ -75,10 +78,28 @@ internal sealed partial class MixedArenaHost
     static readonly System.Reflection.FieldInfo CtlAim=CtlType.GetFields(System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic).Single(f=>f.Name=="#c" && f.FieldType==typeof(MathCore.Vector2));
     static readonly System.Reflection.FieldInfo CtlAimLength=CtlType.GetFields(System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic).Single(f=>f.Name=="#a" && f.FieldType==typeof(float));
     long framesDecoded,frameErrors;
+    // ---------------- snapshot delivery (acked baselines, feel.md item 7) ----------------
+    // The init envelope goes ReliableOrdered (it follows the reliable kit preloads). Later envelopes go UnreliableSequenced once the
+    // client has acknowledged the init tick; before that they are dropped (the acked-baseline Worlds resend their content), so an
+    // unreliable spawn can never overtake a reliable preload. DATAHOST_SNAPSHOTS=reliable (or a failed mirror) keeps ReliableOrdered.
+    int[] clientWorldAck,appliedWorldAck=Enumerable.Repeat(-1,8).ToArray();int snapshotInitTick=-1;
+    public long SnapshotsUnreliable,SnapshotsDroppedBeforeInitAck;
+    partial void DataSend(int recipient,bool init,ref Lidgren.Network.NetDeliveryMethod method,ref bool send)
+    {
+        if(dataHost==null || !dataHost.AckedSnapshots || dataHost.Failed)return;
+        if(init){snapshotInitTick=tick;return;}
+        int ack=clientWorldAck!=null && recipient<clientWorldAck.Length?clientWorldAck[recipient]:-1;
+        if(snapshotInitTick<0 || ack<snapshotInitTick){send=false;SnapshotsDroppedBeforeInitAck++;return;}
+        method=Lidgren.Network.NetDeliveryMethod.UnreliableSequenced;SnapshotsUnreliable++;
+        if(recipient==0 && tick%300==0){
+            string rtt="";try{rtt=string.Join(",",peers.Select(p=>Math.Round(p.AverageRoundtripTime*1000)));}catch{}
+            dataHost.Log("{\"event\":\"snapshots\",\"tick\":"+tick+",\"unreliable\":"+SnapshotsUnreliable+",\"droppedBeforeInitAck\":"+SnapshotsDroppedBeforeInitAck+",\"ack\":["+string.Join(",",clientWorldAck)+"],\"rttMs\":["+rtt+"]}");
+        }
+    }
     partial void DataInput(int seat,Lidgren.Network.NetIncomingMessage message)
     {
         if(dataHost==null || dataHost.SimHost==null || seat<0 || seat>=n)return;
-        if(frameQueue==null){frameQueue=Enumerable.Range(0,n).Select(i=>new List<ClientFrame>()).ToArray();lastFrameEnd=Enumerable.Repeat(float.NegativeInfinity,n).ToArray();lastFrameFlags=new int[n];lastCastCounter=new int[n];}
+        if(frameQueue==null){frameQueue=Enumerable.Range(0,n).Select(i=>new List<ClientFrame>()).ToArray();lastFrameEnd=Enumerable.Repeat(float.NegativeInfinity,n).ToArray();lastFrameFlags=new int[n];lastCastCounter=new int[n];clientWorldAck=Enumerable.Repeat(-1,n).ToArray();}
         try{
             int len=message.LengthBytes;var raw=message.PeekBytes(len);
             if(len<5)return;
@@ -90,7 +111,8 @@ internal sealed partial class MixedArenaHost
             int size=env.ReadInt32();
             if(size<19 || size>bits-env.Position)return;
             var data=new StunNetwork.NetBufferIn(env.ReadBytes((size+7)/8),size,0);
-            data.ReadRangedInteger(-1,108000);
+            int worldAck=data.ReadRangedInteger(-1,108000);
+            if(worldAck>clientWorldAck[seat])clientWorldAck[seat]=worldAck;   // newest world tick this client received (acked baselines)
             bool hasActor=data.ReadBoolean(),hasSamples=data.ReadBoolean();
             data.ReadPadBits();
             if(!hasActor || !hasSamples)return;
@@ -166,7 +188,7 @@ internal sealed partial class MixedArenaHost
         int ms=initialMs+(tick-300)*1000/30;
         var sim=dataHost.SimHost;
         if(!simSeeded){
-            sim.Seed(tick,ms,n,RealTypes(),teams,spawns,equippedRites,heroes.Select(x=>x.Entity).ToArray());
+            sim.Seed(tick,ms,n,RealTypes(),teams,spawns,SimRites(),heroes.Select(x=>x.Entity).ToArray());
             simSeeded=true;
         } else {
             room.ResetRound(round);                 // keep the legacy room (HUD / owner kits) in step

@@ -44,25 +44,72 @@ internal sealed partial class MixedArenaHost
         var sel=args[6].Split(',');bool any=false;
         dataSeatTypes=new int[sel.Length];dataPlaceholderTypes=new int[sel.Length];
         var used=new HashSet<string>(sel.Select(x=>x.Split('+')[0].Trim()),StringComparer.OrdinalIgnoreCase);
+        // Battlerites of every seat go to the sim (resolved from retail data in DataSeats against the champion's AllBattlerites);
+        // the legacy room gets none, so any champion's battlerites are accepted.
+        dataRiteNames=sel.Select(x=>x.Split('+').Skip(1).Select(r=>r.Trim()).Where(r=>r.Length>0).ToArray()).ToArray();
         for(int i=0;i<sel.Length;i++){
             string name=sel[i].Split('+')[0].Trim();int id;
+            sel[i]=name;
             if(Enum.IsDefined(typeof(ArenaChampion),name) || !DataChampionIds.TryGetValue(name,out id))continue;
             var ph=DataPlaceholders.FirstOrDefault(x=>!used.Contains(x));if(ph==null)throw new ArgumentException("No placeholder champion left for "+name);
             used.Add(ph);
             dataSeatTypes[i]=id;dataPlaceholderTypes[i]=(int)Enum.Parse(typeof(ArenaChampion),ph);
             sel[i]=ph;any=true;   // battlerites of a data seat come from the drill session (HostSim)
         }
-        if(any)args[6]=string.Join(",",sel);else dataSeatTypes=null;
+        args[6]=string.Join(",",sel);
+        if(!any)dataSeatTypes=null;
+    }
+
+    // ---------------- battlerites (sim mode, every seat) ----------------
+    string[][] dataRiteNames;int[][] dataSeatRites;
+    int[][] SimRites(){return dataSeatRites??equippedRites;}
+    // Names: retail type name (HeatUpgrade), the same without "Upgrade" (Heat) or the English name (Heat, Fire Ward), matched
+    // without spaces/case against the champion's AllBattlerites list. At most 5, no duplicates.
+    void ResolveRites(string game)
+    {
+        var cat=DataHost.RetailCatalog.Load(game);
+        var english=new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
+        try{
+            var ini=Path.Combine(game,@"Battlerite\Localization\English.ini");
+            if(File.Exists(ini))foreach(var line in File.ReadLines(ini)){int k=line.IndexOf('=');if(k==32)english[line.Substring(0,32)]=line.Substring(33);}
+        }catch{}
+        Func<string,string> key=s=>new string(s.Where(char.IsLetterOrDigit).ToArray()).ToLowerInvariant();
+        dataSeatRites=new int[n][];
+        for(int i=0;i<n;i++){
+            var names=dataRiteNames!=null && i<dataRiteNames.Length?dataRiteNames[i]:new string[0];
+            dataSeatRites[i]=new int[0];
+            heroes[i].EquippedRiteWires=new int[0];
+            if(names.Length==0)continue;
+            int champ=RealType(i);var ct=cat.Get(champ);
+            var all=ct.OwnConsts.FirstOrDefault(c=>c.Name=="AllBattlerites");
+            if(all==null)throw new ArgumentException("No battlerite list for champion "+ct.Name);
+            var options=DataHost.RetailValue.List(all.Value).TypeIds().Select(id=>cat.Get(id)).Where(t=>t!=null).ToList();
+            var picked=new List<int>();
+            foreach(var name in names){
+                string want=key(name);
+                var hit=options.FirstOrDefault(t=>key(t.Name)==want || key(t.Name)==want+"upgrade" ||
+                    t.OwnConsts.Any(c=>c.Name=="Name" && english.ContainsKey(c.Value.Trim()) && key(english[c.Value.Trim()])==want));
+                if(hit==null)throw new ArgumentException("Unknown battlerite "+name+" for "+ct.Name+". Choose from: "+string.Join(", ",options.Select(t=>t.Name)));
+                if(picked.Contains(hit.Id))throw new ArgumentException("Duplicate battlerite "+name+" for "+ct.Name);
+                picked.Add(hit.Id);
+            }
+            if(picked.Count>5)throw new ArgumentException("At most five battlerites per champion.");
+            dataSeatRites[i]=picked.ToArray();
+            int w;heroes[i].EquippedRiteWires=picked.Where(id=>wire.TryGetValue(id,out w)).Select(id=>wire[id]).ToArray();
+            Console.WriteLine("DataHost roster: seat {0} battlerites {1}",i,string.Join(", ",picked.Select(id=>cat.Get(id).Name)));
+        }
     }
 
     partial void DataSeats(string game,string registry)
     {
+        if(dataRiteNames!=null)ResolveRites(game);
         if(dataSeatTypes==null)return;
         var seats=Enumerable.Range(0,n).Where(i=>i<dataSeatTypes.Length && dataSeatTypes[i]!=0).ToArray();
         foreach(int i in seats){
             int id=dataSeatTypes[i];
             types[i]=id;
-            heroes[i].WireType=wire[id];heroes[i].EquippedRiteWires=new int[0];
+            heroes[i].WireType=wire[id];
+            if(dataSeatRites==null)heroes[i].EquippedRiteWires=new int[0];
             vitals[i]=new NativeTrainingFrames.ArenaVitals{Type=id};
             equippedRites[i]=new int[0];
             Console.WriteLine("DataHost roster: seat {0} = {1} (retail data)",i,id);

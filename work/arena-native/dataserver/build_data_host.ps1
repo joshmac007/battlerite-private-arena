@@ -24,6 +24,8 @@ if($Tools){
     Write-Host "Built $bin\LiveDrillObserve.exe"
     & $csc @common -target:exe "-out:$bin\OwnerStateDump.exe" @refs @lib (Join-Path $root 'Host/OwnerStateDump.cs')
     if($LASTEXITCODE){throw 'OwnerStateDump.exe build failed'}
+    & $csc @common -target:exe "-out:$bin\FriendRoster.exe" @refs @lib (Join-Path $root 'Host/FriendRoster.cs')
+    if($LASTEXITCODE){throw 'FriendRoster.exe build failed'}
 }
 if($SimOutput){
     # Sim mode build: references the dataserver/bin DataHost.*.dll libraries (MatchSim and the kits load against them),

@@ -56,8 +56,8 @@ internal sealed class NativeVesperPlayers
 
     public NativeVesperPlayers(GameObjectId[] matchActors,Vector2[] spawns)
     {
-        if(matchActors==null || (matchActors.Length!=4 && matchActors.Length!=6))
-            throw new ArgumentException("Arena requires four or six owned actors.");
+        if(matchActors==null || (matchActors.Length!=2 && matchActors.Length!=4 && matchActors.Length!=6))
+            throw new ArgumentException("Arena requires two, four or six owned actors.");
         ValidateSpawns(spawns,matchActors.Length);
         var ids=new HashSet<uint>();
         actors=(GameObjectId[])matchActors.Clone();

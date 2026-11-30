@@ -102,6 +102,18 @@ namespace DataHost
 
         public IEnumerable<int> PendingSeqs{get{foreach(var p in Pending)yield return p.Seq;}}
         public int PendingTick(int seq){foreach(var p in Pending)if(p.Seq==seq)return p.Tick;return -1;}
+        // Ack by envelope tick (native clients ack the newest world tick they received): the snapshot sent for that tick becomes
+        // the baseline. False when no pending snapshot carries that tick (already acked, or never sent).
+        public bool AckTick(int tick)
+        {
+            tick&=World.TickMax;
+            for(int k=Pending.Count-1;k>=0;k--)if(Pending[k].Tick==tick){Ack(Pending[k].Seq);return true;}
+            return false;
+        }
+        // Unacknowledged snapshots kept as possible baselines; a client that stops acking keeps at most this many (oldest dropped:
+        // an ack for a dropped snapshot is ignored, later acks still work).
+        public int MaxPending=512;
+        public int PendingCount{get{return Pending.Count;}}
         public bool Knows(Entity e)
         {
             if(Redundancy>0){var h=History[e.Index];return h!=null && h.Count>0 && h[0].Generation==e.Generation;}
@@ -140,6 +152,7 @@ namespace DataHost
         public bool IncludeUnchanged;               // with Include: send listed entities even if nothing changed
         public bool DryRun;                         // compose only; no baseline/pending bookkeeping
         public int AssumeAck=-1;                    // compose against this pending snapshot's state (gate ack search)
+        public int MaxRemovals=World.RemovalsMax;      // cap on this snapshot's removal records (callers splicing their own removals in)
         public Func<int,byte[]> PadFill;            // per entry position: prior buffer bytes (stale pad bits)
         public byte[] WorldPadFill;                 // prior envelope buffer bytes (stale pad bits in removal payloads / final byte)
         public bool Encode=true;
@@ -317,6 +330,18 @@ namespace DataHost
         // Forced re-spawn of a live entity for every client (ClientView.Forget for one client).
         public void Respawn(Entity e){if(e==null)return;foreach(var c in clients)c.Forget(e.Index);dirty.Add(e);}
 
+        // Acked-baseline clients: an entity this client was sent (pending or acked) whose acknowledged state is behind the
+        // entity (unacked spawn, or changed since the acked snapshot). Hosts that build snapshots from an explicit Include
+        // list add these, so a change carried only by a lost envelope is sent again.
+        public bool NeedsResend(ClientView c,Entity e)
+        {
+            if(c==null || e==null || c.Reliable || c.Redundancy>0)return false;
+            var b=c.Acked[e.Index];
+            if(b!=null && b.Generation==e.Generation)return b.Version!=e.Version;
+            foreach(var p in c.Pending){var q=p.After[e.Index];if(q!=null && q.Generation==e.Generation)return true;}
+            return false;
+        }
+
         static bool MayKnow(ClientView c,Entity e)
         {
             if(c.Redundancy>0)return c.Knows(e);
@@ -331,7 +356,7 @@ namespace DataHost
             o=o??new SnapshotOptions();
             var basis=c.BaselineFor(o.AssumeAck);
             var snap=new Snapshot{Tick=Tick&TickMax,Ms=Ms&MsMax,Frame=Frame,Seq=o.DryRun?-1:++seq};
-            foreach(var r in c.RemovalsFor(o.AssumeAck)){if(snap.Removals.Count>=RemovalsMax)break;snap.Removals.Add(r);}
+            foreach(var r in c.RemovalsFor(o.AssumeAck)){if(snap.Removals.Count>=Math.Min(RemovalsMax,o.MaxRemovals))break;snap.Removals.Add(r);}
             // Baseline view after the removals this snapshot carries.
             var removedHere=new HashSet<int>();
             foreach(var r in snap.Removals){var b=basis[r.Index];if(b!=null && b.Generation==r.Generation)removedHere.Add(r.Index);}
@@ -373,6 +398,7 @@ namespace DataHost
             foreach(var r in snap.Removals){var b=after[r.Index];if(b!=null && b.Generation==r.Generation)after[r.Index]=null;}
             foreach(var en in snap.Entries){var e=slots[en.Index];if(e!=null)after[e.Index]=Baseline.Of(e,en.HasFields?en.Local:e.Owner==c.Id,Frame,c.Id);}
             c.Pending.Add(new SentEnvelope{Seq=snap.Seq,Tick=snap.Tick,Frame=Frame,After=after,Removals=new List<RemovalRecord>(snap.Removals)});
+            if(!c.Reliable && c.Pending.Count>c.MaxPending)c.Pending.RemoveAt(0);
             c.LastSeq=snap.Seq;
             if(c.Reliable)c.Ack(snap.Seq);
         }

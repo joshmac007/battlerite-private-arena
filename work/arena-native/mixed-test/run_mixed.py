@@ -26,7 +26,7 @@ def ui_evidence_ready(target, n):
     return True
 
 
-def run(n, timeout, observer, host_path, hud_probe, projectile_probe, address, roster, volley_probe, defense_probe,mvp_probe,owner_probe=False,headless_guests=False,slam_probe=False,wall_probe=False, wall_window_only=False,leap_probe=False,charge_probe=False,short_charge=False,barrage_probe=False,short_barrage=False,fireball_probe=False,short_fireball=False,fireball_camera=False,storm_probe=False,short_searing=False,short_searing_fire=False,generated_opening=False,short_flamestrike=False,short_molten=False,short_hammer=False,short_intervene=False,red_comeback=False,short_prestige=False,short_soul_links=False,short_pixie=False,short_realm=False,short_guide=False,short_orb=False,short_sword=False,short_portal=False,short_wind=False,short_electric=False,short_bash=False,short_mace=False,short_clap=False,short_barrier=False,short_toxic=False,short_grip=False,short_clarity=False,short_entangle=False,short_clutch=False,short_grasp=False,short_whiplash=False,short_vault=False,short_husk=False,short_burrow=False,short_network=False,short_dead_roots=False,grip_edge=False,short_frost_bolt=False,short_ice_lance=False,short_prism=False,short_flash_freeze=False,ordered_seats=False,kit_cycle=False,drill_plan=None):
+def run(n, timeout, observer, host_path, hud_probe, projectile_probe, address, roster, volley_probe, defense_probe,mvp_probe,owner_probe=False,headless_guests=False,slam_probe=False,wall_probe=False, wall_window_only=False,leap_probe=False,charge_probe=False,short_charge=False,barrage_probe=False,short_barrage=False,fireball_probe=False,short_fireball=False,fireball_camera=False,storm_probe=False,short_searing=False,short_searing_fire=False,generated_opening=False,short_flamestrike=False,short_molten=False,short_hammer=False,short_intervene=False,red_comeback=False,short_prestige=False,short_soul_links=False,short_pixie=False,short_realm=False,short_guide=False,short_orb=False,short_sword=False,short_portal=False,short_wind=False,short_electric=False,short_bash=False,short_mace=False,short_clap=False,short_barrier=False,short_toxic=False,short_grip=False,short_clarity=False,short_entangle=False,short_clutch=False,short_grasp=False,short_whiplash=False,short_vault=False,short_husk=False,short_burrow=False,short_network=False,short_dead_roots=False,grip_edge=False,short_frost_bolt=False,short_ice_lance=False,short_prism=False,short_flash_freeze=False,ordered_seats=False,kit_cycle=False,drill_plan=None,client_port=54373):
     if grip_edge:
         short_grip = True
     if short_bash or short_mace or short_clap or short_barrier or short_toxic:
@@ -54,6 +54,7 @@ def run(n, timeout, observer, host_path, hud_probe, projectile_probe, address, r
     (target / "stock-source.txt").write_text(str(stock))
     (target / "host-sha256.txt").write_text(hashlib.sha256(host_path.read_bytes()).hexdigest())
     (target / "listen-address.txt").write_text(address)
+    (target / "client-port.txt").write_text(str(client_port))
     if red_comeback:
         (target / "expected-winners.txt").write_text("1,2,2,2")
     if roster:
@@ -90,7 +91,7 @@ def run(n, timeout, observer, host_path, hud_probe, projectile_probe, address, r
             for i in range(n):
                 dest = target / f"client-{i+1}"
                 executable = dest
-                command = [str(executable / "Battlerite.exe"), "-autoConn", "-gameIp", address, "-gamePort", "54373",
+                command = [str(executable / "Battlerite.exe"), "-autoConn", "-gameIp", address, "-gamePort", str(client_port),
                            "-gamedatapath", str(dest / "Battlerite"), "-wireResultDir", str(dest), "-logFile", str(dest / "client.log"),
                            "-profileTrainingWire", "-vesperTrainingProfile", "-mixedSeats", str(n), "-screen-fullscreen", "0",
                            "-screen-width", str(960 if i == 0 else 540), "-screen-height", str(540 if i == 0 else 304)]
@@ -252,7 +253,7 @@ def run(n, timeout, observer, host_path, hud_probe, projectile_probe, address, r
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("seats", type=int, choices=(4, 6))
+    parser.add_argument("seats", type=int, choices=(2, 4, 6))
     parser.add_argument("--timeout", type=int, default=405)
     parser.add_argument("--observer", type=Path, default=OUTPUT / "observer-v2")
     parser.add_argument("--host", type=Path, default=HOST)
@@ -319,6 +320,7 @@ if __name__ == "__main__":
     parser.add_argument("--kit-cycle", action="store_true", help="Every observer seat walks to its nearest enemy and presses each binding in turn (incl. EX keys); for sim-mode kit bring-up.")
     parser.add_argument("--drill-plan", type=Path, help="Live isolated drills: schedule from drill_schedule.py for the observers (start the sim-mode host with DATAHOST_DRILLS set to the same file).")
     parser.add_argument("--ordered-seats", action="store_true", help="Launch each client only after the previous one joined, so client-N always holds seat N (verifiers read client-1 as the first seat).")
+    parser.add_argument("--client-port", type=int, default=54373, help="UDP port the clients connect to (e.g. a UdpImpair.exe relay in front of the host on 54373).")
     args = parser.parse_args()
-    result = run(args.seats, args.timeout, args.observer, args.host, args.hud_probe, args.projectile_probe, args.address, args.roster,args.volley_probe,args.defense_probe,args.mvp_probe,args.owner_probe,args.headless_guests,args.slam_probe,args.wall_probe or args.wall_window_only,args.wall_window_only,args.leap_probe,args.charge_probe or args.short_charge,args.short_charge,args.barrage_probe or args.short_barrage,args.short_barrage,args.fireball_probe or args.short_fireball,args.short_fireball,args.fireball_camera,args.storm_probe,args.short_searing,args.short_searing_fire,args.generated_opening,args.short_flamestrike,args.short_molten,args.short_hammer,args.short_intervene,args.red_comeback,args.short_prestige,args.short_soul_links,args.short_pixie,args.short_other_side,args.short_guide,args.short_orb,args.short_sword,args.short_portal,args.short_wind,args.short_electric,args.short_bash,args.short_mace,args.short_clap,args.short_barrier,args.short_toxic,args.short_grip,args.short_clarity,args.short_entangle,args.short_clutch,args.short_grasp,args.short_whiplash,args.short_vault,args.short_husk,args.short_burrow,args.short_network,args.short_dead_roots,args.grip_edge,args.short_frost_bolt,args.short_ice_lance,args.short_prism,args.short_flash_freeze,ordered_seats=args.ordered_seats,kit_cycle=args.kit_cycle,drill_plan=args.drill_plan)
+    result = run(args.seats, args.timeout, args.observer, args.host, args.hud_probe, args.projectile_probe, args.address, args.roster,args.volley_probe,args.defense_probe,args.mvp_probe,args.owner_probe,args.headless_guests,args.slam_probe,args.wall_probe or args.wall_window_only,args.wall_window_only,args.leap_probe,args.charge_probe or args.short_charge,args.short_charge,args.barrage_probe or args.short_barrage,args.short_barrage,args.fireball_probe or args.short_fireball,args.short_fireball,args.fireball_camera,args.storm_probe,args.short_searing,args.short_searing_fire,args.generated_opening,args.short_flamestrike,args.short_molten,args.short_hammer,args.short_intervene,args.red_comeback,args.short_prestige,args.short_soul_links,args.short_pixie,args.short_other_side,args.short_guide,args.short_orb,args.short_sword,args.short_portal,args.short_wind,args.short_electric,args.short_bash,args.short_mace,args.short_clap,args.short_barrier,args.short_toxic,args.short_grip,args.short_clarity,args.short_entangle,args.short_clutch,args.short_grasp,args.short_whiplash,args.short_vault,args.short_husk,args.short_burrow,args.short_network,args.short_dead_roots,args.grip_edge,args.short_frost_bolt,args.short_ice_lance,args.short_prism,args.short_flash_freeze,ordered_seats=args.ordered_seats,kit_cycle=args.kit_cycle,drill_plan=args.drill_plan,client_port=args.client_port)
     print("Completed " + str(result), flush=True)

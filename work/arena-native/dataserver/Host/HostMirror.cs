@@ -70,10 +70,15 @@ namespace DataHost.Host
             decoder=new EntityCodec(Schema){DecodeComponents=false};   // never loads the component registry (Console.Out)
             World=new World(Schema){QuantizedValues=true,SpawnSendsEmptyLists=false};
             if(Mode==HostMode.All || Mode==HostMode.Sim)all=new HostAll(Line,Schema);
+            // Sim mode sends world envelopes unreliable-sequenced with per-client acked baselines (feel.md item 7);
+            // DATAHOST_SNAPSHOTS=reliable keeps the ReliableOrdered channel with ack-on-send baselines.
+            AckedSnapshots=Mode==HostMode.Sim && (Environment.GetEnvironmentVariable("DATAHOST_SNAPSHOTS")??"").Trim().ToLowerInvariant()!="reliable";
+            if(all!=null)all.AckedClients=AckedSnapshots;
 #if DATAHOST_SIM
             if(Mode==HostMode.Sim){
                 var simWatch=System.Diagnostics.Stopwatch.StartNew();
                 SimHost=new HostSim(Schema,args.Length>2?args[2]:@"D:\Steam\steamapps\common\Battlerite",Line);
+                SimHost.AckedClients=AckedSnapshots;
                 RestoreConsole();
                 var drills=Environment.GetEnvironmentVariable("DATAHOST_DRILLS");
                 if(!string.IsNullOrEmpty(drills))SimHost.LoadDrills(drills);
@@ -117,6 +122,16 @@ namespace DataHost.Host
         public HostSim SimHost{get;private set;}
 #endif
         public World HostWorld{get{return all==null?null:all.World;}}
+        public bool AckedSnapshots{get;private set;}
+        // Recipient r acknowledged world tick t (its newest received envelope): both Worlds take that snapshot as the baseline.
+        public void AckTick(int r,int tick)
+        {
+            if(!AckedSnapshots || failed)return;
+            if(all!=null)all.AckTick(r,tick);
+#if DATAHOST_SIM
+            if(SimHost!=null)SimHost.AckTick(r,tick);
+#endif
+        }
         public bool Failed{get{return failed;}}
         public void SeedOpening(int n,IEnumerable<Tuple<byte[],int>> packets){if(all!=null && !failed)all.Seed(n,packets);}
         void Line(string json){try{if(log!=null)lock(log)log.WriteLine(json);}catch{}}

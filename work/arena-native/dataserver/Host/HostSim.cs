@@ -34,6 +34,11 @@ namespace DataHost.Host
         public readonly Dictionary<string,long> Events=new Dictionary<string,long>();
         public string Kits;
 
+        // Acked-baseline snapshots (see HostAll.AckedClients): sim objects are composed against each recipient's acknowledged snapshot.
+        public bool AckedClients;public long AcksApplied,AcksUnmatched;
+        public void AckTick(int r,int tick){if(clients==null || r<0 || r>=clients.Length)return;if(clients[r].AckTick(tick))AcksApplied++;else AcksUnmatched++;}
+        public int Pending(int r){return clients==null || r<0 || r>=clients.Length?0:clients[r].PendingCount;}
+
         public HostSim(NetworkSchema s,string retailRoot,Action<string> logLine)
         {
             schema=s;log=logLine??(x=>{});
@@ -50,7 +55,7 @@ namespace DataHost.Host
         {
             if(clients!=null)return;
             clients=new ClientView[n];
-            for(int i=0;i<n;i++)clients[i]=Sim.World.AddClient(i,true);
+            for(int i=0;i<n;i++)clients[i]=Sim.World.AddClient(i,!AckedClients);
         }
 
         // Round 1: champions from the lobby loadout at the host's spawn points and entity ids.
@@ -252,7 +257,7 @@ namespace DataHost.Host
             var p=HostEnvelope.Parse(hostPacket,hostPacket.Length*8,schema);
             var heroes=new HashSet<int>(heroIndex.Values);
             var include=Sim.World.Entities.Where(e=>!heroes.Contains(e.Index)).Select(e=>e.Index).ToList();
-            var snap=Sim.World.BuildSnapshot(clients[r],new SnapshotOptions{Include=include,IncludeUnchanged=false});
+            var snap=Sim.World.BuildSnapshot(clients[r],new SnapshotOptions{Include=include,IncludeUnchanged=false,MaxRemovals=Math.Max(0,World.RemovalsMax-p.Removals.Count)});
             var rem=new List<RemovalRecord>(p.Removals);
             foreach(var x in snap.Removals)if(!heroes.Contains(x.Index))rem.Add(x);
             if(rem.Count>World.RemovalsMax)throw new InvalidOperationException("too many removals "+rem.Count);
@@ -419,7 +424,7 @@ namespace DataHost.Host
         public string SummaryJson()
         {
             var champs=string.Join(",",Sim.Champions.Select(c=>"{\"seat\":"+c.Seat+",\"type\":"+HostMirror.Json(c.Type.Name)+",\"health\":"+Math.Round(c.Health,1)+",\"energy\":"+Math.Round(c.Energy,1)+",\"dead\":"+(c.Dead?"true":"false")+",\"x\":"+Math.Round(c.Position.X,2)+",\"y\":"+Math.Round(c.Position.Y,2)+"}"));
-            return "\"sim\":{\"steps\":"+Steps+",\"spliced\":"+Spliced+",\"simEntries\":"+SimEntries+",\"simRemovals\":"+SimRemovals+",\"legacyCombatDropped\":"+Dropped+",\"profileMs\":{"+string.Join(",",prof.Select(k=>HostMirror.Json(k.Key)+":{\"mean\":"+Math.Round(k.Value[0]/Math.Max(1,k.Value[1]),3)+",\"max\":"+Math.Round(k.Value[2],2)+",\"n\":"+k.Value[1]+",\"over10\":"+k.Value[3]+",\"over20\":"+k.Value[4]+",\"over50\":"+k.Value[5]+"}"))+"}"+",\"warmup\":"+HostMirror.Json(WarmUpReport)+",\"gc\":["+GC.CollectionCount(0)+","+GC.CollectionCount(1)+","+GC.CollectionCount(2)+"]"+",\"hudRowUpdates\":"+HudRows+",\"refusedReservedIndex\":"+Refused+",\"shardPickups\":"+shards.Sum(x=>x.Pickups)+",\"soulOrbs\":"+Sim.SoulOrbs.Count+
+            return "\"sim\":{\"ackedClients\":"+(AckedClients?"true":"false")+",\"acksApplied\":"+AcksApplied+",\"acksUnmatched\":"+AcksUnmatched+",\"pending\":["+(clients==null?"":string.Join(",",clients.Select(x=>x.PendingCount)))+"],\"steps\":"+Steps+",\"spliced\":"+Spliced+",\"simEntries\":"+SimEntries+",\"simRemovals\":"+SimRemovals+",\"legacyCombatDropped\":"+Dropped+",\"profileMs\":{"+string.Join(",",prof.Select(k=>HostMirror.Json(k.Key)+":{\"mean\":"+Math.Round(k.Value[0]/Math.Max(1,k.Value[1]),3)+",\"max\":"+Math.Round(k.Value[2],2)+",\"n\":"+k.Value[1]+",\"over10\":"+k.Value[3]+",\"over20\":"+k.Value[4]+",\"over50\":"+k.Value[5]+"}"))+"}"+",\"warmup\":"+HostMirror.Json(WarmUpReport)+",\"gc\":["+GC.CollectionCount(0)+","+GC.CollectionCount(1)+","+GC.CollectionCount(2)+"]"+",\"hudRowUpdates\":"+HudRows+",\"refusedReservedIndex\":"+Refused+",\"shardPickups\":"+shards.Sum(x=>x.Pickups)+",\"soulOrbs\":"+Sim.SoulOrbs.Count+
                 ",\"objects\":"+Sim.Objects.Count+",\"champions\":["+champs+"],\"events\":{"+string.Join(",",Events.OrderByDescending(k=>k.Value).Take(40).Select(k=>HostMirror.Json(k.Key)+":"+k.Value))+"}"+
                 ",\"gaps\":{"+string.Join(",",Sim.Gaps.OrderByDescending(k=>k.Value).Take(40).Select(k=>HostMirror.Json(k.Key)+":"+k.Value))+"}}";
         }
