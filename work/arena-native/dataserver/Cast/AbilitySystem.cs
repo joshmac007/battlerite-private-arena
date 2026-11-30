@@ -244,6 +244,16 @@ public sealed class CastModel {
     /// PostEnd = release + P (cooldown includes the post-cast, cf. the server-only state CooldownExcludingPostCast); slack 5 ticks =
     /// ceil(30*MaxLatencyCompensation 0.15 s): presses are accepted up to the latency window early.
     public Anchor CooldownAnchor = Anchor.PostEnd; public int CooldownSlackTicks = 5;
+    /// <summary>[verified] With CooldownAnchor PostEnd: ready = release + ceil(30*(PostCastTime + Cooldown)) + CooldownReadyOffsetTicks, no slack
+    /// (the post-cast is summed before rounding). Replay census of consecutive casts on one cooldown clock, next IsCasting rise minus that
+    /// tick: v410 SoulBolt 197 at 0 / 0 below (recording seat), RootClaw chain (P 0.25, CD 0.15: 12 ticks, not ceil(7.5)+ceil(4.5) = 13)
+    /// 34 at 0 / 0 below, TrickShot 230 at 0 (5 at -1 with a 2-tick post-cast), Fireball 162 at 0, Splinter 119 at 0, ToxicBolt 39 at 0;
+    /// v409 SoulBolt 1111 at 0, Moth 1196, Fireball 288, HuntingArrow 134, ShockBlast 127 (MatchGate --cd-census). The recording seat's
+    /// held SoulBolt presses that arrive 1-3 ticks early start exactly on that tick (v410: 87 at +1, 42 at +2, 3 at +3), which the
+    /// old PostEnd + ceil(30*CD) - 5 started on the press tick. False = the old rule.</summary>
+    public bool CooldownSumsPostCast = true; public int CooldownReadyOffsetTicks = 0;
+    /// <summary>[verified] Presses at most this many ticks before the cooldown is ready are kept and start on the ready tick (0 = reject).</summary>
+    public int BufferCooldownTicks = 5;
     /// <summary>[gate] GCD clock: first legal press tick = anchor + round(30*GlobalCooldown) + GcdOffsetTicks (null = GCD disabled,
     /// post-cast only). Release + 6 + 1 is the tightest offset with zero seeded violations (+2: 4, +3: 40; post end: 114); after a P=3 cast
     /// with GCD 0.2 a different ability never starts before release+8 although post-cast alone would allow release+4.</summary>
@@ -260,6 +270,11 @@ public sealed class CastModel {
     public double ChargePeriodScale = 1.0;
     /// <summary>[inferred] Stop within 3 ticks when !CanMoveWhileCasting (fraction ramps 1 -> 0 over this many ticks).</summary>
     public int StopTicks = 3;
+    /// <summary>[verified oracle-findings §4 #fe.#9d] CanMoveWhileCasting abilities keep slowing the hero for In + Duration + Out after
+    /// the cast command, after the cast itself has ended (SoulBolt: CastTime 0.3 + post 0.2 but In 0.1 + Duration 0.6 + Out 0.1; v410
+    /// 261124-053721 r4 +212..+241: the recording Psychopomp walks at 2.2-2.4 m/s = 3.75 x ~0.6 with IsCasting false between held
+    /// SoulBolts, client sample fraction 0.6). The factor is the minimum over RecentlyCastAbilities. Off = the cast-bound ramp only.</summary>
+    public bool MoveFractionOutlivesCast = true;
     /// <summary>Extra channel ticks beyond AbilityDef.ChannelTicks. 0: the "+8 over Duration+ChannelPostCast" of the old spec was
     /// FireStormWildfireChannel (Duration 1.5 s = 44 ticks), not FireStormChannel (1.0 s = 29 ticks).</summary>
     public int ChannelOverrunTicks = 0;
@@ -676,6 +691,9 @@ public sealed class AbilitySystem {
             string why = (inWindup && !prioCancel) ? "casting" : (inPost && !d.IgnorePostCasting) ? "postcast" : chanBlock ? "channeling" : Blocker(p.Slot, d, tick, f);
             if (why != null && !p.Seeded) {
                 if (tick - p.Tick < Model.BufferTicks && (why == "postcast" || why == "gcd" || why == "casting" || why == "channeling")) continue; // keep buffered
+                // [verified] a press that reaches the server before the cooldown is ready (the client predicts its own clock) waits for it:
+                // the v410 recording seat's held SoulBolt presses 1-3 ticks early start on the ready tick (MatchGate recordedSeatPressRecVsSim)
+                if (why == "cooldown" && Model.BufferCooldownTicks > 0 && CooldownReady(p.Slot, d) - p.Tick <= Model.BufferCooldownTicks) continue;
                 Log(CastEventKind.Rejected, tick, p.Slot, d, why); pending.RemoveAt(i--); continue;
             }
             if (why != null) Log(CastEventKind.Rejected, tick, p.Slot, d, "seeded:" + why);
@@ -708,6 +726,7 @@ public sealed class AbilitySystem {
         if (!d.IgnoreGlobalCooldown && Model.GcdAnchor == CastModel.Anchor.CastStart) gcdReadyTick = vStart + (int)Math.Round(30 * d.GlobalCooldown) + Model.GcdOffsetTicks;
         if (Model.CooldownAnchor == CastModel.Anchor.CastStart) StartCooldown(s, d);
         moveStartFrac = MovementFraction; moveRampStart = vStart; startMs = prevStartMs;
+        if (Model.MoveFractionOutlivesCast && d.CanMoveWhileCasting && d.MoveFraction > 0) { recentMove.RemoveAll(rm => rm.Key == d); recentMove.Add(new KeyValuePair<AbilityDef, int>(d, vStart)); recentPrev.Remove(d); }
         Log(CastEventKind.Started, a, s, d, null);
     }
 
@@ -718,7 +737,7 @@ public sealed class AbilitySystem {
             var src = curWindow.Source;
             if (curWindow.Spec.ResetCooldownOnRecast && src != null && src.Cooldown > 0) {
                 var ss = ResolveSlot(src.TypeId) ?? s;
-                int srcReady = AnchorTick(Model.CooldownAnchor) + (int)Math.Ceiling(Math.Round(30 * src.Cooldown, 6)) - Model.CooldownSlackTicks;
+                int srcReady = ReadyTick(src.Cooldown);
                 if (OwnCooldown(ss, src)) ss.OwnCooldownReady[src.TypeId] = srcReady; else ss.CooldownReadyTick = Math.Max(ss.CooldownReadyTick, srcReady);
             }
             return;
@@ -734,9 +753,15 @@ public sealed class AbilitySystem {
         double cd = d.Cooldown;
         if (d.LevelBasedCooldown != null && d.LevelBasedCooldown.Length > 0) cd = d.LevelBasedCooldown[0]; // [unknown] level 1
         if (cd <= 0) return;
-        int ready = AnchorTick(Model.CooldownAnchor) + (int)Math.Ceiling(Math.Round(30 * cd, 6)) - Model.CooldownSlackTicks;
+        int ready = ReadyTick(cd);
         if (OwnCooldown(s, d)) s.OwnCooldownReady[CooldownKey(s, d)] = ready;   // [inferred] EXSharedCooldown False: own clock
         else s.CooldownReadyTick = Math.Max(s.CooldownReadyTick, ready);
+    }
+
+    int ReadyTick(double cd) {
+        if (Model.CooldownSumsPostCast && Model.CooldownAnchor == CastModel.Anchor.PostEnd)
+            return releaseTick + (int)Math.Ceiling(Math.Round(30 * (cur.PostCastTime + cd), 6)) + Model.CooldownReadyOffsetTicks;
+        return AnchorTick(Model.CooldownAnchor) + (int)Math.Ceiling(Math.Round(30 * cd, 6)) - Model.CooldownSlackTicks;
     }
 
     void Release(int tick) {
@@ -809,7 +834,34 @@ public sealed class AbilitySystem {
 
     /// <summary>[verified shape R12] linear ramp 1 -> MoveSpeedFractionCasting over MoveSpeedFractionInDuration from the cast start;
     /// stop within StopTicks when !CanMoveWhileCasting; [inferred] hold through post, ramp back over OutDuration.</summary>
+    readonly List<KeyValuePair<AbilityDef, int>> recentMove = new List<KeyValuePair<AbilityDef, int>>();
+    readonly Dictionary<AbilityDef, double> recentPrev = new Dictionary<AbilityDef, double>();
+
+    double RecentMove(int tick) {
+        double f = 1;
+        for (int i = 0; i < recentMove.Count; i++) {
+            var d = recentMove[i].Key; double t = (tick - recentMove[i].Value) / 30.0;
+            double inD = d.MoveIn, dur = d.MoveDuration > 0 ? d.MoveDuration : Math.Max(0, d.CastTime - d.MoveIn), outD = d.MoveOut;
+            if (t > inD + dur + outD) { recentMove.RemoveAt(i--); recentPrev.Remove(d); continue; }
+            double prev; if (!recentPrev.TryGetValue(d, out prev)) prev = 1;
+            double v = t > inD + dur ? d.MoveFraction + (1 - d.MoveFraction) * (outD > 0 ? (t - inD - dur) / outD : 1)
+                : Math.Min(prev, d.MoveFraction + (1 - d.MoveFraction) * (inD > 0 ? Math.Max(0, 1 - t / inD) : 0));
+            recentPrev[d] = v; f = Math.Min(f, v);
+        }
+        return f;
+    }
+
     double ComputeMove(int tick) {
+        if (Model.MoveFractionOutlivesCast) {
+            double r = RecentMove(tick);
+            if (cur == null) return r;
+            if (cur.CanMoveWhileCasting && cur.MoveFraction > 0 && !(tick >= releaseTick && (cur.MoveFractionPost.HasValue || cur.CanMoveWhilePost == true))) return r;
+            return Math.Min(r, CastMove(tick));
+        }
+        return CastMove(tick);
+    }
+
+    double CastMove(int tick) {
         if (cur == null) return 1;
         double k = tick - vStart;
         double target = cur.CanMoveWhileCasting ? cur.MoveFraction : 0;

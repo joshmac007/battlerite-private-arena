@@ -446,7 +446,7 @@ namespace DataHost.Drills
                 prefixRelease = rel0;
                 int post = PostTicks(Post(lo, p));
                 int legal = rel0 + post; if (!p.IgnoreGlobalCooldown && a.IgnoreGlobalCooldown == false) legal = Math.Max(legal, rel0 + (int)Math.Round(30 * p.GlobalCooldown) + 1);
-                if (!recastItem && p.Cooldown > 0) legal = Math.Max(legal, rel0 + post + CastTicksRaw(SafeF(lo.Effective(p.TypeId), "Cooldown", p.Cooldown)) - 5);   // R5 + gate: shared slot cooldown (anchor post end, 5-tick slack)
+                if (!recastItem && p.Cooldown > 0) legal = Math.Max(legal, rel0 + (int)Math.Ceiling(Math.Round(30 * (Post(lo, p) + SafeF(lo.Effective(p.TypeId), "Cooldown", p.Cooldown)), 6)));   // shared slot cooldown: release + ceil(30*(PostCastTime + Cooldown)) (CastModel.CooldownSumsPostCast)
                 if (recastItem) { string tn; int tt = TravelTicks(p, lo, out tn); if (tt > 0 && rel0 + tt > legal) { legal = rel0 + tt; travelNote = tn; } }
                 lastEnd = rel0 + post;
                 if (recastItem && it.Recast.Trigger == RecastTrigger.Hit) { recastOpen = -2; }

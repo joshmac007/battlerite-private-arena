@@ -114,6 +114,8 @@ namespace DataHost.Sim
         /// <summary>Resources (Health, recovery ceiling, Shield, Energy, Rage, death): DataHost.Vitals.</summary>
         public VitalsState V;
         public int LastClientCastCounter = -1; public float LatencyMs = -1;
+        /// <summary>Walking state per tick (MovementSpeed, impaired) for commands evaluated at their own time (MatchSim.WalkStateAtCommandTime).</summary>
+        public readonly Dictionary<int, float[]> WalkHistory = new Dictionary<int, float[]>();
         /// <summary>Cast backend actually driving presses / windups / releases (RetailServer.ICastPipeline). Library: wraps Cast. Retail
         /// (DATAHOST_CAST=retail): the retail cast authority; Cast stays as the library shadow for slots, charged / recast / booster.</summary>
         public ICastPipeline Pipe;
@@ -509,11 +511,36 @@ namespace DataHost.Sim
         }
 
         /// <summary>Execute the client commands [from, to) (all of a tick's single fallback command when Commands is null and from == 0).</summary>
+        /// <summary>[inferred] Each command walks with the hero's MovementSpeed / IsMovementImpaired STATE at the command's own time
+        /// (oracle-findings §3, RetailWalkAuthority: "MovementSpeed STATE at the command frame"): the executing tick minus the player's
+        /// latency. MatchGate sim mode, v410 recording seat (Latency 67 ms = 2 ticks), per-tick step error before the first divergence:
+        /// cast ticks off by 0.01-0.2 m 40 -> 28, free ticks 165 -> 156. The cast move fraction is not delayed (it starts at the cast
+        /// command; delaying it too made cast steps worse). Latency unknown (LatencyMs &lt;= 0) = the executing tick's state.</summary>
+        public static bool WalkStateAtCommandTime = true;
+        float[] WalkStateAt(SimChampion c, int tick) { float[] h; return c.WalkHistory.TryGetValue(tick, out h) ? h : null; }
+
         void WalkCommands(SimChampion c, SeatInput inp, int from, int to)
         {
             c.Walk.MovementSpeed = (float)(c.Stats.Get(StatNames.MovementSpeed) == null ? c.BaseSpeed : c.Stats.Get(StatNames.MovementSpeed).Value.F);
             c.Walk.SpeedFactor = (float)c.MoveFraction;
             c.Walk.Impaired = c.IsMovementImpaired;
+            if (from == 0) { c.WalkHistory[Tick] = new[] { c.Walk.MovementSpeed, c.Walk.Impaired ? 1f : 0f }; c.WalkHistory.Remove(Tick - 16); }
+            int lagTicks = WalkStateAtCommandTime && c.LatencyMs > 0 ? (int)Math.Round(c.LatencyMs / 33.4f) : 0;
+            if (lagTicks > 0 && c.WalkPipe == null && inp != null && inp.Commands != null && inp.Commands.Count > from)
+            {
+                float speedNow = c.Walk.MovementSpeed; bool impNow = c.Walk.Impaired;
+                int n2 = Math.Min(to, inp.Commands.Count); float lastT = inp.Commands[inp.Commands.Count - 1].Time;
+                for (int k = from; k < n2; k++)
+                {
+                    var cm = inp.Commands[k]; int back = lagTicks + (int)Math.Floor((lastT - cm.Time) * 30f + 1e-3f);
+                    var h = WalkStateAt(c, Tick - back);
+                    c.Walk.MovementSpeed = h != null ? h[0] : speedNow; c.Walk.Impaired = h != null ? h[1] != 0 : impNow;
+                    c.Walk.Execute(cm, Data.MoveMap);
+                }
+                c.Walk.MovementSpeed = speedNow; c.Walk.Impaired = impNow;
+                c.Position = c.Walk.Position;
+                return;
+            }
             int n = inp != null && inp.Commands != null ? Math.Min(to, inp.Commands.Count) : 0;
             if (c.WalkPipe != null)
             {   // retail walk (its own map in the retail core); mirrored into Walk for the network write

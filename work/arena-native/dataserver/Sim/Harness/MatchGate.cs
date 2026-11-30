@@ -52,7 +52,7 @@ static class MatchGate
     sealed class Sample
     {
         public Vector2 Pos; public bool HasPos; public float Health, Energy, Shield, Speed, Clock, LastCmd, Mrh = float.NaN, Rage;
-        public bool Dead, Imp, Intr, Rot, Casting, CAIsCasting, Mounted;
+        public bool Dead, Imp, Intr, Rot, Casting, CAIsCasting, Mounted, Fresh;
         public int CAType; public Vector2 Aim, AimOff, Input;
     }
     sealed class RChamp
@@ -133,6 +133,7 @@ static class MatchGate
                 int ow = Idx(e, "Owner"); var items = e.GetItems("EquippedBattlerites");
                 if (ow > 0 && items != null && items.Length > 0) { try { bss[ow] = items.Select(x => ((GameObjectTypeId)x).Id).ToArray(); } catch { } }
             }
+            var fresh = new HashSet<int>(t.Spawned.Concat(t.Updated).Select(x => x.Index));
             foreach (var c in live.Values)
             {
                 var e = w.Entity(c.Index); if (e == null) continue;
@@ -141,7 +142,7 @@ static class MatchGate
                     LastCmd = F(e, "LastCommandTime", 0), Mrh = F(e, "MaxRecoveryHealth"), Rage = F(e, "Rage", 0), Dead = B(e, "IsDead"), Imp = B(e, "IsMovementImpaired"), Intr = B(e, "IsInterrupted"), Rot = B(e, "IsRotationImpaired"),
                     Casting = B(e, "IsCasting"), CAIsCasting = B(e, "CastingAbilityIsCasting"), Mounted = B(e, "IsMounted"), CAType = TypeOf(e, "CastingAbilityType"),
                     Aim = V(e, "AimDirection") ?? new Vector2(1, 0), AimOff = V(e, "AimDirectionOffset") ?? V(e, "AimDirection") ?? new Vector2(1, 0), Input = V(e, "InputDirection") ?? new Vector2(0, 0) };
-                var p = e.Position; if (p.HasValue) { s.Pos = p.Value; s.HasPos = true; }
+                var p = e.Position; if (p.HasValue) { s.Pos = p.Value; s.HasPos = true; } s.Fresh = fresh.Contains(c.Index) && (e.Movement == null || e.Movement.LastSnapshotHadPosition);
                 c.S[t.Number] = s;
                 if (e.Local) { c.Local = true; c.LocalTicks++; }   // LocalUser snapshots = the recording player's champion
                 if (e.Local && c.AbilityRows == null) c.AbilityRows = AbilityRows(w, e, cat);
@@ -266,7 +267,7 @@ static class MatchGate
     const string GeneralPath = "Characters\\General";
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
     static void InstallRetail(string root) { DataHost.RetailServer.RetailHost.InstallResolver(root); }
-    static int curRel; static bool recordedInput = true; static readonly Counter localPressOffset = new Counter();
+    static int curRel; static bool recordedInput = true; static readonly Counter localPressOffset = new Counter(); static readonly Counter localPressVsSim = new Counter(); static bool cdCensus; static int fogResyncs; static readonly Counter posErrC = new Counter(), posOnsetC = new Counter(); static readonly Counter cdCensusC = new Counter();
     // --trace <replay>:<round>:<fromRel>:<toRel>[:mode]: per-tick dump of recorded vs simulated champion state, presses and sim events
     static string traceRec, traceMode = "replay"; static int traceRound, traceFrom, traceTo; static bool traceFrames;
     static readonly Dictionary<string, int> slotMapSource = new Dictionary<string, int> { { "abilityTable", 0 }, { "majorityVote", 0 } };
@@ -346,7 +347,7 @@ static class MatchGate
     {
         string repo = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\.."));
         string outPath = Path.Combine(repo, "outputs", "Data host - match gate.json");
-        recordedInput = !args.Contains("--no-recorded-input"); traceFrames = args.Contains("--trace-frames"); fitAllPressLatency = !args.Contains("--fitted-latency"); useMapPickups = !args.Contains("--inferred-shards");
+        recordedInput = !args.Contains("--no-recorded-input"); traceFrames = args.Contains("--trace-frames"); cdCensus = args.Contains("--cd-census"); fitAllPressLatency = !args.Contains("--fitted-latency"); useMapPickups = !args.Contains("--inferred-shards");
         var replays = DefaultReplays; bool replaysGiven = false; var modes = new[] { "replay", "sim" }; int maxRounds = int.MaxValue; var versions = new[] { "410", "409" };
         for (int i = 0; i < args.Length - 1; i++)
         {
@@ -484,7 +485,7 @@ static class MatchGate
             var perChamp = new SortedDictionary<string, Dictionary<string, FieldStat>>(StringComparer.Ordinal);
             var seatRec = Fields.ToDictionary(f => f, f => new FieldStat()); var seatInf = Fields.ToDictionary(f => f, f => new FieldStat());
             var stepMs = new List<double>(); var stepClock = new System.Diagnostics.Stopwatch();
-            var causes = new Counter(); var causesFirst = new Counter(); var spawnMiss = new Counter(); var spawnExtra = new Counter(); var spawnOkByType = new Counter(); var spawnMissAb = new Counter(); var spawnExtraSrc = new Counter();
+            var causes = new Counter(); var causesFirst = new Counter(); var spawnMiss = new Counter(); var spawnExtra = new Counter(); var spawnOkByType = new Counter(); var spawnOffByType = new Counter(); var spawnMissAb = new Counter(); var spawnExtraSrc = new Counter();
             var gaps = new Counter();
             int spawnN = 0, spawnExact = 0, spawnNear = 0, simSpawnN = 0, simSpawnMatched = 0, remN = 0, remNear = 0;
             int snapN = 0, entN = 0, entOk = 0, entFail = 0, heroPosOk = 0, heroPosN = 0, healthOk = 0, healthN = 0; var wireErrors = new List<string>();
@@ -528,8 +529,29 @@ static class MatchGate
                     int localSeat = -1;
                     if (recordedInput && rec.Frames.Count > 0) { int best = 0; for (int q = 0; q < rd.Champs.Count; q++) if (rd.Champs[q].LocalTicks > best) { best = rd.Champs[q].LocalTicks; localSeat = q; } }
                     if (traceRec != null && rec.Name.Contains(traceRec)) Out.WriteLine("local ticks: " + string.Join(", ", rd.Champs.Select(x => x.Name + "=" + x.LocalTicks + "/" + x.S.Count)));
+                    if (cdCensus && mode == "replay")
+                        for (int k = 0; k < rd.Champs.Count; k++)
+                        {   // cast segments (start = IsCasting rise or type change, release = windup -> post, end = IsCasting fall)
+                            var rc = rd.Champs[k]; var segs = new List<int[]>(); int[] cur = null;
+                            for (int u = S; u <= rd.End; u++)
+                            {
+                                var a = rc.At(u); var b = rc.At(u - 1); if (a == null || b == null) { cur = null; continue; }
+                                bool start = a.Casting && a.CAIsCasting && a.CAType != 0 && (!b.Casting || b.CAType != a.CAType || !b.CAIsCasting && a.CAIsCasting);
+                                if (start) { if (cur != null && cur[2] < 0) cur[2] = u; cur = new[] { u, -1, -1, a.CAType }; segs.Add(cur); }
+                                else if (cur != null && cur[1] < 0 && a.Casting && !a.CAIsCasting && a.CAType == cur[3]) cur[1] = u;
+                                if (cur != null && cur[2] < 0 && !a.Casting && b.Casting) cur[2] = u;
+                            }
+                            for (int q = 1; q < segs.Count; q++)
+                            {
+                                var nx = segs[q]; int[] pr = null; for (int z = q - 1; z >= 0; z--) { var za = lib.Get(segs[z][3]); if (za != null && (za.TypeId == nx[3] || za.AbilityNext == nx[3])) { pr = segs[z]; break; } } if (pr == null) continue; var pa = lib.Get(pr[3]); var na = lib.Get(nx[3]); if (pa == null || na == null || pr[1] < 0 || pr[2] < 0) continue;
+                                if (pa.MaxCharges > 0) continue;
+                                int need = (int)Math.Ceiling(Math.Round(30 * (pa.PostCastTime + pa.Cooldown), 6));
+                                int gap = nx[0] - pr[1] - need; if (gap > 6) continue;
+                                cdCensusC.Inc((k == localSeat ? "L " : "I ") + (pr == segs[q - 1] ? "" : "~") + pa.Name + (pa.TypeId == na.TypeId ? "" : ">next") + " P" + pa.PostCastTime + " cd" + pa.Cooldown + " post" + (pr[2] - pr[1]) + " gap" + gap);
+                            }
+                        }
                     var slotMap = localSeat >= 0 ? SlotMap(rec, rd, rd.Champs[localSeat], champs[localSeat]) : new Dictionary<int, int>();
-                    int frameCursor = 0; int lastLocalCounter = -1;
+                    int frameCursor = 0; int lastLocalCounter = -1; var localPresses = new List<KeyValuePair<int, string>>(); var posErrs = new List<float[]>(); var prevSimPos = new Vector2?[champs.Count]; var stepErrs = new List<KeyValuePair<int, string>>(); var posOnset = new HashSet<int>(); var simLocalStarts = new List<int>(); bool simWasCasting = false; int simPrevType = 0;
                     int mapPickups = useMapPickups ? sim.AddMapPickups() : 0;   // real shard pads from Maps/<guid>.smo (health and energy)
                     if (mapPickups == 0) foreach (var site in shardSitesByMap[rec.Map]) sim.AddPickupSite(site);
                     sim.PickupReach = reachByMap[rec.Map];
@@ -579,7 +601,7 @@ static class MatchGate
                                     for (; fc < rec.Frames.Count && rec.Frames[fc].End <= s.LastCmd + 1e-4f; fc++)
                                     {
                                         var fr = rec.Frames[fc]; inp.Commands.Add(new MoveCommand(fr.Move, fr.Duration, fr.End));
-                                        if (fr.Ints.Length > 2 && fr.Ints[2] > counter) { if (counter >= 0 && fr.Ints[2] > counter) slot = MapSlot(slotMap, fr.Ints[0]); counter = fr.Ints[2]; }
+                                        if (fr.Ints.Length > 2 && fr.Ints[2] > counter) { if (counter >= 0 && fr.Ints[2] > counter) { slot = MapSlot(slotMap, fr.Ints[0]); if (fr.Ints[2] > lastLocalCounter && lastLocalCounter >= 0 && !inp.PressCommandIndex.HasValue) inp.PressCommandIndex = inp.Commands.Count - 1; } counter = fr.Ints[2]; }
                                         if (!float.IsNaN(fr.TailA)) inp.AimLength = fr.TailA;
                                     }
                                     if (fc > frameCursor) { var prevFr = frameCursor > 0 ? rec.Frames[frameCursor - 1] : null; if (prevFr != null && prevFr.Ints.Length > 2 && rec.Frames[frameCursor].Ints.Length > 2 && rec.Frames[frameCursor].Ints[2] > prevFr.Ints[2]) slot = MapSlot(slotMap, rec.Frames[frameCursor].Ints[0]); }
@@ -588,8 +610,13 @@ static class MatchGate
                                     if (counter > lastLocalCounter && lastLocalCounter >= 0)
                                     {   // diagnostics: recorded cast start relative to the tick that acknowledged the counter's frame
                                         int off = 99;
-                                        for (int u = t - 3; u <= t + 8; u++) { var a = rc.At(u); var b = rc.At(u - 1); if (a == null || b == null) continue; if (a.CAIsCasting && a.CAType != 0 && (!b.CAIsCasting || b.CAType != a.CAType || b.Clock > a.Clock + 1e-6)) { off = u - t; break; } }
+                                        for (int u = t - 3; u <= t + 8; u++) { var a = rc.At(u); var b = rc.At(u - 1); if (a == null || b == null) continue; if (a.Casting && a.CAType != 0 && (!b.Casting || b.CAType != a.CAType || a.CAIsCasting && !b.CAIsCasting || a.CAIsCasting && b.Clock > a.Clock + 1e-6)) { off = u - t; break; } }
                                         localPressOffset.Inc(off == 99 ? "none" : off.ToString());
+                                        { var pv = rc.At(t - 1); var pa = pv != null && pv.Casting ? lib.Get(pv.CAType) : null; var na = off != 99 && rc.At(t + off) != null ? lib.Get(rc.At(t + off).CAType) : null;
+                                          localPresses.Add(new KeyValuePair<int, string>(t, off + "|" + (pv == null || !pv.Casting ? "idle" : (pv.CAIsCasting ? "W:" : "P:") + (pa == null ? "?" : pa.Name)) + "|" + (na == null ? "-" : na.Name)));
+                                          if (na != null && traceFrames) { int last = -1; for (int u = t - 1; u > t - 400; u--) { var a = rc.At(u); var b = rc.At(u - 1); if (a != null && b != null && a.CAIsCasting && a.CAType == na.TypeId && (!b.CAIsCasting || b.CAType != a.CAType)) { last = u; break; } }
+                                            int lastEnd = -1; for (int u = t - 1; u > t - 400; u--) { var a = rc.At(u); var b = rc.At(u - 1); if (a != null && b != null && !a.Casting && b.Casting) { lastEnd = u; break; } }
+                                            Out.WriteLine("LP " + rec.Name + " r" + (rd.Index + 1) + " +" + rel + " " + na.Name + " off " + off + " sinceSameStart " + (last < 0 ? -1 : t - last) + " sinceCastEnd " + (lastEnd < 0 ? -1 : t - lastEnd) + " cd " + Math.Ceiling(30 * na.Cooldown) + " T " + na.CastTicksRaw + " P " + na.PostTicks + " gcd " + na.GlobalCooldown); } }
                                     }
                                     if (counter >= 0) lastLocalCounter = counter;
                                     inp.LatencyMs = 67;
@@ -601,6 +628,12 @@ static class MatchGate
                                     for (int q = 0; q < n; q++) inp.Commands.Add(new MoveCommand(s.Input, d / n, sp.LastCmd + d * (q + 1) / n));
                                 }
                             }
+                            if (ti == idxStart && inp.Commands != null) inp.Commands.Clear();
+                            // fog (MovementState.LastSnapshotHadPosition false): the replay has no position for an enemy out of the recording
+                            // player's sight (round starts: the far team until ~+45..70). Sim mode re-seeds the pose when the enemy reappears
+                            // instead of scoring a walk from a stale seed.
+                            if (mode == "sim" && s != null && s.Fresh && s.HasPos && k != localSeat && ti > idxStart && (sp == null || !sp.Fresh) && champs[k].DisplacementNow == null)
+                            { champs[k].Position = s.Pos; champs[k].Walk.Position = s.Pos; champs[k].Walk.Velocity = new Vector2(0, 0); if (inp.Commands != null) inp.Commands.Clear(); fogResyncs++; }   // the seed state is the recorded state after tick S: its commands already ran
                             foreach (var p in plans[k])
                             {
                                 if (p.Done || k == localSeat) continue;   // the recording seat casts from its own client counter
@@ -620,6 +653,7 @@ static class MatchGate
                         foreach (var ok in rec.OrbKills) if (ok.Key == t) { int ks; if (seatOf.TryGetValue(ok.Value, out ks)) { sim.GrantCenterOrb(champs[ks].Team); orbGrants++; } else orbNoKiller++; }
                         stepClock.Restart(); sim.Step(t, ms, inputs); stepMs.Add(stepClock.Elapsed.TotalMilliseconds);
                         foreach (var sp in env) { BuffInstance bi; if (sp.RemoveTick == t && envLive.TryGetValue(sp, out bi)) { sim.RemoveBuff(bi); envLive.Remove(sp); } }
+                        if (localSeat >= 0) { var lc = champs[localSeat]; bool ic = lc.Fields.IsCasting; if (ic && (!simWasCasting || lc.Fields.CastingAbilityType != simPrevType)) simLocalStarts.Add(t); simWasCasting = ic; simPrevType = ic ? lc.Fields.CastingAbilityType : 0; }
                         foreach (var e in sim.Events) if (e.Note == "shard") simShards.Add(e);
                         if (traceRec != null && rec.Name.Contains(traceRec) && rd.Index + 1 == traceRound && mode == traceMode && rel >= traceFrom && rel <= traceTo)
                         {
@@ -709,6 +743,19 @@ static class MatchGate
                               if (!ok) { var cause = "speed:" + (s.Mounted ? "mounted" : s.Casting || c.Fields.IsCasting ? "casting:" + (lib.Get(s.CAType) == null ? "?" : lib.Get(s.CAType).Name) + " rec=" + Math.Round(s.Speed, 2) + " sim=" + Math.Round(c.MovementSpeed, 2) : "buffs:" + FlagCause(sim, c, rec, rc, t, seatOf)); causes.Inc(cause); onset(k + "MovementSpeed", cause); } }
                             { bool ok = c.Dead == s.Dead; Score(fieldStats["IsDead"], allField["IsDead"], pc["IsDead"], ok, rel); (k == localSeat ? seatRec : seatInf)["IsDead"].Add(ok, rel); if (!ok) onset(k + "IsDead", "death:" + (c.Dead ? "extra" : "missing")); }
                             if (!(s.CAType != 0 && lib.Get(s.CAType) != null && IsGeneral(lib.Get(s.CAType)))) { bool ok = c.Fields.IsCasting == s.Casting; Score(fieldStats["IsCasting"], allField["IsCasting"], pc["IsCasting"], ok, rel); (k == localSeat ? seatRec : seatInf)["IsCasting"].Add(ok, rel); if (!ok) { var ab = lib.Get(c.Fields.IsCasting ? c.Fields.CastingAbilityType : s.CAType); var cause = "cast:IsCasting:" + (c.Fields.IsCasting ? "extra" : "missing") + ":" + (ab == null ? "?" : ab.Name); causes.Inc(cause); onset(k + "IsCasting", cause); } }
+                            if (mode == "sim") posErrC.Inc("samples " + (k == localSeat ? "L " : "I ") + (s.Fresh ? "fresh" : "stale"));
+                            if (mode == "sim" && s.HasPos && s.Fresh && prevSimPos[k].HasValue && rc.At(t - 1) != null && rc.At(t - 1).Fresh && rc.At(t - 1).HasPos)
+                            {   // per-tick step error: simulated step vs recorded step (walking model independent of accumulated offset)
+                                var dsv = c.Position - prevSimPos[k].Value; var drv = s.Pos - rc.At(t - 1).Pos; float se = V2.Dist(dsv, drv);
+                                string st = c.DisplacementNow != null ? "disp" : s.Dead ? "dead" : s.Casting ? "cast" : "free";
+                                stepErrs.Add(new KeyValuePair<int, string>(rel, (k == localSeat ? "L " : "I ") + st + " " + (se < 0.001f ? "<0.001" : se < 0.01f ? "<0.01" : se < 0.05f ? "<0.05" : se < 0.2f ? "<0.2" : ">=0.2")
+                                    + "|" + (se >= 0.01f && st != "dead" ? "STEP " + rec.Name + " r" + (rd.Index + 1) + " +" + rel + " s" + k + (k == localSeat ? "*" : "") + " " + rc.Name + " " + st + " err " + se + " sim " + dsv + " rec " + drv + " spd " + s.Speed + "/" + c.MovementSpeed : "")));
+                            }
+                            if (mode == "sim") prevSimPos[k] = c.Position;
+                            if (mode == "sim" && s.HasPos && s.Fresh) { float pe = V2.Dist(s.Pos, c.Position); posErrs.Add(new float[] { rel, k, pe });
+                                if (pe > 0.05f && !posOnset.Contains(k)) { posOnset.Add(k); var ca = lib.Get(s.CAType);
+                                    posOnsetC.Inc((k == localSeat ? "L " : "I ") + (s.Dead ? "dead" : c.DisplacementNow != null ? "simDisp" : s.Casting ? (s.CAIsCasting ? "W:" : "P:") + (ca == null ? "?" : ca.Name) : s.Imp ? "impaired" : V2.Len(s.Input) > 0.01f ? "walking" : "idle") + (Math.Abs(c.MovementSpeed - s.Speed) > 0.011 ? " speedDiff" : ""));
+                                    if (traceFrames) Out.WriteLine("POS " + rec.Name + " r" + (rd.Index + 1) + " +" + rel + " s" + k + (k == localSeat ? "*" : "") + " " + rc.Name + " err " + pe); } }
                             int bucket = rel / 150; int[] tl; if (!timeline.TryGetValue(bucket, out tl)) timeline[bucket] = tl = new int[2];
                         }
                     }
@@ -719,7 +766,7 @@ static class MatchGate
                         spawnN++;
                         int best = -1, bd = 99;
                         for (int q = 0; q < simSpawns.Count; q++) { if (used.Contains(q) || simSpawns[q].TypeId != sp.TypeId) continue; int d = Math.Abs(simSpawns[q].Tick - sp.Tick); if (d < bd) { bd = d; best = q; } }
-                        if (best >= 0 && bd <= 2) { used.Add(best); spawnNear++; if (bd == 0) spawnExact++; spawnOkByType.Inc(sp.Name); }
+                        if (best >= 0 && bd <= 2) { used.Add(best); spawnNear++; if (bd == 0) spawnExact++; spawnOkByType.Inc(sp.Name); if (bd != 0) spawnOffByType.Inc(sp.Name + " <- " + (simSpawns[best].Note ?? "?") + " " + (simSpawns[best].Tick - sp.Tick > 0 ? "+" : "") + (simSpawns[best].Tick - sp.Tick)); }
                         else { spawnMiss.Inc(sp.Name); RetailType at; spawnMissAb.Inc(sp.Name + " <- " + (sp.AbilityType != 0 && cat.TryGet(sp.AbilityType, out at) ? at.Name : "?")); causes.Inc("spawn:missing:" + sp.Name); if (firstSpawnDiv < 0) { firstSpawnDiv = sp.Tick - S; firstSpawnWhat = "spawn:missing:" + sp.Name; } }
                         if (sp.RemoveTick <= rd.End && best >= 0 && bd <= 2)
                         {
@@ -733,7 +780,11 @@ static class MatchGate
                     foreach (var g in sim.Gaps) gaps.Inc(g.Key, g.Value);
                     // shard pickups: recorded (EffectEventSpell with the shard PickUpEffect on a champion) vs simulated, same champion within 2 ticks
                     { var usedS = new HashSet<int>(); foreach (var rs in recShards) { shardRec++; int ts = seatOf[rs.TargetIdx]; int bi = simShards.FindIndex(x => x.TargetSeat == ts && Math.Abs(x.Tick - rs.Tick) <= 2 && !usedS.Contains(x.Tick * 16 + ts)); if (bi >= 0) { usedS.Add(simShards[bi].Tick * 16 + ts); shardOk++; } } shardSim += simShards.Count; }
+                    foreach (var lp in localPresses) { int so = 99; foreach (var st in simLocalStarts) if (st >= lp.Key - 3 && st <= lp.Key + 8) { so = st - lp.Key; break; } var pp = lp.Value.Split('|'); localPressVsSim.Inc("rec " + pp[0] + " sim " + (so == 99 ? "none" : so.ToString()) + " | prev " + pp[1] + " | " + pp[2]); if (traceFrames) Out.WriteLine("PV " + mode + " " + rec.Name + " r" + (rd.Index + 1) + " +" + (lp.Key - S) + " rec " + pp[0] + " sim " + (so == 99 ? "none" : so.ToString()) + " prev " + pp[1] + " next " + pp[2]); }
                     var firstAny = fieldStats.Values.Where(f => f.FirstDiv >= 0).Select(f => f.FirstDiv).Concat(firstSpawnDiv >= 0 ? new[] { firstSpawnDiv } : new int[0]).DefaultIfEmpty(-1).Min();
+                    foreach (var se in stepErrs) { var sp2 = se.Value.Split('|'); bool before = firstAny < 0 || se.Key < firstAny; posErrC.Inc("step " + (before ? "before " : "after ") + sp2[0]); if (before && traceFrames && sp2[1].Length > 0) Out.WriteLine(sp2[1]); }
+                    foreach (var pe in posErrs) { string cls = (int)pe[1] == localSeat ? "L" : "I"; string ph = firstAny < 0 || pe[0] < firstAny ? "beforeFirstDiv" : "after"; float e = pe[2];
+                        posErrC.Inc(cls + " " + ph + " " + (e < 0.001f ? "<0.001" : e < 0.01f ? "<0.01" : e < 0.05f ? "<0.05" : e < 0.2f ? "<0.2" : e < 0.5f ? "<0.5" : ">=0.5")); }
                     if (MatchSim.RetailCastRequested) MatchSim.ReleaseRetail(root);
                     roundsJson.Add(new Dictionary<string, object> {
                         { "replay", rec.Name }, { "version", rec.Version }, { "round", rd.Index + 1 }, { "startTick", S }, { "endTick", rd.End }, { "ticks", rd.End - S + 1 },
@@ -751,7 +802,7 @@ static class MatchGate
             m["fields"] = allField.ToDictionary(kv => kv.Key, kv => kv.Value.Json(kv.Key == "Health" || kv.Key == "Energy" || kv.Key == "Shield"));
             m["spawns"] = new Dictionary<string, object> { { "scoredReplaySpawns", spawnN }, { "matchedWithin2Ticks", spawnNear }, { "matchedExactTick", spawnExact }, { "recallPct", Pct(spawnNear, spawnN) },
                 { "simSpawns", simSpawnN }, { "simSpawnsMatched", simSpawnMatched }, { "precisionPct", Pct(simSpawnMatched, simSpawnN) },
-                { "removalsOfMatchedWithin2Ticks", remNear + "/" + remN }, { "missingByType", spawnMiss.Top(40) }, { "missingByTypeAndAbility", spawnMissAb.Top(60) }, { "extraByType", spawnExtra.Top(40) }, { "extraByTypeAndSource", spawnExtraSrc.Top(60) }, { "matchedByType", spawnOkByType.Top(40) } };
+                { "removalsOfMatchedWithin2Ticks", remNear + "/" + remN }, { "missingByType", spawnMiss.Top(40) }, { "missingByTypeAndAbility", spawnMissAb.Top(60) }, { "extraByType", spawnExtra.Top(40) }, { "extraByTypeAndSource", spawnExtraSrc.Top(60) }, { "matchedByType", spawnOkByType.Top(40) }, { "matchedOffTickBySimMinusReplay", spawnOffByType.Top(60) } };
             m["rounds"] = roundsJson;
             m["pickups"] = new Dictionary<string, object> { { "shardPickupsRecorded", shardRec }, { "shardPickupsPredictedWithin2Ticks", shardOk }, { "shardPickupsSimulated", shardSim },
                 { "centerOrbRewardsGranted", orbGrants }, { "centerOrbKilledByNonChampion", orbNoKiller } };
@@ -785,6 +836,8 @@ static class MatchGate
         report["roundResetSmoke"] = ResetSmoke(recs.FirstOrDefault(), datas, lib);
         if (r409.Count > 0) { Out.WriteLine("== v409"); report["v409"] = new Dictionary<string, object> { { "modes", runAll(r409) } }; }
         if (r410.Count > 0 && r409.Count > 0) { Out.WriteLine("== combined"); report["combined"] = new Dictionary<string, object> { { "modes", runAll(recs) } }; }
+        report["simModeFogResyncs"] = fogResyncs; report["simModePositionError"] = posErrC; report["simModePositionErrorOnset"] = posOnsetC;
+        report["recordedSeatPressRecVsSim"] = localPressVsSim.Top(80); if (cdCensus) report["cooldownCensus"] = cdCensusC;
         report["wireValidity"] = wire;
         report["elapsedSec"] = clock.ElapsedMilliseconds / 1000;
         Directory.CreateDirectory(Path.GetDirectoryName(outPath));

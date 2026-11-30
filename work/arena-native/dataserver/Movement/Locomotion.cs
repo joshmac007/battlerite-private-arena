@@ -37,6 +37,9 @@ namespace DataHost.Movement
         /// dips in turns). Default 0.01 tolerates states seeded from wire-quantized Velocity (MovementGate open loop: 0 drops the position pass
         /// from 75.9% to 74.4% because a quantized |v| 3.7501 decays to 2.75); a real overspeed (haste end 5.2 -&gt; 4.2) still decays.</summary>
         public static float OverspeedEpsilon = 0.01f;
+        /// <summary>Retail #E7b: the casting move fraction scales both the speed cap and the acceleration (oracle-findings §4), so a
+        /// cast that stops the hero (fraction 0) leaves only Friction decay; with unscaled acceleration the held input still turned v.</summary>
+        public static bool ScaleAccelerationByFactor = true;
 
         public Vector2 Position, Velocity, InputDirection;
         /// <summary>Friction: synced state, 30 on foot, 20 while IsMounted (gate: 66/66 switches coincide with IsMounted).</summary>
@@ -58,7 +61,8 @@ namespace DataHost.Movement
             InputDirection = Impaired ? new Vector2(0, 0) : c.Input;
             if (c.Dt <= 0) return Position;
             var v0 = Velocity;
-            Velocity = NextVelocity(Velocity, InputDirection, MovementSpeed * SpeedFactor, Acceleration, Friction, c.Dt);
+            float f = Math.Max(0f, Math.Min(1f, SpeedFactor));
+            Velocity = NextVelocity(Velocity, InputDirection, MovementSpeed * SpeedFactor, ScaleAccelerationByFactor ? Acceleration * f : Acceleration, Friction, c.Dt);
             var v = IntegrateNewVelocity ? Velocity : v0;
             var to = new Vector2(Position.X + v.X * c.Dt, Position.Y + v.Y * c.Dt);
             bool hit = false;

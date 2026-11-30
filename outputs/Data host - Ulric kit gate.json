@@ -3062,7 +3062,7 @@
       "types": [
         "SmiteBuff"
       ],
-      "mechanism": "Charges 3 buff (slot swap = Cast); Halo: HaloShieldBuff + 12 shield on Ulric at cast"
+      "mechanism": "Charges 3 buff: slot AbilitySlot (0-based) casts ProjectileAbility while live (AbilityNext chain), restored on removal; Halo: HaloShieldBuff + 12 shield on Ulric at cast"
     },
     {
       "script": "SmiteProjectileScript",
@@ -3071,7 +3071,7 @@
         "SmiteProjectileSecond",
         "SmiteProjectileThird"
       ],
-      "mechanism": "Projectile; Damage 14/18/22 + EnergyGain 7; HolyFire: third hit AreaDamage 16 Radius 2.6; HolyShackles slow"
+      "mechanism": "Projectile; Damage 14/18/22 + EnergyGain 7; HolyFire: third hit AreaDamage 16 Radius 2.6; HolyShackles slow; the last charge consumes SmiteBuff"
     },
     {
       "script": "LawBringerLeapScript",

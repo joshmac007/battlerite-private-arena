@@ -193,7 +193,7 @@
     "SteadyShotRecastAbility": 8
   },
   "castObjectSpawns": {
-    "BearTrapThrow": 243,
+    "BearTrapThrow (scripted)": 243,
     "BlackArrow (scripted)": 250,
     "DragonSlayer (scripted)": 26,
     "GuidedArrow (scripted)": 34,
@@ -351,7 +351,7 @@
       ],
       "ticks": 12351,
       "releases": 194,
-      "scriptedObjects": 190,
+      "scriptedObjects": 211,
       "rites": {
         "38:1": [
           "DevotionUpgrade",
@@ -452,7 +452,7 @@
       ],
       "ticks": 21936,
       "releases": 483,
-      "scriptedObjects": 651,
+      "scriptedObjects": 771,
       "rites": {
         "26:1": [
           "VengefulSpiritUpgrade",
@@ -580,7 +580,7 @@
       ],
       "ticks": 17651,
       "releases": 430,
-      "scriptedObjects": 513,
+      "scriptedObjects": 550,
       "rites": {
         "26:1": [
           "TheRedAxeUpgrade",
@@ -682,7 +682,7 @@
       ],
       "ticks": 18747,
       "releases": 337,
-      "scriptedObjects": 399,
+      "scriptedObjects": 440,
       "rites": {
         "34:1": [
           "GravityUpgrade",
@@ -907,7 +907,7 @@
       ],
       "ticks": 8696,
       "releases": 86,
-      "scriptedObjects": 110,
+      "scriptedObjects": 122,
       "rites": {
         "24:1": [
           "SpearLungeUpgrade",
@@ -950,7 +950,7 @@
       ],
       "ticks": 8819,
       "releases": 86,
-      "scriptedObjects": 108,
+      "scriptedObjects": 120,
       "rites": {
         "24:1": [
           "SpearLungeUpgrade",
@@ -2085,6 +2085,13 @@
         "BearTrap"
       ],
       "mechanism": "trap: armed after ActivationTime; first enemy within EnterRadius: Immobilize DebuffDuration + EnergyGain; DeadlyTrap/DisablingTrap/MarkedPrey"
+    },
+    {
+      "script": "BearTrapThrowScript",
+      "types": [
+        "BearTrapThrow"
+      ],
+      "mechanism": "Throw (Strikes); Trapper: landing throws TrapObject 1.85 m further along the flight"
     },
     {
       "script": "DragonSlayerScript",
