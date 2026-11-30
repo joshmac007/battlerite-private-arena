@@ -855,7 +855,9 @@ public sealed class AbilitySystem {
         if (Model.MoveFractionOutlivesCast) {
             double r = RecentMove(tick);
             if (cur == null) return r;
-            if (cur.CanMoveWhileCasting && cur.MoveFraction > 0 && !(tick >= releaseTick && (cur.MoveFractionPost.HasValue || cur.CanMoveWhilePost == true))) return r;
+            // Retail #f.#fe::#5d: CanMoveWhileCasting with MoveSpeedFractionCasting <= 0 returns false (factor 1.0, no cast slow),
+            // matching GaloppAbility, SmiteAbility, ClarityPotionAbility, StealthAbility, etc. (75 abilities).
+            if (cur.CanMoveWhileCasting && !(tick >= releaseTick && (cur.MoveFractionPost.HasValue || cur.CanMoveWhilePost == true))) return r;
             return Math.Min(r, CastMove(tick));
         }
         return CastMove(tick);
@@ -864,7 +866,9 @@ public sealed class AbilitySystem {
     double CastMove(int tick) {
         if (cur == null) return 1;
         double k = tick - vStart;
-        double target = cur.CanMoveWhileCasting ? cur.MoveFraction : 0;
+        bool hasPostOverride = tick >= releaseTick && (cur.MoveFractionPost.HasValue || cur.CanMoveWhilePost == true);
+        if (cur.CanMoveWhileCasting && cur.MoveFraction <= 0 && !hasPostOverride) return 1;
+        double target = cur.CanMoveWhileCasting ? (cur.MoveFraction > 0 ? cur.MoveFraction : 1) : 0;
         double inTicks = cur.CanMoveWhileCasting ? Math.Max(0, 30 * cur.MoveIn) : Model.StopTicks;
         if (tick >= releaseTick && cur.MoveFractionPost.HasValue) target = cur.MoveFractionPost.Value;
         if (tick >= releaseTick && cur.CanMoveWhilePost == true) target = cur.MoveFractionPost ?? 1;

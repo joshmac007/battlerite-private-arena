@@ -99,6 +99,7 @@ namespace DataHost.Sim
             SoulOrbs.Clear();
             foreach (var s in PickupSites) { var sp = s.Type.TypeRef("Spawner"); s.AvailableAtMs = NowMs + (int)Math.Round((sp != null ? sp.Single("SpawnTime", 25) : s.RespawnSeconds) * 1000); }
             pulseObjects.Clear(); channelPulseAt.Clear(); beams.Clear(); suddenDeath.Clear(); shieldExpiry.Clear(); shieldByBuff.Clear();
+            preMoveExternalSpeed.Clear(); stepCount = 0;
             foreach (var c in Champions)
             {
                 c.Motion.Add(null); c.DisplacementNow = null; c.DisplacementEntity = null; c.MotionFlags = default(MotionFlags);
