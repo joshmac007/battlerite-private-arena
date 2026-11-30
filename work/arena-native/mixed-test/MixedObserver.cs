@@ -199,8 +199,11 @@ public static partial class TrainingWireProfile
     static void JyReport(int tick){
         try{if(jyLog==null)jyLog=LogFile("mixed-jy.csv","tick,enter,exit,lastEnterTick,lastExitTick");jyLog.WriteLine(tick+","+jyEnter+","+jyExit+","+jyEnterTick+","+jyExitTick);}catch{}
     }
+    static int jyWants=-1;
     public static void ObserveJY(object game,object edc){
-        if(JyLocal(edc)){jyEnter++;jyEnterTick=mixedWorld!=null?(int)nativeTick.GetValue(mixedWorld):-1;}
+        if(JyLocal(edc)){jyEnter++;jyEnterTick=mixedWorld!=null?(int)nativeTick.GetValue(mixedWorld):-1;
+            // the client's own cast counter (WantsToCastCounter), for releasing a held chain key once the client has sent the cast
+            try{var owner=edc.GetType().GetProperty("Owner").GetValue(edc,null);var r=CqRead(owner,new[]{"WantsToCastCounter"});int eq=r.IndexOf('=');int v;if(eq>0 && int.TryParse(r.Substring(eq+1),out v))jyWants=v;}catch{}}
         if(!cqActive || cqLastJy==cqTick)return;
         try{
             var idf=CqField(edc.GetType(),t=>t==typeof(GameObjectId),"id");var id=(GameObjectId)idf.GetValue(edc);
@@ -233,7 +236,7 @@ public static partial class TrainingWireProfile
     }
     // Presses already sent (drill k, input index): a press whose hold window was skipped between two input samples is still
     // sent once on the next sample (up to 4 ticks late) instead of being lost.
-    static readonly HashSet<long> drillSent=new HashSet<long>();
+    static readonly HashSet<long> drillSent=new HashSet<long>();static readonly Dictionary<long,int> drillHoldStart=new Dictionary<long,int>();
     static void DrillPlanInput(ref ClientInputData input,Vector2 own)
     {
         // The current native tick, not mixedTick: ObserveMixed refreshes mixedTick only every 3 ticks, so a 2-tick press
@@ -250,6 +253,12 @@ public static partial class TrainingWireProfile
             if(i.K!=w.K || i.Seat!=mixedSeat || local<i.Age)continue;
             long key=((long)w.K<<20)|(long)n;
             bool inWindow=local<i.Age+Math.Max(2,i.Hold);
+            // a held (chain) key is released as soon as the client has sent the cast (its cast counter moved since the press
+            // began): holding a key whose ability re-fires while held (ForceReleaseInputBetweenCast False) would cast again
+            if(i.Hold>2){
+                if(local==i.Age || !drillHoldStart.ContainsKey(key))drillHoldStart[key]=jyWants;
+                if(jyWants>drillHoldStart[key] && local>i.Age)continue;
+            }
             if(!inWindow && (drillSent.Contains(key) || local>=i.Age+Math.Max(2,i.Hold)+4))continue;
             drillSent.Add(key);
             input.InputFlags|=i.Flags;

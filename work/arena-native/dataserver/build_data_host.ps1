@@ -45,7 +45,7 @@ if($SimOutput){
     $sources+=[regex]::Matches($m2.Groups['a'].Value,"'([^']+)'") | ForEach-Object { Join-Path $native ($_.Groups[1].Value+'.cs') }
     $sources+=[regex]::Matches($text,"\`$sources\+=Join-Path \`$PSScriptRoot '([^']+)'") | ForEach-Object { Join-Path $arena $_.Groups[1].Value }
     if($sources.Count -lt 60){throw "Parsed only $($sources.Count) host sources from build_mixed_host.ps1"}
-    $sources+=@('DataHostHook','HostMirror','HostRules','HostEnvelope','HostFeed','HostAll','HostSim','HostDrills') | ForEach-Object { Join-Path $root "Host/$_.cs" }
+    $sources+=@('DataHostHook','HostMirror','HostRules','HostEnvelope','HostFeed','HostAll','HostSim','HostDrills','HostRoster') | ForEach-Object { Join-Path $root "Host/$_.cs" }
     $references=@('MergedShared.dll','MergedUnity.dll','VesperNet.dll') | ForEach-Object {"/r:$dest/$_"}
     $references+=$libs | Where-Object { $_.Name -notmatch '^DataHost\.Kits\.[A-Z]' } | ForEach-Object {"/r:$dest/$($_.Name)"}
     & $csc /nologo /optimize+ /debug:pdbonly /define:DATAHOST_SIM /r:System.Web.Extensions.dll @references "/out:$dest/MixedArenaHost.exe" @sources

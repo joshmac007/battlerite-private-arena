@@ -66,6 +66,7 @@ internal sealed partial class MixedArenaHost
 
     MixedArenaHost(string[] args)
     {
+        DataArgs(args);
         n=int.Parse(args[3]);if(n!=4 && n!=6) throw new ArgumentException("Expected four or six seats.");
         generatedOpening=args[2]=="--local-opening";
         string data=Path.Combine(args[0],"Battlerite");
@@ -132,6 +133,7 @@ internal sealed partial class MixedArenaHost
             }).ToArray();
         }
         if(types.Contains(StockThornRules.Champion))thornRules=StockThornRules.Load(args[1]);
+        DataSeats(args[0],registry);
         opening=generatedOpening?NativeTrainingFrames.GenerateArenaOpening(registry,Map,wire,types):PrivateArenaOpening.Read(args[2]);
         NativeTrainingFrames.TryReadTick(opening[opening.Length-1].Data,out tick,out initialMs);
     }
@@ -139,6 +141,9 @@ internal sealed partial class MixedArenaHost
     partial void DataEnvelope(int recipient,bool init,ref byte[] data);
     partial void DataInput(int seat,NetIncomingMessage message);
     partial void DataClock(int tick,ref int ms);
+    // Sim-mode roster from retail data (DataHostHook): seats outside the ArenaChampion enum (erased in the default build).
+    partial void DataArgs(string[] args);
+    partial void DataSeats(string game,string registry);
     NetOutgoingMessage Wrap(byte[] bytes,int bits)
     {
         var m=net.CreateMessage(4+bytes.Length);m.Write(bits);m.Write(bytes);return m;

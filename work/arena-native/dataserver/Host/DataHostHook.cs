@@ -36,7 +36,7 @@ internal sealed partial class MixedArenaHost
                 dataHostRows.Clear();
                 for(int i=0;i<n;i++){
                     if(sim==null || init || !simSeeded){dataHostRows.Add(DataHostHero(i,init));continue;}
-                    var h=new HostMirror.HeroState{Seat=i,Index=heroes[i].Entity,Generation=heroes[i].Generation,TypeId=types[i],Wire=heroes[i].WireType,Position=heroes[i].Position};
+                    var h=new HostMirror.HeroState{Seat=i,Index=heroes[i].Entity,Generation=heroes[i].Generation,TypeId=RealType(i),Wire=heroes[i].WireType,Position=heroes[i].Position};
                     h.Owner=i;      // every owner gets its hero as LocalUser state (retail), which carries LastClientCastCounter
                     sim.FillHero(h);
                     if(lastCastCounter!=null)h.Add("LastClientCastCounter",Gameplay.GameValue.Create<int>(lastCastCounter[i]));
@@ -148,7 +148,7 @@ internal sealed partial class MixedArenaHost
     {
         var cat=dataHost.SimHost.Sim.Data.Catalog;
         var folders=new List<string>{@"Characters\General\"};
-        foreach(int t in types.Distinct()){var ct=cat.Get(t);folders.Add(ct.Path.TrimEnd((char)92)+(char)92);}   // a character's Path is its own folder (Characters\Igniter)
+        foreach(int t in RealTypes().Distinct()){var ct=cat.Get(t);folders.Add(ct.Path.TrimEnd((char)92)+(char)92);}   // a character's Path is its own folder (Characters\Igniter)
         int count=0;
         foreach(var rt in cat.Types){
             if(rt.Path==null || !folders.Any(f=>rt.Path.StartsWith(f,StringComparison.Ordinal)))continue;
@@ -162,7 +162,7 @@ internal sealed partial class MixedArenaHost
         int ms=initialMs+(tick-300)*1000/30;
         var sim=dataHost.SimHost;
         if(!simSeeded){
-            sim.Seed(tick,ms,n,types,teams,spawns,equippedRites,heroes.Select(x=>x.Entity).ToArray());
+            sim.Seed(tick,ms,n,RealTypes(),teams,spawns,equippedRites,heroes.Select(x=>x.Entity).ToArray());
             simSeeded=true;
         } else {
             room.ResetRound(round);                 // keep the legacy room (HUD / owner kits) in step
@@ -275,6 +275,7 @@ internal sealed partial class MixedArenaHost
     System.Diagnostics.Stopwatch simClock;int simClockBase,simClockLast=int.MinValue,simTick0;
     partial void DataClock(int tick,ref int ms)
     {
+        DataRosterSwap();
         var tc=Environment.GetEnvironmentVariable("DATAHOST_TICK_CLOCK");
         if(dataHost==null || dataHost.SimHost==null || tc=="1")return;
         // DATAHOST_TICK_CLOCK=34: fixed 34 ms per tick (the offline drill clock), so durations line up with DrillRunner.
@@ -318,7 +319,7 @@ internal sealed partial class MixedArenaHost
 
     HostMirror.HeroState DataHostHero(int seat,bool init)
     {
-        var hero=heroes[seat];var v=vitals[seat];int type=types[seat];var m=dataHost;
+        var hero=heroes[seat];var v=vitals[seat];int type=RealType(seat);var m=dataHost;
         var h=new HostMirror.HeroState{Seat=seat,Index=hero.Entity,Generation=hero.Generation,TypeId=type,Wire=hero.WireType,Position=hero.Position};
         // Ashka is the only hero sent as owner state (Local=1) to its own seat.
         if(type==(int)ArenaChampion.Ashka)h.Owner=seat;

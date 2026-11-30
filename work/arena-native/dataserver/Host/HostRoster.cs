@@ -1,0 +1,153 @@
+// Sim-mode roster from retail data (DATAHOST_MODE=sim): any of the 28 champions can take a seat, not only the legacy
+// host's ArenaChampion enum. Implements the two erased partial hooks of MixedArenaHost:
+//   DataArgs  (constructor start): a seat outside the enum is entered as a placeholder enum champion ("Freya") so the legacy
+//             constructor runs unchanged; the real champion is remembered.
+//   DataSeats (before the opening is generated): the placeholder seats become the real champion everywhere the legacy host
+//             keyed state on the champion type: types[], hero wire type, vitals, rites (none), the hero row schema
+//             (NativeArenaSchemas rows, merged from the retail NetworkStructure) and the owner AbilityStateSystem kit
+//             (ArenaOwnerKits.KitFromDefinitions, the retail-data kit builder the legacy host already uses for Alysia, Lucie,
+//             Freya, Poloma, Raigon, Zander and Bakko).
+// Cosmetics: ArenaBattleFrames.WardrobeFor keeps its Alchemist default for these seats (as for Alysia, Lucie, Poloma, Zander,
+// Sirius and Ulric today). DerivedWardrobe() gives the retail default set by name (VictoryPose_<Folder>_00,
+// <Folder>_Standard_Weapon01, Outfit_<Folder>_01); VerifyWardrobe() checks it against every hand-entered WardrobeFor row.
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+
+internal sealed partial class MixedArenaHost
+{
+    static readonly Dictionary<string,int> DataChampionIds=new Dictionary<string,int>(StringComparer.OrdinalIgnoreCase){
+        {"Alysia",613085868},{"Ashka",1},{"Bakko",1422481252},{"Blossom",543520739},{"Croak",1208445212},{"Destiny",870711570},{"Ezmo",1377055301},
+        {"Freya",1606711539},{"Iva",842211418},{"Jade",65687534},{"Jamila",1661996559},{"Jumong",39373466},{"Lucie",467463015},{"Oldur",1908945514},
+        {"Pearl",44962063},{"Pestilus",1649551456},{"Poloma",1134478706},{"Raigon",1749055646},{"Rook",1318732017},{"Ruh Kaan",550061327},{"RuhKaan",550061327},
+        {"Shen Rao",2139904082},{"ShenRao",2139904082},{"Shifu",763360732},{"Sirius",259914044},{"Taya",154382530},{"Thorn",1463164578},{"Ulric",1455985392},
+        {"Varesh",369797039},{"Zander",1496688063}};
+    // Placeholders: enum champions whose legacy cosmetics are the Alchemist default (ArenaBattleFrames.WardrobeFor), one per data
+    // seat and none already in the roster. The legacy room (TeamArenaWorld: match rules, HUD) keeps the placeholder; everything
+    // the clients see of the champion (opening roster, hero wire type and row, owner ability table) is the real one.
+    static readonly string[] DataPlaceholders={"Zander","Poloma","Sirius","Alysia","Ulric","Lucie"};
+    int[] dataSeatTypes,dataPlaceholderTypes;bool dataSwapped;
+    int RealType(int seat){return dataSeatTypes!=null && seat<dataSeatTypes.Length && dataSeatTypes[seat]!=0?dataSeatTypes[seat]:types[seat];}
+    int[] RealTypes(){return Enumerable.Range(0,n).Select(RealType).ToArray();}
+    // First host tick (DataClock), before StartRoom: the legacy room gets the placeholder champions.
+    void DataRosterSwap()
+    {
+        if(dataSeatTypes==null || dataSwapped)return;dataSwapped=true;
+        for(int i=0;i<n;i++)if(i<dataSeatTypes.Length && dataSeatTypes[i]!=0)types[i]=dataPlaceholderTypes[i];
+    }
+
+    partial void DataArgs(string[] args)
+    {
+        if(Environment.GetEnvironmentVariable("DATAHOST_MODE")!="sim" || args.Length<7)return;
+        var sel=args[6].Split(',');bool any=false;
+        dataSeatTypes=new int[sel.Length];dataPlaceholderTypes=new int[sel.Length];
+        var used=new HashSet<string>(sel.Select(x=>x.Split('+')[0].Trim()),StringComparer.OrdinalIgnoreCase);
+        for(int i=0;i<sel.Length;i++){
+            string name=sel[i].Split('+')[0].Trim();int id;
+            if(Enum.IsDefined(typeof(ArenaChampion),name) || !DataChampionIds.TryGetValue(name,out id))continue;
+            var ph=DataPlaceholders.FirstOrDefault(x=>!used.Contains(x));if(ph==null)throw new ArgumentException("No placeholder champion left for "+name);
+            used.Add(ph);
+            dataSeatTypes[i]=id;dataPlaceholderTypes[i]=(int)Enum.Parse(typeof(ArenaChampion),ph);
+            sel[i]=ph;any=true;   // battlerites of a data seat come from the drill session (HostSim)
+        }
+        if(any)args[6]=string.Join(",",sel);else dataSeatTypes=null;
+    }
+
+    partial void DataSeats(string game,string registry)
+    {
+        if(dataSeatTypes==null)return;
+        var seats=Enumerable.Range(0,n).Where(i=>i<dataSeatTypes.Length && dataSeatTypes[i]!=0).ToArray();
+        foreach(int i in seats){
+            int id=dataSeatTypes[i];
+            types[i]=id;
+            heroes[i].WireType=wire[id];heroes[i].EquippedRiteWires=new int[0];
+            vitals[i]=new NativeTrainingFrames.ArenaVitals{Type=id};
+            equippedRites[i]=new int[0];
+            Console.WriteLine("DataHost roster: seat {0} = {1} (retail data)",i,id);
+        }
+        var newTypes=seats.Select(i=>dataSeatTypes[i]).Distinct().ToArray();
+        // hero row schemas
+        var extra=NativeArenaSchemas.Load(registry,newTypes);
+        MergeRows(schemas,extra);
+        // the legacy writers look rows up by types[seat], which becomes the placeholder at the first tick: alias it to the real row
+        var rowsF=typeof(NativeArenaSchemas).GetField("rows",BindingFlags.Instance|BindingFlags.NonPublic);
+        var rowsD=(System.Collections.IDictionary)rowsF.GetValue(schemas);
+        foreach(int i in seats)rowsD[dataPlaceholderTypes[i]]=rowsD[dataSeatTypes[i]];
+        // owner AbilityStateSystem kits from retail data
+        var bf=BindingFlags.Instance|BindingFlags.Static|BindingFlags.NonPublic|BindingFlags.Public;
+        var kt=typeof(ArenaOwnerKits);
+        var kits=(System.Collections.IDictionary)kt.GetField("kits",bf).GetValue(ownerKits);
+        object thorn=kits[1463164578];
+        var shared=typeof(StunShared.MurMurHash3).Assembly.GetType("StunShared.SJSONBinary");
+        Dictionary<string,object> root;
+        using(var r=new BinaryReader(File.OpenRead(Path.Combine(game,@"Battlerite\Gameplay.go.bin"))))
+            root=(Dictionary<string,object>)shared.GetMethod("Decode").Invoke(null,new object[]{r});
+        var objects=((List<object>)root["GameObjects"]).Cast<Dictionary<string,object>>().ToDictionary(x=>Convert.ToInt32(x["Id"]));
+        var build=kt.GetMethod("KitFromDefinitions",bf);
+        var rowTypes=new List<int>();
+        foreach(int id in newTypes){
+            var kit=build.Invoke(null,new object[]{objects,thorn,id});
+            var kitT=kit.GetType();
+            if(((System.Collections.ICollection)kitT.GetField("Groups",bf).GetValue(kit)).Count==0)kitT.GetMethod("BuildGroups",bf).Invoke(kit,null);
+            kits[id]=kit;
+            // After the swap the legacy writers key the owner table by the placeholder. Its Initializer must carry the real table;
+            // the legacy room still reports cooldown deadlines of the placeholder's own abilities (dropped in sim mode by
+            // HostSim.FilterLegacy), so those rows are appended after the real ones (unbound, no group) instead of throwing.
+            foreach(int i in seats){
+                if(dataSeatTypes[i]!=id)continue;
+                var own=kits[dataPlaceholderTypes[i]];var ownRows=(System.Collections.IList)kitT.GetField("Rows",bf).GetValue(own);
+                var merged=Activator.CreateInstance(kitT,true);
+                var mRows=(System.Collections.IList)kitT.GetField("Rows",bf).GetValue(merged);
+                var kRows=(System.Collections.IList)kitT.GetField("Rows",bf).GetValue(kit);
+                var seen=new HashSet<int>();
+                foreach(var a in kRows){mRows.Add(a);seen.Add((int)a.GetType().GetField("Type",bf).GetValue(a));}
+                foreach(var a in ownRows){int ty=(int)a.GetType().GetField("Type",bf).GetValue(a);if(!seen.Add(ty))continue;
+                    var c=a.GetType().GetMethod("Copy",bf).Invoke(a,null);c.GetType().GetField("GroupIndex",bf).SetValue(c,-1);mRows.Add(c);rowTypes.Add(ty);}
+                kitT.GetField("Slots",bf).SetValue(merged,((int[])kitT.GetField("Slots",bf).GetValue(kit)).Clone());
+                var mg=(System.Collections.IList)kitT.GetField("Groups",bf).GetValue(merged);foreach(var g in (System.Collections.IList)kitT.GetField("Groups",bf).GetValue(kit))mg.Add(g);
+                var ms=(HashSet<int>)kitT.GetField("SharedCharges",bf).GetValue(merged);ms.UnionWith((HashSet<int>)kitT.GetField("SharedCharges",bf).GetValue(kit));
+                kits[dataPlaceholderTypes[i]]=merged;
+            }
+            foreach(var a in (System.Collections.IEnumerable)kitT.GetField("Rows",bf).GetValue(kit))rowTypes.Add((int)a.GetType().GetField("Type",bf).GetValue(a));
+        }
+        var missing=rowTypes.Distinct().Where(t=>!wire.ContainsKey(t)).ToArray();
+        if(missing.Length>0)throw new InvalidDataException("Owner hotbar types absent from the private registry: "+string.Join(",",missing));
+        var kitSchemas=(NativeArenaSchemas)kt.GetField("schemas",bf).GetValue(ownerKits);
+        MergeRows(kitSchemas,NativeArenaSchemas.Load(registry,rowTypes.Distinct().ToArray()));
+        Console.WriteLine("DataHost roster: {0} data seat(s), {1} owner kit row types; wardrobe check {2}",seats.Length,rowTypes.Distinct().Count(),VerifyWardrobe(game));
+    }
+
+    static void MergeRows(NativeArenaSchemas into,NativeArenaSchemas from)
+    {
+        var f=typeof(NativeArenaSchemas).GetField("rows",BindingFlags.Instance|BindingFlags.NonPublic);
+        var dst=(System.Collections.IDictionary)f.GetValue(into);var src=(System.Collections.IDictionary)f.GetValue(from);
+        foreach(System.Collections.DictionaryEntry e in src)if(!dst.Contains(e.Key))dst[e.Key]=e.Value;
+    }
+
+    // Retail default cosmetics by name; null when a part has no type.
+    static Tuple<int,int,int> DerivedWardrobe(DataHost.RetailCatalog cat,int champion)
+    {
+        var t=cat.Types.FirstOrDefault(x=>x.Id==champion);if(t==null)return null;
+        string folder=t.Name;
+        var pose=cat.Find("VictoryPose_"+folder+"_00");var weapon=cat.Find(folder+"_Standard_Weapon01");var outfit=cat.Find("Outfit_"+folder+"_01");
+        return pose==null || weapon==null || outfit==null?null:Tuple.Create(pose.Id,weapon.Id,outfit.Id);
+    }
+    // Every hand-entered WardrobeFor row (not the Alchemist default) must equal the derived set.
+    static string VerifyWardrobe(string game)
+    {
+        try{
+            var cat=DataHost.RetailCatalog.Load(game);
+            var wf=typeof(MixedArenaHost).Assembly.GetTypes().Select(t=>t.GetMethod("WardrobeFor",BindingFlags.Static|BindingFlags.NonPublic|BindingFlags.Public)).First(m=>m!=null);
+            var fallback=(Tuple<int,int,int>)wf.Invoke(null,new object[]{-1});
+            int same=0,hand=0;var bad=new List<string>();
+            foreach(var id in DataChampionIds.Values.Distinct()){
+                var w=(Tuple<int,int,int>)wf.Invoke(null,new object[]{id});
+                if(w.Equals(fallback))continue;hand++;
+                var d=DerivedWardrobe(cat,id);if(d!=null && d.Equals(w))same++;else bad.Add(id.ToString());
+            }
+            return same+"/"+hand+" hand-entered rows equal the derived default"+(bad.Count>0?" (differs: "+string.Join(",",bad)+")":"");
+        }catch(Exception ex){return "failed: "+ex.GetBaseException().Message;}
+    }
+}

@@ -480,6 +480,16 @@ static class DrillRunner
                         if (b.Count == 0) { observed = "not spawned"; ok = false; break; }
                         var bsp = b[0];
                         var brm = ev.FirstOrDefault(e => e.Kind == SimEventKind.Remove && e.Tick >= bsp.Tick && (bsp.EntityIndex >= 0 ? e.EntityIndex == bsp.EntityIndex : e.Type == bn));
+                        // a reapplication that replaced this instance (MaxPerOwnerOnTarget, area re-hits) continues the buff: measure the
+                        // instance that finally ends (expiry or another cause), as the buff's applied duration
+                        int hops = 0;
+                        while (brm.Type != null && brm.Note == "Replaced" && hops++ < 20)
+                        {
+                            var nsp = ev.FirstOrDefault(e => e.Kind == SimEventKind.Spawn && e.Type == bn && e.TargetSeat == seat && e.Tick >= brm.Tick && e.EntityIndex != bsp.EntityIndex);
+                            if (nsp.Type == null) break;
+                            bsp = nsp;
+                            brm = ev.FirstOrDefault(e => e.Kind == SimEventKind.Remove && e.Tick >= bsp.Tick && (bsp.EntityIndex >= 0 ? e.EntityIndex == bsp.EntityIndex : e.Type == bn));
+                        }
                         if (brm.Type == null) { observed = "spawned Duration " + bsp.Amount.ToString("0.###") + ", not removed by t" + s.Ticks; ok = false; break; }
                         double life = (brm.Tick - bsp.Tick) * DrillMatrix.MsPerTick / 1000.0;
                         observed = life.ToString("0.###") + " (spawned Duration " + bsp.Amount.ToString("0.###") + ", t" + bsp.Tick + "-t" + brm.Tick + ")";
