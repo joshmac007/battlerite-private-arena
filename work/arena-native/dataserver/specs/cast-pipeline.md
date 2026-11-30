@@ -86,6 +86,13 @@ Conventions used by existing tools (all consistent with the data below):
   or interrupt). Distribution of `firstFlag - (release+P)` for 1623 GCD>0 pairs: +1: 240, +2: 260, +3: 105, +4: 92, +6: 269 (the +6 cluster is the 0.2 s GCD from post end; see R6).
   The +1/+2 cluster (31%) is consistent with a press buffered during post-cast starting at the first legal tick. Status inferred.
 - `ForceReleaseInputBetweenCast=False` (121 abilities) means holding the key re-fires; True requires key-up between casts. No input data: unknown.
+- **Live presses arrive already client-queued (2026-11-30).** The retail client queues and sends, not the server
+  (oracle-findings §2: `#JY.#CY/#DY` over `#mY.#WX`). A press is sent on the first frame the slot is castable while the key is held,
+  or later from the client's single-slot queue when the block was queueable: GCD, interrupted/spell-blocked, cooldown left < 0.1 s,
+  current cast left < 0.25 s, channel left < 0.25 s. The queue expires 0.25 s after the last held frame. A press is never queued
+  while the same slot/ability group casts with a total under 3 s. The server intake (`CastModel.BufferTicks`) is unchanged; it only
+  sees presses the client already decided to send. Offline drills emulate the client: `AbilitySystem.ClientIntake` and
+  `DrillRunner` feed the sim at the client's send tick, and a press the client never sends is recorded as `Rejected (client:<reason>)`.
 
 ### R5 Cooldown
 - Rule: cooldown length is the resolved `Cooldown` (392 of 416 non-default; `LevelBasedCooldown` 9 abilities picks by level; `MissCooldown` 0.5 on 11; `InterruptCooldown`

@@ -503,6 +503,15 @@ namespace DataHost.Sim
         }
 
         // ------------------------------------------------------------------ casts
+        /// <summary>Retail client intake for a press by champion c now (AbilitySystem.ClientIntake with the champion's current flags).</summary>
+        public string ClientIntake(SimChampion c, int slot, bool ex, int tick)
+        {
+            if (c.Cast == null) return "send";
+            bool stunned = c.Flag(StatNames.IsInterrupted) && c.Flag(StatNames.IsMovementImpaired);
+            var f = new StatusFlags { Stunned = stunned, Silenced = !stunned && c.IsInterrupted, MovementImpaired = c.IsMovementImpaired,
+                MovementControlled = c.MotionFlags.IsMovementControlled, Dead = c.Dead, Energy = c.Energy, WorldMs = NowMs };
+            return c.Cast.ClientIntake(slot, ex, tick, f);
+        }
         void StepCast(SimChampion c, SeatInput inp)
         {
             if (inp != null && inp.Cancel) c.Pipe.Interrupt(Tick, "cancel");

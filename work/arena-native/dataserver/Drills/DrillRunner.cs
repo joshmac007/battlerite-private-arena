@@ -260,15 +260,39 @@ static class DrillRunner
             o.Caster0 = caster.Position;
             var wireOf = new Dictionary<int, int>();
             Vector2 prevEnemy = enemy != null ? enemy.Position : default(Vector2); o.CasterAtPress = caster.Position; int finalPress = s.Presses.Last().Tick;
+            // Retail client intake (oracle-findings §2; AbilitySystem.ClientIntake): a press is a key held for HoldTicks (2 = the live
+            // observer's tap, 10 for a repeated chain-link key, as mixed-test/drill_schedule.py sends it). The client sends the cast on the
+            // first held tick it is castable, or later from its queue (queueable block, until QueueTimeout 0.25 s after the last held tick).
+            // Live presses reach the server already client-queued, so offline presses are fed at that tick too.
+            var cps = new List<ClientPress>();
+            { var seenKeys = new HashSet<string>(); foreach (var p in s.Presses) { string key = p.Slot + "/" + p.Ex; cps.Add(new ClientPress { P = p, Hold = seenKeys.Contains(key) ? ChainHoldTicks : TapHoldTicks }); seenKeys.Add(key); } }
             for (int t = 1; t <= s.Ticks; t++)
             {
                 var inp = new SeatInput { Aim = new Vector2(1, 0), AimLength = Math.Max(1, s.Distance) };
+                var sendNow = new List<DrillPress>();
+                foreach (var cp in cps)
+                {
+                    if (cp.Done || cp.P.Tick > t) continue;
+                    int lastHeld = cp.P.Tick + cp.Hold - 1; bool held = t <= lastHeld;
+                    if (!ClientQueueModel || cp.P.ForceAbility != 0) { sendNow.Add(cp.P); cp.Done = true; continue; }
+                    if (!held && !(cp.Queued && t - lastHeld <= QueueTimeoutTicks))
+                    {
+                        // never sent: the client's own check refused it (energy-short, cooldown ...); record it like a rejection
+                        cp.Done = true;
+                        o.Events.Add(new SimEvent { Kind = SimEventKind.Rejected, Tick = t, Seat = 0, TargetSeat = -1, Type = "client", Note = cp.LastReason ?? "?" });
+                        continue;
+                    }
+                    if (sendNow.Count > 0) continue;   // one cast intake per client frame
+                    string r = sim.ClientIntake(caster, cp.P.Slot, cp.P.Ex, t);
+                    if (r == "send") { sendNow.Add(cp.P); cp.Done = true; cp.SentTick = t; }
+                    else { cp.LastReason = r.Substring(r.IndexOf(':') + 1); if (r.StartsWith("queue") && held) cp.Queued = true; }
+                }
                 // the matrix writes cursors relative to the start pose; a press after a prefix moved the caster (recast after FrogLeap,
                 // JetPack, LastMinute, GrandArrival...) aims the same offset from where the caster now stands, as a player re-aims
                 Vector2 moved = caster.Position - o.Caster0; bool reAim = t > s.Presses[0].Tick && V2.Dist(caster.Position, o.Caster0) > 0.05f;
-                foreach (var p in s.Presses.Where(x => x.Tick == t))
+                foreach (var p in sendNow)
                     inp.Presses.Add(new CastPress { Slot = p.Slot, Ex = p.Ex, AimDir = new Vector2(p.AimX, p.AimY), Cursor = p.CursorX.HasValue ? new Vector2(p.CursorX.Value, p.CursorY.Value) + (reAim ? moved : new Vector2(0, 0)) : (Vector2?)null, ForceAbility = p.ForceAbility });
-                if (t == finalPress) o.CasterAtPress = caster.Position;   // displacement of the final cast only (a recast's source may have moved the caster)
+                if (sendNow.Contains(s.Presses.Last())) o.CasterAtPress = caster.Position;   // displacement of the final cast only (a recast's source may have moved the caster)
                 sim.Step(t, t * DrillMatrix.MsPerTick, new Dictionary<int, SeatInput> { { 0, inp } });
                 o.Events.AddRange(sim.Events);
                 if (enemy != null)
@@ -289,6 +313,11 @@ static class DrillRunner
         catch (Exception e) { o.Error = e.GetType().Name + ": " + e.Message + " @ " + (e.StackTrace ?? "").Split('\n').FirstOrDefault(); }
         return o;
     }
+
+    sealed class ClientPress { public DrillPress P; public int Hold, SentTick = -1; public bool Queued, Done; public string LastReason; }
+    public static bool ClientQueueModel = Environment.GetEnvironmentVariable("DRILL_CLIENT_QUEUE") != "0";
+    public const int TapHoldTicks = 2, ChainHoldTicks = 10;
+    const int QueueTimeoutTicks = 7;   // QueueTimeout 0.25 s at 34 ms ticks
 
     [ThreadStatic] static RemovalDecoder removalDecoder;
     static void Decode(MatchSim sim, EntityCodec codec, Dictionary<int, int> wireOf, Obs o, int t)

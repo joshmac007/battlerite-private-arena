@@ -581,6 +581,33 @@ public sealed class AbilitySystem {
         return null;
     }
 
+    /// <summary>Retail client cast intake for a press of slot (ex) at tick (oracle-findings §2, client #JY.#CY/#DY over #mY.#WX):
+    /// "send" = castable now (the client increments its cast counter and sends the cast), "queue" = blocked by a reason the client
+    /// queues (GCD, interrupted/spell-blocked, cooldown left &lt; QueueMinCooldown 0.1 s, current cast left &lt; QueueMinCastTime 0.25 s
+    /// unless the same slot is casting with a total under 3 s, channel left &lt; QueueMinChannelTime 0.25 s), "hold" = not queued (a
+    /// held key retries every frame). Live presses reach the server already client-queued; offline drills use this to send a press
+    /// at the tick a real client would.</summary>
+    public string ClientIntake(int slotIndex, bool ex, int tick, StatusFlags f) {
+        var s = Slot(slotIndex); if (s == null) return "hold:noslot";
+        var d = Resolve(s, tick, ex); if (d == null) return "hold:noability";
+        const double castQ = 0.25 * 30, cdQ = 0.1 * 30, chanQ = 0.25 * 30;
+        bool inWindup = cur != null && tick <= releaseTick;
+        bool inPost = cur != null && !inWindup && tick < postEndTick;
+        bool prioCancel = inWindup && tick < releaseTick && Model.LowerPriorityCancel && d.InterruptLowerPrio && d.Priority > cur.Priority;
+        if ((inWindup && !prioCancel) || (inPost && !d.IgnorePostCasting)) {
+            double left = (inWindup ? releaseTick - tick + 1 : 0) + (d.IgnorePostCasting ? 0 : Math.Max(0, postEndTick - Math.Max(tick, releaseTick + 1)));
+            double total = (cur.CastTicksRaw + (d.IgnorePostCasting ? 0 : cur.PostTicks)) / 30.0;
+            if (total < 3 && (curSlot == s)) return "hold:casting";       // same slot / ability group under 3 s: never queued
+            return left < castQ ? "queue:casting" : "hold:casting";
+        }
+        if (channel && Model.ChannelBlocksCasts && !d.InterruptChanneling) return channelEnd - tick < chanQ ? "queue:channeling" : "hold:channeling";
+        string why = Blocker(s, d, tick, f);
+        if (why == null) return "send";
+        if (why == "gcd" || why == "silenced") return "queue:" + why;
+        if (why == "cooldown") return (CooldownReady(s, d) - tick < cdQ ? "queue:" : "hold:") + why;
+        return "hold:" + why;
+    }
+
     static bool OwnCooldown(AbilitySlot s, AbilityDef d) { return !s.CooldownGroup.Contains(d.TypeId) || (d == s.EX && !(d.EXSharedCooldown && s.Base.EXSharedCooldown)); }
     public int CooldownReady(AbilitySlot s, AbilityDef d) {
         if (!OwnCooldown(s, d)) return s.CooldownReadyTick;
