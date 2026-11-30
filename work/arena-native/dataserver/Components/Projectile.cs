@@ -310,13 +310,17 @@ namespace DataHost.Components
             // Characters: swept segment vs pre-move poses, contact = Radius + SpellCollisionRadius.
             // PriorityCollision types (TrickShot*, SoulBolt*, MothProjectile*, Bloodsucker) declare two filters:
             // ProjectileCollisionFilter (enemies, Radius) and PriorityCollisionFilter (allies, PriorityCollisionRadius).
-            // Retail resolves enemies before allies on the same tick even when an ally lies earlier along the segment
-            // (v410+v409 scan across all 117+ replays: 30 same-tick enemy-vs-ally overlaps where nearest and enemy-first
-            // disagree -> enemy wins 25/30; 50/55 overall vs 30/55 for distance-only).
+            // Retail runs the base Projectile pass (enemies, then RangeEnd) before the PriorityCollision / OwnerCollision
+            // pass (allies and duplicate-card owner hits):
+            //  - same-tick enemy-vs-ally overlaps: enemy wins 25/30 when nearest and enemy-first disagree (50/55 overall);
+            //  - RangeEnd tick (flight >= Duration, DestroyAtEnd): across all 99 v410+v409 replays, enemies hit 61 times
+            //    while PriorityCollision allies hit 0/36 and duplicate-card owners hit 0/2 (non-PriorityCollision ally
+            //    projectiles hit 22 times at RangeEnd).
             // OwnerCollisionFilter + IsDuplicate (clone-fired TrickShot copies: DuplicateTrickShot*, TrickShotSingleProjectile,
             // StackedDeckLeft/Right, ThreeOfAKindProjectile): Owner on the wire is the champion, FiredFrom is the clone;
             // the card skips FiredFrom and can hit Owner at OwnerCollisionRadius (0.35 m; v410+v409: 104/106 owner hits vs 0/106).
             List<KeyValuePair<float, CharacterView>> contacts = null;
+            List<KeyValuePair<float, CharacterView>> secondary = null;
             float baseR = State.Float("Radius");
             var owner = Owner; int team = Team;
             var firedFrom = State.Id("FiredFrom");
@@ -329,31 +333,37 @@ namespace DataHost.Components
                 if (c.Id == owner && !allowOwnerHit) continue;
                 if (!firedFrom.IsNone && c.Id == firedFrom) continue; // never hit the bounce source or emitting clone
                 float r = baseR;
+                bool isSecondary = false;
                 if (c.Id == owner)
                 {
                     r = Def.OwnerCollisionRadius > 0 ? Def.OwnerCollisionRadius : (Def.PriorityCollisionRadius > 0 ? Def.PriorityCollisionRadius : baseR);
+                    isSecondary = true;
                 }
                 else if (c.Team == team)
                 {
                     if (!Def.PriorityCollision) continue;
                     if (Def.PriorityCollisionRadius > 0) r = Def.PriorityCollisionRadius;
+                    isSecondary = true;
                 }
                 if (Def.Rule != null && !Def.Rule.Candidate(this, c, ref r)) continue;
                 if (Def.Piercing && PierceHits.Contains(c.Id)) continue;
                 float t;
                 if (!Sweep(a, b, r, c.Position, c.SpellCollisionRadius, out t) || (!MapPassAfterUpdate && t > tWall)) continue;
                 if (MapPassAfterUpdate && !float.IsPositiveInfinity(tWall) && Occluded(w, a, b, t, tWall, mapR, c)) continue;
-                if (contacts == null) contacts = new List<KeyValuePair<float, CharacterView>>();
-                contacts.Add(new KeyValuePair<float, CharacterView>(t, c));
+                if (isSecondary)
+                {
+                    if (secondary == null) secondary = new List<KeyValuePair<float, CharacterView>>();
+                    secondary.Add(new KeyValuePair<float, CharacterView>(t, c));
+                }
+                else
+                {
+                    if (contacts == null) contacts = new List<KeyValuePair<float, CharacterView>>();
+                    contacts.Add(new KeyValuePair<float, CharacterView>(t, c));
+                }
             }
             if (contacts != null)
             {
-                contacts.Sort((x, y) =>
-                {
-                    int px = x.Value.Team == team ? 1 : 0, py = y.Value.Team == team ? 1 : 0;
-                    int cmp = px.CompareTo(py);
-                    return cmp != 0 ? cmp : x.Key.CompareTo(y.Key);
-                });
+                contacts.Sort((x, y) => x.Key.CompareTo(y.Key));
                 if (!Def.Piercing)
                 {
                     State["CharacterTargetHit"] = contacts[0].Value.Id;
@@ -362,6 +372,16 @@ namespace DataHost.Components
                 foreach (var kv in contacts) PierceHits.Add(kv.Value.Id);
             }
             if (MapPassAfterUpdate && flight >= Duration && Def.DestroyAtEnd) return RangeEnd(now, flight);
+            if (secondary != null)
+            {
+                secondary.Sort((x, y) => x.Key.CompareTo(y.Key));
+                if (!Def.Piercing)
+                {
+                    State["CharacterTargetHit"] = secondary[0].Value.Id;
+                    var rm = Remove(RemovalKind.Hit, now, flight); rm.Target = secondary[0].Value.Id; return rm;
+                }
+                foreach (var kv in secondary) PierceHits.Add(kv.Value.Id);
+            }
             if (!float.IsPositiveInfinity(tWall))
             {
                 if (Def.DestroyOnMapCollision)
