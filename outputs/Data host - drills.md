@@ -1,6 +1,6 @@
 # Data host - isolated per-ability drills
 
-Generated 2026-11-30T06:43:04 by `dataserver/bin/DrillRunner.exe` (sources `dataserver/Drills/`, build `build_drills.ps1`). Machine-readable: `Data host - drills.json`; live plan: `Data host - live drill plan.json`.
+Generated 2026-11-30T11:08:03 by `dataserver/bin/DrillRunner.exe` (sources `dataserver/Drills/`, build `build_drills.ps1`). Machine-readable: `Data host - drills.json`; live plan: `Data host - live drill plan.json`.
 
 Each scenario: one champion at a fixed open site facing +X, TutorialDummy targets that never act, a fresh `MatchSim`, expectations from retail constants (battlerites through `RiteLoadout.Effective`) and the measured rules in `specs/*.md`. `unknown` = no rule; only the observation is kept. Clock: 34 ms per tick (world clock), press on tick 5 after a 5-tick idle start. site -8,0; wall site -14,5 wall at +3.69. Dummy: TutorialDummy (1233344932), SpellCollisionRadius 0.6.
 
@@ -10,7 +10,7 @@ Each scenario: one champion at a fixed open site facing +X, TutorialDummy target
 | ---: | ---: | ---: | ---: |
 | 1500 | 1472 | 0 | 28 |
 
-Wire validity: 215355/215355 snapshot entries decoded over 121799 snapshots (0 failed).
+Wire validity: 215398/215398 snapshot entries decoded over 121799 snapshots (0 failed).
 
 Checks by kind:
 
@@ -1087,7 +1087,7 @@ Evidence: `replay` = the item (ability, cast object or rite) has v410/v409 repla
 | Jamila | ShadowDoubleUpgrade | rite | Generic | - | drill-only | 1 | 0 | 0 | 1 |
 | Jamila | ShroudOfShadowsUpgrade | rite | Channel | Kits/Jamila | drill-only | 1 | 1 | 0 | 0 |
 | Jamila | TasteOfBloodUpgrade | rite | Projectile:Bouncing | Kits/Jamila | drill-only | 1 | 1 | 0 | 0 |
-| Jumong | BearTrapAbility | ability | Throw | - | drill-only | 4 | 4 | 0 | 0 |
+| Jumong | BearTrapAbility | ability | Throw | Kits/Jumong | drill-only | 4 | 4 | 0 | 0 |
 | Jumong | BlackArrowAbility | ability | Generic | - | drill-only | 4 | 4 | 0 | 0 |
 | Jumong | BlackArrowRecastAbility | ability | Travel | Kits/Jumong | drill-only | 3 | 0 | 0 | 3 |
 | Jumong | DragonSlayerAbility | ability | Projectile | Kits/Jumong | replay | 7 | 7 | 0 | 0 |
@@ -1101,18 +1101,18 @@ Evidence: `replay` = the item (ability, cast object or rite) has v410/v409 repla
 | Jumong | SteadyShotRecastAbility | ability | Projectile | Kits/Jumong | replay | 5 | 0 | 0 | 5 |
 | Jumong | ArrowStormUpgrade | rite | Generic | - | drill-only | 1 | 1 | 0 | 0 |
 | Jumong | DeadeyeUpgrade | rite | Projectile | Kits/Jumong | drill-only | 2 | 2 | 0 | 0 |
-| Jumong | DeadlyTrapUpgrade | rite | Throw | - | drill-only | 1 | 1 | 0 | 0 |
+| Jumong | DeadlyTrapUpgrade | rite | Throw | Kits/Jumong | drill-only | 1 | 1 | 0 | 0 |
 | Jumong | DeathMarkUpgrade | rite | Projectile | Kits/Jumong | drill-only | 1 | 1 | 0 | 0 |
-| Jumong | DisablingTrapUpgrade | rite | Throw | - | drill-only | 1 | 1 | 0 | 0 |
+| Jumong | DisablingTrapUpgrade | rite | Throw | Kits/Jumong | drill-only | 1 | 1 | 0 | 0 |
 | Jumong | HailUpgrade | rite | Generic | - | drill-only | 1 | 1 | 0 | 0 |
-| Jumong | MarkedPreyUpgrade | rite | Throw | - | drill-only | 1 | 1 | 0 | 0 |
+| Jumong | MarkedPreyUpgrade | rite | Throw | Kits/Jumong | drill-only | 1 | 1 | 0 | 0 |
 | Jumong | MarksmanUpgrade | rite | Generic | - | drill-only | 1 | 1 | 0 | 0 |
 | Jumong | PantherUpgrade | rite | Buff | Kits/Jumong | drill-only | 1 | 1 | 0 | 0 |
 | Jumong | PerfectShotUpgrade | rite | Generic | - | drill-only | 1 | 1 | 0 | 0 |
 | Jumong | PowerShotUpgrade | rite | Generic | - | drill-only | 1 | 1 | 0 | 0 |
 | Jumong | PrecisionUpgrade | rite | Generic | - | drill-only | 1 | 1 | 0 | 0 |
 | Jumong | RejuvenatingShotUpgrade | rite | Generic | - | drill-only | 1 | 1 | 0 | 0 |
-| Jumong | TrapperUpgrade | rite | Throw | - | drill-only | 1 | 1 | 0 | 0 |
+| Jumong | TrapperUpgrade | rite | Throw | Kits/Jumong | drill-only | 1 | 1 | 0 | 0 |
 | Jumong | ViperUpgrade | rite | Generic | - | drill-only | 1 | 1 | 0 | 0 |
 | Lucie | BarrierAbility | ability | Generic | - | replay | 1 | 1 | 0 | 0 |
 | Lucie | ClarityPotionAbility | ability | Throw | Kits/Lucie | replay | 3 | 3 | 0 | 0 |

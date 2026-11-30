@@ -16,7 +16,9 @@ namespace DataHost.Strikes
     public sealed class ThrowDef
     {
         public const int ThrowId = 497338452;
-        public static readonly string[] FollowUpConstants = { "ObjectType", "SpellToCreate", "AreaSpell" };
+        /// <summary>CastObject: BearTrapThrow / BearTrapThrowSecond -> BearTrap (v409 490/490 traps on the throw's removal tick),
+        /// PlasmaPrisonThrow -> PlasmaPrison (3/3).</summary>
+        public static readonly string[] FollowUpConstants = { "ObjectType", "SpellToCreate", "AreaSpell", "CastObject" };
         public readonly RetailType Type;
         public readonly float MinRange, MaxRange, TimeUntilHitMin, TimeUntilHitMax, Radius, CheckRadius, SideRange;
         public readonly bool SpawnPointReference;

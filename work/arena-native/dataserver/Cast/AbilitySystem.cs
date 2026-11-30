@@ -609,9 +609,19 @@ public sealed class AbilitySystem {
     }
 
     static bool OwnCooldown(AbilitySlot s, AbilityDef d) { return !s.CooldownGroup.Contains(d.TypeId) || (d == s.EX && !(d.EXSharedCooldown && s.Base.EXSharedCooldown)); }
+    /// <summary>Own-clock key: the AbilityNext chain of a swapped-in replacement shares one clock, as a base slot's chain does (SmiteBuff:
+    /// SmiteProjectileAbility -> Second -> Third). [inferred] v410 261124-060238: the recording Paladin's SmiteProjectileSecond press 4 ticks
+    /// after the first's post-cast starts on release + Cooldown 0.2 + PostCastTime 0.2 of SmiteProjectileAbility (2 ticks after the press);
+    /// CooldownSlackTicks 5 still lets the sim start it on the press tick. Other abilities keep their own id.</summary>
+    int CooldownKey(AbilitySlot s, AbilityDef d) {
+        if (s.Replacement == null || d == s.Replacement) return d.TypeId;
+        var a = Lib.Get(s.Replacement.AbilityNext);
+        for (int i = 0; i < 8 && a != null && a != s.Replacement; i++, a = Lib.Get(a.AbilityNext)) if (a == d) return s.Replacement.TypeId;
+        return d.TypeId;
+    }
     public int CooldownReady(AbilitySlot s, AbilityDef d) {
         if (!OwnCooldown(s, d)) return s.CooldownReadyTick;
-        int r; return s.OwnCooldownReady.TryGetValue(d.TypeId, out r) ? r : int.MinValue;
+        int r; return s.OwnCooldownReady.TryGetValue(CooldownKey(s, d), out r) ? r : int.MinValue;
     }
 
     void RefreshCharges(AbilitySlot s, int tick) {
@@ -725,7 +735,7 @@ public sealed class AbilitySystem {
         if (d.LevelBasedCooldown != null && d.LevelBasedCooldown.Length > 0) cd = d.LevelBasedCooldown[0]; // [unknown] level 1
         if (cd <= 0) return;
         int ready = AnchorTick(Model.CooldownAnchor) + (int)Math.Ceiling(Math.Round(30 * cd, 6)) - Model.CooldownSlackTicks;
-        if (OwnCooldown(s, d)) s.OwnCooldownReady[d.TypeId] = ready;   // [inferred] EXSharedCooldown False: own clock
+        if (OwnCooldown(s, d)) s.OwnCooldownReady[CooldownKey(s, d)] = ready;   // [inferred] EXSharedCooldown False: own clock
         else s.CooldownReadyTick = Math.Max(s.CooldownReadyTick, ready);
     }
 

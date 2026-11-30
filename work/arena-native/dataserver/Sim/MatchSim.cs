@@ -432,6 +432,15 @@ namespace DataHost.Sim
             foreach (var c in Champions) StepCast(c, inputs != null && inputs.ContainsKey(c.Seat) ? inputs[c.Seat] : null);
             foreach (var c in Champions) WalkAfterCast(c, inputs != null && inputs.ContainsKey(c.Seat) ? inputs[c.Seat] : null);
             KitMoved();   // after motion AND casts: objects spawned this tick get OnMoved on their spawn tick (as the kit replay gates call it)
+            // A displacement installed after the movement stage (own travel/dash released by the cast stage, kit knockbacks on moved objects)
+            // holds its character states on its spawn tick: retail sets them as the buff spawns (v410 261124-053721 Retribution: IsInterrupted
+            // and IsRotationImpaired on the release tick). The pose moves from the next tick on.
+            foreach (var c in Champions)
+            {
+                var d = c.Motion.Active;
+                if (d == null || d.Removed || d == c.DisplacementNow) continue;
+                c.MotionFlags = d.FlagsFor(d.Def.PreWaitTime > 0 ? MotionPhase.PreWait : MotionPhase.Moving);
+            }
             // 6. deaths
             foreach (var c in Champions)
                 if (!c.Dead && (c.V.IsDead || c.V.Health <= 0))
@@ -595,6 +604,7 @@ namespace DataHost.Sim
                             if (i >= 0) { c.CurrentPress = c.PressLog[i].Value; c.PressLog.RemoveRange(0, i + 1); }
                             Emit(SimEventKind.CastStarted, an, aid, c, null);
                             CastTriggeredCarriers(c);
+                            { RetailType at; if (Data.Catalog.TryGet(aid, out at) && at.Bool("Dismounts", true) && !at.Bool("IsMountedAbility")) Dismount(c, null); }   // the mount ends on the cast-start tick (v410 Retribution, RevolverShot)
                             break;
                         }
                     case CastEventKind.Released:
@@ -729,9 +739,22 @@ namespace DataHost.Sim
             }
             Objects.Add(o);
             Emit(SimEventKind.Spawn, t.Name, t.Id, owner, target, 0, null, category, o.Net);
+            ApplyRechargeBuff(o);
             KitSpawn(o);
             if (o.Kind == ObjKind.Melee && o.M != null) foreach (var h in o.M.TargetsHit) Hit(o, ChampionOf(h), o.M.Position);
             return o;
+        }
+
+        /// <summary>Ammo reload: an object whose type names a RechargeBuff-derived type in its RechargeBuff constant (RevolverShot,
+        /// ArcaneFire, ArcaneBarrage, BladeFlurry_01, BoomstickFireHelper) puts that buff on its owner on its spawn tick; the next shot replaces
+        /// it (MaxPerOwnerOnTarget 1), else it ends after Duration. v409: ArcaneFireRecharge 776/776 on the ArcaneFire spawn tick
+        /// (240402-050538); RevolverShotRecharge on every RevolverShot/RevolverShotSecond spawn tick.</summary>
+        void ApplyRechargeBuff(SimObject o)
+        {
+            if (o.Owner == null || o.Owner.Dead || !o.Type.HasConst("RechargeBuff")) return;
+            var rb = o.Eff != null ? o.Eff.TypeRef("RechargeBuff") : o.Type.TypeRef("RechargeBuff");
+            if (rb == null || !rb.Is("RechargeBuff")) return;
+            ApplyBuff(rb, o.Owner, o.Owner, o.AbilityType, rb, null, "Buff");
         }
 
         void InstallDisplacement(SimChampion mover, Displacement d, SimObject o)
@@ -923,10 +946,26 @@ namespace DataHost.Sim
             if (modifiers && kind != DamageKind.Pure) amount *= HitModifiers.Factor(false, attacker == null ? null : Buffs.On(attacker), Buffs.On(target));   // Effects modifier fold
             var res = target.V.TakeDamage(amount, kind, NowMs / 1000.0, attacker, originType);
             if (res.Total > 0) { var evs = new List<BuffEvent>(); Buffs.OnDamage(target, res.Total, evs); HandleList(evs, null, null); }
+            if (res.Total > 0 && attacker != null && attacker != target && attacker.Team != target.Team) Dismount(target, attacker);
             if (attacker != null) { attacker.DamageDone += res.Total; if (energyGain > 0) attacker.V.GainEnergy(energyGain); }
             var rt = source as RetailType; var bb = source as BuffInstance;
             Emit(SimEventKind.Hit, label, rt != null ? rt.Id : bb != null ? bb.Def.Id : 0, attacker, target, res.Total, note);
             return res.Total;
+        }
+        /// <summary>Enemy damage on a mounted champion: the mount buff (MountSpeed carrier, MountBuff) ends and its BuffType (Slow) lands from the
+        /// attacker for SlowDuration with SlowFactor (MountBuff: Slow 3 s x0.5). v410: the 11 dismounts with a same-tick Slow on the rider
+        /// (of 124 MountBuff removals; the rest are casts) are hits (261124-053721 TrickShot, 261124-060238 Splinter, 261124-055058 ToxicBolt).</summary>
+        void Dismount(SimChampion target, SimChampion attacker)
+        {
+            // attacker null = own cast (Ability.Dismounts): no slow
+            foreach (var b in Buffs.On(target).ToList())
+            {
+                if (!b.Alive || !b.Def.Type.HasConst("MountSpeed")) continue;
+                var mt = b.Def.Type; var evs = new List<BuffEvent>();
+                Buffs.Remove(b, RemoveReason.External, evs); HandleList(evs, null, null);
+                var slow = mt.TypeRef("BuffType"); double dur = mt.Float("SlowDuration", 0);
+                if (attacker != null && slow != null && dur > 0) ApplyBuff(slow, attacker, target, 0, mt, null, "Buff", durationOverride: dur, slowFactor: mt.Float("SlowFactor", 0.5));
+            }
         }
         double HealChampion(SimChampion target, double amount, SimChampion healer, bool modifiers = true)
         {

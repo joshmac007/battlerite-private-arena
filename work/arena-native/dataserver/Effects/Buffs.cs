@@ -63,6 +63,8 @@ namespace DataHost.Effects
         public bool HasTicks; public int TickCount; public double TickDuration; public bool TickOnImpact,DestroyAfterTicks; public RetailCurve TickCurve;
         public double Damage,Healing;
         public bool IsTravel;                                    // TravelBuff / Dash: duration driven by the travel script
+        /// <summary>GradualSlow / GradualHaste: the speed modification fades linearly to neutral over the buff's Duration (world clock age).</summary>
+        public bool Gradual;
         public bool HasteFromApplier;                            // Panic: MultiplicativeBaseAdd +applier HasteFactor (SpellPanic 0.15, SoulEssenceSpellPanic 0.2, PanicFlask 0.3)
         public override string ToString(){return Name+" ("+Id+") D="+Duration+" CC="+CC+" speed=["+string.Join(", ",Speed)+"]"+(HasTicks?" ticks="+TickCount+(TickOnImpact?"+impact":""):"");}
     }
@@ -114,12 +116,22 @@ namespace DataHost.Effects
             else if((d.ResistanceTypeFlag&1)!=0)d.CC=CCFlags.Hard;
             else if((d.ResistanceTypeFlag&2)!=0)d.CC=CCFlags.MovementImpaired;
             else if((d.ResistanceTypeFlag&128)!=0)d.CC=CCFlags.Interrupted;
+            // Channeling ChannelOptions LockRotation (bit 1, Enums/ChannelOptions.enum.sjson): IsRotationImpaired on the holder for the buff's
+            // life. v410 replays, holder ticks with the flag: LockRotation set 4,156/4,156 (SunriseTrance, WujuReform*, TidalWaveTrance,
+            // KunjuBuff, WhirlwindBuff, PrismaticStrikeChannel, RetributionChannel, SkyStrikeCounter); clear 10/11,061 (other CC).
+            if(t.Is("Channeling")&&(EnumVal(t,"ChannelOptions")&1)!=0)d.CC|=CCFlags.RotationImpaired;
             // speed (1.2)
             d.SlowFactor=Num(t,"SlowFactor");
             SpeedMod bs;
             if(t.HasConst("MountSpeed"))d.Speed.Add(new SpeedMod{Stack=ModStack.Set,Value=Num(t,"MountSpeed"),Why="MountSpeed"});
             else if(BespokeSpeed.TryGetValue(t.Name,out bs))d.Speed.Add(bs);
             else{
+                // Gradual buffs (v410 261124-053721, holder MovementSpeed per tick): GradualSlow starts at base x (1 - SlowFactor 1) = 0 and
+                // climbs linearly to base at Duration (dur 1.0 on 3.9: +0.13 per 34 ms tick, 60/60 instances); GradualHaste starts at base x
+                // (1 + applier HasteFactor) and falls linearly to base (Pearl 261130-052716 dur 1: 5.87 -> 4.19, -0.057 per tick; Jade Stealth
+                // 1.5 s: 5.07 -> 3.9, -0.0265 per tick).
+                d.Gradual=t.Is("GradualSlow")||t.Is("GradualHaste");
+                if(t.Is("GradualSlow"))d.Speed.Add(new SpeedMod{Stack=ModStack.Multiplicative,FromSlowFactor=true,Why="GradualSlow"});
                 if(t.Is("Slow"))d.Speed.Add(new SpeedMod{Stack=ModStack.Multiplicative,FromSlowFactor=true,Why="Slow"});
                 else if(t.HasConst("SlowFactor")&&!t.Is("GradualSlow"))d.Speed.Add(new SpeedMod{Stack=ModStack.Multiplicative,Value=1-Num(t,"SlowFactor"),Why="own SlowFactor"});
                 double h=Num(t,"HasteFactor");
@@ -127,7 +139,7 @@ namespace DataHost.Effects
                 bool childParam=t.Consts.Values.Any(k=>k.ValueType=="GameObjectTypeId"&&RefIsPanic(k));
                 // curve-driven hastes (BurrowAlternate) keep the plateau value; the ramp is unknown
                 if(h!=0&&!t.Is("SheepTrickDebuff")&&!childParam)d.Speed.Add(new SpeedMod{Stack=ModStack.MultiplicativeBaseAdd,Value=h,Why="HasteFactor"});
-                if(t.Is("Panic"))d.HasteFromApplier=true;
+                if(t.Is("Panic")||t.Is("GradualHaste"))d.HasteFromApplier=true;
                 if(t.HasConst("SpeedFactor"))d.Speed.Add(new SpeedMod{Stack=ModStack.Multiplicative,Value=Num(t,"SpeedFactor"),Why="SpeedFactor"});
             }
             // Ticks component (1094075288)
@@ -152,7 +164,10 @@ namespace DataHost.Effects
         // ---------------- applier lookup (data) ----------------
         Dictionary<int,List<RetailType>> refsTo;
         static int RefId(RetailConst c){try{return RetailValue.TypeId(c.Value);}catch{return 0;}}
-        bool RefIsPanic(RetailConst c){RetailType r;int id=RefId(c);return id!=0&&id!=0&&Catalog.TryGet(id,out r)&&r.Is("Panic");}
+        /// <summary>A constant naming a buff that carries this buff's HasteFactor (Panic; GradualHaste: Stealth / Camouflage / Deceit pass HasteFactor
+        /// to their GradualHaste and do not haste themselves: v409 240724-051532 Stealth 2.4 s, 28/28 back at base speed once GradualHaste
+        /// (GradualHasteDuration 1.5) ends).</summary>
+        bool RefIsPanic(RetailConst c){RetailType r;int id=RefId(c);return id!=0&&id!=0&&Catalog.TryGet(id,out r)&&(r.Is("Panic")||r.Is("GradualHaste"));}
         /// <summary>Rows that name the given type in a GameObjectTypeId constant (own or inherited).</summary>
         public IReadOnlyList<RetailType> ReferencedBy(int typeId)
         {
@@ -247,6 +262,8 @@ namespace DataHost.Effects
         public int TicksDone; public bool Alive=true; public object HostEntity;
         public double DamageTaken;                  // Buff state DamageTaken: health+shield lost by the target since spawn
         public readonly List<Modification> Mods=new List<Modification>();
+        /// <summary>Gradual buffs: speed modifications with their full (age 0) value; Step fades them.</summary>
+        public List<KeyValuePair<Modification,double>> GradualMods;
         public double Age(double now){return now-CreateTime;}
         public double Remaining(double now){return Duration-Age(now);}
         public override string ToString(){return Def.Name+"#"+Id;}
@@ -330,6 +347,7 @@ namespace DataHost.Effects
                 var ms=st.Get(StatNames.MovementSpeed)??st.Float(StatNames.MovementSpeed,3.75,StatNames.MovementSpeedPrecision);
                 b.Mods.Add(ms.Add(ModStack.MultiplicativeBaseAdd,ModValue.Float(hf.Value),0,b));
             }
+            if(b.Def.Gradual){b.GradualMods=new List<KeyValuePair<Modification,double>>();foreach(var m in b.Mods)if(m.State==StatNames.MovementSpeed&&(m.Stack==ModStack.Multiplicative||m.Stack==ModStack.MultiplicativeBaseAdd))b.GradualMods.Add(new KeyValuePair<Modification,double>(m,m.Value.F));}
             if((b.Def.CC&CCFlags.MovementImpaired)!=0)b.Mods.Add(st.Flag(StatNames.IsMovementImpaired).Add(ModStack.Set,ModValue.Bool(true),0,b));
             if((b.Def.CC&CCFlags.Interrupted)!=0)b.Mods.Add(st.Flag(StatNames.IsInterrupted).Add(ModStack.Set,ModValue.Bool(true),0,b));
             if((b.Def.CC&CCFlags.RotationImpaired)!=0)b.Mods.Add(st.Flag(StatNames.IsRotationImpaired).Add(ModStack.Set,ModValue.Bool(true),0,b));
@@ -371,6 +389,10 @@ namespace DataHost.Effects
             Now=now;
             foreach(var b in live.ToList()){
                 if(!b.Alive)continue;
+                if(b.GradualMods!=null&&b.Duration>0){
+                    double frac=Math.Max(0,Math.Min(1,1-b.Age(now)/b.Duration));
+                    foreach(var kv in b.GradualMods){if(!kv.Key.Live)continue;double neutral=kv.Key.Stack==ModStack.Multiplicative?1:0;kv.Key.Owner.Update(kv.Key,ModValue.Float(neutral+(kv.Value-neutral)*frac));}
+                }
                 bool ticksDone=false;
                 if(b.Def.HasTicks&&b.Def.TickCount>0){
                     double ageNext=b.TickClock(b.Age(now)+dt);

@@ -519,13 +519,22 @@ namespace DataHost.Kits.Ulric
         readonly UlricData d;
         public SmiteBuffScript(UlricData d) { this.d = d; }
         public override string[] Types { get { return new[] { "SmiteBuff" }; } }
-        public override string Mechanism { get { return "Charges 3 buff (slot swap = Cast); Halo: HaloShieldBuff + 12 shield on Ulric at cast"; } }
+        public override string Mechanism { get { return "Charges 3 buff: slot AbilitySlot (0-based) casts ProjectileAbility while live (AbilityNext chain), restored on removal; Halo: HaloShieldBuff + 12 shield on Ulric at cast"; } }
+        // AbilitySlot is 0-based (4 = Ability5 = SmiteAbility). v410 261124-060238: the recording Paladin's slot-5 presses during SmiteBuff
+        // start SmiteProjectileAbility / Second (the sim rejected SmiteAbility on cooldown without the swap).
         public override void OnSpawn(IKitContext ctx, KitObject o)
         {
-            if (!ctx.HasRite(o.Owner, d.HaloRite)) return;
             var tg = o.Target.IsNone ? o.Owner : o.Target;
+            int proj = o.Type.TypeId("ProjectileAbility");
+            if (proj != 0) ctx.Emit(new KitEffect { Kind = KitEffectKind.SwapAbility, Target = tg, TypeId = proj, Amount = o.Type.Int("AbilitySlot") + 1, Cause = o.Id, Note = "SmiteBuff" });
+            if (!ctx.HasRite(o.Owner, d.HaloRite)) return;
             d.Buff(ctx, o, tg, d.HaloShield.Id, d.HaloShield.Single("Duration"), "Halo");
             d.Shield(ctx, o, tg, d.HaloShieldAmount, d.HaloShield.Single("Duration"), "Halo");
+        }
+        public override void OnRemoved(IKitContext ctx, KitObject o, string reason)
+        {
+            var tg = o.Target.IsNone ? o.Owner : o.Target;
+            if (o.Type.TypeId("ProjectileAbility") != 0) ctx.Emit(new KitEffect { Kind = KitEffectKind.SwapAbility, Target = tg, TypeId = 0, Amount = o.Type.Int("AbilitySlot") + 1, Cause = o.Id, Note = reason });
         }
     }
 
@@ -537,7 +546,14 @@ namespace DataHost.Kits.Ulric
         readonly UlricData d;
         public SmiteProjectileScript(UlricData d) { this.d = d; }
         public override string[] Types { get { return new[] { "SmiteProjectile", "SmiteProjectileSecond", "SmiteProjectileThird" }; } }
-        public override string Mechanism { get { return "Projectile; Damage 14/18/22 + EnergyGain 7; HolyFire: third hit AreaDamage 16 Radius 2.6; HolyShackles slow"; } }
+        public override string Mechanism { get { return "Projectile; Damage 14/18/22 + EnergyGain 7; HolyFire: third hit AreaDamage 16 Radius 2.6; HolyShackles slow; the last charge consumes SmiteBuff"; } }
+        /// <summary>The projectile spending SmiteBuff's last charge (ProjectileNumber + 1 = Charges) removes the buff on its spawn tick
+        /// (v409 240402-051833: SmiteBuff removal on the SmiteProjectileThird spawn tick, every Smite with three casts).</summary>
+        public override void OnSpawn(IKitContext ctx, KitObject o)
+        {
+            if (o.Type.Int("ProjectileNumber") + 1 < d.SmiteBuff.Int("Charges", 3)) return;
+            ctx.Emit(new KitEffect { Kind = KitEffectKind.RemoveBuff, Source = o.Owner, Target = o.Owner, TypeId = d.SmiteBuff.Id, Cause = o.Id, Note = KitRemoveReason.Consumed });
+        }
         public override void OnHit(IKitContext ctx, KitObject o, CharacterView target, Vector2 at)
         {
             if (target.Team == o.Team) return;

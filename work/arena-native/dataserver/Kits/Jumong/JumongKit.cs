@@ -198,7 +198,7 @@ namespace DataHost.Kits.Jumong
             Data = new JumongData(cat);
             Scripts.AddRange(new KitScript[] {
                 new HuntingArrowScript(Data), new SteadyShotScript(Data), new BlackArrowProjectileScript(Data), new BlackArrowScript(Data), new GuidedArrowScript(Data),
-                new RainOfArrowsScript(Data), new BearTrapScript(Data), new DragonSlayerScript(Data), new SeekersArrowScript(Data), new ProwlScript(Data) });
+                new RainOfArrowsScript(Data), new BearTrapScript(Data), new BearTrapThrowScript(Data), new DragonSlayerScript(Data), new SeekersArrowScript(Data), new ProwlScript(Data) });
             foreach (var s in Scripts) KitRegistry.RegisterByName(cat, s);
         }
     }
@@ -376,6 +376,26 @@ namespace DataHost.Kits.Jumong
             if (ctx.HasRite(o.Owner, d.DeadlyTrapRite)) JumongData.Buff(ctx, o, c.Id, d.DeadlyTrapDebuff, 0, 0, "DeadlyTrap");
             if (ctx.HasRite(o.Owner, d.DisablingTrapRite)) JumongData.Buff(ctx, o, c.Id, d.DisablingTrapDebuff, 0, 0, "DisablingTrap");
             if (ctx.HasRite(o.Owner, d.MarkedPreyRite)) d.ApplyMark(ctx, o, c, "MarkedPrey");
+        }
+    }
+
+    /// <summary>Trapper: the first BearTrapThrow's landing throws TrapObject (BearTrapThrowSecond) from the landing point along the flight,
+    /// TargetPosition = landing + flight direction x Distance 1.85 (v409 240402-053145: second throw spawned on the first's removal tick,
+    /// StartPosition = the first TargetPosition, target 1.85 m further, 6/6 within 0.01 m).</summary>
+    public sealed class BearTrapThrowScript : KitScript
+    {
+        readonly JumongData d;
+        public BearTrapThrowScript(JumongData d) { this.d = d; }
+        public override string[] Types { get { return new[] { "BearTrapThrow" }; } }
+        public override string Mechanism { get { return "Throw (Strikes); Trapper: landing throws TrapObject 1.85 m further along the flight"; } }
+        public override void OnRemoved(IKitContext ctx, KitObject o, string reason)
+        {
+            if (reason != KitRemoveReason.Landed || !ctx.HasRite(o.Owner, d.TrapperRite)) return;
+            var up = ctx.Catalog.Get(d.TrapperRite); int trap = up.TypeId("TrapObject"); if (trap == 0) return;
+            Vector2 sp = o.State.Vec("StartPosition"), tp = o.State.Vec("TargetPosition"); var v = tp - sp;
+            var dir = V2.Len(v) > 1e-4f ? V2.Norm(v) : new Vector2(1, 0);
+            ctx.Emit(new KitEffect { Kind = KitEffectKind.Spawn, Source = o.Owner, TypeId = trap, Position = tp, Direction = dir, AbilityType = o.AbilityType, Cause = o.Id, Note = "Trapper" }
+                .With("TargetPosition", tp + dir * up.Single("Distance", 1.85f)));
         }
     }
 

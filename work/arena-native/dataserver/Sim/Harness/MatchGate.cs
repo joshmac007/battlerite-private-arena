@@ -174,7 +174,10 @@ static class MatchGate
         var rels = rec.Spawns.Where(s => s.OwnerIdx == c.Index && s.Tick >= rd.Start && s.Tick <= rd.End && s.AbilityType != 0).Where(s =>
         {
             var a = lib.Get(s.AbilityType); if (a == null || a.CastObject == 0) return false;
-            if (a.CastObject == s.TypeId) return true; RetailType t; return lib.Catalog.TryGet(s.TypeId, out t) && t.Is(a.CastObject);
+            if (a.CastObject == s.TypeId) return true; RetailType t; if (!lib.Catalog.TryGet(s.TypeId, out t) || !t.Is(a.CastObject)) return false;
+            // a subtype spawned as an earlier object of the same ability ends is that object's follow-up, not a cast (TrapperUpgrade:
+            // BearTrapThrowSecond on the BearTrapThrow landing tick)
+            return !rec.Spawns.Any(x => x.OwnerIdx == s.OwnerIdx && x.AbilityType == s.AbilityType && x.Tick < s.Tick && x.RemoveTick == s.Tick);
         }).GroupBy(s => s.Tick + ":" + s.AbilityType).Select(g => g.First()).OrderBy(s => s.Tick).ToList();
         var starts = new List<int>();
         for (int t = rd.Start + 1; t <= rd.End; t++)
@@ -197,7 +200,17 @@ static class MatchGate
         {
             if (used.Contains(f)) continue;
             var A = lib.Get(c.At(f).CAType); if (A == null || IsGeneral(A)) continue;
-            var s = c.At(f); list.Add(new PressPlan { A = A, Tick = f, Aim = s.Aim });
+            var s = c.At(f); var pp = new PressPlan { A = A, Tick = f, Aim = s.Aim };
+            // spawner cast objects never reach the wire (TrickShotSpawn): the release is the spawn tick of one of its Projectile* children
+            RetailType co; var kids = new HashSet<int>();
+            if (A.CastObject != 0 && lib.Catalog.TryGet(A.CastObject, out co) && rec.Spawns.All(x => x.TypeId != A.CastObject))
+                foreach (var cst in co.Consts.Values) if (cst.ValueType == "GameObjectTypeId" && cst.Name.StartsWith("Projectile", StringComparison.Ordinal)) { int id = co.TypeId(cst.Name); if (id != 0) kids.Add(id); }
+            if (kids.Count > 0)
+            {
+                var kid = rec.Spawns.FirstOrDefault(x => x.OwnerIdx == c.Index && kids.Contains(x.TypeId) && x.Tick > f && x.Tick <= f + A.CastTicksRaw + 2);
+                if (kid != null) { pp.R = kid.Tick; pp.Released = true; }
+            }
+            list.Add(pp);
         }
         // latency compensation fitted per owner (cast gate method)
         var obs = list.Where(p => p.Released && !p.Instant && p.A.CastTime > 0.1).Select(p => p.A.CastTicksRaw - (p.R - (p.Tick - 1))).Where(x => x >= 0 && x <= 4).GroupBy(x => x).OrderByDescending(g => g.Count()).FirstOrDefault();
@@ -253,7 +266,9 @@ static class MatchGate
     const string GeneralPath = "Characters\\General";
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
     static void InstallRetail(string root) { DataHost.RetailServer.RetailHost.InstallResolver(root); }
-    static int curRel; static bool recordedInput = true;
+    static int curRel; static bool recordedInput = true; static readonly Counter localPressOffset = new Counter();
+    // --trace <replay>:<round>:<fromRel>:<toRel>[:mode]: per-tick dump of recorded vs simulated champion state, presses and sim events
+    static string traceRec, traceMode = "replay"; static int traceRound, traceFrom, traceTo;
     static readonly Dictionary<string, int> slotMapSource = new Dictionary<string, int> { { "abilityTable", 0 }, { "majorityVote", 0 } };
     /// <summary>Client cast slot (#Xd.#a) -> sim slot index, by majority over the round: the slot whose ability family contains the ability
     /// whose windup starts within 15 ticks after the counter increments (the raw values are not 1..8 slot numbers: 10, 42, ... are seen).</summary>
@@ -331,15 +346,16 @@ static class MatchGate
     {
         string repo = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\.."));
         string outPath = Path.Combine(repo, "outputs", "Data host - match gate.json");
-        recordedInput = !args.Contains("--no-recorded-input"); useMapPickups = !args.Contains("--inferred-shards");
-        var replays = DefaultReplays; var modes = new[] { "replay", "sim" }; int maxRounds = int.MaxValue; var versions = new[] { "410", "409" };
+        recordedInput = !args.Contains("--no-recorded-input"); fitAllPressLatency = !args.Contains("--fitted-latency"); useMapPickups = !args.Contains("--inferred-shards");
+        var replays = DefaultReplays; bool replaysGiven = false; var modes = new[] { "replay", "sim" }; int maxRounds = int.MaxValue; var versions = new[] { "410", "409" };
         for (int i = 0; i < args.Length - 1; i++)
         {
-            if (args[i] == "--replays") replays = args[i + 1].Split(',');
+            if (args[i] == "--replays") { replays = args[i + 1].Split(','); replaysGiven = true; }
             if (args[i] == "--modes") modes = args[i + 1].Split(',');
             if (args[i] == "--out") outPath = args[i + 1];
             if (args[i] == "--max-rounds") maxRounds = int.Parse(args[i + 1]);
             if (args[i] == "--versions") versions = args[i + 1].Split(',');
+            if (args[i] == "--trace") { var tp = args[i + 1].Split(':'); traceRec = tp[0]; traceRound = int.Parse(tp[1]); traceFrom = int.Parse(tp[2]); traceTo = int.Parse(tp[3]); traceMode = tp.Length > 4 ? tp[4] : "replay"; }
         }
         var clock = System.Diagnostics.Stopwatch.StartNew();
         var cat = RetailCatalog.Load(root);
@@ -349,12 +365,34 @@ static class MatchGate
         report["generated"] = DateTime.Now.ToString("s");
         report["castBackend"] = MatchSim.RetailCastRequested ? "hybrid retail (DATAHOST_CAST=retail): retail cast authority + retail walk except ChargedAbility champions (library)" : "library (AbilitySystem + Locomotion)";
         var recs = new List<Rec>();
+        // --with-archive: also every v410 recording with a playable round in ClientReplays or data/replays-archive (not just the three 2v2s),
+        // and data/replays-archive in the v409 scan (recordings the game evicted from ClientReplays)
+        bool withArchive = args.Contains("--with-archive");
+        string archiveDir = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\data\replays-archive"));
+        if (withArchive && versions.Contains("410") && !replaysGiven)
+        {
+            var extra = new List<string>(); var seen410 = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var dir in new[] { RetailPaths.Replays, archiveDir })
+            {
+                if (!Directory.Exists(dir)) continue;
+                foreach (var f in Directory.GetFiles(dir, "*.clientreplay").OrderBy(x => x))
+                {
+                    string n = Path.GetFileNameWithoutExtension(f); if (!seen410.Add(Path.GetFileName(f)) || replays.Any(x => n.Contains(x))) continue;
+                    ReplayHeaderInfo h; try { h = ReplayReader.ReadHeader(f); } catch { continue; }
+                    if (h != null && h.GameplayVersion == 410) extra.Add(n.Length >= 13 ? n.Substring(0, 13) : n);
+                }
+            }
+            replays = replays.Concat(extra).ToArray();
+        }
         if (versions.Contains("410"))
             foreach (var rn in replays)
             {
-                var file = Directory.GetFiles(RetailPaths.Replays, "*.clientreplay").FirstOrDefault(x => Path.GetFileName(x).Contains(rn));
+                var file = Directory.GetFiles(RetailPaths.Replays, "*.clientreplay").FirstOrDefault(x => Path.GetFileName(x).Contains(rn))
+                    ?? (withArchive && Directory.Exists(archiveDir) ? Directory.GetFiles(archiveDir, "*.clientreplay").FirstOrDefault(x => Path.GetFileName(x).Contains(rn)) : null);
                 if (file == null) { Out.WriteLine("replay not found " + rn); continue; }
-                var r = Record(file, cat, NetworkSchema.Default, 410); recs.Add(r);
+                var r = Record(file, cat, NetworkSchema.Default, 410);
+                if (withArchive && Rounds(r).Count == 0) { Out.WriteLine("no playable round " + rn); continue; }
+                recs.Add(r);
                 Out.WriteLine("recorded " + r.Name + ": " + r.Ticks.Count + " ticks, " + r.Champs.Count + " champion spawns, " + r.Spawns.Count + " object spawns (" + clock.ElapsedMilliseconds / 1000 + " s)");
             }
         var v409Files = new List<string>(); var v409Skipped = new Counter();
@@ -364,12 +402,13 @@ static class MatchGate
             string data409 = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\data\v409"));
             var schema409 = NetworkSchema.LoadClient(data409, new NetworkSchemaOptions { GameplayVersion = 409 });
             var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            foreach (var dir in new[] { RetailPaths.Replays, Path.Combine(root, @"Old\409\ClientReplays") })
+            foreach (var dir in withArchive ? new[] { RetailPaths.Replays, Path.Combine(root, @"Old\409\ClientReplays"), archiveDir } : new[] { RetailPaths.Replays, Path.Combine(root, @"Old\409\ClientReplays") })
             {
                 if (!Directory.Exists(dir)) continue;
                 foreach (var f in Directory.GetFiles(dir, "*.clientreplay").OrderBy(x => x))
                 {
                     if (!seen.Add(Path.GetFileName(f))) continue;
+                    if (replaysGiven && !replays.Any(x => Path.GetFileName(f).Contains(x))) continue;   // --replays also narrows the v409 set
                     ReplayHeaderInfo h; try { h = ReplayReader.ReadHeader(f); } catch { v409Skipped.Inc("header unreadable"); continue; }
                     if (h == null || h.GameplayVersion != 409) continue;
                     v409Files.Add(f);
@@ -458,7 +497,7 @@ static class MatchGate
                     var sim = new MatchSim(datas[rec.Map]) { Positions = mode == "replay" ? PositionSource.External : PositionSource.Simulated };
                     int S = rd.Start;
                     sim.BeginFrame(S, rec.Ms[S]);
-                    var seatOf = new Dictionary<int, int>(); var champs = new List<SimChampion>(); var plans = new Dictionary<int, List<PressPlan>>();
+                    var seatOf = new Dictionary<int, int>(); var champs = new List<SimChampion>(); var plans = new Dictionary<int, List<PressPlan>>(); var lats = new List<int>();
                     var kits = new HashSet<int>();
                     int seat = 0;
                     foreach (var rc in rd.Champs)
@@ -468,7 +507,7 @@ static class MatchGate
                         var plan = Plan(rec, rd, rc, lib, sysTmp, out lat);
                         var c = sim.AddChampion(seat, rc.TypeId, rc.Team, s0.Pos, rc.Rites, new CastModel { LatencyCompTicks = lat }, s0.Health, s0.Energy, s0.Shield, float.IsNaN(s0.Mrh) || s0.Mrh <= 0 ? (double?)null : s0.Mrh, s0.Rage > 0);
                         c.Aim = V2.Norm(s0.Aim); c.Walk.LastCommandTime = s0.LastCmd;
-                        seatOf[rc.Index] = seat; champs.Add(c); plans[seat] = plan; kits.UnionWith(kit(rc.TypeId));
+                        seatOf[rc.Index] = seat; champs.Add(c); plans[seat] = plan; lats.Add(lat); kits.UnionWith(kit(rc.TypeId));
                         seat++;
                     }
                     // replay spawns: scored (kit types, attributable to a champion) vs environment buffs (mirrored)
@@ -486,7 +525,7 @@ static class MatchGate
                     var envLive = new Dictionary<RSpawn, BuffInstance>();
                     int localSeat = recordedInput && rec.Frames.Count > 0 ? rd.Champs.FindIndex(x => x.Local) : -1;
                     var slotMap = localSeat >= 0 ? SlotMap(rec, rd, rd.Champs[localSeat], champs[localSeat]) : new Dictionary<int, int>();
-                    int frameCursor = 0;
+                    int frameCursor = 0; int lastLocalCounter = -1;
                     int mapPickups = useMapPickups ? sim.AddMapPickups() : 0;   // real shard pads from Maps/<guid>.smo (health and energy)
                     if (mapPickups == 0) foreach (var site in shardSitesByMap[rec.Map]) sim.AddPickupSite(site);
                     sim.PickupReach = reachByMap[rec.Map];
@@ -511,7 +550,7 @@ static class MatchGate
                         foreach (var sp in env)
                         {
                             BuffInstance bi;
-                            bool should = (sp.Tick <= t) && sp.RemoveTick > t;
+                            bool should = (sp.Tick <= t) && (sp.RemoveTick > t || sp.RemoveTick == t && IsMount(cat, sp.TypeId));   // the sim ends mounts itself (hit / cast); a mirrored mount's recorded end applies after the step
                             if (should && !envLive.ContainsKey(sp)) { int ts; if (seatOf.TryGetValue(sp.TargetIdx, out ts)) { int os; envLive[sp] = sim.ApplyExternalBuff(champs[ts], sp.TypeId, 9999, seatOf.TryGetValue(sp.OwnerIdx, out os) ? champs[os] : null, sp.AbilityType, float.IsNaN(sp.SlowFactor) ? (double?)null : sp.SlowFactor); } }
                             else if (!should && envLive.TryGetValue(sp, out bi)) { sim.RemoveBuff(bi); envLive.Remove(sp); }
                         }
@@ -542,6 +581,13 @@ static class MatchGate
                                     if (fc > frameCursor) { var prevFr = frameCursor > 0 ? rec.Frames[frameCursor - 1] : null; if (prevFr != null && prevFr.Ints.Length > 2 && rec.Frames[frameCursor].Ints.Length > 2 && rec.Frames[frameCursor].Ints[2] > prevFr.Ints[2]) slot = MapSlot(slotMap, rec.Frames[frameCursor].Ints[0]); }
                                     frameCursor = fc;
                                     if (counter >= 0) { inp.ClientCastCounter = counter; inp.CastSlot = slot; }
+                                    if (counter > lastLocalCounter && lastLocalCounter >= 0)
+                                    {   // diagnostics: recorded cast start relative to the tick that acknowledged the counter's frame
+                                        int off = 99;
+                                        for (int u = t - 3; u <= t + 8; u++) { var a = rc.At(u); var b = rc.At(u - 1); if (a == null || b == null) continue; if (a.CAIsCasting && a.CAType != 0 && (!b.CAIsCasting || b.CAType != a.CAType || b.Clock > a.Clock + 1e-6)) { off = u - t; break; } }
+                                        localPressOffset.Inc(off == 99 ? "none" : off.ToString());
+                                    }
+                                    if (counter >= 0) lastLocalCounter = counter;
                                     inp.LatencyMs = 67;
                                 }
                                 else if (sp != null)
@@ -554,8 +600,14 @@ static class MatchGate
                             foreach (var p in plans[k])
                             {
                                 if (p.Done || k == localSeat) continue;   // the recording seat casts from its own client counter
-                                if (!p.Instant) { if (p.Tick == t) { inp.Presses.Add(new CastPress { ForceAbility = p.A.TypeId, AimDir = p.Aim, Cursor = p.Cursor, Seeded = true, Slot = Slot(champs[k], p.A) }); p.Done = true; } continue; }
+                                if (!p.Instant) { if (p.Tick == t) { FitPressLatency(champs[k], p, lats[k]); inp.Presses.Add(new CastPress { ForceAbility = p.A.TypeId, AimDir = p.Aim, Cursor = p.Cursor, Seeded = true, Slot = Slot(champs[k], p.A) }); p.Done = true; } continue; }
                                 if (p.R - 3 > t) continue;
+                                {   // no windup flag recorded: the cast started on its release tick (R2 with c = ceil(30*CastTime) - 1); press on R
+                                    // with the latency that gives a one-tick windup when one exists (RevolverShot 0.07 s, SearingDisplacement 0.1 s)
+                                    int zl = fitAllPressLatency ? ZeroWindupLatency(champs[k], p) : -1;
+                                    if (zl >= 0) { if (t < p.R) continue; champs[k].Cast.Model.LatencyCompTicks = zl; inp.Presses.Add(new CastPress { ForceAbility = p.A.TypeId, AimDir = p.Aim, Cursor = p.Cursor, Seeded = true, Slot = Slot(champs[k], p.A) }); p.Done = true; continue; }
+                                    champs[k].Cast.Model.LatencyCompTicks = lats[k];
+                                }
                                 int T = champs[k].Cast.WindupTicks(p.A, t - 1, false);
                                 if (t - 1 + T == p.R || t >= p.R) { inp.Presses.Add(new CastPress { ForceAbility = p.A.TypeId, AimDir = p.Aim, Cursor = p.Cursor, Seeded = true, Slot = Slot(champs[k], p.A) }); p.Done = true; }
                             }
@@ -563,7 +615,28 @@ static class MatchGate
                         }
                         foreach (var ok in rec.OrbKills) if (ok.Key == t) { int ks; if (seatOf.TryGetValue(ok.Value, out ks)) { sim.GrantCenterOrb(champs[ks].Team); orbGrants++; } else orbNoKiller++; }
                         stepClock.Restart(); sim.Step(t, ms, inputs); stepMs.Add(stepClock.Elapsed.TotalMilliseconds);
+                        foreach (var sp in env) { BuffInstance bi; if (sp.RemoveTick == t && envLive.TryGetValue(sp, out bi)) { sim.RemoveBuff(bi); envLive.Remove(sp); } }
                         foreach (var e in sim.Events) if (e.Note == "shard") simShards.Add(e);
+                        if (traceRec != null && rec.Name.Contains(traceRec) && rd.Index + 1 == traceRound && mode == traceMode && rel >= traceFrom && rel <= traceTo)
+                        {
+                            var sb = new StringBuilder(); sb.Append("T +" + rel + " t" + t + " ms" + ms);
+                            for (int k = 0; k < champs.Count; k++)
+                            {
+                                var s = rd.Champs[k].At(t); var c = champs[k]; if (s == null) continue;
+                                var ca = lib.Get(s.CAType); var sa = lib.Get(c.Fields.CastingAbilityType);
+                                sb.Append("\n  s" + k + (k == localSeat ? "*" : " ") + rd.Champs[k].Name + " hp " + Math.Round(s.Health, 1) + "/" + Math.Round(c.Health, 1) + " en " + Math.Round(s.Energy, 1) + "/" + Math.Round(c.Energy, 1) + " sh " + Math.Round(s.Shield, 1) + "/" + Math.Round(c.Shield, 1)
+                                    + " cast " + (s.Casting ? (s.CAIsCasting ? "W:" : "P:") + (ca == null ? "?" : ca.Name) + "@" + Math.Round(s.Clock, 3) : "-") + " / " + (c.Fields.IsCasting ? (sa == null ? "?" : sa.Name) : "-")
+                                    + " flags " + (s.Imp ? "M" : "m") + (s.Intr ? "I" : "i") + (s.Rot ? "R" : "r") + "/" + (c.IsMovementImpaired ? "M" : "m") + (c.IsInterrupted ? "I" : "i") + (c.IsRotationImpaired ? "R" : "r")
+                                    + " spd " + Math.Round(s.Speed, 2) + "/" + Math.Round(c.MovementSpeed, 2) + " pos " + s.Pos + "/" + c.Position);
+                                var inp = inputs[k]; if (inp.ClientCastCounter.HasValue) sb.Append(" ccc " + inp.ClientCastCounter + " slot " + inp.CastSlot);
+                                if (k == localSeat && inp.Commands != null) sb.Append(" lct " + Math.Round(s.LastCmd, 4) + " cmds " + inp.Commands.Count + (inp.Commands.Count > 0 ? " [" + Math.Round(inp.Commands[0].Time, 4) + ".." + Math.Round(inp.Commands[inp.Commands.Count - 1].Time, 4) + "]" : ""));
+                                foreach (var pr in inp.Presses) { var pa = lib.Get(pr.ForceAbility); sb.Append(" press " + (pa == null ? "slot" + pr.Slot : pa.Name)); }
+                            }
+                            foreach (var e in sim.Events) sb.Append("\n  ev " + e);
+                            foreach (var sp in rec.Spawns) if (sp.Tick == t && (seatOf.ContainsKey(sp.OwnerIdx) || seatOf.ContainsKey(sp.TargetIdx))) sb.Append("\n  rec+ " + sp.Name + " own " + (seatOf.ContainsKey(sp.OwnerIdx) ? "s" + seatOf[sp.OwnerIdx] : "-") + " tgt " + (seatOf.ContainsKey(sp.TargetIdx) ? "s" + seatOf[sp.TargetIdx] : "-"));
+                            foreach (var sp in rec.Spawns) if (sp.RemoveTick == t && (seatOf.ContainsKey(sp.OwnerIdx) || seatOf.ContainsKey(sp.TargetIdx))) sb.Append("\n  rec- " + sp.Name + " own " + (seatOf.ContainsKey(sp.OwnerIdx) ? "s" + seatOf[sp.OwnerIdx] : "-") + " tgt " + (seatOf.ContainsKey(sp.TargetIdx) ? "s" + seatOf[sp.TargetIdx] : "-"));
+                            Out.WriteLine(sb.ToString());
+                        }
                         foreach (var e in sim.Events)
                         {
                             if (e.Category == "External" || e.Category == "GameMode") continue;
@@ -702,6 +775,7 @@ static class MatchGate
         var r410 = recs.Where(r => r.Version == 410).ToList(); var r409 = recs.Where(r => r.Version == 409).ToList();
         if (r410.Count > 0) { Out.WriteLine("== v410"); report["modes"] = runAll(r410); }
         report["castSlotMapping"] = slotMapSource;
+        report["recordedSeatPressToCastStartTicks"] = localPressOffset;
         report["roundResetSmoke"] = ResetSmoke(recs.FirstOrDefault(), datas, lib);
         if (r409.Count > 0) { Out.WriteLine("== v409"); report["v409"] = new Dictionary<string, object> { { "modes", runAll(r409) } }; }
         if (r410.Count > 0 && r409.Count > 0) { Out.WriteLine("== combined"); report["combined"] = new Dictionary<string, object> { { "modes", runAll(recs) } }; }
@@ -744,6 +818,7 @@ static class MatchGate
         return new Dictionary<string, object> { { "flagsByCastState", flags.Top(40) }, { "speedRatioByCastState", speed.Top(40) } };
     }
 
+    static bool IsMount(RetailCatalog cat, int typeId) { RetailType t; return cat.TryGet(typeId, out t) && t.HasConst("MountSpeed"); }
     static readonly Dictionary<int, bool> ccCache = new Dictionary<int, bool>();
     static bool IsCcObject(RetailCatalog cat, SimData data, int typeId)
     {
@@ -886,6 +961,24 @@ static class MatchGate
 
     static object Median(IEnumerable<int> xs) { var l = xs.OrderBy(x => x).ToList(); return l.Count == 0 ? (object)null : l[l.Count / 2]; }
     static void Score(FieldStat a, FieldStat b, FieldStat c, bool ok, int rel) { a.Add(ok, rel); b.Add(ok, rel); c.Add(ok, rel); }
+    /// <summary>Inferred seats: the windup length of a recorded windup cast is the cast's own latency compensation (R2: ceil(30*CastTime) - c,
+    /// c = the client's latency in ticks, which varies per cast and is not in the recording). Set the seat's CastModel.LatencyCompTicks so the
+    /// simulated release lands on the recorded release tick; casts without a recorded release keep the per-owner fit.</summary>
+    static void FitPressLatency(SimChampion c, PressPlan p, int fitted)
+    {
+        c.Cast.Model.LatencyCompTicks = fitted;
+        if (!fitAllPressLatency || !p.Released || p.R < 0) return;
+        int want = p.R - (p.Tick - 1);
+        for (int L = 0; L <= 6; L++) { c.Cast.Model.LatencyCompTicks = L; if (c.Cast.WindupTicks(p.A, p.Tick - 1, false) == want) return; }
+        c.Cast.Model.LatencyCompTicks = fitted;
+    }
+    static bool fitAllPressLatency = true;
+    static int ZeroWindupLatency(SimChampion c, PressPlan p)
+    {
+        int keep = c.Cast.Model.LatencyCompTicks, res = -1;
+        for (int L = 0; L <= 6 && res < 0; L++) { c.Cast.Model.LatencyCompTicks = L; if (c.Cast.WindupTicks(p.A, p.R - 1, false) == 1) res = L; }
+        c.Cast.Model.LatencyCompTicks = keep; return res;
+    }
     static int Slot(SimChampion c, AbilityDef a) { var s = c.Cast.ResolveSlot(a.TypeId); return s != null ? s.Index : 0; }
 
     /// <summary>Cause of a per-tick Health/Energy/Shield delta mismatch.</summary>

@@ -384,7 +384,9 @@ namespace DataHost.Sim
                         if (type != null && src != null)
                         {
                             var dir = V2.Len(e.Direction) > 1e-4f ? V2.Norm(e.Direction) : src.Aim;
-                            var so = Spawn(type, src, e.AbilityType != 0 ? e.AbilityType : (cause != null ? cause.AbilityType : 0), e.Position, dir, e.Position + dir * src.AimLength, "FollowUp", tgt);
+                            // a kit-given TargetPosition is the spawn's cursor (throw landing point: Trapper's second trap 1.85 m on)
+                            var cursor = e.Payload != null && e.Payload.Has("TargetPosition") && e.Payload["TargetPosition"] is Vector2 ? e.Payload.Vec("TargetPosition") : e.Position + dir * src.AimLength;
+                            var so = Spawn(type, src, e.AbilityType != 0 ? e.AbilityType : (cause != null ? cause.AbilityType : 0), e.Position, dir, cursor, "FollowUp", tgt);
                             if (so != null && !so.Dead) ApplyPayload(so, e.Payload, type.Name);
                         }
                         break;
@@ -392,7 +394,16 @@ namespace DataHost.Sim
                         if (buff != null) RemoveBuff(buff, e.Note ?? KitRemoveReason.Script); else if (cause != null) Kill(cause, e.Note ?? KitRemoveReason.Script);
                         break;
                     case KitEffectKind.SwapAbility:
-                        if (tgt != null) { var slot = tgt.Cast.Slot((int)e.Amount) ?? tgt.Cast.Slot((int)e.Amount + 1); if (slot != null) slot.Replacement = e.TypeId == 0 ? null : tgt.Lib.Get(e.TypeId); }
+                        if (tgt != null)
+                        {
+                            var slot = tgt.Cast.Slot((int)e.Amount) ?? tgt.Cast.Slot((int)e.Amount + 1);
+                            if (slot != null)
+                            {
+                                // a chain link left by the swapped-in ability (SmiteProjectileSecond -> Third) ends with the swap
+                                if (slot.NextLink != null && !slot.CooldownGroup.Contains(slot.NextLink.TypeId)) { slot.NextLink = null; slot.ChainExpireTick = int.MinValue; }
+                                slot.Replacement = e.TypeId == 0 ? null : tgt.Lib.Get(e.TypeId);
+                            }
+                        }
                         break;
                     case KitEffectKind.ReduceCooldown:
                         if (tgt != null) { var slot = tgt.Cast.ResolveSlot(e.TypeId); if (slot != null && slot.CooldownReadyTick > Tick) slot.CooldownReadyTick = Math.Max(Tick, slot.CooldownReadyTick - (int)Math.Round(30 * e.Amount)); }
