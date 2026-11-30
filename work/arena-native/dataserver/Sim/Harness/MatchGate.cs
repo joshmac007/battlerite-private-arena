@@ -52,7 +52,7 @@ static class MatchGate
     sealed class Sample
     {
         public Vector2 Pos; public bool HasPos; public float Health, Energy, Shield, Speed, Clock, LastCmd, Mrh = float.NaN, Rage;
-        public bool Dead, Imp, Intr, Rot, Casting, CAIsCasting, Mounted, Fresh;
+        public bool Dead, Imp, Intr, Rot, Casting, CAIsCasting, Mounted, Fresh, UnHit, Trav;
         public int CAType; public Vector2 Aim, AimOff, Input;
     }
     sealed class RChamp
@@ -141,7 +141,7 @@ static class MatchGate
                 // Stalker swapped to FiringMechanismUpgrade at t2003 before fight start t2781; freezing the first non-empty set missed the swap)
                 int[] rites; if (bss.TryGetValue(c.Index, out rites)) c.Rites = rites;
                 var s = new Sample { Health = F(e, "Health", 0), Energy = F(e, "Energy", 0), Shield = F(e, "Shield", 0), Speed = F(e, "MovementSpeed", 0), Clock = F(e, "CastingAbilityCastTime", 0),
-                    LastCmd = F(e, "LastCommandTime", 0), Mrh = F(e, "MaxRecoveryHealth"), Rage = F(e, "Rage", 0), Dead = B(e, "IsDead"), Imp = B(e, "IsMovementImpaired"), Intr = B(e, "IsInterrupted"), Rot = B(e, "IsRotationImpaired"),
+                    LastCmd = F(e, "LastCommandTime", 0), Mrh = F(e, "MaxRecoveryHealth"), Rage = F(e, "Rage", 0), Dead = B(e, "IsDead"), Imp = B(e, "IsMovementImpaired"), Intr = B(e, "IsInterrupted"), Rot = B(e, "IsRotationImpaired"), UnHit = B(e, "IsUnHitable"), Trav = B(e, "IsTravelling"),
                     Casting = B(e, "IsCasting"), CAIsCasting = B(e, "CastingAbilityIsCasting"), Mounted = B(e, "IsMounted"), CAType = TypeOf(e, "CastingAbilityType"),
                     Aim = V(e, "AimDirection") ?? new Vector2(1, 0), AimOff = V(e, "AimDirectionOffset") ?? V(e, "AimDirection") ?? new Vector2(1, 0), Input = V(e, "InputDirection") ?? new Vector2(0, 0) };
                 var p = e.Position; if (p.HasValue) { s.Pos = p.Value; s.HasPos = true; } s.Fresh = fresh.Contains(c.Index) && (e.Movement == null || e.Movement.LastSnapshotHadPosition);
@@ -278,7 +278,7 @@ static class MatchGate
     const string GeneralPath = "Characters\\General";
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
     static void InstallRetail(string root) { DataHost.RetailServer.RetailHost.InstallResolver(root); }
-    static int curRel; static bool recordedInput = true; static readonly Counter localPressOffset = new Counter(); static readonly Counter localPressVsSim = new Counter(); static bool cdCensus; static int fogResyncs; static readonly Counter posErrC = new Counter(), posOnsetC = new Counter(); static readonly Counter cdCensusC = new Counter();
+    static int curRel; static bool recordedInput = true; static readonly Counter localPressOffset = new Counter(); static readonly Counter localPressVsSim = new Counter(); static bool cdCensus; static int fogResyncs; static readonly Counter posErrC = new Counter(), posOnsetC = new Counter(); static readonly Counter cdCensusC = new Counter(); static bool unhitCensus; static readonly Counter unhitCensusC = new Counter();
     // --trace <replay>:<round>:<fromRel>:<toRel>[:mode]: per-tick dump of recorded vs simulated champion state, presses and sim events
     static string traceRec, traceMode = "replay"; static int traceRound, traceFrom, traceTo; static bool traceFrames;
     static readonly Dictionary<string, int> slotMapSource = new Dictionary<string, int> { { "abilityTable", 0 }, { "majorityVote", 0 } };
@@ -358,7 +358,7 @@ static class MatchGate
     {
         string repo = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\.."));
         string outPath = Path.Combine(repo, "outputs", "Data host - match gate.json");
-        recordedInput = !args.Contains("--no-recorded-input"); traceFrames = args.Contains("--trace-frames"); cdCensus = args.Contains("--cd-census"); fitAllPressLatency = !args.Contains("--fitted-latency"); useMapPickups = !args.Contains("--inferred-shards");
+        recordedInput = !args.Contains("--no-recorded-input"); traceFrames = args.Contains("--trace-frames"); cdCensus = args.Contains("--cd-census"); unhitCensus = args.Contains("--unhit-census"); fitAllPressLatency = !args.Contains("--fitted-latency"); useMapPickups = !args.Contains("--inferred-shards");
         var replays = DefaultReplays; bool replaysGiven = false; var modes = new[] { "replay", "sim" }; int maxRounds = int.MaxValue; var versions = new[] { "410", "409" };
         for (int i = 0; i < args.Length - 1; i++)
         {
@@ -540,6 +540,15 @@ static class MatchGate
                     int localSeat = -1;
                     if (recordedInput && rec.Frames.Count > 0) { int best = 0; for (int q = 0; q < rd.Champs.Count; q++) if (rd.Champs[q].LocalTicks > best) { best = rd.Champs[q].LocalTicks; localSeat = q; } }
                     if (traceRec != null && rec.Name.Contains(traceRec)) Out.WriteLine("local ticks: " + string.Join(", ", rd.Champs.Select(x => x.Name + "=" + x.LocalTicks + "/" + x.S.Count)));
+                    if (unhitCensus && mode == "replay")
+                        foreach (var sp in rec.Spawns)
+                        {   // --unhit-census: holder ticks with IsUnHitable while each buff lives (travel ticks keyed "T": displacements set it)
+                            int hs; if (!seatOf.TryGetValue(sp.TargetIdx, out hs) || sp.Tick > rd.End || sp.RemoveTick <= rd.Start) continue;
+                            RetailType bt; if (!cat.TryGet(sp.TypeId, out bt) || !bt.Is(BuffCatalog.BuffTemplateId)) continue;
+                            var rc = rd.Champs[hs];
+                            for (int t = Math.Max(sp.Tick + 1, rd.Start); t < Math.Min(sp.RemoveTick, rd.End); t++)
+                            { var smp = rc.At(t); if (smp == null || smp.Dead) continue; unhitCensusC.Inc(bt.Name + (smp.Trav ? " T" : " ") + (smp.UnHit ? "U" : "n")); }
+                        }
                     if (cdCensus && mode == "replay")
                         for (int k = 0; k < rd.Champs.Count; k++)
                         {   // cast segments (start = IsCasting rise or type change, release = windup -> post, end = IsCasting fall)
@@ -860,7 +869,7 @@ static class MatchGate
         if (r409.Count > 0) { Out.WriteLine("== v409"); report["v409"] = new Dictionary<string, object> { { "modes", runAll(r409) } }; }
         if (r410.Count > 0 && r409.Count > 0) { Out.WriteLine("== combined"); report["combined"] = new Dictionary<string, object> { { "modes", runAll(recs) } }; }
         report["simModeFogResyncs"] = fogResyncs; report["simModePositionError"] = posErrC; report["simModePositionErrorOnset"] = posOnsetC;
-        report["recordedSeatPressRecVsSim"] = localPressVsSim.Top(80); if (cdCensus) report["cooldownCensus"] = cdCensusC;
+        report["recordedSeatPressRecVsSim"] = localPressVsSim.Top(80); if (cdCensus) report["cooldownCensus"] = cdCensusC; if (unhitCensus) report["unhitableCensus"] = unhitCensusC;
         report["wireValidity"] = wire;
         report["elapsedSec"] = clock.ElapsedMilliseconds / 1000;
         Directory.CreateDirectory(Path.GetDirectoryName(outPath));

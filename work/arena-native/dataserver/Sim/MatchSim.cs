@@ -137,7 +137,9 @@ namespace DataHost.Sim
         public bool IsMovementImpaired { get { return Flag(StatNames.IsMovementImpaired) || MotionFlags.IsMovementImpaired || CastImpaired || Dead || (ExternalCC & CCFlags.MovementImpaired) != 0; } }
         public bool IsInterrupted { get { return Flag(StatNames.IsInterrupted) || MotionFlags.IsInterrupted || Dead || (ExternalCC & CCFlags.Interrupted) != 0; } }
         public bool IsRotationImpaired { get { return Flag(StatNames.IsRotationImpaired) || MotionFlags.IsRotationImpaired || (ExternalCC & CCFlags.RotationImpaired) != 0; } }
-        public bool IsUnHitable { get { return MotionFlags.IsUnHitable; } }
+        /// <summary>Displacement flag, or a live buff in BuffCatalog.UnHitableBuffs (BuffUnHitable, refreshed by MatchSim before the sweep and the snapshot).</summary>
+        public bool IsUnHitable { get { return MotionFlags.IsUnHitable || BuffUnHitable; } }
+        public bool BuffUnHitable;
         /// <summary>Synced MovementSpeed: modification fold (buffs) truncated to 0.01. The cast movement fraction is NOT in the synced
         /// value (v410: speed/base = 1.00 on 20,172/20,172 buff-free casting ticks); it only scales walking.</summary>
         public double MovementSpeed
@@ -423,6 +425,7 @@ namespace DataHost.Sim
             {
                 if (c.Motion.Active != null && !c.Motion.Active.Removed)
                     c.MotionFlags = c.Motion.Active.PeekFlags(NowMs);
+                c.BuffUnHitable = Buffs.On(c).Any(b => b.Def.UnHitable);
                 views.Add(new CharacterView { Id = IdOf(c), TypeId = c.Type.Id, Team = c.Team, Position = c.PrevPosition, SpellCollisionRadius = c.SpellRadius,
                     IsDead = c.Dead, IsUnHitable = c.IsUnHitable, IsImmaterial = c.MotionFlags.IsImmaterial });
             }
@@ -1373,6 +1376,7 @@ namespace DataHost.Sim
                 if (c.Cast.Charged != null) { Put(e, "Rage", c.Fields.Rage ? 1 : 0); Put(e, "RageTickTimer", c.Fields.RageTickTimer); }
                 else if (c.V.MaxRage > 0) { Put(e, "Rage", c.V.Rage); Put(e, "RageTickTimer", (float)c.V.RageTickTimer); } Put(e, "MovementSpeed", (float)c.MovementSpeed);
                 Put(e, "IsDead", c.Dead); Put(e, "IsMovementImpaired", c.IsMovementImpaired); Put(e, "IsInterrupted", c.IsInterrupted); Put(e, "IsRotationImpaired", c.IsRotationImpaired);
+                c.BuffUnHitable = Buffs.On(c).Any(b => b.Def.UnHitable);
                 Put(e, "IsUnHitable", c.IsUnHitable); Put(e, "IsImmaterial", c.MotionFlags.IsImmaterial); Put(e, "IsTravelling", c.MotionFlags.IsTravelling);
                 Put(e, "IsMovementControlled", c.MotionFlags.IsMovementControlled);
                 var f = c.Fields;

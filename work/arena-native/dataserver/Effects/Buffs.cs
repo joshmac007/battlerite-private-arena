@@ -63,6 +63,7 @@ namespace DataHost.Effects
         public bool HasTicks; public int TickCount; public double TickDuration; public bool TickOnImpact,DestroyAfterTicks; public RetailCurve TickCurve;
         public double Damage,Healing;
         public bool IsTravel;                                    // TravelBuff / Dash: duration driven by the travel script
+        public bool UnHitable;                                   // holder IsUnHitable while the buff lives (UnHitableBuffs)
         /// <summary>GradualSlow / GradualHaste: the speed modification fades linearly to neutral over the buff's Duration (world clock age).</summary>
         public bool Gradual;
         public bool HasteFromApplier;                            // Panic: MultiplicativeBaseAdd +applier HasteFactor (SpellPanic 0.15, SoulEssenceSpellPanic 0.2, PanicFlask 0.3)
@@ -83,6 +84,18 @@ namespace DataHost.Effects
         };
         /// <summary>Buff types whose reapplication refreshes the live entity in place regardless of the applier (B5, measured).</summary>
         public static readonly HashSet<string> InPlaceBuffs=new HashSet<string>{"SoulBind"};
+        /// <summary>Buffs whose retail script makes the holder IsUnHitable for the buff's life. No constant or base type marks them (they
+        /// derive straight from Buff), so the set is measured: MatchGate --unhit-census over every v410 + v409 replay round, holder ticks
+        /// with IsUnHitable while the buff lives, excluding dead ticks. All of these are 100% (free ticks U/total; travel ticks in brackets):
+        /// RoundFinishedCC 137153/137153, OtherSideBuff 12054/12054, AscensionBuff 7434/7434, BurrowAlternate 5459/5459, Fleetfoot
+        /// 3862/3862 (+322), WrathOfTheTigerAreaSlash 2047/2047, ShadowStalkImmaterialBuff 1105/1105, ProwlBuff 795/795,
+        /// AncestralSpiritTrigger 760/760, HideCharacterBuff 450/450, KunjuFleetfoot 394/394, SpawnSummonBuff 272/272,
+        /// WrathOfTheTigerDashAimChannel 235/235, GriefPreventerAlternate 156/156 (+144), TempestRushBuff 77/77; held only while
+        /// travelling: InfestingBuff (1565/1565), AerialStrikeDebuff (3404/3404), LawBringerInAir (635/635). Not unhittable:
+        /// FlyingStun 0/1173, SheepTrickDebuff 0/4255; ArenaJumpPadSkyDive 82% and ShadowStalkStealth 54% are partial (left out).</summary>
+        public static readonly HashSet<string> UnHitableBuffs=new HashSet<string>{"RoundFinishedCC","OtherSideBuff","AscensionBuff","BurrowAlternate",
+            "Fleetfoot","WrathOfTheTigerAreaSlash","ShadowStalkImmaterialBuff","ProwlBuff","AncestralSpiritTrigger","HideCharacterBuff","KunjuFleetfoot",
+            "SpawnSummonBuff","WrathOfTheTigerDashAimChannel","GriefPreventerAlternate","TempestRushBuff","InfestingBuff","AerialStrikeDebuff","LawBringerInAir"};
 
         public BuffCatalog(RetailCatalog cat)
         {
@@ -109,6 +122,7 @@ namespace DataHost.Effects
             d.DestroyOnDamage=t.Bool("DestroyOnDamage");d.DamageThreshold=Num(t,"DamageTreshhold");
             d.ResistanceTypeFlag=EnumVal(t,"ResistanceTypeFlag");d.CCBarType=EnumVal(t,"CCBarType");
             d.IsTravel=t.Is("TravelBuff")||t.Is("Dash");
+            d.UnHitable=UnHitableBuffs.Contains(t.Name);
             // CC flags (3.1): template lineage first, ResistanceTypeFlag as fallback (1 stun-like, 2 knockback, 128 fear)
             if(t.Is("Stun")||t.Is("Petrify")||t.Is("Frozen")||t.Is("FlyingStun"))d.CC=CCFlags.Hard;
             else if(t.Is("Immobilize")||t.Is("Knockback"))d.CC=CCFlags.MovementImpaired;
