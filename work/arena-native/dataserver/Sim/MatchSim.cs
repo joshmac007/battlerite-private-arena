@@ -64,6 +64,11 @@ namespace DataHost.Sim
         public Vector2 Move;
         /// <summary>Explicit client commands (overrides Move when set).</summary>
         public List<MoveCommand> Commands;
+        /// <summary>Index into Commands of the client frame that carried this tick's cast press (live host: the frame whose client cast
+        /// counter moved). Retail runs each client command's cast intake before that command's movement (v409 Jamila Elusive Strike
+        /// charged: the cast-start tick already decays Velocity by friction, IsMovementImpaired 1), so commands from this index on
+        /// execute after the cast stage with the cast's movement rules. Null = every command before the casts (offline drills, gates).</summary>
+        public int? PressCommandIndex;
         public Vector2? Aim; public float AimLength = 5;
         /// <summary>PositionSource.External: the host's pose for this champion this tick.</summary>
         public Vector2? Position;
@@ -425,6 +430,7 @@ namespace DataHost.Sim
             StepPickups();
             // 5. casts
             foreach (var c in Champions) StepCast(c, inputs != null && inputs.ContainsKey(c.Seat) ? inputs[c.Seat] : null);
+            foreach (var c in Champions) WalkAfterCast(c, inputs != null && inputs.ContainsKey(c.Seat) ? inputs[c.Seat] : null);
             KitMoved();   // after motion AND casts: objects spawned this tick get OnMoved on their spawn tick (as the kit replay gates call it)
             // 6. deaths
             foreach (var c in Champions)
@@ -471,24 +477,57 @@ namespace DataHost.Sim
                 if (inp != null && inp.Commands != null && inp.Commands.Count > 0) { var last = inp.Commands[inp.Commands.Count - 1]; c.Walk.LastCommandTime = last.Time; c.Walk.InputDirection = last.Input; }
                 else if (inp != null) c.Walk.InputDirection = inp.Move;
             }
-            else if (displaced) { c.Position = step.Position; c.Walk.Position = c.Position; c.Walk.Velocity = new Vector2(0, 0); }
-            else if (!c.Dead)
+            else if (displaced)
             {
-                c.Walk.MovementSpeed = (float)(c.Stats.Get(StatNames.MovementSpeed) == null ? c.BaseSpeed : c.Stats.Get(StatNames.MovementSpeed).Value.F);
-                c.Walk.SpeedFactor = (float)c.MoveFraction;
-                c.Walk.Impaired = c.IsMovementImpaired;
-                if (c.WalkPipe != null)
-                {   // retail walk (its own map in the retail core); mirrored into Walk for the network write
-                    var wp = c.WalkPipe; wp.Position = c.Position; wp.MovementSpeed = c.Walk.MovementSpeed; wp.Friction = c.Walk.Friction; wp.Impaired = c.Walk.Impaired;
-                    if (inp != null && inp.Commands != null) foreach (var cmd in inp.Commands) wp.Execute(cmd, Data.MoveMap);
-                    else if (inp != null) wp.Execute(new MoveCommand(inp.Move, frameMs / 1000f, NowMs / 1000f), Data.MoveMap);
-                    c.Walk.Position = wp.Position; c.Walk.Velocity = wp.Velocity; c.Walk.LastCommandTime = wp.LastCommandTime;
-                }
-                else if (inp != null && inp.Commands != null) foreach (var cmd in inp.Commands) c.Walk.Execute(cmd, Data.MoveMap);
-                else if (inp != null) c.Walk.Execute(new MoveCommand(inp.Move, frameMs / 1000f, NowMs / 1000f), Data.MoveMap);
-                c.Position = c.Walk.Position;
+                c.Position = step.Position; c.Walk.Position = c.Position; c.Walk.Velocity = new Vector2(0, 0);
+                // Retail acknowledges the client's commands while a dash/travel/knockback moves the hero: LastCommandTime keeps advancing
+                // and InputDirection carries the player's input (v409 Jamila Elusive Strike charged: LCT +0.033 per tick through the travel,
+                // Velocity 0/0). A stale LCT made the client replay every command sent during the dash from the dash's end pose.
+                AcknowledgeCommands(c, inp, 0);
             }
+            else if (!c.Dead) WalkCommands(c, inp, 0, inp != null && inp.PressCommandIndex.HasValue ? inp.PressCommandIndex.Value : int.MaxValue);
+            else AcknowledgeCommands(c, inp, 0);
             c.WasMoving = V2.Dist(before, c.Position) > 1e-3f;
+        }
+
+        void AcknowledgeCommands(SimChampion c, SeatInput inp, int from)
+        {
+            if (inp == null || inp.Commands == null || inp.Commands.Count <= from) return;
+            var last = inp.Commands[inp.Commands.Count - 1];
+            if (last.Time > c.Walk.LastCommandTime) c.Walk.LastCommandTime = last.Time;
+            c.Walk.InputDirection = last.Input;
+            if (c.WalkPipe != null && last.Time > c.WalkPipe.LastCommandTime) c.WalkPipe.LastCommandTime = last.Time;
+        }
+
+        /// <summary>Execute the client commands [from, to) (all of a tick's single fallback command when Commands is null and from == 0).</summary>
+        void WalkCommands(SimChampion c, SeatInput inp, int from, int to)
+        {
+            c.Walk.MovementSpeed = (float)(c.Stats.Get(StatNames.MovementSpeed) == null ? c.BaseSpeed : c.Stats.Get(StatNames.MovementSpeed).Value.F);
+            c.Walk.SpeedFactor = (float)c.MoveFraction;
+            c.Walk.Impaired = c.IsMovementImpaired;
+            int n = inp != null && inp.Commands != null ? Math.Min(to, inp.Commands.Count) : 0;
+            if (c.WalkPipe != null)
+            {   // retail walk (its own map in the retail core); mirrored into Walk for the network write
+                var wp = c.WalkPipe; wp.Position = c.Position; wp.MovementSpeed = c.Walk.MovementSpeed; wp.Friction = c.Walk.Friction; wp.Impaired = c.Walk.Impaired;
+                if (inp != null && inp.Commands != null) for (int k = from; k < n; k++) wp.Execute(inp.Commands[k], Data.MoveMap);
+                else if (inp != null && from == 0) wp.Execute(new MoveCommand(inp.Move, frameMs / 1000f, NowMs / 1000f), Data.MoveMap);
+                c.Walk.Position = wp.Position; c.Walk.Velocity = wp.Velocity; c.Walk.LastCommandTime = wp.LastCommandTime;
+            }
+            else if (inp != null && inp.Commands != null) for (int k = from; k < n; k++) c.Walk.Execute(inp.Commands[k], Data.MoveMap);
+            else if (inp != null && from == 0) c.Walk.Execute(new MoveCommand(inp.Move, frameMs / 1000f, NowMs / 1000f), Data.MoveMap);
+            c.Position = c.Walk.Position;
+        }
+
+        /// <summary>Commands after the press frame (SeatInput.PressCommandIndex), run once the cast stage has started the cast.</summary>
+        void WalkAfterCast(SimChampion c, SeatInput inp)
+        {
+            if (inp == null || inp.Commands == null || !inp.PressCommandIndex.HasValue || inp.PressCommandIndex.Value >= inp.Commands.Count) return;
+            if (Positions == PositionSource.External) return;
+            int from = Math.Max(0, inp.PressCommandIndex.Value);
+            if (c.Dead || c.Motion.Active != null) { AcknowledgeCommands(c, inp, from); return; }   // a dash released this tick holds the hero
+            var before = c.Position;
+            WalkCommands(c, inp, from, int.MaxValue);
+            if (V2.Dist(before, c.Position) > 1e-3f) c.WasMoving = true;
         }
 
         void RemoveDisplacementEntity(SimChampion c)

@@ -56,21 +56,24 @@ internal sealed partial class MixedArenaHost
     bool simSeeded;int drillFightStart=-1;
     readonly Dictionary<string,int> simFlags=new Dictionary<string,int>();
     int[] simPrevHeld,simLastAck;
-    readonly List<Tuple<int,int,int>> counterPresses=new List<Tuple<int,int,int>>();
-    bool[] usesCounter=new bool[6];long unresolvedCounter;
+    readonly List<Tuple<int,int,int,ClientFrame>> counterPresses=new List<Tuple<int,int,int,ClientFrame>>();
+    bool[] usesCounter=new bool[6];long unresolvedCounter;int moveLogs;
 
     // ---------------- client frames (per input message) ----------------
     // Every client message carries up to 25 recent client frames (duration, running end time, input direction, flags,
     // cast slot / client cast counter). NativeTrainingInput keeps only the last one; this decoder (same layout as
     // NativeTrainingInput.Read) queues every new frame (end time > last seen) per seat, so the sim executes the client's
     // own commands (MoveCommand per frame, LastCommandTime = frame end) and no press between two host ticks is lost.
-    sealed class ClientFrame{public float Dt,End;public MathCore.Vector2 Dir;public int Flags,CastSlot,CastCounter;}
+    sealed class ClientFrame{public float Dt,End,AimLength;public MathCore.Vector2 Dir,Aim;public int Flags,CastSlot,CastCounter;}
     List<ClientFrame>[] frameQueue;float[] lastFrameEnd;int[] lastFrameFlags,lastCastCounter;
     static readonly Type CtlType=typeof(Gameplay.GameClient).Assembly.GetType("#vNb.#Obc",true);
     static readonly Type SampleType=typeof(Gameplay.GameClient).Assembly.GetType("#vNb.#E7b+#Xd",true);
     static readonly System.Reflection.MethodInfo CtlRead=CtlType.GetMethod("Deserialize",System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance);
     static readonly System.Reflection.MethodInfo SampleRead=SampleType.GetMethod("Deserialize",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Public);
     static readonly System.Reflection.FieldInfo[] SampleFields=SampleType.GetFields(System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic);
+    // Controls (#Obc) aim of the message (NativeTrainingInput: #c Vector2 = aim direction, #a float = aim length).
+    static readonly System.Reflection.FieldInfo CtlAim=CtlType.GetFields(System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic).Single(f=>f.Name=="#c" && f.FieldType==typeof(MathCore.Vector2));
+    static readonly System.Reflection.FieldInfo CtlAimLength=CtlType.GetFields(System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic).Single(f=>f.Name=="#a" && f.FieldType==typeof(float));
     long framesDecoded,frameErrors;
     partial void DataInput(int seat,Lidgren.Network.NetIncomingMessage message)
     {
@@ -92,6 +95,7 @@ internal sealed partial class MixedArenaHost
             data.ReadPadBits();
             if(!hasActor || !hasSamples)return;
             object ctl=Activator.CreateInstance(CtlType);object[] a={data};CtlRead.Invoke(ctl,a);data=(StunNetwork.NetBufferIn)a[0];
+            var msgAim=(MathCore.Vector2)CtlAim.GetValue(ctl);float msgAimLength=(float)CtlAimLength.GetValue(ctl);
             data.ReadPadBits();
             int count=data.ReadByte();if(count==0 || count>25)return;
             float end=data.ReadFloat();
@@ -102,7 +106,7 @@ internal sealed partial class MixedArenaHost
                 data.ReadRangedInteger(-1,108000);data.ReadPadBits();
                 object[] sa={data,state,false};state=SampleRead.Invoke(null,sa);data=(StunNetwork.NetBufferIn)sa[0];data.ReadPadBits();
                 if(end<=lastFrameEnd[seat])continue;              // frames are re-sent in later messages
-                var f=new ClientFrame{Dt=dt,End=end};var ints=new List<int>();
+                var f=new ClientFrame{Dt=dt,End=end,Aim=msgAim,AimLength=msgAimLength};var ints=new List<int>();
                 foreach(var fi in SampleFields){var v=fi.GetValue(state);
                     if(v is MathCore.Vector2)f.Dir=(MathCore.Vector2)v;else if(v is Gameplay.InputFlags)f.Flags=(int)(Gameplay.InputFlags)v;else if(v is int)ints.Add((int)v);}
                 if(ints.Count>2){f.CastSlot=ints[0];f.CastCounter=ints[2];}
@@ -192,6 +196,7 @@ internal sealed partial class MixedArenaHost
                 // keeps every unacknowledged command for reprediction (its _Commands buffer grew to 800+ and the client crashed).
                 if(frames!=null){if(frames.Count>0)dataHost.SimHost.AcknowledgeCommands(i,frames[frames.Count-1].End);frames.Clear();}
                 result[i]=si;continue;}
+            int pressIdx=-1;
             if(frames!=null && lastFrameEnd[i]>float.NegativeInfinity){
                 // Client commands: one MoveCommand per client frame; presses = flag rising edges between frames (no lost taps)
                 // plus client cast-counter increments (client-predicted casts; stays 0 for scripted observers).
@@ -199,8 +204,9 @@ internal sealed partial class MixedArenaHost
                 foreach(var f in frames){
                     var dir=f.Dir;float l=(float)Math.Sqrt(dir.LengthSquared());if(l>1)dir=new MathCore.Vector2(dir.X/l,dir.Y/l);
                     si.Commands.Add(new DataHost.Movement.MoveCommand(dir,f.Dt,f.End));
+                    if(dataHost.SimHost.DrillMode && dir.LengthSquared()>1e-6f && moveLogs++<400)dataHost.Log("{\"event\":\"move-frame\",\"tick\":"+tick+",\"seat\":"+i+",\"dir\":["+dir.X.ToString("R",System.Globalization.CultureInfo.InvariantCulture)+","+dir.Y.ToString("R",System.Globalization.CultureInfo.InvariantCulture)+"],\"dt\":"+f.Dt.ToString("R",System.Globalization.CultureInfo.InvariantCulture)+"}");
                     pressed|=f.Flags&~lastFrameFlags[i];lastFrameFlags[i]=f.Flags;
-                    if(f.CastCounter!=lastCastCounter[i]){if(f.CastCounter>lastCastCounter[i] && f.CastSlot>=0)counterPresses.Add(Tuple.Create(i,f.CastSlot,f.CastCounter));lastCastCounter[i]=f.CastCounter;}
+                    if(f.CastCounter!=lastCastCounter[i]){if(f.CastCounter>lastCastCounter[i] && f.CastSlot>=0){counterPresses.Add(Tuple.Create(i,f.CastSlot,f.CastCounter,f));if(pressIdx<0)pressIdx=si.Commands.Count-1;}lastCastCounter[i]=f.CastCounter;}
                     held=f.Flags;
                 }
                 frames.Clear();
@@ -225,12 +231,21 @@ internal sealed partial class MixedArenaHost
             foreach(var cp in counterPresses){
                 if(cp.Item1!=i)continue;
                 bool cex;int slot=dataHost.SimHost.ResolveClientCast(i,cp.Item2,dataHost.HostWorld,out cex);
-                if(slot>0){if(!counted){si.Presses.Clear();counted=true;usesCounter[i]=true;}dataHost.SimHost.NoteCounterPress(i,tick);si.Presses.Add(new DataHost.Sim.CastPress{Slot=slot,Ex=cex,AimDir=aimDir,Cursor=cursor});
+                // The cast's aim is the controls aim of the message that delivered the cast frame (the client's aim when it predicted
+                // the cast), not the newest message's: by the host tick the player may have moved the cursor (live Croak FrogLeapRecast
+                // dashed to the default 5 m because the drill aim had already been released when the tick read the newest sample).
+                var pAim=aimDir;var pCursor=cursor;var fr=cp.Item4;
+                if(fr!=null && fr.Aim.LengthSquared()>.001f && !float.IsNaN(fr.AimLength)){pAim=fr.Aim;pCursor=dataHost.SimHost.Position(i)+fr.Aim.Normalized*fr.AimLength;}
+                if(slot>0){if(!counted){si.Presses.Clear();counted=true;usesCounter[i]=true;}dataHost.SimHost.NoteCounterPress(i,tick);si.Presses.Add(new DataHost.Sim.CastPress{Slot=slot,Ex=cex,AimDir=pAim,Cursor=pCursor});
+                    if(fr!=null){si.Aim=pAim;si.AimLength=fr.AimLength;}
+                    if(dataHost.SimHost.DrillMode)dataHost.Log("{\"event\":\"counter-press\",\"tick\":"+tick+",\"seat\":"+i+",\"slot\":"+slot+",\"aim\":["+pAim.X.ToString("0.###",System.Globalization.CultureInfo.InvariantCulture)+","+pAim.Y.ToString("0.###",System.Globalization.CultureInfo.InvariantCulture)+"],\"len\":"+(fr==null?"null":fr.AimLength.ToString("0.###",System.Globalization.CultureInfo.InvariantCulture))+",\"tickLen\":"+s.AimLength.ToString("0.###",System.Globalization.CultureInfo.InvariantCulture)+"}");
                     // Retail lockstep: the release makes AbilityCastCount equal to that cast's client counter (v410 owner
                     // recordings: AbilityCastCount == LastClientCastCounter whenever idle; echo on start, count on release).
                     dataHost.SimHost.AlignCastCount(i,cp.Item3-1);}
                 else unresolvedCounter++;
             }
+            // Retail order inside a client command: cast intake, then that command's movement (MatchSim.SeatInput.PressCommandIndex).
+            if(counted && pressIdx>=0 && Environment.GetEnvironmentVariable("DATAHOST_PRESS_ORDER")!="move-first")si.PressCommandIndex=pressIdx;
             if(!counted && usesCounter[i])si.Presses.Clear();   // the client predicts every cast (counter); edges or held buttons would add casts it never predicted
             if(dataHost.SimHost.DrillMode && (si.Presses.Count>0 || pressed!=0))
                 dataHost.Log("{\"event\":\"press\",\"tick\":"+tick+",\"seat\":"+i+",\"flags\":"+pressed+",\"held\":"+held+",\"counted\":"+(counted?"true":"false")+",\"presses\":\""+string.Join(" ",si.Presses.Select(x=>x.Slot+(x.Ex?"x":"")))+"\"}");
@@ -276,6 +291,7 @@ internal sealed partial class MixedArenaHost
     partial void DataClock(int tick,ref int ms)
     {
         DataRosterSwap();
+        if(dataHost!=null && dataHost.SimHost!=null)dataHost.SimHost.TickBegin(tick);
         var tc=Environment.GetEnvironmentVariable("DATAHOST_TICK_CLOCK");
         if(dataHost==null || dataHost.SimHost==null || tc=="1")return;
         // DATAHOST_TICK_CLOCK=34: fixed 34 ms per tick (the offline drill clock), so durations line up with DrillRunner.

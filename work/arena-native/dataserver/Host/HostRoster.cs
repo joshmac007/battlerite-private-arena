@@ -7,9 +7,9 @@
 //             (NativeArenaSchemas rows, merged from the retail NetworkStructure) and the owner AbilityStateSystem kit
 //             (ArenaOwnerKits.KitFromDefinitions, the retail-data kit builder the legacy host already uses for Alysia, Lucie,
 //             Freya, Poloma, Raigon, Zander and Bakko).
-// Cosmetics: ArenaBattleFrames.WardrobeFor keeps its Alchemist default for these seats (as for Alysia, Lucie, Poloma, Zander,
-// Sirius and Ulric today). DerivedWardrobe() gives the retail default set by name (VictoryPose_<Folder>_00,
-// <Folder>_Standard_Weapon01, Outfit_<Folder>_01); VerifyWardrobe() checks it against every hand-entered WardrobeFor row.
+// Cosmetics: ArenaBattleFrames.WardrobeFor writes the placeholder's set into the init user rows. DerivedWardrobe() gives the retail
+// default set by name (VictoryPose_<Folder>_00, <Folder>_Standard_Weapon01, Outfit_<Folder>_01); VerifyWardrobe() checks it against
+// every hand-entered WardrobeFor row (9/9 equal), and HostAll.ApplyWardrobe puts it into the data seats' user rows.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -131,6 +131,16 @@ internal sealed partial class MixedArenaHost
         var kitSchemas=(NativeArenaSchemas)kt.GetField("schemas",bf).GetValue(ownerKits);
         MergeRows(kitSchemas,NativeArenaSchemas.Load(registry,rowTypes.Distinct().ToArray()));
         Console.WriteLine("DataHost roster: {0} data seat(s), {1} owner kit row types; wardrobe check {2}",seats.Length,rowTypes.Distinct().Count(),VerifyWardrobe(game));
+        // Derived default cosmetics for the data seats (HostAll.ApplyWardrobe rewrites their init user rows)
+        try{
+            var cat=DataHost.RetailCatalog.Load(game);
+            foreach(int id in newTypes){
+                var d=DerivedWardrobe(cat,id);
+                if(d==null || !wire.ContainsKey(d.Item1) || !wire.ContainsKey(d.Item2) || !wire.ContainsKey(d.Item3)){Console.WriteLine("DataHost roster: no derived wardrobe for {0}",id);continue;}
+                DataHost.Host.HostAll.Wardrobe[id]=new[]{d.Item1,d.Item2,d.Item3};
+                Console.WriteLine("DataHost roster: wardrobe {0} = pose {1}, weapon {2}, outfit {3}",id,d.Item1,d.Item2,d.Item3);
+            }
+        }catch(Exception ex){Console.WriteLine("DataHost roster: wardrobe failed: "+ex.GetBaseException().Message);}
     }
 
     static void MergeRows(NativeArenaSchemas into,NativeArenaSchemas from)

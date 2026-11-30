@@ -7,7 +7,7 @@ Lines (space separated; names have no spaces):
   seat   <k> <seat> <role> <x> <y> <faceX> <faceY> <champion-or-> <rites,comma,sep-or->
   pre    <k> <precondition>
   input  <k> <seat> <age> <hold> <flag> <ex 0|1> <aimX> <aimY> <aimLength>
-Usage: drill_schedule.py <champion> <out.txt> [--plan <json>] [--ids a,b] [--limit N] [--loadout a,b|none] [--no-warmup]
+Usage: drill_schedule.py <champion> <out.txt> [--plan <json>] [--ids a,b] [--limit N] [--loadout a,b|none] [--no-warmup] [--sic]
 Warm-up drills ("Warmup.<champion>.<n>", not scored) precede drill 0 and press every binding of the session once.
 """
 import argparse
@@ -59,7 +59,7 @@ def warmup_lines(drills):
     return lines, start
 
 
-def build(champion, out, plan=PLAN, ids=None, limit=None, rites=None, warmup=True):
+def build(champion, out, plan=PLAN, ids=None, limit=None, rites=None, warmup=True, sic=False):
     data = json.loads(Path(plan).read_text(encoding="utf-8"))
     drills = [d for d in data["drills"] if d["champion"] == champion and (not ids or d["id"] in ids)]
     if ids:                 # keep the caller's order
@@ -72,6 +72,9 @@ def build(champion, out, plan=PLAN, ids=None, limit=None, rites=None, warmup=Tru
     lines, start = [], 0
     if warmup and drills:
         lines, start = warmup_lines(drills)
+        if sic:   # seat 1 (Ashka) loads Fire Storm's assets once before the SIC drills
+            at = next(i for i, l in enumerate(lines) if l.startswith("input 0 "))
+            lines.insert(at + 1, "input 0 1 60 2 Ability2 0 -1 0 5")
     k0 = len([l for l in lines if l.startswith("drill ")])
     for k, d in enumerate(drills, start=k0):
         window = int(d["observeTicks"]) + GAP
@@ -96,8 +99,39 @@ def build(champion, out, plan=PLAN, ids=None, limit=None, rites=None, warmup=Tru
             seen.add(key)
             lines.append(f"input {k} {i['seat']} {i['ageTicks']} {hold} {i['inputFlag']} {1 if i.get('ex') else 0} {a[0]} {a[1]} {i.get('aimLength', 5)}")
         start += window
+    if sic:
+        k = len([l for l in lines if l.startswith("drill ")])
+        lines += sic_lines(k, start, champion)
+        start += 2 * (110 + GAP)
     Path(out).write_text("\n".join(lines) + "\n", encoding="ascii")
     return len(drills), start
+
+
+def sic_lines(k, start, champion):
+    """ServerInterruptCounter drills (scored by score_sic_drills.py; the roster's seat 1 must be Ashka, a real client):
+    SIC.Interrupt: seat 1 (Ashka) starts Fire Storm (1 s windup) and the host stuns it 11 ticks into the windup (at:16 timed
+    precondition, WallHitStun 1 s); the server interrupts the cast and sets ServerInterruptCounter to that cast's client counter, and
+    the client must cancel its own prediction (ClientInterruptCastCounter, local cast cleared). Seat 1 then casts Fireball.
+    SIC.Refuse: the caster presses M1 and the host stuns it at age 7, after the client predicted the cast but before the press reaches
+    the server (2-tick send delay): the server refuses the cast (stunned) and the client must cancel its prediction. M1 again at 60.
+    Warm-up: seat 1 presses Fire Storm once in warm-up drill 0 (first-cast asset load)."""
+    caster = {"Croak": "Ranid"}.get(champion, "-")
+    out = [f"drill {k} SIC.Interrupt.Ashka.FireStorm {start} 110",
+           f"seat {k} 0 caster -8 0 1 0 {caster} -",
+           f"seat {k} 1 enemy -2 0 -1 0 Igniter -",
+           f"pre {k} at:16:buff:enemy:WallHitStun=1",
+           f"input {k} 1 5 2 Ability2 0 -1 0 5",
+           f"input {k} 1 75 2 Ability1 0 -1 0 5"]
+    start += 110 + GAP
+    k += 1
+    out += [f"drill {k} SIC.Refuse.{champion}.M1 {start} 110",
+            f"seat {k} 0 caster -8 0 1 0 {caster} -",
+            f"seat {k} 1 enemy -6 0 -1 0 Igniter -",
+            f"pre {k} charged:caster",
+            f"pre {k} at:7:buff:caster:WallHitStun=0.6",
+            f"input {k} 0 5 2 Ability1 0 1 0 2",
+            f"input {k} 0 60 2 Ability1 0 1 0 2"]
+    return out
 
 
 if __name__ == "__main__":
@@ -108,7 +142,8 @@ if __name__ == "__main__":
     ap.add_argument("--ids")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--no-warmup", action="store_true", help="no warm-up drills before drill 0")
+    ap.add_argument("--sic", action="store_true", help="append the two ServerInterruptCounter drills (roster seat 1 = Ashka); score with score_sic_drills.py")
     ap.add_argument("--loadout", help="only drills whose caster battlerites equal this comma list ('none' = no battlerites)")
     a = ap.parse_args()
-    n, ticks = build(a.champion, a.out, a.plan, a.ids.split(",") if a.ids else None, a.limit, None if a.loadout is None else ("" if a.loadout == "none" else a.loadout), warmup=not a.no_warmup)
+    n, ticks = build(a.champion, a.out, a.plan, a.ids.split(",") if a.ids else None, a.limit, None if a.loadout is None else ("" if a.loadout == "none" else a.loadout), warmup=not a.no_warmup, sic=a.sic)
     print(f"{n} drills, {ticks} ticks ({ticks / 30:.0f} s)")

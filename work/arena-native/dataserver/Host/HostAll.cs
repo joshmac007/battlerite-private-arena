@@ -174,6 +174,7 @@ namespace DataHost.Host
                 EntityEntry en;
                 try{en=DecodeFor(parts,k);}catch(Exception ex){en=null;Count("decode: "+ex.GetBaseException().Message);}
                 if(en==null){UnknownUpdates++;fallback=true;Count("update for unknown entity "+idx);continue;}
+                if(init && Wardrobe.Count>0)ApplyWardrobe(en);
                 var ent=feed.Feed(c,en);
                 if(ent==null){UnknownUpdates++;fallback=true;continue;}
                 include.Add(idx);
@@ -202,12 +203,31 @@ namespace DataHost.Host
             return packet;
         }
 
+        // Default cosmetics of data-roster seats (HostRoster.DataSeats): champion type -> {VictoryPose, Weapon, Outfit} type ids. The
+        // legacy init writes each user row with ArenaBattleFrames.WardrobeFor(placeholder champion); a user row whose character type
+        // (slot 15, the hero's real wire type) is a data champion gets the derived retail default set in slots 12 / 16 / 18 instead.
+        public static readonly Dictionary<int,int[]> Wardrobe=new Dictionary<int,int[]>();
+        public long WardrobeRows;
+        static readonly int[] WardrobeSlots={12,16,18};
+        void ApplyWardrobe(EntityEntry en)
+        {
+            if(en.Schema==null || en.Schema.Name!="UserGameData" || en.Values.Length<=18 || !en.Present[15])return;
+            int ch;try{ch=((Gameplay.GameObjects.GameObjectTypeId)en.Values[15]).Id;}catch{return;}
+            int[] w;if(!Wardrobe.TryGetValue(ch,out w))return;
+            for(int k=0;k<3;k++){
+                int slot=WardrobeSlots[k];var v=GameValue.Create<Gameplay.GameObjects.GameObjectTypeId>(new Gameplay.GameObjects.GameObjectTypeId(w[k]));
+                var ft=en.Schema.Fields[slot].ValueType;if(v.Type!=ft && !v.TryConvertTo(ft))continue;
+                en.Values[slot]=v;en.Present[slot]=true;
+            }
+            WardrobeRows++;
+        }
+
         string TypeName(int idx){var e=W[idx];return e==null?"(removed) "+idx:(e.Schema.Name??e.Schema.TypeId.ToString());}
         void Count(string k){long n;Fail.TryGetValue(k,out n);Fail[k]=n+1;}
 
         public string SummaryJson()
         {
-            return "\"all\":{\"worlds\":1,\"envelopes\":"+Envelopes+",\"envelopesIdentical\":"+Identical+",\"legacyFallbacks\":"+Fallbacks+",\"entries\":"+Entries+",\"entriesIdentical\":"+EntriesIdentical+
+            return "\"all\":{\"worlds\":1,\"wardrobeRows\":"+WardrobeRows+",\"envelopes\":"+Envelopes+",\"envelopesIdentical\":"+Identical+",\"legacyFallbacks\":"+Fallbacks+",\"entries\":"+Entries+",\"entriesIdentical\":"+EntriesIdentical+
                 ",\"unknownUpdates\":"+UnknownUpdates+",\"unknownRemovals\":"+UnknownRemovals+
                 ",\"byType\":{"+string.Join(",",ByType.OrderByDescending(k=>k.Value[0]).Select(k=>HostMirror.Json(k.Key)+":{\"compared\":"+k.Value[0]+",\"identical\":"+k.Value[1]+"}"))+"}"+
                 ",\"notes\":{"+string.Join(",",Fail.OrderByDescending(k=>k.Value).Take(30).Select(k=>HostMirror.Json(k.Key)+":"+k.Value))+"}}";

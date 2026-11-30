@@ -102,13 +102,63 @@ namespace DataHost.Host
             log("{\"event\":\"sim-round-reset\",\"round\":"+round+",\"tick\":"+tick+"}");
         }
 
-        // Per-tick cost profile (Stopwatch ticks -> ms): mean / max per stage, logged in the summary.
+        // Per-tick cost profile (Stopwatch ticks -> ms): mean / max / count over 10, 20 and 50 ms per stage, logged in the summary.
         readonly Dictionary<string,double[]> prof=new Dictionary<string,double[]>();
+        readonly Dictionary<string,double> tickStage=new Dictionary<string,double>();
         public void Profile(string stage,long swTicks)
         {
             double ms=swTicks*1000.0/System.Diagnostics.Stopwatch.Frequency;
-            double[] p;if(!prof.TryGetValue(stage,out p))prof[stage]=p=new double[3];
-            p[0]+=ms;p[1]++;if(ms>p[2])p[2]=ms;
+            double[] p;if(!prof.TryGetValue(stage,out p))prof[stage]=p=new double[6];
+            p[0]+=ms;p[1]++;if(ms>p[2])p[2]=ms;if(ms>10)p[3]++;if(ms>20)p[4]++;if(ms>50)p[5]++;
+            double cur;tickStage.TryGetValue(stage,out cur);tickStage[stage]=cur+ms;
+        }
+        // Whole host tick (DataClock -> the last recipient's envelope: legacy room step, sim step, every recipient's composition).
+        // Ticks over SpikeMs are logged with the stage split and the GC collections that ran inside them (snapshot bursts, feel.md item 2).
+        readonly System.Diagnostics.Stopwatch tickWatch=new System.Diagnostics.Stopwatch();
+        int tickNo,spikeLines;readonly int[] gcAtBegin=new int[3];
+        const double SpikeMs=15;
+        public void TickBegin(int tick)
+        {
+            tickNo=tick;tickStage.Clear();
+            for(int g=0;g<3;g++)gcAtBegin[g]=GC.CollectionCount(g);
+            tickWatch.Restart();
+        }
+        public void TickEnd()
+        {
+            if(!tickWatch.IsRunning)return;
+            tickWatch.Stop();
+            Profile("tick",tickWatch.ElapsedTicks);
+            double ms=tickWatch.ElapsedTicks*1000.0/System.Diagnostics.Stopwatch.Frequency;
+            if(ms>SpikeMs && spikeLines<400){
+                spikeLines++;
+                log("{\"event\":\"tick-spike\",\"tick\":"+tickNo+",\"ms\":"+Math.Round(ms,2)+",\"gc\":["+(GC.CollectionCount(0)-gcAtBegin[0])+","+(GC.CollectionCount(1)-gcAtBegin[1])+","+(GC.CollectionCount(2)-gcAtBegin[2])+"]"+
+                    ",\"stages\":{"+string.Join(",",tickStage.Select(k=>HostMirror.Json(k.Key)+":"+Math.Round(k.Value,2)))+"}}");
+            }
+        }
+
+        // Start-up warm-up (snapshot bursts, feel.md item 2): JIT-compile every method of the DataHost libraries, the kits and the
+        // host before the first client joins (a first-use JIT of a kit or cast path cost 20-80 ms inside a tick), and ask the GC to
+        // avoid blocking full collections while the match runs (DATAHOST_WARMUP=0 turns both off).
+        public string WarmUpReport="";
+        public void WarmUp()
+        {
+            if(Environment.GetEnvironmentVariable("DATAHOST_WARMUP")=="0"){WarmUpReport="off";return;}
+            var sw=System.Diagnostics.Stopwatch.StartNew();int methods=0,failed=0;
+            var asms=AppDomain.CurrentDomain.GetAssemblies().Where(a=>{var n=a.GetName().Name;return n.StartsWith("DataHost",StringComparison.Ordinal) || n=="MixedArenaHost";}).ToList();
+            const System.Reflection.BindingFlags all=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.DeclaredOnly;
+            foreach(var a in asms){
+                Type[] types;try{types=a.GetTypes();}catch(System.Reflection.ReflectionTypeLoadException ex){types=ex.Types.Where(t=>t!=null).ToArray();}
+                foreach(var t in types){
+                    if(t.ContainsGenericParameters)continue;
+                    foreach(var m in t.GetMethods(all).Cast<System.Reflection.MethodBase>().Concat(t.GetConstructors(all))){
+                        if(m.IsAbstract || m.ContainsGenericParameters || (m.MethodImplementationFlags&System.Reflection.MethodImplAttributes.InternalCall)!=0)continue;
+                        try{System.Runtime.CompilerServices.RuntimeHelpers.PrepareMethod(m.MethodHandle);methods++;}catch{failed++;}
+                    }
+                }
+            }
+            System.Runtime.GCSettings.LatencyMode=System.Runtime.GCLatencyMode.SustainedLowLatency;
+            WarmUpReport=methods+" methods JIT-compiled in "+sw.ElapsedMilliseconds+" ms ("+failed+" failed, "+asms.Count+" assemblies); GC "+System.Runtime.GCSettings.LatencyMode+(System.Runtime.GCSettings.IsServerGC?" server":" workstation");
+            log("{\"event\":\"sim-warmup\",\"report\":"+HostMirror.Json(WarmUpReport)+"}");
         }
         public void Step(int tick,int ms,IDictionary<int,SeatInput> inputs)
         {
@@ -360,7 +410,7 @@ namespace DataHost.Host
         public string SummaryJson()
         {
             var champs=string.Join(",",Sim.Champions.Select(c=>"{\"seat\":"+c.Seat+",\"type\":"+HostMirror.Json(c.Type.Name)+",\"health\":"+Math.Round(c.Health,1)+",\"energy\":"+Math.Round(c.Energy,1)+",\"dead\":"+(c.Dead?"true":"false")+",\"x\":"+Math.Round(c.Position.X,2)+",\"y\":"+Math.Round(c.Position.Y,2)+"}"));
-            return "\"sim\":{\"steps\":"+Steps+",\"spliced\":"+Spliced+",\"simEntries\":"+SimEntries+",\"simRemovals\":"+SimRemovals+",\"legacyCombatDropped\":"+Dropped+",\"profileMs\":{"+string.Join(",",prof.Select(k=>HostMirror.Json(k.Key)+":{\"mean\":"+Math.Round(k.Value[0]/Math.Max(1,k.Value[1]),3)+",\"max\":"+Math.Round(k.Value[2],2)+",\"n\":"+k.Value[1]+"}"))+"}"+",\"hudRowUpdates\":"+HudRows+",\"refusedReservedIndex\":"+Refused+",\"shardPickups\":"+shards.Sum(x=>x.Pickups)+",\"soulOrbs\":"+Sim.SoulOrbs.Count+
+            return "\"sim\":{\"steps\":"+Steps+",\"spliced\":"+Spliced+",\"simEntries\":"+SimEntries+",\"simRemovals\":"+SimRemovals+",\"legacyCombatDropped\":"+Dropped+",\"profileMs\":{"+string.Join(",",prof.Select(k=>HostMirror.Json(k.Key)+":{\"mean\":"+Math.Round(k.Value[0]/Math.Max(1,k.Value[1]),3)+",\"max\":"+Math.Round(k.Value[2],2)+",\"n\":"+k.Value[1]+",\"over10\":"+k.Value[3]+",\"over20\":"+k.Value[4]+",\"over50\":"+k.Value[5]+"}"))+"}"+",\"warmup\":"+HostMirror.Json(WarmUpReport)+",\"gc\":["+GC.CollectionCount(0)+","+GC.CollectionCount(1)+","+GC.CollectionCount(2)+"]"+",\"hudRowUpdates\":"+HudRows+",\"refusedReservedIndex\":"+Refused+",\"shardPickups\":"+shards.Sum(x=>x.Pickups)+",\"soulOrbs\":"+Sim.SoulOrbs.Count+
                 ",\"objects\":"+Sim.Objects.Count+",\"champions\":["+champs+"],\"events\":{"+string.Join(",",Events.OrderByDescending(k=>k.Value).Take(40).Select(k=>HostMirror.Json(k.Key)+":"+k.Value))+"}"+
                 ",\"gaps\":{"+string.Join(",",Sim.Gaps.OrderByDescending(k=>k.Value).Take(40).Select(k=>HostMirror.Json(k.Key)+":"+k.Value))+"}}";
         }

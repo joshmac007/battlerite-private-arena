@@ -80,6 +80,7 @@ namespace DataHost.Host
                 // Some retail data loaders leave Gameplay.go.bin open without sharing; the host's own loaders
                 // (ArenaOwnerKits) open it next. Finalize the abandoned streams.
                 GC.Collect();GC.WaitForPendingFinalizers();GC.Collect();
+                SimHost.WarmUp();
                 Line("{\"event\":\"sim-loaded\",\"ms\":"+simWatch.ElapsedMilliseconds+",\"kits\":"+J(SimHost.Kits)+"}");
             }
 #endif
@@ -247,6 +248,7 @@ namespace DataHost.Host
                 var simPacket=SimHost.Splice(recipient,hostPacket,all.World);
                 long t3=sw0.ElapsedTicks;
                 SimHost.Profile("filter",t1);SimHost.Profile("hostWorld",t2-t1);SimHost.Profile("splice",t3-t2);
+                if(recipient==clients.Length-1)SimHost.TickEnd();
                 if(ticks%150==0 && recipient==clients.Length-1)Summary("periodic");
                 return simPacket;
             }

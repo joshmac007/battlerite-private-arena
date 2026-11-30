@@ -236,6 +236,7 @@ public static partial class TrainingWireProfile
     }
     // Presses already sent (drill k, input index): a press whose hold window was skipped between two input samples is still
     // sent once on the next sample (up to 4 ticks late) instead of being lost.
+    static int drillAimK=-1;static Vector2 drillAim;static float drillAimLength;
     static readonly HashSet<long> drillSent=new HashSet<long>();static readonly Dictionary<long,int> drillHoldStart=new Dictionary<long,int>();
     static void DrillPlanInput(ref ClientInputData input,Vector2 own)
     {
@@ -248,6 +249,10 @@ public static partial class TrainingWireProfile
         int local=age-w.Start;
         var face=w.Face[mixedSeat<6?mixedSeat:0];
         input.AimDirection=face.LengthSquared()>.001f?face.Normalized:new Vector2(1,0);input.AimLength=5;
+        // A player keeps the cursor where they aimed: after a press, the drill keeps that press's aim for the rest of the window
+        // (the client predicts the cast a frame or more after the press and stamps the aim of that frame; with the default 5 m
+        // back in place, live Croak FrogLeapRecast dashed 5.0 m instead of the drill's 4.5).
+        if(drillAimK==w.K){input.AimDirection=drillAim;input.AimLength=drillAimLength;}
         for(int n=0;n<drillInputs.Count;n++){
             var i=drillInputs[n];
             if(i.K!=w.K || i.Seat!=mixedSeat || local<i.Age)continue;
@@ -264,6 +269,7 @@ public static partial class TrainingWireProfile
             input.InputFlags|=i.Flags;
             if(i.Aim.LengthSquared()>.001f)input.AimDirection=i.Aim.Normalized;
             input.AimLength=i.Length;
+            drillAimK=w.K;drillAim=input.AimDirection;drillAimLength=i.Length;
         }
         cqActive=false;cqTick=now;cqDrill=w.K;cqLocal=local;
         foreach(var i in drillInputs)if(i.K==w.K && i.Seat==mixedSeat && local>=i.Age-1 && local<=i.Age+12)cqActive=true;

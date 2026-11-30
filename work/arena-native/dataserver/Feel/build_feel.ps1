@@ -11,7 +11,7 @@ $net = @('Retail', 'SharedFile', 'NetworkSchema', 'EntityCodec', 'ReplayReader',
 $refs = @("-r:$managed\MergedShared.dll", "-r:$managed\MergedUnity.dll", '-r:System.Web.Extensions.dll')
 $common = @('-nologo', '-langversion:7.3', '-optimize+', '-debug:pdbonly', '-nowarn:1701,1702,0168,0219', '-platform:anycpu')
 $feel = @((Join-Path $PSScriptRoot 'FeelCommon.cs'), (Join-Path $PSScriptRoot 'FeelRecords.cs'))
-foreach ($tool in @('FeelExplore', 'FeelScan', 'FeelProbe')) {
+foreach ($tool in @('FeelExplore', 'FeelScan', 'FeelProbe', 'CastTrace')) {
     $src = Join-Path $PSScriptRoot "$tool.cs"
     if (-not (Test-Path $src)) { continue }
     $extra = if ($tool -eq 'FeelProbe') { @("-r:$bin\DataHost.Data.dll") } else { @() }
