@@ -116,6 +116,13 @@ namespace DataHost.Host
             Sim.Step(tick,ms,inputs);Steps++;
             Profile("simStep",sw.ElapsedTicks);
             foreach(var e in Sim.Events){
+                // ServerInterruptCounter (retail v410, Thorn 261124-055058 t3736 / 060238 t2900, t4874): when the server interrupts
+                // a cast (stun, knockback) or refuses a cast the client predicted, it sets ServerInterruptCounter to that cast's
+                // client counter (LastClientCastCounter); the client then cancels its own prediction of that cast (#JY.#yY).
+                if(ClientCounter!=null && e.Seat>=0 && e.Seat<sic.Length && ClientCounter[e.Seat]>0){
+                    if(e.Kind==SimEventKind.Interrupted && e.Note!="round")sic[e.Seat]=ClientCounter[e.Seat];
+                    else if(e.Kind==SimEventKind.Rejected && counterPressTick[e.Seat]==tick)sic[e.Seat]=ClientCounter[e.Seat];
+                }
                 string k=e.Kind+(e.Kind==SimEventKind.Rejected || e.Kind==SimEventKind.Interrupted?":"+e.Note:"");
                 long v;Events.TryGetValue(k,out v);Events[k]=v+1;
                 if(e.Kind==SimEventKind.Death || e.Kind==SimEventKind.CastStarted || e.Kind==SimEventKind.Released || e.Kind==SimEventKind.Hit || (DrillMode && (e.Kind==SimEventKind.Rejected || e.Kind==SimEventKind.Interrupted)))
@@ -123,6 +130,8 @@ namespace DataHost.Host
             }
         }
 
+        public int[] ClientCounter;readonly int[] sic=new int[8];readonly int[] counterPressTick=Enumerable.Repeat(-1,8).ToArray();
+        public void NoteCounterPress(int seat,int tick){if(seat>=0 && seat<counterPressTick.Length)counterPressTick[seat]=tick;}
         public void AlignCastCount(int seat,int n){var c=Sim.Champion(seat);if(c!=null && n>=0 && c.Cast.Current==null)c.Cast.SetCastCount(n);}
         public void AcknowledgeCommands(int seat,float end){var c=Sim.Champion(seat);if(c!=null && end>c.Walk.LastCommandTime)c.Walk.LastCommandTime=end;}
         public bool Alive(int seat){var c=Sim.Champion(seat);return c!=null && !c.Dead;}
@@ -151,6 +160,7 @@ namespace DataHost.Host
                 int type=0;try{if(c.Net.Has("CastingAbilityType"))type=((Gameplay.GameObjects.GameObjectTypeId)c.Net.Get("CastingAbilityType")).Id;}catch{}
                 h.Add("CastingAbilityIndex",GameValue.Create<int>(type!=0?AbilityRow(c.Seat,type):-1));
             }
+            if(c.Net.Has("ServerInterruptCounter") || ClientCounter!=null)h.Add("ServerInterruptCounter",GameValue.Create<int>(h.Seat<sic.Length?sic[h.Seat]:0));
             // Client-command reconciliation anchors from the locomotion state (feel.md item 1).
             h.Add("LastCommandTime",GameValue.Create<float>(c.Walk.LastCommandTime));
             h.Add("Velocity",GameValue.Create<Vector2>(c.Walk.Velocity));
@@ -220,6 +230,11 @@ namespace DataHost.Host
             abilityRows.Remove(seat);   // rebuild on the next lookup (a row table may not have existed yet)
             return -1;
         }
+        static bool RecastOpen(SimChampion c,DataHost.Cast.AbilitySlot slot,int typeId,int tick)
+        {
+            foreach(var kv in c.Cast.OpenRecasts)if(kv.Key==slot.Index && kv.Value==typeId)return true;
+            return slot.Recast!=null && slot.Recast.TypeId==typeId && tick<slot.RecastExpireTick;
+        }
         public void ApplyOwnerHud(World hw,Dictionary<int,List<int>> include)
         {
             rowWorld=hw;
@@ -255,6 +270,9 @@ namespace DataHost.Host
                     var slot=c.Cast.Slots.FirstOrDefault(x=>x.Base!=null && x.Base.TypeId==id)??c.Cast.Slots.FirstOrDefault(x=>x.Family.Contains(id));
                     if(slot==null)continue;
                     int ready;if(!slot.OwnCooldownReady.TryGetValue(id,out ready))ready=slot.CooldownReadyTick;
+                    // An open recast is castable although the slot's shared cooldown runs (Burrow 8 s -> UnburrowAlternate): the row
+                    // must not carry the slot cooldown, or the client's own check reports cooldown (#KY 3) and never casts it.
+                    if(RecastOpen(c,slot,id,tick) && !slot.OwnCooldownReady.ContainsKey(id))ready=int.MinValue;
                     double end=ready>tick?sec(ready):0;
                     int g=SlotInt(t,"AbilityGroupIndex",-1);
                     if(g>=0){double cur;groupEnd.TryGetValue(g,out cur);groupEnd[g]=Math.Max(cur,end);}
@@ -282,15 +300,20 @@ namespace DataHost.Host
                 if(slots!=null){
                     Dictionary<int,int> orig;if(!slotOrig.TryGetValue(c.Seat,out orig))slotOrig[c.Seat]=orig=new Dictionary<int,int>();
                     var ns=(StateTable[])slots.Clone();bool sc=false;
+                    var recasts=new Dictionary<int,int>();foreach(var kv in c.Cast.OpenRecasts)recasts[kv.Key]=kv.Value;
                     foreach(var s in c.Cast.Slots){
                         int k=s.Index-1;if(k<0 || k>=slots.Length || slots[k]==null || slots[k].Schema==null)continue;
                         int cur=SlotInt(slots[k],"SlotId",0);
                         if(!orig.ContainsKey(k))orig[k]=cur;
-                        DataHost.Cast.AbilityDef want=null;
-                        if(s.NextLink!=null && tick<s.ChainExpireTick)want=s.NextLink;
-                        // recast windows: not swapped here (an EX slot's recast lives in a different AbilitySlots entry; unverified)
+                        int wantType=0;
+                        if(s.NextLink!=null && tick<s.ChainExpireTick)wantType=s.NextLink.TypeId;
+                        // Recast windows swap the slot to the recast ability too (retail Thorn 261124-055058: AbilitySlots[2].SlotId
+                        // BurrowAlternate row 8 -> UnburrowAlternate row 9 while the window is open, back afterwards); without it the
+                        // client has no binding for the recast and never predicts it (live Thorn drills 27-30).
+                        int rc;if(recasts.TryGetValue(s.Index,out rc))wantType=rc;
+                        else if(s.Recast!=null && tick<s.RecastExpireTick)wantType=s.Recast.TypeId;
                         int row=-1;
-                        if(want!=null)for(int q=0;q<rows.Length;q++)if(rows[q]!=null && rows[q].Schema!=null && rows[q].Schema.TypeId==want.TypeId){row=q;break;}
+                        if(wantType!=0)for(int q=0;q<rows.Length;q++)if(rows[q]!=null && rows[q].Schema!=null && rows[q].Schema.TypeId==wantType){row=q;break;}
                         int target=row>=0?row:orig[k];
                         if(target==cur)continue;
                         var nt=Set(slots[k],"SlotId",GameValue.Create<int>(target));

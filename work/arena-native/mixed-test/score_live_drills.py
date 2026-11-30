@@ -104,7 +104,10 @@ def observe(d, check, seat, offline_meta):
     if check == "energy.release":
         # offline energy.release = the energy change on the release tick (cost negative)
         en = series(d, 0, "Energy")
-        return ("num", (value_at(en, release) - value_at(en, release - 1)) if release is not None and value_at(en, release - 1) is not None else None, start)
+        # offline = the Released event's cost; live sees the client's energy delta, which also carries an on-hit EnergyGain
+        # landing on the release tick (melee: Freya Bash, Thorn Root Claw +5), so only the decrease is the cost
+        delta = (value_at(en, release) - value_at(en, release - 1)) if release is not None and value_at(en, release - 1) is not None else None
+        return ("num", None if delta is None else min(0, delta), start)
     if check == "spawn.castObject":
         return ("tick", spawn, start)
     if check in ("hit", "hit.tick", "damage", "shield", "knockback", "knockback.distance"):
@@ -138,7 +141,16 @@ def observe(d, check, seat, offline_meta):
             return ("tick", hit_tick, start)
         if check == "damage":
             lows = [h for r, ms, h in hp if r > after and h is not None]
-            return ("num", round(h0 - min(lows), 2) if lows and h0 is not None else None, start)
+            if not lows or h0 is None:
+                return ("num", None, start)
+            drop = h0 - min(lows)
+            # offline damage = the tested cast object's direct hits only (DrillRunner: Note != "tick", isCo, no prefix):
+            # take the client-observed drop and remove the server-logged DoT ticks and other sources (LiveDrillObserve hits)
+            if d.get("hits") is not None:
+                excl = sum(a for r, t, src, tgt, a, note in d["hits"]
+                           if tgt == hero and r > after and (note == "tick" or src != 0 or (co and t != co)))
+                drop = max(0.0, drop - excl)
+            return ("num", round(drop, 2), start)
         if check == "shield":
             vals = [s for r, ms, s in sh if r > after and s is not None]
             return ("num", max(vals) if vals else None, start)
@@ -158,7 +170,10 @@ def observe(d, check, seat, offline_meta):
         return ("tick", next((r for r, i, t in d["removes"] if t == name and (start is None or r >= start)), None), start)
     if check.startswith("buff:"):
         name = check.split(":", 1)[1]
-        return ("word", "yes" if any(t == name for r, i, t in d["spawns"]) else "no", start)
+        # on the checked seat's hero when the spawn carries a Target (RootClawControlBuff lands on the caster, not the enemy)
+        entity = (d.get("heroes") or [200, 210, 212, 214])[hero] if hero < 4 else None
+        targets = d.get("targets") or [-1] * len(d["spawns"])
+        return ("word", "yes" if any(t == name and tg in (-1, entity) for (r, i, t), tg in zip(d["spawns"], targets)) else "no", start)
     if check.startswith("duration:"):
         name = check.split(":", 1)[1]
         # offline (DrillRunner) takes the first spawn at/after the final press, so a precondition buff that the tested cast
@@ -189,6 +204,12 @@ def score(live_files, out=None):
             tested = [i for i in own if (i.get("note") or "").startswith("cast ")]
             press = (tested[-1] if tested else own[-1])["ageTicks"] if own else 0
             o = dict(o); o["_inputs"] = len(own)
+            # client shift = live cast start - offline cast start (offline "cast.started" observed "yes tNN"); the offline sim
+            # buffers an early chain press, so its cast start can be later than the press tick
+            off_start = next((c.get("observed") for c in o.get("checks", []) if c["check"] == "cast.started"), None)
+            m = re.match(r"yes t(-?\d+)", str(off_start or ""))
+            if m:
+                press = int(m.group(1))
             checks, shift = [], None
             for e in p["expect"]:
                 lhs, rhs = e.split(" = ", 1)

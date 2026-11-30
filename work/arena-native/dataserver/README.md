@@ -49,6 +49,22 @@ Component gates (each rebuilt and rerun by the orchestrator; replay-seeded again
 
 Reports are `outputs/Data host - <report>`. Kit scripts: `Kits/KitApi.cs` (hooks + KitEffect records, applied by the host) and `Kits/<Champion>/`. Each folder's final notes and open items are in its spec.
 
+### Live drills (native clients, 2026-11-30)
+
+Every drill runs through 4 real private clients and the sim host (`DATAHOST_MODE=sim DATAHOST_TICK_CLOCK=34`, host
+`datahost-drill20`, observer `datahost-drill-observer10`). Schedules come from `mixed-test/drill_schedule.py <champion> <out> --loadout none`. They now start with unscored warm-up drills that press every binding once. Scoring:
+`bin/LiveDrillObserve.exe <run>` then `mixed-test/score_live_drills.py`. Live counts what the caster's client received.
+
+| Session | Drills | Live pass | Offline pass | Run | Live fails (checks) |
+| --- | --- | --- | --- | --- | --- |
+| Ashka, no battlerites | 33 | 33 | 33 | `4-mixed-df32e591` | - |
+| Lucie, no battlerites | 30 | 30 | 30 | `4-mixed-b5f116f6` | - |
+| Freya, no battlerites | 48 | 38 | 48 | `4-mixed-9e6a13cf` | BashComboSecond ×5, BashComboThird ×5 (cast.release / hit.tick / spawn / remove 1–2 ticks early) |
+| Thorn, no battlerites | 48 | 39 | 48 | `4-mixed-5bdaadea` | RootClawSecond ×4, RootClawThird ×5 (same, 1–2 ticks early) |
+| Ashka, HeatUpgrade | 1 | 1 | 1 | `4-mixed-6b623d71` | - |
+
+All 19 remaining fails are chain links pressed while the previous link is still casting. The retail client does not queue a press in the same ability group under 3 s (oracle-findings §2); it casts on the held key once the slot is castable. The offline sim buffers the tap instead. So the live link starts 2–4 ticks after castability, and its windup is up to 2 ticks shorter (the idle-capped latency compensation `CastModel.WindupTicks`). The offline expectations assume the buffered start. This is the same retail-correct difference as same-slot presses during cooldown (`specs/feel.md` §4). It resolves only if the sim's 6-tick buffer adopts the retail queue rules.
+
 ### Champion kits (all 28; verified 2026-11-29 19:30 in one sweep, 4 gates at a time after the concurrency fix)
 
 Each kit has a replay gate `bin/<Champion>Gate.exe` and report `outputs/Data host - <Champion> kit gate.json` (kit

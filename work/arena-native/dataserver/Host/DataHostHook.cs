@@ -31,7 +31,7 @@ internal sealed partial class MixedArenaHost
                         if((ph==ArenaMatchPhase.Fighting || ph==ArenaMatchPhase.SuddenDeath) && drillFightStart<0)drillFightStart=room.Match.PhaseStartTick;
                         if(drillFightStart>=0)sim.DrillTick(tick-drillFightStart-DataHost.Host.HostSim.DrillSettle,tick,ms);
                     }
-                    if(simSeeded)sim.Step(tick,ms,SimInputs());
+                    if(simSeeded){var si=SimInputs();sim.ClientCounter=lastCastCounter;sim.Step(tick,ms,si);}
                 }
                 dataHostRows.Clear();
                 for(int i=0;i<n;i++){
@@ -225,7 +225,7 @@ internal sealed partial class MixedArenaHost
             foreach(var cp in counterPresses){
                 if(cp.Item1!=i)continue;
                 bool cex;int slot=dataHost.SimHost.ResolveClientCast(i,cp.Item2,dataHost.HostWorld,out cex);
-                if(slot>0){if(!counted){si.Presses.Clear();counted=true;usesCounter[i]=true;}si.Presses.Add(new DataHost.Sim.CastPress{Slot=slot,Ex=cex,AimDir=aimDir,Cursor=cursor});
+                if(slot>0){if(!counted){si.Presses.Clear();counted=true;usesCounter[i]=true;}dataHost.SimHost.NoteCounterPress(i,tick);si.Presses.Add(new DataHost.Sim.CastPress{Slot=slot,Ex=cex,AimDir=aimDir,Cursor=cursor});
                     // Retail lockstep: the release makes AbilityCastCount equal to that cast's client counter (v410 owner
                     // recordings: AbilityCastCount == LastClientCastCounter whenever idle; echo on start, count on release).
                     dataHost.SimHost.AlignCastCount(i,cp.Item3-1);}

@@ -27,7 +27,7 @@ namespace DataHost.Host
         }
         static string Arg(string[] a,string k){int i=Array.IndexOf(a,k);return i>=0 && i+1<a.Length?a[i+1]:null;}
 
-        sealed class Win{public int K,Start,Window;public string Id;public List<object[]> Ticks=new List<object[]>();public List<object[]> Spawns=new List<object[]>(),Removes=new List<object[]>();}
+        sealed class Win{public int K,Start,Window;public string Id;public List<object[]> Ticks=new List<object[]>();public List<object[]> Spawns=new List<object[]>(),Removes=new List<object[]>(),Hits=new List<object[]>();}
 
         static int Run(string[] args)
         {
@@ -38,6 +38,16 @@ namespace DataHost.Host
             foreach(var line in File.ReadLines(Path.Combine(run,"shadow.ndjson"))){
                 var m=rx.Match(line);if(!m.Success)continue;
                 wins.Add(new Win{K=int.Parse(m.Groups[1].Value),Id=m.Groups[2].Value,Start=int.Parse(m.Groups[3].Value),Window=int.Parse(m.Groups[4].Value)});
+            }
+            // Server-side hits of each window (host log, sim events "T Hit Type sA->sB amount (note)"): the scorer separates DoT
+            // ticks and other sources from the tested cast object's impact damage, as the offline damage check does.
+            var hx=new Regex(@"""event"":""sim"",""tick"":(\d+),""e"":""\d+ Hit (\S+) s(\d+)->s(\d+)(?: (-?[0-9.]+))?(?: \(([^)]*)\))?""");
+            foreach(var line in File.ReadLines(Path.Combine(run,"shadow.ndjson"))){
+                var m=hx.Match(line);if(!m.Success)continue;
+                int t=int.Parse(m.Groups[1].Value);
+                var w=wins.FirstOrDefault(x=>t>=x.Start && t<x.Start+x.Window);if(w==null)continue;
+                double amt=m.Groups[5].Success?double.Parse(m.Groups[5].Value,System.Globalization.CultureInfo.InvariantCulture):0;
+                w.Hits.Add(new object[]{t-w.Start,m.Groups[2].Value,int.Parse(m.Groups[3].Value),int.Parse(m.Groups[4].Value),amt,m.Groups[6].Success?m.Groups[6].Value:""});
             }
             var replay=Directory.GetFiles(Path.Combine(run,client,@"Battlerite\ClientReplays"),"*.clientreplay").OrderBy(f=>f).Last();
             var schema=NetworkSchema.LoadClient(Path.Combine(run,client));
@@ -74,7 +84,7 @@ namespace DataHost.Host
             }
             var report=new Dictionary<string,object>{{"run",Path.GetFileName(run)},{"client",client},{"replay",Path.GetFileName(replay)},
                 {"heroFields",heroFields.Concat(new[]{"X","Y"}).ToArray()},{"heroes",heroes},
-                {"drills",wins.Select(w=>new Dictionary<string,object>{{"k",w.K},{"id",w.Id},{"start",w.Start},{"window",w.Window},{"ticks",w.Ticks},{"spawns",w.Spawns},{"removes",w.Removes}}).ToList()}};
+                {"drills",wins.Select(w=>new Dictionary<string,object>{{"k",w.K},{"id",w.Id},{"start",w.Start},{"window",w.Window},{"ticks",w.Ticks},{"spawns",w.Spawns},{"removes",w.Removes},{"hits",w.Hits}}).ToList()}};
             File.WriteAllText(outPath,new JavaScriptSerializer{MaxJsonLength=int.MaxValue}.Serialize(report));
             Out.WriteLine("drill windows "+wins.Count+", wrote "+outPath);
             return 0;

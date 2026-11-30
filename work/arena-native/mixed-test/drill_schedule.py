@@ -7,7 +7,8 @@ Lines (space separated; names have no spaces):
   seat   <k> <seat> <role> <x> <y> <faceX> <faceY> <champion-or-> <rites,comma,sep-or->
   pre    <k> <precondition>
   input  <k> <seat> <age> <hold> <flag> <ex 0|1> <aimX> <aimY> <aimLength>
-Usage: drill_schedule.py <champion> <out.txt> [--plan <json>] [--ids a,b] [--limit N]
+Usage: drill_schedule.py <champion> <out.txt> [--plan <json>] [--ids a,b] [--limit N] [--loadout a,b|none] [--no-warmup]
+Warm-up drills ("Warmup.<champion>.<n>", not scored) precede drill 0 and press every binding of the session once.
 """
 import argparse
 import json
@@ -21,7 +22,44 @@ def loadout(d):
     return ",".join(next((s.get("battlerites") or [] for s in d["seats"] if s["role"].startswith("caster")), []))
 
 
-def build(champion, out, plan=PLAN, ids=None, limit=None, rites=None):
+WARM_STEP = 45   # ticks between warm-up presses
+CHAIN_HOLD = 10  # ticks a repeated (chain-link) press is held
+
+
+def warmup_lines(drills):
+    """Warm-up drills before drill 0: press every binding the session uses once (ultimate first, then the plain bindings,
+    then the EX bindings with refilled energy). The native client loads an ability's effect assets on its first cast and
+    stalls ~3 s doing so (no commands sent), which lost the session's first live cast. Ids start with "Warmup." and are not
+    in the plan, so the scorer skips them; seats (and the caster's battlerites) are copied from the first drill so the host's
+    session loadout is unchanged."""
+    first = drills[0]
+    plain, ex, ult = [], [], []
+    for d in drills:
+        for i in d["inputs"]:
+            if i["seat"] != 0:
+                continue
+            key = (i["inputFlag"], bool(i.get("ex")))
+            bucket = ult if ".ultimate." in d["id"] else ex if key[1] else plain
+            if key not in plain + ex + ult:
+                bucket.append(key)
+    groups = [g for g in ([*ult, *plain], ex) if g]
+    lines, start = [], 0
+    for k, keys in enumerate(groups):
+        window = WARM_STEP * len(keys) + 60
+        lines.append(f"drill {k} Warmup.{first['champion']}.{k} {start} {window}")
+        for st in first["seats"]:
+            role = st["role"].split(" ")[0]
+            face = st.get("face", [1, 0])
+            rites = ",".join(st.get("battlerites") or []) or "-"
+            lines.append(f"seat {k} {st['seat']} {role} {st['goal'][0]} {st['goal'][1]} {face[0]} {face[1]} {st.get('championType','-')} {rites}")
+        lines.append(f"pre {k} energy:caster=100")
+        for n, (flag, isex) in enumerate(keys):
+            lines.append(f"input {k} 0 {5 + WARM_STEP * n} 2 {flag} {1 if isex else 0} 1 0 4")
+        start += window
+    return lines, start
+
+
+def build(champion, out, plan=PLAN, ids=None, limit=None, rites=None, warmup=True):
     data = json.loads(Path(plan).read_text(encoding="utf-8"))
     drills = [d for d in data["drills"] if d["champion"] == champion and (not ids or d["id"] in ids)]
     if ids:                 # keep the caller's order
@@ -32,7 +70,10 @@ def build(champion, out, plan=PLAN, ids=None, limit=None, rites=None):
     if limit:
         drills = drills[:limit]
     lines, start = [], 0
-    for k, d in enumerate(drills):
+    if warmup and drills:
+        lines, start = warmup_lines(drills)
+    k0 = len([l for l in lines if l.startswith("drill ")])
+    for k, d in enumerate(drills, start=k0):
         window = int(d["observeTicks"]) + GAP
         lines.append(f"drill {k} {d['id']} {start} {window}")
         for s in d["seats"]:
@@ -42,9 +83,18 @@ def build(champion, out, plan=PLAN, ids=None, limit=None, rites=None):
             lines.append(f"seat {k} {s['seat']} {role} {s['goal'][0]} {s['goal'][1]} {face[0]} {face[1]} {s.get('championType','-')} {rites}")
         for p in d["preconditions"]:
             lines.append(f"pre {k} {p}")
+        seen = set()
         for i in d["inputs"]:
             a = i.get("aimDirection") or [1, 0]
-            lines.append(f"input {k} {i['seat']} {i['ageTicks']} {max(1, int(i.get('holdTicks', 1)))} {i['inputFlag']} {1 if i.get('ex') else 0} {a[0]} {a[1]} {i.get('aimLength', 5)}")
+            hold = max(1, int(i.get("holdTicks", 1)))
+            key = (i["seat"], i["inputFlag"], bool(i.get("ex")))
+            # A chain link pressed again while the previous link still casts: the retail client does not queue a press of the
+            # same ability group under 3 s (oracle-findings §2), it casts on a held key once the slot is castable. The offline
+            # sim buffers the tap, so hold repeated presses long enough for the live client to cast them.
+            if key in seen:
+                hold = max(hold, CHAIN_HOLD)
+            seen.add(key)
+            lines.append(f"input {k} {i['seat']} {i['ageTicks']} {hold} {i['inputFlag']} {1 if i.get('ex') else 0} {a[0]} {a[1]} {i.get('aimLength', 5)}")
         start += window
     Path(out).write_text("\n".join(lines) + "\n", encoding="ascii")
     return len(drills), start
@@ -57,7 +107,8 @@ if __name__ == "__main__":
     ap.add_argument("--plan", type=Path, default=PLAN)
     ap.add_argument("--ids")
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--no-warmup", action="store_true", help="no warm-up drills before drill 0")
     ap.add_argument("--loadout", help="only drills whose caster battlerites equal this comma list ('none' = no battlerites)")
     a = ap.parse_args()
-    n, ticks = build(a.champion, a.out, a.plan, a.ids.split(",") if a.ids else None, a.limit, None if a.loadout is None else ("" if a.loadout == "none" else a.loadout))
+    n, ticks = build(a.champion, a.out, a.plan, a.ids.split(",") if a.ids else None, a.limit, None if a.loadout is None else ("" if a.loadout == "none" else a.loadout), warmup=not a.no_warmup)
     print(f"{n} drills, {ticks} ticks ({ticks / 30:.0f} s)")
