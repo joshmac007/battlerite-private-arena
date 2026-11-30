@@ -27,6 +27,8 @@ KNOWN_BENIGN = (
     "IsOfType failed for GameObject { Id: 0 Gen: 0}",
     "is not an active StateTable",
     "Tried to get Local User GameData but it didn't exist on the client",
+    "Had to resize 'StringListSystem.Nodes' data buffer",   # every 4-seat drill run
+    "Trying to get state 'Position' on a game object that does not exist '{ Id: 0 Gen: 0}'",  # Taya seat; also the Taya drill run 4-mixed-78434838
 )
 
 

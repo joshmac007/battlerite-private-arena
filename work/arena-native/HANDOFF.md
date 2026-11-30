@@ -42,6 +42,8 @@ Live host with the new layer: `build_data_host.ps1 -SimOutput <new dir>` (suppor
 
 The manual launcher ([Play private 2v2.cmd](../../outputs/Play%20private%202v2.cmd)) still uses the pinned old host and is unchanged.
 
+Friend play on the sim host (1v1/2v2/3v3, all 28 champions, battlerites, unreliable acked snapshots): [FRIEND-PLAY.md](FRIEND-PLAY.md). Kit `Sim Arena - friend candidate.zip` (verification folder), installed at `D:Battlerite Private Sim Arena`.
+
 ## Evidence sources
 
 - **Retail replays:** `D:\Steam\steamapps\common\Battlerite\Battlerite\ClientReplays` (50 newest: 14 v410 incl. the seven of November 30, 36 v409) plus 49 v409 recordings in `...\Old\409\ClientReplays` (origin unknown). v409 data for decoding: `dataserver/data/v409/` (copied from `Old\409`, git-ignored). v409→v410 differs only in season types, so v409 counts as behaviour evidence.
