@@ -846,6 +846,12 @@ namespace DataHost.Drills
                     if (rn == "BurdeningWoundsUpgrade" && enemy) Set(s, "duration:Slow", "enemy", e => e.Num += RiteF(rite, "BonusDuration"), NF + ": rite constant BurdeningWounds BonusDuration");
                     if (rn == "PowerHookUpgrade" && enemy) Set(s, "damage", "enemy", e => e.Unknown = true, NF + ": PowerHook damage is distance-scaled");
                     if (rn == "DeadlyStarUpgrade" && enemy) Set(s, "damage", "enemy", e => e.Unknown = true, NF + ": ShadowStar damage comes from DamageList; DeadlyStar BonusDamage vs DeadlyStarDamageList not settled");
+                    if (ab.StartsWith("HookShot") && enemy && s.Target != TargetKind.EnemyOut && s.Target != TargetKind.EnemyBehindWall)
+                    {
+                        var hd = co.TypeRef("DashObject");
+                        if (hd != null)
+                            EnergyFinal(s, BaseF(co, "EnergyGain") + BaseF(hd, "EnergyGain"), "Jamila kit gate (v409): HookShotProjectile spawns HookShotDash which strikes again at dash end (EnergyGain 3 + 3; damage check scores HookShotProjectile alone)");
+                    }
                     break;
                 case "Jumong":
                     if (ab.StartsWith("DragonSlayer") && enemy) SetBuff(s, "Stun", "enemy", false, NF + ": DragonSlayer applies DragonSlayerStun, not BuffType2 Stun");

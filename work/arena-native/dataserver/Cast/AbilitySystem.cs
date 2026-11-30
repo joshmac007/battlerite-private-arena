@@ -298,9 +298,9 @@ public sealed class CastModel {
     /// <summary>[inferred R4] Presses that arrive while illegal (post-cast, GCD) are kept and start at the first legal tick.</summary>
     public int BufferTicks = 6;
     /// <summary>[inferred RecastSpec.ChargeThreshold] Recastable cast objects open their window at the release only with weapon charge >= threshold
-    /// (slot-1 hits since the last released Recastable recast). Off (default): the old Hit trigger. Off by default until the drill matrix seeds the
-    /// charge (SetWeaponCharge); MatchGate v409 with it on is in the cast spec R11.</summary>
-    public bool WeaponChargeGate = false;
+    /// (slot-1 hits since the last released Recastable recast). Off: the old Hit trigger. On since the Recastable cast objects spawn their inner
+    /// CastObject (MatchSim.Spawn): MatchGate v409 Jumong RecastBuff replay matched 383 -> 431, extra 408 -> 325 (sim matched 368 -> 400).</summary>
+    public bool WeaponChargeGate = true;
 }
 
 public struct StatusFlags {

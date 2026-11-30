@@ -108,7 +108,7 @@ static class MatchGate
                     int kid = -1; if (kf != null) try { GameObjectId g = kf.Value; kid = (int)g.Index; } catch { }
                     rec.OrbKills.Add(new KeyValuePair<int, int>(t.Number, kid));
                 }
-                RChamp c; if (live.TryGetValue(r.Index, out c) && c.Gen == r.Record.Generation) { c.RemoveTick = t.Number; live.Remove(r.Index); }
+                RChamp c; if (live.TryGetValue(r.Index, out c) && c.Gen == r.Record.Generation) { c.RemoveTick = t.Number; live.Remove(r.Index); bss.Remove(r.Index); }
                 RSpawn s; long k = ((long)r.Index << 8) | (uint)r.Record.Generation; if (spawnByKey.TryGetValue(k, out s)) { s.RemoveTick = t.Number; spawnByKey.Remove(k); }
             }
             foreach (var e in t.Spawned)
@@ -137,7 +137,9 @@ static class MatchGate
             foreach (var c in live.Values)
             {
                 var e = w.Entity(c.Index); if (e == null) continue;
-                int[] rites; if (c.Rites.Length == 0 && bss.TryGetValue(c.Index, out rites)) c.Rites = rites;
+                // Keep updating Rites from BattleriteStateSystem while drafting before fight start (v409 250729-183454 r1:
+                // Stalker swapped to FiringMechanismUpgrade at t2003 before fight start t2781; freezing the first non-empty set missed the swap)
+                int[] rites; if (bss.TryGetValue(c.Index, out rites)) c.Rites = rites;
                 var s = new Sample { Health = F(e, "Health", 0), Energy = F(e, "Energy", 0), Shield = F(e, "Shield", 0), Speed = F(e, "MovementSpeed", 0), Clock = F(e, "CastingAbilityCastTime", 0),
                     LastCmd = F(e, "LastCommandTime", 0), Mrh = F(e, "MaxRecoveryHealth"), Rage = F(e, "Rage", 0), Dead = B(e, "IsDead"), Imp = B(e, "IsMovementImpaired"), Intr = B(e, "IsInterrupted"), Rot = B(e, "IsRotationImpaired"),
                     Casting = B(e, "IsCasting"), CAIsCasting = B(e, "CastingAbilityIsCasting"), Mounted = B(e, "IsMounted"), CAType = TypeOf(e, "CastingAbilityType"),
@@ -175,7 +177,12 @@ static class MatchGate
         var rels = rec.Spawns.Where(s => s.OwnerIdx == c.Index && s.Tick >= rd.Start && s.Tick <= rd.End && s.AbilityType != 0).Where(s =>
         {
             var a = lib.Get(s.AbilityType); if (a == null || a.CastObject == 0) return false;
-            if (a.CastObject == s.TypeId) return true; RetailType t; if (!lib.Catalog.TryGet(s.TypeId, out t) || !t.Is(a.CastObject)) return false;
+            int expected = a.CastObject;
+            // Recastable cast-object wrappers (RainOfArrowsRecast -> RainOfArrowsThrow, BlackArrowRecast -> BlackArrow,
+            // SteadyShotRecast -> SteadyShot) never reach the wire; unwrap to their inner CastObject so Plan fits latency and Aim/Cursor.
+            RetailType co0;
+            if (lib.Catalog.TryGet(expected, out co0) && co0.Is("Recastable")) { int inner = co0.TypeId("CastObject"); if (inner != 0) expected = inner; }
+            if (expected == s.TypeId) return true; RetailType t; if (!lib.Catalog.TryGet(s.TypeId, out t) || !t.Is(expected)) return false;
             // a subtype spawned as an earlier object of the same ability ends is that object's follow-up, not a cast (TrapperUpgrade:
             // BearTrapThrowSecond on the BearTrapThrow landing tick)
             return !rec.Spawns.Any(x => x.OwnerIdx == s.OwnerIdx && x.AbilityType == s.AbilityType && x.Tick < s.Tick && x.RemoveTick == s.Tick);
@@ -209,7 +216,11 @@ static class MatchGate
             if (kids.Count > 0)
             {
                 var kid = rec.Spawns.FirstOrDefault(x => x.OwnerIdx == c.Index && kids.Contains(x.TypeId) && x.Tick > f && x.Tick <= f + A.CastTicksRaw + 2);
-                if (kid != null) { pp.R = kid.Tick; pp.Released = true; }
+                // Take Aim/Cursor from the released child's wire Direction (same as regular cast objects on line 196).
+                // Using windup-start s.Aim (~10 ticks early) was off by >5 deg on 2,309/3,392 TrickShot casts across
+                // v410+v409 replays (median ~9 deg, p90 ~37 deg), causing missed/extra ally HeartsBuff hits and missed
+                // MountBuff dismount Slows (e.g. 261124-053721 r2 +154, r3 +112, r4 +171/+303; 250728-063437 r3 +85).
+                if (kid != null) { pp.R = kid.Tick; pp.Released = true; pp.Obj = kid; Aim(c, pp, kid); }
             }
             list.Add(pp);
         }
@@ -551,7 +562,7 @@ static class MatchGate
                             }
                         }
                     var slotMap = localSeat >= 0 ? SlotMap(rec, rd, rd.Champs[localSeat], champs[localSeat]) : new Dictionary<int, int>();
-                    int frameCursor = 0; int lastLocalCounter = -1; var localPresses = new List<KeyValuePair<int, string>>(); var posErrs = new List<float[]>(); var prevSimPos = new Vector2?[champs.Count]; var stepErrs = new List<KeyValuePair<int, string>>(); var posOnset = new HashSet<int>(); var simLocalStarts = new List<int>(); bool simWasCasting = false; int simPrevType = 0;
+                    int frameCursor = 0; int lastLocalCounter = -1; var localPresses = new List<KeyValuePair<int, string>>(); var posErrs = new List<float[]>(); var prevSimPos = new Vector2?[champs.Count]; var stepErrs = new List<KeyValuePair<int, string>>(); var posOnset = new HashSet<int>(); var simLocalStarts = new List<int>(); bool simWasCasting = false; int simPrevType = 0; float lastLocalAimLen = 5f;
                     int mapPickups = useMapPickups ? sim.AddMapPickups() : 0;   // real shard pads from Maps/<guid>.smo (health and energy)
                     if (mapPickups == 0) foreach (var site in shardSitesByMap[rec.Map]) sim.AddPickupSite(site);
                     sim.PickupReach = reachByMap[rec.Map];
@@ -602,8 +613,9 @@ static class MatchGate
                                     {
                                         var fr = rec.Frames[fc]; inp.Commands.Add(new MoveCommand(fr.Move, fr.Duration, fr.End));
                                         if (fr.Ints.Length > 2 && fr.Ints[2] > counter) { if (counter >= 0 && fr.Ints[2] > counter) { slot = MapSlot(slotMap, fr.Ints[0]); if (fr.Ints[2] > lastLocalCounter && lastLocalCounter >= 0 && !inp.PressCommandIndex.HasValue) inp.PressCommandIndex = inp.Commands.Count - 1; } counter = fr.Ints[2]; }
-                                        if (!float.IsNaN(fr.TailA)) inp.AimLength = fr.TailA;
+                                        if (!float.IsNaN(fr.TailA)) lastLocalAimLen = fr.TailA;
                                     }
+                                    inp.AimLength = lastLocalAimLen;
                                     if (fc > frameCursor) { var prevFr = frameCursor > 0 ? rec.Frames[frameCursor - 1] : null; if (prevFr != null && prevFr.Ints.Length > 2 && rec.Frames[frameCursor].Ints.Length > 2 && rec.Frames[frameCursor].Ints[2] > prevFr.Ints[2]) slot = MapSlot(slotMap, rec.Frames[frameCursor].Ints[0]); }
                                     frameCursor = fc;
                                     if (counter >= 0) { inp.ClientCastCounter = counter; inp.CastSlot = slot; }
@@ -677,9 +689,20 @@ static class MatchGate
                             foreach (var sp in rec.Spawns) if (sp.RemoveTick == t && (seatOf.ContainsKey(sp.OwnerIdx) || seatOf.ContainsKey(sp.TargetIdx))) sb.Append("\n  rec- " + sp.Name + " own " + (seatOf.ContainsKey(sp.OwnerIdx) ? "s" + seatOf[sp.OwnerIdx] : "-") + " tgt " + (seatOf.ContainsKey(sp.TargetIdx) ? "s" + seatOf[sp.TargetIdx] : "-"));
                             Out.WriteLine(sb.ToString());
                         }
+                        // Ephemeral same-tick create+remove entities (e.g. HeartsBuff created by TrickShotLeft and replaced by
+                        // TrickShotRight on the same tick, v409 250728-063437 r2 +32 / r3 +85) never reach a network snapshot.
+                        var sameTickSpawned = new HashSet<long>(); var sameTickRemoved = new HashSet<long>();
+                        foreach (var e in sim.Events)
+                        {
+                            if (e.Category == "External" || e.Category == "GameMode" || e.EntityIndex < 0) continue;
+                            long k = ((long)e.EntityIndex << 8) | (uint)e.Generation;
+                            if (e.Kind == SimEventKind.Spawn) sameTickSpawned.Add(k);
+                            else if (e.Kind == SimEventKind.Remove) sameTickRemoved.Add(k);
+                        }
                         foreach (var e in sim.Events)
                         {
                             if (e.Category == "External" || e.Category == "GameMode") continue;
+                            if (e.EntityIndex >= 0) { long k = ((long)e.EntityIndex << 8) | (uint)e.Generation; if (sameTickSpawned.Contains(k) && sameTickRemoved.Contains(k)) continue; }
                             if (e.Kind == SimEventKind.Spawn) simSpawns.Add(e); else if (e.Kind == SimEventKind.Remove) simRemovals.Add(e);
                         }
                         // wire validity

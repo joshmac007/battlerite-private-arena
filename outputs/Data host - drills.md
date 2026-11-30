@@ -1,6 +1,6 @@
 # Data host - isolated per-ability drills
 
-Generated 2026-11-30T13:09:00 by `dataserver/bin/DrillRunner.exe` (sources `dataserver/Drills/`, build `build_drills.ps1`). Machine-readable: `Data host - drills.json`; live plan: `Data host - live drill plan.json`.
+Generated 2026-11-30T13:55:10 by `dataserver/bin/DrillRunner.exe` (sources `dataserver/Drills/`, build `build_drills.ps1`). Machine-readable: `Data host - drills.json`; live plan: `Data host - live drill plan.json`.
 
 Each scenario: one champion at a fixed open site facing +X, TutorialDummy targets that never act, a fresh `MatchSim`, expectations from retail constants (battlerites through `RiteLoadout.Effective`) and the measured rules in `specs/*.md`. `unknown` = no rule; only the observation is kept. Clock: 34 ms per tick (world clock), press on tick 5 after a 5-tick idle start. site -8,0; wall site -14,5 wall at +3.69. Dummy: TutorialDummy (1233344932), SpellCollisionRadius 0.6.
 
@@ -10,7 +10,7 @@ Each scenario: one champion at a fixed open site facing +X, TutorialDummy target
 | ---: | ---: | ---: | ---: |
 | 1500 | 1472 | 0 | 28 |
 
-Wire validity: 215609/215609 snapshot entries decoded over 121900 snapshots (0 failed).
+Wire validity: 215681/215681 snapshot entries decoded over 121900 snapshots (0 failed).
 
 Checks by kind:
 
@@ -20,7 +20,7 @@ Checks by kind:
 | cast.rejected | 84 | 0 | 0 |
 | cast.release | 1386 | 0 | 30 |
 | cast.started | 1470 | 0 | 30 |
-| caster.displacement | 139 | 0 | 30 |
+| caster.displacement | 144 | 0 | 30 |
 | damage | 643 | 0 | 314 |
 | duration | 428 | 0 | 131 |
 | energy.final | 668 | 0 | 431 |
@@ -83,14 +83,14 @@ Checks by kind:
 
 Constants-only expectations that replays proved wrong were corrected in `Drills/Matrix.cs` (generic rules in the hit/cast model, per-object rules in `DrillMatrix.Correct`). Numbers still come from retail constants (object or rite); the evidence named in brackets is the replay source: library fixer (projectile walls, recast timing, chain presses, Varesh consume, Shifu per-hit knockback), kit fixer for the first 11 kits, newer-kits fixer for the other 17, and the `Data host - <Champion> kit gate.json` measured rules/findings.
 
-Corrected expectations: 545 in 259 scenarios.
+Corrected expectations: 551 in 264 scenarios.
 
 | evidence | corrected expectations |
 | --- | ---: |
 | newer-kits fixer (17 newer kits) | 227 |
 | kit fixer (first 11 kits) | 190 |
 | library fixer (projectile walls, recast timing, chain presses, Varesh, Shifu) | 96 |
-| kit gate report measured rules | 22 |
+| kit gate report measured rules | 28 |
 | data | 10 |
 
 <details><summary>Alysia (10 scenarios)</summary>
@@ -314,7 +314,7 @@ Corrected expectations: 545 in 259 scenarios.
 
 </details>
 
-<details><summary>Jamila (16 scenarios)</summary>
+<details><summary>Jamila (21 scenarios)</summary>
 
 - `Jamila.AssassinsCutFourthAbility.chain4.EnemyCenter` cast.started: yes [evidence: library fixer, AssassinsCutFourth needs 4 presses]
 - `Jamila.AssassinsCutFourthAbility.chain4.EnemyEdge` cast.started: yes [evidence: library fixer, AssassinsCutFourth needs 4 presses]
@@ -325,13 +325,19 @@ Corrected expectations: 545 in 259 scenarios.
 - `Jamila.BloodKunaiAbility.EX.ex.EnemyBehindWall` hit@enemy: yes [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
 - `Jamila.BloodKunaiAbility.EX.ex.EnemyBehindWall` hit.tick@enemy: t17+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
 - `Jamila.ElusiveStrikeChargedAbility.base.EnemyNear` damage@enemy: unknown [evidence: kit fixer, ImpactDamage/DamageList/MinDamage]
+- `Jamila.HookShotAbility.base.EnemyCenter` energy.final@caster: 3+-0.51 -> 6+-0.51 [Jamila kit gate (v409): HookShotProjectile spawns HookShotDash which strikes again at dash end (EnergyGain 3 + 3; damage check scores HookShotProjectile alone)]
+- `Jamila.HookShotAbility.base.EnemyEdge` energy.final@caster: 3+-0.51 -> 6+-0.51 [Jamila kit gate (v409): HookShotProjectile spawns HookShotDash which strikes again at dash end (EnergyGain 3 + 3; damage check scores HookShotProjectile alone)]
 - `Jamila.BurdeningWoundsUpgrade.ShadowStarAbility.rite.EnemyCenter` damage@enemy: 20+-0.51 [evidence: kit fixer, ImpactDamage/DamageList/MinDamage]
 - `Jamila.BurdeningWoundsUpgrade.ShadowStarAbility.rite.EnemyCenter` duration:Slow@enemy: 1.5+-0.011 -> 3.5+-0.011 [newer-kits fixer (replays): rite constant BurdeningWounds BonusDuration]
 - `Jamila.DeadlyStarUpgrade.ShadowStarAbility.rite.EnemyCenter` damage@enemy: 20+-0.51 [evidence: kit fixer, ImpactDamage/DamageList/MinDamage]
 - `Jamila.DeadlyStarUpgrade.ShadowStarAbility.rite.EnemyCenter` damage@enemy: 20+-0.51 -> unknown [newer-kits fixer (replays): ShadowStar damage comes from DamageList; DeadlyStar BonusDamage vs DeadlyStarDamageList not settled]
+- `Jamila.DeceptiveMomentumUpgrade.HookShotAbility.rite.EnemyCenter` energy.final@caster: 3+-0.51 -> 6+-0.51 [Jamila kit gate (v409): HookShotProjectile spawns HookShotDash which strikes again at dash end (EnergyGain 3 + 3; damage check scores HookShotProjectile alone)]
+- `Jamila.FiringMechanismUpgrade.HookShotExtendedAbility.rite-replace.EnemyCenter` energy.final@caster: 3+-0.51 -> 6+-0.51 [Jamila kit gate (v409): HookShotProjectile spawns HookShotDash which strikes again at dash end (EnergyGain 3 + 3; damage check scores HookShotProjectile alone)]
 - `Jamila.GoingForTheThroatUpgrade.DeadlyBlowAbility.rite.EnemyCenter` damage@enemy: 26+-0.51 -> 20+-0.51 [newer-kits fixer (replays): GoingForTheThroat adds stun time, not damage]
 - `Jamila.GoingForTheThroatUpgrade.DeadlyBlowAbility.rite.EnemyCenter` duration:Stun@enemy: 0.25+-0.011 -> 0.6+-0.011 [newer-kits fixer (replays): GoingForTheThroat adds BonusDuration to the stun]
+- `Jamila.MomentumStrikeUpgrade.HookShotAbility.rite.EnemyCenter` energy.final@caster: 3+-0.51 -> 6+-0.51 [Jamila kit gate (v409): HookShotProjectile spawns HookShotDash which strikes again at dash end (EnergyGain 3 + 3; damage check scores HookShotProjectile alone)]
 - `Jamila.PowerHookUpgrade.HookShotAbility.rite.EnemyCenter` damage@enemy: 8+-0.51 -> unknown [newer-kits fixer (replays): PowerHook damage is distance-scaled]
+- `Jamila.PowerHookUpgrade.HookShotAbility.rite.EnemyCenter` energy.final@caster: 3+-0.51 -> 6+-0.51 [Jamila kit gate (v409): HookShotProjectile spawns HookShotDash which strikes again at dash end (EnergyGain 3 + 3; damage check scores HookShotProjectile alone)]
 - `Jamila.QuickStrikeUpgrade.QuickStrikeAbility.rite-recast.Self` cast.started: yes [evidence: library fixer, recasts are never started during the caster's own travel: 0/202 FrogLeapRecast, 0/238 DisplaceRecast, 0/66 JetPackUTurn, 0/48 LastMinute, 0/52 InstinctRecast, 0/41 DragonPalmRecast, 0/77 QuickStrike]
 - `Jamila.QuickStrikeUpgradeOld.QuickStrikeAbility.rite-recast.Self` cast.started: unknown [evidence: library fixer, recasts are never started during the caster's own travel: 0/202 FrogLeapRecast, 0/238 DisplaceRecast, 0/66 JetPackUTurn, 0/48 LastMinute, 0/52 InstinctRecast, 0/41 DragonPalmRecast, 0/77 QuickStrike]; Hit-triggered window: enemy placed on the source's path, pressed after its flight (window opening not modelled: unknown) [evidence: newer-kits fixer, recasts needing a prior hit need a target]
 - `Jamila.ShadowDoubleUpgrade.ShadowDoubleAbility.rite-recast.EnemyCenter` cast.started: unknown [evidence: library fixer, recasts are never started during the caster's own travel: 0/202 FrogLeapRecast, 0/238 DisplaceRecast, 0/66 JetPackUTurn, 0/48 LastMinute, 0/52 InstinctRecast, 0/41 DragonPalmRecast, 0/77 QuickStrike]; Hit-triggered window: enemy placed on the source's path, pressed after its flight (window opening not modelled: unknown) [evidence: newer-kits fixer, recasts needing a prior hit need a target]
@@ -1382,8 +1388,8 @@ Evidence: `replay` = the item (ability, cast object or rite) has v410/v409 repla
 | Shifu | ThrustUpgrade | rite | Dash | Kits/Shifu | drill-only | 1 | 1 | 0 | 0 |
 | Shifu | WhirlingBladeUpgrade | rite | Melee | Kits/Shifu | drill-only | 1 | 1 | 0 | 0 |
 | Sirius | AstralBeamAbility | ability | Channel | Kits/Sirius | replay | 3 | 3 | 0 | 0 |
-| Sirius | CelestialRiftAbility | ability | Buff | Kits/Sirius | drill-only | 3 | 3 | 0 | 0 |
-| Sirius | CelestialSplitAbility | ability | Buff | Kits/Sirius | drill-only | 2 | 2 | 0 | 0 |
+| Sirius | CelestialRiftAbility | ability | Travel | Kits/Sirius | drill-only | 3 | 3 | 0 | 0 |
+| Sirius | CelestialSplitAbility | ability | Travel | Kits/Sirius | drill-only | 2 | 2 | 0 | 0 |
 | Sirius | CrescentGaleAbility | ability | Projectile | Kits/Sirius | replay | 5 | 5 | 0 | 0 |
 | Sirius | CrescentStrikeAbility | ability | Melee | Kits/Sirius | replay | 3 | 3 | 0 | 0 |
 | Sirius | CrescentStrikeChargedAbility | ability | Melee | Kits/Sirius | replay | 3 | 3 | 0 | 0 |
@@ -1393,7 +1399,7 @@ Evidence: `replay` = the item (ability, cast object or rite) has v410/v409 repla
 | Sirius | SunlightAbility | ability | Throw | Kits/Sirius | replay | 1 | 1 | 0 | 0 |
 | Sirius | SunriseAbility | ability | Channel | Kits/Sirius | replay | 2 | 2 | 0 | 0 |
 | Sirius | CelestialCycleUpgrade | rite | Dash | - | replay | 1 | 1 | 0 | 0 |
-| Sirius | CosmicReachUpgrade | rite | Buff | Kits/Sirius | replay | 1 | 1 | 0 | 0 |
+| Sirius | CosmicReachUpgrade | rite | Travel | Kits/Sirius | replay | 1 | 1 | 0 | 0 |
 | Sirius | CripplingSlashUpgrade | rite | Melee | Kits/Sirius | drill-only | 1 | 1 | 0 | 0 |
 | Sirius | DaybreakUpgrade | rite | Travel | Kits/Sirius | drill-only | 1 | 1 | 0 | 0 |
 | Sirius | DebilitatingSlashUpgrade | rite | Melee | Kits/Sirius | drill-only | 1 | 1 | 0 | 0 |
@@ -1404,13 +1410,13 @@ Evidence: `replay` = the item (ability, cast object or rite) has v410/v409 repla
 | Sirius | LunaticUpgrade | rite | Throw | Kits/Sirius | replay | 2 | 2 | 0 | 0 |
 | Sirius | MoonlightUpgrade | rite | Throw | Kits/Sirius | drill-only | 2 | 2 | 0 | 0 |
 | Sirius | MoonStoneUpgrade | rite | Throw | Kits/Sirius | drill-only | 2 | 2 | 0 | 0 |
-| Sirius | OrbitNewUpgrade | rite | Buff | Kits/Sirius | drill-only | 1 | 1 | 0 | 0 |
+| Sirius | OrbitNewUpgrade | rite | Travel | Kits/Sirius | drill-only | 1 | 1 | 0 | 0 |
 | Sirius | RadianceUpgrade | rite | Throw | Kits/Sirius | drill-only | 1 | 1 | 0 | 0 |
 | Sirius | SarosCycleUpgrade | rite | Melee | Kits/Sirius | drill-only | 1 | 1 | 0 | 0 |
 | Sirius | SarosSlashUpgrade | rite | Melee | Kits/Sirius | drill-only | 1 | 1 | 0 | 0 |
 | Sirius | SunBathUpgrade | rite | Throw | Kits/Sirius | drill-only | 1 | 1 | 0 | 0 |
 | Sirius | SunScreenUpgrade | rite | Channel | Kits/Sirius | drill-only | 1 | 1 | 0 | 0 |
-| Sirius | SunwellUpgrade | rite | Buff | Kits/Sirius | replay | 1 | 1 | 0 | 0 |
+| Sirius | SunwellUpgrade | rite | Travel | Kits/Sirius | replay | 1 | 1 | 0 | 0 |
 | Taya | CompanionCallAbility | ability | Throw | - | replay | 4 | 4 | 0 | 0 |
 | Taya | HasteAbility | ability | Buff | Kits/Taya | replay | 2 | 2 | 0 | 0 |
 | Taya | RazorBoomerangAbility | ability | Projectile:Curve | Kits/Taya | replay | 3 | 3 | 0 | 0 |

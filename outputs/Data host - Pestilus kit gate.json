@@ -2,11 +2,11 @@
   "scope": "Pestilus kit scripts (dataserver/Kits/Pestilus; retail folder Characters\\BloodPriest) replay-seeded against the 8 installed v409 recordings with a BloodPriest (decoded with dataserver/data/v409; no v410 recording has Pestilus). Effects predicted by the scripts are compared with the recorded server on the same tick. Flights use the Projectile component on the recorded spawn seed; projectile hits use the recorded removal Target.",
   "summary": {
     "kitTableChecks": 12033,
-    "kitTablePass": 11634,
-    "kitTableRate": 96.68,
+    "kitTablePass": 11639,
+    "kitTableRate": 96.73,
     "allAttributedChecks": 12132,
-    "allAttributedPass": 11732,
-    "allAttributedRate": 96.7
+    "allAttributedPass": 11737,
+    "allAttributedRate": 96.74
   },
   "replays": [
     {
@@ -304,14 +304,14 @@
       "mechanism": "flight = Projectile; enemy: Damage 10 + EnergyGain 5 + MothDebuff (replaces the live one); ally (own Queen included): Healing 7 + MothBuff + EnergyGain scaled by the healing done (room = min(MaxHealth, MaxRecoveryHealth) - Health); owner SelfHealing 3; rite objects take damage but no debuff; ArenaDummy: energy yes, Damage stat no",
       "status": "scripted, gated",
       "checks": 5157,
-      "pass": 4986,
-      "rate": 96.68,
+      "pass": 4989,
+      "rate": 96.74,
       "byCheck": {
         "MothProjectile|buff:MothBuff": "816/817",
         "MothProjectile|buff:MothDebuff": "298/311",
         "MothProjectile|damage": "327/328",
         "MothProjectile|energy": "689/700",
-        "MothProjectile|flight:hit": "1126/1220",
+        "MothProjectile|flight:hit": "1129/1220",
         "MothProjectile|flight:other(consistent)": "110/113",
         "MothProjectile|flight:rangeEnd": "649/690",
         "MothProjectile|heal": "883/890",
@@ -325,13 +325,13 @@
       "mechanism": "HeartOfTheSwarm scatter moth (spawned when a Swarm shield breaks): same script, Damage 5 / Healing 3 / SelfHealing 1, EnergyGain 0",
       "status": "scripted, partial",
       "checks": 342,
-      "pass": 297,
-      "rate": 86.84,
+      "pass": 299,
+      "rate": 87.43,
       "byCheck": {
         "LesserMothProjectile|buff:MothBuff": "16/19",
         "LesserMothProjectile|buff:MothDebuff": "39/46",
         "LesserMothProjectile|damage": "40/40",
-        "LesserMothProjectile|flight:hit": "56/71",
+        "LesserMothProjectile|flight:hit": "58/71",
         "LesserMothProjectile|flight:other(consistent)": "6/9",
         "LesserMothProjectile|flight:rangeEnd": "7/14",
         "LesserMothProjectile|heal": "25/29",
@@ -1229,8 +1229,8 @@
     },
     "LesserMothProjectile|flight:hit": {
       "n": 71,
-      "pass": 56,
-      "rate": 78.87
+      "pass": 58,
+      "rate": 81.69
     },
     "LesserMothProjectile|flight:other(consistent)": {
       "n": 9,
@@ -1299,8 +1299,8 @@
     },
     "MothProjectile|flight:hit": {
       "n": 1220,
-      "pass": 1126,
-      "rate": 92.3
+      "pass": 1129,
+      "rate": 92.54
     },
     "MothProjectile|flight:other(consistent)": {
       "n": 113,
@@ -1828,16 +1828,16 @@
     "LesserMothProjectile|flight:hit": [
       "240725-044814 t3657 recorded hit 32:1 predicted Hit@123967 26:1",
       "240725-044814 t3658 recorded hit 20:1 predicted Hit@123967 26:1",
-      "240725-044814 t4122 recorded hit 20:1 predicted Hit@139799 26:1",
       "240725-044814 t4127 recorded hit 32:1 predicted Hit@139799 26:1",
       "240725-044814 t10802 recorded hit 710:2 predicted Hit@364583 728:2",
       "240725-044814 t10804 recorded hit 609:2 predicted Hit@364583 728:2",
       "240725-044814 t14199 recorded hit 427:4 predicted Hit@478096 427:4",
-      "240725-044814 t15942 recorded hit 491:5 predicted Hit@537225 465:4",
-      "240725-044814 t15942 recorded hit 491:5 predicted Hit@537225 465:4",
       "240725-044814 t16350 recorded hit 427:4 predicted Hit@550849 465:4",
       "250728-065223 t15651 recorded hit 167:7 predicted Hit@521795 471:7",
-      "251029-045443 t5521 recorded hit 314:2 predicted Hit@184946 314:2"
+      "251029-045443 t5521 recorded hit 314:2 predicted Hit@184946 314:2",
+      "251029-045443 t7002 recorded hit 320:2 predicted Hit@235269 314:2",
+      "251029-045443 t11712 recorded hit 598:4 predicted Hit@392387 584:4",
+      "251029-045443 t12264 recorded hit 844:5 predicted Hit@411327 527:4"
     ],
     "LesserMothProjectile|heal": [
       "240725-044814 t4122 health rise 5 predicted +2 on 38:1",

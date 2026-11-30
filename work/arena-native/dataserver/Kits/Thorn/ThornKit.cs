@@ -353,9 +353,14 @@ namespace DataHost.Kits.Thorn
         {
             if (reason != "ShieldBroken" || o.Type.Bool("LesserVersion") || !ctx.HasRite(o.Owner, d.CreepingRootsRite)) return;
             Vector2 at; if (!ctx.TryPosition(o.Target, out at)) return;
+            var cproj = d.Cat.Get(d.CreepingProjectile); var cdef = cproj != null ? ProjectileDef.For(cproj) : null;
             foreach (var c in ctx.Characters)
                 if (c.Id != o.Target && ThornData.Enemy(c, o.Team) && V2.Dist(c.Position, at) <= d.CreepingRadius)
-                    ctx.Emit(new KitEffect { Kind = KitEffectKind.Spawn, Source = o.Owner, TypeId = d.CreepingProjectile, Position = at, Direction = V2.Norm(c.Position - at), Cause = o.Id, Note = "Creeping Roots (unverified)" });
+                {
+                    var cdir = V2.Norm(c.Position - at);
+                    var cstart = cdef != null ? at + cdir * cdef.SpawnOffset.Y + V2.Right(cdir) * cdef.SpawnOffset.X : at;
+                    ctx.Emit(new KitEffect { Kind = KitEffectKind.Spawn, Source = o.Owner, TypeId = d.CreepingProjectile, Position = cstart, Direction = cdir, Cause = o.Id, Note = "Creeping Roots (unverified)" });
+                }
         }
     }
 

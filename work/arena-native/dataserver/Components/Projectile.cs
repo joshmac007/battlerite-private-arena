@@ -40,10 +40,11 @@ namespace DataHost.Components
         public readonly Vector2 SpawnOffset;
         public readonly CurveSampler PositionCurve, SidePositionCurve;
         public readonly bool Piercing, DestroyAtEnd, DestroyOnMapCollision, IsReflectable, CanBeDestroyedBySpells, IsConsumable;
-        /// <summary>Type carries the PriorityCollision component: allies are candidates at PriorityCollisionRadius.</summary>
+        /// <summary>Type carries the PriorityCollision component: allies are candidates at PriorityCollisionRadius (sorted after enemies).</summary>
         public readonly bool PriorityCollision;
-        public readonly float PriorityCollisionRadius, BounceDelay, MaxLifeTime;
-        public readonly int ProjectileCollisionFilter, DefaultCategoryFilter, SpellCollisionCategory, PriorityCollisionFilter;
+        public readonly float PriorityCollisionRadius, OwnerCollisionRadius, BounceDelay, MaxLifeTime;
+        public readonly bool IsDuplicate;
+        public readonly int ProjectileCollisionFilter, DefaultCategoryFilter, SpellCollisionCategory, PriorityCollisionFilter, OwnerCollisionFilter;
         public readonly ProjectileRule Rule;
 
         /// <summary>Range the wire carries: constant Range minus the forward spawn offset.</summary>
@@ -69,12 +70,15 @@ namespace DataHost.Components
             PriorityCollision = t.Is("PriorityCollision");
             RetailState s;
             PriorityCollisionRadius = t.TryState("PriorityCollisionRadius", out s) ? (float)s.DefaultFloat : 0;
+            OwnerCollisionRadius = t.TryState("OwnerCollisionRadius", out s) ? (float)s.DefaultFloat : 0;
+            IsDuplicate = t.Bool("IsDuplicate");
             BounceDelay = t.Single("BounceDelay");
             MaxLifeTime = t.Single("MaxLifeTime");
             ProjectileCollisionFilter = t.Enum(Template == ProjectileTemplate.Curve || Template == ProjectileTemplate.Curve2 ? "CurveProjectileCollisionFilter" : "ProjectileCollisionFilter").Value;
             DefaultCategoryFilter = t.Enum("DefaultCategoryFilter").Value;
             SpellCollisionCategory = t.Enum("SpellCollisionCategory").Value;
             PriorityCollisionFilter = t.Enum("PriorityCollisionFilter").Value;
+            OwnerCollisionFilter = t.Enum("OwnerCollisionFilter").Value;
         }
 
         static readonly Dictionary<int, ProjectileDef> cache = new Dictionary<int, ProjectileDef>();
@@ -123,7 +127,7 @@ namespace DataHost.Components
             foreach (var n in new[] { "GrandConjuration", "GrandConjurationDuplicate" })
                 reg(n, new ProjectileRule { Piercing = true, Note = "Bespoke pierce payload; synced Range 11.5 (battlerite?) only from replay seed; wall reflection is generic (DestroyOnMapCollision=False)." });
             foreach (var n in new[] { "TrickShotLeft", "TrickShotRight", "DuplicateTrickShotLeft", "DuplicateTrickShotRight", "TrickShotSingleProjectile", "StackedDeckLeft", "StackedDeckRight", "StackedDeckProjectile" })
-                reg(n, new ProjectileRule { Modeled = false, Note = "SidePositionCurve is generic (retail UpdatePosition); OwnerCollisionFilter/OwnerCollisionRadius (returning to owner) not modeled; duplicates spawn from a non-owner origin." });
+                reg(n, new ProjectileRule { Modeled = false, Note = "SidePositionCurve, PriorityCollision (enemy over ally) and OwnerCollisionFilter+IsDuplicate (clone cards hitting owner at OwnerCollisionRadius) are generic; duplicates still spawn from a clone origin." });
             foreach (var n in new[] { "EntanglingRootsProjectile", "SpiritGuide", "AegisOfValor" })
                 reg(n, new ProjectileRule { Modeled = false, Note = "guideContact removal against a guide target (not a character) not modeled." });
             reg("PolarBarrierProjectileAlt", new ProjectileRule { Modeled = false, Note = "Living projectile (Health, StopAge, CanHitDuration); bespoke end." });
@@ -303,19 +307,33 @@ namespace DataHost.Components
             if (w.SweepMap(a, b, mapR, State.Int("CollisionFlags", 71), out wall))
                 tWall = SegParam(a, b, wall.Point + wall.Normal * mapR);
 
-            // Characters: swept segment vs pre-move poses, contact = Radius + SpellCollisionRadius, nearest first.
+            // Characters: swept segment vs pre-move poses, contact = Radius + SpellCollisionRadius.
+            // PriorityCollision types (TrickShot*, SoulBolt*, MothProjectile*, Bloodsucker) declare two filters:
+            // ProjectileCollisionFilter (enemies, Radius) and PriorityCollisionFilter (allies, PriorityCollisionRadius).
+            // Retail resolves enemies before allies on the same tick even when an ally lies earlier along the segment
+            // (v410+v409 scan across all 117+ replays: 30 same-tick enemy-vs-ally overlaps where nearest and enemy-first
+            // disagree -> enemy wins 25/30; 50/55 overall vs 30/55 for distance-only).
+            // OwnerCollisionFilter + IsDuplicate (clone-fired TrickShot copies: DuplicateTrickShot*, TrickShotSingleProjectile,
+            // StackedDeckLeft/Right, ThreeOfAKindProjectile): Owner on the wire is the champion, FiredFrom is the clone;
+            // the card skips FiredFrom and can hit Owner at OwnerCollisionRadius (0.35 m; v410+v409: 104/106 owner hits vs 0/106).
             List<KeyValuePair<float, CharacterView>> contacts = null;
             float baseR = State.Float("Radius");
             var owner = Owner; int team = Team;
-            var firedFrom = Def.Template == ProjectileTemplate.Bouncing ? State.Id("FiredFrom") : default(EntityId);
+            var firedFrom = State.Id("FiredFrom");
+            bool allowOwnerHit = Def.OwnerCollisionFilter != 0 && Def.IsDuplicate && !State.Bool("IsReflected");
             var chars = w.Characters;
             for (int i = 0; i < chars.Count; i++)
             {
                 var c = chars[i];
-                if (c.Id == owner || c.IsDead || c.IsUnHitable) continue;
-                if (!firedFrom.IsNone && c.Id == firedFrom) continue; // a bounce never re-hits the object it bounced from
+                if (c.IsDead || c.IsUnHitable) continue;
+                if (c.Id == owner && !allowOwnerHit) continue;
+                if (!firedFrom.IsNone && c.Id == firedFrom) continue; // never hit the bounce source or emitting clone
                 float r = baseR;
-                if (c.Team == team)
+                if (c.Id == owner)
+                {
+                    r = Def.OwnerCollisionRadius > 0 ? Def.OwnerCollisionRadius : (Def.PriorityCollisionRadius > 0 ? Def.PriorityCollisionRadius : baseR);
+                }
+                else if (c.Team == team)
                 {
                     if (!Def.PriorityCollision) continue;
                     if (Def.PriorityCollisionRadius > 0) r = Def.PriorityCollisionRadius;
@@ -330,7 +348,12 @@ namespace DataHost.Components
             }
             if (contacts != null)
             {
-                contacts.Sort((x, y) => x.Key.CompareTo(y.Key));
+                contacts.Sort((x, y) =>
+                {
+                    int px = x.Value.Team == team ? 1 : 0, py = y.Value.Team == team ? 1 : 0;
+                    int cmp = px.CompareTo(py);
+                    return cmp != 0 ? cmp : x.Key.CompareTo(y.Key);
+                });
                 if (!Def.Piercing)
                 {
                     State["CharacterTargetHit"] = contacts[0].Value.Id;

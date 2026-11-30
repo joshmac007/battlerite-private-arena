@@ -476,7 +476,10 @@ namespace DataHost.Kits.Jade
             for (int i = 0; i < fire; i++)
             {
                 Vector2 p; ctx.TryPosition(o.Owner, out p);
-                ctx.Emit(new KitEffect { Kind = KitEffectKind.Spawn, Source = o.Owner, Target = o.Owner, TypeId = o.Type.TypeId("ProjectileType"), Position = p, Direction = o.State.Vec("Direction"), Cause = o.Id, AbilityType = o.AbilityType, Note = "shell " + KitTicks.Done(o) });
+                var proj = o.Type.TypeRef("ProjectileType"); var dir = V2.Norm(o.State.Vec("Direction"));
+                var def = proj != null ? ProjectileDef.For(proj) : null;
+                var start = def != null ? p + dir * def.SpawnOffset.Y + V2.Right(dir) * def.SpawnOffset.X : p;   // retail n=70: p50 fwd=0.30 (SpawnOffset.Y=0.30)
+                ctx.Emit(new KitEffect { Kind = KitEffectKind.Spawn, Source = o.Owner, Target = o.Owner, TypeId = o.Type.TypeId("ProjectileType"), Position = start, Direction = dir, Cause = o.Id, AbilityType = o.AbilityType, Note = "shell " + KitTicks.Done(o) });
             }
         }
     }

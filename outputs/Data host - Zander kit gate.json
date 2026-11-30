@@ -2,11 +2,11 @@
   "scope": "Zander kit scripts (dataserver/Kits/Zander; retail folder Characters\\MirrorMage, champion type MirrorMage 1496688063) replay-seeded against every v410 recording with a MirrorMage. Effects predicted by the scripts are compared with the recorded server on the same tick. Flights use the Projectile component on the recorded spawn seed; projectile hits use the recorded removal Target, Grand Conjuration pierce hits the synced Targets list.",
   "summary": {
     "kitTableChecks": 5905,
-    "kitTablePass": 5720,
-    "kitTableRate": 96.87,
+    "kitTablePass": 5721,
+    "kitTableRate": 96.88,
     "allAttributedChecks": 5928,
-    "allAttributedPass": 5741,
-    "allAttributedRate": 96.85
+    "allAttributedPass": 5742,
+    "allAttributedRate": 96.86
   },
   "replays": [
     {
@@ -186,13 +186,13 @@
       "mechanism": "same script (mirrored SidePositionCurve)",
       "status": "scripted, gated",
       "checks": 502,
-      "pass": 480,
-      "rate": 95.62,
+      "pass": 481,
+      "rate": 95.82,
       "byCheck": {
         "TrickShotRight|buff:HeartsBuff": "33/33",
         "TrickShotRight|damage": "31/31",
         "TrickShotRight|energy": "36/39",
-        "TrickShotRight|flight:hit": "167/175",
+        "TrickShotRight|flight:hit": "168/175",
         "TrickShotRight|flight:other(consistent)": "7/7",
         "TrickShotRight|flight:rangeEnd": "146/156",
         "TrickShotRight|heal(support)": "57/58",
@@ -1474,8 +1474,8 @@
     },
     "TrickShotRight|flight:hit": {
       "n": 175,
-      "pass": 167,
-      "rate": 95.43
+      "pass": 168,
+      "rate": 96
     },
     "TrickShotRight|flight:other(consistent)": {
       "n": 7,
@@ -2652,7 +2652,6 @@
       "261124-053721 t8566 recorded hit 263:3 predicted Hit@288901 263:3",
       "261124-053721 t9509 recorded hit 380:2 predicted none",
       "261124-053721 t16992 recorded hit 718:5 predicted Hit@570588 718:5",
-      "261124-053721 t18970 recorded hit 571:6 predicted Hit@637745 432:5",
       "261124-053721 t19023 recorded hit 432:5 predicted Hit@639475 571:6"
     ],
     "recall:HeartsBuff|explained": [

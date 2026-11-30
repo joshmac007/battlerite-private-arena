@@ -43,8 +43,8 @@
     },
     "hit": {
      "n": 977,
-     "pass": 938,
-     "rate": 96.01
+     "pass": 939,
+     "rate": 96.11
     },
     "pierce": {
      "n": 34,
@@ -78,8 +78,8 @@
     },
     "ALL": {
      "n": 2750,
-     "pass": 2664,
-     "rate": 96.87
+     "pass": 2665,
+     "rate": 96.91
     }
    },
    "genericStraightNonRedirected": {
@@ -132,8 +132,8 @@
     },
     "hit": {
      "n": 977,
-     "pass": 938,
-     "rate": 96.01
+     "pass": 939,
+     "rate": 96.11
     },
     "pierce": {
      "n": 40,
@@ -152,8 +152,8 @@
     },
     "ALL": {
      "n": 2296,
-     "pass": 2181,
-     "rate": 94.99
+     "pass": 2182,
+     "rate": 95.03
     }
    },
    "byTemplate": {
@@ -241,8 +241,8 @@
      },
      "hit": {
       "n": 949,
-      "pass": 911,
-      "rate": 96
+      "pass": 912,
+      "rate": 96.1
      },
      "pierce": {
       "n": 34,
@@ -276,8 +276,8 @@
      },
      "ALL": {
       "n": 2623,
-      "pass": 2540,
-      "rate": 96.84
+      "pass": 2541,
+      "rate": 96.87
      }
     }
    },
@@ -367,8 +367,8 @@
      },
      "hit": {
       "n": 520,
-      "pass": 503,
-      "rate": 96.73
+      "pass": 504,
+      "rate": 96.92
      },
      "pierce": {
       "n": 24,
@@ -392,8 +392,8 @@
      },
      "ALL": {
       "n": 1275,
-      "pass": 1225,
-      "rate": 96.08
+      "pass": 1226,
+      "rate": 96.16
      }
     }
    },
@@ -533,8 +533,8 @@
      },
      "hit": {
       "n": 17,
-      "pass": 15,
-      "rate": 88.24
+      "pass": 16,
+      "rate": 94.12
      },
      "rangeEnd": {
       "n": 20,
@@ -543,8 +543,8 @@
      },
      "ALL": {
       "n": 42,
-      "pass": 39,
-      "rate": 92.86
+      "pass": 40,
+      "rate": 95.24
      }
     },
     "DuplicateTrickShotRight": {
@@ -1394,12 +1394,12 @@
     "hit:-1": 10,
     "hit:-12": 1,
     "hit:-15": 1,
-    "hit:0": 941,
+    "hit:0": 942,
     "hit:1": 13,
     "hit:10": 2,
     "hit:11": 1,
     "hit:12": 1,
-    "hit:3": 2,
+    "hit:3": 1,
     "hit:6": 1,
     "hit:7": 2,
     "hit:8": 1,
@@ -1431,7 +1431,7 @@
    },
    "seedFallbacks": {},
    "sweepDiagnostics": {
-    "tests": 46671,
+    "tests": 48028,
     "retailVsAnalyticDisagreements": 0
    },
    "mismatchClasses": {
@@ -1439,7 +1439,7 @@
     "hit -> Hit late": 13,
     "rangeEnd -> Hit early": 13,
     "hit -> Hit early": 12,
-    "hit -> RangeEnd late": 10,
+    "hit -> RangeEnd late": 9,
     "rangeEnd -> Hit sameTick": 9,
     "consistency:other -> Hit early": 6,
     "rangeEnd -> Wall early": 6,
@@ -1643,32 +1643,6 @@
       "wallGeometry": "5/flags66"
      },
      "detail": "wallPoint err 1.138"
-    },
-    {
-     "summary": "DuplicateTrickShotLeft hit -> predicted RangeEnd dt=3",
-     "recording": "261124-053721.clientreplay",
-     "entity": "682:1",
-     "objectName": "DuplicateTrickShotLeft",
-     "seed": "replay",
-     "spawnTick": 3749,
-     "actual": {
-      "tick": 3757,
-      "class": "hit",
-      "target": "26:1",
-      "removal": {
-       "Target": [26, 1],
-       "elapsedSeconds": 0.270477294921875
-      }
-     },
-     "predicted": {
-      "tick": 3760,
-      "kind": "RangeEnd",
-      "target": null,
-      "elapsed": 0.372,
-      "wallPoint": null,
-      "wallGeometry": null
-     },
-     "detail": null
     },
     {
      "summary": "SoulBoltPixie rangeEnd -> predicted Wall dt=-2",
@@ -2502,6 +2476,32 @@
       "wallGeometry": null
      },
      "detail": null
+    },
+    {
+     "summary": "TrickShotRight rangeEnd -> predicted Hit dt=0",
+     "recording": "261124-053721.clientreplay",
+     "entity": "848:5",
+     "objectName": "TrickShotRight",
+     "seed": "replay",
+     "spawnTick": 17300,
+     "actual": {
+      "tick": 17311,
+      "class": "rangeEnd",
+      "target": null,
+      "removal": {
+       "elapsedSeconds": 0.37347412109375,
+       "missFlag": 1
+      }
+     },
+     "predicted": {
+      "tick": 17311,
+      "kind": "Hit",
+      "target": "430:5",
+      "elapsed": 0.373,
+      "wallPoint": null,
+      "wallGeometry": null
+     },
+     "detail": null
     }
    ]
   },
@@ -2539,8 +2539,8 @@
     },
     "hit": {
      "n": 977,
-     "pass": 937,
-     "rate": 95.91
+     "pass": 938,
+     "rate": 96.01
     },
     "pierce": {
      "n": 34,
@@ -2574,8 +2574,8 @@
     },
     "ALL": {
      "n": 2750,
-     "pass": 2639,
-     "rate": 95.96
+     "pass": 2640,
+     "rate": 96
     }
    },
    "genericStraightNonRedirected": {
@@ -2628,8 +2628,8 @@
     },
     "hit": {
      "n": 977,
-     "pass": 937,
-     "rate": 95.91
+     "pass": 938,
+     "rate": 96.01
     },
     "pierce": {
      "n": 40,
@@ -2648,8 +2648,8 @@
     },
     "ALL": {
      "n": 2296,
-     "pass": 2156,
-     "rate": 93.9
+     "pass": 2157,
+     "rate": 93.95
     }
    },
    "byTemplate": {
@@ -2737,8 +2737,8 @@
      },
      "hit": {
       "n": 949,
-      "pass": 909,
-      "rate": 95.79
+      "pass": 910,
+      "rate": 95.89
      },
      "pierce": {
       "n": 34,
@@ -2772,8 +2772,8 @@
      },
      "ALL": {
       "n": 2623,
-      "pass": 2513,
-      "rate": 95.81
+      "pass": 2514,
+      "rate": 95.84
      }
     }
    },
@@ -2863,8 +2863,8 @@
      },
      "hit": {
       "n": 520,
-      "pass": 498,
-      "rate": 95.77
+      "pass": 499,
+      "rate": 95.96
      },
      "pierce": {
       "n": 24,
@@ -2888,8 +2888,8 @@
      },
      "ALL": {
       "n": 1275,
-      "pass": 1220,
-      "rate": 95.69
+      "pass": 1221,
+      "rate": 95.76
      }
     }
    },
@@ -3029,8 +3029,8 @@
      },
      "hit": {
       "n": 17,
-      "pass": 15,
-      "rate": 88.24
+      "pass": 16,
+      "rate": 94.12
      },
      "rangeEnd": {
       "n": 20,
@@ -3039,8 +3039,8 @@
      },
      "ALL": {
       "n": 42,
-      "pass": 39,
-      "rate": 92.86
+      "pass": 40,
+      "rate": 95.24
      }
     },
     "DuplicateTrickShotRight": {
@@ -3891,12 +3891,12 @@
     "hit:-12": 1,
     "hit:-15": 1,
     "hit:-3": 2,
-    "hit:0": 941,
+    "hit:0": 942,
     "hit:1": 13,
     "hit:10": 2,
     "hit:11": 1,
     "hit:12": 1,
-    "hit:3": 2,
+    "hit:3": 1,
     "hit:6": 1,
     "hit:7": 2,
     "hit:8": 1,
@@ -3940,7 +3940,7 @@
     "nonOwnerOrigin:TrickShotSingleProjectile": 38
    },
    "sweepDiagnostics": {
-    "tests": 46619,
+    "tests": 47976,
     "retailVsAnalyticDisagreements": 0
    },
    "mismatchClasses": {
@@ -3948,8 +3948,8 @@
     "hit -> Hit late": 13,
     "hit -> Hit early": 12,
     "rangeEnd -> Hit early": 11,
-    "hit -> RangeEnd late": 10,
     "pierce -> Pierce early": 10,
+    "hit -> RangeEnd late": 9,
     "rangeEnd -> Hit sameTick": 9,
     "rangeEnd -> RangeEnd early": 9,
     "consistency:other -> Hit early": 6,
@@ -4182,32 +4182,6 @@
       "wallGeometry": "5/flags66"
      },
      "detail": "wallPoint err 1.138"
-    },
-    {
-     "summary": "DuplicateTrickShotLeft hit -> predicted RangeEnd dt=3",
-     "recording": "261124-053721.clientreplay",
-     "entity": "682:1",
-     "objectName": "DuplicateTrickShotLeft",
-     "seed": "replay",
-     "spawnTick": 3749,
-     "actual": {
-      "tick": 3757,
-      "class": "hit",
-      "target": "26:1",
-      "removal": {
-       "Target": [26, 1],
-       "elapsedSeconds": 0.270477294921875
-      }
-     },
-     "predicted": {
-      "tick": 3760,
-      "kind": "RangeEnd",
-      "target": null,
-      "elapsed": 0.372,
-      "wallPoint": null,
-      "wallGeometry": null
-     },
-     "detail": null
     },
     {
      "summary": "SoulBoltPixie rangeEnd -> predicted Wall dt=-2",
@@ -5020,6 +4994,32 @@
       "wallGeometry": null
      },
      "detail": null
+    },
+    {
+     "summary": "TrickShotRight hit -> predicted Hit dt=1",
+     "recording": "261124-053721.clientreplay",
+     "entity": "642:3",
+     "objectName": "TrickShotRight",
+     "seed": "data",
+     "spawnTick": 9503,
+     "actual": {
+      "tick": 9509,
+      "class": "hit",
+      "target": "380:2",
+      "removal": {
+       "Target": [380, 2],
+       "elapsedSeconds": 0.203948974609375
+      }
+     },
+     "predicted": {
+      "tick": 9510,
+      "kind": "Hit",
+      "target": "380:2",
+      "elapsed": 0.238,
+      "wallPoint": null,
+      "wallGeometry": null
+     },
+     "detail": null
     }
    ]
   },
@@ -5057,8 +5057,8 @@
     },
     "hit": {
      "n": 977,
-     "pass": 773,
-     "rate": 79.12
+     "pass": 774,
+     "rate": 79.22
     },
     "pierce": {
      "n": 34,
@@ -5092,8 +5092,8 @@
     },
     "ALL": {
      "n": 2750,
-     "pass": 2339,
-     "rate": 85.05
+     "pass": 2340,
+     "rate": 85.09
     }
    },
    "genericStraightNonRedirected": {
@@ -5146,8 +5146,8 @@
     },
     "hit": {
      "n": 977,
-     "pass": 773,
-     "rate": 79.12
+     "pass": 774,
+     "rate": 79.22
     },
     "pierce": {
      "n": 40,
@@ -5166,8 +5166,8 @@
     },
     "ALL": {
      "n": 2296,
-     "pass": 1858,
-     "rate": 80.92
+     "pass": 1859,
+     "rate": 80.97
     }
    },
    "byTemplate": {
@@ -5255,8 +5255,8 @@
      },
      "hit": {
       "n": 949,
-      "pass": 750,
-      "rate": 79.03
+      "pass": 751,
+      "rate": 79.14
      },
      "pierce": {
       "n": 34,
@@ -5290,8 +5290,8 @@
      },
      "ALL": {
       "n": 2623,
-      "pass": 2220,
-      "rate": 84.64
+      "pass": 2221,
+      "rate": 84.67
      }
     }
    },
@@ -5381,8 +5381,8 @@
      },
      "hit": {
       "n": 520,
-      "pass": 425,
-      "rate": 81.73
+      "pass": 426,
+      "rate": 81.92
      },
      "pierce": {
       "n": 24,
@@ -5406,8 +5406,8 @@
      },
      "ALL": {
       "n": 1275,
-      "pass": 1077,
-      "rate": 84.47
+      "pass": 1078,
+      "rate": 84.55
      }
     }
    },
@@ -5547,8 +5547,8 @@
      },
      "hit": {
       "n": 17,
-      "pass": 15,
-      "rate": 88.24
+      "pass": 16,
+      "rate": 94.12
      },
      "rangeEnd": {
       "n": 20,
@@ -5557,8 +5557,8 @@
      },
      "ALL": {
       "n": 42,
-      "pass": 39,
-      "rate": 92.86
+      "pass": 40,
+      "rate": 95.24
      }
     },
     "DuplicateTrickShotRight": {
@@ -6411,7 +6411,7 @@
     "hit:-2": 4,
     "hit:-3": 2,
     "hit:-4": 1,
-    "hit:0": 784,
+    "hit:0": 785,
     "hit:1": 64,
     "hit:10": 6,
     "hit:11": 2,
@@ -6421,7 +6421,7 @@
     "hit:2": 13,
     "hit:28": 1,
     "hit:29": 1,
-    "hit:3": 10,
+    "hit:3": 9,
     "hit:4": 9,
     "hit:5": 4,
     "hit:6": 5,
@@ -6478,11 +6478,11 @@
     "nonOwnerOrigin:TrickShotSingleProjectile": 38
    },
    "sweepDiagnostics": {
-    "tests": 46350,
+    "tests": 47707,
     "retailVsAnalyticDisagreements": 0
    },
    "mismatchClasses": {
-    "hit -> RangeEnd late": 64,
+    "hit -> RangeEnd late": 63,
     "hit -> Hit early": 60,
     "hit -> Hit late": 56,
     "rangeEnd -> Hit early": 48,
@@ -7357,32 +7357,6 @@
      "detail": "wallPoint err 1.146"
     },
     {
-     "summary": "DuplicateTrickShotLeft hit -> predicted RangeEnd dt=3",
-     "recording": "261124-053721.clientreplay",
-     "entity": "682:1",
-     "objectName": "DuplicateTrickShotLeft",
-     "seed": "replay",
-     "spawnTick": 3749,
-     "actual": {
-      "tick": 3757,
-      "class": "hit",
-      "target": "26:1",
-      "removal": {
-       "Target": [26, 1],
-       "elapsedSeconds": 0.270477294921875
-      }
-     },
-     "predicted": {
-      "tick": 3760,
-      "kind": "RangeEnd",
-      "target": null,
-      "elapsed": 0.372,
-      "wallPoint": null,
-      "wallGeometry": null
-     },
-     "detail": null
-    },
-    {
      "summary": "SoulBoltPixie rangeEnd -> predicted Wall dt=-2",
      "recording": "261124-053721.clientreplay",
      "entity": "692:1",
@@ -7565,6 +7539,32 @@
       "wallGeometry": null
      },
      "detail": null
+    },
+    {
+     "summary": "TrickShotLeft hit -> predicted Hit dt=-1",
+     "recording": "261124-053721.clientreplay",
+     "entity": "799:1",
+     "objectName": "TrickShotLeft",
+     "seed": "data",
+     "spawnTick": 4065,
+     "actual": {
+      "tick": 4076,
+      "class": "hit",
+      "target": "20:1",
+      "removal": {
+       "Target": [20, 1],
+       "elapsedSeconds": 0.373382568359375
+      }
+     },
+     "predicted": {
+      "tick": 4075,
+      "kind": "Hit",
+      "target": "20:1",
+      "elapsed": 0.339,
+      "wallPoint": null,
+      "wallGeometry": null
+     },
+     "detail": null
     }
    ]
   }
@@ -7621,56 +7621,56 @@
    "name": "TrickShotLeft",
    "modeled": false,
    "piercingOverride": null,
-   "note": "SidePositionCurve is generic (retail UpdatePosition); OwnerCollisionFilter/OwnerCollisionRadius (returning to owner) not modeled; duplicates spawn from a non-owner origin."
+   "note": "SidePositionCurve, PriorityCollision (enemy over ally) and OwnerCollisionFilter+IsDuplicate (clone cards hitting owner at OwnerCollisionRadius) are generic; duplicates still spawn from a clone origin."
   },
   {
    "typeId": 524050210,
    "name": "TrickShotRight",
    "modeled": false,
    "piercingOverride": null,
-   "note": "SidePositionCurve is generic (retail UpdatePosition); OwnerCollisionFilter/OwnerCollisionRadius (returning to owner) not modeled; duplicates spawn from a non-owner origin."
+   "note": "SidePositionCurve, PriorityCollision (enemy over ally) and OwnerCollisionFilter+IsDuplicate (clone cards hitting owner at OwnerCollisionRadius) are generic; duplicates still spawn from a clone origin."
   },
   {
    "typeId": 840760244,
    "name": "DuplicateTrickShotLeft",
    "modeled": false,
    "piercingOverride": null,
-   "note": "SidePositionCurve is generic (retail UpdatePosition); OwnerCollisionFilter/OwnerCollisionRadius (returning to owner) not modeled; duplicates spawn from a non-owner origin."
+   "note": "SidePositionCurve, PriorityCollision (enemy over ally) and OwnerCollisionFilter+IsDuplicate (clone cards hitting owner at OwnerCollisionRadius) are generic; duplicates still spawn from a clone origin."
   },
   {
    "typeId": 624923570,
    "name": "DuplicateTrickShotRight",
    "modeled": false,
    "piercingOverride": null,
-   "note": "SidePositionCurve is generic (retail UpdatePosition); OwnerCollisionFilter/OwnerCollisionRadius (returning to owner) not modeled; duplicates spawn from a non-owner origin."
+   "note": "SidePositionCurve, PriorityCollision (enemy over ally) and OwnerCollisionFilter+IsDuplicate (clone cards hitting owner at OwnerCollisionRadius) are generic; duplicates still spawn from a clone origin."
   },
   {
    "typeId": 1610903509,
    "name": "TrickShotSingleProjectile",
    "modeled": false,
    "piercingOverride": null,
-   "note": "SidePositionCurve is generic (retail UpdatePosition); OwnerCollisionFilter/OwnerCollisionRadius (returning to owner) not modeled; duplicates spawn from a non-owner origin."
+   "note": "SidePositionCurve, PriorityCollision (enemy over ally) and OwnerCollisionFilter+IsDuplicate (clone cards hitting owner at OwnerCollisionRadius) are generic; duplicates still spawn from a clone origin."
   },
   {
    "typeId": 1344667619,
    "name": "StackedDeckLeft",
    "modeled": false,
    "piercingOverride": null,
-   "note": "SidePositionCurve is generic (retail UpdatePosition); OwnerCollisionFilter/OwnerCollisionRadius (returning to owner) not modeled; duplicates spawn from a non-owner origin."
+   "note": "SidePositionCurve, PriorityCollision (enemy over ally) and OwnerCollisionFilter+IsDuplicate (clone cards hitting owner at OwnerCollisionRadius) are generic; duplicates still spawn from a clone origin."
   },
   {
    "typeId": 342726782,
    "name": "StackedDeckRight",
    "modeled": false,
    "piercingOverride": null,
-   "note": "SidePositionCurve is generic (retail UpdatePosition); OwnerCollisionFilter/OwnerCollisionRadius (returning to owner) not modeled; duplicates spawn from a non-owner origin."
+   "note": "SidePositionCurve, PriorityCollision (enemy over ally) and OwnerCollisionFilter+IsDuplicate (clone cards hitting owner at OwnerCollisionRadius) are generic; duplicates still spawn from a clone origin."
   },
   {
    "typeId": 1736058159,
    "name": "StackedDeckProjectile",
    "modeled": false,
    "piercingOverride": null,
-   "note": "SidePositionCurve is generic (retail UpdatePosition); OwnerCollisionFilter/OwnerCollisionRadius (returning to owner) not modeled; duplicates spawn from a non-owner origin."
+   "note": "SidePositionCurve, PriorityCollision (enemy over ally) and OwnerCollisionFilter+IsDuplicate (clone cards hitting owner at OwnerCollisionRadius) are generic; duplicates still spawn from a clone origin."
   },
   {
    "typeId": 78542358,

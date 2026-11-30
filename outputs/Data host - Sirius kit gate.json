@@ -122,8 +122,8 @@
     "SunriseRageOnSpawn": true
   },
   "totals": {
-    "checks": 4163,
-    "pass": 4030,
+    "checks": 4165,
+    "pass": 4032,
     "rate": 96.81
   },
   "kitTable": [
@@ -272,12 +272,13 @@
       "decision": "script",
       "mechanism": "CosmicReach variant: travel buff (Movement curve); arrival: enemies Radius 2.2 Damage 10+6 + Knockback 0.7/0.2, allies HealAmount 10 (+Sunwell 8), EnergyGain 5; Sunwell CD -4",
       "status": "scripted, gated",
-      "checks": 97,
-      "pass": 93,
-      "rate": 95.88,
+      "checks": 99,
+      "pass": 95,
+      "rate": 95.96,
       "byCheck": {
-        "damage": "49/51",
-        "energy": "44/46"
+        "damage": "50/52",
+        "energy": "44/46",
+        "heal(support)": "1/1"
       }
     },
     {
@@ -699,7 +700,7 @@
       "rate": 100
     },
     "(none predicted)|damage": {
-      "n": 14,
+      "n": 13,
       "pass": 0,
       "rate": 0
     },
@@ -859,14 +860,19 @@
       "rate": 100
     },
     "ExtendedCelestialSplit|damage": {
-      "n": 51,
-      "pass": 49,
-      "rate": 96.08
+      "n": 52,
+      "pass": 50,
+      "rate": 96.15
     },
     "ExtendedCelestialSplit|energy": {
       "n": 46,
       "pass": 44,
       "rate": 95.65
+    },
+    "ExtendedCelestialSplit|heal(support)": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
     },
     "LesserLunarStrike|buff:LunarStrikePetrify": {
       "n": 9,
@@ -1171,7 +1177,7 @@
       "261124-053721 t18750 dDamage 12.5 predicted 0 []",
       "261124-060238 t5285 dDamage 3.5 predicted 0 []",
       "261124-060238 t7933 dDamage 6 predicted 0 []",
-      "261124-060238 t8327 dDamage 16 predicted 0 []"
+      "261124-060238 t12908 dDamage 8 predicted 0 []"
     ],
     "AstralBuff|damage": [
       "261124-053721 t4361 dDamage 19 predicted 9.48 [AstralBuff:9.48(astral)]",

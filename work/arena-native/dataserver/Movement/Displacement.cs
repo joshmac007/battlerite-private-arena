@@ -111,7 +111,7 @@ namespace DataHost.Movement
         public RetailType Type; public string Name; public DisplacementKind Kind;
         public float Duration, Range, DashMinRange, PreWaitTime, PostWaitTime, MinRange, MaxRange, MinDuration;
         public bool UseMinRange, UseDistanceFraction, CalculateTargetOnSpawn, SetPositionOnTravelEnd, DestroyAfterDuration,
-                    UsePostCastOnWallHit, IsPiercing, LerpBetweenCurves;
+                    UsePostCastOnWallHit, IsPiercing, LerpBetweenCurves, IsCurveTravel;
         public TravelOptions PreOptions, Options, PostOptions;
         public MotionCurve Curve, Curve2;
         /// <summary>The object's own MapCollisionRadius state (Dash MapCollision component) and SpellCollision Radius.</summary>
@@ -121,23 +121,51 @@ namespace DataHost.Movement
 
         static readonly Dictionary<int, DisplacementDef> cache = new Dictionary<int, DisplacementDef>();
 
-        public static bool IsDisplacement(RetailType t) { return t.Is(DashId) || t.Is(TravelBuffId) || t.Is(KnockbackId) || t.Is("KnockbackWallEffect"); }
+        /// <summary>
+        /// Curve-driven travel buffs that inherit directly from Buff (40) instead of TravelBuff (282682464):
+        /// identified generically by constant PositionCurve + states TargetPosition and OneWayTrip
+        /// (Gameplay.go.bin: CelestialSplit, ExtendedCelestialSplit, CelestialRift — the only 3 across all 711 Buff types).
+        /// Evidence (550 v410+v409 replay instances across 133 recordings + retail client #f.#bt / #f.#lf / #f.#5o::#Oo IL):
+        ///   - Target: StartPosition = owner pos at spawn, distance clamped to [MinRange, MaxRange] along cursor/aim direction;
+        ///     Aim vs (TP-SP) p50 0.19 deg, p90 0.45 deg; if PointInsideMap(SP, TP) is true and circle collides, AimAssistance.MoveCircleFromCollision
+        ///     pushes TP out of the edge (explaining 10.36-10.55 m outliers); if PointInsideMap(SP, TP) is false, OneWayTrip = false (550/550 exact:
+        ///     525/525 OneWayTrip=true inside map, 25/25 OneWayTrip=false outside map / inside obstacle).
+        ///   - Duration: MinimumDuration + (MaxDuration - MinimumDuration) * clamp01(|TP-SP| / MaxRange) (550/550 match wire floor(pred*100)/100,
+        ///     signed wire-pred in [-0.0099, +0.0001]; server uses the unquantized value internally: removal tick exact 518/525 one-way, 25/25 return trip).
+        ///   - Path: linear PositionCurve (GUID 20d443cee5344a65a757e8259faabe71) SP->TP over [0, Duration]; when OneWayTrip=false, returns TP->SP
+        ///     over [Duration, 2*Duration]; moves on the removal tick to the final point; ignores input (Velocity 0, LastCommandTime keeps advancing).
+        ///     Per-tick residual across 9,383 ticks: p50 6.0 mm, p90 14.8 mm.
+        ///   - Flags: IsTravelling, IsMovementImpaired, IsInterrupted, IsUnHitable, IsImmaterial, IsHudInvisible, IsModelInvisible (never IsMovementControlled
+        ///     or IsRotationImpaired); CollisionFlags = 0 (None, 548/548: crosses low walls freely, 109/109).
+        /// </summary>
+        public static bool IsCurveTravelBuff(RetailType t)
+        {
+            RetailState tp, ow;
+            return t.Is(40) && t.HasConst("PositionCurve") && t.TryState("TargetPosition", out tp) && t.TryState("OneWayTrip", out ow);
+        }
+
+        public static bool IsDisplacement(RetailType t) { return t.Is(DashId) || t.Is(TravelBuffId) || t.Is(KnockbackId) || t.Is("KnockbackWallEffect") || IsCurveTravelBuff(t); }
 
         public static DisplacementDef For(RetailType t)
         {
             DisplacementDef d;
             if (cache.TryGetValue(t.Id, out d)) return d;
-            d = new DisplacementDef { Type = t, Name = t.Name };
-            d.Kind = t.Is(DashId) ? DisplacementKind.Dash : t.Is(TravelBuffId) ? DisplacementKind.Travel : DisplacementKind.Knockback;
-            d.Duration = t.Single("Duration", 0); d.Range = t.Single("Range", 0); d.DashMinRange = t.Single("DashMinRange", 0);
-            d.UseMinRange = t.Bool("UseMinRange"); d.PreWaitTime = d.Kind == DisplacementKind.Knockback ? 0 : t.Single("PreWaitTime", 0);
-            d.PostWaitTime = d.Kind == DisplacementKind.Knockback ? 0 : t.Single("PostWaitTime", 0);
-            d.MinRange = t.Single("MinRange", 0); d.MaxRange = t.Single("MaxRange", 0); d.MinDuration = t.Single("MinDuration", 0);
-            d.UseDistanceFraction = t.Bool("UseDistanceFraction"); d.CalculateTargetOnSpawn = t.Bool("CalculateTargetOnSpawn", true);
-            d.SetPositionOnTravelEnd = t.Bool("SetPositionOnTravelEnd", true); d.DestroyAfterDuration = t.Bool("DestroyAfterDuration");
+            bool curveTravel = IsCurveTravelBuff(t);
+            d = new DisplacementDef { Type = t, Name = t.Name, IsCurveTravel = curveTravel };
+            d.Kind = t.Is(DashId) ? DisplacementKind.Dash : (t.Is(TravelBuffId) || curveTravel) ? DisplacementKind.Travel : DisplacementKind.Knockback;
+            d.Duration = curveTravel ? t.Single("MaxDuration", t.Single("Duration", 0)) : t.Single("Duration", 0);
+            d.Range = t.Single("Range", 0); d.DashMinRange = t.Single("DashMinRange", 0);
+            d.UseMinRange = t.Bool("UseMinRange"); d.PreWaitTime = (d.Kind == DisplacementKind.Knockback || curveTravel) ? 0 : t.Single("PreWaitTime", 0);
+            d.PostWaitTime = (d.Kind == DisplacementKind.Knockback || curveTravel) ? 0 : t.Single("PostWaitTime", 0);
+            d.MinRange = t.Single("MinRange", 0); d.MaxRange = t.Single("MaxRange", 0);
+            d.MinDuration = curveTravel ? t.Single("MinimumDuration", t.Single("MinDuration", 0)) : t.Single("MinDuration", 0);
+            d.UseDistanceFraction = curveTravel || t.Bool("UseDistanceFraction"); d.CalculateTargetOnSpawn = curveTravel || t.Bool("CalculateTargetOnSpawn", true);
+            d.SetPositionOnTravelEnd = curveTravel || t.Bool("SetPositionOnTravelEnd", true); d.DestroyAfterDuration = t.Bool("DestroyAfterDuration");
             d.UsePostCastOnWallHit = t.Bool("UsePostCastOnWallHit"); d.IsPiercing = t.Bool("IsPiercing"); d.LerpBetweenCurves = t.Bool("LerpBetweenCurves");
             if (d.Kind == DisplacementKind.Dash)
             { d.PreOptions = Opt(t, "PreDashOptions"); d.Options = Opt(t, "DashOptions"); d.PostOptions = Opt(t, "PostDashOptions"); }
+            else if (curveTravel)
+            { d.Options = TravelOptions.Immaterial | TravelOptions.Interrupted | TravelOptions.InvisibleHud | TravelOptions.InvisibleModel | TravelOptions.Unhittable; }
             else if (d.Kind == DisplacementKind.Travel)
             { d.PreOptions = Opt(t, "PreTravelOptions"); d.Options = Opt(t, "TravelOptions"); d.PostOptions = Opt(t, "PostTravelOptions"); }
             d.Curve = MotionCurve.For(t, d.Kind == DisplacementKind.Knockback ? "ForceCurve" : "PositionCurve");
@@ -169,10 +197,17 @@ namespace DataHost.Movement
             return cursorDistance;
         }
 
-        /// <summary>Dash UseMinRange: Duration*D/Range. Travel UseDistanceFraction: lerp(MinDuration, Duration, clamp01((D-MinRange)/(MaxRange-MinRange))).</summary>
+        /// <summary>Dash UseMinRange: Duration*D/Range. Curve-travel buff (MinimumDuration/MaxDuration): lerp(MinDuration, Duration, clamp01(D/MaxRange))
+        /// (550/550 CelestialSplit/ExtendedCelestialSplit/CelestialRift match wire floor(pred*100)/100). TravelBuff UseDistanceFraction:
+        /// lerp(MinDuration, Duration, clamp01((D-MinRange)/(MaxRange-MinRange))).</summary>
         public float DurationFor(float distance)
         {
             if (Kind == DisplacementKind.Dash) return UseMinRange && Range > 0 ? Duration * distance / Range : Duration;
+            if (Kind == DisplacementKind.Travel && IsCurveTravel && MaxRange > 0)
+            {
+                float f = Math.Max(0, Math.Min(1, distance / MaxRange));
+                return MinDuration + (Duration - MinDuration) * f;
+            }
             if (Kind == DisplacementKind.Travel && UseDistanceFraction && MaxRange > MinRange)
             {
                 float f = Math.Max(0, Math.Min(1, (distance - MinRange) / (MaxRange - MinRange)));
@@ -218,6 +253,9 @@ namespace DataHost.Movement
         public float Duration, LerpFactor;
         public bool ForcedStop; public float StoppedAge;
         public bool Retargeted;
+        /// <summary>Curve-travel buffs (CelestialSplit/CelestialRift): true = one-way SP->TP over Duration; false = round-trip SP->TP->SP over 2*Duration
+        /// (set to false when TP is outside the playable map, 550/550 replay instances).</summary>
+        public bool OneWayTrip = true;
         /// <summary>CalculateTargetOnSpawn False: raw cursor at spawn; the target is recomputed from it at the end of PreWait.</summary>
         public Vector2 Cursor;
         /// <summary>Optional aim source for the PreWait-end retarget (current aim direction); null = keep the spawn direction.</summary>
@@ -261,15 +299,30 @@ namespace DataHost.Movement
         /// <summary>TravelBuff: CalculateTargetOnSpawn → clamp now; otherwise TargetPosition = raw cursor until the PreWait-end retarget.</summary>
         public static Displacement Travel(DisplacementDef def, int nowMillis, Vector2 pos, Vector2 cursor)
         {
-            var dir = V2.Norm(new Vector2(cursor.X - pos.X, cursor.Y - pos.Y));
+            return Travel(def, nowMillis, pos, cursor, null, CharacterRadius, null);
+        }
+
+        /// <summary>TravelBuff / curve-travel buff creation with optional map landing validation (used by curve-travel buffs for edge push-out and OneWayTrip).</summary>
+        public static Displacement Travel(DisplacementDef def, int nowMillis, Vector2 pos, Vector2 cursor, IMovementMap map, float moverRadius, Vector2? fallbackDir)
+        {
+            var delta = new Vector2(cursor.X - pos.X, cursor.Y - pos.Y);
+            var dir = V2.Len(delta) > 1e-4f ? V2.Norm(delta) : (fallbackDir.HasValue && V2.Len(fallbackDir.Value) > 1e-4f ? V2.Norm(fallbackDir.Value) : new Vector2(1, 0));
             Displacement d;
             if (def.CalculateTargetOnSpawn)
             {
                 float D = def.ClampDistance(V2.Dist(cursor, pos));
-                d = FromState(def, nowMillis, pos, new Vector2(pos.X + dir.X * D, pos.Y + dir.Y * D), def.DurationFor(D));
+                var tp = new Vector2(pos.X + dir.X * D, pos.Y + dir.Y * D);
+                bool oneWay = true;
+                if (def.IsCurveTravel && map != null)
+                {
+                    oneWay = map.AdjustLanding(pos, moverRadius, CollisionBits.CharacterDefault, ref tp);
+                    D = V2.Dist(pos, tp);
+                }
+                d = FromState(def, nowMillis, pos, tp, def.DurationFor(D));
+                d.OneWayTrip = oneWay;
             }
             else d = FromState(def, nowMillis, pos, cursor, def.Duration);
-            d.Direction = dir; d.Cursor = cursor;
+            d.Direction = dir; d.Cursor = cursor; d.MoverRadius = moverRadius;
             return d;
         }
 
@@ -336,18 +389,30 @@ namespace DataHost.Movement
                     r.TargetChanged = true;
                 }
             }
-            // PostWait starts on the tick after a stop tick, or after the arrival tick (age >= Duration)
-            bool wasPost = stopApplied || (ArrivalTickIsMoving ? lastAge >= Duration : age >= Duration);
+            // PostWait starts on the tick after a stop tick, or after the arrival tick (age >= totalDuration)
+            float totalDuration = (Def.IsCurveTravel && !OneWayTrip) ? Duration * 2f : Duration;
+            bool wasPost = stopApplied || (ArrivalTickIsMoving ? lastAge >= totalDuration : age >= totalDuration);
             if (holding && ForcedStop) stopApplied = true;
             bool keepToDuration = Def.DestroyAfterDuration || (Def.Rule != null && Def.Rule.HoldUntilDuration);
-            float end = ForcedStop && !keepToDuration ? StoppedAge : Duration;
+            float end = ForcedStop && !keepToDuration ? StoppedAge : totalDuration;
             bool removeNow = age >= end + (Def.Rule != null && Def.Rule.NoPostWait ? 0 : Def.PostWaitTime) - 1e-6f;
             bool stepOnRemoval = Def.Kind == DisplacementKind.Dash ? DashStepsOnRemovalTick : Def.Kind == DisplacementKind.Travel ? TravelStepsOnRemovalTick : KnockbackStepsOnRemovalTick;
             if (!holding && !(removeNow && !stepOnRemoval))
             {
-                float u = Duration > 0 ? Math.Max(0, Math.Min(1, age / Duration)) : 1;
-                float f = Def.Shape(u, LerpFactor);
-                var desired = new Vector2(StartPosition.X + (TargetPosition.X - StartPosition.X) * f, StartPosition.Y + (TargetPosition.Y - StartPosition.Y) * f);
+                Vector2 desired;
+                if (Def.IsCurveTravel && !OneWayTrip && age >= Duration)
+                {
+                    // Return leg (retail #f.#bt / #f.#lf Update: age >= Duration && !OneWayTrip -> TargetPosition to StartPosition over [Duration, 2*Duration])
+                    float u = Duration > 0 ? Math.Max(0, Math.Min(1, (age - Duration) / Duration)) : 1;
+                    float f = Def.Shape(u, LerpFactor);
+                    desired = new Vector2(TargetPosition.X + (StartPosition.X - TargetPosition.X) * f, TargetPosition.Y + (StartPosition.Y - TargetPosition.Y) * f);
+                }
+                else
+                {
+                    float u = Duration > 0 ? Math.Max(0, Math.Min(1, age / Duration)) : 1;
+                    float f = Def.Shape(u, LerpFactor);
+                    desired = new Vector2(StartPosition.X + (TargetPosition.X - StartPosition.X) * f, StartPosition.Y + (TargetPosition.Y - StartPosition.Y) * f);
+                }
                 var step = new Vector2(desired.X - prevDesired.X, desired.Y - prevDesired.Y);
                 prevDesired = desired;
                 bool hit = false;
@@ -368,6 +433,33 @@ namespace DataHost.Movement
             Phase = wasPost ? MotionPhase.PostWait : MotionPhase.Moving;
             r.Phase = Phase; r.Flags = FlagsFor(Phase);
             return r;
+        }
+
+        /// <summary>
+        /// Pure read-only preview of the character MotionFlags this displacement holds on tick <paramref name="nowMillis"/>
+        /// without mutating phase, position, or removal state. Retail clears IsUnHitable when a TravelBuff/Dash finishes Moving
+        /// (enters PostWait or expires) before projectiles sweep on that tick, whereas newly cast displacements spawn after
+        /// projectiles sweep (10-replay corpus: 27/27 displacement IsUnHitable 1->0 retail hits — 13 expired + 14 entering
+        /// PostWait — with 0/28 target movement on that tick and 0/93 0->1 hits from PreWait->Moving transitions; fixes 28 vs 1).
+        /// </summary>
+        public MotionFlags PeekFlags(int nowMillis)
+        {
+            if (Removed) return FlagsFor(MotionPhase.Removed);
+            float worldAge = WorldAge(nowMillis);
+            float age = worldAge - Def.PreWaitTime;
+            bool inPre = Def.PreWaitTime > 0 ? worldAge <= Def.PreWaitTime + 0.0005f : worldAge <= 0;
+            if (inPre) return FlagsFor(Def.PreWaitTime > 0 ? MotionPhase.PreWait : MotionPhase.Moving);
+            // Delayed-retarget TravelBuff has not recomputed Duration until Step runs on its first moving tick.
+            if (!started && !Def.CalculateTargetOnSpawn && Def.Kind == DisplacementKind.Travel && !Retargeted)
+                return FlagsFor(MotionPhase.Moving);
+            // same totals as Step: a curve-travel buff with OneWayTrip false (CelestialSplit/CelestialRift landing outside the map) travels 2*Duration
+            float totalDuration = (Def.IsCurveTravel && !OneWayTrip) ? Duration * 2f : Duration;
+            bool wasPost = stopApplied || (ArrivalTickIsMoving ? lastAge >= totalDuration : age >= totalDuration);
+            bool keepToDuration = Def.DestroyAfterDuration || (Def.Rule != null && Def.Rule.HoldUntilDuration);
+            float end = ForcedStop && !keepToDuration ? StoppedAge : totalDuration;
+            bool removeNow = age >= end + (Def.Rule != null && Def.Rule.NoPostWait ? 0 : Def.PostWaitTime) - 1e-6f;
+            if (removeNow) return FlagsFor(MotionPhase.Removed);
+            return FlagsFor(wasPost ? MotionPhase.PostWait : MotionPhase.Moving);
         }
 
         /// <summary>Character states for a phase (verified per type in movement.md 4.2, 5.2, 6.2).</summary>
@@ -397,7 +489,8 @@ namespace DataHost.Movement
             f.IsHudInvisible = (o & TravelOptions.InvisibleHud) != 0;
             f.IsModelInvisible = (o & TravelOptions.InvisibleModel) != 0;
             f.IsInvulnerable = (o & TravelOptions.Invulnerable) != 0;
-            if ((o & TravelOptions.IgnoreWalls) != 0) f.CollisionFlags = CollisionBits.IgnoreWallsFlags;
+            if (Def.IsCurveTravel) f.CollisionFlags = 0;   // CelestialSplit/CelestialRift: CollisionFlags = None (548/548), crosses low walls (109/109)
+            else if ((o & TravelOptions.IgnoreWalls) != 0) f.CollisionFlags = CollisionBits.IgnoreWallsFlags;
             return f;
         }
 
