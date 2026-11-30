@@ -42,7 +42,7 @@ Live host with the new layer: `build_data_host.ps1 -SimOutput <new dir>` (suppor
 
 The manual launcher ([Play private 2v2.cmd](../../outputs/Play%20private%202v2.cmd)) still uses the pinned old host and is unchanged.
 
-Friend play on the sim host (1v1/2v2/3v3, all 28 champions, battlerites, unreliable acked snapshots): [FRIEND-PLAY.md](FRIEND-PLAY.md). Kit `Sim Arena - friend candidate.zip` (verification folder), installed at `D:Battlerite Private Sim Arena`.
+Friend play on the sim host (1v1/2v2/3v3, all 28 champions, battlerites, unreliable acked snapshots): [FRIEND-PLAY.md](FRIEND-PLAY.md). Kit `Sim Arena - friend candidate.zip` (verification folder), installed at `D:\Battlerite Private Sim Arena`.
 
 ## Evidence sources
 
