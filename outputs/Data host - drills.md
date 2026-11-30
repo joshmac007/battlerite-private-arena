@@ -1,6 +1,6 @@
 # Data host - isolated per-ability drills
 
-Generated 2026-11-29T22:05:37 by `dataserver/bin/DrillRunner.exe` (sources `dataserver/Drills/`, build `build_drills.ps1`). Machine-readable: `Data host - drills.json`; live plan: `Data host - live drill plan.json`.
+Generated 2026-11-30T04:07:43 by `dataserver/bin/DrillRunner.exe` (sources `dataserver/Drills/`, build `build_drills.ps1`). Machine-readable: `Data host - drills.json`; live plan: `Data host - live drill plan.json`.
 
 Each scenario: one champion at a fixed open site facing +X, TutorialDummy targets that never act, a fresh `MatchSim`, expectations from retail constants (battlerites through `RiteLoadout.Effective`) and the measured rules in `specs/*.md`. `unknown` = no rule; only the observation is kept. Clock: 34 ms per tick (world clock), press on tick 5 after a 5-tick idle start. site -8,0; wall site -14,5 wall at +3.69. Dummy: TutorialDummy (1233344932), SpellCollisionRadius 0.6.
 
@@ -10,7 +10,7 @@ Each scenario: one champion at a fixed open site facing +X, TutorialDummy target
 | ---: | ---: | ---: | ---: |
 | 1500 | 1472 | 0 | 28 |
 
-Wire validity: 192380/192380 snapshot entries decoded over 106688 snapshots (0 failed).
+Wire validity: 215355/215355 snapshot entries decoded over 121799 snapshots (0 failed).
 
 Checks by kind:
 
@@ -100,7 +100,7 @@ Corrected expectations: 545 in 259 scenarios.
 - `Alysia.SplinterSecondAbility.chain2.EnemyCenter` buff:FrostDebuff@enemy: yes -> no [kit fixer, first 11 kits (replays); Alysia kit gate: Frost Bolt adds Frost only to an already chilled target]
 - `Alysia.SplinterSecondAbility.chain2.EnemyEdge` buff:FrostDebuff@enemy: yes -> no [kit fixer, first 11 kits (replays); Alysia kit gate: Frost Bolt adds Frost only to an already chilled target]
 - `Alysia.IceLanceAbility.base.EnemyBehindWall` hit@enemy: yes [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
-- `Alysia.IceLanceAbility.base.EnemyBehindWall` hit.tick@enemy: t28+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
+- `Alysia.IceLanceAbility.base.EnemyBehindWall` hit.tick@enemy: t30+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
 - `Alysia.IceLanceAbility.prebuff:Frozen.EnemyCenter` buff:FrostDebuff@enemy: yes -> no [kit fixer, first 11 kits (replays); Alysia kit gate (v410, synced FrostFactor of 87 meters): Frozen blocks chill while live, a hit adds no Frost and spawns no meter]
 - `Alysia.ColdSnapAbility.prebuff:Frozen.EnemyCenter` buff:FrostDebuff@enemy: yes -> no [kit fixer, first 11 kits (replays); Alysia kit gate (v410, synced FrostFactor of 87 meters): Frozen blocks chill while live, a hit adds no Frost and spawns no meter]
 - `Alysia.FractalUpgrade.SplinterAbility.rite.EnemyCenter` buff:FrostDebuff@enemy: yes -> no [kit fixer, first 11 kits (replays); Alysia kit gate: Frost Bolt adds Frost only to an already chilled target]
@@ -143,7 +143,7 @@ Corrected expectations: 545 in 259 scenarios.
 - `Bakko.WarAxeSecondAbility.rage.EnemyCenter` buff:AdrenalineRushBuff@caster: unknown unknown -> unknown [newer-kits fixer (replays): WarAxe consumes AdrenalineRushBuff (79/79), does not apply it]
 - `Bakko.WarAxeSecondAbility.rage.EnemyCenter` duration:AdrenalineRushBuff@caster: unknown -> dropped [newer-kits fixer (replays): WarAxe consumes AdrenalineRushBuff (79/79), does not apply it]
 - `Bakko.WarShoutAbility.rage.EnemyCenter` hit@enemy: yes -> no [newer-kits fixer (replays): WarShout IgnoreEnemies True (data)]
-- `Bakko.WarShoutAbility.rage.EnemyCenter` hit.tick@enemy: t7+-1 -> dropped [newer-kits fixer (replays): WarShout IgnoreEnemies True (data)]
+- `Bakko.WarShoutAbility.rage.EnemyCenter` hit.tick@enemy: t9+-1 -> dropped [newer-kits fixer (replays): WarShout IgnoreEnemies True (data)]
 - `Bakko.WarShoutAbility.rage.EnemyCenter` damage@enemy: unknown unknown -> 0+-0.51 [newer-kits fixer (replays): WarShout IgnoreEnemies True (data)]
 - `Bakko.AxeAndShieldUpgrade.WarAxeAbility.rite.EnemyCenter` buff:RampageBuff@caster: yes -> no [newer-kits fixer (replays): RampageBuff only from WarShout + Rampage]
 - `Bakko.AxeAndShieldUpgrade.WarAxeAbility.rite.EnemyCenter` duration:RampageBuff@caster: 4+-0.011 -> dropped [newer-kits fixer (replays): RampageBuff only from WarShout + Rampage]
@@ -163,7 +163,7 @@ Corrected expectations: 545 in 259 scenarios.
 - `Blossom.ThwackAbility.uncharged.EnemyEdge` buff:Slow@enemy: yes -> no [kit fixer, first 11 kits (replays): light Thwack no knockback/slow]
 - `Blossom.ThwackAbility.uncharged.EnemyEdge` duration:Slow@enemy: 1.5+-0.011 -> dropped [kit fixer, first 11 kits (replays): light Thwack no knockback/slow]
 - `Blossom.BoomBloomAbility.base.EnemyBehindWall` hit@enemy: yes [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
-- `Blossom.BoomBloomAbility.base.EnemyBehindWall` hit.tick@enemy: t27+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
+- `Blossom.BoomBloomAbility.base.EnemyBehindWall` hit.tick@enemy: t29+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
 - `Blossom.BoomBloomAbility.base.EnemyBehindWall` knockback.distance@enemy: 1+-0.35 -> unknown [rig: behind-wall dummy pose overlaps map geometry (MapCollisionRadius 0.6), knockback starts with a push-out]
 - `Blossom.HopAndSkipUpgrade.InstinctRecastAbility.rite-recast.Self` cast.started: yes [evidence: library fixer, recasts are never started during the caster's own travel: 0/202 FrogLeapRecast, 0/238 DisplaceRecast, 0/66 JetPackUTurn, 0/48 LastMinute, 0/52 InstinctRecast, 0/41 DragonPalmRecast, 0/77 QuickStrike]
 - `Blossom.NaturesCycleUpgrade.ThwackAbility.rite.EnemyCenter` knockback@enemy: yes -> no [kit fixer, first 11 kits (replays): light Thwack no knockback/slow]
@@ -188,21 +188,21 @@ Corrected expectations: 545 in 259 scenarios.
 - `Croak.BladeStrikeChargedAbility.charged.EnemyEdge` buff:Stun@enemy: yes -> no [newer-kits fixer (replays) / Croak kit gate: Stun (BuffType, StunDuration) only when NewCamouflage is live at the release, 55/55 v409 Stun spawns; the drill caster is not stealthed (BladeStrikeCharged state HasStealth)]
 - `Croak.BladeStrikeChargedAbility.charged.EnemyEdge` duration:Stun@enemy: 1+-0.011 -> dropped [newer-kits fixer (replays) / Croak kit gate: Stun (BuffType, StunDuration) only when NewCamouflage is live at the release, 55/55 v409 Stun spawns; the drill caster is not stealthed (BladeStrikeCharged state HasStealth)]
 - `Croak.ToxinMuckAbility.base.Ally` hit@ally: yes -> no [newer-kits fixer (replays): ToxinMuck heals Croak per enemy hit, never allies]
-- `Croak.ToxinMuckAbility.base.Ally` hit.tick@ally: t32+-1 -> dropped [newer-kits fixer (replays): ToxinMuck heals Croak per enemy hit, never allies]
+- `Croak.ToxinMuckAbility.base.Ally` hit.tick@ally: t34+-1 -> dropped [newer-kits fixer (replays): ToxinMuck heals Croak per enemy hit, never allies]
 - `Croak.ToxinMuckAbility.base.Ally` heal@ally: 6+-0.51 -> 0+-0.51 [newer-kits fixer (replays): ToxinMuck heals Croak per enemy hit, never allies]
 - `Croak.ToxinMuckAbility.base.Ally` energy.final@caster: 5+-0.51 -> 0+-0.51 [newer-kits fixer (replays): ToxinMuck heals Croak per enemy hit, never allies]
 - `Croak.FrogLeapRecastAbility.recast.Self` cast.started: yes [evidence: library fixer, recasts are never started during the caster's own travel: 0/202 FrogLeapRecast, 0/238 DisplaceRecast, 0/66 JetPackUTurn, 0/48 LastMinute, 0/52 InstinctRecast, 0/41 DragonPalmRecast, 0/77 QuickStrike]
 - `Croak.FrogLeapRecastAbility.recast.EnemyNear` cast.started: yes [evidence: library fixer, recasts are never started during the caster's own travel: 0/202 FrogLeapRecast, 0/238 DisplaceRecast, 0/66 JetPackUTurn, 0/48 LastMinute, 0/52 InstinctRecast, 0/41 DragonPalmRecast, 0/77 QuickStrike]
 - `Croak.LethalToxinsUpgrade.ToxinMuckAbility.rite.Ally` hit@ally: yes -> no [newer-kits fixer (replays): ToxinMuck heals Croak per enemy hit, never allies]
-- `Croak.LethalToxinsUpgrade.ToxinMuckAbility.rite.Ally` hit.tick@ally: t32+-1 -> dropped [newer-kits fixer (replays): ToxinMuck heals Croak per enemy hit, never allies]
+- `Croak.LethalToxinsUpgrade.ToxinMuckAbility.rite.Ally` hit.tick@ally: t34+-1 -> dropped [newer-kits fixer (replays): ToxinMuck heals Croak per enemy hit, never allies]
 - `Croak.LethalToxinsUpgrade.ToxinMuckAbility.rite.Ally` heal@ally: 6+-0.51 -> 0+-0.51 [newer-kits fixer (replays): ToxinMuck heals Croak per enemy hit, never allies]
 - `Croak.LethalToxinsUpgrade.ToxinMuckAbility.rite.Ally` energy.final@caster: 5+-0.51 -> 0+-0.51 [newer-kits fixer (replays): ToxinMuck heals Croak per enemy hit, never allies]
 - `Croak.MendingToxinUpgrade.ToxinMuckAbility.rite.Ally` hit@ally: yes -> no [newer-kits fixer (replays): ToxinMuck heals Croak per enemy hit, never allies]
-- `Croak.MendingToxinUpgrade.ToxinMuckAbility.rite.Ally` hit.tick@ally: t32+-1 -> dropped [newer-kits fixer (replays): ToxinMuck heals Croak per enemy hit, never allies]
+- `Croak.MendingToxinUpgrade.ToxinMuckAbility.rite.Ally` hit.tick@ally: t34+-1 -> dropped [newer-kits fixer (replays): ToxinMuck heals Croak per enemy hit, never allies]
 - `Croak.MendingToxinUpgrade.ToxinMuckAbility.rite.Ally` heal@ally: 6+-0.51 -> 0+-0.51 [newer-kits fixer (replays): ToxinMuck heals Croak per enemy hit, never allies]
 - `Croak.MendingToxinUpgrade.ToxinMuckAbility.rite.Ally` energy.final@caster: 5+-0.51 -> 0+-0.51 [newer-kits fixer (replays): ToxinMuck heals Croak per enemy hit, never allies]
 - `Croak.SpitSpitSpitUpgrade.ToxinMuckAbility.rite.Ally` hit@ally: yes -> no [newer-kits fixer (replays): ToxinMuck heals Croak per enemy hit, never allies]
-- `Croak.SpitSpitSpitUpgrade.ToxinMuckAbility.rite.Ally` hit.tick@ally: t32+-1 -> dropped [newer-kits fixer (replays): ToxinMuck heals Croak per enemy hit, never allies]
+- `Croak.SpitSpitSpitUpgrade.ToxinMuckAbility.rite.Ally` hit.tick@ally: t34+-1 -> dropped [newer-kits fixer (replays): ToxinMuck heals Croak per enemy hit, never allies]
 - `Croak.SpitSpitSpitUpgrade.ToxinMuckAbility.rite.Ally` heal@ally: 6+-0.51 -> 0+-0.51 [newer-kits fixer (replays): ToxinMuck heals Croak per enemy hit, never allies]
 - `Croak.SpitSpitSpitUpgrade.ToxinMuckAbility.rite.Ally` energy.final@caster: 5+-0.51 -> 0+-0.51 [newer-kits fixer (replays): ToxinMuck heals Croak per enemy hit, never allies]
 
@@ -214,36 +214,36 @@ Corrected expectations: 545 in 259 scenarios.
 - `Destiny.ChargedBoltAbility.base.EnemyEdge` damage@enemy: 8+-0.51 [evidence: kit fixer, ImpactDamage/DamageList/MinDamage]
 - `Destiny.ChargedBoltAbility.base.EnemyOut` damage@enemy: 0+-0.51 [evidence: kit fixer, ImpactDamage/DamageList/MinDamage]
 - `Destiny.ChargedBoltAbility.base.EnemyBehindWall` hit@enemy: yes [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.2)
-- `Destiny.ChargedBoltAbility.base.EnemyBehindWall` hit.tick@enemy: t42+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.2)
+- `Destiny.ChargedBoltAbility.base.EnemyBehindWall` hit.tick@enemy: t44+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.2)
 - `Destiny.ChargedBoltAbility.base.EnemyBehindWall` damage@enemy: 8+-0.51 [evidence: kit fixer, ImpactDamage/DamageList/MinDamage]
 - `Destiny.MegaSphereAbility.base.EnemyCenter` hit@enemy: yes -> no [kit fixer, first 11 kits (replays) / Destiny kit gate: MegaSphere never hits in flight, explodes at its range end (ExplosionRadius 2.75); newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
-- `Destiny.MegaSphereAbility.base.EnemyCenter` hit.tick@enemy: t47+-1 -> dropped [kit fixer, first 11 kits (replays) / Destiny kit gate: MegaSphere never hits in flight, explodes at its range end (ExplosionRadius 2.75); newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
+- `Destiny.MegaSphereAbility.base.EnemyCenter` hit.tick@enemy: t49+-1 -> dropped [kit fixer, first 11 kits (replays) / Destiny kit gate: MegaSphere never hits in flight, explodes at its range end (ExplosionRadius 2.75); newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
 - `Destiny.MegaSphereAbility.base.EnemyCenter` knockback.distance@enemy: 2+-0.35 -> dropped [kit fixer, first 11 kits (replays) / Destiny kit gate: MegaSphere never hits in flight, explodes at its range end (ExplosionRadius 2.75); newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
 - `Destiny.MegaSphereAbility.base.EnemyCenter` duration:GradualSlow@enemy: 1+-0.011 -> dropped [kit fixer, first 11 kits (replays) / Destiny kit gate: MegaSphere never hits in flight, explodes at its range end (ExplosionRadius 2.75); newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
 - `Destiny.MegaSphereAbility.base.EnemyCenter` damage@enemy: 14+-0.51 -> 0+-0.51 [kit fixer, first 11 kits (replays) / Destiny kit gate: MegaSphere never hits in flight, explodes at its range end (ExplosionRadius 2.75); newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
 - `Destiny.MegaSphereAbility.base.EnemyCenter` knockback@enemy: yes -> no [kit fixer, first 11 kits (replays) / Destiny kit gate: MegaSphere never hits in flight, explodes at its range end (ExplosionRadius 2.75); newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
 - `Destiny.MegaSphereAbility.base.EnemyCenter` buff:GradualSlow@enemy: yes -> no [kit fixer, first 11 kits (replays) / Destiny kit gate: MegaSphere never hits in flight, explodes at its range end (ExplosionRadius 2.75); newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
-- `Destiny.MegaSphereAbility.base.EnemyCenter` remove:MegaSphereProjectile: t47+-1 -> dropped [kit fixer, first 11 kits (replays) / Destiny kit gate: MegaSphere never hits in flight, explodes at its range end (ExplosionRadius 2.75); newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
-- `Destiny.MegaSphereAbility.base.EnemyEdge` remove:MegaSphereProjectile: t105+-1 -> dropped [kit fixer, first 11 kits (replays) / Destiny kit gate: MegaSphere never hits in flight, explodes at its range end (ExplosionRadius 2.75); newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
+- `Destiny.MegaSphereAbility.base.EnemyCenter` remove:MegaSphereProjectile: t49+-1 -> dropped [kit fixer, first 11 kits (replays) / Destiny kit gate: MegaSphere never hits in flight, explodes at its range end (ExplosionRadius 2.75); newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
+- `Destiny.MegaSphereAbility.base.EnemyEdge` remove:MegaSphereProjectile: t107+-1 -> dropped [kit fixer, first 11 kits (replays) / Destiny kit gate: MegaSphere never hits in flight, explodes at its range end (ExplosionRadius 2.75); newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
 - `Destiny.MegaSphereAbility.base.EnemyEdge` knockback.distance@enemy: 2+-0.35 -> 1.5+-0.35 [Destiny kit gate: explosion knockback 1.5 m measured twice (no constant)]
 - `Destiny.MegaSphereAbility.base.EnemyOut` hit@enemy: no -> yes [kit fixer, first 11 kits (replays) / Destiny kit gate: MegaSphere never hits in flight, explodes at its range end (ExplosionRadius 2.75); newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
 - `Destiny.MegaSphereAbility.base.EnemyOut` damage@enemy: 0+-0.51 -> unknown [kit fixer, first 11 kits (replays) / Destiny kit gate: MegaSphere never hits in flight, explodes at its range end (ExplosionRadius 2.75); newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
 - `Destiny.MegaSphereAbility.base.EnemyOut` knockback@enemy: no -> unknown [kit fixer, first 11 kits (replays) / Destiny kit gate: MegaSphere never hits in flight, explodes at its range end (ExplosionRadius 2.75); newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
 - `Destiny.MegaSphereAbility.base.EnemyOut` buff:GradualSlow@enemy: no -> unknown [kit fixer, first 11 kits (replays) / Destiny kit gate: MegaSphere never hits in flight, explodes at its range end (ExplosionRadius 2.75); newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
 - `Destiny.MegaSphereAbility.base.EnemyOut` energy.final@caster: 0+-0.51 -> unknown [kit fixer, first 11 kits (replays) / Destiny kit gate: MegaSphere never hits in flight, explodes at its range end (ExplosionRadius 2.75); newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
-- `Destiny.MegaSphereAbility.base.EnemyOut` remove:MegaSphereProjectile: t106+-1 -> dropped [kit fixer, first 11 kits (replays) / Destiny kit gate: MegaSphere never hits in flight, explodes at its range end (ExplosionRadius 2.75); newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
+- `Destiny.MegaSphereAbility.base.EnemyOut` remove:MegaSphereProjectile: t108+-1 -> dropped [kit fixer, first 11 kits (replays) / Destiny kit gate: MegaSphere never hits in flight, explodes at its range end (ExplosionRadius 2.75); newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
 - `Destiny.MegaSphereAbility.base.EnemyOut` damage@enemy: unknown unknown -> 14+-0.51 [kit fixer, first 11 kits (replays) / Destiny kit gate: MegaSphere never hits in flight, explodes at its range end (ExplosionRadius 2.75); newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
 - `Destiny.MegaSphereAbility.base.EnemyOut` knockback@enemy: unknown unknown -> yes [kit fixer, first 11 kits (replays) / Destiny kit gate: MegaSphere never hits in flight, explodes at its range end (ExplosionRadius 2.75); newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
 - `Destiny.PinballAbility.ultimate.EnemyNear` damage@enemy: unknown [evidence: kit fixer, ImpactDamage/DamageList/MinDamage]
 - `Destiny.PinballAbility.prebuff:FlyingStun.EnemyNear` damage@enemy: unknown [evidence: kit fixer, ImpactDamage/DamageList/MinDamage]
 - `Destiny.ExpansionPackUpgrade.MegaSphereAbility.rite.EnemyCenter` hit@enemy: yes -> no [kit fixer, first 11 kits (replays) / Destiny kit gate: MegaSphere never hits in flight, explodes at its range end (ExplosionRadius 2.75); newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
-- `Destiny.ExpansionPackUpgrade.MegaSphereAbility.rite.EnemyCenter` hit.tick@enemy: t47+-1 -> dropped [kit fixer, first 11 kits (replays) / Destiny kit gate: MegaSphere never hits in flight, explodes at its range end (ExplosionRadius 2.75); newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
+- `Destiny.ExpansionPackUpgrade.MegaSphereAbility.rite.EnemyCenter` hit.tick@enemy: t49+-1 -> dropped [kit fixer, first 11 kits (replays) / Destiny kit gate: MegaSphere never hits in flight, explodes at its range end (ExplosionRadius 2.75); newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
 - `Destiny.ExpansionPackUpgrade.MegaSphereAbility.rite.EnemyCenter` knockback.distance@enemy: 2+-0.35 -> dropped [kit fixer, first 11 kits (replays) / Destiny kit gate: MegaSphere never hits in flight, explodes at its range end (ExplosionRadius 2.75); newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
 - `Destiny.ExpansionPackUpgrade.MegaSphereAbility.rite.EnemyCenter` duration:GradualSlow@enemy: 1+-0.011 -> dropped [kit fixer, first 11 kits (replays) / Destiny kit gate: MegaSphere never hits in flight, explodes at its range end (ExplosionRadius 2.75); newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
 - `Destiny.ExpansionPackUpgrade.MegaSphereAbility.rite.EnemyCenter` damage@enemy: 14+-0.51 -> 0+-0.51 [kit fixer, first 11 kits (replays) / Destiny kit gate: MegaSphere never hits in flight, explodes at its range end (ExplosionRadius 2.75); newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
 - `Destiny.ExpansionPackUpgrade.MegaSphereAbility.rite.EnemyCenter` knockback@enemy: yes -> no [kit fixer, first 11 kits (replays) / Destiny kit gate: MegaSphere never hits in flight, explodes at its range end (ExplosionRadius 2.75); newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
 - `Destiny.ExpansionPackUpgrade.MegaSphereAbility.rite.EnemyCenter` buff:GradualSlow@enemy: yes -> no [kit fixer, first 11 kits (replays) / Destiny kit gate: MegaSphere never hits in flight, explodes at its range end (ExplosionRadius 2.75); newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
-- `Destiny.ExpansionPackUpgrade.MegaSphereAbility.rite.EnemyCenter` remove:MegaSphereProjectile: t47+-1 -> dropped [kit fixer, first 11 kits (replays) / Destiny kit gate: MegaSphere never hits in flight, explodes at its range end (ExplosionRadius 2.75); newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
+- `Destiny.ExpansionPackUpgrade.MegaSphereAbility.rite.EnemyCenter` remove:MegaSphereProjectile: t49+-1 -> dropped [kit fixer, first 11 kits (replays) / Destiny kit gate: MegaSphere never hits in flight, explodes at its range end (ExplosionRadius 2.75); newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
 - `Destiny.PowerAttachmentUpgrade.ChargedBoltAbility.rite.EnemyCenter` damage@enemy: 8+-0.51 [evidence: kit fixer, ImpactDamage/DamageList/MinDamage]
 - `Destiny.PowerAttachmentUpgrade.ChargedBoltAbility.rite.EnemyCenter` damage@enemy: 8+-0.51 -> 9+-0.51 [Destiny kit gate: rite MinDamage adds to lerp(MinDamage, MaxDamage, 0) (ChargedBolt 9 with Power Attachment)]
 - `Destiny.SilencingBlastUpgrade.ChargedBoltAbility.rite.EnemyCenter` damage@enemy: 8+-0.51 [evidence: kit fixer, ImpactDamage/DamageList/MinDamage]
@@ -286,7 +286,7 @@ Corrected expectations: 545 in 259 scenarios.
 - `Iva.RocketLauncherAbility.base.EnemyOut` buff:BurningOilDebuff@enemy: no -> unknown [newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
 - `Iva.RocketLauncherAbility.base.EnemyOut` energy.final@caster: 0+-0.51 -> unknown [newer-kits fixer (replays): range-end explosion hits the EnemyOut target]
 - `Iva.ConcussionShotAbility.EX.ex.EnemyBehindWall` hit@enemy: yes [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
-- `Iva.ConcussionShotAbility.EX.ex.EnemyBehindWall` hit.tick@enemy: t21+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
+- `Iva.ConcussionShotAbility.EX.ex.EnemyBehindWall` hit.tick@enemy: t23+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
 - `Iva.BoomUpgrade.RocketLauncherAbility.rite.EnemyCenter` buff:BurningOilDebuff@enemy: yes -> no [newer-kits fixer (replays): BurningOil only ignites oiled targets]
 - `Iva.BoomUpgrade.RocketLauncherAbility.rite.EnemyCenter` duration:BurningOilDebuff@enemy: 3+-0.011 -> dropped [newer-kits fixer (replays): BurningOil only ignites oiled targets]
 - `Iva.HeavyRocketUpgrade.RocketLauncherAbility.rite.EnemyCenter` buff:BurningOilDebuff@enemy: yes -> no [newer-kits fixer (replays): BurningOil only ignites oiled targets]
@@ -323,7 +323,7 @@ Corrected expectations: 545 in 259 scenarios.
 - `Jamila.ShadowStarAbility.base.EnemyEdge` damage@enemy: unknown [evidence: kit fixer, ImpactDamage/DamageList/MinDamage]
 - `Jamila.ShadowStarAbility.base.EnemyOut` damage@enemy: unknown [evidence: kit fixer, ImpactDamage/DamageList/MinDamage]
 - `Jamila.BloodKunaiAbility.EX.ex.EnemyBehindWall` hit@enemy: yes [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
-- `Jamila.BloodKunaiAbility.EX.ex.EnemyBehindWall` hit.tick@enemy: t15+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
+- `Jamila.BloodKunaiAbility.EX.ex.EnemyBehindWall` hit.tick@enemy: t17+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
 - `Jamila.ElusiveStrikeChargedAbility.base.EnemyNear` damage@enemy: unknown [evidence: kit fixer, ImpactDamage/DamageList/MinDamage]
 - `Jamila.BurdeningWoundsUpgrade.ShadowStarAbility.rite.EnemyCenter` damage@enemy: 20+-0.51 [evidence: kit fixer, ImpactDamage/DamageList/MinDamage]
 - `Jamila.BurdeningWoundsUpgrade.ShadowStarAbility.rite.EnemyCenter` duration:Slow@enemy: 1.5+-0.011 -> 3.5+-0.011 [newer-kits fixer (replays): rite constant BurdeningWounds BonusDuration]
@@ -379,7 +379,7 @@ Corrected expectations: 545 in 259 scenarios.
 - `Jumong.DragonSlayerAbility.ultimate.EnemyOut` buff:Stun@enemy: yes -> no [newer-kits fixer (replays): DragonSlayer applies DragonSlayerStun, not BuffType2 Stun]
 - `Jumong.DragonSlayerAbility.ultimate.EnemyOut` duration:Stun@enemy: 1.2+-0.011 -> dropped [newer-kits fixer (replays): DragonSlayer applies DragonSlayerStun, not BuffType2 Stun]
 - `Jumong.DragonSlayerAbility.ultimate.EnemyBehindWall` hit@enemy: yes [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
-- `Jumong.DragonSlayerAbility.ultimate.EnemyBehindWall` hit.tick@enemy: t66+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
+- `Jumong.DragonSlayerAbility.ultimate.EnemyBehindWall` hit.tick@enemy: t68+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
 - `Jumong.DragonSlayerAbility.ultimate.EnemyBehindWall` damage@enemy: 45+-0.51 [evidence: kit fixer, ImpactDamage/DamageList/MinDamage]
 - `Jumong.DragonSlayerAbility.ultimate.EnemyBehindWall` buff:Stun@enemy: yes -> no [newer-kits fixer (replays): DragonSlayer applies DragonSlayerStun, not BuffType2 Stun]
 - `Jumong.DragonSlayerAbility.ultimate.EnemyBehindWall` duration:Stun@enemy: 1.2+-0.011 -> dropped [newer-kits fixer (replays): DragonSlayer applies DragonSlayerStun, not BuffType2 Stun]
@@ -397,9 +397,9 @@ Corrected expectations: 545 in 259 scenarios.
 <details><summary>Lucie (8 scenarios)</summary>
 
 - `Lucie.ToxicBoltAbility.base.EnemyBehindWall` hit@enemy: yes [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
-- `Lucie.ToxicBoltAbility.base.EnemyBehindWall` hit.tick@enemy: t20+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
+- `Lucie.ToxicBoltAbility.base.EnemyBehindWall` hit.tick@enemy: t22+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
 - `Lucie.PetrifyDartAbility.EX.ex.EnemyBehindWall` hit@enemy: yes [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
-- `Lucie.PetrifyDartAbility.EX.ex.EnemyBehindWall` hit.tick@enemy: t21+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
+- `Lucie.PetrifyDartAbility.EX.ex.EnemyBehindWall` hit.tick@enemy: t23+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
 - `Lucie.CripplingGooAbility.ultimate.EnemyCenter` damage@enemy: 18+-0.51 [evidence: kit fixer, ImpactDamage/DamageList/MinDamage]
 - `Lucie.CripplingGooAbility.ultimate.EnemyEdge` damage@enemy: 18+-0.51 [evidence: kit fixer, ImpactDamage/DamageList/MinDamage]
 - `Lucie.CripplingGooAbility.ultimate.EnemyOut` damage@enemy: 0+-0.51 [evidence: kit fixer, ImpactDamage/DamageList/MinDamage]
@@ -441,7 +441,7 @@ Corrected expectations: 545 in 259 scenarios.
 <details><summary>Pestilus (2 scenarios)</summary>
 
 - `Pestilus.BrainBugAbility.EX.ex.EnemyBehindWall` hit@enemy: yes [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
-- `Pestilus.BrainBugAbility.EX.ex.EnemyBehindWall` hit.tick@enemy: t24+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
+- `Pestilus.BrainBugAbility.EX.ex.EnemyBehindWall` hit.tick@enemy: t26+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
 - `Pestilus.SpiderlingVenomUpgrade.ArachnophobiaAbility.rite.EnemyCenter` damage@enemy: 0+-0.51 -> 8+-0.51 [Pestilus kit gate: venom Damage 8 per enemy (rite constant)]
 - `Pestilus.SpiderlingVenomUpgrade.ArachnophobiaAbility.rite.EnemyCenter` duration:Panic@enemy: 1.5+-0.011 -> 2+-0.011 [Pestilus kit gate: Panic DebuffDuration 1.5 + SpiderlingVenom 0.5 = 2.0 recorded]
 
@@ -450,9 +450,9 @@ Corrected expectations: 545 in 259 scenarios.
 <details><summary>Poloma (18 scenarios)</summary>
 
 - `Poloma.SoulTransferAbility.EX.ex.EnemyCenter` hit@enemy: yes -> no [kit fixer, first 11 kits (replays): SoulTransfer has no hit effect]
-- `Poloma.SoulTransferAbility.EX.ex.EnemyCenter` hit.tick@enemy: t12+-1 -> dropped [kit fixer, first 11 kits (replays): SoulTransfer has no hit effect]
+- `Poloma.SoulTransferAbility.EX.ex.EnemyCenter` hit.tick@enemy: t14+-1 -> dropped [kit fixer, first 11 kits (replays): SoulTransfer has no hit effect]
 - `Poloma.SoulTransferAbility.EX.ex.EnemyEdge` hit@enemy: yes -> no [kit fixer, first 11 kits (replays): SoulTransfer has no hit effect]
-- `Poloma.SoulTransferAbility.EX.ex.EnemyEdge` hit.tick@enemy: t18+-1 -> dropped [kit fixer, first 11 kits (replays): SoulTransfer has no hit effect]
+- `Poloma.SoulTransferAbility.EX.ex.EnemyEdge` hit.tick@enemy: t20+-1 -> dropped [kit fixer, first 11 kits (replays): SoulTransfer has no hit effect]
 - `Poloma.SpiritGuideRecastAbility.recast.Self` cast.started: unknown [evidence: newer-kits fixer, recasts needing a prior hit need a target]
 - `Poloma.SpiritGuideRecastAbility.recast.EnemyNear` cast.started: unknown [evidence: newer-kits fixer, recasts needing a prior hit need a target]
 - `Poloma.SoulTransferRecastAbility.recast.Self` cast.started: unknown [evidence: library fixer, recasts are never started during the caster's own travel: 0/202 FrogLeapRecast, 0/238 DisplaceRecast, 0/66 JetPackUTurn, 0/48 LastMinute, 0/52 InstinctRecast, 0/41 DragonPalmRecast, 0/77 QuickStrike]; Hit-triggered window: enemy placed on the source's path, pressed after its flight (window opening not modelled: unknown) [evidence: newer-kits fixer, recasts needing a prior hit need a target]
@@ -460,9 +460,9 @@ Corrected expectations: 545 in 259 scenarios.
 - `Poloma.SoulTransferRecastAbility.recast.EnemyNear` hit@enemy: unknown unknown -> no [kit fixer, first 11 kits (replays): SoulTransfer has no hit effect]
 - `Poloma.SoulTransferRecastAbility.recast.EnemyNear` damage@enemy: unknown unknown -> 0+-0.51 [kit fixer, first 11 kits (replays): SoulTransfer has no hit effect]
 - `Poloma.SpiritRiftAbility.base.Ally` hit@ally: yes -> no [kit fixer, first 11 kits (replays) / Poloma kit gate: Spirit Rift / Soul Drain affect enemies; Soul Drain heals Poloma once]
-- `Poloma.SpiritRiftAbility.base.Ally` hit.tick@ally: t5+-1 -> dropped [kit fixer, first 11 kits (replays) / Poloma kit gate: Spirit Rift / Soul Drain affect enemies; Soul Drain heals Poloma once]
+- `Poloma.SpiritRiftAbility.base.Ally` hit.tick@ally: t7+-1 -> dropped [kit fixer, first 11 kits (replays) / Poloma kit gate: Spirit Rift / Soul Drain affect enemies; Soul Drain heals Poloma once]
 - `Poloma.SoulDrainAbility.EX.ex.Ally` hit@ally: yes -> no [kit fixer, first 11 kits (replays) / Poloma kit gate: Spirit Rift / Soul Drain affect enemies; Soul Drain heals Poloma once]
-- `Poloma.SoulDrainAbility.EX.ex.Ally` hit.tick@ally: t5+-1 -> dropped [kit fixer, first 11 kits (replays) / Poloma kit gate: Spirit Rift / Soul Drain affect enemies; Soul Drain heals Poloma once]
+- `Poloma.SoulDrainAbility.EX.ex.Ally` hit.tick@ally: t7+-1 -> dropped [kit fixer, first 11 kits (replays) / Poloma kit gate: Spirit Rift / Soul Drain affect enemies; Soul Drain heals Poloma once]
 - `Poloma.SoulDrainAbility.EX.ex.Ally` heal@ally: 20+-0.51 -> 0+-0.51 [kit fixer, first 11 kits (replays) / Poloma kit gate: Spirit Rift / Soul Drain affect enemies; Soul Drain heals Poloma once]
 - `Poloma.MalevolentSpiritAbility.base.EnemyCenter` damage@enemy: 20+-0.51 [evidence: kit fixer, ImpactDamage/DamageList/MinDamage]
 - `Poloma.MalevolentSpiritAbility.base.EnemyEdge` damage@enemy: unknown [evidence: kit fixer, ImpactDamage/DamageList/MinDamage]
@@ -475,16 +475,16 @@ Corrected expectations: 545 in 259 scenarios.
 - `Poloma.SoulEssenceUpgrade.SpiritRiftAbility.rite.EnemyCenter` buff:SpellPanic@enemy: yes -> no [kit fixer, first 11 kits (replays): SoulEssence applies SoulEssenceSpellPanic]
 - `Poloma.SoulEssenceUpgrade.SpiritRiftAbility.rite.EnemyCenter` duration:SpellPanic@enemy: 0.5+-0.011 -> dropped [kit fixer, first 11 kits (replays): SoulEssence applies SoulEssenceSpellPanic]
 - `Poloma.SoulEssenceUpgrade.SpiritRiftAbility.rite.Ally` hit@ally: yes -> no [kit fixer, first 11 kits (replays) / Poloma kit gate: Spirit Rift / Soul Drain affect enemies; Soul Drain heals Poloma once]
-- `Poloma.SoulEssenceUpgrade.SpiritRiftAbility.rite.Ally` hit.tick@ally: t5+-1 -> dropped [kit fixer, first 11 kits (replays) / Poloma kit gate: Spirit Rift / Soul Drain affect enemies; Soul Drain heals Poloma once]
+- `Poloma.SoulEssenceUpgrade.SpiritRiftAbility.rite.Ally` hit.tick@ally: t7+-1 -> dropped [kit fixer, first 11 kits (replays) / Poloma kit gate: Spirit Rift / Soul Drain affect enemies; Soul Drain heals Poloma once]
 - `Poloma.SpiritualWindUpgrade.SpiritRiftAbility.rite.Ally` hit@ally: yes -> no [kit fixer, first 11 kits (replays) / Poloma kit gate: Spirit Rift / Soul Drain affect enemies; Soul Drain heals Poloma once]
-- `Poloma.SpiritualWindUpgrade.SpiritRiftAbility.rite.Ally` hit.tick@ally: t5+-1 -> dropped [kit fixer, first 11 kits (replays) / Poloma kit gate: Spirit Rift / Soul Drain affect enemies; Soul Drain heals Poloma once]
+- `Poloma.SpiritualWindUpgrade.SpiritRiftAbility.rite.Ally` hit.tick@ally: t7+-1 -> dropped [kit fixer, first 11 kits (replays) / Poloma kit gate: Spirit Rift / Soul Drain affect enemies; Soul Drain heals Poloma once]
 
 </details>
 
 <details><summary>Raigon (4 scenarios)</summary>
 
 - `Raigon.SeismicShockAbility.base.EnemyBehindWall` hit@enemy: yes [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.2)
-- `Raigon.SeismicShockAbility.base.EnemyBehindWall` hit.tick@enemy: t30+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.2)
+- `Raigon.SeismicShockAbility.base.EnemyBehindWall` hit.tick@enemy: t32+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.2)
 - `Raigon.AerialStrikeUpgrade.AerialStrikeAbility.rite-recast.Self` cast.started: unknown [evidence: newer-kits fixer, recasts needing a prior hit need a target]
 - `Raigon.DragonMasteryUpgrade.DragonPalmRecastAbility.rite-recast.Self` cast.started: yes [evidence: library fixer, recasts are never started during the caster's own travel: 0/202 FrogLeapRecast, 0/238 DisplaceRecast, 0/66 JetPackUTurn, 0/48 LastMinute, 0/52 InstinctRecast, 0/41 DragonPalmRecast, 0/77 QuickStrike]
 - `Raigon.PerilousHeightUpgrade.SeismicShockAbility.rite.EnemyCenter` buff:SeismicShockDebuff@enemy: yes -> no [newer-kits fixer (replays): PerilousHeight replaces the debuff type]
@@ -514,10 +514,10 @@ Corrected expectations: 545 in 259 scenarios.
 - `Ruh_Kaan.ClawOfTheWickedAbility.base.EnemyCenter` knockback.distance@enemy: 7+-0.35 -> 2.15+-0.35 [newer-kits fixer (replays): Claw is a pull to KnockbackMinDist (displacement = distance - KnockbackMinDist)]
 - `Ruh_Kaan.ClawOfTheWickedAbility.base.EnemyEdge` knockback.distance@enemy: 7+-0.35 -> unknown [newer-kits fixer (replays): Claw is a pull to KnockbackMinDist; the end point for a contact near the range end / after a wall is not measured]
 - `Ruh_Kaan.ClawOfTheWickedAbility.base.EnemyBehindWall` hit@enemy: yes [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
-- `Ruh_Kaan.ClawOfTheWickedAbility.base.EnemyBehindWall` hit.tick@enemy: t22+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
+- `Ruh_Kaan.ClawOfTheWickedAbility.base.EnemyBehindWall` hit.tick@enemy: t24+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
 - `Ruh_Kaan.ClawOfTheWickedAbility.base.EnemyBehindWall` knockback.distance@enemy: 7+-0.35 -> unknown [rig: behind-wall dummy pose overlaps map geometry (MapCollisionRadius 0.6), knockback starts with a push-out]
 - `Ruh_Kaan.ClawOfTheUndyingAbility.EX.ex.EnemyBehindWall` hit@enemy: yes [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
-- `Ruh_Kaan.ClawOfTheUndyingAbility.EX.ex.EnemyBehindWall` hit.tick@enemy: t15+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
+- `Ruh_Kaan.ClawOfTheUndyingAbility.EX.ex.EnemyBehindWall` hit.tick@enemy: t17+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
 - `Ruh_Kaan.AccumulateDarknessUpgrade.ShadowBoltAbility.rite.EnemyCenter` damage@enemy: 30.6+-0.51 -> unknown [newer-kits fixer (replays): AccumulateDarkness DamageModifier not applied by the kit (no replay evidence)]
 - `Ruh_Kaan.AgonyUpgrade.ShadowBoltAbility.rite.EnemyCenter` damage@enemy: 30+-0.51 -> 36+-0.51 [newer-kits fixer (replays): Agony +AgonyBonusDamage every hit]
 - `Ruh_Kaan.ColdEmbraceUpgrade.ClawOfTheWickedAbility.rite.EnemyCenter` knockback.distance@enemy: 7+-0.35 -> 2.15+-0.35 [newer-kits fixer (replays): Claw is a pull to KnockbackMinDist (displacement = distance - KnockbackMinDist)]
@@ -580,7 +580,7 @@ Corrected expectations: 545 in 259 scenarios.
 - `Shifu.SpearSlashSecondAbility.rage.EnemyCenter` knockback@enemy: unknown unknown -> no [newer-kits fixer (replays): slashes never knock back; library fixer (replays): SpearSlashSecond knockback is per hit, not summed]
 - `Shifu.SpearSlashSecondAbility.rage.EnemyCenter` knockback.distance@enemy: unknown -> dropped [newer-kits fixer (replays)]
 - `Shifu.JavelinAbility.base.EnemyBehindWall` hit@enemy: yes [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
-- `Shifu.JavelinAbility.base.EnemyBehindWall` hit.tick@enemy: t15+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
+- `Shifu.JavelinAbility.base.EnemyBehindWall` hit.tick@enemy: t17+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
 - `Shifu.SpearSlingerJavelinAbility.recast.EnemyCenter` cast.started: unknown [evidence: library fixer, recasts are never started during the caster's own travel: 0/202 FrogLeapRecast, 0/238 DisplaceRecast, 0/66 JetPackUTurn, 0/48 LastMinute, 0/52 InstinctRecast, 0/41 DragonPalmRecast, 0/77 QuickStrike]; Hit-triggered window: enemy placed on the source's path, pressed after its flight (window opening not modelled: unknown) [evidence: newer-kits fixer, recasts needing a prior hit need a target]
 - `Shifu.SpearSlingerJavelinAbility.recast.EnemyEdge` cast.started: unknown [evidence: library fixer, recasts are never started during the caster's own travel: 0/202 FrogLeapRecast, 0/238 DisplaceRecast, 0/66 JetPackUTurn, 0/48 LastMinute, 0/52 InstinctRecast, 0/41 DragonPalmRecast, 0/77 QuickStrike]; Hit-triggered window: enemy placed on the source's path, pressed after its flight (window opening not modelled: unknown) [evidence: newer-kits fixer, recasts needing a prior hit need a target]
 - `Shifu.SpearSlingerJavelinAbility.recast.EnemyOut` cast.started: unknown [evidence: library fixer, recasts are never started during the caster's own travel: 0/202 FrogLeapRecast, 0/238 DisplaceRecast, 0/66 JetPackUTurn, 0/48 LastMinute, 0/52 InstinctRecast, 0/41 DragonPalmRecast, 0/77 QuickStrike]; Hit-triggered window: enemy placed on the source's path, pressed after its flight (window opening not modelled: unknown) [evidence: newer-kits fixer, recasts needing a prior hit need a target]
@@ -599,27 +599,27 @@ Corrected expectations: 545 in 259 scenarios.
 - `Sirius.SunlightAbility.base.Ally` buff:SunbathBuff@ally: yes -> no [kit fixer, first 11 kits (replays): SunbathBuff is a rite state buff]
 - `Sirius.SunlightAbility.base.Ally` duration:SunbathBuff@ally: 999+-0.011 -> dropped [kit fixer, first 11 kits (replays): SunbathBuff is a rite state buff]
 - `Sirius.LunarStrikeAbility.base.Ally` hit@ally: yes -> no [kit fixer, first 11 kits (replays) / Sirius kit gate: LunarStrike ShieldAmount is the enemy petrify shield]
-- `Sirius.LunarStrikeAbility.base.Ally` hit.tick@ally: t38+-1 -> dropped [kit fixer, first 11 kits (replays) / Sirius kit gate: LunarStrike ShieldAmount is the enemy petrify shield]
+- `Sirius.LunarStrikeAbility.base.Ally` hit.tick@ally: t40+-1 -> dropped [kit fixer, first 11 kits (replays) / Sirius kit gate: LunarStrike ShieldAmount is the enemy petrify shield]
 - `Sirius.LunarStrikeAbility.base.Ally` shield@ally: 20+-0.51 -> 0+-0.51 [kit fixer, first 11 kits (replays) / Sirius kit gate: LunarStrike ShieldAmount is the enemy petrify shield]
 - `Sirius.LunarStrikeAbility.base.Ally` shield@ally: 0+-0.51 -> dropped [kit fixer, first 11 kits (replays)]
 - `Sirius.DaybreakUpgrade.SunriseDaybreakAbility.rite-recast.Self` cast.started: yes [evidence: library fixer, recasts are never started during the caster's own travel: 0/202 FrogLeapRecast, 0/238 DisplaceRecast, 0/66 JetPackUTurn, 0/48 LastMinute, 0/52 InstinctRecast, 0/41 DragonPalmRecast, 0/77 QuickStrike]
 - `Sirius.LunarChargeUpgrade.LunarStrikeAbility.rite.Ally` hit@ally: yes -> no [kit fixer, first 11 kits (replays) / Sirius kit gate: LunarStrike ShieldAmount is the enemy petrify shield]
-- `Sirius.LunarChargeUpgrade.LunarStrikeAbility.rite.Ally` hit.tick@ally: t38+-1 -> dropped [kit fixer, first 11 kits (replays) / Sirius kit gate: LunarStrike ShieldAmount is the enemy petrify shield]
+- `Sirius.LunarChargeUpgrade.LunarStrikeAbility.rite.Ally` hit.tick@ally: t40+-1 -> dropped [kit fixer, first 11 kits (replays) / Sirius kit gate: LunarStrike ShieldAmount is the enemy petrify shield]
 - `Sirius.LunarChargeUpgrade.LunarStrikeAbility.rite.Ally` shield@ally: 20+-0.51 -> 0+-0.51 [kit fixer, first 11 kits (replays) / Sirius kit gate: LunarStrike ShieldAmount is the enemy petrify shield]
 - `Sirius.LunarChargeUpgrade.LunarStrikeAbility.rite.Ally` shield@ally: 0+-0.51 -> dropped [kit fixer, first 11 kits (replays)]
 - `Sirius.LunaticUpgrade.LesserLunarStrikeAbility.rite-recast.EnemyCenter` duration:LunarStrikePetrify@enemy: 2.2+-0.011 -> dropped [Sirius kit gate: targets already petrified by the same owner get nothing (MaxPerOwnerOnTarget 1); the prefix LunarStrike petrify holds]
-- `Sirius.LunaticUpgrade.LesserLunarStrikeAbility.rite-recast.EnemyCenter` hit.tick@enemy: t52+-1 -> dropped [Sirius kit gate: the recast lands on the target the prefix LunarStrike already petrified (same landing point), which gets nothing (MaxPerOwnerOnTarget 1): no landing event to time]
+- `Sirius.LunaticUpgrade.LesserLunarStrikeAbility.rite-recast.EnemyCenter` hit.tick@enemy: t55+-1 -> dropped [Sirius kit gate: the recast lands on the target the prefix LunarStrike already petrified (same landing point), which gets nothing (MaxPerOwnerOnTarget 1): no landing event to time]
 - `Sirius.LunaticUpgrade.LesserLunarStrikeAbility.rite-recast.Ally` hit@ally: yes -> no [kit fixer, first 11 kits (replays) / Sirius kit gate: LunarStrike ShieldAmount is the enemy petrify shield]
-- `Sirius.LunaticUpgrade.LesserLunarStrikeAbility.rite-recast.Ally` hit.tick@ally: t52+-1 -> dropped [kit fixer, first 11 kits (replays) / Sirius kit gate: LunarStrike ShieldAmount is the enemy petrify shield]
+- `Sirius.LunaticUpgrade.LesserLunarStrikeAbility.rite-recast.Ally` hit.tick@ally: t55+-1 -> dropped [kit fixer, first 11 kits (replays) / Sirius kit gate: LunarStrike ShieldAmount is the enemy petrify shield]
 - `Sirius.LunaticUpgrade.LesserLunarStrikeAbility.rite-recast.Ally` shield@ally: 20+-0.51 -> 0+-0.51 [kit fixer, first 11 kits (replays) / Sirius kit gate: LunarStrike ShieldAmount is the enemy petrify shield]
 - `Sirius.LunaticUpgrade.LesserLunarStrikeAbility.rite-recast.Ally` shield@ally: 0+-0.51 -> dropped [kit fixer, first 11 kits (replays)]
 - `Sirius.MoonlightUpgrade.LunarStrikeAbility.rite.Ally` hit@ally: yes -> no [kit fixer, first 11 kits (replays) / Sirius kit gate: LunarStrike ShieldAmount is the enemy petrify shield]
-- `Sirius.MoonlightUpgrade.LunarStrikeAbility.rite.Ally` hit.tick@ally: t38+-1 -> dropped [kit fixer, first 11 kits (replays) / Sirius kit gate: LunarStrike ShieldAmount is the enemy petrify shield]
+- `Sirius.MoonlightUpgrade.LunarStrikeAbility.rite.Ally` hit.tick@ally: t40+-1 -> dropped [kit fixer, first 11 kits (replays) / Sirius kit gate: LunarStrike ShieldAmount is the enemy petrify shield]
 - `Sirius.MoonlightUpgrade.LunarStrikeAbility.rite.Ally` shield@ally: 20+-0.51 -> 0+-0.51 [kit fixer, first 11 kits (replays) / Sirius kit gate: LunarStrike ShieldAmount is the enemy petrify shield]
 - `Sirius.MoonlightUpgrade.LunarStrikeAbility.rite.Ally` shield@ally: 0+-0.51 -> dropped [kit fixer, first 11 kits (replays)]
 - `Sirius.MoonStoneUpgrade.LunarStrikeAbility.rite.EnemyCenter` duration:LunarStrikePetrify@enemy: 3+-0.011 -> 3.5+-0.011 [kit fixer, first 11 kits (replays): rite constants read by scripts (MoonStone BonusDuration)]
 - `Sirius.MoonStoneUpgrade.LunarStrikeAbility.rite.Ally` hit@ally: yes -> no [kit fixer, first 11 kits (replays) / Sirius kit gate: LunarStrike ShieldAmount is the enemy petrify shield]
-- `Sirius.MoonStoneUpgrade.LunarStrikeAbility.rite.Ally` hit.tick@ally: t38+-1 -> dropped [kit fixer, first 11 kits (replays) / Sirius kit gate: LunarStrike ShieldAmount is the enemy petrify shield]
+- `Sirius.MoonStoneUpgrade.LunarStrikeAbility.rite.Ally` hit.tick@ally: t40+-1 -> dropped [kit fixer, first 11 kits (replays) / Sirius kit gate: LunarStrike ShieldAmount is the enemy petrify shield]
 - `Sirius.MoonStoneUpgrade.LunarStrikeAbility.rite.Ally` shield@ally: 20+-0.51 -> 0+-0.51 [kit fixer, first 11 kits (replays) / Sirius kit gate: LunarStrike ShieldAmount is the enemy petrify shield]
 - `Sirius.MoonStoneUpgrade.LunarStrikeAbility.rite.Ally` shield@ally: 0+-0.51 -> dropped [kit fixer, first 11 kits (replays)]
 - `Sirius.RadianceUpgrade.SunlightAbility.rite.Ally` buff:SunbathBuff@ally: yes -> no [kit fixer, first 11 kits (replays): SunbathBuff is a rite state buff]
@@ -712,7 +712,7 @@ Corrected expectations: 545 in 259 scenarios.
 <details><summary>Varesh (13 scenarios)</summary>
 
 - `Varesh.HandOfPunishmentAbility.EX.ex.EnemyBehindWall` hit@enemy: yes [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
-- `Varesh.HandOfPunishmentAbility.EX.ex.EnemyBehindWall` hit.tick@enemy: t22+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
+- `Varesh.HandOfPunishmentAbility.EX.ex.EnemyBehindWall` hit.tick@enemy: t24+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
 - `Varesh.ShatterAbility.base.EnemyCenter` buff:Silence@enemy: yes -> no [library fixer (replays): Shatter/Crush do not apply HandOfCorruption/HandOfJudgement; Varesh kit gate: consume Judgement -> Silence, Corruption -> GradualSlow]
 - `Varesh.ShatterAbility.base.EnemyCenter` duration:Silence@enemy: 0.5+-0.011 -> dropped [library fixer (replays): Shatter/Crush do not apply HandOfCorruption/HandOfJudgement; Varesh kit gate: consume Judgement -> Silence, Corruption -> GradualSlow]
 - `Varesh.ShatterAbility.base.EnemyCenter` buff:GradualSlow@enemy: yes -> no [library fixer (replays): Shatter/Crush do not apply HandOfCorruption/HandOfJudgement; Varesh kit gate: consume Judgement -> Silence, Corruption -> GradualSlow]
@@ -747,32 +747,32 @@ Corrected expectations: 545 in 259 scenarios.
 <details><summary>Zander (10 scenarios)</summary>
 
 - `Zander.GrandConjurationAbility.base.EnemyBehindWall` hit@enemy: yes [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.2)
-- `Zander.GrandConjurationAbility.base.EnemyBehindWall` hit.tick@enemy: t36+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.2)
+- `Zander.GrandConjurationAbility.base.EnemyBehindWall` hit.tick@enemy: t38+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.2)
 - `Zander.GrandConjurationAbility.base.EnemyBehindWall` knockback.distance@enemy: 0.6+-0.35 -> unknown [rig: behind-wall dummy pose overlaps map geometry (MapCollisionRadius 0.6), knockback starts with a push-out]
 - `Zander.MindgameAbility.EX.ex.EnemyCenter` hit@enemy: yes -> no [data-only: MindgameThrow MaxRange 0 / TimeUntilHit 0 lands on Zander's pose the tick after the release (as MirrorImageThrow, v410 StartPosition = TargetPosition 'TargetFromHost'), Radius 0.5 reaches no enemy; the MindgameIllusion2 clone still spawns]
-- `Zander.MindgameAbility.EX.ex.EnemyCenter` hit.tick@enemy: t6+-1 -> dropped [data-only: MindgameThrow MaxRange 0 / TimeUntilHit 0 lands on Zander's pose the tick after the release (as MirrorImageThrow, v410 StartPosition = TargetPosition 'TargetFromHost'), Radius 0.5 reaches no enemy; the MindgameIllusion2 clone still spawns]
+- `Zander.MindgameAbility.EX.ex.EnemyCenter` hit.tick@enemy: t8+-1 -> dropped [data-only: MindgameThrow MaxRange 0 / TimeUntilHit 0 lands on Zander's pose the tick after the release (as MirrorImageThrow, v410 StartPosition = TargetPosition 'TargetFromHost'), Radius 0.5 reaches no enemy; the MindgameIllusion2 clone still spawns]
 - `Zander.MindgameAbility.EX.ex.EnemyEdge` hit@enemy: yes -> no [data-only: MindgameThrow MaxRange 0 / TimeUntilHit 0 lands on Zander's pose the tick after the release (as MirrorImageThrow, v410 StartPosition = TargetPosition 'TargetFromHost'), Radius 0.5 reaches no enemy; the MindgameIllusion2 clone still spawns]
-- `Zander.MindgameAbility.EX.ex.EnemyEdge` hit.tick@enemy: t6+-1 -> dropped [data-only: MindgameThrow MaxRange 0 / TimeUntilHit 0 lands on Zander's pose the tick after the release (as MirrorImageThrow, v410 StartPosition = TargetPosition 'TargetFromHost'), Radius 0.5 reaches no enemy; the MindgameIllusion2 clone still spawns]
+- `Zander.MindgameAbility.EX.ex.EnemyEdge` hit.tick@enemy: t8+-1 -> dropped [data-only: MindgameThrow MaxRange 0 / TimeUntilHit 0 lands on Zander's pose the tick after the release (as MirrorImageThrow, v410 StartPosition = TargetPosition 'TargetFromHost'), Radius 0.5 reaches no enemy; the MindgameIllusion2 clone still spawns]
 - `Zander.MindgameAbility.EX.ex.EnemyOut` buff:MindgameIllusion2@caster: no -> yes [data-only: CreateObject MindgameIllusion2 (Target = owner) on every landing]
 - `Zander.SheepTrickAbility.base.Ally` hit@ally: yes -> no [kit fixer, first 11 kits (replays): SheepTrick affects enemies only]
-- `Zander.SheepTrickAbility.base.Ally` hit.tick@ally: t38+-1 -> dropped [kit fixer, first 11 kits (replays): SheepTrick affects enemies only]
+- `Zander.SheepTrickAbility.base.Ally` hit.tick@ally: t40+-1 -> dropped [kit fixer, first 11 kits (replays): SheepTrick affects enemies only]
 - `Zander.SheepTrickAbility.base.Ally` duration:ThePrestige@ally: unknown -> dropped [kit fixer, first 11 kits (replays): SheepTrick affects enemies only]
 - `Zander.SheepTrickAbility.base.Ally` buff:ThePrestige@ally: unknown unknown -> unknown [kit fixer, first 11 kits (replays): SheepTrick affects enemies only]
 - `Zander.ThePrestigeAbility.ultimate.EnemyOut` buff:ThePrestige@caster: no -> yes [kit fixer, first 11 kits (replays): ThePrestige spawns regardless of the target range]
 - `Zander.LastingFormUpgrade.SheepTrickAbility.rite.Ally` hit@ally: yes -> no [kit fixer, first 11 kits (replays): SheepTrick affects enemies only]
-- `Zander.LastingFormUpgrade.SheepTrickAbility.rite.Ally` hit.tick@ally: t38+-1 -> dropped [kit fixer, first 11 kits (replays): SheepTrick affects enemies only]
+- `Zander.LastingFormUpgrade.SheepTrickAbility.rite.Ally` hit.tick@ally: t40+-1 -> dropped [kit fixer, first 11 kits (replays): SheepTrick affects enemies only]
 - `Zander.LastingFormUpgrade.SheepTrickAbility.rite.Ally` duration:ThePrestige@ally: unknown -> dropped [kit fixer, first 11 kits (replays): SheepTrick affects enemies only]
 - `Zander.LastingFormUpgrade.SheepTrickAbility.rite.Ally` buff:ThePrestige@ally: unknown unknown -> unknown [kit fixer, first 11 kits (replays): SheepTrick affects enemies only]
 - `Zander.LeadAstrayUpgrade.SheepTrickAbility.rite.Ally` hit@ally: yes -> no [kit fixer, first 11 kits (replays): SheepTrick affects enemies only]
-- `Zander.LeadAstrayUpgrade.SheepTrickAbility.rite.Ally` hit.tick@ally: t38+-1 -> dropped [kit fixer, first 11 kits (replays): SheepTrick affects enemies only]
+- `Zander.LeadAstrayUpgrade.SheepTrickAbility.rite.Ally` hit.tick@ally: t40+-1 -> dropped [kit fixer, first 11 kits (replays): SheepTrick affects enemies only]
 - `Zander.LeadAstrayUpgrade.SheepTrickAbility.rite.Ally` duration:ThePrestige@ally: unknown -> dropped [kit fixer, first 11 kits (replays): SheepTrick affects enemies only]
 - `Zander.LeadAstrayUpgrade.SheepTrickAbility.rite.Ally` buff:ThePrestige@ally: unknown unknown -> unknown [kit fixer, first 11 kits (replays): SheepTrick affects enemies only]
 - `Zander.TheBigStageUpgrade.SheepTrickTheBigStageAbility.rite-replace.Ally` hit@ally: yes -> no [kit fixer, first 11 kits (replays): SheepTrick affects enemies only]
-- `Zander.TheBigStageUpgrade.SheepTrickTheBigStageAbility.rite-replace.Ally` hit.tick@ally: t38+-1 -> dropped [kit fixer, first 11 kits (replays): SheepTrick affects enemies only]
+- `Zander.TheBigStageUpgrade.SheepTrickTheBigStageAbility.rite-replace.Ally` hit.tick@ally: t40+-1 -> dropped [kit fixer, first 11 kits (replays): SheepTrick affects enemies only]
 - `Zander.TheBigStageUpgrade.SheepTrickTheBigStageAbility.rite-replace.Ally` duration:ThePrestige@ally: unknown -> dropped [kit fixer, first 11 kits (replays): SheepTrick affects enemies only]
 - `Zander.TheBigStageUpgrade.SheepTrickTheBigStageAbility.rite-replace.Ally` buff:ThePrestige@ally: unknown unknown -> unknown [kit fixer, first 11 kits (replays): SheepTrick affects enemies only]
 - `Zander.TransformationSicknessUpgrade.SheepTrickAbility.rite.Ally` hit@ally: yes -> no [kit fixer, first 11 kits (replays): SheepTrick affects enemies only]
-- `Zander.TransformationSicknessUpgrade.SheepTrickAbility.rite.Ally` hit.tick@ally: t38+-1 -> dropped [kit fixer, first 11 kits (replays): SheepTrick affects enemies only]
+- `Zander.TransformationSicknessUpgrade.SheepTrickAbility.rite.Ally` hit.tick@ally: t40+-1 -> dropped [kit fixer, first 11 kits (replays): SheepTrick affects enemies only]
 - `Zander.TransformationSicknessUpgrade.SheepTrickAbility.rite.Ally` duration:ThePrestige@ally: unknown -> dropped [kit fixer, first 11 kits (replays): SheepTrick affects enemies only]
 - `Zander.TransformationSicknessUpgrade.SheepTrickAbility.rite.Ally` buff:ThePrestige@ally: unknown unknown -> unknown [kit fixer, first 11 kits (replays): SheepTrick affects enemies only]
 
@@ -1003,12 +1003,12 @@ Evidence: `replay` = the item (ability, cast object or rite) has v410/v409 repla
 | Freya | TorrentUpgrade | rite | Travel | Kits/Freya | drill-only | 1 | 1 | 0 | 0 |
 | Freya | TwinHammersUpgrade | rite | Projectile | Kits/Freya | drill-only | 1 | 1 | 0 | 0 |
 | Iva | BoomstickAbility | ability | Generic | - | drill-only | 1 | 1 | 0 | 0 |
-| Iva | ConcussionShotAbility | ability | Projectile | Kits/Iva | drill-only | 5 | 5 | 0 | 0 |
+| Iva | ConcussionShotAbility | ability | Projectile | Kits/Iva | replay | 5 | 5 | 0 | 0 |
 | Iva | FlameThrowerAbility | ability | Channel | Kits/Iva | replay | 3 | 3 | 0 | 0 |
 | Iva | JetPackAbility | ability | Travel | Kits/Iva | replay | 2 | 2 | 0 | 0 |
 | Iva | MachineGunAbility | ability | Channel | - | drill-only | 3 | 3 | 0 | 0 |
 | Iva | RocketLauncherAbility | ability | Projectile | Kits/Iva | replay | 5 | 5 | 0 | 0 |
-| Iva | TazerAbility | ability | Projectile:Bouncing | Kits/Iva | drill-only | 3 | 3 | 0 | 0 |
+| Iva | TazerAbility | ability | Projectile:Bouncing | Kits/Iva | replay | 3 | 3 | 0 | 0 |
 | Iva | TractorBeamAbility | ability | Channel | Kits/Iva | replay | 2 | 2 | 0 | 0 |
 | Iva | ZapAbility | ability | Generic | - | drill-only | 1 | 1 | 0 | 0 |
 | Iva | AllSystemsOperationalUpgrade | rite | Channel | - | drill-only | 1 | 1 | 0 | 0 |
@@ -1492,10 +1492,10 @@ Evidence: `replay` = the item (ability, cast object or rite) has v410/v409 repla
 | Ulric | RadiantShieldUpgrade | rite | Channel | Kits/Ulric | drill-only | 1 | 1 | 0 | 0 |
 | Ulric | RighteousnessUpgrade | rite | Channel | Kits/Ulric | drill-only | 1 | 1 | 0 | 0 |
 | Ulric | VindicatorUpgrade | rite | Travel | Kits/Ulric | drill-only | 1 | 1 | 0 | 0 |
-| Varesh | CrushAbility | ability | Throw | Kits/Varesh | drill-only | 6 | 6 | 0 | 0 |
+| Varesh | CrushAbility | ability | Throw | Kits/Varesh | replay | 6 | 6 | 0 | 0 |
 | Varesh | HandOfCorruptionAbility | ability | Projectile | Kits/Varesh | replay | 4 | 4 | 0 | 0 |
 | Varesh | HandOfJudgementAbility | ability | Projectile | Kits/Varesh | replay | 4 | 4 | 0 | 0 |
-| Varesh | HandOfPunishmentAbility | ability | Projectile | Kits/Varesh | drill-only | 6 | 6 | 0 | 0 |
+| Varesh | HandOfPunishmentAbility | ability | Projectile | Kits/Varesh | replay | 6 | 6 | 0 | 0 |
 | Varesh | InhibitorsGuardAbility | ability | Generic | - | drill-only | 1 | 1 | 0 | 0 |
 | Varesh | KineticEnergyAbility | ability | Travel | Kits/Varesh | replay | 2 | 2 | 0 | 0 |
 | Varesh | PowersCombinedAbility | ability | Travel | Kits/Varesh | replay | 5 | 5 | 0 | 0 |
@@ -1554,7 +1554,7 @@ Evidence: `replay` = the item (ability, cast object or rite) has v410/v409 repla
 | Destiny | 7 / 2 | 0 / 19 | 52 / 0 / 0 |
 | Ezmo | 6 / 4 | 0 / 16 | 48 / 0 / 0 |
 | Freya | 11 / 0 | 5 / 11 | 65 / 0 / 0 |
-| Iva | 4 / 5 | 0 / 17 | 42 / 0 / 0 |
+| Iva | 6 / 3 | 0 / 17 | 42 / 0 / 0 |
 | Jade | 9 / 1 | 0 / 17 | 56 / 0 / 0 |
 | Jamila | 11 / 1 | 0 / 20 | 61 / 0 / 2 |
 | Jumong | 5 / 7 | 0 / 15 | 58 / 0 / 12 |
@@ -1572,7 +1572,7 @@ Evidence: `replay` = the item (ability, cast object or rite) has v410/v409 repla
 | Taya | 6 / 3 | 0 / 16 | 42 / 0 / 0 |
 | Thorn | 9 / 3 | 5 / 11 | 64 / 0 / 0 |
 | Ulric | 11 / 0 | 5 / 12 | 46 / 0 / 0 |
-| Varesh | 6 / 3 | 0 / 15 | 50 / 0 / 0 |
+| Varesh | 8 / 1 | 0 / 15 | 50 / 0 / 0 |
 | Zander | 7 / 2 | 5 / 11 | 52 / 0 / 0 |
 
 ## Failures (first divergence)

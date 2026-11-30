@@ -1194,7 +1194,7 @@
  },
  "expiry": {
   "summary": {
-   "pass": 1741,
+   "pass": 1858,
    "total": 3793
   },
   "rule": "world clock: first tick with ms-spawnMs \u003e= 1000*Duration; Ticks+DestroyAfterTicks: last tick fires when (age+dt) \u003e= Duration",
@@ -1240,7 +1240,9 @@
     "removed before predicted (no prediction reached)": 31
    },
    "ExtendedCelestialSplit": {
-    "no duration expiry (DestroyAfterDuration false)": 67
+    "fail: late by 1": 16,
+    "fail: removed 16 ticks after prediction": 1,
+    "pass": 50
    },
    "MountBuff": {
     "removed before predicted (no prediction reached)": 66
@@ -1263,7 +1265,9 @@
     "removed before predicted (no prediction reached)": 24
    },
    "GlacialPrism": {
-    "no duration expiry (DestroyAfterDuration false)": 52
+    "fail: removed 3 ticks after prediction": 1,
+    "no duration expiry (DestroyAfterDuration false)": 4,
+    "pass": 47
    },
    "SunriseTrance": {
     "pass": 21,
@@ -1419,7 +1423,12 @@
     "removed before predicted (no prediction reached)": 16
    },
    "MirrorImage": {
-    "no duration expiry (DestroyAfterDuration false)": 20
+    "fail: late by 1": 1,
+    "fail: late by 2": 1,
+    "fail: removed 3 ticks after prediction": 1,
+    "fail: removed 6 ticks after prediction": 1,
+    "no duration expiry (DestroyAfterDuration false)": 2,
+    "pass": 14
    },
    "MirrorImageMoveBuff": {
     "no duration expiry (DestroyAfterDuration false)": 20
@@ -1517,7 +1526,10 @@
     "pass": 9
    },
    "ThePrestige": {
-    "no duration expiry (DestroyAfterDuration false)": 8
+    "fail: late by 2": 1,
+    "fail: removed 6 ticks after prediction": 1,
+    "fail: removed 9 ticks after prediction": 1,
+    "pass": 5
    },
    "ThePrestigeTextBuff": {
     "pass": 8
@@ -1595,7 +1607,7 @@
     "pass": 1
    },
    "RabbitFormBuff": {
-    "no duration expiry (DestroyAfterDuration false)": 1
+    "pass": 1
    },
    "SanctuaryShield": {
     "pass": 1
@@ -1641,8 +1653,16 @@
    "Stun": {
     "30*Duration pass": 68
    },
+   "ExtendedCelestialSplit": {
+    "30*Duration fail": 17,
+    "30*Duration pass": 50
+   },
    "FireStormWildfireChannel": {
     "30*Duration fail": 51
+   },
+   "GlacialPrism": {
+    "30*Duration fail": 4,
+    "30*Duration pass": 44
    },
    "Weaken": {
     "30*Duration fail": 46
@@ -1734,6 +1754,10 @@
    "Lightbringer": {
     "30*Duration fail": 18
    },
+   "MirrorImage": {
+    "30*Duration fail": 17,
+    "30*Duration pass": 1
+   },
    "MirrorImageTextBuff": {
     "30*Duration fail": 18
    },
@@ -1794,6 +1818,9 @@
    "Pixie": {
     "30*Duration fail": 9
    },
+   "ThePrestige": {
+    "30*Duration fail": 8
+   },
    "ThePrestigeTextBuff": {
     "30*Duration fail": 8
    },
@@ -1840,6 +1867,9 @@
     "30*Duration pass": 1
    },
    "IceBlock": {
+    "30*Duration fail": 1
+   },
+   "RabbitFormBuff": {
     "30*Duration fail": 1
    },
    "SanctuaryShield": {
@@ -5306,6 +5336,17 @@
    "Swordmaster t19466 base 4.1 pred 4.10 obs 2.37 mods []",
    "Swordmaster t19467 base 4.1 pred 4.10 obs 2.51 mods []"
   ],
+  "expiry:ThePrestige": [
+   "spawn t3729 D 6 pred 3906 (Expired) obs 3908",
+   "spawn t9483 D 6 pred 9660 (Expired) obs 9669",
+   "spawn t14512 D 6 pred 14689 (Expired) obs 14695"
+  ],
+  "expiry:MirrorImage": [
+   "spawn t3787 D 4 pred 3905 (Expired) obs 3908",
+   "spawn t7664 D 4 pred 7782 (Expired) obs 7784",
+   "spawn t8391 D 4 pred 8509 (Expired) obs 8515",
+   "spawn t11065 D 4 pred 11183 (Expired) obs 11184"
+  ],
   "expiry:WrathOfTheTigerAreaSlash": [
    "spawn t5288 D 3 pred 5376 (TicksDone) obs 5377"
   ],
@@ -5316,6 +5357,20 @@
   "expiry:SheepTrickDebuff": [
    "spawn t7414 D 2.20000004768372 pred 7475 (DamageBreak) obs 7476",
    "spawn t13096 D 2.20000004768372 pred 13096 (DamageBreak) obs 13161"
+  ],
+  "expiry:ExtendedCelestialSplit": [
+   "spawn t8958 D 0.540000021457672 pred 8974 (Expired) obs 8975",
+   "spawn t16948 D 0.540000021457672 pred 16964 (Expired) obs 16965",
+   "spawn t18335 D 0.540000021457672 pred 18351 (Expired) obs 18352",
+   "spawn t18657 D 0.540000021457672 pred 18673 (Expired) obs 18674",
+   "spawn t19066 D 0.540000021457672 pred 19082 (Expired) obs 19083",
+   "spawn t2954 D 0.540000021457672 pred 2970 (Expired) obs 2971",
+   "spawn t5954 D 0.540000021457672 pred 5970 (Expired) obs 5971",
+   "spawn t7961 D 0.540000021457672 pred 7977 (Expired) obs 7978",
+   "spawn t8295 D 0.529999971389771 pred 8311 (Expired) obs 8327",
+   "spawn t11827 D 0.540000021457672 pred 11843 (Expired) obs 11844",
+   "spawn t12816 D 0.540000021457672 pred 12832 (Expired) obs 12833",
+   "spawn t16201 D 0.540000021457672 pred 16217 (Expired) obs 16218"
   ],
   "expiry:MirrorImageTextBuff": [
    "spawn t11065 D 4 pred 11183 (Expired) obs 11184"
@@ -7953,6 +8008,9 @@
    "spawn t18868 D 2.20000004768372 pred 18868 (DamageBreak) obs 18933",
    "spawn t22334 D 2.20000004768372 pred 22334 (DamageBreak) obs 22396",
    "spawn t1604 D 2.20000004768372 pred 1604 (DamageBreak) obs 1652"
+  ],
+  "expiry:GlacialPrism": [
+   "spawn t8951 D 1.39999997615814 pred 8993 (Expired) obs 8996"
   ],
   "speed:AegisOfValorBuff+ArenaInventoryManagerBuff+MountBuff": [
    "Paladin t1744 base 3.9 pred 6.17 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1731, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1730]",

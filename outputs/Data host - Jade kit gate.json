@@ -1,293 +1,93 @@
 {
   "scope": "Jade kit scripts (dataserver/Kits/Jade; retail folder Characters\\Gunner, champion type Gunner 65687534) replay-seeded against the v409 recordings with a Gunner (no v410 evidence exists), decoded with the v409 schema (dataserver/data/v409). Effects predicted by the scripts are compared with the recorded server on the same tick. Flights use the Projectile component on the recorded spawn seed; pierce hits use the synced Targets list.",
   "summary": {
-    "recordings": 40,
-    "kitTableChecks": 39985,
-    "kitTablePass": 38477,
+    "recordings": 36,
+    "kitTableChecks": 32910,
+    "kitTablePass": 31669,
     "kitTableRate": 96.23,
-    "allAttributedChecks": 42836,
-    "allAttributedPass": 40662,
-    "allAttributedRate": 94.92
+    "allAttributedChecks": 35283,
+    "allAttributedPass": 33503,
+    "allAttributedRate": 94.96
   },
   "coverage": {
     "BlastVault": {
-      "spawned": 187,
-      "scripted": 187
+      "spawned": 152,
+      "scripted": 152
     },
     "DisablingShot": {
-      "spawned": 609,
-      "scripted": 609
+      "spawned": 490,
+      "scripted": 490
     },
     "DriveDebuff": {
-      "spawned": 1499,
+      "spawned": 1199,
       "scripted": 0
     },
     "ExplosiveShellsChannel": {
-      "spawned": 129,
-      "scripted": 129
+      "spawned": 102,
+      "scripted": 102
     },
     "ExplosiveShellsProjectile": {
-      "spawned": 430,
-      "scripted": 430
+      "spawned": 352,
+      "scripted": 352
     },
     "ExtendedBlastVault": {
-      "spawned": 404,
-      "scripted": 404
+      "spawned": 313,
+      "scripted": 313
     },
     "FarewellPresentArea": {
       "spawned": 56,
       "scripted": 0
     },
     "JunkShot": {
-      "spawned": 621,
-      "scripted": 621
+      "spawned": 477,
+      "scripted": 477
     },
     "LesserStealth": {
       "spawned": 182,
       "scripted": 182
     },
     "RevolverShot": {
-      "spawned": 6432,
-      "scripted": 6432
+      "spawned": 5394,
+      "scripted": 5394
     },
     "RevolverShotRecharge": {
-      "spawned": 13305,
+      "spawned": 11133,
       "scripted": 0
     },
     "RevolverShotSecond": {
-      "spawned": 6104,
-      "scripted": 6104
+      "spawned": 5133,
+      "scripted": 5133
     },
     "SmokeBomb": {
-      "spawned": 3,
-      "scripted": 3
+      "spawned": 2,
+      "scripted": 2
     },
     "SmokeBombShield": {
-      "spawned": 3,
+      "spawned": 2,
       "scripted": 0
     },
     "SnapShot": {
-      "spawned": 190,
-      "scripted": 190
+      "spawned": 150,
+      "scripted": 150
     },
     "Snipe": {
-      "spawned": 347,
-      "scripted": 347
+      "spawned": 288,
+      "scripted": 288
     },
     "SpellBlockersDelight": {
-      "spawned": 74,
+      "spawned": 47,
       "scripted": 0
     },
     "Stealth": {
-      "spawned": 340,
-      "scripted": 340
+      "spawned": 274,
+      "scripted": 274
     },
     "SurpriseShot": {
-      "spawned": 61,
+      "spawned": 24,
       "scripted": 0
     }
   },
   "replays": [
-    {
-      "recording": "240325-061509.clientreplay",
-      "set": "installed",
-      "map": "73bcf75c6bc6e8e4b95ce6f69035beca",
-      "matchType": "PRIVATE",
-      "gunner": [
-        "26:1",
-        "709:1",
-        "684:2"
-      ],
-      "ticks": 11538,
-      "scriptedObjects": 331,
-      "rites": {
-        "26:1": [
-          "SurpriseShotUpgrade",
-          "DelightUpgrade",
-          "AmbushUpgrade",
-          "ExplosiveJumpUpgrade",
-          "BlackPowderUpgrade"
-        ],
-        "709:1": [
-          "SurpriseShotUpgrade",
-          "DelightUpgrade",
-          "AmbushUpgrade",
-          "ExplosiveJumpUpgrade",
-          "BlackPowderUpgrade"
-        ],
-        "684:2": [
-          "SurpriseShotUpgrade",
-          "DelightUpgrade",
-          "AmbushUpgrade",
-          "ExplosiveJumpUpgrade",
-          "BlackPowderUpgrade"
-        ]
-      }
-    },
-    {
-      "recording": "240325-062249.clientreplay",
-      "set": "installed",
-      "map": "960a7618e93c75a409682d4b43d3ff3b",
-      "matchType": "PRIVATE",
-      "gunner": [
-        "26:1",
-        "186:2",
-        "107:3"
-      ],
-      "ticks": 12230,
-      "scriptedObjects": 504,
-      "rites": {
-        "26:1": [
-          "DriveUpgrade",
-          "ShadowShotUpgrade",
-          "ExplosiveJumpUpgrade",
-          "DesperadoUpgrade",
-          "BlackPowderUpgrade"
-        ],
-        "186:2": [
-          "DriveUpgrade",
-          "ShadowShotUpgrade",
-          "ExplosiveJumpUpgrade",
-          "DesperadoUpgrade",
-          "BlackPowderUpgrade"
-        ],
-        "107:3": [
-          "DriveUpgrade",
-          "ShadowShotUpgrade",
-          "ExplosiveJumpUpgrade",
-          "DesperadoUpgrade",
-          "BlackPowderUpgrade"
-        ]
-      }
-    },
-    {
-      "recording": "240325-063225.clientreplay",
-      "set": "installed",
-      "map": "037fef0229571e24f81a9bc09463dd00",
-      "matchType": "PRIVATE",
-      "gunner": [
-        "20:1",
-        "26:1",
-        "563:2",
-        "640:2",
-        "416:4",
-        "421:4",
-        "263:6",
-        "260:6",
-        "125:8",
-        "350:8"
-      ],
-      "ticks": 24039,
-      "scriptedObjects": 1557,
-      "rites": {
-        "26:1": [
-          "DriveUpgrade",
-          "ShadowShotUpgrade",
-          "ExplosiveJumpUpgrade",
-          "DesperadoUpgrade",
-          "BlackPowderUpgrade"
-        ],
-        "20:1": [
-          "AmbushUpgrade",
-          "DelightUpgrade",
-          "DesperadoUpgrade",
-          "DeadlyFocusUpgrade",
-          "SurpriseShotUpgrade"
-        ],
-        "640:2": [
-          "DriveUpgrade",
-          "ShadowShotUpgrade",
-          "ExplosiveJumpUpgrade",
-          "DesperadoUpgrade",
-          "BlackPowderUpgrade"
-        ],
-        "563:2": [
-          "AmbushUpgrade",
-          "DelightUpgrade",
-          "DesperadoUpgrade",
-          "DeadlyFocusUpgrade",
-          "SurpriseShotUpgrade"
-        ],
-        "416:4": [
-          "DriveUpgrade",
-          "ShadowShotUpgrade",
-          "ExplosiveJumpUpgrade",
-          "DesperadoUpgrade",
-          "BlackPowderUpgrade"
-        ],
-        "421:4": [
-          "AmbushUpgrade",
-          "DelightUpgrade",
-          "DesperadoUpgrade",
-          "DeadlyFocusUpgrade",
-          "SurpriseShotUpgrade"
-        ],
-        "263:6": [
-          "DriveUpgrade",
-          "ShadowShotUpgrade",
-          "ExplosiveJumpUpgrade",
-          "DesperadoUpgrade",
-          "BlackPowderUpgrade"
-        ],
-        "260:6": [
-          "AmbushUpgrade",
-          "DelightUpgrade",
-          "DesperadoUpgrade",
-          "DeadlyFocusUpgrade",
-          "SurpriseShotUpgrade"
-        ],
-        "125:8": [
-          "AmbushUpgrade",
-          "DelightUpgrade",
-          "DesperadoUpgrade",
-          "DeadlyFocusUpgrade",
-          "SurpriseShotUpgrade"
-        ],
-        "350:8": [
-          "DriveUpgrade",
-          "ShadowShotUpgrade",
-          "ExplosiveJumpUpgrade",
-          "DesperadoUpgrade",
-          "BlackPowderUpgrade"
-        ]
-      }
-    },
-    {
-      "recording": "240402-044051.clientreplay",
-      "set": "installed",
-      "map": "57dc9d3101e7b674c85ef137baf34e9e",
-      "matchType": "PRIVATE",
-      "gunner": [
-        "34:1",
-        "359:2",
-        "104:3"
-      ],
-      "ticks": 9730,
-      "scriptedObjects": 277,
-      "rites": {
-        "34:1": [
-          "DriveUpgrade",
-          "ShadowShotUpgrade",
-          "ExplosiveJumpUpgrade",
-          "DesperadoUpgrade",
-          "BlackPowderUpgrade"
-        ],
-        "359:2": [
-          "DriveUpgrade",
-          "ShadowShotUpgrade",
-          "ExplosiveJumpUpgrade",
-          "DesperadoUpgrade",
-          "BlackPowderUpgrade"
-        ],
-        "104:3": [
-          "DriveUpgrade",
-          "ShadowShotUpgrade",
-          "ExplosiveJumpUpgrade",
-          "DesperadoUpgrade",
-          "BlackPowderUpgrade"
-        ]
-      }
-    },
     {
       "recording": "240403-051412.clientreplay",
       "set": "installed",
@@ -1523,22 +1323,22 @@
       "decision": "script",
       "mechanism": "flight = Projectile (consumed by the first hit); Damage 6 + EnergyGain 3; BlastingPistolsBuff +2/+2 for ShotCount 4 shots; Drive DriveDebuff per hit; Gunslinger -0.25 s Stealth cooldown (not on the wire)",
       "status": "scripted, gated",
-      "spawnsSeen": 6432,
-      "checks": 13706,
-      "pass": 13317,
-      "rate": 97.16,
+      "spawnsSeen": 5394,
+      "checks": 11434,
+      "pass": 11089,
+      "rate": 96.98,
       "byCheck": {
-        "RevolverShot|buff:DriveDebuff": "757/763",
-        "RevolverShot|buff:Haste": "13/25",
-        "RevolverShot|consume:DriveDebuff": "14/26",
-        "RevolverShot|damage": "2877/2911",
-        "RevolverShot|damage(dummy health)": "636/649",
-        "RevolverShot|duration:Haste": "13/13",
-        "RevolverShot|energy": "2875/2887",
-        "RevolverShot|flight:hit": "3443/3569",
-        "RevolverShot|flight:other(consistent)": "151/154",
-        "RevolverShot|flight:rangeEnd": "2276/2336",
-        "RevolverShot|flight:wall": "262/373"
+        "RevolverShot|buff:DriveDebuff": "636/642",
+        "RevolverShot|buff:Haste": "8/17",
+        "RevolverShot|consume:DriveDebuff": "9/18",
+        "RevolverShot|damage": "2395/2425",
+        "RevolverShot|damage(dummy health)": "513/524",
+        "RevolverShot|duration:Haste": "8/8",
+        "RevolverShot|energy": "2395/2406",
+        "RevolverShot|flight:hit": "2843/2956",
+        "RevolverShot|flight:other(consistent)": "139/142",
+        "RevolverShot|flight:rangeEnd": "1931/1985",
+        "RevolverShot|flight:wall": "212/311"
       }
     },
     {
@@ -1547,22 +1347,22 @@
       "decision": "script",
       "mechanism": "same script (alternating barrel, SpawnOffset +0.15)",
       "status": "scripted, gated",
-      "spawnsSeen": 6104,
-      "checks": 13529,
-      "pass": 13107,
-      "rate": 96.88,
+      "spawnsSeen": 5133,
+      "checks": 11243,
+      "pass": 10887,
+      "rate": 96.83,
       "byCheck": {
-        "RevolverShotSecond|buff:DriveDebuff": "282/289",
-        "RevolverShotSecond|buff:Haste": "344/367",
-        "RevolverShotSecond|consume:DriveDebuff": "355/374",
-        "RevolverShotSecond|damage": "2688/2721",
-        "RevolverShotSecond|damage(dummy health)": "602/616",
-        "RevolverShotSecond|duration:Haste": "344/344",
-        "RevolverShotSecond|energy": "2702/2714",
-        "RevolverShotSecond|flight:hit": "3209/3348",
-        "RevolverShotSecond|flight:other(consistent)": "127/127",
-        "RevolverShotSecond|flight:rangeEnd": "2225/2290",
-        "RevolverShotSecond|flight:wall": "229/339"
+        "RevolverShotSecond|buff:DriveDebuff": "219/226",
+        "RevolverShotSecond|buff:Haste": "285/297",
+        "RevolverShotSecond|consume:DriveDebuff": "293/302",
+        "RevolverShotSecond|damage": "2219/2249",
+        "RevolverShotSecond|damage(dummy health)": "492/503",
+        "RevolverShotSecond|duration:Haste": "285/285",
+        "RevolverShotSecond|energy": "2236/2248",
+        "RevolverShotSecond|flight:hit": "2641/2761",
+        "RevolverShotSecond|flight:other(consistent)": "116/116",
+        "RevolverShotSecond|flight:rangeEnd": "1908/1966",
+        "RevolverShotSecond|flight:wall": "193/290"
       }
     },
     {
@@ -1571,22 +1371,22 @@
       "decision": "script",
       "mechanism": "piercing flight = Projectile; Damage 38 x (1-0.35)^k per pierced target (+DeadlyFocus 5), EnergyGain 14; SurpriseShot stun; ShadowShot heal",
       "status": "scripted, partial",
-      "spawnsSeen": 347,
-      "checks": 1396,
-      "pass": 1310,
-      "rate": 93.84,
+      "spawnsSeen": 288,
+      "checks": 1149,
+      "pass": 1072,
+      "rate": 93.3,
       "byCheck": {
-        "Snipe|buff:Stun": "38/41",
-        "Snipe|consume:SurpriseShot": "14/14",
-        "Snipe|damage": "179/192",
-        "Snipe|damage(dummy health)": "28/30",
-        "Snipe|duration:Stun": "38/38",
-        "Snipe|energy": "168/177",
-        "Snipe|flight:other(consistent)": "15/15",
-        "Snipe|flight:rangeEnd": "219/228",
-        "Snipe|flight:wall": "78/104",
-        "Snipe|pierce:componentListHas": "215/225",
-        "Snipe|pierce:list": "318/332"
+        "Snipe|buff:Stun": "32/34",
+        "Snipe|consume:SurpriseShot": "2/2",
+        "Snipe|damage": "144/155",
+        "Snipe|damage(dummy health)": "26/28",
+        "Snipe|duration:Stun": "32/32",
+        "Snipe|energy": "142/150",
+        "Snipe|flight:other(consistent)": "14/14",
+        "Snipe|flight:rangeEnd": "189/198",
+        "Snipe|flight:wall": "54/76",
+        "Snipe|pierce:componentListHas": "176/186",
+        "Snipe|pierce:list": "261/274"
       }
     },
     {
@@ -1595,21 +1395,21 @@
       "decision": "script",
       "mechanism": "EX Snipe: piercing; Damage 12 (+DeadlyFocus), Immobilize BuffDuration 1.5 (+SurpriseShot BonusDuration)",
       "status": "scripted, gated",
-      "spawnsSeen": 190,
-      "checks": 878,
-      "pass": 845,
+      "spawnsSeen": 150,
+      "checks": 692,
+      "pass": 666,
       "rate": 96.24,
       "byCheck": {
-        "SnapShot|buff:Immobilize": "102/109",
+        "SnapShot|buff:Immobilize": "83/87",
         "SnapShot|consume:SurpriseShot": "0/2",
-        "SnapShot|damage": "126/131",
-        "SnapShot|damage(dummy health)": "16/16",
-        "SnapShot|duration:Immobilize": "102/102",
-        "SnapShot|flight:other(consistent)": "10/10",
-        "SnapShot|flight:rangeEnd": "127/128",
-        "SnapShot|flight:wall": "40/52",
-        "SnapShot|pierce:componentListHas": "146/148",
-        "SnapShot|pierce:list": "176/180"
+        "SnapShot|damage": "101/104",
+        "SnapShot|damage(dummy health)": "10/10",
+        "SnapShot|duration:Immobilize": "83/83",
+        "SnapShot|flight:other(consistent)": "9/9",
+        "SnapShot|flight:rangeEnd": "107/108",
+        "SnapShot|flight:wall": "23/33",
+        "SnapShot|pierce:componentListHas": "113/115",
+        "SnapShot|pierce:list": "137/141"
       }
     },
     {
@@ -1618,25 +1418,25 @@
       "decision": "script",
       "mechanism": "piercing; per target EnergyGain 7, Slow 0.15 / 1.2 s, SpellBlock 0.5 s (Delight: SpellBlockersDelight)",
       "status": "scripted, partial",
-      "spawnsSeen": 609,
-      "checks": 2375,
-      "pass": 2161,
-      "rate": 90.99,
+      "spawnsSeen": 490,
+      "checks": 1874,
+      "pass": 1699,
+      "rate": 90.66,
       "byCheck": {
-        "DisablingShot|buff:Silence": "82/180",
-        "DisablingShot|buff:Slow": "308/318",
-        "DisablingShot|buff:SpellBlock": "101/118",
-        "DisablingShot|buff:SpellBlockersDelight": "15/20",
-        "DisablingShot|duration:Silence": "82/82",
-        "DisablingShot|duration:Slow": "308/308",
-        "DisablingShot|duration:SpellBlock": "101/101",
-        "DisablingShot|duration:SpellBlockersDelight": "15/15",
-        "DisablingShot|energy": "314/316",
-        "DisablingShot|flight:hit": "343/351",
-        "DisablingShot|flight:other(consistent)": "18/18",
-        "DisablingShot|flight:rangeEnd": "129/197",
-        "DisablingShot|flight:wall": "37/43",
-        "DisablingShot|slowFactor:Slow": "308/308"
+        "DisablingShot|buff:Silence": "64/138",
+        "DisablingShot|buff:Slow": "243/248",
+        "DisablingShot|buff:SpellBlock": "90/104",
+        "DisablingShot|buff:SpellBlockersDelight": "5/6",
+        "DisablingShot|duration:Silence": "64/64",
+        "DisablingShot|duration:Slow": "243/243",
+        "DisablingShot|duration:SpellBlock": "90/90",
+        "DisablingShot|duration:SpellBlockersDelight": "5/5",
+        "DisablingShot|energy": "241/243",
+        "DisablingShot|flight:hit": "264/270",
+        "DisablingShot|flight:other(consistent)": "16/16",
+        "DisablingShot|flight:rangeEnd": "101/169",
+        "DisablingShot|flight:wall": "30/35",
+        "DisablingShot|slowFactor:Slow": "243/243"
       }
     },
     {
@@ -1645,25 +1445,25 @@
       "decision": "script",
       "mechanism": "3 piercing pellets (helper not on the wire); Damage 6 + EnergyGain 4 per pellet; one knockback per target (distance by travelled distance, Duration 0.35); BlackPowder KnockbackWallEffect + wall Stun 0.5",
       "status": "scripted, partial",
-      "spawnsSeen": 621,
-      "checks": 2130,
-      "pass": 2019,
-      "rate": 94.79,
+      "spawnsSeen": 477,
+      "checks": 1641,
+      "pass": 1553,
+      "rate": 94.64,
       "byCheck": {
-        "JunkShot|damage": "154/162",
-        "JunkShot|damage(dummy health)": "24/25",
-        "JunkShot|duration:Knockback": "12/12",
-        "JunkShot|duration:KnockbackWallEffect": "107/107",
+        "JunkShot|damage": "123/128",
+        "JunkShot|damage(dummy health)": "18/18",
+        "JunkShot|duration:Knockback": "11/11",
+        "JunkShot|duration:KnockbackWallEffect": "83/83",
         "JunkShot|flight:other(consistent)": "13/13",
-        "JunkShot|flight:rangeEnd": "500/504",
-        "JunkShot|flight:wall": "80/104",
-        "JunkShot|knockback:Knockback": "12/14",
-        "JunkShot|knockback:KnockbackWallEffect": "107/111",
-        "JunkShot|knockback:targetWithin0.35": "89/119",
-        "JunkShot|pierce:componentListHas": "279/289",
-        "JunkShot|pierce:list": "582/608",
-        "KnockbackWallEffect(BlackPowder wall)|buff:Stun": "30/32",
-        "KnockbackWallEffect(BlackPowder wall)|duration:Stun": "30/30"
+        "JunkShot|flight:rangeEnd": "382/386",
+        "JunkShot|flight:wall": "57/78",
+        "JunkShot|knockback:Knockback": "11/12",
+        "JunkShot|knockback:KnockbackWallEffect": "83/85",
+        "JunkShot|knockback:targetWithin0.35": "69/94",
+        "JunkShot|pierce:componentListHas": "221/228",
+        "JunkShot|pierce:list": "442/464",
+        "KnockbackWallEffect(BlackPowder wall)|buff:Stun": "20/21",
+        "KnockbackWallEffect(BlackPowder wall)|duration:Stun": "20/20"
       }
     },
     {
@@ -1672,17 +1472,17 @@
       "decision": "script",
       "mechanism": "TravelBuff leap = Movement; bomb at the start position at ImpactDelay 0.1: Radius 2 Damage 8 + EnergyGain 5 + Stun 0.25 (ConcussionBomb 0.6); BlastingPistols / EvasiveMeasures owner buffs",
       "status": "scripted, gated",
-      "spawnsSeen": 187,
-      "checks": 489,
-      "pass": 484,
-      "rate": 98.98,
+      "spawnsSeen": 152,
+      "checks": 481,
+      "pass": 478,
+      "rate": 99.38,
       "byCheck": {
         "BlastVault|buff:LesserStealth": "135/136",
-        "BlastVault|buff:Stun": "55/59",
-        "BlastVault|damage": "58/58",
+        "BlastVault|buff:Stun": "54/56",
+        "BlastVault|damage": "55/55",
         "BlastVault|duration:LesserStealth": "135/135",
-        "BlastVault|duration:Stun": "55/55",
-        "BlastVault|energy": "46/46"
+        "BlastVault|duration:Stun": "54/54",
+        "BlastVault|energy": "45/45"
       }
     },
     {
@@ -1691,18 +1491,18 @@
       "decision": "script",
       "mechanism": "ExplosiveJump rite variant (MaxRange 8.4); BlastVault script",
       "status": "scripted, gated",
-      "spawnsSeen": 404,
-      "checks": 541,
-      "pass": 530,
-      "rate": 97.97,
+      "spawnsSeen": 313,
+      "checks": 422,
+      "pass": 414,
+      "rate": 98.1,
       "byCheck": {
         "ExtendedBlastVault|buff:LesserStealth": "34/34",
-        "ExtendedBlastVault|buff:Stun": "115/120",
-        "ExtendedBlastVault|damage": "117/120",
-        "ExtendedBlastVault|damage(dummy health)": "3/3",
+        "ExtendedBlastVault|buff:Stun": "87/91",
+        "ExtendedBlastVault|damage": "89/91",
+        "ExtendedBlastVault|damage(dummy health)": "1/1",
         "ExtendedBlastVault|duration:LesserStealth": "34/34",
-        "ExtendedBlastVault|duration:Stun": "115/115",
-        "ExtendedBlastVault|energy": "112/115"
+        "ExtendedBlastVault|duration:Stun": "87/87",
+        "ExtendedBlastVault|energy": "82/84"
       }
     },
     {
@@ -1711,16 +1511,16 @@
       "decision": "script",
       "mechanism": "cast object; on spawn GradualHaste 1.5 (ThroughTheShadows +0.5 / 0.4) + SurpriseShot buff (rite); invisibility/reveal = Effects",
       "status": "scripted, gated",
-      "spawnsSeen": 340,
-      "checks": 1066,
-      "pass": 1064,
-      "rate": 99.81,
+      "spawnsSeen": 274,
+      "checks": 818,
+      "pass": 817,
+      "rate": 99.88,
       "byCheck": {
-        "Stealth|buff:GradualHaste": "312/313",
-        "Stealth|buff:SurpriseShot": "56/56",
-        "Stealth|consume:SurpriseShot": "47/48",
-        "Stealth|duration(cast, Ambush)": "337/337",
-        "Stealth|duration:GradualHaste": "312/312"
+        "Stealth|buff:GradualHaste": "251/251",
+        "Stealth|buff:SurpriseShot": "21/21",
+        "Stealth|consume:SurpriseShot": "22/23",
+        "Stealth|duration(cast, Ambush)": "272/272",
+        "Stealth|duration:GradualHaste": "251/251"
       }
     },
     {
@@ -1744,19 +1544,19 @@
       "decision": "script",
       "mechanism": "EX Stealth: allies within Radius 3 get Stealth BuffDuration 2.4 (+Ambush), SmokeBombShield + Shield 32, FadingHaste 0.8",
       "status": "scripted, partial",
-      "spawnsSeen": 3,
-      "checks": 27,
-      "pass": 23,
-      "rate": 85.19,
+      "spawnsSeen": 2,
+      "checks": 19,
+      "pass": 15,
+      "rate": 78.95,
       "byCheck": {
-        "SmokeBomb|buff:GradualHaste": "3/4",
-        "SmokeBomb|buff:SmokeBombShield": "3/4",
-        "SmokeBomb|buff:Stealth": "3/4",
-        "SmokeBomb|buff:SurpriseShot": "2/2",
-        "SmokeBomb|duration:GradualHaste": "3/3",
-        "SmokeBomb|duration:SmokeBombShield": "3/3",
-        "SmokeBomb|duration:Stealth": "3/3",
-        "SmokeBomb|shield": "3/4"
+        "SmokeBomb|buff:GradualHaste": "2/3",
+        "SmokeBomb|buff:SmokeBombShield": "2/3",
+        "SmokeBomb|buff:Stealth": "2/3",
+        "SmokeBomb|buff:SurpriseShot": "1/1",
+        "SmokeBomb|duration:GradualHaste": "2/2",
+        "SmokeBomb|duration:SmokeBombShield": "2/2",
+        "SmokeBomb|duration:Stealth": "2/2",
+        "SmokeBomb|shield": "2/3"
       }
     },
     {
@@ -1765,13 +1565,13 @@
       "decision": "script",
       "mechanism": "channel (Cast/Effects energy); TickCount 4 shells on the TickOnImpact clock + spawn lag, along the synced Direction",
       "status": "scripted, gated",
-      "spawnsSeen": 129,
-      "checks": 833,
-      "pass": 826,
-      "rate": 99.16,
+      "spawnsSeen": 102,
+      "checks": 696,
+      "pass": 694,
+      "rate": 99.71,
       "byCheck": {
-        "ExplosiveShellsChannel|spawn:ExplosiveShellsProjectile": "413/416",
-        "recall:ExplosiveShellsProjectile spawn|explained": "413/417"
+        "ExplosiveShellsChannel|spawn:ExplosiveShellsProjectile": "347/348",
+        "recall:ExplosiveShellsProjectile spawn|explained": "347/348"
       }
     },
     {
@@ -1780,20 +1580,20 @@
       "decision": "script",
       "mechanism": "flight = Projectile; Damage 28 + knockback 0.6/0.1 on the target, AreaDamage 16 within HitRadius 2 on other enemies; Shrapnel +2 + slow",
       "status": "scripted, partial",
-      "spawnsSeen": 430,
-      "checks": 1359,
-      "pass": 1279,
-      "rate": 94.11,
+      "spawnsSeen": 352,
+      "checks": 1105,
+      "pass": 1039,
+      "rate": 94.03,
       "byCheck": {
-        "ExplosiveShellsProjectile|damage": "224/227",
-        "ExplosiveShellsProjectile|damage(dummy health)": "25/27",
-        "ExplosiveShellsProjectile|duration:Knockback": "222/222",
-        "ExplosiveShellsProjectile|flight:hit": "239/245",
-        "ExplosiveShellsProjectile|flight:other(consistent)": "22/22",
-        "ExplosiveShellsProjectile|flight:rangeEnd": "106/112",
-        "ExplosiveShellsProjectile|flight:wall": "40/51",
-        "ExplosiveShellsProjectile|knockback:Knockback": "222/231",
-        "ExplosiveShellsProjectile|knockback:targetWithin0.35": "179/222"
+        "ExplosiveShellsProjectile|damage": "175/178",
+        "ExplosiveShellsProjectile|damage(dummy health)": "22/23",
+        "ExplosiveShellsProjectile|duration:Knockback": "181/181",
+        "ExplosiveShellsProjectile|flight:hit": "187/193",
+        "ExplosiveShellsProjectile|flight:other(consistent)": "21/21",
+        "ExplosiveShellsProjectile|flight:rangeEnd": "94/99",
+        "ExplosiveShellsProjectile|flight:wall": "33/39",
+        "ExplosiveShellsProjectile|knockback:Knockback": "181/190",
+        "ExplosiveShellsProjectile|knockback:targetWithin0.35": "145/181"
       }
     },
     {
@@ -1816,13 +1616,13 @@
       "decision": "exception",
       "mechanism": "owner buff from Stealth (rite); consumed by Snipe/SnapShot (consume rows on those objects)",
       "status": "exception, gated",
-      "spawnsSeen": 61,
-      "checks": 117,
-      "pass": 117,
+      "spawnsSeen": 24,
+      "checks": 46,
+      "pass": 46,
       "rate": 100,
       "byCheck": {
-        "recall:SurpriseShot|explained": "58/58",
-        "recall:consume SurpriseShot|explained": "59/59"
+        "recall:SurpriseShot|explained": "22/22",
+        "recall:consume SurpriseShot|explained": "24/24"
       }
     },
     {
@@ -1831,12 +1631,12 @@
       "decision": "exception",
       "mechanism": "shield buff; amount comes with SmokeBomb\u0027s Shield effect",
       "status": "exception, gated",
-      "spawnsSeen": 3,
-      "checks": 3,
-      "pass": 3,
+      "spawnsSeen": 2,
+      "checks": 2,
+      "pass": 2,
       "rate": 100,
       "byCheck": {
-        "recall:SmokeBombShield|explained": "3/3"
+        "recall:SmokeBombShield|explained": "2/2"
       }
     },
     {
@@ -1845,12 +1645,12 @@
       "decision": "exception",
       "mechanism": "Drive rite mark applied by RevolverShot; trigger after TriggerValue hits not scripted",
       "status": "exception, partial",
-      "spawnsSeen": 1499,
-      "checks": 1124,
-      "pass": 1039,
-      "rate": 92.44,
+      "spawnsSeen": 1199,
+      "checks": 903,
+      "pass": 855,
+      "rate": 94.68,
       "byCheck": {
-        "recall:DriveDebuff|explained": "1039/1124"
+        "recall:DriveDebuff|explained": "855/903"
       }
     },
     {
@@ -1859,12 +1659,12 @@
       "decision": "exception",
       "mechanism": "Delight SpellBlock variant applied by DisablingShot; its trigger (heal / silence) is the generic SpellBlock",
       "status": "exception, partial",
-      "spawnsSeen": 74,
-      "checks": 74,
-      "pass": 15,
-      "rate": 20.27,
+      "spawnsSeen": 47,
+      "checks": 47,
+      "pass": 5,
+      "rate": 10.64,
       "byCheck": {
-        "recall:SpellBlockersDelight|explained": "15/74"
+        "recall:SpellBlockersDelight|explained": "5/47"
       }
     },
     {
@@ -1873,7 +1673,7 @@
       "decision": "exception",
       "mechanism": "RechargeBuff ammo reload (Cast pipeline); not a kit script",
       "status": "exception, no v409 checks",
-      "spawnsSeen": 13305,
+      "spawnsSeen": 11133,
       "checks": 0,
       "pass": 0,
       "rate": null,
@@ -2057,27 +1857,22 @@
       "rate": 100
     },
     "(mixed)|damage": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "(mixed)|energy": {
       "n": 8,
       "pass": 8,
       "rate": 100
     },
-    "(mixed)|damage(dummy health)": {
-      "n": 1,
-      "pass": 1,
-      "rate": 100
-    },
-    "(mixed)|energy": {
-      "n": 9,
-      "pass": 9,
-      "rate": 100
-    },
     "(none predicted)|damage": {
-      "n": 95,
+      "n": 63,
       "pass": 0,
       "rate": 0
     },
     "(none predicted)|energy": {
-      "n": 1493,
+      "n": 1153,
       "pass": 0,
       "rate": 0
     },
@@ -2087,28 +1882,28 @@
       "rate": 100
     },
     "(not visible to the recorder)|DisablingShot buff": {
-      "n": 66,
-      "pass": 66,
+      "n": 44,
+      "pass": 44,
       "rate": 100
     },
     "(not visible to the recorder)|ExplosiveShellsChannel spawn": {
-      "n": 53,
-      "pass": 53,
+      "n": 28,
+      "pass": 28,
       "rate": 100
     },
     "(not visible to the recorder)|ExplosiveShellsProjectile buff": {
-      "n": 52,
-      "pass": 52,
+      "n": 35,
+      "pass": 35,
       "rate": 100
     },
     "(not visible to the recorder)|ExtendedBlastVault buff": {
-      "n": 23,
-      "pass": 23,
+      "n": 19,
+      "pass": 19,
       "rate": 100
     },
     "(not visible to the recorder)|JunkShot buff": {
-      "n": 39,
-      "pass": 39,
+      "n": 29,
+      "pass": 29,
       "rate": 100
     },
     "(not visible to the recorder)|LesserStealth buff": {
@@ -2117,18 +1912,18 @@
       "rate": 100
     },
     "(not visible to the recorder)|RevolverShot buff": {
-      "n": 248,
-      "pass": 248,
+      "n": 179,
+      "pass": 179,
       "rate": 100
     },
     "(not visible to the recorder)|RevolverShotSecond buff": {
-      "n": 48,
-      "pass": 48,
+      "n": 37,
+      "pass": 37,
       "rate": 100
     },
     "(not visible to the recorder)|SnapShot buff": {
-      "n": 38,
-      "pass": 38,
+      "n": 27,
+      "pass": 27,
       "rate": 100
     },
     "(not visible to the recorder)|Snipe buff": {
@@ -2137,8 +1932,8 @@
       "rate": 100
     },
     "(not visible to the recorder)|Stealth buff": {
-      "n": 27,
-      "pass": 27,
+      "n": 23,
+      "pass": 23,
       "rate": 100
     },
     "(research) silence when casting|AssassinsCutFourthAbility": {
@@ -2162,19 +1957,14 @@
       "rate": 100
     },
     "(research) silence when casting|BashComboAbility": {
-      "n": 4,
-      "pass": 2,
-      "rate": 50
+      "n": 3,
+      "pass": 1,
+      "rate": 33.33
     },
     "(research) silence when casting|BashComboSecondAbility": {
-      "n": 2,
-      "pass": 1,
-      "rate": 50
-    },
-    "(research) silence when casting|BashComboThirdAbility": {
       "n": 1,
-      "pass": 1,
-      "rate": 100
+      "pass": 0,
+      "rate": 0
     },
     "(research) silence when casting|BladeStrikeHasteSecondAbility": {
       "n": 1,
@@ -2220,11 +2010,6 @@
       "n": 1,
       "pass": 0,
       "rate": 0
-    },
-    "(research) silence when casting|DireThornsAbility": {
-      "n": 2,
-      "pass": 2,
-      "rate": 100
     },
     "(research) silence when casting|DisablingShotAbility": {
       "n": 3,
@@ -2287,9 +2072,9 @@
       "rate": 100
     },
     "(research) silence when casting|HealingPotionAbility": {
-      "n": 5,
+      "n": 4,
       "pass": 2,
-      "rate": 40
+      "rate": 50
     },
     "(research) silence when casting|HealingWaveAbility": {
       "n": 1,
@@ -2306,14 +2091,9 @@
       "pass": 0,
       "rate": 0
     },
-    "(research) silence when casting|IceBlockAbility": {
-      "n": 1,
-      "pass": 0,
-      "rate": 0
-    },
     "(research) silence when casting|IceLanceAbility": {
-      "n": 4,
-      "pass": 4,
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
     "(research) silence when casting|JavelinAbility": {
@@ -2332,14 +2112,14 @@
       "rate": 100
     },
     "(research) silence when casting|MalevolentSpiritAbility": {
-      "n": 5,
-      "pass": 3,
-      "rate": 60
+      "n": 3,
+      "pass": 1,
+      "rate": 33.33
     },
     "(research) silence when casting|MothAbility": {
-      "n": 11,
-      "pass": 4,
-      "rate": 36.36
+      "n": 1,
+      "pass": 1,
+      "rate": 100
     },
     "(research) silence when casting|NewCamouflageAbility": {
       "n": 1,
@@ -2350,11 +2130,6 @@
       "n": 1,
       "pass": 1,
       "rate": 100
-    },
-    "(research) silence when casting|OtherSideAbility": {
-      "n": 1,
-      "pass": 0,
-      "rate": 0
     },
     "(research) silence when casting|PanicFlaskAbility": {
       "n": 2,
@@ -2392,14 +2167,14 @@
       "rate": 100
     },
     "(research) silence when casting|RootClawAbility": {
-      "n": 2,
+      "n": 1,
       "pass": 0,
       "rate": 0
     },
     "(research) silence when casting|RootClawThirdAbility": {
-      "n": 2,
-      "pass": 1,
-      "rate": 50
+      "n": 1,
+      "pass": 0,
+      "rate": 0
     },
     "(research) silence when casting|RushAbility": {
       "n": 2,
@@ -2452,9 +2227,9 @@
       "rate": 100
     },
     "(research) silence when casting|SoulBoltAbility": {
-      "n": 23,
-      "pass": 10,
-      "rate": 43.48
+      "n": 9,
+      "pass": 6,
+      "rate": 66.67
     },
     "(research) silence when casting|SpearSlashAbility": {
       "n": 1,
@@ -2467,12 +2242,12 @@
       "rate": 0
     },
     "(research) silence when casting|SpiritRiftAbility": {
-      "n": 3,
+      "n": 2,
       "pass": 0,
       "rate": 0
     },
     "(research) silence when casting|SplinterSecondAbility": {
-      "n": 2,
+      "n": 1,
       "pass": 0,
       "rate": 0
     },
@@ -2482,7 +2257,7 @@
       "rate": 33.33
     },
     "(research) silence when casting|StormMaceAbility": {
-      "n": 2,
+      "n": 1,
       "pass": 0,
       "rate": 0
     },
@@ -2497,8 +2272,8 @@
       "rate": 100
     },
     "(research) silence when casting|ToxicBoltAbility": {
-      "n": 3,
-      "pass": 3,
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
     "(research) silence when casting|TrickShotAbility": {
@@ -2517,8 +2292,8 @@
       "rate": 100
     },
     "(target killed by the hit)|ExplosiveShellsProjectile buff": {
-      "n": 15,
-      "pass": 15,
+      "n": 13,
+      "pass": 13,
       "rate": 100
     },
     "(target killed by the hit)|JunkShot buff": {
@@ -2536,24 +2311,19 @@
       "pass": 1,
       "rate": 100
     },
-    "(target killed by the hit)|Snipe buff": {
-      "n": 2,
-      "pass": 2,
-      "rate": 100
-    },
     "BlastVault|buff:LesserStealth": {
       "n": 136,
       "pass": 135,
       "rate": 99.26
     },
     "BlastVault|buff:Stun": {
-      "n": 59,
-      "pass": 55,
-      "rate": 93.22
+      "n": 56,
+      "pass": 54,
+      "rate": 96.43
     },
     "BlastVault|damage": {
-      "n": 58,
-      "pass": 58,
+      "n": 55,
+      "pass": 55,
       "rate": 100
     },
     "BlastVault|duration:LesserStealth": {
@@ -2562,134 +2332,134 @@
       "rate": 100
     },
     "BlastVault|duration:Stun": {
-      "n": 55,
-      "pass": 55,
+      "n": 54,
+      "pass": 54,
       "rate": 100
     },
     "BlastVault|energy": {
-      "n": 46,
-      "pass": 46,
+      "n": 45,
+      "pass": 45,
       "rate": 100
     },
     "DisablingShot|buff:Silence": {
-      "n": 180,
-      "pass": 82,
-      "rate": 45.56
+      "n": 138,
+      "pass": 64,
+      "rate": 46.38
     },
     "DisablingShot|buff:Slow": {
-      "n": 318,
-      "pass": 308,
-      "rate": 96.86
+      "n": 248,
+      "pass": 243,
+      "rate": 97.98
     },
     "DisablingShot|buff:SpellBlock": {
-      "n": 118,
-      "pass": 101,
-      "rate": 85.59
+      "n": 104,
+      "pass": 90,
+      "rate": 86.54
     },
     "DisablingShot|buff:SpellBlockersDelight": {
-      "n": 20,
-      "pass": 15,
-      "rate": 75
+      "n": 6,
+      "pass": 5,
+      "rate": 83.33
     },
     "DisablingShot|duration:Silence": {
-      "n": 82,
-      "pass": 82,
+      "n": 64,
+      "pass": 64,
       "rate": 100
     },
     "DisablingShot|duration:Slow": {
-      "n": 308,
-      "pass": 308,
+      "n": 243,
+      "pass": 243,
       "rate": 100
     },
     "DisablingShot|duration:SpellBlock": {
-      "n": 101,
-      "pass": 101,
+      "n": 90,
+      "pass": 90,
       "rate": 100
     },
     "DisablingShot|duration:SpellBlockersDelight": {
-      "n": 15,
-      "pass": 15,
+      "n": 5,
+      "pass": 5,
       "rate": 100
     },
     "DisablingShot|energy": {
-      "n": 316,
-      "pass": 314,
-      "rate": 99.37
+      "n": 243,
+      "pass": 241,
+      "rate": 99.18
     },
     "DisablingShot|flight:hit": {
-      "n": 351,
-      "pass": 343,
-      "rate": 97.72
+      "n": 270,
+      "pass": 264,
+      "rate": 97.78
     },
     "DisablingShot|flight:other(consistent)": {
-      "n": 18,
-      "pass": 18,
+      "n": 16,
+      "pass": 16,
       "rate": 100
     },
     "DisablingShot|flight:rangeEnd": {
-      "n": 197,
-      "pass": 129,
-      "rate": 65.48
+      "n": 169,
+      "pass": 101,
+      "rate": 59.76
     },
     "DisablingShot|flight:wall": {
-      "n": 43,
-      "pass": 37,
-      "rate": 86.05
+      "n": 35,
+      "pass": 30,
+      "rate": 85.71
     },
     "DisablingShot|slowFactor:Slow": {
-      "n": 308,
-      "pass": 308,
+      "n": 243,
+      "pass": 243,
       "rate": 100
     },
     "ExplosiveShellsChannel|spawn:ExplosiveShellsProjectile": {
-      "n": 416,
-      "pass": 413,
-      "rate": 99.28
+      "n": 348,
+      "pass": 347,
+      "rate": 99.71
     },
     "ExplosiveShellsProjectile|damage": {
-      "n": 227,
-      "pass": 224,
-      "rate": 98.68
+      "n": 178,
+      "pass": 175,
+      "rate": 98.31
     },
     "ExplosiveShellsProjectile|damage(dummy health)": {
-      "n": 27,
-      "pass": 25,
-      "rate": 92.59
+      "n": 23,
+      "pass": 22,
+      "rate": 95.65
     },
     "ExplosiveShellsProjectile|duration:Knockback": {
-      "n": 222,
-      "pass": 222,
+      "n": 181,
+      "pass": 181,
       "rate": 100
     },
     "ExplosiveShellsProjectile|flight:hit": {
-      "n": 245,
-      "pass": 239,
-      "rate": 97.55
+      "n": 193,
+      "pass": 187,
+      "rate": 96.89
     },
     "ExplosiveShellsProjectile|flight:other(consistent)": {
-      "n": 22,
-      "pass": 22,
+      "n": 21,
+      "pass": 21,
       "rate": 100
     },
     "ExplosiveShellsProjectile|flight:rangeEnd": {
-      "n": 112,
-      "pass": 106,
-      "rate": 94.64
+      "n": 99,
+      "pass": 94,
+      "rate": 94.95
     },
     "ExplosiveShellsProjectile|flight:wall": {
-      "n": 51,
-      "pass": 40,
-      "rate": 78.43
+      "n": 39,
+      "pass": 33,
+      "rate": 84.62
     },
     "ExplosiveShellsProjectile|knockback:Knockback": {
-      "n": 231,
-      "pass": 222,
-      "rate": 96.1
+      "n": 190,
+      "pass": 181,
+      "rate": 95.26
     },
     "ExplosiveShellsProjectile|knockback:targetWithin0.35": {
-      "n": 222,
-      "pass": 179,
-      "rate": 80.63
+      "n": 181,
+      "pass": 145,
+      "rate": 80.11
     },
     "ExtendedBlastVault|buff:LesserStealth": {
       "n": 34,
@@ -2697,18 +2467,18 @@
       "rate": 100
     },
     "ExtendedBlastVault|buff:Stun": {
-      "n": 120,
-      "pass": 115,
-      "rate": 95.83
+      "n": 91,
+      "pass": 87,
+      "rate": 95.6
     },
     "ExtendedBlastVault|damage": {
-      "n": 120,
-      "pass": 117,
-      "rate": 97.5
+      "n": 91,
+      "pass": 89,
+      "rate": 97.8
     },
     "ExtendedBlastVault|damage(dummy health)": {
-      "n": 3,
-      "pass": 3,
+      "n": 1,
+      "pass": 1,
       "rate": 100
     },
     "ExtendedBlastVault|duration:LesserStealth": {
@@ -2717,33 +2487,33 @@
       "rate": 100
     },
     "ExtendedBlastVault|duration:Stun": {
-      "n": 115,
-      "pass": 115,
+      "n": 87,
+      "pass": 87,
       "rate": 100
     },
     "ExtendedBlastVault|energy": {
-      "n": 115,
-      "pass": 112,
-      "rate": 97.39
+      "n": 84,
+      "pass": 82,
+      "rate": 97.62
     },
     "JunkShot|damage": {
-      "n": 162,
-      "pass": 154,
-      "rate": 95.06
+      "n": 128,
+      "pass": 123,
+      "rate": 96.09
     },
     "JunkShot|damage(dummy health)": {
-      "n": 25,
-      "pass": 24,
-      "rate": 96
+      "n": 18,
+      "pass": 18,
+      "rate": 100
     },
     "JunkShot|duration:Knockback": {
-      "n": 12,
-      "pass": 12,
+      "n": 11,
+      "pass": 11,
       "rate": 100
     },
     "JunkShot|duration:KnockbackWallEffect": {
-      "n": 107,
-      "pass": 107,
+      "n": 83,
+      "pass": 83,
       "rate": 100
     },
     "JunkShot|flight:other(consistent)": {
@@ -2752,48 +2522,48 @@
       "rate": 100
     },
     "JunkShot|flight:rangeEnd": {
-      "n": 504,
-      "pass": 500,
-      "rate": 99.21
+      "n": 386,
+      "pass": 382,
+      "rate": 98.96
     },
     "JunkShot|flight:wall": {
-      "n": 104,
-      "pass": 80,
-      "rate": 76.92
+      "n": 78,
+      "pass": 57,
+      "rate": 73.08
     },
     "JunkShot|knockback:Knockback": {
-      "n": 14,
-      "pass": 12,
-      "rate": 85.71
+      "n": 12,
+      "pass": 11,
+      "rate": 91.67
     },
     "JunkShot|knockback:KnockbackWallEffect": {
-      "n": 111,
-      "pass": 107,
-      "rate": 96.4
+      "n": 85,
+      "pass": 83,
+      "rate": 97.65
     },
     "JunkShot|knockback:targetWithin0.35": {
-      "n": 119,
-      "pass": 89,
-      "rate": 74.79
+      "n": 94,
+      "pass": 69,
+      "rate": 73.4
     },
     "JunkShot|pierce:componentListHas": {
-      "n": 289,
-      "pass": 279,
-      "rate": 96.54
+      "n": 228,
+      "pass": 221,
+      "rate": 96.93
     },
     "JunkShot|pierce:list": {
-      "n": 608,
-      "pass": 582,
-      "rate": 95.72
+      "n": 464,
+      "pass": 442,
+      "rate": 95.26
     },
     "KnockbackWallEffect(BlackPowder wall)|buff:Stun": {
-      "n": 32,
-      "pass": 30,
-      "rate": 93.75
+      "n": 21,
+      "pass": 20,
+      "rate": 95.24
     },
     "KnockbackWallEffect(BlackPowder wall)|duration:Stun": {
-      "n": 30,
-      "pass": 30,
+      "n": 20,
+      "pass": 20,
       "rate": 100
     },
     "LesserStealth|buff:GradualHaste": {
@@ -2807,159 +2577,159 @@
       "rate": 100
     },
     "RevolverShotSecond|buff:DriveDebuff": {
-      "n": 289,
-      "pass": 282,
-      "rate": 97.58
+      "n": 226,
+      "pass": 219,
+      "rate": 96.9
     },
     "RevolverShotSecond|buff:Haste": {
-      "n": 367,
-      "pass": 344,
-      "rate": 93.73
+      "n": 297,
+      "pass": 285,
+      "rate": 95.96
     },
     "RevolverShotSecond|consume:DriveDebuff": {
-      "n": 374,
-      "pass": 355,
-      "rate": 94.92
+      "n": 302,
+      "pass": 293,
+      "rate": 97.02
     },
     "RevolverShotSecond|damage": {
-      "n": 2721,
-      "pass": 2688,
-      "rate": 98.79
+      "n": 2249,
+      "pass": 2219,
+      "rate": 98.67
     },
     "RevolverShotSecond|damage(dummy health)": {
-      "n": 616,
-      "pass": 602,
-      "rate": 97.73
+      "n": 503,
+      "pass": 492,
+      "rate": 97.81
     },
     "RevolverShotSecond|duration:Haste": {
-      "n": 344,
-      "pass": 344,
+      "n": 285,
+      "pass": 285,
       "rate": 100
     },
     "RevolverShotSecond|energy": {
-      "n": 2714,
-      "pass": 2702,
-      "rate": 99.56
+      "n": 2248,
+      "pass": 2236,
+      "rate": 99.47
     },
     "RevolverShotSecond|flight:hit": {
-      "n": 3348,
-      "pass": 3209,
-      "rate": 95.85
+      "n": 2761,
+      "pass": 2641,
+      "rate": 95.65
     },
     "RevolverShotSecond|flight:other(consistent)": {
-      "n": 127,
-      "pass": 127,
+      "n": 116,
+      "pass": 116,
       "rate": 100
     },
     "RevolverShotSecond|flight:rangeEnd": {
-      "n": 2290,
-      "pass": 2225,
-      "rate": 97.16
+      "n": 1966,
+      "pass": 1908,
+      "rate": 97.05
     },
     "RevolverShotSecond|flight:wall": {
-      "n": 339,
-      "pass": 229,
-      "rate": 67.55
+      "n": 290,
+      "pass": 193,
+      "rate": 66.55
     },
     "RevolverShot|buff:DriveDebuff": {
-      "n": 763,
-      "pass": 757,
-      "rate": 99.21
+      "n": 642,
+      "pass": 636,
+      "rate": 99.07
     },
     "RevolverShot|buff:Haste": {
-      "n": 25,
-      "pass": 13,
-      "rate": 52
+      "n": 17,
+      "pass": 8,
+      "rate": 47.06
     },
     "RevolverShot|consume:DriveDebuff": {
-      "n": 26,
-      "pass": 14,
-      "rate": 53.85
+      "n": 18,
+      "pass": 9,
+      "rate": 50
     },
     "RevolverShot|damage": {
-      "n": 2911,
-      "pass": 2877,
-      "rate": 98.83
+      "n": 2425,
+      "pass": 2395,
+      "rate": 98.76
     },
     "RevolverShot|damage(dummy health)": {
-      "n": 649,
-      "pass": 636,
-      "rate": 98
+      "n": 524,
+      "pass": 513,
+      "rate": 97.9
     },
     "RevolverShot|duration:Haste": {
-      "n": 13,
-      "pass": 13,
+      "n": 8,
+      "pass": 8,
       "rate": 100
     },
     "RevolverShot|energy": {
-      "n": 2887,
-      "pass": 2875,
-      "rate": 99.58
+      "n": 2406,
+      "pass": 2395,
+      "rate": 99.54
     },
     "RevolverShot|flight:hit": {
-      "n": 3569,
-      "pass": 3443,
-      "rate": 96.47
+      "n": 2956,
+      "pass": 2843,
+      "rate": 96.18
     },
     "RevolverShot|flight:other(consistent)": {
-      "n": 154,
-      "pass": 151,
-      "rate": 98.05
+      "n": 142,
+      "pass": 139,
+      "rate": 97.89
     },
     "RevolverShot|flight:rangeEnd": {
-      "n": 2336,
-      "pass": 2276,
-      "rate": 97.43
+      "n": 1985,
+      "pass": 1931,
+      "rate": 97.28
     },
     "RevolverShot|flight:wall": {
-      "n": 373,
-      "pass": 262,
-      "rate": 70.24
+      "n": 311,
+      "pass": 212,
+      "rate": 68.17
     },
     "SmokeBomb|buff:GradualHaste": {
-      "n": 4,
-      "pass": 3,
-      "rate": 75
+      "n": 3,
+      "pass": 2,
+      "rate": 66.67
     },
     "SmokeBomb|buff:SmokeBombShield": {
-      "n": 4,
-      "pass": 3,
-      "rate": 75
+      "n": 3,
+      "pass": 2,
+      "rate": 66.67
     },
     "SmokeBomb|buff:Stealth": {
-      "n": 4,
-      "pass": 3,
-      "rate": 75
+      "n": 3,
+      "pass": 2,
+      "rate": 66.67
     },
     "SmokeBomb|buff:SurpriseShot": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "SmokeBomb|duration:GradualHaste": {
       "n": 2,
       "pass": 2,
       "rate": 100
     },
-    "SmokeBomb|duration:GradualHaste": {
-      "n": 3,
-      "pass": 3,
-      "rate": 100
-    },
     "SmokeBomb|duration:SmokeBombShield": {
-      "n": 3,
-      "pass": 3,
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
     "SmokeBomb|duration:Stealth": {
-      "n": 3,
-      "pass": 3,
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
     "SmokeBomb|shield": {
-      "n": 4,
-      "pass": 3,
-      "rate": 75
+      "n": 3,
+      "pass": 2,
+      "rate": 66.67
     },
     "SnapShot|buff:Immobilize": {
-      "n": 109,
-      "pass": 102,
-      "rate": 93.58
+      "n": 87,
+      "pass": 83,
+      "rate": 95.4
     },
     "SnapShot|consume:SurpriseShot": {
       "n": 2,
@@ -2967,139 +2737,139 @@
       "rate": 0
     },
     "SnapShot|damage": {
-      "n": 131,
-      "pass": 126,
-      "rate": 96.18
+      "n": 104,
+      "pass": 101,
+      "rate": 97.12
     },
     "SnapShot|damage(dummy health)": {
-      "n": 16,
-      "pass": 16,
-      "rate": 100
-    },
-    "SnapShot|duration:Immobilize": {
-      "n": 102,
-      "pass": 102,
-      "rate": 100
-    },
-    "SnapShot|flight:other(consistent)": {
       "n": 10,
       "pass": 10,
       "rate": 100
     },
+    "SnapShot|duration:Immobilize": {
+      "n": 83,
+      "pass": 83,
+      "rate": 100
+    },
+    "SnapShot|flight:other(consistent)": {
+      "n": 9,
+      "pass": 9,
+      "rate": 100
+    },
     "SnapShot|flight:rangeEnd": {
-      "n": 128,
-      "pass": 127,
-      "rate": 99.22
+      "n": 108,
+      "pass": 107,
+      "rate": 99.07
     },
     "SnapShot|flight:wall": {
-      "n": 52,
-      "pass": 40,
-      "rate": 76.92
+      "n": 33,
+      "pass": 23,
+      "rate": 69.7
     },
     "SnapShot|pierce:componentListHas": {
-      "n": 148,
-      "pass": 146,
-      "rate": 98.65
+      "n": 115,
+      "pass": 113,
+      "rate": 98.26
     },
     "SnapShot|pierce:list": {
-      "n": 180,
-      "pass": 176,
-      "rate": 97.78
+      "n": 141,
+      "pass": 137,
+      "rate": 97.16
     },
     "Snipe|buff:Stun": {
-      "n": 41,
-      "pass": 38,
-      "rate": 92.68
+      "n": 34,
+      "pass": 32,
+      "rate": 94.12
     },
     "Snipe|consume:SurpriseShot": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "Snipe|damage": {
+      "n": 155,
+      "pass": 144,
+      "rate": 92.9
+    },
+    "Snipe|damage(dummy health)": {
+      "n": 28,
+      "pass": 26,
+      "rate": 92.86
+    },
+    "Snipe|duration:Stun": {
+      "n": 32,
+      "pass": 32,
+      "rate": 100
+    },
+    "Snipe|energy": {
+      "n": 150,
+      "pass": 142,
+      "rate": 94.67
+    },
+    "Snipe|flight:other(consistent)": {
       "n": 14,
       "pass": 14,
       "rate": 100
     },
-    "Snipe|damage": {
-      "n": 192,
-      "pass": 179,
-      "rate": 93.23
-    },
-    "Snipe|damage(dummy health)": {
-      "n": 30,
-      "pass": 28,
-      "rate": 93.33
-    },
-    "Snipe|duration:Stun": {
-      "n": 38,
-      "pass": 38,
-      "rate": 100
-    },
-    "Snipe|energy": {
-      "n": 177,
-      "pass": 168,
-      "rate": 94.92
-    },
-    "Snipe|flight:other(consistent)": {
-      "n": 15,
-      "pass": 15,
-      "rate": 100
-    },
     "Snipe|flight:rangeEnd": {
-      "n": 228,
-      "pass": 219,
-      "rate": 96.05
+      "n": 198,
+      "pass": 189,
+      "rate": 95.45
     },
     "Snipe|flight:wall": {
-      "n": 104,
-      "pass": 78,
-      "rate": 75
+      "n": 76,
+      "pass": 54,
+      "rate": 71.05
     },
     "Snipe|pierce:componentListHas": {
-      "n": 225,
-      "pass": 215,
-      "rate": 95.56
+      "n": 186,
+      "pass": 176,
+      "rate": 94.62
     },
     "Snipe|pierce:list": {
-      "n": 332,
-      "pass": 318,
-      "rate": 95.78
+      "n": 274,
+      "pass": 261,
+      "rate": 95.26
     },
     "Stealth|buff:GradualHaste": {
-      "n": 313,
-      "pass": 312,
-      "rate": 99.68
+      "n": 251,
+      "pass": 251,
+      "rate": 100
     },
     "Stealth|buff:SurpriseShot": {
-      "n": 56,
-      "pass": 56,
+      "n": 21,
+      "pass": 21,
       "rate": 100
     },
     "Stealth|consume:SurpriseShot": {
-      "n": 48,
-      "pass": 47,
-      "rate": 97.92
+      "n": 23,
+      "pass": 22,
+      "rate": 95.65
     },
     "Stealth|duration(cast, Ambush)": {
-      "n": 337,
-      "pass": 337,
+      "n": 272,
+      "pass": 272,
       "rate": 100
     },
     "Stealth|duration:GradualHaste": {
-      "n": 312,
-      "pass": 312,
+      "n": 251,
+      "pass": 251,
       "rate": 100
     },
     "recall:DriveDebuff|explained": {
-      "n": 1124,
-      "pass": 1039,
-      "rate": 92.44
+      "n": 903,
+      "pass": 855,
+      "rate": 94.68
     },
     "recall:ExplosiveShellsProjectile spawn|explained": {
-      "n": 417,
-      "pass": 413,
-      "rate": 99.04
+      "n": 348,
+      "pass": 347,
+      "rate": 99.71
     },
     "recall:GradualHaste|explained": {
-      "n": 485,
-      "pass": 484,
-      "rate": 99.79
+      "n": 422,
+      "pass": 422,
+      "rate": 100
     },
     "recall:GradualSlow|explained": {
       "n": 8,
@@ -3107,24 +2877,24 @@
       "rate": 0
     },
     "recall:Haste|explained": {
-      "n": 431,
-      "pass": 357,
-      "rate": 82.83
+      "n": 345,
+      "pass": 293,
+      "rate": 84.93
     },
     "recall:Immobilize|explained": {
-      "n": 116,
-      "pass": 102,
-      "rate": 87.93
+      "n": 93,
+      "pass": 83,
+      "rate": 89.25
     },
     "recall:KnockbackWallEffect|explained": {
-      "n": 143,
-      "pass": 107,
-      "rate": 74.83
+      "n": 113,
+      "pass": 83,
+      "rate": 73.45
     },
     "recall:Knockback|explained": {
-      "n": 289,
-      "pass": 234,
-      "rate": 80.97
+      "n": 231,
+      "pass": 192,
+      "rate": 83.12
     },
     "recall:LesserStealth|explained": {
       "n": 169,
@@ -3132,749 +2902,114 @@
       "rate": 100
     },
     "recall:Silence (SpellBlock trigger, generic)|explained": {
-      "n": 199,
+      "n": 162,
       "pass": 0,
       "rate": 0
     },
     "recall:Silence|explained": {
-      "n": 82,
-      "pass": 82,
+      "n": 64,
+      "pass": 64,
       "rate": 100
     },
     "recall:Slow|explained": {
-      "n": 367,
-      "pass": 308,
-      "rate": 83.92
+      "n": 296,
+      "pass": 243,
+      "rate": 82.09
     },
     "recall:SmokeBombShield|explained": {
-      "n": 3,
-      "pass": 3,
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
     "recall:SpellBlockersDelight|explained": {
-      "n": 74,
-      "pass": 15,
-      "rate": 20.27
+      "n": 47,
+      "pass": 5,
+      "rate": 10.64
     },
     "recall:SpellBlock|explained": {
-      "n": 182,
-      "pass": 101,
-      "rate": 55.49
+      "n": 159,
+      "pass": 90,
+      "rate": 56.6
     },
     "recall:Stealth|explained": {
-      "n": 3,
-      "pass": 3,
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
     "recall:Stun|explained": {
-      "n": 377,
-      "pass": 238,
-      "rate": 63.13
+      "n": 309,
+      "pass": 193,
+      "rate": 62.46
     },
     "recall:SurpriseShot|explained": {
-      "n": 58,
-      "pass": 58,
+      "n": 22,
+      "pass": 22,
       "rate": 100
     },
     "recall:consume SurpriseShot|explained": {
-      "n": 59,
-      "pass": 59,
+      "n": 24,
+      "pass": 24,
       "rate": 100
     }
   },
   "distributions": {
     "ExplosiveShells spawn direction error (deg)": {
-      "n": 413,
+      "n": 347,
       "median": 0.02,
-      "p90": 0.534,
+      "p90": 0.515,
       "max": 37.34
     },
     "ExplosiveShellsProjectile Knockback TargetPosition error (m)": {
-      "n": 222,
-      "median": 0.26,
-      "p90": 0.485,
+      "n": 181,
+      "median": 0.258,
+      "p90": 0.544,
       "max": 1.148
     },
     "JunkShot Knockback TargetPosition error (m)": {
-      "n": 12,
-      "median": 0.214,
-      "p90": 0.497,
+      "n": 11,
+      "median": 0.169,
+      "p90": 0.298,
       "max": 0.864
     },
     "JunkShot KnockbackWallEffect TargetPosition error (m)": {
-      "n": 107,
-      "median": 0.178,
-      "p90": 0.717,
+      "n": 83,
+      "median": 0.184,
+      "p90": 0.693,
       "max": 1.159
     },
     "JunkShot knockback predicted distance (m)": {
-      "n": 119,
+      "n": 94,
       "median": 3.983,
       "p90": 5.901,
       "max": 5.93
     },
     "JunkShot knockback |TP-P0| (m)": {
-      "n": 119,
-      "median": 3.966,
-      "p90": 5.9,
+      "n": 94,
+      "median": 3.973,
+      "p90": 5.902,
       "max": 5.907
     },
     "JunkShot knockback |TP-P0| - predicted (m)": {
-      "n": 119,
+      "n": 94,
       "median": -0.002,
       "p90": 0.007,
       "max": 0.061
     }
   },
   "failures": {
-    "(none predicted)|damage": [
-      "240325-061509 t4092 dDamage 6 predicted 0 []",
-      "240325-061509 t4095 dDamage 6 predicted 0 []",
-      "240325-061509 t4096 dDamage 6 predicted 0 []",
-      "240325-061509 t4759 dDamage 6 predicted 0 []",
-      "240325-061509 t4761 dDamage 6 predicted 0 []",
-      "240325-061509 t4763 dDamage 6 predicted 0 []",
-      "240325-061509 t7775 dDamage 6 predicted 0 []",
-      "240325-061509 t7784 dDamage 12 predicted 0 []",
-      "240325-061509 t7803 dDamage 6 predicted 0 []",
-      "240325-061509 t8412 dDamage 6 predicted 0 []",
-      "240325-063225 t2379 dDamage 6 predicted 0 []",
-      "240325-063225 t2400 dDamage 6 predicted 0 []"
-    ],
     "(none predicted)|energy": [
-      "240325-061509 t4092 dEnergy 3 predicted 0",
-      "240325-061509 t4095 dEnergy 3 predicted 0",
-      "240325-061509 t4096 dEnergy 3 predicted 0",
-      "240325-061509 t4759 dEnergy 3 predicted 0",
-      "240325-061509 t4761 dEnergy 3 predicted 0",
-      "240325-061509 t4763 dEnergy 3 predicted 0",
-      "240325-061509 t4847 dEnergy 25 predicted 0",
-      "240325-061509 t7775 dEnergy 3 predicted 0",
-      "240325-061509 t7803 dEnergy 3 predicted 0",
-      "240325-061509 t11594 dEnergy 25 predicted 0",
-      "240325-061509 t11834 dEnergy 8 predicted 0",
-      "240325-061509 t11957 dEnergy 40 predicted 0"
-    ],
-    "recall:Silence (SpellBlock trigger, generic)|explained": [
-      "240325-061509 t4744 Silence on 20:1 ability DisablingShotAbility dur 1.20000004768372",
-      "240325-061509 t7353 Silence on 703:1 ability DisablingShotAbility dur 1.20000004768372",
-      "240325-061509 t11743 Silence on 680:2 ability DisablingShotAbility dur 1.20000004768372",
-      "240325-062249 t5546 Silence on 174:2 ability DisablingShotAbility dur 1.20000004768372",
-      "240325-062249 t6227 Silence on 174:2 ability DisablingShotAbility dur 1.20000004768372",
-      "240325-063225 t2342 Silence on 38:1 ability DisablingShotAbility dur 1.20000004768372",
-      "240325-063225 t2678 Silence on 32:1 ability DisablingShotAbility dur 1.20000004768372",
-      "240325-063225 t2994 Silence on 38:1 ability DisablingShotAbility dur 1.20000004768372",
-      "240325-063225 t3903 Silence on 38:1 ability DisablingShotAbility dur 1.20000004768372",
-      "240325-063225 t7118 Silence on 647:2 ability DisablingShotAbility dur 1.20000004768372",
-      "240325-063225 t7176 Silence on 639:2 ability DisablingShotAbility dur 1.20000004768372",
-      "240325-063225 t7393 Silence on 647:2 ability DisablingShotAbility dur 1.20000004768372"
-    ],
-    "RevolverShotSecond|flight:rangeEnd": [
-      "240325-061509 t4892 recorded rangeEnd predicted Hit@165688 20:1",
-      "240325-063225 t7430 recorded rangeEnd predicted Hit@249560 647:2",
-      "240325-063225 t7925 recorded rangeEnd predicted Hit@266279 639:2",
-      "240325-063225 t9022 recorded rangeEnd predicted Hit@302870 647:2",
-      "240325-063225 t16276 recorded rangeEnd predicted Hit@546648 255:6",
-      "240325-063225 t16936 recorded rangeEnd predicted Hit@569128 255:6",
-      "240325-063225 t20210 recorded rangeEnd predicted none",
-      "240403-051412 t10481 recorded rangeEnd predicted Hit@352723 570:3",
-      "240403-051412 t10483 recorded rangeEnd predicted RangeEnd@353198",
-      "240724-043212 t2959 recorded rangeEnd predicted RangeEnd@99463",
-      "240724-043212 t11968 recorded rangeEnd predicted Hit@399775 197:3",
-      "240724-051532 t5865 recorded rangeEnd predicted Hit@197837 636:2"
-    ],
-    "RevolverShot|flight:wall": [
-      "240325-061509 t6219 recorded wall predicted none",
-      "240325-061509 t6227 recorded wall predicted none",
-      "240325-061509 t6317 recorded wall predicted none",
-      "240325-062249 t1869 recorded wall predicted none",
-      "240325-062249 t2155 recorded wall predicted none",
-      "240325-062249 t2163 recorded wall predicted none",
-      "240325-062249 t4690 recorded wall predicted none",
-      "240325-062249 t8042 recorded wall predicted none",
-      "240325-063225 t3158 recorded wall predicted Hit@107088 32:1",
-      "240325-063225 t3893 recorded wall predicted none",
-      "240402-044051 t4980 recorded wall predicted none",
-      "240402-044051 t4987 recorded wall predicted none"
-    ],
-    "RevolverShotSecond|flight:hit": [
-      "240325-061509 t6230 recorded hit 721:1 predicted Hit@209616 721:1",
-      "240325-061509 t6275 recorded hit 721:1 predicted Hit@211142 721:1",
-      "240325-061509 t6371 recorded hit 726:1 predicted none",
-      "240325-061509 t7877 recorded hit 703:1 predicted none",
-      "240325-061509 t11286 recorded hit 680:2 predicted none",
-      "240325-061509 t11458 recorded hit 680:2 predicted none",
-      "240325-062249 t3358 recorded hit 20:1 predicted Hit@113833 20:1",
-      "240325-062249 t8268 recorded hit 121:3 predicted none",
-      "240325-062249 t10309 recorded hit 94:3 predicted Hit@345460 94:3",
-      "240325-063225 t2708 recorded hit 32:1 predicted Hit@91856 32:1",
-      "240325-063225 t2972 recorded hit 38:1 predicted none",
-      "240325-063225 t7202 recorded hit 639:2 predicted Hit@241922 639:2"
-    ],
-    "RevolverShotSecond|flight:wall": [
-      "240325-061509 t6321 recorded wall predicted none",
-      "240325-062249 t1306 recorded wall predicted none",
-      "240325-062249 t1865 recorded wall predicted none",
-      "240325-062249 t2054 recorded wall predicted none",
-      "240325-062249 t2159 recorded wall predicted none",
-      "240325-062249 t4686 recorded wall predicted none",
-      "240325-062249 t4694 recorded wall predicted none",
-      "240325-062249 t4891 recorded wall predicted none",
-      "240325-062249 t8046 recorded wall predicted none",
-      "240325-062249 t8126 recorded wall predicted none",
-      "240325-063225 t17701 recorded wall predicted none",
-      "240325-063225 t23373 recorded wall predicted Hit@785414 189:7"
-    ],
-    "SnapShot|flight:wall": [
-      "240325-061509 t6339 recorded wall predicted none",
-      "240402-044051 t4963 recorded wall predicted none",
-      "240725-050045 t1065 recorded wall predicted none",
-      "240725-050045 t1443 recorded wall predicted none",
-      "240725-050045 t1876 recorded wall predicted none",
-      "240725-050045 t4734 recorded wall predicted Wall@160485",
-      "250714-050343 t2124 recorded wall predicted none",
-      "250714-050343 t6031 recorded wall predicted none",
-      "250728-055002 t9844 recorded wall predicted none",
-      "250811-051810 t13047 recorded wall predicted none",
-      "251029-042822 t10838 recorded wall predicted none",
-      "251029-043923 t19146 recorded wall predicted Wall@645283"
-    ],
-    "DisablingShot|buff:Silence": [
-      "240325-061509 t7346 predicted Silence on 703:1 (Silence (target casting 385747261)); recorded owned spawns this tick: Slow-\u003e703:1,SpellBlockersDelight-\u003e703:1",
-      "240325-061509 t8065 predicted Silence on 703:1 (Silence (target casting 1600213570)); recorded owned spawns this tick: ",
-      "240325-062249 t5531 predicted Silence on 174:2 (Silence (target casting 1672526758)); recorded owned spawns this tick: Slow-\u003e174:2,SpellBlock-\u003e174:2",
-      "240325-062249 t5927 predicted Silence on 179:2 (Silence (target casting 578492749)); recorded owned spawns this tick: Slow-\u003e179:2,SpellBlock-\u003e179:2",
-      "240325-063225 t2332 predicted Silence on 38:1 (Silence (target casting 540689967)); recorded owned spawns this tick: Slow-\u003e38:1,SpellBlockersDelight-\u003e38:1",
-      "240325-063225 t2667 predicted Silence on 32:1 (Silence (target casting 1046839413)); recorded owned spawns this tick: Slow-\u003e32:1,SpellBlockersDelight-\u003e32:1",
-      "240325-063225 t2984 predicted Silence on 38:1 (Silence (target casting 540689967)); recorded owned spawns this tick: Slow-\u003e38:1,SpellBlockersDelight-\u003e38:1",
-      "240325-063225 t3896 predicted Silence on 38:1 (Silence (target casting 540689967)); recorded owned spawns this tick: Slow-\u003e38:1,SpellBlock-\u003e38:1",
-      "240325-063225 t7168 predicted Silence on 639:2 (Silence (target casting 540689967)); recorded owned spawns this tick: Slow-\u003e639:2,SpellBlock-\u003e639:2",
-      "240325-063225 t7435 predicted Silence on 639:2 (Silence (target casting 887586317)); recorded owned spawns this tick: Slow-\u003e639:2,SpellBlock-\u003e639:2,ArenaEquipmentWindWalkersHasteBuff-\u003e563:2",
-      "240325-063225 t8054 predicted Silence on 647:2 (Silence (target casting 1046839413)); recorded owned spawns this tick: Slow-\u003e647:2,SpellBlockersDelight-\u003e647:2",
-      "240325-063225 t8675 predicted Silence on 647:2 (Silence (target casting 1046839413)); recorded owned spawns this tick: Slow-\u003e647:2,SpellBlockersDelight-\u003e647:2"
-    ],
-    "recall:SpellBlockersDelight|explained": [
-      "240325-061509 t7346 SpellBlockersDelight on 703:1 ability DisablingShotAbility dur 0.5",
-      "240325-063225 t2332 SpellBlockersDelight on 38:1 ability DisablingShotAbility dur 0.5",
-      "240325-063225 t2667 SpellBlockersDelight on 32:1 ability DisablingShotAbility dur 0.5",
-      "240325-063225 t2984 SpellBlockersDelight on 38:1 ability DisablingShotAbility dur 0.5",
-      "240325-063225 t8054 SpellBlockersDelight on 647:2 ability DisablingShotAbility dur 0.5",
-      "240325-063225 t8342 SpellBlockersDelight on 639:2 ability DisablingShotAbility dur 0.5",
-      "240325-063225 t8675 SpellBlockersDelight on 647:2 ability DisablingShotAbility dur 0.5",
-      "240325-063225 t12018 SpellBlockersDelight on 424:4 ability DisablingShotAbility dur 0.5",
-      "240325-063225 t13034 SpellBlockersDelight on 429:4 ability DisablingShotAbility dur 0.5",
-      "240325-063225 t16669 SpellBlockersDelight on 291:6 ability DisablingShotAbility dur 0.5",
-      "240325-063225 t18349 SpellBlockersDelight on 255:6 ability DisablingShotAbility dur 0.5",
-      "240325-063225 t18837 SpellBlockersDelight on 255:6 ability DisablingShotAbility dur 0.5"
-    ],
-    "ExtendedBlastVault|damage": [
-      "240325-061509 t7829 dDamage 0 predicted 8 [ExtendedBlastVault:8]",
-      "250811-051810 t14609 dDamage 8 predicted 16 [ExtendedBlastVault:8, ExtendedBlastVault:8]",
-      "251029-043923 t9093 dDamage 0 predicted 8 [ExtendedBlastVault:8]"
-    ],
-    "ExtendedBlastVault|energy": [
-      "240325-061509 t7829 dEnergy 0 predicted 5",
-      "250811-051810 t14609 dEnergy 5 predicted 10",
-      "251029-043923 t9093 dEnergy 0 predicted 5"
-    ],
-    "ExtendedBlastVault|buff:Stun": [
-      "240325-061509 t7829 predicted Stun on 697:1 (Stun); recorded owned spawns this tick: ",
-      "250728-055002 t4403 predicted Stun on 292:2 (Stun); recorded owned spawns this tick: ",
-      "250811-051810 t14609 predicted Stun on 826:3 (Stun); recorded owned spawns this tick: Stun-\u003e827:3",
-      "251029-043923 t14741 predicted Stun on 490:6 (Stun); recorded owned spawns this tick: ",
-      "251029-043923 t15618 predicted Stun on 22:5 (Stun); recorded owned spawns this tick: "
-    ],
-    "DisablingShot|buff:Slow": [
-      "240325-061509 t8065 predicted Slow on 703:1 (Slow); recorded owned spawns this tick: ",
-      "240325-063225 t1992 predicted Slow on 367:1 (Slow); recorded owned spawns this tick: ",
-      "240325-063225 t6798 predicted Slow on 216:3 (Slow); recorded owned spawns this tick: ExtendedBlastVault-\u003e640:2",
-      "240325-063225 t8979 predicted Slow on 333:4 (Slow); recorded owned spawns this tick: ",
-      "240325-063225 t18334 predicted Slow on 611:7 (Slow); recorded owned spawns this tick: ",
-      "250728-065223 t5349 predicted Slow on 156:3 (Slow); recorded owned spawns this tick: ",
-      "250728-065223 t8283 predicted Slow on 273:4 (Slow); recorded owned spawns this tick: ",
-      "250728-065223 t12972 predicted Slow on 455:5 (Slow); recorded owned spawns this tick: ",
-      "251029-045443 t3129 predicted Slow on 69:2 (Slow); recorded owned spawns this tick: ",
-      "251029-050819 t7906 predicted Slow on 210:3 (Slow); recorded owned spawns this tick: "
-    ],
-    "JunkShot|pierce:list": [
-      "240325-061509 t8412 recorded [] component [697:1]",
-      "240325-063225 t4589 recorded [38:1] component []",
-      "240325-063225 t8092 recorded [] component [647:2]",
-      "240325-063225 t11472 recorded [424:4] component []",
-      "240724-043212 t6203 recorded [] component [669:1]",
-      "240725-050045 t3497 recorded [] component [20:1]",
-      "240725-050045 t30231 recorded [206:9] component [206:9,181:9]",
-      "250714-052104 t12527 recorded [] component [607:3]",
-      "250714-052104 t12528 recorded [] component [607:3]",
-      "250728-065223 t5615 recorded [28:1,46:1,307:3] component [28:1,307:3]",
-      "250728-065223 t8347 recorded [] component [383:3]",
-      "250728-065223 t8350 recorded [] component [381:3]"
-    ],
-    "recall:KnockbackWallEffect|explained": [
-      "240325-061509 t8412 KnockbackWallEffect on 697:1 ability JunkShotAbility dur 0.349999994039536",
-      "240325-063225 t2379 KnockbackWallEffect on 32:1 ability JunkShotAbility dur 0.349999994039536",
-      "240325-063225 t3477 KnockbackWallEffect on 38:1 ability JunkShotAbility dur 0.349999994039536",
-      "240325-063225 t4587 KnockbackWallEffect on 38:1 ability JunkShotAbility dur 0.349999994039536",
-      "240325-063225 t8092 KnockbackWallEffect on 647:2 ability JunkShotAbility dur 0.349999994039536",
-      "240325-063225 t12368 KnockbackWallEffect on 424:4 ability JunkShotAbility dur 0.349999994039536",
-      "240724-043212 t5167 KnockbackWallEffect on 663:1 ability JunkShotAbility dur 0.349999994039536",
-      "240724-051532 t18596 KnockbackWallEffect on 360:6 ability JunkShotAbility dur 0.349999994039536",
-      "240724-051532 t18597 KnockbackWallEffect on 360:6 ability JunkShotAbility dur 0.349999994039536",
-      "240724-051532 t25172 KnockbackWallEffect on 788:7 ability JunkShotAbility dur 0.349999994039536",
-      "240725-043318 t5646 KnockbackWallEffect on 38:1 ability JunkShotAbility dur 0.349999994039536",
-      "240725-043318 t11473 KnockbackWallEffect on 416:3 ability JunkShotAbility dur 0.349999994039536"
-    ],
-    "RevolverShot|flight:rangeEnd": [
-      "240325-061509 t8544 recorded rangeEnd predicted Hit@287882 697:1",
-      "240325-061509 t11556 recorded rangeEnd predicted Hit@388433 672:2",
-      "240325-063225 t3060 recorded rangeEnd predicted Hit@103697 38:1",
-      "240402-044051 t2705 recorded rangeEnd predicted Hit@91573 16:1",
-      "240402-044051 t2945 recorded rangeEnd predicted Hit@99741 28:1",
-      "240402-044051 t8545 recorded rangeEnd predicted none",
-      "240403-051412 t7348 recorded rangeEnd predicted RangeEnd@245876",
-      "240403-051412 t10481 recorded rangeEnd predicted Hit@352554 570:3",
-      "240403-051412 t10483 recorded rangeEnd predicted RangeEnd@353028",
-      "240403-051412 t11997 recorded rangeEnd predicted RangeEnd@403860",
-      "240724-043212 t12826 recorded rangeEnd predicted RangeEnd@428136",
-      "240724-051532 t8170 recorded rangeEnd predicted Hit@275381 884:2"
-    ],
-    "JunkShot|knockback:targetWithin0.35": [
-      "240325-061509 t11299 KnockbackWallEffect err 0.96 |TP-P0| 5.90 predicted 5.90",
-      "240325-062249 t10759 KnockbackWallEffect err 0.99 |TP-P0| 5.90 predicted 5.90",
-      "240325-063225 t11468 KnockbackWallEffect err 0.42 |TP-P0| 4.92 predicted 4.93",
-      "240325-063225 t18172 KnockbackWallEffect err 0.72 |TP-P0| 5.90 predicted 5.90",
-      "240325-063225 t22842 Knockback err 0.50 |TP-P0| 4.72 predicted 4.74",
-      "240724-043212 t5166 KnockbackWallEffect err 0.62 |TP-P0| 5.91 predicted 5.90",
-      "240724-043212 t5710 KnockbackWallEffect err 0.57 |TP-P0| 5.90 predicted 5.90",
-      "240724-051532 t4243 KnockbackWallEffect err 0.43 |TP-P0| 5.91 predicted 5.90",
-      "240724-051532 t10577 KnockbackWallEffect err 0.79 |TP-P0| 5.90 predicted 5.90",
-      "240724-051532 t19189 KnockbackWallEffect err 0.50 |TP-P0| 5.89 predicted 5.90",
-      "240724-051532 t25171 KnockbackWallEffect err 0.69 |TP-P0| 4.92 predicted 4.93",
-      "240725-043318 t4885 KnockbackWallEffect err 0.81 |TP-P0| 5.90 predicted 5.90"
-    ],
-    "RevolverShot|flight:hit": [
-      "240325-061509 t11366 recorded hit 680:2 predicted none",
-      "240325-062249 t1253 recorded hit 14:1 predicted none",
-      "240325-062249 t3361 recorded hit 20:1 predicted none",
-      "240325-062249 t4834 recorded hit 282:2 predicted Hit@162216 282:2",
-      "240325-063225 t2389 recorded hit 522:1 predicted none",
-      "240325-063225 t2924 recorded hit 32:1 predicted none",
-      "240325-063225 t7146 recorded hit 639:2 predicted Hit@240023 639:2",
-      "240325-063225 t8463 recorded hit 647:2 predicted none",
-      "240325-063225 t12612 recorded hit 429:4 predicted none",
-      "240325-063225 t16573 recorded hit 255:6 predicted none",
-      "240325-063225 t19331 recorded hit 255:6 predicted Hit@650558 255:6",
-      "240325-063225 t23765 recorded hit 524:9 predicted none"
-    ],
-    "JunkShot|flight:wall": [
-      "240325-062249 t1236 recorded wall predicted none",
-      "240325-062249 t1238 recorded wall predicted none",
-      "240325-063225 t11470 recorded wall predicted none",
-      "240724-043212 t4119 recorded wall predicted none",
-      "240724-043212 t4119 recorded wall predicted none",
-      "240724-043212 t4120 recorded wall predicted none",
-      "240725-050045 t1371 recorded wall predicted none",
-      "240725-050045 t1371 recorded wall predicted none",
-      "240725-050045 t1371 recorded wall predicted none",
-      "250714-050343 t2238 recorded wall predicted none",
-      "250714-050343 t2238 recorded wall predicted none",
-      "250714-052104 t6342 recorded wall predicted Wall@213227"
-    ],
-    "RevolverShotSecond|damage(dummy health)": [
-      "240325-062249 t1250 dummy drop 0 predicted 6",
-      "240325-062249 t1664 dummy drop 16 predicted 6",
-      "240325-062249 t2165 dummy drop 16 predicted 6",
-      "240725-050045 t14620 dummy drop 5.89999985694885 predicted 6",
-      "250714-050343 t1449 dummy drop 12 predicted 6",
-      "250714-050343 t6231 dummy drop 12 predicted 6",
-      "250714-050343 t8574 dummy drop 0 predicted 6",
-      "250728-055002 t9756 dummy drop 5.89999985694885 predicted 6",
-      "250728-061428 t1246 dummy drop 6.90000152587891 predicted 6",
-      "250811-051810 t8025 dummy drop 5.90000021457672 predicted 6",
-      "251029-042822 t5135 dummy drop 5.8999999165535 predicted 6",
-      "251029-042822 t8054 dummy drop 0 predicted 6"
-    ],
-    "RevolverShot|damage(dummy health)": [
-      "240325-062249 t1260 dummy drop 0 predicted 6",
-      "240402-044051 t4887 dummy drop 5.90000009536743 predicted 6",
-      "250728-055002 t1166 dummy drop 0 predicted 6",
-      "250728-055002 t9812 dummy drop 16 predicted 6",
-      "250728-061428 t1241 dummy drop 6.90000152587891 predicted 6",
-      "250728-061428 t1249 dummy drop 6.89999771118164 predicted 6",
-      "250728-061428 t8318 dummy drop 0 predicted 6",
-      "250728-061428 t14782 dummy drop 18 predicted 6",
-      "250811-051810 t7966 dummy drop 19 predicted 6",
-      "250811-051810 t8218 dummy drop 7.5 predicted 6",
-      "251029-042822 t8049 dummy drop 0 predicted 6",
-      "251029-042822 t8058 dummy drop 0 predicted 6"
-    ],
-    "RevolverShot|energy": [
-      "240325-062249 t1260 dEnergy 6 predicted 3",
-      "240725-043318 t19948 dEnergy 0 predicted 3",
-      "240725-043318 t19953 dEnergy 0 predicted 3",
-      "250728-065223 t9018 dEnergy 0 predicted 3",
-      "250728-065223 t9023 dEnergy 0 predicted 3",
-      "250728-065223 t12232 dEnergy 0 predicted 3",
-      "250728-065223 t15715 dEnergy 0 predicted 3",
-      "250728-065223 t18754 dEnergy 0 predicted 3",
-      "250728-065223 t20166 dEnergy 0 predicted 3",
-      "250811-051810 t7084 dEnergy 0 predicted 3",
-      "251029-050819 t4368 dEnergy 0 predicted 3",
-      "251029-050819 t8643 dEnergy 0 predicted 3"
-    ],
-    "recall:Haste|explained": [
-      "240325-062249 t1268 Haste on 26:1 ability RevolverShotSecondAbility dur 1.5",
-      "240325-062249 t5765 Haste on 186:2 ability RevolverShotSecondAbility dur 1.5",
-      "240325-063225 t2038 Haste on 26:1 ability RevolverShotSecondAbility dur 1.5",
-      "240325-063225 t2400 Haste on 26:1 ability RevolverShotSecondAbility dur 1.5",
-      "240325-063225 t2510 Haste on 26:1 ability RevolverShotSecondAbility dur 1.5",
-      "240325-063225 t3253 Haste on 26:1 ability RevolverShotSecondAbility dur 1.5",
-      "240325-063225 t3779 Haste on 26:1 ability RevolverShotSecondAbility dur 1.5",
-      "240325-063225 t12441 Haste on 416:4 ability RevolverShotSecondAbility dur 1.5",
-      "240325-063225 t16695 Haste on 263:6 ability RevolverShotSecondAbility dur 1.5",
-      "240325-063225 t17832 Haste on 263:6 ability RevolverShotSecondAbility dur 1.5",
-      "240325-063225 t18299 Haste on 263:6 ability RevolverShotSecondAbility dur 1.5",
-      "240325-063225 t18365 Haste on 263:6 ability RevolverShotSecondAbility dur 1.5"
-    ],
-    "ExplosiveShellsProjectile|flight:wall": [
-      "240325-062249 t1824 recorded wall predicted none",
-      "240325-062249 t8464 recorded wall predicted none",
-      "240325-062249 t8479 recorded wall predicted none",
-      "240325-062249 t8494 recorded wall predicted none",
-      "240325-063225 t2837 recorded wall predicted Wall@96233",
-      "240403-051412 t10207 recorded wall predicted Wall@344148",
-      "250714-050343 t1621 recorded wall predicted none",
-      "250714-050343 t7773 recorded wall predicted Hit@260776 616:2",
-      "250728-065223 t5012 recorded wall predicted RangeEnd@168032",
-      "250728-065223 t20100 recorded wall predicted Hit@670172 587:8",
-      "260428-085036 t9484 recorded wall predicted Wall@317760"
-    ],
-    "DisablingShot|flight:wall": [
-      "240325-062249 t2073 recorded wall predicted none",
-      "240403-051412 t6486 recorded wall predicted Hit@220043 26:1",
-      "240403-051412 t12742 recorded wall predicted Wall@429800",
-      "251029-043923 t1619 recorded wall predicted none",
-      "251029-043923 t12401 recorded wall predicted none",
-      "251029-043923 t17844 recorded wall predicted none"
-    ],
-    "JunkShot|damage(dummy health)": [
-      "240325-062249 t2143 dummy drop 5.90000009536743 predicted 6"
-    ],
-    "recall:DriveDebuff|explained": [
-      "240325-062249 t3167 DriveDebuff on 20:1 ability RevolverShotAbility dur 0",
-      "240325-063225 t2025 DriveDebuff on 367:1 ability RevolverShotAbility dur 0",
-      "240325-063225 t2389 DriveDebuff on 522:1 ability RevolverShotAbility dur 0",
-      "240325-063225 t2451 DriveDebuff on 522:1 ability RevolverShotAbility dur 0",
-      "240325-063225 t2595 DriveDebuff on 38:1 ability RevolverShotSecondAbility dur 0",
-      "240325-063225 t3768 DriveDebuff on 346:2 ability RevolverShotAbility dur 0",
-      "240325-063225 t4794 DriveDebuff on 38:1 ability RevolverShotAbility dur 0",
-      "240325-063225 t6784 DriveDebuff on 216:3 ability RevolverShotSecondAbility dur 0",
-      "240325-063225 t7001 DriveDebuff on 639:2 ability RevolverShotAbility dur 0",
-      "240325-063225 t7006 DriveDebuff on 639:2 ability RevolverShotSecondAbility dur 0",
-      "240325-063225 t7230 DriveDebuff on 81:2 ability RevolverShotAbility dur 0",
-      "240325-063225 t7394 DriveDebuff on 639:2 ability RevolverShotAbility dur 0"
-    ],
-    "JunkShot|pierce:componentListHas": [
-      "240325-062249 t3732 recorded pierce of 20:1 not in component list []",
-      "240325-063225 t4587 recorded pierce of 38:1 not in component list []",
-      "240325-063225 t11468 recorded pierce of 424:4 not in component list []",
-      "250728-065223 t5611 recorded pierce of 46:1 not in component list [28:1]",
-      "250728-065223 t16126 recorded pierce of 202:7 not in component list [210:7]",
-      "250728-065223 t16126 recorded pierce of 202:7 not in component list [210:7]",
-      "250728-065223 t16314 recorded pierce of 162:7 not in component list []",
-      "250728-065223 t16314 recorded pierce of 162:7 not in component list []",
-      "250728-065223 t16315 recorded pierce of 162:7 not in component list []",
-      "251029-043923 t18197 recorded pierce of 311:7 not in component list [375:7]"
-    ],
-    "ExplosiveShellsProjectile|knockback:targetWithin0.35": [
-      "240325-062249 t3866 Knockback err 0.42 |TP-P0| 0.50 predicted 0.60",
-      "240325-062249 t3866 Knockback err 1.10 |TP-P0| 0.69 predicted 0.60",
-      "240325-062249 t10986 Knockback err 0.48 |TP-P0| 0.83 predicted 0.60",
-      "240325-063225 t4194 Knockback err 0.79 |TP-P0| 0.47 predicted 0.60",
-      "240325-063225 t19360 Knockback err 0.42 |TP-P0| 0.67 predicted 0.60",
-      "240325-063225 t23417 Knockback err 0.35 |TP-P0| 0.50 predicted 0.60",
-      "240325-063225 t23447 Knockback err 0.38 |TP-P0| 0.58 predicted 0.60",
-      "240403-051412 t7228 Knockback err 0.93 |TP-P0| 0.56 predicted 0.60",
-      "240403-051412 t12715 Knockback err 0.48 |TP-P0| 0.89 predicted 0.60",
-      "240724-043212 t6007 Knockback err 0.71 |TP-P0| 1.31 predicted 0.60",
-      "250714-052104 t21275 Knockback err 0.50 |TP-P0| 0.84 predicted 0.60",
-      "250714-052104 t22433 Knockback err 0.42 |TP-P0| 0.32 predicted 0.60"
-    ],
-    "recall:SpellBlock|explained": [
-      "240325-062249 t5531 SpellBlock on 174:2 ability DisablingShotAbility dur 0.5",
-      "240325-062249 t5927 SpellBlock on 179:2 ability DisablingShotAbility dur 0.5",
-      "240325-063225 t3896 SpellBlock on 38:1 ability DisablingShotAbility dur 0.5",
-      "240325-063225 t4803 SpellBlock on 38:1 ability DisablingShotAbility dur 0.5",
-      "240325-063225 t7168 SpellBlock on 639:2 ability DisablingShotAbility dur 0.5",
-      "240325-063225 t7435 SpellBlock on 639:2 ability DisablingShotAbility dur 0.5",
-      "240325-063225 t11557 SpellBlock on 429:4 ability DisablingShotAbility dur 0.5",
-      "240325-063225 t13139 SpellBlock on 424:4 ability DisablingShotAbility dur 0.5",
-      "240325-063225 t16853 SpellBlock on 255:6 ability DisablingShotAbility dur 0.5",
-      "240325-063225 t22274 SpellBlock on 189:7 ability DisablingShotAbility dur 0.5",
-      "240325-063225 t22671 SpellBlock on 189:7 ability DisablingShotAbility dur 0.5",
-      "240402-044051 t8705 SpellBlock on 99:3 ability DisablingShotAbility dur 0.5"
-    ],
-    "ExplosiveShellsProjectile|damage(dummy health)": [
-      "240325-062249 t8446 dummy drop 15.9000000953674 predicted 16",
-      "250811-051810 t2228 dummy drop 40 predicted 28"
-    ],
-    "DisablingShot|buff:SpellBlockersDelight": [
-      "240325-063225 t1992 predicted SpellBlockersDelight on 367:1 (SpellBlock); recorded owned spawns this tick: ",
-      "240325-063225 t6798 predicted SpellBlockersDelight on 216:3 (SpellBlock); recorded owned spawns this tick: ExtendedBlastVault-\u003e640:2",
-      "240325-063225 t7118 predicted SpellBlockersDelight on 647:2 (SpellBlock); recorded owned spawns this tick: Slow-\u003e647:2,Silence-\u003e647:2,EffectEventSpell-\u003e647:2",
-      "240325-063225 t12771 predicted SpellBlockersDelight on 424:4 (SpellBlock); recorded owned spawns this tick: Slow-\u003e424:4,Silence-\u003e424:4,EffectEventSpell-\u003e424:4",
-      "250714-052104 t3957 predicted SpellBlockersDelight on 26:1 (SpellBlock); recorded owned spawns this tick: Slow-\u003e26:1,Silence-\u003e26:1,EffectEventSpell-\u003e26:1"
-    ],
-    "JunkShot|damage": [
-      "240325-063225 t2380 dDamage 0 predicted 6 [JunkShot:6]",
-      "240325-063225 t12370 dDamage 0 predicted 6 [JunkShot:6]",
-      "240325-063225 t19245 dDamage 0 predicted 18 [JunkShot:6, JunkShot:6, JunkShot:6]",
-      "250728-055002 t12455 dDamage 0 predicted 12 [JunkShot:6, JunkShot:6]",
-      "250728-062729 t6429 dDamage 12 predicted 6 [JunkShot:6]",
-      "250728-062729 t6430 dDamage 0 predicted 6 [JunkShot:6]",
-      "250728-065223 t12140 dDamage 12 predicted 6 [JunkShot:6]",
-      "250728-065223 t16126 dDamage 0 predicted 12 [JunkShot:6, JunkShot:6]"
-    ],
-    "JunkShot|knockback:KnockbackWallEffect": [
-      "240325-063225 t2380 predicted KnockbackWallEffect on 32:1 (BlackPowder); recorded owned spawns this tick: ",
-      "240325-063225 t12369 predicted KnockbackWallEffect on 424:4 (BlackPowder); recorded owned spawns this tick: ",
-      "250728-055002 t12455 predicted KnockbackWallEffect on 570:4 (BlackPowder); recorded owned spawns this tick: ",
-      "251029-043923 t9879 predicted KnockbackWallEffect on 57:3 (BlackPowder); recorded owned spawns this tick: "
-    ],
-    "recall:Stun|explained": [
-      "240325-063225 t2381 Stun on 32:1 ability JunkShotAbility dur 0.5",
-      "240325-063225 t2548 Stun on 32:1 ability SnipeAbility dur 0.800000011920929",
-      "240325-063225 t3545 Stun on 38:1 ability SnipeAbility dur 0.800000011920929",
-      "240325-063225 t3547 Stun on 32:1 ability SnipeAbility dur 0.800000011920929",
-      "240325-063225 t3844 Stun on 32:1 ability SnipeAbility dur 0.800000011920929",
-      "240325-063225 t7091 Stun on 647:2 ability SnipeAbility dur 0.800000011920929",
-      "240325-063225 t7139 Stun on 639:2 ability SnipeAbility dur 0.5",
-      "240325-063225 t8118 Stun on 639:2 ability SnipeAbility dur 0.800000011920929",
-      "240325-063225 t11089 Stun on 429:4 ability SnipeAbility dur 0.800000011920929",
-      "240325-063225 t11316 Stun on 424:4 ability SnipeAbility dur 0.800000011920929",
-      "240325-063225 t11394 Stun on 429:4 ability SnipeAbility dur 0.5",
-      "240325-063225 t13467 Stun on 429:4 ability SnipeAbility dur 0.800000011920929"
-    ],
-    "KnockbackWallEffect(BlackPowder wall)|buff:Stun": [
-      "240325-063225 t2382 predicted Stun on 522:1 (wall stop); recorded owned spawns this tick: EffectEventSpell-\u003e522:1",
-      "251029-043923 t8539 predicted Stun on 835:3 (wall stop); recorded owned spawns this tick: EffectEventSpell-\u003e835:3"
-    ],
-    "Snipe|damage": [
-      "240325-063225 t2549 dDamage 0 predicted 43 [Snipe:43]",
-      "240325-063225 t11089 dDamage 49.4 predicted 43 [Snipe:43]",
-      "250728-061428 t10055 dDamage 0 predicted 43 [Snipe:43]",
-      "250728-065223 t2742 dDamage 0 predicted 38 [Snipe:38]",
-      "250728-065223 t18394 dDamage 0 predicted 43 [Snipe:43]",
-      "250728-065223 t18740 dDamage 0 predicted 43 [Snipe:43]",
-      "251029-045443 t8455 dDamage 0 predicted 43 [Snipe:43]",
-      "251029-045443 t15500 dDamage 0 predicted 43 [Snipe:43]",
-      "251029-050819 t18805 dDamage 0 predicted 43 [Snipe:43]",
-      "251029-050819 t21154 dDamage 0 predicted 43 [Snipe:43]",
-      "251029-050819 t21159 dDamage 0 predicted 27.95 [Snipe:27.95]",
-      "260424-144409 t1748 dDamage 0 predicted 38 [Snipe:38]"
-    ],
-    "Snipe|energy": [
-      "240325-063225 t2549 dEnergy 0 predicted 14",
-      "250728-065223 t2742 dEnergy 0 predicted 14",
-      "250728-065223 t18394 dEnergy 0 predicted 14",
-      "250728-065223 t18740 dEnergy 0 predicted 14",
-      "251029-045443 t8455 dEnergy 0 predicted 14",
-      "251029-045443 t15500 dEnergy 0 predicted 14",
-      "251029-050819 t18805 dEnergy 0 predicted 14",
-      "251029-050819 t21154 dEnergy 0 predicted 14",
-      "251029-050819 t21159 dEnergy 0 predicted 14"
-    ],
-    "RevolverShotSecond|buff:Haste": [
-      "240325-063225 t2595 predicted Haste on 26:1 (Drive trigger); recorded owned spawns this tick: DriveDebuff-\u003e38:1",
-      "240724-043212 t4375 predicted Haste on 681:1 (Drive trigger); recorded owned spawns this tick: ",
-      "240724-043212 t5354 predicted Haste on 681:1 (Drive trigger); recorded owned spawns this tick: DriveDebuff-\u003e669:1",
-      "240724-043212 t12686 predicted Haste on 133:3 (Drive trigger); recorded owned spawns this tick: DriveDebuff-\u003e182:3",
-      "240725-043318 t19552 predicted Haste on 286:5 (Drive trigger); recorded owned spawns this tick: ",
-      "240725-050045 t4283 predicted Haste on 26:1 (Drive trigger); recorded owned spawns this tick: ",
-      "250714-050343 t2046 predicted Haste on 38:1 (Drive trigger); recorded owned spawns this tick: ",
-      "250714-050343 t6136 predicted Haste on 648:2 (Drive trigger); recorded owned spawns this tick: ",
-      "250714-050343 t6269 predicted Haste on 648:2 (Drive trigger); recorded owned spawns this tick: RevolverShotRecharge-\u003e648:2",
-      "250714-050343 t8672 predicted Haste on 428:3 (Drive trigger); recorded owned spawns this tick: RevolverShotRecharge-\u003e428:3",
-      "250728-062729 t3478 predicted Haste on 40:1 (Drive trigger); recorded owned spawns this tick: ",
-      "250728-062729 t6041 predicted Haste on 670:2 (Drive trigger); recorded owned spawns this tick: "
-    ],
-    "recall:Knockback|explained": [
-      "240325-063225 t2815 Knockback on 38:1 ability ExplosiveShellsAbility dur 0.100000001490116",
-      "240325-063225 t3629 Knockback on 38:1 ability JunkShotAbility dur 0.349999994039536",
-      "240325-063225 t8990 Knockback on 333:4 ability JunkShotAbility dur 0.349999994039536",
-      "240325-063225 t8991 Knockback on 647:2 ability JunkShotAbility dur 0.349999994039536",
-      "240325-063225 t12312 Knockback on 424:4 ability ExplosiveShellsAbility dur 0.100000001490116",
-      "240325-063225 t14235 Knockback on 424:4 ability ExplosiveShellsAbility dur 0.100000001490116",
-      "240325-063225 t14235 Knockback on 429:4 ability ExplosiveShellsAbility dur 0.100000001490116",
-      "240325-063225 t14251 Knockback on 429:4 ability ExplosiveShellsAbility dur 0.100000001490116",
-      "240325-063225 t14266 Knockback on 429:4 ability ExplosiveShellsAbility dur 0.100000001490116",
-      "240325-063225 t18125 Knockback on 291:6 ability ExplosiveShellsAbility dur 0.100000001490116",
-      "240325-063225 t19244 Knockback on 255:6 ability JunkShotAbility dur 0.349999994039536",
-      "240325-063225 t20093 Knockback on 291:6 ability ExplosiveShellsAbility dur 0.100000001490116"
-    ],
-    "Snipe|flight:wall": [
-      "240325-063225 t3268 recorded wall predicted Wall@110855",
-      "240325-063225 t7582 recorded wall predicted none",
-      "240325-063225 t23938 recorded wall predicted Wall@803035",
-      "240402-044051 t1206 recorded wall predicted none",
-      "240724-043212 t1586 recorded wall predicted none",
-      "240724-043212 t8470 recorded wall predicted none",
-      "240724-043212 t10057 recorded wall predicted none",
-      "240725-050045 t14550 recorded wall predicted none",
-      "240725-050045 t25246 recorded wall predicted none",
-      "250714-050343 t1766 recorded wall predicted none",
-      "250714-050343 t2376 recorded wall predicted none",
-      "250714-050343 t8737 recorded wall predicted none"
-    ],
-    "recall:Immobilize|explained": [
-      "240325-063225 t3749 Immobilize on 38:1 ability SnapShotAbility dur 1.5",
-      "240325-063225 t23047 Immobilize on 189:7 ability SnapShotAbility dur 1.5",
-      "240325-063225 t23248 Immobilize on 189:7 ability SnapShotAbility dur 1.5",
-      "240325-063225 t23496 Immobilize on 359:8 ability SnapShotAbility dur 1.5",
-      "240724-051532 t4350 Immobilize on 26:1 ability SnapShotAbility dur 1.5",
-      "240724-051532 t11036 Immobilize on 884:2 ability SnapShotAbility dur 1.5",
-      "240724-051532 t25782 Immobilize on 854:7 ability SnapShotAbility dur 1.5",
-      "240725-043318 t5190 Immobilize on 38:1 ability SnapShotAbility dur 1.5",
-      "240725-043318 t12127 Immobilize on 417:3 ability SnapShotAbility dur 1.5",
-      "240725-050045 t3431 Immobilize on 20:1 ability SnapShotAbility dur 1.5",
-      "240725-050045 t3431 Immobilize on 38:1 ability SnapShotAbility dur 1.5",
-      "240725-050045 t5917 Immobilize on 20:1 ability SnapShotAbility dur 1.5"
-    ],
-    "recall:Slow|explained": [
-      "240325-063225 t4803 Slow on 38:1 ability DisablingShotAbility dur 1.20000004768372",
-      "240325-063225 t8342 Slow on 639:2 ability DisablingShotAbility dur 1.20000004768372",
-      "240325-063225 t18837 Slow on 255:6 ability DisablingShotAbility dur 1.20000004768372",
-      "240325-063225 t19185 Slow on 255:6 ability DisablingShotAbility dur 1.20000004768372",
-      "240325-063225 t19514 Slow on 291:6 ability DisablingShotAbility dur 1.20000004768372",
-      "240325-063225 t23337 Slow on 189:7 ability DisablingShotAbility dur 1.20000004768372",
-      "240403-051412 t3918 Slow on 26:1 ability DisablingShotAbility dur 1.20000004768372",
-      "240403-051412 t3968 Slow on 20:1 ability DisablingShotAbility dur 1.20000004768372",
-      "240403-051412 t4104 Slow on 26:1 ability DisablingShotAbility dur 1.20000004768372",
-      "240403-051412 t4669 Slow on 20:1 ability DisablingShotAbility dur 1.20000004768372",
-      "240403-051412 t4788 Slow on 20:1 ability DisablingShotAbility dur 1.20000004768372",
-      "240403-051412 t5251 Slow on 20:1 ability DisablingShotAbility dur 1.20000004768372"
-    ],
-    "DisablingShot|buff:SpellBlock": [
-      "240325-063225 t8979 predicted SpellBlock on 333:4 (SpellBlock); recorded owned spawns this tick: ",
-      "240325-063225 t18334 predicted SpellBlock on 611:7 (SpellBlock); recorded owned spawns this tick: ",
-      "240402-044051 t8808 predicted SpellBlock on 99:3 (SpellBlock); recorded owned spawns this tick: Slow-\u003e99:3,Silence-\u003e99:3,EffectEventSpell-\u003e99:3",
-      "240724-051532 t9958 predicted SpellBlock on 884:2 (SpellBlock); recorded owned spawns this tick: Slow-\u003e884:2,Silence-\u003e884:2,EffectEventSpell-\u003e884:2",
-      "240724-051532 t10853 predicted SpellBlock on 884:2 (SpellBlock); recorded owned spawns this tick: Slow-\u003e884:2,Silence-\u003e884:2,EffectEventSpell-\u003e884:2",
-      "240724-051532 t23003 predicted SpellBlock on 788:7 (SpellBlock); recorded owned spawns this tick: Slow-\u003e788:7,Silence-\u003e788:7,EffectEventSpell-\u003e788:7",
-      "250714-050343 t6837 predicted SpellBlock on 419:2 (SpellBlock); recorded owned spawns this tick: Slow-\u003e419:2,Silence-\u003e419:2,EffectEventSpell-\u003e419:2",
-      "250728-055002 t11249 predicted SpellBlock on 570:4 (SpellBlock); recorded owned spawns this tick: EffectEventSpell-\u003e570:4,Silence-\u003e570:4,Slow-\u003e570:4",
-      "250728-061428 t12414 predicted SpellBlock on 783:5 (SpellBlock); recorded owned spawns this tick: Slow-\u003e783:5,Silence-\u003e783:5,EffectEventSpell-\u003e783:5",
-      "250728-065223 t5349 predicted SpellBlock on 156:3 (SpellBlock); recorded owned spawns this tick: ",
-      "250728-065223 t8283 predicted SpellBlock on 273:4 (SpellBlock); recorded owned spawns this tick: ",
-      "250729-184312 t9929 predicted SpellBlock on 706:2 (SpellBlock); recorded owned spawns this tick: Slow-\u003e706:2,Silence-\u003e706:2,EffectEventSpell-\u003e706:2"
-    ],
-    "ExplosiveShellsChannel|spawn:ExplosiveShellsProjectile": [
-      "240325-063225 t9122 predicted ExplosiveShellsProjectile shell 4",
-      "240325-063225 t23395 predicted ExplosiveShellsProjectile shell 1",
-      "250728-062729 t7167 predicted ExplosiveShellsProjectile shell 4"
-    ],
-    "recall:ExplosiveShellsProjectile spawn|explained": [
-      "240325-063225 t9123 recorded shell spawn not predicted",
-      "240325-063225 t23394 recorded shell spawn not predicted",
-      "240325-063225 t23460 recorded shell spawn not predicted",
-      "250728-062729 t7168 recorded shell spawn not predicted"
-    ],
-    "BlastVault|buff:Stun": [
-      "240325-063225 t11101 predicted Stun on 627:4 (Stun); recorded owned spawns this tick: ",
-      "240325-063225 t23854 predicted Stun on 524:9 (Stun); recorded owned spawns this tick: ",
-      "250728-065223 t19432 predicted Stun on 543:9 (Stun); recorded owned spawns this tick: Stun-\u003e566:8",
-      "251029-045443 t12259 predicted Stun on 844:5 (Stun); recorded owned spawns this tick: "
-    ],
-    "RevolverShot|damage": [
-      "240325-063225 t11125 dDamage 6.9 predicted 6 [RevolverShot:6]",
-      "240325-063225 t11133 dDamage 6.9 predicted 6 [RevolverShot:6]",
-      "240325-063225 t11196 dDamage 6.9 predicted 6 [RevolverShot:6]",
-      "240325-063225 t11204 dDamage 6.9 predicted 6 [RevolverShot:6]",
-      "240725-043318 t19948 dDamage 0 predicted 6 [RevolverShot:6]",
-      "240725-043318 t19953 dDamage 0 predicted 6 [RevolverShot:6]",
-      "250728-065223 t9018 dDamage 0 predicted 6 [RevolverShot:6]",
-      "250728-065223 t9023 dDamage 0 predicted 6 [RevolverShot:6]",
-      "250728-065223 t12232 dDamage 0 predicted 6 [RevolverShot:6]",
-      "250728-065223 t15715 dDamage 0 predicted 6 [RevolverShot:6]",
-      "250728-065223 t18754 dDamage 0 predicted 6 [RevolverShot:6]",
-      "250728-065223 t20166 dDamage 0 predicted 6 [RevolverShot:6]"
-    ],
-    "RevolverShotSecond|damage": [
-      "240325-063225 t11129 dDamage 6.9 predicted 6 [RevolverShotSecond:6]",
-      "240325-063225 t11200 dDamage 6.9 predicted 6 [RevolverShotSecond:6]",
-      "240325-063225 t11208 dDamage 6.9 predicted 6 [RevolverShotSecond:6]",
-      "240725-043318 t11020 dDamage 0 predicted 6 [RevolverShotSecond:6]",
-      "240725-043318 t19952 dDamage 0 predicted 6 [RevolverShotSecond:6]",
-      "240725-043318 t19957 dDamage 0 predicted 6 [RevolverShotSecond:6]",
-      "250728-065223 t5677 dDamage 0 predicted 6 [RevolverShotSecond:6]",
-      "250728-065223 t9021 dDamage 0 predicted 6 [RevolverShotSecond:6]",
-      "250728-065223 t9027 dDamage 0 predicted 6 [RevolverShotSecond:6]",
-      "250728-065223 t15719 dDamage 0 predicted 6 [RevolverShotSecond:6]",
-      "250728-065223 t16028 dDamage 12 predicted 6 [RevolverShotSecond:6]",
-      "250728-065223 t20171 dDamage 0 predicted 6 [RevolverShotSecond:6]"
-    ],
-    "DisablingShot|flight:hit": [
-      "240325-063225 t12381 recorded hit 429:4 predicted Hit@416173 424:4",
-      "240325-063225 t19514 recorded hit 291:6 predicted none",
-      "250728-065223 t3158 recorded hit 28:1 predicted Hit@106995 28:1",
-      "250728-065223 t4921 recorded hit 22:1 predicted Wall@165955",
-      "250728-065223 t12972 recorded hit 455:5 predicted Hit@432822 40:3",
-      "251029-050819 t7906 recorded hit 210:3 predicted Hit@265799 14:3",
-      "251029-050819 t17907 recorded hit 276:6 predicted Hit@599426 274:6",
-      "260506-130018 t11718 recorded hit 617:2 predicted none"
-    ],
-    "Snipe|buff:Stun": [
-      "240325-063225 t12948 predicted Stun on 629:5 (SurpriseShot); recorded owned spawns this tick: EffectEventSpell-\u003e629:5",
-      "250728-061428 t10055 predicted Stun on 290:4 (stealth cast); recorded owned spawns this tick: ",
-      "250728-065223 t2742 predicted Stun on 22:1 (stealth cast); recorded owned spawns this tick: "
-    ],
-    "SnapShot|buff:Immobilize": [
-      "240325-063225 t13268 predicted Immobilize on 813:5; recorded owned spawns this tick: RevolverShotRecharge-\u003e421:4",
-      "240325-063225 t23048 predicted Immobilize on 189:7; recorded owned spawns this tick: Slow-\u003e189:7,SpellBlockersDelight-\u003e189:7",
-      "240325-063225 t23249 predicted Immobilize on 189:7; recorded owned spawns this tick: ",
-      "240725-050045 t3432 predicted Immobilize on 20:1; recorded owned spawns this tick: ",
-      "240725-050045 t3432 predicted Immobilize on 38:1; recorded owned spawns this tick: ",
-      "240725-050045 t5918 predicted Immobilize on 20:1; recorded owned spawns this tick: ",
-      "250728-062729 t6536 predicted Immobilize on 684:2; recorded owned spawns this tick: "
-    ],
-    "Stealth|buff:GradualHaste": [
-      "240325-063225 t13503 predicted GradualHaste on 421:4 (GradualHaste); recorded owned spawns this tick: Slow-\u003e424:4,Stealth-\u003e421:4,Haste-\u003e416:4,EffectEventSpell-\u003e424:4,SurpriseShot-\u003e421:4"
-    ],
-    "recall:GradualHaste|explained": [
-      "240325-063225 t13504 GradualHaste on 421:4 ability StealthAbility dur 1.5"
-    ],
-    "Snipe|pierce:list": [
-      "240325-063225 t16891 recorded [] component [255:6]",
-      "240403-051412 t9915 recorded [] component [570:3]",
-      "250728-061428 t13415 recorded [] component [783:5]",
-      "250728-062729 t3169 recorded [] component [52:1]",
-      "250728-065223 t8705 recorded [] component [290:3]",
-      "250728-065223 t9014 recorded [] component [290:3,411:3]",
-      "250728-065223 t12401 recorded [31:6] component []",
-      "250728-065223 t18399 recorded [615:8] component [566:8]",
-      "250728-065223 t18751 recorded [419:8] component [566:8]",
-      "250728-065223 t19236 recorded [] component [566:8]",
-      "251029-045443 t2775 recorded [] component [22:1]",
-      "251029-050819 t18809 recorded [276:6] component [274:6]"
-    ],
-    "JunkShot|knockback:Knockback": [
-      "240325-063225 t19245 predicted Knockback on 255:6; recorded owned spawns this tick: ",
-      "250728-065223 t16126 predicted Knockback on 202:7; recorded owned spawns this tick: "
-    ],
-    "SnapShot|damage": [
-      "240325-063225 t23048 dDamage 0 predicted 12 [SnapShot:12]",
-      "240325-063225 t23249 dDamage 0 predicted 12 [SnapShot:12]",
-      "240725-043318 t14514 dDamage 0 predicted 12 [SnapShot:12]",
-      "240725-050045 t3432 dDamage 0 predicted 24 [SnapShot:12, SnapShot:12]",
-      "250728-062729 t6536 dDamage 0 predicted 12 [SnapShot:12]"
-    ],
-    "ExplosiveShellsProjectile|flight:rangeEnd": [
-      "240325-063225 t23203 recorded rangeEnd predicted Hit@779338 332:9",
-      "240403-051412 t7353 recorded rangeEnd predicted RangeEnd@245876",
-      "240403-051412 t7363 recorded rangeEnd predicted Hit@245095 20:1",
-      "240403-051412 t10208 recorded rangeEnd predicted RangeEnd@343165",
-      "240403-051412 t10208 recorded rangeEnd predicted RangeEnd@343674",
-      "260506-130018 t12405 recorded rangeEnd predicted Hit@420073 617:2"
+      "240403-051412 t849 dEnergy 14 predicted 0",
+      "240403-051412 t886 dEnergy 3 predicted 0",
+      "240403-051412 t890 dEnergy 3 predicted 0",
+      "240403-051412 t894 dEnergy 3 predicted 0",
+      "240403-051412 t899 dEnergy 3 predicted 0",
+      "240403-051412 t931 dEnergy 3 predicted 0",
+      "240403-051412 t936 dEnergy 3 predicted 0",
+      "240403-051412 t941 dEnergy 3 predicted 0",
+      "240403-051412 t946 dEnergy 3 predicted 0",
+      "240403-051412 t979 dEnergy 3 predicted 0",
+      "240403-051412 t984 dEnergy 3 predicted 0",
+      "240403-051412 t989 dEnergy 3 predicted 0"
     ],
     "DisablingShot|flight:rangeEnd": [
       "240403-051412 t3791 recorded rangeEnd predicted RangeEnd@126503",
@@ -3889,6 +3024,76 @@
       "240403-051412 t5030 recorded rangeEnd predicted Hit@169184 317:2",
       "240403-051412 t5254 recorded rangeEnd predicted Hit@178280 20:1",
       "240403-051412 t5321 recorded rangeEnd predicted Hit@180555 26:1"
+    ],
+    "recall:Slow|explained": [
+      "240403-051412 t3918 Slow on 26:1 ability DisablingShotAbility dur 1.20000004768372",
+      "240403-051412 t3968 Slow on 20:1 ability DisablingShotAbility dur 1.20000004768372",
+      "240403-051412 t4104 Slow on 26:1 ability DisablingShotAbility dur 1.20000004768372",
+      "240403-051412 t4669 Slow on 20:1 ability DisablingShotAbility dur 1.20000004768372",
+      "240403-051412 t4788 Slow on 20:1 ability DisablingShotAbility dur 1.20000004768372",
+      "240403-051412 t5251 Slow on 20:1 ability DisablingShotAbility dur 1.20000004768372",
+      "240403-051412 t5318 Slow on 26:1 ability DisablingShotAbility dur 1.20000004768372",
+      "240403-051412 t5382 Slow on 26:1 ability DisablingShotAbility dur 1.20000004768372",
+      "240403-051412 t5454 Slow on 20:1 ability DisablingShotAbility dur 1.20000004768372",
+      "240403-051412 t5723 Slow on 26:1 ability DisablingShotAbility dur 1.20000004768372",
+      "240403-051412 t5875 Slow on 26:1 ability DisablingShotAbility dur 1.20000004768372",
+      "240403-051412 t5881 Slow on 20:1 ability DisablingShotAbility dur 1.20000004768372"
+    ],
+    "recall:SpellBlockersDelight|explained": [
+      "240403-051412 t3918 SpellBlockersDelight on 26:1 ability DisablingShotAbility dur 0.5",
+      "240403-051412 t4104 SpellBlockersDelight on 26:1 ability DisablingShotAbility dur 0.5",
+      "240403-051412 t4669 SpellBlockersDelight on 20:1 ability DisablingShotAbility dur 0.5",
+      "240403-051412 t4788 SpellBlockersDelight on 20:1 ability DisablingShotAbility dur 0.5",
+      "240403-051412 t5251 SpellBlockersDelight on 20:1 ability DisablingShotAbility dur 0.5",
+      "240403-051412 t5318 SpellBlockersDelight on 26:1 ability DisablingShotAbility dur 0.5",
+      "240403-051412 t5382 SpellBlockersDelight on 26:1 ability DisablingShotAbility dur 0.5",
+      "240403-051412 t5454 SpellBlockersDelight on 20:1 ability DisablingShotAbility dur 0.5",
+      "240403-051412 t5723 SpellBlockersDelight on 26:1 ability DisablingShotAbility dur 0.5",
+      "240403-051412 t5875 SpellBlockersDelight on 26:1 ability DisablingShotAbility dur 0.5",
+      "240403-051412 t5881 SpellBlockersDelight on 20:1 ability DisablingShotAbility dur 0.5",
+      "240403-051412 t6013 SpellBlockersDelight on 20:1 ability DisablingShotAbility dur 0.5"
+    ],
+    "recall:Silence (SpellBlock trigger, generic)|explained": [
+      "240403-051412 t3920 Silence on 26:1 ability DisablingShotAbility dur 1.20000004768372",
+      "240403-051412 t3968 Silence on 20:1 ability DisablingShotAbility dur 1.20000004768372",
+      "240403-051412 t4670 Silence on 20:1 ability DisablingShotAbility dur 1.20000004768372",
+      "240403-051412 t4796 Silence on 20:1 ability DisablingShotAbility dur 1.20000004768372",
+      "240403-051412 t5260 Silence on 20:1 ability DisablingShotAbility dur 1.20000004768372",
+      "240403-051412 t5393 Silence on 26:1 ability DisablingShotAbility dur 1.20000004768372",
+      "240403-051412 t5728 Silence on 26:1 ability DisablingShotAbility dur 1.20000004768372",
+      "240403-051412 t5880 Silence on 26:1 ability DisablingShotAbility dur 1.20000004768372",
+      "240403-051412 t5882 Silence on 20:1 ability DisablingShotAbility dur 1.20000004768372",
+      "240403-051412 t6023 Silence on 20:1 ability DisablingShotAbility dur 1.20000004768372",
+      "240403-051412 t6160 Silence on 26:1 ability DisablingShotAbility dur 1.20000004768372",
+      "240403-051412 t6653 Silence on 20:1 ability DisablingShotAbility dur 1.20000004768372"
+    ],
+    "(none predicted)|damage": [
+      "240403-051412 t5508 dDamage 12 predicted 0 []",
+      "240403-051412 t6494 dDamage 12 predicted 0 []",
+      "240403-051412 t6801 dDamage 12 predicted 0 []",
+      "240403-051412 t7156 dDamage 12 predicted 0 []",
+      "240403-051412 t7215 dDamage 12 predicted 0 []",
+      "240403-051412 t9915 dDamage 38 predicted 0 []",
+      "240403-051412 t10145 dDamage 16 predicted 0 []",
+      "240403-051412 t11908 dDamage 12 predicted 0 []",
+      "240403-051412 t12564 dDamage 12 predicted 0 []",
+      "240403-051412 t12756 dDamage 24 predicted 0 []",
+      "240403-051412 t12943 dDamage 12 predicted 0 []",
+      "240724-051532 t19529 dDamage 8 predicted 0 []"
+    ],
+    "recall:Knockback|explained": [
+      "240403-051412 t5508 Knockback on 26:1 ability StealthAbility dur 0.150000005960464",
+      "240403-051412 t6801 Knockback on 20:1 ability ExtendedBlastVaultAbility dur 0.150000005960464",
+      "240403-051412 t7156 Knockback on 20:1 ability ExtendedBlastVaultAbility dur 0.150000005960464",
+      "240403-051412 t7215 Knockback on 20:1 ability ExtendedBlastVaultAbility dur 0.150000005960464",
+      "240403-051412 t10144 Knockback on 570:3 ability ExplosiveShellsAbility dur 0.100000001490116",
+      "240403-051412 t11908 Knockback on 570:3 ability ExtendedBlastVaultAbility dur 0.150000005960464",
+      "240403-051412 t12564 Knockback on 570:3 ability ExtendedBlastVaultAbility dur 0.150000005960464",
+      "240403-051412 t12756 Knockback on 570:3 ability ExtendedBlastVaultAbility dur 0.150000005960464",
+      "240403-051412 t12943 Knockback on 577:3 ability ExtendedBlastVaultAbility dur 0.150000005960464",
+      "250714-052104 t17006 Knockback on 596:4 ability ExplosiveShellsAbility dur 0.100000001490116",
+      "250728-055002 t4378 Knockback on 28:1 ability ExplosiveShellsAbility dur 0.100000001490116",
+      "250728-055002 t4378 Knockback on 46:1 ability ExplosiveShellsAbility dur 0.100000001490116"
     ],
     "recall:GradualSlow|explained": [
       "240403-051412 t5508 GradualSlow on 26:1 ability StealthAbility dur 1.5",
@@ -3906,6 +3111,62 @@
       "250728-065223 t16130 recorded rangeEnd predicted Pierce@538193 210:7",
       "250728-065223 t16130 recorded rangeEnd predicted Pierce@538193 210:7"
     ],
+    "DisablingShot|flight:wall": [
+      "240403-051412 t6486 recorded wall predicted Hit@220043 26:1",
+      "240403-051412 t12742 recorded wall predicted Wall@429800",
+      "251029-043923 t1619 recorded wall predicted none",
+      "251029-043923 t12401 recorded wall predicted none",
+      "251029-043923 t17844 recorded wall predicted none"
+    ],
+    "ExplosiveShellsProjectile|knockback:targetWithin0.35": [
+      "240403-051412 t7228 Knockback err 0.93 |TP-P0| 0.56 predicted 0.60",
+      "240403-051412 t12715 Knockback err 0.48 |TP-P0| 0.89 predicted 0.60",
+      "240724-043212 t6007 Knockback err 0.71 |TP-P0| 1.31 predicted 0.60",
+      "250714-052104 t21275 Knockback err 0.50 |TP-P0| 0.84 predicted 0.60",
+      "250714-052104 t22433 Knockback err 0.42 |TP-P0| 0.32 predicted 0.60",
+      "250714-052104 t22446 Knockback err 0.35 |TP-P0| 0.35 predicted 0.60",
+      "250728-055002 t4359 Knockback err 0.86 |TP-P0| 0.84 predicted 0.60",
+      "250728-055002 t11659 Knockback err 0.37 |TP-P0| 0.40 predicted 0.60",
+      "250728-055002 t12586 Knockback err 0.54 |TP-P0| 0.73 predicted 0.60",
+      "250728-061428 t2801 Knockback err 0.39 |TP-P0| 0.55 predicted 0.60",
+      "250728-061428 t2801 Knockback err 0.41 |TP-P0| 0.59 predicted 0.60",
+      "250728-061428 t2815 Knockback err 0.40 |TP-P0| 0.78 predicted 0.60"
+    ],
+    "RevolverShot|flight:rangeEnd": [
+      "240403-051412 t7348 recorded rangeEnd predicted RangeEnd@245876",
+      "240403-051412 t10481 recorded rangeEnd predicted Hit@352554 570:3",
+      "240403-051412 t10483 recorded rangeEnd predicted RangeEnd@353028",
+      "240403-051412 t11997 recorded rangeEnd predicted RangeEnd@403860",
+      "240724-043212 t12826 recorded rangeEnd predicted RangeEnd@428136",
+      "240724-051532 t8170 recorded rangeEnd predicted Hit@275381 884:2",
+      "240724-051532 t8186 recorded rangeEnd predicted Hit@275923 884:2",
+      "240724-051532 t11297 recorded rangeEnd predicted RangeEnd@379728",
+      "240724-051532 t18630 recorded rangeEnd predicted Hit@626956 360:6",
+      "240724-051532 t23295 recorded rangeEnd predicted RangeEnd@783017",
+      "240724-051532 t24783 recorded rangeEnd predicted RangeEnd@834122",
+      "240724-051532 t24791 recorded rangeEnd predicted RangeEnd@834393"
+    ],
+    "ExplosiveShellsProjectile|flight:rangeEnd": [
+      "240403-051412 t7353 recorded rangeEnd predicted RangeEnd@245876",
+      "240403-051412 t7363 recorded rangeEnd predicted Hit@245095 20:1",
+      "240403-051412 t10208 recorded rangeEnd predicted RangeEnd@343165",
+      "240403-051412 t10208 recorded rangeEnd predicted RangeEnd@343674",
+      "260506-130018 t12405 recorded rangeEnd predicted Hit@420073 617:2"
+    ],
+    "RevolverShotSecond|flight:hit": [
+      "240403-051412 t7405 recorded hit 516:3 predicted Hit@245952 516:3",
+      "240724-043212 t5059 recorded hit 663:1 predicted none",
+      "240724-051532 t4104 recorded hit 32:1 predicted Hit@139172 32:1",
+      "240724-051532 t4378 recorded hit 26:1 predicted none",
+      "240724-051532 t8174 recorded hit 884:2 predicted Hit@275483 884:2",
+      "240724-051532 t13191 recorded hit 765:4 predicted none",
+      "240724-051532 t15175 recorded hit 740:4 predicted Hit@511349 740:4",
+      "240725-043318 t7520 recorded hit 636:2 predicted Hit@253535 636:2",
+      "240725-043318 t11020 recorded hit 390:3 predicted RangeEnd@370308",
+      "240725-043318 t11402 recorded hit 416:3 predicted none",
+      "240725-043318 t19952 recorded hit 286:5 predicted Hit@669158 266:5",
+      "240725-043318 t19957 recorded hit 286:5 predicted Hit@669429 266:5"
+    ],
     "Snipe|flight:rangeEnd": [
       "240403-051412 t9915 recorded rangeEnd predicted Pierce@334247 570:3",
       "240403-051412 t10409 recorded rangeEnd predicted Pierce@351130 556:4",
@@ -3917,6 +3178,70 @@
       "251029-050819 t18809 recorded rangeEnd predicted Pierce@629938 274:6",
       "251029-050819 t21162 recorded rangeEnd predicted Pierce@707410 48:6"
     ],
+    "Snipe|pierce:list": [
+      "240403-051412 t9915 recorded [] component [570:3]",
+      "250728-061428 t13415 recorded [] component [783:5]",
+      "250728-062729 t3169 recorded [] component [52:1]",
+      "250728-065223 t8705 recorded [] component [290:3]",
+      "250728-065223 t9014 recorded [] component [290:3,411:3]",
+      "250728-065223 t12401 recorded [31:6] component []",
+      "250728-065223 t18399 recorded [615:8] component [566:8]",
+      "250728-065223 t18751 recorded [419:8] component [566:8]",
+      "250728-065223 t19236 recorded [] component [566:8]",
+      "251029-045443 t2775 recorded [] component [22:1]",
+      "251029-050819 t18809 recorded [276:6] component [274:6]",
+      "251029-050819 t21162 recorded [32:6,26:6] component [56:6,48:6]"
+    ],
+    "recall:Stun|explained": [
+      "240403-051412 t9915 Stun on 570:3 ability SnipeAbility dur 0.5",
+      "240403-051412 t12758 Stun on 570:3 ability ExtendedBlastVaultAbility dur 0.25",
+      "240724-043212 t2421 Stun on 20:1 ability SnipeAbility dur 0.5",
+      "240724-043212 t5868 Stun on 669:1 ability SnipeAbility dur 0.5",
+      "240724-043212 t6125 Stun on 669:1 ability SnipeAbility dur 0.5",
+      "240724-043212 t8907 Stun on 540:2 ability SnipeAbility dur 0.5",
+      "240724-043212 t8911 Stun on 543:2 ability SnipeAbility dur 0.5",
+      "240724-051532 t9457 Stun on 885:2 ability SnipeAbility dur 0.5",
+      "240724-051532 t14819 Stun on 765:4 ability SnipeAbility dur 0.5",
+      "240724-051532 t17578 Stun on 335:6 ability SnipeAbility dur 0.5",
+      "240724-051532 t19529 Stun on 360:6 ability ExtendedBlastVaultAbility dur 0.25",
+      "240724-051532 t22195 Stun on 788:7 ability SnipeAbility dur 0.5"
+    ],
+    "ExplosiveShellsProjectile|flight:wall": [
+      "240403-051412 t10207 recorded wall predicted Wall@344148",
+      "250714-050343 t1621 recorded wall predicted none",
+      "250714-050343 t7773 recorded wall predicted Hit@260776 616:2",
+      "250728-065223 t5012 recorded wall predicted RangeEnd@168032",
+      "250728-065223 t20100 recorded wall predicted Hit@670172 587:8",
+      "260428-085036 t9484 recorded wall predicted Wall@317760"
+    ],
+    "RevolverShotSecond|flight:rangeEnd": [
+      "240403-051412 t10481 recorded rangeEnd predicted Hit@352723 570:3",
+      "240403-051412 t10483 recorded rangeEnd predicted RangeEnd@353198",
+      "240724-043212 t2959 recorded rangeEnd predicted RangeEnd@99463",
+      "240724-043212 t11968 recorded rangeEnd predicted Hit@399775 197:3",
+      "240724-051532 t5865 recorded rangeEnd predicted Hit@197837 636:2",
+      "240724-051532 t6105 recorded rangeEnd predicted RangeEnd@205769",
+      "240724-051532 t6200 recorded rangeEnd predicted none",
+      "240724-051532 t10181 recorded rangeEnd predicted Hit@343330 9:4",
+      "240724-051532 t24787 recorded rangeEnd predicted RangeEnd@834258",
+      "240724-051532 t24795 recorded rangeEnd predicted RangeEnd@834529",
+      "240725-050045 t3589 recorded rangeEnd predicted Hit@121588 20:1",
+      "240725-050045 t6164 recorded rangeEnd predicted Hit@208941 38:1"
+    ],
+    "RevolverShot|flight:hit": [
+      "240403-051412 t12079 recorded hit 306:5 predicted none",
+      "240724-043212 t7588 recorded hit 566:2 predicted none",
+      "240724-043212 t7596 recorded hit 566:2 predicted none",
+      "240724-043212 t9217 recorded hit 540:2 predicted none",
+      "240724-051532 t4100 recorded hit 32:1 predicted Hit@139037 32:1",
+      "240724-051532 t8758 recorded hit 884:2 predicted none",
+      "240724-051532 t9580 recorded hit 884:2 predicted none",
+      "240724-051532 t19679 recorded hit 335:6 predicted RangeEnd@662618",
+      "240724-051532 t23028 recorded hit 788:7 predicted Hit@774568 788:7",
+      "240725-043318 t3701 recorded hit 32:1 predicted none",
+      "240725-043318 t8008 recorded hit 392:2 predicted Hit@270092 392:2",
+      "240725-043318 t10751 recorded hit 416:3 predicted none"
+    ],
     "ExplosiveShellsProjectile|flight:hit": [
       "240403-051412 t12715 recorded hit 570:3 predicted Hit@427596 570:3",
       "250811-051810 t4738 recorded hit 20:1 predicted Hit@159914 20:1",
@@ -3925,19 +3250,159 @@
       "260428-084534 t6085 recorded hit 79:2 predicted Hit@205917 79:2",
       "260506-130018 t12378 recorded hit 617:2 predicted none"
     ],
-    "RevolverShotSecond|consume:DriveDebuff": [
-      "240724-043212 t4375 predicted consume of DriveDebuff on 805:1",
-      "240725-043318 t19552 predicted consume of DriveDebuff on 266:5",
-      "240725-043318 t19814 predicted consume of DriveDebuff on 266:5",
-      "240725-050045 t4283 predicted consume of DriveDebuff on 20:1",
-      "250714-050343 t2046 predicted consume of DriveDebuff on 375:1",
-      "250714-050343 t6136 predicted consume of DriveDebuff on 771:2",
-      "250714-050343 t6269 predicted consume of DriveDebuff on 807:2",
-      "250714-050343 t8672 predicted consume of DriveDebuff on 439:3",
-      "250728-062729 t3478 predicted consume of DriveDebuff on 22:1",
-      "250728-062729 t6041 predicted consume of DriveDebuff on 676:2",
-      "250728-065223 t15765 predicted consume of DriveDebuff on 162:7",
-      "250811-051810 t7032 predicted consume of DriveDebuff on 67:2"
+    "Snipe|flight:wall": [
+      "240724-043212 t1586 recorded wall predicted none",
+      "240724-043212 t8470 recorded wall predicted none",
+      "240724-043212 t10057 recorded wall predicted none",
+      "240725-050045 t14550 recorded wall predicted none",
+      "240725-050045 t25246 recorded wall predicted none",
+      "250714-050343 t1766 recorded wall predicted none",
+      "250714-050343 t2376 recorded wall predicted none",
+      "250714-050343 t8737 recorded wall predicted none",
+      "250728-061428 t1006 recorded wall predicted none",
+      "250728-061428 t1316 recorded wall predicted none",
+      "250728-061428 t1567 recorded wall predicted none",
+      "250728-061428 t8436 recorded wall predicted none"
+    ],
+    "RevolverShot|flight:wall": [
+      "240724-043212 t4080 recorded wall predicted none",
+      "240724-043212 t4365 recorded wall predicted none",
+      "240724-043212 t4373 recorded wall predicted none",
+      "240724-043212 t4409 recorded wall predicted Hit@147754 805:1",
+      "240724-043212 t10412 recorded wall predicted none",
+      "240724-043212 t10453 recorded wall predicted none",
+      "240724-051532 t9997 recorded wall predicted Wall@337293",
+      "240724-051532 t15066 recorded wall predicted Wall@507648",
+      "240724-051532 t23061 recorded wall predicted none",
+      "240725-043318 t7712 recorded wall predicted none",
+      "240725-043318 t19432 recorded wall predicted none",
+      "240725-050045 t693 recorded wall predicted none"
+    ],
+    "RevolverShotSecond|flight:wall": [
+      "240724-043212 t4085 recorded wall predicted none",
+      "240724-043212 t4191 recorded wall predicted none",
+      "240724-043212 t4413 recorded wall predicted none",
+      "240724-043212 t9214 recorded wall predicted none",
+      "240724-043212 t10457 recorded wall predicted none",
+      "240725-043318 t15154 recorded wall predicted Wall@509264",
+      "240725-050045 t1130 recorded wall predicted none",
+      "240725-050045 t1139 recorded wall predicted none",
+      "240725-050045 t1172 recorded wall predicted none",
+      "240725-050045 t1180 recorded wall predicted none",
+      "240725-050045 t1903 recorded wall predicted none",
+      "240725-050045 t11461 recorded wall predicted none"
+    ],
+    "JunkShot|flight:wall": [
+      "240724-043212 t4119 recorded wall predicted none",
+      "240724-043212 t4119 recorded wall predicted none",
+      "240724-043212 t4120 recorded wall predicted none",
+      "240725-050045 t1371 recorded wall predicted none",
+      "240725-050045 t1371 recorded wall predicted none",
+      "240725-050045 t1371 recorded wall predicted none",
+      "250714-050343 t2238 recorded wall predicted none",
+      "250714-050343 t2238 recorded wall predicted none",
+      "250714-052104 t6342 recorded wall predicted Wall@213227",
+      "250728-061428 t1419 recorded wall predicted none",
+      "250728-061428 t1420 recorded wall predicted none",
+      "250728-061428 t14922 recorded wall predicted none"
+    ],
+    "JunkShot|knockback:targetWithin0.35": [
+      "240724-043212 t5166 KnockbackWallEffect err 0.62 |TP-P0| 5.91 predicted 5.90",
+      "240724-043212 t5710 KnockbackWallEffect err 0.57 |TP-P0| 5.90 predicted 5.90",
+      "240724-051532 t4243 KnockbackWallEffect err 0.43 |TP-P0| 5.91 predicted 5.90",
+      "240724-051532 t10577 KnockbackWallEffect err 0.79 |TP-P0| 5.90 predicted 5.90",
+      "240724-051532 t19189 KnockbackWallEffect err 0.50 |TP-P0| 5.89 predicted 5.90",
+      "240724-051532 t25171 KnockbackWallEffect err 0.69 |TP-P0| 4.92 predicted 4.93",
+      "240725-043318 t4885 KnockbackWallEffect err 0.81 |TP-P0| 5.90 predicted 5.90",
+      "240725-043318 t8907 KnockbackWallEffect err 0.75 |TP-P0| 5.90 predicted 5.93",
+      "240725-043318 t12020 KnockbackWallEffect err 0.43 |TP-P0| 5.90 predicted 5.90",
+      "250714-050343 t10107 KnockbackWallEffect err 0.37 |TP-P0| 4.93 predicted 4.93",
+      "250714-052104 t2833 KnockbackWallEffect err 0.39 |TP-P0| 5.90 predicted 5.90",
+      "250714-052104 t13637 KnockbackWallEffect err 0.44 |TP-P0| 5.90 predicted 5.90"
+    ],
+    "recall:KnockbackWallEffect|explained": [
+      "240724-043212 t5167 KnockbackWallEffect on 663:1 ability JunkShotAbility dur 0.349999994039536",
+      "240724-051532 t18596 KnockbackWallEffect on 360:6 ability JunkShotAbility dur 0.349999994039536",
+      "240724-051532 t18597 KnockbackWallEffect on 360:6 ability JunkShotAbility dur 0.349999994039536",
+      "240724-051532 t25172 KnockbackWallEffect on 788:7 ability JunkShotAbility dur 0.349999994039536",
+      "240725-043318 t5646 KnockbackWallEffect on 38:1 ability JunkShotAbility dur 0.349999994039536",
+      "240725-043318 t11473 KnockbackWallEffect on 416:3 ability JunkShotAbility dur 0.349999994039536",
+      "240725-043318 t15134 KnockbackWallEffect on 218:4 ability JunkShotAbility dur 0.349999994039536",
+      "240725-043318 t15135 KnockbackWallEffect on 218:4 ability JunkShotAbility dur 0.349999994039536",
+      "240725-050045 t3497 KnockbackWallEffect on 20:1 ability JunkShotAbility dur 0.349999994039536",
+      "240725-050045 t6150 KnockbackWallEffect on 38:1 ability JunkShotAbility dur 0.349999994039536",
+      "240725-050045 t30230 KnockbackWallEffect on 206:9 ability JunkShotAbility dur 0.349999994039536",
+      "240725-050045 t30231 KnockbackWallEffect on 181:9 ability JunkShotAbility dur 0.349999994039536"
+    ],
+    "RevolverShotSecond|buff:Haste": [
+      "240724-043212 t5354 predicted Haste on 681:1 (Drive trigger); recorded owned spawns this tick: DriveDebuff-\u003e669:1",
+      "240724-043212 t12686 predicted Haste on 133:3 (Drive trigger); recorded owned spawns this tick: DriveDebuff-\u003e182:3",
+      "250714-050343 t6136 predicted Haste on 648:2 (Drive trigger); recorded owned spawns this tick: ",
+      "250714-050343 t6269 predicted Haste on 648:2 (Drive trigger); recorded owned spawns this tick: RevolverShotRecharge-\u003e648:2",
+      "250728-062729 t6041 predicted Haste on 670:2 (Drive trigger); recorded owned spawns this tick: ",
+      "250728-065223 t15765 predicted Haste on 167:7 (Drive trigger); recorded owned spawns this tick: ",
+      "250811-051810 t6163 predicted Haste on 60:2 (Drive trigger); recorded owned spawns this tick: DriveDebuff-\u003e48:2",
+      "250811-051810 t7032 predicted Haste on 60:2 (Drive trigger); recorded owned spawns this tick: ",
+      "251029-042822 t1329 predicted Haste on 38:1 (Drive trigger); recorded owned spawns this tick: ",
+      "251029-043923 t3880 predicted Haste on 33:1 (Drive trigger); recorded owned spawns this tick: ",
+      "251029-043923 t5523 predicted Haste on 33:1 (Drive trigger); recorded owned spawns this tick: ",
+      "251029-043923 t14922 predicted Haste on 163:5 (Drive trigger); recorded owned spawns this tick: DriveDebuff-\u003e170:5"
+    ],
+    "recall:DriveDebuff|explained": [
+      "240724-043212 t5354 DriveDebuff on 669:1 ability RevolverShotSecondAbility dur 0",
+      "240724-043212 t12686 DriveDebuff on 182:3 ability RevolverShotSecondAbility dur 0",
+      "240724-051532 t4366 DriveDebuff on 26:1 ability RevolverShotAbility dur 0",
+      "240724-051532 t11053 DriveDebuff on 884:2 ability RevolverShotAbility dur 0",
+      "240724-051532 t13175 DriveDebuff on 765:4 ability RevolverShotAbility dur 0",
+      "240724-051532 t17968 DriveDebuff on 360:6 ability RevolverShotAbility dur 0",
+      "240724-051532 t18611 DriveDebuff on 360:6 ability RevolverShotAbility dur 0",
+      "240724-051532 t25801 DriveDebuff on 854:7 ability RevolverShotAbility dur 0",
+      "240724-051532 t25818 DriveDebuff on 854:7 ability RevolverShotAbility dur 0",
+      "240725-043318 t7987 DriveDebuff on 392:2 ability RevolverShotAbility dur 0",
+      "240725-043318 t8012 DriveDebuff on 392:2 ability RevolverShotSecondAbility dur 0",
+      "240725-043318 t8096 DriveDebuff on 389:2 ability RevolverShotAbility dur 0"
+    ],
+    "DisablingShot|buff:Silence": [
+      "240724-043212 t5364 predicted Silence on 669:1 (Silence (target casting 385747261)); recorded owned spawns this tick: Slow-\u003e669:1,SpellBlock-\u003e669:1",
+      "240724-043212 t8501 predicted Silence on 543:2 (Silence (target casting 1086412191)); recorded owned spawns this tick: Slow-\u003e543:2,SpellBlock-\u003e543:2",
+      "240724-043212 t9021 predicted Silence on 540:2 (Silence (target casting 340641571)); recorded owned spawns this tick: Slow-\u003e540:2,SpellBlock-\u003e540:2",
+      "240724-043212 t12448 predicted Silence on 197:3 (Silence (target casting 1077458428)); recorded owned spawns this tick: Slow-\u003e197:3,SpellBlock-\u003e197:3",
+      "240724-051532 t5829 predicted Silence on 32:1 (Silence (target casting 939588370)); recorded owned spawns this tick: Slow-\u003e32:1,SpellBlock-\u003e32:1",
+      "240724-051532 t7739 predicted Silence on 884:2 (Silence (target casting 628092376)); recorded owned spawns this tick: Slow-\u003e884:2,SpellBlock-\u003e884:2",
+      "240724-051532 t8673 predicted Silence on 884:2 (Silence (target casting 621983017)); recorded owned spawns this tick: Slow-\u003e884:2,SpellBlock-\u003e884:2",
+      "240724-051532 t10275 predicted Silence on 885:2 (Silence (target casting 939588370)); recorded owned spawns this tick: Slow-\u003e885:2,SpellBlock-\u003e885:2",
+      "240724-051532 t15189 predicted Silence on 740:4 (Silence (target casting 1866135133)); recorded owned spawns this tick: Slow-\u003e740:4,SpellBlock-\u003e740:4",
+      "240724-051532 t17891 predicted Silence on 360:6 (Silence (target casting 1468254365)); recorded owned spawns this tick: Slow-\u003e360:6,SpellBlock-\u003e360:6",
+      "240724-051532 t18795 predicted Silence on 335:6 (Silence (target casting 1866135133)); recorded owned spawns this tick: SpellBlock-\u003e335:6,Slow-\u003e335:6",
+      "240724-051532 t19146 predicted Silence on 360:6 (Silence (target casting 628092376)); recorded owned spawns this tick: Slow-\u003e360:6,SpellBlock-\u003e360:6"
+    ],
+    "recall:SpellBlock|explained": [
+      "240724-043212 t5364 SpellBlock on 669:1 ability DisablingShotAbility dur 0.5",
+      "240724-043212 t8501 SpellBlock on 543:2 ability DisablingShotAbility dur 0.5",
+      "240724-043212 t9021 SpellBlock on 540:2 ability DisablingShotAbility dur 0.5",
+      "240724-043212 t12448 SpellBlock on 197:3 ability DisablingShotAbility dur 0.5",
+      "240724-051532 t5829 SpellBlock on 32:1 ability DisablingShotAbility dur 0.5",
+      "240724-051532 t7739 SpellBlock on 884:2 ability DisablingShotAbility dur 0.5",
+      "240724-051532 t8673 SpellBlock on 884:2 ability DisablingShotAbility dur 0.5",
+      "240724-051532 t10275 SpellBlock on 885:2 ability DisablingShotAbility dur 0.5",
+      "240724-051532 t15189 SpellBlock on 740:4 ability DisablingShotAbility dur 0.5",
+      "240724-051532 t17891 SpellBlock on 360:6 ability DisablingShotAbility dur 0.5",
+      "240724-051532 t18795 SpellBlock on 335:6 ability DisablingShotAbility dur 0.5",
+      "240724-051532 t19146 SpellBlock on 360:6 ability DisablingShotAbility dur 0.5"
+    ],
+    "JunkShot|pierce:list": [
+      "240724-043212 t6203 recorded [] component [669:1]",
+      "240725-050045 t3497 recorded [] component [20:1]",
+      "240725-050045 t30231 recorded [206:9] component [206:9,181:9]",
+      "250714-052104 t12527 recorded [] component [607:3]",
+      "250714-052104 t12528 recorded [] component [607:3]",
+      "250728-065223 t5615 recorded [28:1,46:1,307:3] component [28:1,307:3]",
+      "250728-065223 t8347 recorded [] component [383:3]",
+      "250728-065223 t8350 recorded [] component [381:3]",
+      "250728-065223 t12141 recorded [] component [345:5]",
+      "250728-065223 t16130 recorded [202:7] component [210:7]",
+      "250728-065223 t16130 recorded [202:7] component [210:7]",
+      "250728-065223 t16318 recorded [162:7] component []"
     ],
     "SmokeBomb|shield": [
       "240724-043212 t10152 dShield 0 predicted +32"
@@ -3951,6 +3416,46 @@
     "SmokeBomb|buff:GradualHaste": [
       "240724-043212 t10152 predicted GradualHaste on 231:3 (FadingHaste); recorded owned spawns this tick: Stealth-\u003e133:3,SmokeBombShield-\u003e133:3,GradualHaste-\u003e133:3"
     ],
+    "recall:Haste|explained": [
+      "240724-043212 t11330 Haste on 133:3 ability RevolverShotSecondAbility dur 1.5",
+      "240724-043212 t11697 Haste on 133:3 ability RevolverShotSecondAbility dur 1.5",
+      "240724-043212 t12320 Haste on 133:3 ability RevolverShotSecondAbility dur 1.5",
+      "240724-051532 t3462 Haste on 38:1 ability RevolverShotSecondAbility dur 1.5",
+      "240724-051532 t3518 Haste on 38:1 ability RevolverShotSecondAbility dur 1.5",
+      "240724-051532 t10835 Haste on 877:2 ability RevolverShotSecondAbility dur 1.5",
+      "240724-051532 t20126 Haste on 343:6 ability RevolverShotSecondAbility dur 1.5",
+      "240724-051532 t24506 Haste on 825:7 ability RevolverShotSecondAbility dur 1.5",
+      "240725-043318 t4305 Haste on 26:1 ability RevolverShotSecondAbility dur 1.5",
+      "240725-043318 t8261 Haste on 383:2 ability RevolverShotSecondAbility dur 1.5",
+      "240725-050045 t3160 Haste on 26:1 ability RevolverShotSecondAbility dur 1.5",
+      "240725-050045 t4528 Haste on 26:1 ability RevolverShotSecondAbility dur 1.5"
+    ],
+    "recall:Immobilize|explained": [
+      "240724-051532 t4350 Immobilize on 26:1 ability SnapShotAbility dur 1.5",
+      "240724-051532 t11036 Immobilize on 884:2 ability SnapShotAbility dur 1.5",
+      "240724-051532 t25782 Immobilize on 854:7 ability SnapShotAbility dur 1.5",
+      "240725-043318 t5190 Immobilize on 38:1 ability SnapShotAbility dur 1.5",
+      "240725-043318 t12127 Immobilize on 417:3 ability SnapShotAbility dur 1.5",
+      "240725-050045 t3431 Immobilize on 20:1 ability SnapShotAbility dur 1.5",
+      "240725-050045 t3431 Immobilize on 38:1 ability SnapShotAbility dur 1.5",
+      "240725-050045 t5917 Immobilize on 20:1 ability SnapShotAbility dur 1.5",
+      "250714-052104 t7658 Immobilize on 240:2 ability SnapShotAbility dur 1.5",
+      "250728-062729 t6535 Immobilize on 684:2 ability SnapShotAbility dur 1.5"
+    ],
+    "DisablingShot|buff:SpellBlock": [
+      "240724-051532 t9958 predicted SpellBlock on 884:2 (SpellBlock); recorded owned spawns this tick: Slow-\u003e884:2,Silence-\u003e884:2,EffectEventSpell-\u003e884:2",
+      "240724-051532 t10853 predicted SpellBlock on 884:2 (SpellBlock); recorded owned spawns this tick: Slow-\u003e884:2,Silence-\u003e884:2,EffectEventSpell-\u003e884:2",
+      "240724-051532 t23003 predicted SpellBlock on 788:7 (SpellBlock); recorded owned spawns this tick: Slow-\u003e788:7,Silence-\u003e788:7,EffectEventSpell-\u003e788:7",
+      "250714-050343 t6837 predicted SpellBlock on 419:2 (SpellBlock); recorded owned spawns this tick: Slow-\u003e419:2,Silence-\u003e419:2,EffectEventSpell-\u003e419:2",
+      "250728-055002 t11249 predicted SpellBlock on 570:4 (SpellBlock); recorded owned spawns this tick: EffectEventSpell-\u003e570:4,Silence-\u003e570:4,Slow-\u003e570:4",
+      "250728-061428 t12414 predicted SpellBlock on 783:5 (SpellBlock); recorded owned spawns this tick: Slow-\u003e783:5,Silence-\u003e783:5,EffectEventSpell-\u003e783:5",
+      "250728-065223 t5349 predicted SpellBlock on 156:3 (SpellBlock); recorded owned spawns this tick: ",
+      "250728-065223 t8283 predicted SpellBlock on 273:4 (SpellBlock); recorded owned spawns this tick: ",
+      "250729-184312 t9929 predicted SpellBlock on 706:2 (SpellBlock); recorded owned spawns this tick: Slow-\u003e706:2,Silence-\u003e706:2,EffectEventSpell-\u003e706:2",
+      "251029-045443 t3129 predicted SpellBlock on 69:2 (SpellBlock); recorded owned spawns this tick: ",
+      "251029-050819 t18226 predicted SpellBlock on 290:6 (SpellBlock); recorded owned spawns this tick: Slow-\u003e290:6",
+      "260428-085036 t2216 predicted SpellBlock on 38:1 (SpellBlock); recorded owned spawns this tick: Slow-\u003e38:1,Silence-\u003e38:1,EffectEventSpell-\u003e38:1"
+    ],
     "SnapShot|pierce:list": [
       "240725-043318 t5191 recorded [] component [38:1,32:1]",
       "240725-043318 t8713 recorded [] component [389:2]",
@@ -3961,6 +3466,20 @@
       "240725-043318 t7615 predicted Hit@256757 392:2",
       "250714-050343 t4451 predicted Hit@150901 20:1",
       "250728-065223 t8934 predicted Hit@299405 383:3"
+    ],
+    "RevolverShotSecond|damage": [
+      "240725-043318 t11020 dDamage 0 predicted 6 [RevolverShotSecond:6]",
+      "240725-043318 t19952 dDamage 0 predicted 6 [RevolverShotSecond:6]",
+      "240725-043318 t19957 dDamage 0 predicted 6 [RevolverShotSecond:6]",
+      "250728-065223 t5677 dDamage 0 predicted 6 [RevolverShotSecond:6]",
+      "250728-065223 t9021 dDamage 0 predicted 6 [RevolverShotSecond:6]",
+      "250728-065223 t9027 dDamage 0 predicted 6 [RevolverShotSecond:6]",
+      "250728-065223 t15719 dDamage 0 predicted 6 [RevolverShotSecond:6]",
+      "250728-065223 t16028 dDamage 12 predicted 6 [RevolverShotSecond:6]",
+      "250728-065223 t20171 dDamage 0 predicted 6 [RevolverShotSecond:6]",
+      "250811-051810 t7087 dDamage 0 predicted 6 [RevolverShotSecond:6]",
+      "251029-050819 t4372 dDamage 0 predicted 6 [RevolverShotSecond:6]",
+      "251029-050819 t21508 dDamage 0 predicted 6 [RevolverShotSecond:6]"
     ],
     "RevolverShotSecond|energy": [
       "240725-043318 t11020 dEnergy 0 predicted 3",
@@ -3989,8 +3508,51 @@
       "240725-043318 t14514 recorded pierce of 199:4 not in component list []",
       "250728-065223 t19540 recorded pierce of 419:8 not in component list []"
     ],
+    "SnapShot|damage": [
+      "240725-043318 t14514 dDamage 0 predicted 12 [SnapShot:12]",
+      "240725-050045 t3432 dDamage 0 predicted 24 [SnapShot:12, SnapShot:12]",
+      "250728-062729 t6536 dDamage 0 predicted 12 [SnapShot:12]"
+    ],
     "SnapShot|flight:rangeEnd": [
       "240725-043318 t14521 recorded rangeEnd predicted RangeEnd@487263"
+    ],
+    "RevolverShotSecond|consume:DriveDebuff": [
+      "240725-043318 t19814 predicted consume of DriveDebuff on 266:5",
+      "250714-050343 t6136 predicted consume of DriveDebuff on 771:2",
+      "250714-050343 t6269 predicted consume of DriveDebuff on 807:2",
+      "250728-062729 t6041 predicted consume of DriveDebuff on 676:2",
+      "250728-065223 t15765 predicted consume of DriveDebuff on 162:7",
+      "250811-051810 t7032 predicted consume of DriveDebuff on 67:2",
+      "251029-042822 t1329 predicted consume of DriveDebuff on 228:1",
+      "251029-043923 t3880 predicted consume of DriveDebuff on 27:1",
+      "251029-043923 t5523 predicted consume of DriveDebuff on 27:1"
+    ],
+    "RevolverShot|damage": [
+      "240725-043318 t19948 dDamage 0 predicted 6 [RevolverShot:6]",
+      "240725-043318 t19953 dDamage 0 predicted 6 [RevolverShot:6]",
+      "250728-065223 t9018 dDamage 0 predicted 6 [RevolverShot:6]",
+      "250728-065223 t9023 dDamage 0 predicted 6 [RevolverShot:6]",
+      "250728-065223 t12232 dDamage 0 predicted 6 [RevolverShot:6]",
+      "250728-065223 t15715 dDamage 0 predicted 6 [RevolverShot:6]",
+      "250728-065223 t18754 dDamage 0 predicted 6 [RevolverShot:6]",
+      "250728-065223 t20166 dDamage 0 predicted 6 [RevolverShot:6]",
+      "250811-051810 t7084 dDamage 0 predicted 6 [RevolverShot:6]",
+      "251029-050819 t4368 dDamage 0 predicted 6 [RevolverShot:6]",
+      "251029-050819 t8643 dDamage 0 predicted 6 [RevolverShot:6]",
+      "260424-144409 t1528 dDamage 0 predicted 6 [RevolverShot:6]"
+    ],
+    "RevolverShot|energy": [
+      "240725-043318 t19948 dEnergy 0 predicted 3",
+      "240725-043318 t19953 dEnergy 0 predicted 3",
+      "250728-065223 t9018 dEnergy 0 predicted 3",
+      "250728-065223 t9023 dEnergy 0 predicted 3",
+      "250728-065223 t12232 dEnergy 0 predicted 3",
+      "250728-065223 t15715 dEnergy 0 predicted 3",
+      "250728-065223 t18754 dEnergy 0 predicted 3",
+      "250728-065223 t20166 dEnergy 0 predicted 3",
+      "250811-051810 t7084 dEnergy 0 predicted 3",
+      "251029-050819 t4368 dEnergy 0 predicted 3",
+      "251029-050819 t8643 dEnergy 0 predicted 3"
     ],
     "RevolverShot|buff:DriveDebuff": [
       "240725-043318 t19948 predicted DriveDebuff on 286:5 (Drive); recorded owned spawns this tick: ",
@@ -4000,15 +3562,30 @@
       "251029-043923 t15698 predicted DriveDebuff on 170:5 (Drive); recorded owned spawns this tick: ",
       "251029-043923 t19505 predicted DriveDebuff on 375:7 (Drive); recorded owned spawns this tick: "
     ],
+    "SnapShot|flight:wall": [
+      "240725-050045 t1065 recorded wall predicted none",
+      "240725-050045 t1443 recorded wall predicted none",
+      "240725-050045 t1876 recorded wall predicted none",
+      "240725-050045 t4734 recorded wall predicted Wall@160485",
+      "250714-050343 t2124 recorded wall predicted none",
+      "250714-050343 t6031 recorded wall predicted none",
+      "250728-055002 t9844 recorded wall predicted none",
+      "250811-051810 t13047 recorded wall predicted none",
+      "251029-042822 t10838 recorded wall predicted none",
+      "251029-043923 t19146 recorded wall predicted Wall@645283"
+    ],
+    "SnapShot|buff:Immobilize": [
+      "240725-050045 t3432 predicted Immobilize on 20:1; recorded owned spawns this tick: ",
+      "240725-050045 t3432 predicted Immobilize on 38:1; recorded owned spawns this tick: ",
+      "240725-050045 t5918 predicted Immobilize on 20:1; recorded owned spawns this tick: ",
+      "250728-062729 t6536 predicted Immobilize on 684:2; recorded owned spawns this tick: "
+    ],
     "RevolverShot|buff:Haste": [
       "240725-050045 t6873 predicted Haste on 26:1 (Drive trigger); recorded owned spawns this tick: RevolverShotRecharge-\u003e26:1",
-      "240725-050045 t10180 predicted Haste on 270:3 (Drive trigger); recorded owned spawns this tick: ",
       "250811-051810 t1949 predicted Haste on 38:1 (Drive trigger); recorded owned spawns this tick: ",
       "250811-051810 t8921 predicted Haste on 526:2 (Drive trigger); recorded owned spawns this tick: ",
-      "251029-042822 t1553 predicted Haste on 38:1 (Drive trigger); recorded owned spawns this tick: ",
       "251029-042822 t3292 predicted Haste on 38:1 (Drive trigger); recorded owned spawns this tick: ",
       "251029-042822 t6607 predicted Haste on 266:2 (Drive trigger); recorded owned spawns this tick: ",
-      "251029-042822 t10537 predicted Haste on 854:3 (Drive trigger); recorded owned spawns this tick: ",
       "251029-042822 t12476 predicted Haste on 854:3 (Drive trigger); recorded owned spawns this tick: ",
       "251029-043923 t4390 predicted Haste on 33:1 (Drive trigger); recorded owned spawns this tick: ",
       "251029-043923 t5356 predicted Haste on 33:1 (Drive trigger); recorded owned spawns this tick: ",
@@ -4016,13 +3593,10 @@
     ],
     "RevolverShot|consume:DriveDebuff": [
       "240725-050045 t6873 predicted consume of DriveDebuff on 38:1",
-      "240725-050045 t10180 predicted consume of DriveDebuff on 10:3",
       "250811-051810 t1949 predicted consume of DriveDebuff on 14:1",
       "250811-051810 t8921 predicted consume of DriveDebuff on 536:2",
-      "251029-042822 t1553 predicted consume of DriveDebuff on 8:1",
       "251029-042822 t3292 predicted consume of DriveDebuff on 20:1",
       "251029-042822 t6607 predicted consume of DriveDebuff on 248:2",
-      "251029-042822 t10537 predicted consume of DriveDebuff on 875:3",
       "251029-042822 t12476 predicted consume of DriveDebuff on 842:3",
       "251029-043923 t4390 predicted consume of DriveDebuff on 27:1",
       "251029-043923 t5356 predicted consume of DriveDebuff on 39:1",
@@ -4040,12 +3614,47 @@
       "251029-050819 t21159 recorded pierce of 26:6 not in component list [56:6,48:6]",
       "260506-130018 t10990 recorded pierce of 662:2 not in component list []"
     ],
+    "RevolverShotSecond|damage(dummy health)": [
+      "240725-050045 t14620 dummy drop 5.89999985694885 predicted 6",
+      "250714-050343 t1449 dummy drop 12 predicted 6",
+      "250714-050343 t6231 dummy drop 12 predicted 6",
+      "250714-050343 t8574 dummy drop 0 predicted 6",
+      "250728-055002 t9756 dummy drop 5.89999985694885 predicted 6",
+      "250728-061428 t1246 dummy drop 6.90000152587891 predicted 6",
+      "250811-051810 t8025 dummy drop 5.90000021457672 predicted 6",
+      "251029-042822 t5135 dummy drop 5.8999999165535 predicted 6",
+      "251029-042822 t8054 dummy drop 0 predicted 6",
+      "251029-042822 t8062 dummy drop 4 predicted 6",
+      "260424-145042 t83148 dummy drop 5.90000021457672 predicted 6"
+    ],
     "Stealth|consume:SurpriseShot": [
       "250714-052104 t2542 predicted consume of SurpriseShot on 38:1"
+    ],
+    "DisablingShot|buff:SpellBlockersDelight": [
+      "250714-052104 t3957 predicted SpellBlockersDelight on 26:1 (SpellBlock); recorded owned spawns this tick: Slow-\u003e26:1,Silence-\u003e26:1,EffectEventSpell-\u003e26:1"
     ],
     "SnapShot|consume:SurpriseShot": [
       "250714-052104 t7652 predicted consume of SurpriseShot on 251:2",
       "250714-052104 t8164 predicted consume of SurpriseShot on 251:2"
+    ],
+    "RevolverShot|damage(dummy health)": [
+      "250728-055002 t1166 dummy drop 0 predicted 6",
+      "250728-055002 t9812 dummy drop 16 predicted 6",
+      "250728-061428 t1241 dummy drop 6.90000152587891 predicted 6",
+      "250728-061428 t1249 dummy drop 6.89999771118164 predicted 6",
+      "250728-061428 t8318 dummy drop 0 predicted 6",
+      "250728-061428 t14782 dummy drop 18 predicted 6",
+      "250811-051810 t7966 dummy drop 19 predicted 6",
+      "250811-051810 t8218 dummy drop 7.5 predicted 6",
+      "251029-042822 t8049 dummy drop 0 predicted 6",
+      "251029-042822 t8058 dummy drop 0 predicted 6",
+      "251029-042822 t10607 dummy drop 22 predicted 6"
+    ],
+    "ExtendedBlastVault|buff:Stun": [
+      "250728-055002 t4403 predicted Stun on 292:2 (Stun); recorded owned spawns this tick: ",
+      "250811-051810 t14609 predicted Stun on 826:3 (Stun); recorded owned spawns this tick: Stun-\u003e827:3",
+      "251029-043923 t14741 predicted Stun on 490:6 (Stun); recorded owned spawns this tick: ",
+      "251029-043923 t15618 predicted Stun on 22:5 (Stun); recorded owned spawns this tick: "
     ],
     "ExplosiveShellsProjectile|knockback:Knockback": [
       "250728-055002 t11633 predicted Knockback on 570:4; recorded owned spawns this tick: ",
@@ -4058,9 +3667,98 @@
       "251029-050819 t4348 predicted Knockback on 40:1 (area); recorded owned spawns this tick: ",
       "260506-130018 t11408 predicted Knockback on 662:2; recorded owned spawns this tick: "
     ],
+    "JunkShot|damage": [
+      "250728-055002 t12455 dDamage 0 predicted 12 [JunkShot:6, JunkShot:6]",
+      "250728-062729 t6429 dDamage 12 predicted 6 [JunkShot:6]",
+      "250728-062729 t6430 dDamage 0 predicted 6 [JunkShot:6]",
+      "250728-065223 t12140 dDamage 12 predicted 6 [JunkShot:6]",
+      "250728-065223 t16126 dDamage 0 predicted 12 [JunkShot:6, JunkShot:6]"
+    ],
+    "JunkShot|knockback:KnockbackWallEffect": [
+      "250728-055002 t12455 predicted KnockbackWallEffect on 570:4 (BlackPowder); recorded owned spawns this tick: ",
+      "251029-043923 t9879 predicted KnockbackWallEffect on 57:3 (BlackPowder); recorded owned spawns this tick: "
+    ],
     "Snipe|damage(dummy health)": [
       "250728-061428 t1314 dummy drop 42.9000005722046 predicted 43",
       "260424-145042 t83069 dummy drop 16.0999984741211 predicted 16.0549983978271"
+    ],
+    "Snipe|damage": [
+      "250728-061428 t10055 dDamage 0 predicted 43 [Snipe:43]",
+      "250728-065223 t2742 dDamage 0 predicted 38 [Snipe:38]",
+      "250728-065223 t18394 dDamage 0 predicted 43 [Snipe:43]",
+      "250728-065223 t18740 dDamage 0 predicted 43 [Snipe:43]",
+      "251029-045443 t8455 dDamage 0 predicted 43 [Snipe:43]",
+      "251029-045443 t15500 dDamage 0 predicted 43 [Snipe:43]",
+      "251029-050819 t18805 dDamage 0 predicted 43 [Snipe:43]",
+      "251029-050819 t21154 dDamage 0 predicted 43 [Snipe:43]",
+      "251029-050819 t21159 dDamage 0 predicted 27.95 [Snipe:27.95]",
+      "260424-144409 t1748 dDamage 0 predicted 38 [Snipe:38]",
+      "260424-144409 t2669 dDamage 0 predicted 38 [Snipe:38]"
+    ],
+    "Snipe|buff:Stun": [
+      "250728-061428 t10055 predicted Stun on 290:4 (stealth cast); recorded owned spawns this tick: ",
+      "250728-065223 t2742 predicted Stun on 22:1 (stealth cast); recorded owned spawns this tick: "
+    ],
+    "ExplosiveShellsChannel|spawn:ExplosiveShellsProjectile": [
+      "250728-062729 t7167 predicted ExplosiveShellsProjectile shell 4"
+    ],
+    "recall:ExplosiveShellsProjectile spawn|explained": [
+      "250728-062729 t7168 recorded shell spawn not predicted"
+    ],
+    "Snipe|energy": [
+      "250728-065223 t2742 dEnergy 0 predicted 14",
+      "250728-065223 t18394 dEnergy 0 predicted 14",
+      "250728-065223 t18740 dEnergy 0 predicted 14",
+      "251029-045443 t8455 dEnergy 0 predicted 14",
+      "251029-045443 t15500 dEnergy 0 predicted 14",
+      "251029-050819 t18805 dEnergy 0 predicted 14",
+      "251029-050819 t21154 dEnergy 0 predicted 14",
+      "251029-050819 t21159 dEnergy 0 predicted 14"
+    ],
+    "DisablingShot|flight:hit": [
+      "250728-065223 t3158 recorded hit 28:1 predicted Hit@106995 28:1",
+      "250728-065223 t4921 recorded hit 22:1 predicted Wall@165955",
+      "250728-065223 t12972 recorded hit 455:5 predicted Hit@432822 40:3",
+      "251029-050819 t7906 recorded hit 210:3 predicted Hit@265799 14:3",
+      "251029-050819 t17907 recorded hit 276:6 predicted Hit@599426 274:6",
+      "260506-130018 t11718 recorded hit 617:2 predicted none"
+    ],
+    "DisablingShot|buff:Slow": [
+      "250728-065223 t5349 predicted Slow on 156:3 (Slow); recorded owned spawns this tick: ",
+      "250728-065223 t8283 predicted Slow on 273:4 (Slow); recorded owned spawns this tick: ",
+      "250728-065223 t12972 predicted Slow on 455:5 (Slow); recorded owned spawns this tick: ",
+      "251029-045443 t3129 predicted Slow on 69:2 (Slow); recorded owned spawns this tick: ",
+      "251029-050819 t7906 predicted Slow on 210:3 (Slow); recorded owned spawns this tick: "
+    ],
+    "JunkShot|pierce:componentListHas": [
+      "250728-065223 t5611 recorded pierce of 46:1 not in component list [28:1]",
+      "250728-065223 t16126 recorded pierce of 202:7 not in component list [210:7]",
+      "250728-065223 t16126 recorded pierce of 202:7 not in component list [210:7]",
+      "250728-065223 t16314 recorded pierce of 162:7 not in component list []",
+      "250728-065223 t16314 recorded pierce of 162:7 not in component list []",
+      "250728-065223 t16315 recorded pierce of 162:7 not in component list []",
+      "251029-043923 t18197 recorded pierce of 311:7 not in component list [375:7]"
+    ],
+    "JunkShot|knockback:Knockback": [
+      "250728-065223 t16126 predicted Knockback on 202:7; recorded owned spawns this tick: "
+    ],
+    "BlastVault|buff:Stun": [
+      "250728-065223 t19432 predicted Stun on 543:9 (Stun); recorded owned spawns this tick: Stun-\u003e566:8",
+      "251029-045443 t12259 predicted Stun on 844:5 (Stun); recorded owned spawns this tick: "
+    ],
+    "ExplosiveShellsProjectile|damage(dummy health)": [
+      "250811-051810 t2228 dummy drop 40 predicted 28"
+    ],
+    "ExtendedBlastVault|damage": [
+      "250811-051810 t14609 dDamage 8 predicted 16 [ExtendedBlastVault:8, ExtendedBlastVault:8]",
+      "251029-043923 t9093 dDamage 0 predicted 8 [ExtendedBlastVault:8]"
+    ],
+    "ExtendedBlastVault|energy": [
+      "250811-051810 t14609 dEnergy 5 predicted 10",
+      "251029-043923 t9093 dEnergy 0 predicted 5"
+    ],
+    "KnockbackWallEffect(BlackPowder wall)|buff:Stun": [
+      "251029-043923 t8539 predicted Stun on 835:3 (wall stop); recorded owned spawns this tick: EffectEventSpell-\u003e835:3"
     ],
     "ExplosiveShellsProjectile|damage": [
       "251029-050819 t4348 dDamage 0 predicted 44 [ExplosiveShellsProjectile:28, ExplosiveShellsProjectile:16(area)]",

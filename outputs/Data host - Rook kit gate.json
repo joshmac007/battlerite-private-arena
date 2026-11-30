@@ -1,82 +1,31 @@
 {
   "scope": "Rook kit scripts (dataserver/Kits/Rook; retail folder Characters\\Glutton) replay-seeded against every v409 recording with a Glutton (no v410 recording has Rook; v409 gameplay = v410). Decoded with the v409 schema (dataserver/data/v409), scored against v410 catalog constants. Effects predicted by the scripts are compared with the recorded server on the same tick. Flights use the Projectile component on the recorded spawn seed; melee hit lists use the recorded TargetsHit; piercing shockwave hits use the Projectile component PierceHits; dash contacts use the first recorded Rook-owned buff of that ability on the enemy; the Berserk trigger is the recorded payload-less BerserkTrance removal.",
   "summary": {
-    "kitTableChecks": 4662,
-    "kitTablePass": 4475,
-    "kitTableRate": 95.99,
-    "allAttributedChecks": 5458,
-    "allAttributedPass": 5251,
-    "allAttributedRate": 96.21
+    "kitTableChecks": 4173,
+    "kitTablePass": 4004,
+    "kitTableRate": 95.95,
+    "allAttributedChecks": 4908,
+    "allAttributedPass": 4723,
+    "allAttributedRate": 96.23
   },
   "releases": {
-    "BerserkAbility": 129,
-    "BoulderTossAbility": 269,
-    "CrushingBlowAbility": 267,
-    "EatAbility": 32,
-    "GaloppAbility": 19,
-    "MeatBoltAbility": 3,
+    "BerserkAbility": 115,
+    "BoulderTossAbility": 246,
+    "CrushingBlowAbility": 253,
+    "EatAbility": 27,
+    "GaloppAbility": 16,
+    "MeatBoltAbility": 2,
     "MountAbility": 4,
-    "PummelAbility": 381,
-    "PummelBerserkAbility": 219,
-    "PummelBerserkSecondAbility": 159,
-    "PummelSecondAbility": 248,
+    "PummelAbility": 347,
+    "PummelBerserkAbility": 185,
+    "PummelBerserkSecondAbility": 130,
+    "PummelSecondAbility": 227,
     "RookBallAbility": 54,
-    "RushAbility": 186,
-    "SmackAbility": 60,
-    "TremorAbility": 18,
-    "VeryWeakLimitBreakAbility": 1
+    "RushAbility": 165,
+    "SmackAbility": 56,
+    "TremorAbility": 15
   },
   "replays": [
-    {
-      "recording": "240325-062249.clientreplay",
-      "folder": "D:\\Steam\\steamapps\\common\\Battlerite\\Battlerite\\ClientReplays",
-      "glutton": [
-        "38:1",
-        "187:2",
-        "110:3"
-      ],
-      "ticks": 12230,
-      "scriptedObjects": 214,
-      "releases": {
-        "PummelAbility": 34,
-        "PummelSecondAbility": 21,
-        "BoulderTossAbility": 23,
-        "SmackAbility": 4,
-        "CrushingBlowAbility": 14,
-        "MeatBoltAbility": 1,
-        "EatAbility": 5,
-        "RushAbility": 21,
-        "PummelBerserkAbility": 34,
-        "PummelBerserkSecondAbility": 29,
-        "GaloppAbility": 3,
-        "BerserkAbility": 14,
-        "TremorAbility": 3,
-        "VeryWeakLimitBreakAbility": 1
-      },
-      "rites": {
-        "38:1": [
-          "PummelRushUpgrade",
-          "RookSmashUpgrade",
-          "EnduranceUpgrade",
-          "FrenzyUpgrade",
-          "GiantUpgrade"
-        ],
-        "187:2": [
-          "PummelRushUpgrade",
-          "RookSmashUpgrade",
-          "EnduranceUpgrade",
-          "FrenzyUpgrade",
-          "GiantUpgrade"
-        ],
-        "110:3": [
-          "PummelRushUpgrade",
-          "RookSmashUpgrade",
-          "EnduranceUpgrade",
-          "FrenzyUpgrade",
-          "GiantUpgrade"
-        ]
-      }
-    },
     {
       "recording": "240402-044801.clientreplay",
       "folder": "D:\\Steam\\steamapps\\common\\Battlerite\\Battlerite\\ClientReplays",
@@ -561,12 +510,12 @@
       "decision": "script",
       "mechanism": "melee hit list (Strikes, recorded TargetsHit); Damage 10 + EnergyGain 4 per character hit (x1.2 on ArmorBreak targets); Crushing Blow cooldown -0.5 per swing hit; PummelRush: Rush cooldown -0.4 (cooldowns not on the wire); no knockback (KnockbackForce unused)",
       "status": "scripted, gated",
-      "checks": 250,
-      "pass": 248,
-      "rate": 99.2,
+      "checks": 215,
+      "pass": 213,
+      "rate": 99.07,
       "byCheck": {
-        "Pummel|damage": "122/124",
-        "Pummel|energy": "126/126"
+        "Pummel|damage": "109/111",
+        "Pummel|energy": "104/104"
       }
     },
     {
@@ -575,12 +524,12 @@
       "decision": "script",
       "mechanism": "second swing of the combo; same script",
       "status": "scripted, gated",
-      "checks": 149,
-      "pass": 145,
-      "rate": 97.32,
+      "checks": 132,
+      "pass": 128,
+      "rate": 96.97,
       "byCheck": {
-        "PummelSecond|damage": "64/67",
-        "PummelSecond|energy": "81/82"
+        "PummelSecond|damage": "59/62",
+        "PummelSecond|energy": "69/70"
       }
     },
     {
@@ -589,14 +538,14 @@
       "decision": "script",
       "mechanism": "Berserk swings (PummelBerserk / PummelBerserkSecond, ability swap by BerserkBuff Ability1Change); same script, same Damage 10",
       "status": "scripted, gated",
-      "checks": 397,
-      "pass": 391,
-      "rate": 98.49,
+      "checks": 316,
+      "pass": 313,
+      "rate": 99.05,
       "byCheck": {
-        "PummelBerserkSecond|damage": "75/77",
-        "PummelBerserkSecond|energy": "76/77",
-        "PummelBerserk|damage": "119/122",
-        "PummelBerserk|energy": "121/121"
+        "PummelBerserkSecond|damage": "60/61",
+        "PummelBerserkSecond|energy": "62/62",
+        "PummelBerserk|damage": "94/96",
+        "PummelBerserk|energy": "97/97"
       }
     },
     {
@@ -605,19 +554,19 @@
       "decision": "script",
       "mechanism": "TravelBuff hop; landing at age \u003e= Duration 0.5 (effects recorded at 509 ms median): enemies within Radius 1.6 + body of TargetPosition + Direction x Offset 2.3: Damage 18 (+RookSmash 4) + EnergyGain 6, Stun 0.4 (Squash 0.5), ArmorBreak 3 s on every hit, knockback 0.3/0.15 owner-\u003etarget",
       "status": "scripted, gated",
-      "checks": 1127,
-      "pass": 1082,
-      "rate": 96.01,
+      "checks": 1047,
+      "pass": 1002,
+      "rate": 95.7,
       "byCheck": {
-        "CrushingBlow|buff:ArmorBreak": "116/124",
-        "CrushingBlow|buff:Stun": "115/124",
-        "CrushingBlow|damage": "119/131",
-        "CrushingBlow|duration:ArmorBreak": "116/116",
-        "CrushingBlow|duration:Knockback": "116/117",
-        "CrushingBlow|duration:Stun": "115/115",
-        "CrushingBlow|energy": "152/159",
-        "CrushingBlow|knockback:Knockback": "117/124",
-        "CrushingBlow|knockback:targetWithin0.35": "116/117"
+        "CrushingBlow|buff:ArmorBreak": "107/115",
+        "CrushingBlow|buff:Stun": "106/115",
+        "CrushingBlow|damage": "110/122",
+        "CrushingBlow|duration:ArmorBreak": "107/107",
+        "CrushingBlow|duration:Knockback": "107/108",
+        "CrushingBlow|duration:Stun": "106/106",
+        "CrushingBlow|energy": "144/151",
+        "CrushingBlow|knockback:Knockback": "108/115",
+        "CrushingBlow|knockback:targetWithin0.35": "107/108"
       }
     },
     {
@@ -626,9 +575,9 @@
       "decision": "script",
       "mechanism": "Dash (piercing; Rush, RushBerserk, RookBall, RookBallLast, RagingRookBall); contact: Damage 14 + 12 x travelled / 13.5 m (14 below 1 m, 26 from 9.5 m; travelled = owner post-move pose - dash start), EnergyGain 8, Stun 0.4, knockback 1.2/0.2 along the dash with no input influence; Frenzy: BerserkBuff 1.5 s once per dash",
       "status": "scripted, gated",
-      "checks": 1129,
-      "pass": 1078,
-      "rate": 95.48,
+      "checks": 1028,
+      "pass": 979,
+      "rate": 95.23,
       "byCheck": {
         "RookBallLast|buff:Stun": "2/2",
         "RookBallLast|contact:tick": "1/3",
@@ -648,16 +597,16 @@
         "RookBall|energy": "27/27",
         "RookBall|knockback:Knockback": "18/18",
         "RookBall|knockback:targetWithin0.35": "18/18",
-        "Rush|buff:BerserkBuff": "103/107",
-        "Rush|buff:Stun": "81/84",
-        "Rush|contact:tick": "85/108",
-        "Rush|damage": "89/94",
-        "Rush|duration:BerserkBuff": "103/103",
-        "Rush|duration:Knockback": "81/81",
-        "Rush|duration:Stun": "81/81",
-        "Rush|energy": "93/97",
-        "Rush|knockback:Knockback": "81/84",
-        "Rush|knockback:targetWithin0.35": "79/81"
+        "Rush|buff:BerserkBuff": "91/95",
+        "Rush|buff:Stun": "72/75",
+        "Rush|contact:tick": "75/96",
+        "Rush|damage": "79/84",
+        "Rush|duration:BerserkBuff": "91/91",
+        "Rush|duration:Knockback": "72/72",
+        "Rush|duration:Stun": "72/72",
+        "Rush|energy": "83/87",
+        "Rush|knockback:Knockback": "72/75",
+        "Rush|knockback:targetWithin0.35": "70/72"
       }
     },
     {
@@ -666,15 +615,15 @@
       "decision": "script",
       "mechanism": "Trance counter 1 s; a negated hit (payload-less removal before Duration) gives BerserkBuff 3 s + BerserkShield 1 s on Rook and ends the trance; natural end (Duration payload) gives nothing; WarCry: Slow 0.5 / 3 s within 3",
       "status": "scripted, gated",
-      "checks": 316,
-      "pass": 313,
-      "rate": 99.05,
+      "checks": 266,
+      "pass": 263,
+      "rate": 98.87,
       "byCheck": {
-        "BerserkTrance|buff:BerserkBuff": "62/63",
-        "BerserkTrance|buff:BerserkShield": "63/63",
-        "BerserkTrance|duration:BerserkBuff": "62/62",
-        "BerserkTrance|duration:BerserkShield": "63/63",
-        "recall:BerserkShield|explained": "63/65"
+        "BerserkTrance|buff:BerserkBuff": "52/53",
+        "BerserkTrance|buff:BerserkShield": "53/53",
+        "BerserkTrance|duration:BerserkBuff": "52/52",
+        "BerserkTrance|duration:BerserkShield": "53/53",
+        "recall:BerserkShield|explained": "53/55"
       }
     },
     {
@@ -683,11 +632,11 @@
       "decision": "exception",
       "mechanism": "Berserk state (AttackSpeedFactor 0.33, HasteFactor 0.4, ability swaps Pummel/Rush/BoulderToss): from BerserkTrance (3 s) and Frenzy (1.5 s); folds are Effects / Rites",
       "status": "exception, partial",
-      "checks": 192,
-      "pass": 178,
-      "rate": 92.71,
+      "checks": 170,
+      "pass": 156,
+      "rate": 91.76,
       "byCheck": {
-        "recall:BerserkBuff|explained": "178/192"
+        "recall:BerserkBuff|explained": "156/170"
       }
     },
     {
@@ -696,16 +645,16 @@
       "decision": "script",
       "mechanism": "AreaMelee hit list; Damage 6 + KnockbackWallEffect 6/0.45 along the aim (input influence applies); map sweep along the push: Incapacitate 2.2 s at the wall time on the KnockbackWallEffect curve",
       "status": "scripted, partial",
-      "checks": 159,
-      "pass": 130,
-      "rate": 81.76,
+      "checks": 146,
+      "pass": 121,
+      "rate": 82.88,
       "byCheck": {
-        "Smack|buff:Incapacitate": "6/15",
-        "Smack|damage": "30/31",
+        "Smack|buff:Incapacitate": "6/14",
+        "Smack|damage": "28/28",
         "Smack|duration:Incapacitate": "6/6",
-        "Smack|duration:KnockbackWallEffect": "31/31",
-        "Smack|knockback:KnockbackWallEffect": "31/31",
-        "Smack|knockback:targetWithin0.35": "20/31",
+        "Smack|duration:KnockbackWallEffect": "28/28",
+        "Smack|knockback:KnockbackWallEffect": "28/28",
+        "Smack|knockback:targetWithin0.35": "19/28",
         "recall:Incapacitate|explained": "6/14"
       }
     },
@@ -715,19 +664,19 @@
       "decision": "script",
       "mechanism": "Throw; landing on the throw removal (814 ms): enemies within Radius 1.9 + body of TargetPosition: Damage 16 + EnergyGain 7, knockback 3.2/0.25 centre-\u003etarget (+ input influence at the target\u0027s MovementSpeed); Crag: GradualSlow 1.5 s (never without Crag); Crumble: ArmorBreak 3 s",
       "status": "scripted, gated",
-      "checks": 723,
-      "pass": 704,
-      "rate": 97.37,
+      "checks": 675,
+      "pass": 660,
+      "rate": 97.78,
       "byCheck": {
         "BoulderTossThrow|buff:ArmorBreak": "7/7",
         "BoulderTossThrow|buff:GradualSlow": "82/82",
-        "BoulderTossThrow|damage": "104/107",
+        "BoulderTossThrow|damage": "95/97",
         "BoulderTossThrow|duration:ArmorBreak": "7/7",
         "BoulderTossThrow|duration:GradualSlow": "82/82",
-        "BoulderTossThrow|duration:Knockback": "106/106",
-        "BoulderTossThrow|energy": "112/119",
-        "BoulderTossThrow|knockback:Knockback": "106/107",
-        "BoulderTossThrow|knockback:targetWithin0.35": "98/106"
+        "BoulderTossThrow|duration:Knockback": "97/97",
+        "BoulderTossThrow|energy": "104/109",
+        "BoulderTossThrow|knockback:Knockback": "97/97",
+        "BoulderTossThrow|knockback:targetWithin0.35": "89/97"
       }
     },
     {
@@ -736,12 +685,12 @@
       "decision": "script",
       "mechanism": "flight = Projectile; hit Damage 24, Slow 0.5 / 2 s, knockback 0.5/0.1 along the flight",
       "status": "scripted, gated",
-      "checks": 3,
-      "pass": 3,
+      "checks": 2,
+      "pass": 2,
       "rate": 100,
       "byCheck": {
         "MeatBolt|flight:hit": "1/1",
-        "MeatBolt|flight:other(consistent)": "2/2"
+        "MeatBolt|flight:other(consistent)": "1/1"
       }
     },
     {
@@ -750,12 +699,11 @@
       "decision": "script",
       "mechanism": "InitHealing 16 on spawn + Healing 20 over 4 ticks / 4 s (KitTicks)",
       "status": "scripted, partial",
-      "checks": 144,
-      "pass": 134,
-      "rate": 93.06,
+      "checks": 119,
+      "pass": 111,
+      "rate": 93.28,
       "byCheck": {
-        "EatBuff|heal": "121/131",
-        "EatBuff|heal(under enemy damage)": "13/13"
+        "EatBuff|heal": "111/119"
       }
     },
     {
@@ -763,14 +711,14 @@
       "family": "Movement",
       "decision": "script",
       "mechanism": "ultimate: TremorChannel spawns TremorLeap1/2/3 (Damage 24/30/36); each landing spawns a piercing TremorShockwave (Range 10) that deals that leap\u0027s Damage to every enemy it passes (Projectile PierceHits); Earthquake ArmorBreak 4 s",
-      "status": "scripted, partial",
-      "checks": 73,
-      "pass": 69,
-      "rate": 94.52,
+      "status": "scripted, gated",
+      "checks": 57,
+      "pass": 56,
+      "rate": 98.25,
       "byCheck": {
-        "TremorShockwave|damage": "30/33",
-        "TremorShockwave|flight:other(consistent)": "36/36",
-        "TremorShockwave|flight:rangeEnd": "3/4"
+        "TremorShockwave|damage": "23/24",
+        "TremorShockwave|flight:other(consistent)": "30/30",
+        "TremorShockwave|flight:rangeEnd": "3/3"
       }
     }
   ],
@@ -1010,43 +958,43 @@
   ],
   "checks": {
     "(cooldown, not on the wire)|Pummel Pummel-\u003eCrushingBlow": {
-      "n": 179,
-      "pass": 179,
+      "n": 152,
+      "pass": 152,
       "rate": 100
     },
     "(cooldown, not on the wire)|Pummel PummelRush": {
-      "n": 144,
-      "pass": 144,
+      "n": 123,
+      "pass": 123,
       "rate": 100
     },
     "(cooldown, not on the wire)|PummelBerserk Pummel-\u003eCrushingBlow": {
-      "n": 137,
-      "pass": 137,
+      "n": 108,
+      "pass": 108,
       "rate": 100
     },
     "(cooldown, not on the wire)|PummelBerserk PummelRush": {
-      "n": 98,
-      "pass": 98,
+      "n": 69,
+      "pass": 69,
       "rate": 100
     },
     "(cooldown, not on the wire)|PummelBerserkSecond Pummel-\u003eCrushingBlow": {
-      "n": 87,
-      "pass": 87,
+      "n": 69,
+      "pass": 69,
       "rate": 100
     },
     "(cooldown, not on the wire)|PummelBerserkSecond PummelRush": {
-      "n": 61,
-      "pass": 61,
+      "n": 43,
+      "pass": 43,
       "rate": 100
     },
     "(cooldown, not on the wire)|PummelSecond Pummel-\u003eCrushingBlow": {
-      "n": 111,
-      "pass": 111,
+      "n": 96,
+      "pass": 96,
       "rate": 100
     },
     "(cooldown, not on the wire)|PummelSecond PummelRush": {
-      "n": 85,
-      "pass": 85,
+      "n": 75,
+      "pass": 75,
       "rate": 100
     },
     "(foreign owner chain)|recall ArenaJumpPadSkyDive": {
@@ -1079,15 +1027,10 @@
       "pass": 1,
       "rate": 100
     },
-    "(foreign owner chain)|recall VeryWeakLimitBreak": {
-      "n": 1,
-      "pass": 1,
-      "rate": 100
-    },
     "(host) BerserkTrance trigger: direct hit found in the recording|seen": {
-      "n": 63,
-      "pass": 25,
-      "rate": 39.68
+      "n": 53,
+      "pass": 21,
+      "rate": 39.62
     },
     "(mixed)|energy": {
       "n": 1,
@@ -1095,23 +1038,23 @@
       "rate": 100
     },
     "(none predicted)|damage": {
-      "n": 111122,
-      "pass": 111034,
-      "rate": 99.92
+      "n": 100436,
+      "pass": 100368,
+      "rate": 99.93
     },
     "(none predicted)|energy": {
-      "n": 257,
+      "n": 241,
       "pass": 0,
       "rate": 0
     },
     "(not visible to the recorder)|BoulderTossThrow buff": {
-      "n": 70,
-      "pass": 70,
+      "n": 68,
+      "pass": 68,
       "rate": 100
     },
     "(not visible to the recorder)|CrushingBlow buff": {
-      "n": 240,
-      "pass": 240,
+      "n": 234,
+      "pass": 234,
       "rate": 100
     },
     "(not visible to the recorder)|MeatBolt buff": {
@@ -1130,18 +1073,18 @@
       "rate": 100
     },
     "(not visible to the recorder)|Rush buff": {
-      "n": 52,
-      "pass": 52,
+      "n": 46,
+      "pass": 46,
       "rate": 100
     },
     "(not visible to the recorder)|Smack buff": {
-      "n": 27,
-      "pass": 27,
+      "n": 25,
+      "pass": 25,
       "rate": 100
     },
     "(not visible to the recorder)|damage(target health)": {
-      "n": 251,
-      "pass": 251,
+      "n": 217,
+      "pass": 217,
       "rate": 100
     },
     "(target killed by the hit)|BoulderTossThrow buff": {
@@ -1155,23 +1098,23 @@
       "rate": 100
     },
     "BerserkTrance|buff:BerserkBuff": {
-      "n": 63,
-      "pass": 62,
-      "rate": 98.41
+      "n": 53,
+      "pass": 52,
+      "rate": 98.11
     },
     "BerserkTrance|buff:BerserkShield": {
-      "n": 63,
-      "pass": 63,
+      "n": 53,
+      "pass": 53,
       "rate": 100
     },
     "BerserkTrance|duration:BerserkBuff": {
-      "n": 62,
-      "pass": 62,
+      "n": 52,
+      "pass": 52,
       "rate": 100
     },
     "BerserkTrance|duration:BerserkShield": {
-      "n": 63,
-      "pass": 63,
+      "n": 53,
+      "pass": 53,
       "rate": 100
     },
     "BoulderTossThrow|buff:ArmorBreak": {
@@ -1185,9 +1128,9 @@
       "rate": 100
     },
     "BoulderTossThrow|damage": {
-      "n": 107,
-      "pass": 104,
-      "rate": 97.2
+      "n": 97,
+      "pass": 95,
+      "rate": 97.94
     },
     "BoulderTossThrow|duration:ArmorBreak": {
       "n": 7,
@@ -1200,79 +1143,74 @@
       "rate": 100
     },
     "BoulderTossThrow|duration:Knockback": {
-      "n": 106,
-      "pass": 106,
+      "n": 97,
+      "pass": 97,
       "rate": 100
     },
     "BoulderTossThrow|energy": {
-      "n": 119,
-      "pass": 112,
-      "rate": 94.12
+      "n": 109,
+      "pass": 104,
+      "rate": 95.41
     },
     "BoulderTossThrow|knockback:Knockback": {
-      "n": 107,
-      "pass": 106,
-      "rate": 99.07
+      "n": 97,
+      "pass": 97,
+      "rate": 100
     },
     "BoulderTossThrow|knockback:targetWithin0.35": {
-      "n": 106,
-      "pass": 98,
-      "rate": 92.45
+      "n": 97,
+      "pass": 89,
+      "rate": 91.75
     },
     "CrushingBlow|buff:ArmorBreak": {
-      "n": 124,
-      "pass": 116,
-      "rate": 93.55
+      "n": 115,
+      "pass": 107,
+      "rate": 93.04
     },
     "CrushingBlow|buff:Stun": {
-      "n": 124,
-      "pass": 115,
-      "rate": 92.74
+      "n": 115,
+      "pass": 106,
+      "rate": 92.17
     },
     "CrushingBlow|damage": {
-      "n": 131,
-      "pass": 119,
-      "rate": 90.84
+      "n": 122,
+      "pass": 110,
+      "rate": 90.16
     },
     "CrushingBlow|duration:ArmorBreak": {
-      "n": 116,
-      "pass": 116,
+      "n": 107,
+      "pass": 107,
       "rate": 100
     },
     "CrushingBlow|duration:Knockback": {
-      "n": 117,
-      "pass": 116,
-      "rate": 99.15
+      "n": 108,
+      "pass": 107,
+      "rate": 99.07
     },
     "CrushingBlow|duration:Stun": {
-      "n": 115,
-      "pass": 115,
+      "n": 106,
+      "pass": 106,
       "rate": 100
     },
     "CrushingBlow|energy": {
-      "n": 159,
-      "pass": 152,
-      "rate": 95.6
+      "n": 151,
+      "pass": 144,
+      "rate": 95.36
     },
     "CrushingBlow|knockback:Knockback": {
-      "n": 124,
-      "pass": 117,
-      "rate": 94.35
+      "n": 115,
+      "pass": 108,
+      "rate": 93.91
     },
     "CrushingBlow|knockback:targetWithin0.35": {
-      "n": 117,
-      "pass": 116,
-      "rate": 99.15
+      "n": 108,
+      "pass": 107,
+      "rate": 99.07
     },
     "EatBuff|heal": {
-      "n": 131,
-      "pass": 121,
-      "rate": 92.37
-    },
-    "EatBuff|heal(under enemy damage)": {
-      "n": 13,
-      "pass": 13,
-      "rate": 100
+      "n": 119,
+      "pass": 111,
+      "rate": 93.28
     },
     "MeatBolt|flight:hit": {
       "n": 1,
@@ -1280,48 +1218,48 @@
       "rate": 100
     },
     "MeatBolt|flight:other(consistent)": {
-      "n": 2,
-      "pass": 2,
+      "n": 1,
+      "pass": 1,
       "rate": 100
     },
     "PummelBerserkSecond|damage": {
-      "n": 77,
-      "pass": 75,
-      "rate": 97.4
+      "n": 61,
+      "pass": 60,
+      "rate": 98.36
     },
     "PummelBerserkSecond|energy": {
-      "n": 77,
-      "pass": 76,
-      "rate": 98.7
+      "n": 62,
+      "pass": 62,
+      "rate": 100
     },
     "PummelBerserk|damage": {
-      "n": 122,
-      "pass": 119,
-      "rate": 97.54
+      "n": 96,
+      "pass": 94,
+      "rate": 97.92
     },
     "PummelBerserk|energy": {
-      "n": 121,
-      "pass": 121,
+      "n": 97,
+      "pass": 97,
       "rate": 100
     },
     "PummelSecond|damage": {
-      "n": 67,
-      "pass": 64,
-      "rate": 95.52
+      "n": 62,
+      "pass": 59,
+      "rate": 95.16
     },
     "PummelSecond|energy": {
-      "n": 82,
-      "pass": 81,
-      "rate": 98.78
+      "n": 70,
+      "pass": 69,
+      "rate": 98.57
     },
     "Pummel|damage": {
-      "n": 124,
-      "pass": 122,
-      "rate": 98.39
+      "n": 111,
+      "pass": 109,
+      "rate": 98.2
     },
     "Pummel|energy": {
-      "n": 126,
-      "pass": 126,
+      "n": 104,
+      "pass": 104,
       "rate": 100
     },
     "RookBallLast|buff:Stun": {
@@ -1415,64 +1353,64 @@
       "rate": 100
     },
     "Rush|buff:BerserkBuff": {
-      "n": 107,
-      "pass": 103,
-      "rate": 96.26
+      "n": 95,
+      "pass": 91,
+      "rate": 95.79
     },
     "Rush|buff:Stun": {
-      "n": 84,
-      "pass": 81,
-      "rate": 96.43
+      "n": 75,
+      "pass": 72,
+      "rate": 96
     },
     "Rush|contact:tick": {
-      "n": 108,
-      "pass": 85,
-      "rate": 78.7
+      "n": 96,
+      "pass": 75,
+      "rate": 78.12
     },
     "Rush|damage": {
-      "n": 94,
-      "pass": 89,
-      "rate": 94.68
+      "n": 84,
+      "pass": 79,
+      "rate": 94.05
     },
     "Rush|duration:BerserkBuff": {
-      "n": 103,
-      "pass": 103,
+      "n": 91,
+      "pass": 91,
       "rate": 100
     },
     "Rush|duration:Knockback": {
-      "n": 81,
-      "pass": 81,
+      "n": 72,
+      "pass": 72,
       "rate": 100
     },
     "Rush|duration:Stun": {
-      "n": 81,
-      "pass": 81,
+      "n": 72,
+      "pass": 72,
       "rate": 100
     },
     "Rush|energy": {
-      "n": 97,
-      "pass": 93,
-      "rate": 95.88
+      "n": 87,
+      "pass": 83,
+      "rate": 95.4
     },
     "Rush|knockback:Knockback": {
-      "n": 84,
-      "pass": 81,
-      "rate": 96.43
+      "n": 75,
+      "pass": 72,
+      "rate": 96
     },
     "Rush|knockback:targetWithin0.35": {
-      "n": 81,
-      "pass": 79,
-      "rate": 97.53
+      "n": 72,
+      "pass": 70,
+      "rate": 97.22
     },
     "Smack|buff:Incapacitate": {
-      "n": 15,
+      "n": 14,
       "pass": 6,
-      "rate": 40
+      "rate": 42.86
     },
     "Smack|damage": {
-      "n": 31,
-      "pass": 30,
-      "rate": 96.77
+      "n": 28,
+      "pass": 28,
+      "rate": 100
     },
     "Smack|duration:Incapacitate": {
       "n": 6,
@@ -1480,49 +1418,49 @@
       "rate": 100
     },
     "Smack|duration:KnockbackWallEffect": {
-      "n": 31,
-      "pass": 31,
+      "n": 28,
+      "pass": 28,
       "rate": 100
     },
     "Smack|knockback:KnockbackWallEffect": {
-      "n": 31,
-      "pass": 31,
+      "n": 28,
+      "pass": 28,
       "rate": 100
     },
     "Smack|knockback:targetWithin0.35": {
-      "n": 31,
-      "pass": 20,
-      "rate": 64.52
+      "n": 28,
+      "pass": 19,
+      "rate": 67.86
     },
     "TremorShockwave|damage": {
-      "n": 33,
-      "pass": 30,
-      "rate": 90.91
+      "n": 24,
+      "pass": 23,
+      "rate": 95.83
     },
     "TremorShockwave|flight:other(consistent)": {
-      "n": 36,
-      "pass": 36,
+      "n": 30,
+      "pass": 30,
       "rate": 100
     },
     "TremorShockwave|flight:rangeEnd": {
-      "n": 4,
+      "n": 3,
       "pass": 3,
-      "rate": 75
+      "rate": 100
     },
     "recall:ArmorBreak|explained": {
-      "n": 127,
-      "pass": 123,
-      "rate": 96.85
+      "n": 117,
+      "pass": 114,
+      "rate": 97.44
     },
     "recall:BerserkBuff|explained": {
-      "n": 192,
-      "pass": 178,
-      "rate": 92.71
+      "n": 170,
+      "pass": 156,
+      "rate": 91.76
     },
     "recall:BerserkShield|explained": {
-      "n": 65,
-      "pass": 63,
-      "rate": 96.92
+      "n": 55,
+      "pass": 53,
+      "rate": 96.36
     },
     "recall:GradualSlow|explained": {
       "n": 84,
@@ -1535,31 +1473,31 @@
       "rate": 42.86
     },
     "recall:KnockbackWallEffect|explained": {
-      "n": 31,
-      "pass": 31,
+      "n": 28,
+      "pass": 28,
       "rate": 100
     },
     "recall:Knockback|explained": {
-      "n": 333,
-      "pass": 324,
-      "rate": 97.3
+      "n": 304,
+      "pass": 297,
+      "rate": 97.7
     },
     "recall:Stun|explained": {
-      "n": 221,
-      "pass": 216,
-      "rate": 97.74
+      "n": 202,
+      "pass": 198,
+      "rate": 98.02
     }
   },
   "distributions": {
     "BerserkTrance -\u003e BerserkBuff (self) recorded at age (ms)": {
-      "n": 62,
+      "n": 52,
       "median": 305,
       "p90": 779,
       "max": 984
     },
     "BerserkTrance -\u003e BerserkShield (self) recorded at age (ms)": {
-      "n": 63,
-      "median": 305,
+      "n": 53,
+      "median": 272,
       "p90": 779,
       "max": 984
     },
@@ -1576,87 +1514,87 @@
       "max": 829
     },
     "BoulderTossThrow -\u003e Knockback recorded at age (ms)": {
-      "n": 135,
+      "n": 124,
       "median": 814,
       "p90": 822,
       "max": 829
     },
     "BoulderTossThrow Knockback TargetPosition error (m)": {
-      "n": 106,
-      "median": 0.084,
-      "p90": 0.319,
+      "n": 97,
+      "median": 0.085,
+      "p90": 0.333,
       "max": 2.116
     },
     "BoulderTossThrow Knockback push angle vs ownerPost-\u003etarget (deg)": {
-      "n": 106,
-      "median": 77.376,
+      "n": 97,
+      "median": 80.186,
       "p90": 155.006,
       "max": 179.688
     },
     "BoulderTossThrow Knockback push angle vs ownerPre-\u003etarget (deg)": {
-      "n": 106,
-      "median": 77.376,
+      "n": 97,
+      "median": 80.604,
       "p90": 155.651,
       "max": 179.688
     },
     "BoulderTossThrow Knockback push angle vs predicted dir (deg)": {
-      "n": 106,
-      "median": 8.452,
-      "p90": 19.943,
+      "n": 97,
+      "median": 8.456,
+      "p90": 19.96,
       "max": 54.034
     },
     "BoulderTossThrow Knockback |TargetPosition - P0post| (m)": {
-      "n": 106,
-      "median": 3.915,
-      "p90": 4.07,
-      "max": 4.216
+      "n": 97,
+      "median": 3.891,
+      "p90": 4.067,
+      "max": 4.197
     },
     "CrushingBlow -\u003e ArmorBreak recorded at age (ms)": {
-      "n": 172,
+      "n": 162,
       "median": 509,
       "p90": 514,
       "max": 712
     },
     "CrushingBlow -\u003e Knockback recorded at age (ms)": {
-      "n": 179,
+      "n": 167,
       "median": 509,
       "p90": 514,
       "max": 644
     },
     "CrushingBlow -\u003e Stun recorded at age (ms)": {
-      "n": 171,
+      "n": 161,
       "median": 509,
       "p90": 514,
       "max": 542
     },
     "CrushingBlow Knockback TargetPosition error (m)": {
-      "n": 117,
-      "median": 0.022,
+      "n": 108,
+      "median": 0.021,
       "p90": 0.071,
       "max": 1.243
     },
     "CrushingBlow Knockback push angle vs ownerPost-\u003etarget (deg)": {
-      "n": 117,
-      "median": 15.715,
-      "p90": 29.513,
+      "n": 108,
+      "median": 14.315,
+      "p90": 29.558,
       "max": 133.437
     },
     "CrushingBlow Knockback push angle vs ownerPre-\u003etarget (deg)": {
-      "n": 117,
-      "median": 15.715,
-      "p90": 29.513,
+      "n": 108,
+      "median": 14.315,
+      "p90": 29.558,
       "max": 133.437
     },
     "CrushingBlow Knockback push angle vs predicted dir (deg)": {
-      "n": 117,
-      "median": 16.394,
+      "n": 108,
+      "median": 15.523,
       "p90": 30.656,
       "max": 133.437
     },
     "CrushingBlow Knockback |TargetPosition - P0post| (m)": {
-      "n": 117,
-      "median": 0.378,
-      "p90": 0.445,
+      "n": 108,
+      "median": 0.392,
+      "p90": 0.446,
       "max": 1.196
     },
     "EatBuff -\u003e EatBuff (self) recorded at age (ms)": {
@@ -1786,103 +1724,103 @@
       "max": 0
     },
     "Rush -\u003e BerserkBuff (self) recorded at age (ms)": {
-      "n": 120,
+      "n": 108,
       "median": 204,
       "p90": 373,
       "max": 509
     },
     "Rush -\u003e Knockback recorded at age (ms)": {
-      "n": 106,
+      "n": 94,
       "median": 204,
       "p90": 373,
       "max": 509
     },
     "Rush -\u003e Stun recorded at age (ms)": {
-      "n": 96,
+      "n": 85,
       "median": 204,
       "p90": 376,
       "max": 509
     },
     "Rush Knockback TargetPosition error (m)": {
-      "n": 81,
+      "n": 72,
       "median": 0.008,
       "p90": 0.012,
       "max": 1.087
     },
     "Rush Knockback push angle vs ownerPost-\u003etarget (deg)": {
-      "n": 81,
-      "median": 31.095,
-      "p90": 70.937,
+      "n": 72,
+      "median": 30.365,
+      "p90": 68.784,
       "max": 141.232
     },
     "Rush Knockback push angle vs ownerPre-\u003etarget (deg)": {
-      "n": 81,
-      "median": 17.748,
-      "p90": 44.072,
+      "n": 72,
+      "median": 17.322,
+      "p90": 43.745,
       "max": 91.118
     },
     "Rush Knockback push angle vs predicted dir (deg)": {
-      "n": 81,
-      "median": 0.219,
-      "p90": 0.476,
+      "n": 72,
+      "median": 0.24,
+      "p90": 0.512,
       "max": 53.749
     },
     "Rush Knockback |TargetPosition - P0post| (m)": {
-      "n": 81,
+      "n": 72,
       "median": 1.197,
       "p90": 1.206,
       "max": 1.287
     },
     "Rush contact predicted - recorded (ticks)": {
-      "n": 103,
+      "n": 91,
       "median": 0,
       "p90": 0,
       "max": 0
     },
     "Smack -\u003e Incapacitate recorded at age (ms)": {
-      "n": 26,
+      "n": 25,
       "median": 68,
       "p90": 239,
       "max": 271
     },
     "Smack KnockbackWallEffect TargetPosition error (m)": {
-      "n": 31,
+      "n": 28,
       "median": 0.292,
-      "p90": 1.021,
+      "p90": 1.059,
       "max": 1.436
     },
     "Smack KnockbackWallEffect push angle vs ownerPost-\u003etarget (deg)": {
-      "n": 31,
-      "median": 8.965,
-      "p90": 32.446,
-      "max": 42.121
+      "n": 28,
+      "median": 8.849,
+      "p90": 28.896,
+      "max": 37.97
     },
     "Smack KnockbackWallEffect push angle vs ownerPre-\u003etarget (deg)": {
-      "n": 31,
-      "median": 10.533,
-      "p90": 32.446,
-      "max": 42.121
+      "n": 28,
+      "median": 8.965,
+      "p90": 28.896,
+      "max": 37.97
     },
     "Smack KnockbackWallEffect push angle vs predicted dir (deg)": {
-      "n": 31,
+      "n": 28,
       "median": 11.718,
       "p90": 19.403,
       "max": 26.506
     },
     "Smack KnockbackWallEffect |TargetPosition - P0post| (m)": {
-      "n": 31,
-      "median": 6.127,
-      "p90": 7.498,
+      "n": 28,
+      "median": 6.606,
+      "p90": 7.524,
       "max": 7.615
     }
   },
   "removalPayloads": {
-    "BerserkTrance -\u003e BerserkBuff on its removal tick (removal tick )": 62,
-    "BerserkTrance -\u003e BerserkShield on its removal tick (removal tick )": 63,
+    "BerserkTrance -\u003e BerserkBuff on its removal tick (removal tick )": 52,
+    "BerserkTrance -\u003e BerserkShield on its removal tick (removal tick )": 53,
     "BerserkTrance negation source AssassinsCut": 1,
     "BerserkTrance negation source AssassinsCutFourth": 1,
-    "BerserkTrance negation source BashCombo": 12,
-    "BerserkTrance negation source BashComboSecond": 4,
+    "BerserkTrance negation source BashCombo": 7,
+    "BerserkTrance negation source BashComboSecond": 3,
     "BerserkTrance negation source BladeStrike": 5,
     "BerserkTrance negation source BladeStrikeCharged": 4,
     "BerserkTrance negation source BladeStrikeSecond": 2,
@@ -1890,11 +1828,10 @@
     "BerserkTrance negation source CrescentStrike": 2,
     "BerserkTrance negation source CrescentStrikeCharged": 6,
     "BerserkTrance negation source Thwack": 1,
-    "BerserkTrance negation source ToxicBolt": 1,
     "BerserkTrance negation source TrickShotRight": 2,
     "BoulderTossThrow -\u003e ArmorBreak on its removal tick (removal tick )": 7,
     "BoulderTossThrow -\u003e GradualSlow on its removal tick (removal tick )": 97,
-    "BoulderTossThrow -\u003e Knockback on its removal tick (removal tick )": 135,
+    "BoulderTossThrow -\u003e Knockback on its removal tick (removal tick )": 124,
     "CrushingBlow -\u003e ArmorBreak on its removal tick (removal tick )": 1,
     "EatBuff -\u003e EatBuff on its removal tick (removal tick -103042966/236468642)": 5,
     "MeatBolt -\u003e Knockback on its removal tick (removal tick Target/-845891075)": 1,
@@ -1903,257 +1840,127 @@
     "Rush -\u003e BerserkBuff on its removal tick (removal tick Interrupted)": 1,
     "Rush -\u003e Knockback on its removal tick (removal tick Interrupted)": 1,
     "Rush -\u003e Stun on its removal tick (removal tick Interrupted)": 1,
-    "fields BerserkBuff [Duration,Team,ServerCreateTime,Target,Owner,AbilityType]": 202,
-    "fields BerserkShield [Duration,Team,ServerCreateTime,Target,Owner,AbilityType]": 65,
-    "fields BerserkTrance [Duration,Team,ServerCreateTime,Target,Owner,AbilityType]": 126,
-    "fields BoulderTossThrow [Duration,StartPosition,TargetPosition,Team,ServerCreateTime,Owner,AbilityType]": 269,
-    "fields CrushingBlow [TargetPosition,Direction,Duration,Team,ServerCreateTime,Target,Owner,AbilityType]": 267,
-    "fields EatBuff [Duration,Team,ServerCreateTime,Target,Owner,AbilityType]": 32,
-    "fields MeatBolt [Range,StartPosition,Direction,OriginalOwner,Team,ServerCreateTime,Owner,AbilityType]": 3,
-    "fields Pummel [TargetsHit,Team,ServerCreateTime,Owner,AbilityType]": 307,
-    "fields PummelBerserk [TargetsHit,Team,ServerCreateTime,Owner,AbilityType]": 211,
-    "fields PummelBerserkSecond [TargetsHit,Team,ServerCreateTime,Owner,AbilityType]": 150,
-    "fields PummelSecond [TargetsHit,Team,ServerCreateTime,Owner,AbilityType]": 183,
+    "fields BerserkBuff [Duration,Team,ServerCreateTime,Target,Owner,AbilityType]": 180,
+    "fields BerserkShield [Duration,Team,ServerCreateTime,Target,Owner,AbilityType]": 55,
+    "fields BerserkTrance [Duration,Team,ServerCreateTime,Target,Owner,AbilityType]": 112,
+    "fields BoulderTossThrow [Duration,StartPosition,TargetPosition,Team,ServerCreateTime,Owner,AbilityType]": 246,
+    "fields CrushingBlow [TargetPosition,Direction,Duration,Team,ServerCreateTime,Target,Owner,AbilityType]": 253,
+    "fields EatBuff [Duration,Team,ServerCreateTime,Target,Owner,AbilityType]": 27,
+    "fields MeatBolt [Range,StartPosition,Direction,OriginalOwner,Team,ServerCreateTime,Owner,AbilityType]": 2,
+    "fields Pummel [TargetsHit,Team,ServerCreateTime,Owner,AbilityType]": 273,
+    "fields PummelBerserk [TargetsHit,Team,ServerCreateTime,Owner,AbilityType]": 177,
+    "fields PummelBerserkSecond [TargetsHit,Team,ServerCreateTime,Owner,AbilityType]": 121,
+    "fields PummelSecond [TargetsHit,Team,ServerCreateTime,Owner,AbilityType]": 162,
     "fields RookBall [Duration,Team,ServerCreateTime,TargetPosition,Target,Owner,AbilityType]": 54,
     "fields RookBallLast [Duration,Team,ServerCreateTime,TargetPosition,Target,Owner,AbilityType]": 15,
-    "fields Rush [Duration,Team,ServerCreateTime,TargetPosition,Target,Owner,AbilityType]": 186,
-    "fields Smack [TargetsHit,Team,ServerCreateTime,Owner,AbilityType]": 57,
-    "fields TremorChannel [Duration,Team,ServerCreateTime,Target,Owner,AbilityType]": 18,
-    "fields TremorLeap1 [TargetPosition,Direction,Duration,Team,ServerCreateTime,Target,Owner,AbilityType]": 18,
-    "fields TremorLeap2 [TargetPosition,Direction,Duration,Team,ServerCreateTime,Target,Owner,AbilityType]": 15,
-    "fields TremorLeap3 [TargetPosition,Direction,Duration,Team,ServerCreateTime,Target,Owner,AbilityType]": 13,
-    "fields TremorShockwave [Range,StartPosition,Direction,OriginalOwner,Team,ServerCreateTime,Owner,AbilityType]": 40,
+    "fields Rush [Duration,Team,ServerCreateTime,TargetPosition,Target,Owner,AbilityType]": 165,
+    "fields Smack [TargetsHit,Team,ServerCreateTime,Owner,AbilityType]": 53,
+    "fields TremorChannel [Duration,Team,ServerCreateTime,Target,Owner,AbilityType]": 15,
+    "fields TremorLeap1 [TargetPosition,Direction,Duration,Team,ServerCreateTime,Target,Owner,AbilityType]": 15,
+    "fields TremorLeap2 [TargetPosition,Direction,Duration,Team,ServerCreateTime,Target,Owner,AbilityType]": 13,
+    "fields TremorLeap3 [TargetPosition,Direction,Duration,Team,ServerCreateTime,Target,Owner,AbilityType]": 11,
+    "fields TremorShockwave [Range,StartPosition,Direction,OriginalOwner,Team,ServerCreateTime,Owner,AbilityType]": 33,
     "payload BerserkTrance: [-1335249111,-436697301]": 4,
     "payload BerserkTrance: [-1335249111]": 6,
     "payload BerserkTrance: [1117904551,-1133438167,1571808440,-391347891,621683456]": 1,
-    "payload BerserkTrance: [Duration]": 52,
-    "payload BerserkTrance: []": 63,
-    "payload BoulderTossThrow: []": 269,
-    "payload CrushingBlow: [1117904551,-1133438167,1571808440,-391347891,621683456]": 2,
-    "payload CrushingBlow: []": 265,
+    "payload BerserkTrance: [Duration]": 48,
+    "payload BerserkTrance: []": 53,
+    "payload BoulderTossThrow: []": 246,
+    "payload CrushingBlow: []": 253,
     "payload EatBuff: [-103042966,236468642]": 5,
-    "payload EatBuff: [LastTick]": 27,
-    "payload MeatBolt: [-1404948945,262886846,-6723727]": 2,
+    "payload EatBuff: [LastTick]": 22,
+    "payload MeatBolt: [-1404948945,262886846,-6723727]": 1,
     "payload MeatBolt: [-845891075,Target]": 1,
-    "payload Pummel: []": 307,
-    "payload PummelBerserk: []": 211,
-    "payload PummelBerserkSecond: []": 150,
-    "payload PummelSecond: []": 183,
+    "payload Pummel: []": 273,
+    "payload PummelBerserk: []": 177,
+    "payload PummelBerserkSecond: []": 121,
+    "payload PummelSecond: []": 162,
     "payload RookBall: [1117904551,-1133438167,1571808440,-391347891,621683456]": 1,
     "payload RookBall: [Interrupted]": 15,
     "payload RookBall: [Negated]": 2,
     "payload RookBall: []": 36,
     "payload RookBallLast: [390104445]": 3,
     "payload RookBallLast: []": 12,
-    "payload Rush: [390104445]": 10,
-    "payload Rush: [Interrupted]": 11,
+    "payload Rush: [390104445]": 8,
+    "payload Rush: [Interrupted]": 8,
     "payload Rush: [Negated]": 4,
-    "payload Rush: []": 161,
-    "payload Smack: []": 57,
+    "payload Rush: []": 145,
+    "payload Smack: []": 53,
     "payload TremorLeap1: [1117904551,-1133438167,1571808440,-391347891,621683456]": 1,
-    "payload TremorLeap1: []": 17,
-    "payload TremorLeap2: []": 15,
-    "payload TremorLeap3: []": 13,
-    "payload TremorShockwave: [-1404948945,262886846,-6723727]": 16,
-    "payload TremorShockwave: [-1913042087,-845891075]": 4,
-    "payload TremorShockwave: [1661145854,-845891075,LastTargetHit]": 20,
-    "spawn AbilityStateSystem ability 0": 29,
-    "spawn ArenaItemSystem ability 0": 26,
+    "payload TremorLeap1: []": 14,
+    "payload TremorLeap2: []": 13,
+    "payload TremorLeap3: []": 11,
+    "payload TremorShockwave: [-1404948945,262886846,-6723727]": 14,
+    "payload TremorShockwave: [-1913042087,-845891075]": 3,
+    "payload TremorShockwave: [1661145854,-845891075,LastTargetHit]": 16,
+    "spawn AbilityStateSystem ability 0": 28,
+    "spawn ArenaItemSystem ability 0": 25,
     "spawn ArenaJumpPadSkyDive ability 0 on self": 3,
     "spawn ArmorBreak ability BoulderTossAbility on other": 7,
-    "spawn ArmorBreak ability CrushingBlowAbility on other": 172,
-    "spawn BattleriteStateSystem ability 0": 26,
-    "spawn BerserkBuff ability BerserkAbility on self": 65,
+    "spawn ArmorBreak ability CrushingBlowAbility on other": 162,
+    "spawn BattleriteStateSystem ability 0": 25,
+    "spawn BerserkBuff ability BerserkAbility on self": 55,
     "spawn BerserkBuff ability RookBallAbility on self": 17,
-    "spawn BerserkBuff ability RushAbility on self": 120,
-    "spawn BerserkShield ability BerserkAbility on self": 65,
-    "spawn BerserkTrance ability BerserkAbility on self": 126,
-    "spawn BoulderTossThrow ability BoulderTossAbility": 269,
-    "spawn CrushingBlow ability CrushingBlowAbility on self": 267,
+    "spawn BerserkBuff ability RushAbility on self": 108,
+    "spawn BerserkShield ability BerserkAbility on self": 55,
+    "spawn BerserkTrance ability BerserkAbility on self": 112,
+    "spawn BoulderTossThrow ability BoulderTossAbility": 246,
+    "spawn CrushingBlow ability CrushingBlowAbility on self": 253,
     "spawn DelayedArmoryPickBuff ability 0 on self": 3,
     "spawn DelayedBattleritePickBuff ability 0 on self": 1,
-    "spawn EatBuff ability EatAbility on self": 32,
-    "spawn EffectEventSpell ability 0 on other": 29,
-    "spawn EffectEventSpell ability 0 on self": 5,
-    "spawn Galopp ability GaloppAbility on self": 19,
+    "spawn EatBuff ability EatAbility on self": 27,
+    "spawn EffectEventSpell ability 0 on other": 28,
+    "spawn EffectEventSpell ability 0 on self": 4,
+    "spawn Galopp ability GaloppAbility on self": 16,
     "spawn GradualSlow ability BoulderTossAbility on other": 97,
-    "spawn HideCharacterBuff ability 0 on self": 7,
+    "spawn HideCharacterBuff ability 0 on self": 6,
     "spawn Incapacitate ability 0 on other": 2,
-    "spawn Incapacitate ability SmackAbility on other": 26,
+    "spawn Incapacitate ability SmackAbility on other": 25,
     "spawn Knockback ability 0 on other": 2,
-    "spawn Knockback ability BoulderTossAbility on other": 135,
-    "spawn Knockback ability CrushingBlowAbility on other": 179,
+    "spawn Knockback ability BoulderTossAbility on other": 124,
+    "spawn Knockback ability CrushingBlowAbility on other": 167,
     "spawn Knockback ability MeatBoltAbility on other": 1,
     "spawn Knockback ability RookBallAbility on other": 30,
-    "spawn Knockback ability RushAbility on other": 106,
-    "spawn KnockbackWallEffect ability SmackAbility on other": 43,
-    "spawn MeatBolt ability MeatBoltAbility": 3,
-    "spawn MountBuff ability 0 on self": 45,
+    "spawn Knockback ability RushAbility on other": 94,
+    "spawn KnockbackWallEffect ability SmackAbility on other": 39,
+    "spawn MeatBolt ability MeatBoltAbility": 2,
+    "spawn MountBuff ability 0 on self": 41,
     "spawn MountBuff ability MountAbility on self": 4,
-    "spawn Pummel ability PummelAbility": 307,
-    "spawn PummelBerserk ability PummelBerserkAbility": 211,
-    "spawn PummelBerserkSecond ability PummelBerserkSecondAbility": 150,
-    "spawn PummelSecond ability PummelSecondAbility": 183,
+    "spawn Pummel ability PummelAbility": 273,
+    "spawn PummelBerserk ability PummelBerserkAbility": 177,
+    "spawn PummelBerserkSecond ability PummelBerserkSecondAbility": 121,
+    "spawn PummelSecond ability PummelSecondAbility": 162,
     "spawn RookBall ability RookBallAbility on self": 54,
     "spawn RookBallLast ability RookBallAbility on self": 15,
     "spawn RoundFinishedCC ability 0 on self": 11,
-    "spawn Rush ability RushAbility on self": 186,
+    "spawn Rush ability RushAbility on self": 165,
     "spawn Slow ability 0 on other": 1,
     "spawn Slow ability MeatBoltAbility on other": 1,
-    "spawn Smack ability SmackAbility": 57,
-    "spawn SpawnSummonBuff ability 0 on self": 23,
-    "spawn Stun ability CrushingBlowAbility on other": 171,
+    "spawn Smack ability SmackAbility": 53,
+    "spawn SpawnSummonBuff ability 0 on self": 22,
+    "spawn Stun ability CrushingBlowAbility on other": 161,
     "spawn Stun ability RookBallAbility on other": 30,
-    "spawn Stun ability RushAbility on other": 96,
-    "spawn TremorChannel ability TremorAbility on self": 18,
-    "spawn TremorLeap1 ability TremorAbility on self": 18,
-    "spawn TremorLeap2 ability TremorAbility on self": 15,
-    "spawn TremorLeap3 ability TremorAbility on self": 13,
-    "spawn TremorShockwave ability TremorAbility": 40,
-    "spawn VeryWeakLimitBreak ability VeryWeakLimitBreakAbility on self": 1
+    "spawn Stun ability RushAbility on other": 85,
+    "spawn TremorChannel ability TremorAbility on self": 15,
+    "spawn TremorLeap1 ability TremorAbility on self": 15,
+    "spawn TremorLeap2 ability TremorAbility on self": 13,
+    "spawn TremorLeap3 ability TremorAbility on self": 11,
+    "spawn TremorShockwave ability TremorAbility": 33
   },
   "failures": {
     "(none predicted)|energy": [
-      "240325-062249 t3319 dEnergy 8 predicted 0",
-      "240325-062249 t3353 dEnergy 8 predicted 0",
-      "240325-062249 t6100 dEnergy 8 predicted 0",
-      "240325-062249 t6280 dEnergy 7 predicted 0",
-      "240325-062249 t6607 dEnergy 12 predicted 0",
-      "240325-062249 t6769 dEnergy 50 predicted 0",
-      "240325-062249 t7026 dEnergy 8 predicted 0",
-      "240325-062249 t7035 dEnergy 8 predicted 0",
-      "240325-062249 t7482 dEnergy 6 predicted 0",
-      "240325-062249 t9495 dEnergy 25 predicted 0",
-      "240325-062249 t9825 dEnergy 8 predicted 0",
-      "240325-062249 t9840 dEnergy 8 predicted 0"
-    ],
-    "EatBuff|heal": [
-      "240325-062249 t3431 dHealth 0 predicted +5 (health 88.3000030517578/107.300003051758)",
-      "240325-062249 t3490 dHealth 0 predicted +5 (health 84.8000030517578/107.300003051758)",
-      "240402-044801 t8956 dHealth 0 predicted +5 (health 59.0999984741211/66.0999984741211)",
-      "240724-044201 t2545 dHealth 0 predicted +5 (health 81.5/105.5)",
-      "240724-044201 t2851 dHealth 0 predicted +5 (health 83/94)",
-      "240724-044201 t2910 dHealth 0 predicted +1 (health 93/94)",
-      "240724-044201 t3714 dHealth 0 predicted +5 (health 41/60)",
-      "240724-044201 t10269 dHealth 0 predicted +5 (health 101.199996948242/141.199996948242)",
-      "250728-061428 t18204 dHealth 0 predicted +5 (health 27.7000007629395/46.7000007629395)",
-      "250729-184312 t6801 dHealth 17 predicted +5 (health 84.1999969482422/108.199996948242)"
-    ],
-    "PummelBerserkSecond|energy": [
-      "240325-062249 t3662 dEnergy 12 predicted 4"
-    ],
-    "BoulderTossThrow|energy": [
-      "240325-062249 t6088 dEnergy 15 predicted 7",
-      "240325-062249 t7332 dEnergy 0 predicted 7",
-      "260506-133736 t528 dEnergy 0 predicted 7",
-      "260506-133736 t1213 dEnergy 0 predicted 7",
-      "260506-133736 t1341 dEnergy 0 predicted 7",
-      "260506-133736 t1716 dEnergy 0 predicted 14",
-      "260506-133736 t1844 dEnergy 0 predicted 7"
-    ],
-    "(none predicted)|damage": [
-      "240325-062249 t6280 dDamage 16 predicted 0 []",
-      "240325-062249 t6429 dDamage 1.2 predicted 0 []",
-      "240325-062249 t6433 dDamage 1.2 predicted 0 []",
-      "240325-062249 t6437 dDamage 1.2 predicted 0 []",
-      "240325-062249 t6460 dDamage 1.2 predicted 0 []",
-      "240325-062249 t6472 dDamage 1.2 predicted 0 []",
-      "240325-062249 t6476 dDamage 1.2 predicted 0 []",
-      "240325-062249 t6480 dDamage 1.2 predicted 0 []",
-      "240325-062249 t6483 dDamage 1.2 predicted 0 []",
-      "240325-062249 t6675 dDamage 24 predicted 0 []",
-      "240325-062249 t7259 dDamage 0.9 predicted 0 []",
-      "240325-062249 t7262 dDamage 3.6 predicted 0 []"
-    ],
-    "recall:Knockback|explained": [
-      "240325-062249 t6280 Knockback on 179:2 ability BoulderTossAbility dur 0.25",
-      "240325-062249 t7482 Knockback on 174:2 ability CrushingBlowAbility dur 0.150000005960464",
-      "240402-044801 t7756 Knockback on 800:2 ability CrushingBlowAbility dur 0.150000005960464",
-      "250728-061428 t2736 Knockback on 46:1 ability CrushingBlowAbility dur 0.150000005960464",
-      "250728-061428 t2944 Knockback on 46:1 ability CrushingBlowAbility dur 0.150000005960464",
-      "250728-061428 t3007 Knockback on 176:2 ability BoulderTossAbility dur 0.25",
-      "250728-061428 t6013 Knockback on 101:3 ability CrushingBlowAbility dur 0.150000005960464",
-      "260506-130018 t12502 Knockback on 651:2 ability BoulderTossAbility dur 0.25",
-      "260506-130018 t15054 Knockback on 71:4 ability BoulderTossAbility dur 0.25"
-    ],
-    "Rush|contact:tick": [
-      "240325-062249 t6554 recorded grab of 179:2 predicted contact t6553",
-      "240325-062249 t7213 recorded grab of 174:2 predicted contact t7212",
-      "240402-044801 t6350 recorded grab of 817:2 predicted contact t6349",
-      "240402-044801 t7534 recorded grab of 801:2 predicted contact t7530",
-      "240724-043212 t6523 recorded grab of 675:1 predicted contact t6522",
-      "240724-043212 t12452 recorded grab of 133:3 predicted contact none",
-      "240724-044201 t2198 recorded grab of 20:1 predicted contact none",
-      "240724-044201 t4231 recorded grab of 720:1 predicted contact none",
-      "240724-044201 t4231 recorded grab of 720:1 predicted contact t4228",
-      "240724-044201 t5760 recorded grab of 691:1 predicted contact none",
-      "240724-044201 t5760 recorded grab of 691:1 predicted contact t5759",
-      "240724-044201 t6331 recorded grab of 697:1 predicted contact t6323"
-    ],
-    "Smack|damage": [
-      "240325-062249 t7232 dDamage 7.5 predicted 6 [Smack:6-\u003e174:2/Alchemist{ArenaInventoryManagerBuff SuperStrongLimitBreak}]"
-    ],
-    "Smack|knockback:targetWithin0.35": [
-      "240325-062249 t7232 KnockbackWallEffect err 1.02",
-      "240325-062249 t11632 KnockbackWallEffect err 0.56",
-      "240724-043212 t9334 KnockbackWallEffect err 0.61",
-      "240724-043212 t11561 KnockbackWallEffect err 1.44",
-      "240724-044201 t10722 KnockbackWallEffect err 0.40",
-      "250728-061428 t2867 KnockbackWallEffect err 0.93",
-      "250728-061428 t13984 KnockbackWallEffect err 0.74",
-      "250728-061428 t16915 KnockbackWallEffect err 1.06",
-      "250729-184312 t3998 KnockbackWallEffect err 1.22",
-      "250729-184312 t17204 KnockbackWallEffect err 0.73",
-      "260506-133736 t2732 KnockbackWallEffect err 0.74"
-    ],
-    "BoulderTossThrow|damage": [
-      "240325-062249 t7332 dDamage 0 predicted 16 [BoulderTossThrow:16-\u003e174:2/Alchemist{ArenaInventoryManagerBuff SuperStrongLimitBreak}]",
-      "240402-044801 t5413 dDamage 16 predicted 19.2 [BoulderTossThrow:19.2-\u003e86:2/Ravener{ArenaInventoryManagerBuff NourishBuff ArmorBreak SpringBuff ElectricShieldSecondary}]",
-      "240724-044201 t2666 dDamage 32 predicted 35.2 [BoulderTossThrow:19.2-\u003e20:1/Ranid{ArenaInventoryManagerBuff ArmorBreak}, BoulderTossThrow:16-\u003e38:1/Igniter{ArenaInventoryManagerBuff FireStormHeatChannel}]"
-    ],
-    "BoulderTossThrow|knockback:Knockback": [
-      "240325-062249 t7332 predicted Knockback on 174:2; recorded owned spawns this tick: "
-    ],
-    "PummelBerserk|damage": [
-      "240325-062249 t7409 dDamage 12 predicted 10 [PummelBerserk:10-\u003e174:2/Alchemist{ArenaInventoryManagerBuff}]",
-      "240402-044801 t7774 dDamage 10 predicted 12 [PummelBerserk:12-\u003e800:2/Ravener{ArenaInventoryManagerBuff ArmorBreak}]",
-      "250728-061428 t2961 dDamage 12.5 predicted 12 [PummelBerserk:12-\u003e46:1/MirrorMage{ArenaInventoryManagerBuff ThePrestige ArmorBreak MirrorImageMoveBuff Slow}]"
-    ],
-    "PummelBerserkSecond|damage": [
-      "240325-062249 t7422 dDamage 12 predicted 10 [PummelBerserkSecond:10-\u003e174:2/Alchemist{ArenaInventoryManagerBuff}]",
-      "240402-044801 t7762 dDamage 10 predicted 12 [PummelBerserkSecond:12-\u003e800:2/Ravener{ArenaInventoryManagerBuff ArmorBreak Stun}]"
-    ],
-    "recall:ArmorBreak|explained": [
-      "240325-062249 t7482 ArmorBreak on 174:2 ability CrushingBlowAbility dur 3",
-      "240402-044801 t7756 ArmorBreak on 800:2 ability CrushingBlowAbility dur 3",
-      "250728-061428 t2946 ArmorBreak on 46:1 ability CrushingBlowAbility dur 3",
-      "250728-061428 t6013 ArmorBreak on 101:3 ability CrushingBlowAbility dur 3"
-    ],
-    "recall:Stun|explained": [
-      "240325-062249 t7482 Stun on 174:2 ability CrushingBlowAbility dur 0.400000005960464",
-      "240402-044801 t7756 Stun on 800:2 ability CrushingBlowAbility dur 0.400000005960464",
-      "250728-061428 t2736 Stun on 46:1 ability CrushingBlowAbility dur 0.400000005960464",
-      "250728-061428 t2918 Stun on 46:1 ability RushAbility dur 0.400000005960464",
-      "250728-061428 t6013 Stun on 101:3 ability CrushingBlowAbility dur 0.400000005960464"
-    ],
-    "Smack|buff:Incapacitate": [
-      "240325-062249 t10148 predicted Incapacitate on 94:3 (wall); recorded owned spawns this tick: ",
-      "240402-044801 t2857 predicted Incapacitate on 32:1 (wall); recorded owned spawns this tick: ",
-      "240724-043212 t3011 predicted Incapacitate on 32:1 (wall); recorded owned spawns this tick: ",
-      "240724-043212 t9337 predicted Incapacitate on 545:2 (wall); recorded owned spawns this tick: ",
-      "240724-043212 t11562 predicted Incapacitate on 231:3 (wall); recorded owned spawns this tick: EffectEventSpell-\u003e231:3",
-      "240724-044201 t12795 predicted Incapacitate on 807:2 (wall); recorded owned spawns this tick: ",
-      "260506-130018 t4910 predicted Incapacitate on 26:1 (wall); recorded owned spawns this tick: ",
-      "260506-130018 t8837 predicted Incapacitate on 242:2 (wall); recorded owned spawns this tick: ",
-      "260506-130018 t11651 predicted Incapacitate on 645:2 (wall); recorded owned spawns this tick: "
-    ],
-    "TremorShockwave|damage": [
-      "240325-062249 t10745 dDamage 0 predicted 24 [TremorShockwave:24-\u003e84:3/Ravener{ArenaInventoryManagerBuff DriveDebuff SpringBuff ElectricShieldSecondary}(TremorLeap1)]",
-      "240325-062249 t10752 dDamage 0 predicted 24 [TremorShockwave:24-\u003e94:3/Alchemist{ArenaInventoryManagerBuff}(TremorLeap1)]",
-      "260506-130018 t11521 dDamage 48 predicted 52.8 [TremorShockwave:28.8-\u003e651:2/Astronomer{ArenaInventoryManagerBuff SoulBind ArmorBreak}(TremorLeap1), TremorShockwave:24-\u003e645:2/Gunner{ArenaInventoryManagerBuff SoulBind RevolverShotRecharge}(TremorLeap1)]"
-    ],
-    "TremorShockwave|flight:rangeEnd": [
-      "240325-062249 t10755 recorded rangeEnd predicted Pierce@360639 94:3"
+      "240402-044801 t1056 dEnergy 8 predicted 0",
+      "240402-044801 t2818 dEnergy 25 predicted 0",
+      "240402-044801 t2818 dEnergy 25 predicted 0",
+      "240402-044801 t2917 dEnergy 8 predicted 0",
+      "240402-044801 t2934 dEnergy 7 predicted 0",
+      "240402-044801 t3326 dEnergy 8 predicted 0",
+      "240402-044801 t3345 dEnergy 8 predicted 0",
+      "240402-044801 t5445 dEnergy 25 predicted 0",
+      "240402-044801 t5445 dEnergy 25 predicted 0",
+      "240402-044801 t5626 dEnergy 8 predicted 0",
+      "240402-044801 t5750 dEnergy 8 predicted 0",
+      "240402-044801 t6427 dEnergy 8 predicted 0"
     ],
     "recall:BerserkBuff|explained": [
       "240402-044801 t1056 BerserkBuff on 38:1 ability RushAbility dur 1.5",
@@ -2228,6 +2035,20 @@
       "250729-184312 t9836 recorded grab of 688:2 predicted contact t9832",
       "250729-184312 t12080 recorded grab of 525:3 predicted contact none"
     ],
+    "(none predicted)|damage": [
+      "240402-044801 t2677 dDamage 14 predicted 0 []",
+      "240402-044801 t2970 dDamage 4.4 predicted 0 []",
+      "240402-044801 t2987 dDamage 2 predicted 0 []",
+      "240402-044801 t2998 dDamage 3.2 predicted 0 []",
+      "240402-044801 t3045 dDamage 6 predicted 0 []",
+      "240402-044801 t5221 dDamage 18.2 predicted 0 []",
+      "240402-044801 t5413 dDamage 3.2 predicted 0 []",
+      "240402-044801 t7190 dDamage 18.9 predicted 0 []",
+      "240402-044801 t7553 dDamage 16.8 predicted 0 []",
+      "240402-044801 t7756 dDamage 44 predicted 0 []",
+      "240402-044801 t7762 dDamage 2 predicted 0 []",
+      "240402-044801 t7774 dDamage 2 predicted 0 []"
+    ],
     "recall:Incapacitate|explained": [
       "240402-044801 t2856 Incapacitate on 32:1 ability SmackAbility dur 2.20000004768372",
       "240724-043212 t3010 Incapacitate on 32:1 ability SmackAbility dur 2.20000004768372",
@@ -2237,6 +2058,71 @@
       "260506-130018 t8838 Incapacitate on 242:2 ability SmackAbility dur 2.20000004768372",
       "260506-130018 t11650 Incapacitate on 645:2 ability SmackAbility dur 2.20000004768372",
       "260506-133736 t2737 Incapacitate on 38:1 ability SmackAbility dur 2.20000004768372"
+    ],
+    "Smack|buff:Incapacitate": [
+      "240402-044801 t2857 predicted Incapacitate on 32:1 (wall); recorded owned spawns this tick: ",
+      "240724-043212 t3011 predicted Incapacitate on 32:1 (wall); recorded owned spawns this tick: ",
+      "240724-043212 t9337 predicted Incapacitate on 545:2 (wall); recorded owned spawns this tick: ",
+      "240724-043212 t11562 predicted Incapacitate on 231:3 (wall); recorded owned spawns this tick: EffectEventSpell-\u003e231:3",
+      "240724-044201 t12795 predicted Incapacitate on 807:2 (wall); recorded owned spawns this tick: ",
+      "260506-130018 t4910 predicted Incapacitate on 26:1 (wall); recorded owned spawns this tick: ",
+      "260506-130018 t8837 predicted Incapacitate on 242:2 (wall); recorded owned spawns this tick: ",
+      "260506-130018 t11651 predicted Incapacitate on 645:2 (wall); recorded owned spawns this tick: "
+    ],
+    "BoulderTossThrow|damage": [
+      "240402-044801 t5413 dDamage 16 predicted 19.2 [BoulderTossThrow:19.2-\u003e86:2/Ravener{ArenaInventoryManagerBuff NourishBuff ArmorBreak SpringBuff ElectricShieldSecondary}]",
+      "240724-044201 t2666 dDamage 32 predicted 35.2 [BoulderTossThrow:19.2-\u003e20:1/Ranid{ArenaInventoryManagerBuff ArmorBreak}, BoulderTossThrow:16-\u003e38:1/Igniter{ArenaInventoryManagerBuff FireStormHeatChannel}]"
+    ],
+    "Rush|contact:tick": [
+      "240402-044801 t6350 recorded grab of 817:2 predicted contact t6349",
+      "240402-044801 t7534 recorded grab of 801:2 predicted contact t7530",
+      "240724-043212 t6523 recorded grab of 675:1 predicted contact t6522",
+      "240724-043212 t12452 recorded grab of 133:3 predicted contact none",
+      "240724-044201 t2198 recorded grab of 20:1 predicted contact none",
+      "240724-044201 t4231 recorded grab of 720:1 predicted contact none",
+      "240724-044201 t4231 recorded grab of 720:1 predicted contact t4228",
+      "240724-044201 t5760 recorded grab of 691:1 predicted contact none",
+      "240724-044201 t5760 recorded grab of 691:1 predicted contact t5759",
+      "240724-044201 t6331 recorded grab of 697:1 predicted contact t6323",
+      "240724-044201 t7949 recorded grab of 392:2 predicted contact t7948",
+      "240724-044201 t11315 recorded grab of 833:2 predicted contact t11314"
+    ],
+    "recall:ArmorBreak|explained": [
+      "240402-044801 t7756 ArmorBreak on 800:2 ability CrushingBlowAbility dur 3",
+      "250728-061428 t2946 ArmorBreak on 46:1 ability CrushingBlowAbility dur 3",
+      "250728-061428 t6013 ArmorBreak on 101:3 ability CrushingBlowAbility dur 3"
+    ],
+    "recall:Stun|explained": [
+      "240402-044801 t7756 Stun on 800:2 ability CrushingBlowAbility dur 0.400000005960464",
+      "250728-061428 t2736 Stun on 46:1 ability CrushingBlowAbility dur 0.400000005960464",
+      "250728-061428 t2918 Stun on 46:1 ability RushAbility dur 0.400000005960464",
+      "250728-061428 t6013 Stun on 101:3 ability CrushingBlowAbility dur 0.400000005960464"
+    ],
+    "recall:Knockback|explained": [
+      "240402-044801 t7756 Knockback on 800:2 ability CrushingBlowAbility dur 0.150000005960464",
+      "250728-061428 t2736 Knockback on 46:1 ability CrushingBlowAbility dur 0.150000005960464",
+      "250728-061428 t2944 Knockback on 46:1 ability CrushingBlowAbility dur 0.150000005960464",
+      "250728-061428 t3007 Knockback on 176:2 ability BoulderTossAbility dur 0.25",
+      "250728-061428 t6013 Knockback on 101:3 ability CrushingBlowAbility dur 0.150000005960464",
+      "260506-130018 t12502 Knockback on 651:2 ability BoulderTossAbility dur 0.25",
+      "260506-130018 t15054 Knockback on 71:4 ability BoulderTossAbility dur 0.25"
+    ],
+    "PummelBerserkSecond|damage": [
+      "240402-044801 t7762 dDamage 10 predicted 12 [PummelBerserkSecond:12-\u003e800:2/Ravener{ArenaInventoryManagerBuff ArmorBreak Stun}]"
+    ],
+    "PummelBerserk|damage": [
+      "240402-044801 t7774 dDamage 10 predicted 12 [PummelBerserk:12-\u003e800:2/Ravener{ArenaInventoryManagerBuff ArmorBreak}]",
+      "250728-061428 t2961 dDamage 12.5 predicted 12 [PummelBerserk:12-\u003e46:1/MirrorMage{ArenaInventoryManagerBuff ThePrestige ArmorBreak MirrorImageMoveBuff Slow}]"
+    ],
+    "EatBuff|heal": [
+      "240402-044801 t8956 dHealth 0 predicted +5 (health 59.0999984741211/66.0999984741211)",
+      "240724-044201 t2545 dHealth 0 predicted +5 (health 81.5/105.5)",
+      "240724-044201 t2851 dHealth 0 predicted +5 (health 83/94)",
+      "240724-044201 t2910 dHealth 0 predicted +1 (health 93/94)",
+      "240724-044201 t3714 dHealth 0 predicted +5 (health 41/60)",
+      "240724-044201 t10269 dHealth 0 predicted +5 (health 101.199996948242/141.199996948242)",
+      "250728-061428 t18204 dHealth 0 predicted +5 (health 27.7000007629395/46.7000007629395)",
+      "250729-184312 t6801 dHealth 17 predicted +5 (health 84.1999969482422/108.199996948242)"
     ],
     "BoulderTossThrow|knockback:targetWithin0.35": [
       "240402-044801 t9015 Knockback err 0.66",
@@ -2261,6 +2147,17 @@
     "recall:BerserkShield|explained": [
       "240724-043212 t9271 BerserkShield on 540:2 ability BerserkAbility dur 1",
       "250728-061428 t12453 BerserkShield on 783:5 ability BerserkAbility dur 1"
+    ],
+    "Smack|knockback:targetWithin0.35": [
+      "240724-043212 t9334 KnockbackWallEffect err 0.61",
+      "240724-043212 t11561 KnockbackWallEffect err 1.44",
+      "240724-044201 t10722 KnockbackWallEffect err 0.40",
+      "250728-061428 t2867 KnockbackWallEffect err 0.93",
+      "250728-061428 t13984 KnockbackWallEffect err 0.74",
+      "250728-061428 t16915 KnockbackWallEffect err 1.06",
+      "250729-184312 t3998 KnockbackWallEffect err 1.22",
+      "250729-184312 t17204 KnockbackWallEffect err 0.73",
+      "260506-133736 t2732 KnockbackWallEffect err 0.74"
     ],
     "Pummel|damage": [
       "240724-044201 t1967 dDamage 10 predicted 12 [Pummel:12-\u003e38:1/Igniter{ArenaInventoryManagerBuff ArmorBreak}]",
@@ -2310,9 +2207,19 @@
     "RookBallLast|damage": [
       "250729-184312 t3220 dDamage 18.4 predicted 18.589 [RookBallLast:18.58898-\u003e26:1/Gunner{ArenaInventoryManagerBuff RevolverShotRecharge}(travelled 5.16)]"
     ],
+    "TremorShockwave|damage": [
+      "260506-130018 t11521 dDamage 48 predicted 52.8 [TremorShockwave:28.8-\u003e651:2/Astronomer{ArenaInventoryManagerBuff SoulBind ArmorBreak}(TremorLeap1), TremorShockwave:24-\u003e645:2/Gunner{ArenaInventoryManagerBuff SoulBind RevolverShotRecharge}(TremorLeap1)]"
+    ],
     "recall:GradualSlow|explained": [
       "260506-130018 t12502 GradualSlow on 651:2 ability BoulderTossAbility dur 1.5",
       "260506-130018 t15054 GradualSlow on 71:4 ability BoulderTossAbility dur 1.5"
+    ],
+    "BoulderTossThrow|energy": [
+      "260506-133736 t528 dEnergy 0 predicted 7",
+      "260506-133736 t1213 dEnergy 0 predicted 7",
+      "260506-133736 t1341 dEnergy 0 predicted 7",
+      "260506-133736 t1716 dEnergy 0 predicted 14",
+      "260506-133736 t1844 dEnergy 0 predicted 7"
     ],
     "PummelSecond|energy": [
       "260506-133736 t2831 dEnergy 0 predicted 4"

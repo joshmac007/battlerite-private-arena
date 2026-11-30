@@ -117,158 +117,154 @@
       },
       "v410": {
         "recordings": [
-          "261130-051734.clientreplay"
+          "261130-051734.clientreplay",
+          "261130-051741.clientreplay"
         ],
-        "kitTableChecks": 248,
-        "kitTablePass": 234,
-        "kitTableRate": 94.35,
-        "allAttributedChecks": 256,
-        "allAttributedPass": 235,
-        "allAttributedRate": 91.8,
+        "kitTableChecks": 431,
+        "kitTablePass": 405,
+        "kitTableRate": 93.97,
+        "allAttributedChecks": 446,
+        "allAttributedPass": 407,
+        "allAttributedRate": 91.26,
         "checks": {
-          "(none predicted)|damage": "0/2",
-          "(none predicted)|energy": "0/5",
+          "(none predicted)|damage": "0/4",
+          "(none predicted)|energy": "0/27",
+          "(not visible to the recorder)|AscensionTravelBuff buff": "1/1",
           "(not visible to the recorder)|DismissalArea buff": "2/2",
-          "(not visible to the recorder)|DragonRoar buff": "1/1",
-          "(not visible to the recorder)|DragonRoarSecond buff": "1/1",
+          "(not visible to the recorder)|DragonRoar buff": "2/2",
+          "(not visible to the recorder)|DragonRoarSecond buff": "2/2",
           "(not visible to the recorder)|LightningBolt buff": "1/1",
           "(not visible to the recorder)|LightningBoltSecond buff": "1/1",
-          "(not visible to the recorder)|StormBolt buff": "3/3",
-          "AscensionTravelBuff|buff:AscensionBuff": "7/7",
-          "AscensionTravelBuff|duration:AscensionBuff": "7/7",
-          "DismissalArea|duration:FFAPuffSelfKnockback": "6/6",
-          "DismissalArea|energy": "0/2",
-          "DismissalArea|knockback:FFAPuffSelfKnockback": "6/6",
-          "DismissalArea|knockback:Knockback": "0/2",
-          "DismissalArea|knockback:targetWithin0.35": "2/6",
-          "Dominion|buff:DominionFortify": "2/2",
-          "Dominion|duration:DominionFortify": "2/2",
-          "DragonRoarSecond|buff:Silence": "4/4",
-          "DragonRoarSecond|damage": "4/4",
-          "DragonRoarSecond|duration:Silence": "4/4",
-          "DragonRoarSecond|energy": "4/4",
-          "DragonRoarSecond|throw:landingTick": "6/6",
-          "DragonRoar|buff:Immobilize": "4/4",
-          "DragonRoar|damage": "4/4",
-          "DragonRoar|duration:Immobilize": "4/4",
-          "DragonRoar|energy": "4/4",
-          "DragonRoar|throw:landingTick": "6/6",
-          "JetStream|duration:JetStreamSelfKnockback": "1/1",
-          "JetStream|flight:rangeEnd": "1/1",
-          "JetStream|knockback:JetStreamSelfKnockback": "1/1",
-          "JetStream|knockback:targetWithin0.35": "1/1",
-          "JetStream|pierce:list": "1/1",
-          "LightningBoltSecond|damage": "1/1",
+          "(not visible to the recorder)|StormBolt buff": "5/5",
+          "AscensionTravelBuff|buff:AscensionBuff": "13/13",
+          "AscensionTravelBuff|duration:AscensionBuff": "13/13",
+          "DismissalArea|duration:FFAPuffSelfKnockback": "11/11",
+          "DismissalArea|energy": "0/4",
+          "DismissalArea|knockback:FFAPuffSelfKnockback": "11/11",
+          "DismissalArea|knockback:Knockback": "0/4",
+          "DismissalArea|knockback:targetWithin0.35": "4/11",
+          "Dominion|buff:DominionFortify": "3/3",
+          "Dominion|duration:DominionFortify": "3/3",
+          "DragonRoarSecond|buff:Silence": "8/8",
+          "DragonRoarSecond|damage": "8/8",
+          "DragonRoarSecond|duration:Silence": "8/8",
+          "DragonRoarSecond|energy": "8/8",
+          "DragonRoarSecond|throw:landingTick": "12/12",
+          "DragonRoar|buff:Immobilize": "8/8",
+          "DragonRoar|damage": "8/8",
+          "DragonRoar|duration:Immobilize": "8/8",
+          "DragonRoar|energy": "8/8",
+          "DragonRoar|throw:landingTick": "12/12",
+          "JetStream|duration:JetStreamSelfKnockback": "2/2",
+          "JetStream|flight:rangeEnd": "2/2",
+          "JetStream|knockback:JetStreamSelfKnockback": "2/2",
+          "JetStream|knockback:targetWithin0.35": "2/2",
+          "JetStream|pierce:list": "2/2",
+          "LightningBoltSecond|damage": "2/2",
           "LightningBoltSecond|damage(dummy health)": "1/1",
-          "LightningBoltSecond|duration:Knockback": "1/1",
-          "LightningBoltSecond|energy": "1/1",
-          "LightningBoltSecond|knockback:Knockback": "1/1",
-          "LightningBoltSecond|knockback:targetWithin0.35": "1/1",
-          "LightningBoltSecond|throw:landingTick": "3/3",
-          "LightningBolt|damage": "1/1",
+          "LightningBoltSecond|duration:Knockback": "2/2",
+          "LightningBoltSecond|energy": "2/2",
+          "LightningBoltSecond|knockback:Knockback": "2/2",
+          "LightningBoltSecond|knockback:targetWithin0.35": "2/2",
+          "LightningBoltSecond|throw:landingTick": "6/6",
+          "LightningBolt|damage": "2/2",
           "LightningBolt|damage(dummy health)": "1/1",
-          "LightningBolt|duration:Knockback": "1/1",
-          "LightningBolt|energy": "2/2",
-          "LightningBolt|knockback:Knockback": "1/1",
-          "LightningBolt|knockback:targetWithin0.35": "1/1",
-          "LightningBolt|throw:landingTick": "4/4",
-          "ShockBlast|damage": "11/11",
+          "LightningBolt|duration:Knockback": "2/2",
+          "LightningBolt|energy": "3/3",
+          "LightningBolt|knockback:Knockback": "2/2",
+          "LightningBolt|knockback:targetWithin0.35": "2/2",
+          "LightningBolt|throw:landingTick": "8/8",
+          "ShockBlast|damage": "22/22",
           "ShockBlast|damage(dummy health)": "16/16",
-          "ShockBlast|energy": "23/23",
-          "ShockBlast|flight:hit": "27/27",
-          "ShockBlast|flight:rangeEnd": "9/9",
+          "ShockBlast|energy": "31/31",
+          "ShockBlast|flight:hit": "38/38",
+          "ShockBlast|flight:rangeEnd": "18/18",
           "ShockBlast|flight:wall": "0/1",
-          "SoaringThunderSecond|throw:landingTick": "2/2",
-          "SoaringThunder|damage": "1/1",
+          "SoaringThunderSecond|throw:landingTick": "4/4",
+          "SoaringThunder|damage": "2/2",
           "SoaringThunder|damage(dummy health)": "1/1",
-          "SoaringThunder|throw:landingTick": "2/2",
-          "StormBolt|buff:StormStruckDebuff": "1/1",
-          "StormBolt|damage": "3/3",
+          "SoaringThunder|throw:landingTick": "4/4",
+          "StormBolt|buff:StormStruckDebuff": "2/2",
+          "StormBolt|damage": "6/6",
           "StormBolt|damage(dummy health)": "1/1",
-          "StormBolt|duration:StormStruckDebuff": "1/1",
-          "StormBolt|energy": "2/2",
-          "StormBolt|flight:hit": "4/4",
-          "StormBolt|flight:rangeEnd": "3/3",
-          "recall:AscensionBuff|explained": "7/7",
-          "recall:DominionFortify|explained": "2/2",
-          "recall:DragonStormResistanceBuff|explained": "0/2",
-          "recall:FFAPuffSelfKnockback|explained": "6/6",
-          "recall:FlamingPearlsBuff|explained": "0/1",
-          "recall:Immobilize|explained": "4/4",
-          "recall:JetStreamSelfKnockback|explained": "1/1",
-          "recall:Knockback|explained": "2/2",
-          "recall:RecastBuff|explained": "0/7",
-          "recall:Silence|explained": "4/4",
-          "recall:Slow|explained": "0/2",
-          "recall:StormStruckDebuff|explained": "1/1"
+          "StormBolt|duration:StormStruckDebuff": "2/2",
+          "StormBolt|energy": "3/3",
+          "StormBolt|flight:hit": "7/7",
+          "StormBolt|flight:rangeEnd": "6/6",
+          "recall:AscensionBuff|explained": "13/13",
+          "recall:DominionFortify|explained": "3/3",
+          "recall:DragonStormResistanceBuff|explained": "0/4",
+          "recall:FFAPuffSelfKnockback|explained": "11/11",
+          "recall:FlamingPearlsBuff|explained": "0/2",
+          "recall:Immobilize|explained": "8/8",
+          "recall:JetStreamSelfKnockback|explained": "2/2",
+          "recall:Knockback|explained": "4/4",
+          "recall:RecastBuff|explained": "0/13",
+          "recall:Silence|explained": "8/8",
+          "recall:Slow|explained": "0/4",
+          "recall:StormStruckDebuff|explained": "2/2"
         }
       },
       "replaysDirs": [
-        "D:\\Battlerite replays\\friend-replays"
+        
       ],
       "extraRecordings": [
-        {
-          "recording": "261130-051741.clientreplay",
-          "folder": "D:\\Battlerite replays\\friend-replays",
-          "version": 410,
-          "sameMatchAs": "261130-051734.clientreplay",
-          "decision": "dropped (duplicate perspective of a counted match)"
-        }
+        
       ],
       "combined": {
-        "recordings": 3,
-        "kitTableChecks": 4041,
-        "kitTablePass": 3923,
-        "kitTableRate": 97.08,
-        "allAttributedChecks": 4050,
-        "allAttributedPass": 3924,
-        "allAttributedRate": 96.89
+        "recordings": 4,
+        "kitTableChecks": 4224,
+        "kitTablePass": 4094,
+        "kitTableRate": 96.92,
+        "allAttributedChecks": 4240,
+        "allAttributedPass": 4096,
+        "allAttributedRate": 96.6
       }
     },
-    "recordings": 9,
-    "kitTableChecks": 4041,
-    "kitTablePass": 3923,
-    "kitTableRate": 97.08,
-    "allAttributedChecks": 4050,
-    "allAttributedPass": 3924,
-    "allAttributedRate": 96.89
+    "recordings": 10,
+    "kitTableChecks": 4224,
+    "kitTablePass": 4094,
+    "kitTableRate": 96.92,
+    "allAttributedChecks": 4240,
+    "allAttributedPass": 4096,
+    "allAttributedRate": 96.6
   },
   "coverage": {
     "AscensionBuff": {
-      "spawned": 98,
+      "spawned": 105,
       "scripted": 0
     },
     "AscensionTravelBuff": {
-      "spawned": 98,
-      "scripted": 98
+      "spawned": 105,
+      "scripted": 105
     },
     "DismissalArea": {
-      "spawned": 34,
-      "scripted": 34
+      "spawned": 39,
+      "scripted": 39
     },
     "DismissalDirectional": {
-      "spawned": 34,
+      "spawned": 40,
       "scripted": 0
     },
     "Dominion": {
-      "spawned": 8,
-      "scripted": 8
+      "spawned": 9,
+      "scripted": 9
     },
     "DominionFortify": {
-      "spawned": 13,
+      "spawned": 15,
       "scripted": 0
     },
     "DragonRoar": {
-      "spawned": 98,
-      "scripted": 98
+      "spawned": 104,
+      "scripted": 104
     },
     "DragonRoarMagnitude": {
       "spawned": 92,
       "scripted": 92
     },
     "DragonRoarSecond": {
-      "spawned": 6,
-      "scripted": 6
+      "spawned": 12,
+      "scripted": 12
     },
     "DragonStormBarrage": {
       "spawned": 40,
@@ -283,11 +279,11 @@
       "scripted": 0
     },
     "DragonStormBuff": {
-      "spawned": 17,
+      "spawned": 18,
       "scripted": 0
     },
     "DragonStormResistanceBuff": {
-      "spawned": 14,
+      "spawned": 16,
       "scripted": 0
     },
     "EyewallDebuff": {
@@ -295,63 +291,63 @@
       "scripted": 0
     },
     "FlamingPearlsBuff": {
-      "spawned": 143,
+      "spawned": 144,
       "scripted": 0
     },
     "GrandArrival": {
-      "spawned": 3,
+      "spawned": 6,
       "scripted": 0
     },
     "JetStream": {
-      "spawned": 1,
-      "scripted": 1
+      "spawned": 2,
+      "scripted": 2
     },
     "JetStreamLine": {
-      "spawned": 1,
+      "spawned": 2,
       "scripted": 0
     },
     "JetStreamSelfKnockback": {
-      "spawned": 1,
+      "spawned": 2,
       "scripted": 0
     },
     "LightningBolt": {
-      "spawned": 93,
-      "scripted": 93
+      "spawned": 97,
+      "scripted": 97
     },
     "LightningBoltSecond": {
-      "spawned": 91,
-      "scripted": 91
+      "spawned": 94,
+      "scripted": 94
     },
     "Puppeteer": {
-      "spawned": 2,
+      "spawned": 4,
       "scripted": 0
     },
     "PuppeteerRecastBuff": {
-      "spawned": 7,
+      "spawned": 14,
       "scripted": 0
     },
     "RegalAura": {
-      "spawned": 8,
+      "spawned": 15,
       "scripted": 0
     },
     "ShockBlast": {
-      "spawned": 345,
-      "scripted": 345
+      "spawned": 365,
+      "scripted": 365
     },
     "SoaringThunder": {
-      "spawned": 2,
-      "scripted": 2
+      "spawned": 4,
+      "scripted": 4
     },
     "SoaringThunderSecond": {
-      "spawned": 2,
-      "scripted": 2
+      "spawned": 4,
+      "scripted": 4
     },
     "StormBolt": {
-      "spawned": 89,
-      "scripted": 89
+      "spawned": 95,
+      "scripted": 95
     },
     "StormStruckDebuff": {
-      "spawned": 32,
+      "spawned": 33,
       "scripted": 0
     }
   },
@@ -463,6 +459,26 @@
           "RegalAuraUpgrade"
         ]
       }
+    },
+    {
+      "recording": "261130-051741.clientreplay",
+      "set": "installed",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "matchType": "PRIVATE",
+      "dragonLord": [
+        "18:1"
+      ],
+      "ticks": 5752,
+      "scriptedObjects": 63,
+      "rites": {
+        "18:1": [
+          "PuppeteerUpgrade",
+          "GrandArrivalUpgrade",
+          "AbsorbtionUpgrade",
+          "OverruleUpgrade",
+          "RegalAuraUpgrade"
+        ]
+      }
     }
   ],
   "measuredSwitches": {
@@ -497,18 +513,18 @@
       "decision": "script",
       "mechanism": "M1 flight = Projectile (consumed by the first hit); Damage 16 + EnergyGain 8; Majesty +BonusDamage 10 under DominionFortify",
       "status": "scripted, gated",
-      "spawnsSeen": 345,
-      "checks": 760,
-      "pass": 741,
-      "rate": 97.5,
+      "spawnsSeen": 365,
+      "checks": 799,
+      "pass": 780,
+      "rate": 97.62,
       "byCheck": {
         "ShockBlast|consume:FlamingPearlsBuff": "86/86",
-        "ShockBlast|damage": "182/193",
+        "ShockBlast|damage": "193/204",
         "ShockBlast|damage(dummy health)": "16/16",
-        "ShockBlast|energy": "120/120",
-        "ShockBlast|flight:hit": "201/208",
+        "ShockBlast|energy": "128/128",
+        "ShockBlast|flight:hit": "212/219",
         "ShockBlast|flight:other(consistent)": "2/2",
-        "ShockBlast|flight:rangeEnd": "123/123",
+        "ShockBlast|flight:rangeEnd": "132/132",
         "ShockBlast|flight:wall": "11/12"
       }
     },
@@ -518,20 +534,20 @@
       "decision": "script",
       "mechanism": "M2 flight = Projectile (consumed); Damage 10 + EnergyGain 8 + StormStruckDebuff BuffDuration 1.5; Entertainment heal 16",
       "status": "scripted, gated",
-      "spawnsSeen": 89,
-      "checks": 268,
-      "pass": 265,
-      "rate": 98.88,
+      "spawnsSeen": 95,
+      "checks": 280,
+      "pass": 277,
+      "rate": 98.93,
       "byCheck": {
         "StormBolt|buff:FlamingPearlsBuff": "20/20",
-        "StormBolt|buff:StormStruckDebuff": "31/32",
-        "StormBolt|damage": "48/48",
+        "StormBolt|buff:StormStruckDebuff": "32/33",
+        "StormBolt|damage": "51/51",
         "StormBolt|damage(dummy health)": "1/1",
         "StormBolt|duration:FlamingPearlsBuff": "20/20",
-        "StormBolt|duration:StormStruckDebuff": "31/31",
-        "StormBolt|energy": "27/27",
-        "StormBolt|flight:hit": "48/50",
-        "StormBolt|flight:rangeEnd": "37/37",
+        "StormBolt|duration:StormStruckDebuff": "32/32",
+        "StormBolt|energy": "28/28",
+        "StormBolt|flight:hit": "51/53",
+        "StormBolt|flight:rangeEnd": "40/40",
         "StormBolt|flight:wall": "2/2"
       }
     },
@@ -541,23 +557,23 @@
       "decision": "script",
       "mechanism": "Ascension recast: throw landing (Radius 0.8, 0.45 s); Damage 18 + EnergyGain 4, Knockback 0.5 / 0.2 s from the centre; Subdue Slow 0.35 / 2.5 s",
       "status": "scripted, gated",
-      "spawnsSeen": 93,
-      "checks": 485,
-      "pass": 485,
+      "spawnsSeen": 97,
+      "checks": 494,
+      "pass": 494,
       "rate": 100,
       "byCheck": {
         "LightningBolt|buff:FlamingPearlsBuff": "33/33",
         "LightningBolt|buff:Slow": "41/41",
-        "LightningBolt|damage": "41/41",
+        "LightningBolt|damage": "42/42",
         "LightningBolt|damage(dummy health)": "1/1",
         "LightningBolt|duration:FlamingPearlsBuff": "33/33",
-        "LightningBolt|duration:Knockback": "42/42",
+        "LightningBolt|duration:Knockback": "43/43",
         "LightningBolt|duration:Slow": "41/41",
-        "LightningBolt|energy": "35/35",
-        "LightningBolt|knockback:Knockback": "42/42",
-        "LightningBolt|knockback:targetWithin0.35": "42/42",
+        "LightningBolt|energy": "36/36",
+        "LightningBolt|knockback:Knockback": "43/43",
+        "LightningBolt|knockback:targetWithin0.35": "43/43",
         "LightningBolt|slowFactor:Slow": "41/41",
-        "LightningBolt|throw:landingTick": "93/93"
+        "LightningBolt|throw:landingTick": "97/97"
       }
     },
     {
@@ -566,23 +582,23 @@
       "decision": "script",
       "mechanism": "second Lightning Bolt (same script)",
       "status": "scripted, gated",
-      "spawnsSeen": 91,
-      "checks": 459,
-      "pass": 457,
-      "rate": 99.56,
+      "spawnsSeen": 94,
+      "checks": 467,
+      "pass": 465,
+      "rate": 99.57,
       "byCheck": {
         "LightningBoltSecond|buff:FlamingPearlsBuff": "14/14",
         "LightningBoltSecond|buff:Slow": "42/44",
-        "LightningBoltSecond|damage": "43/43",
+        "LightningBoltSecond|damage": "44/44",
         "LightningBoltSecond|damage(dummy health)": "1/1",
         "LightningBoltSecond|duration:FlamingPearlsBuff": "14/14",
-        "LightningBoltSecond|duration:Knockback": "45/45",
+        "LightningBoltSecond|duration:Knockback": "46/46",
         "LightningBoltSecond|duration:Slow": "42/42",
-        "LightningBoltSecond|energy": "33/33",
-        "LightningBoltSecond|knockback:Knockback": "45/45",
-        "LightningBoltSecond|knockback:targetWithin0.35": "45/45",
+        "LightningBoltSecond|energy": "34/34",
+        "LightningBoltSecond|knockback:Knockback": "46/46",
+        "LightningBoltSecond|knockback:targetWithin0.35": "46/46",
         "LightningBoltSecond|slowFactor:Slow": "42/42",
-        "LightningBoltSecond|throw:landingTick": "91/91"
+        "LightningBoltSecond|throw:landingTick": "94/94"
       }
     },
     {
@@ -591,13 +607,13 @@
       "decision": "script",
       "mechanism": "TravelBuff leap = Movement; landing applies AscensionBuff (BuffType) 2.5 s",
       "status": "scripted, gated",
-      "spawnsSeen": 98,
-      "checks": 170,
-      "pass": 170,
+      "spawnsSeen": 105,
+      "checks": 182,
+      "pass": 182,
       "rate": 100,
       "byCheck": {
-        "AscensionTravelBuff|buff:AscensionBuff": "85/85",
-        "AscensionTravelBuff|duration:AscensionBuff": "85/85"
+        "AscensionTravelBuff|buff:AscensionBuff": "91/91",
+        "AscensionTravelBuff|duration:AscensionBuff": "91/91"
       }
     },
     {
@@ -606,18 +622,18 @@
       "decision": "script",
       "mechanism": "inner ring: throw landing (Radius 0.9, 0.6 s); Damage 12 + EnergyGain 5 + Immobilize (DebuffType) 1 s",
       "status": "scripted, gated",
-      "spawnsSeen": 98,
-      "checks": 322,
-      "pass": 317,
-      "rate": 98.45,
+      "spawnsSeen": 104,
+      "checks": 344,
+      "pass": 339,
+      "rate": 98.55,
       "byCheck": {
         "DragonRoar|buff:FlamingPearlsBuff": "29/29",
-        "DragonRoar|buff:Immobilize": "40/43",
-        "DragonRoar|damage": "43/44",
+        "DragonRoar|buff:Immobilize": "44/47",
+        "DragonRoar|damage": "47/48",
         "DragonRoar|duration:FlamingPearlsBuff": "29/29",
-        "DragonRoar|duration:Immobilize": "40/40",
-        "DragonRoar|energy": "38/39",
-        "DragonRoar|throw:landingTick": "98/98"
+        "DragonRoar|duration:Immobilize": "44/44",
+        "DragonRoar|energy": "42/43",
+        "DragonRoar|throw:landingTick": "104/104"
       }
     },
     {
@@ -627,9 +643,9 @@
       "mechanism": "outer ring (DragonRoarSecond, Radius 2.2 Magnitude variant, 1.0 s): Damage 12 + EnergyGain 5 + Silence 1 s; Magnitude pull to the centre (CenterOffset 0.3, 0.2 s)",
       "status": "scripted, gated",
       "spawnsSeen": 92,
-      "checks": 447,
-      "pass": 425,
-      "rate": 95.08,
+      "checks": 469,
+      "pass": 447,
+      "rate": 95.31,
       "byCheck": {
         "DragonRoarMagnitude|buff:FlamingPearlsBuff": "19/19",
         "DragonRoarMagnitude|buff:Silence": "43/47",
@@ -641,11 +657,11 @@
         "DragonRoarMagnitude|knockback:Knockback": "39/40",
         "DragonRoarMagnitude|knockback:targetWithin0.35": "22/39",
         "DragonRoarMagnitude|throw:landingTick": "92/92",
-        "DragonRoarSecond|buff:Silence": "4/4",
-        "DragonRoarSecond|damage": "4/4",
-        "DragonRoarSecond|duration:Silence": "4/4",
-        "DragonRoarSecond|energy": "4/4",
-        "DragonRoarSecond|throw:landingTick": "6/6"
+        "DragonRoarSecond|buff:Silence": "8/8",
+        "DragonRoarSecond|damage": "8/8",
+        "DragonRoarSecond|duration:Silence": "8/8",
+        "DragonRoarSecond|energy": "8/8",
+        "DragonRoarSecond|throw:landingTick": "12/12"
       }
     },
     {
@@ -654,17 +670,17 @@
       "decision": "script",
       "mechanism": "spawned when DismissalDirectional (DirectionalShield, host) ends: owner self knockback 0.7 / 0.3 s backwards; enemies in the cone knocked back 6.5 / 0.4 s + EnergyGain 5",
       "status": "scripted, partial",
-      "spawnsSeen": 34,
-      "checks": 136,
-      "pass": 104,
-      "rate": 76.47,
+      "spawnsSeen": 39,
+      "checks": 155,
+      "pass": 116,
+      "rate": 74.84,
       "byCheck": {
-        "DismissalArea|duration:FFAPuffSelfKnockback": "34/34",
+        "DismissalArea|duration:FFAPuffSelfKnockback": "39/39",
         "DismissalArea|duration:Knockback": "5/5",
-        "DismissalArea|energy": "5/11",
-        "DismissalArea|knockback:FFAPuffSelfKnockback": "34/34",
-        "DismissalArea|knockback:Knockback": "5/13",
-        "DismissalArea|knockback:targetWithin0.35": "21/39"
+        "DismissalArea|energy": "5/13",
+        "DismissalArea|knockback:FFAPuffSelfKnockback": "39/39",
+        "DismissalArea|knockback:Knockback": "5/15",
+        "DismissalArea|knockback:targetWithin0.35": "23/44"
       }
     },
     {
@@ -673,13 +689,13 @@
       "decision": "script",
       "mechanism": "EX Ticks area (3 s, 4 ticks on impact, Radius 2.7): heal allies Healing/TickCount; DominionFortify on allies inside (remaining Duration)",
       "status": "scripted, gated",
-      "spawnsSeen": 8,
-      "checks": 22,
-      "pass": 22,
+      "spawnsSeen": 9,
+      "checks": 24,
+      "pass": 24,
       "rate": 100,
       "byCheck": {
-        "Dominion|buff:DominionFortify": "11/11",
-        "Dominion|duration:DominionFortify": "11/11"
+        "Dominion|buff:DominionFortify": "12/12",
+        "Dominion|duration:DominionFortify": "12/12"
       }
     },
     {
@@ -711,16 +727,16 @@
       "decision": "script",
       "mechanism": "EX Ascension: piercing flight; Knockback 1.5 / 0.2 s along the flight; owner self knockback 2.5 / 0.35 s (v410 confirmed 5/5)",
       "status": "scripted, gated",
-      "spawnsSeen": 1,
-      "checks": 5,
-      "pass": 5,
+      "spawnsSeen": 2,
+      "checks": 10,
+      "pass": 10,
       "rate": 100,
       "byCheck": {
-        "JetStream|duration:JetStreamSelfKnockback": "1/1",
-        "JetStream|flight:rangeEnd": "1/1",
-        "JetStream|knockback:JetStreamSelfKnockback": "1/1",
-        "JetStream|knockback:targetWithin0.35": "1/1",
-        "JetStream|pierce:list": "1/1"
+        "JetStream|duration:JetStreamSelfKnockback": "2/2",
+        "JetStream|flight:rangeEnd": "2/2",
+        "JetStream|knockback:JetStreamSelfKnockback": "2/2",
+        "JetStream|knockback:targetWithin0.35": "2/2",
+        "JetStream|pierce:list": "2/2"
       }
     },
     {
@@ -729,15 +745,15 @@
       "decision": "script",
       "mechanism": "EX Dragon Roar: throw landings Damage 15, then SoaringThunderSecond Damage 25 + Stun 1.2 s (v410 confirmed 6/6)",
       "status": "scripted, gated",
-      "spawnsSeen": 2,
-      "checks": 6,
-      "pass": 6,
+      "spawnsSeen": 4,
+      "checks": 11,
+      "pass": 11,
       "rate": 100,
       "byCheck": {
-        "SoaringThunderSecond|throw:landingTick": "2/2",
-        "SoaringThunder|damage": "1/1",
+        "SoaringThunderSecond|throw:landingTick": "4/4",
+        "SoaringThunder|damage": "2/2",
         "SoaringThunder|damage(dummy health)": "1/1",
-        "SoaringThunder|throw:landingTick": "2/2"
+        "SoaringThunder|throw:landingTick": "4/4"
       }
     },
     {
@@ -760,12 +776,12 @@
       "decision": "exception",
       "mechanism": "debuff applied by StormBolt (rows on StormBolt); its forced movement (Speed 3.4, SpinSpeed) is Movement/Effects",
       "status": "exception, gated",
-      "spawnsSeen": 32,
-      "checks": 31,
-      "pass": 31,
+      "spawnsSeen": 33,
+      "checks": 32,
+      "pass": 32,
       "rate": 100,
       "byCheck": {
-        "recall:StormStruckDebuff|explained": "31/31"
+        "recall:StormStruckDebuff|explained": "32/32"
       }
     },
     {
@@ -774,12 +790,12 @@
       "decision": "script",
       "mechanism": "DragonForce rite: granted (Duration 4.5) by an enemy character hit of any non-ShockBlast ability when none is live (ForceCharges 1, one per tick); consumed (removal without payload) by the next ShockBlast spawn (ShockBlast script)",
       "status": "scripted, gated",
-      "spawnsSeen": 143,
-      "checks": 213,
+      "spawnsSeen": 144,
+      "checks": 214,
       "pass": 206,
-      "rate": 96.71,
+      "rate": 96.26,
       "byCheck": {
-        "recall:FlamingPearlsBuff|explained": "122/129",
+        "recall:FlamingPearlsBuff|explained": "122/130",
         "recall:consume FlamingPearlsBuff|explained": "84/84"
       }
     },
@@ -803,13 +819,13 @@
       "decision": "exception",
       "mechanism": "ultimate pearl orbit (PearlCount 4, SpinRadius 3.6, PearlTriggerRadius 1.75): pearl contact Damage 20 + Slow + DragonStormResistanceBuff not scripted; PreFire / Barrage channel spawns = Cast pipeline",
       "status": "exception, partial",
-      "spawnsSeen": 17,
-      "checks": 124,
+      "spawnsSeen": 18,
+      "checks": 128,
       "pass": 109,
-      "rate": 87.9,
+      "rate": 85.16,
       "byCheck": {
-        "recall:DragonStormResistanceBuff|explained": "0/7",
-        "recall:Slow|explained": "109/117"
+        "recall:DragonStormResistanceBuff|explained": "0/9",
+        "recall:Slow|explained": "109/119"
       }
     },
     {
@@ -818,12 +834,12 @@
       "decision": "exception",
       "mechanism": "buff applied by Dominion (rows on Dominion); ability swap ShockBlast -\u003e DominionShockBlastAbility = Rites/Cast",
       "status": "exception, partial",
-      "spawnsSeen": 13,
-      "checks": 13,
-      "pass": 11,
-      "rate": 84.62,
+      "spawnsSeen": 15,
+      "checks": 14,
+      "pass": 12,
+      "rate": 85.71,
       "byCheck": {
-        "recall:DominionFortify|explained": "11/13"
+        "recall:DominionFortify|explained": "12/14"
       }
     },
     {
@@ -832,12 +848,12 @@
       "decision": "exception",
       "mechanism": "airborne buff (rows on AscensionTravelBuff); LightningBolt ability swap (AbilityType / AbilityType2, MaxAttacks 2) = Cast pipeline",
       "status": "exception, gated",
-      "spawnsSeen": 98,
-      "checks": 85,
-      "pass": 85,
+      "spawnsSeen": 105,
+      "checks": 91,
+      "pass": 91,
       "rate": 100,
       "byCheck": {
-        "recall:AscensionBuff|explained": "85/85"
+        "recall:AscensionBuff|explained": "91/91"
       }
     },
     {
@@ -845,14 +861,14 @@
       "family": "Movement",
       "decision": "exception",
       "mechanism": "generic Knockback 39 / FFAPuffSelfKnockback spawned by the scripts above (rows under their objects)",
-      "status": "exception, partial",
+      "status": "exception, gated",
       "spawnsSeen": 0,
-      "checks": 174,
-      "pass": 165,
-      "rate": 94.83,
+      "checks": 181,
+      "pass": 172,
+      "rate": 95.03,
       "byCheck": {
-        "recall:FFAPuffSelfKnockback|explained": "34/34",
-        "recall:Knockback|explained": "131/140"
+        "recall:FFAPuffSelfKnockback|explained": "39/39",
+        "recall:Knockback|explained": "133/142"
       }
     },
     {
@@ -862,12 +878,12 @@
       "mechanism": "generic debuffs spawned by Dragon Roar (rows under DragonRoar / DragonRoarMagnitude)",
       "status": "exception, gated",
       "spawnsSeen": 0,
-      "checks": 87,
-      "pass": 87,
+      "checks": 95,
+      "pass": 95,
       "rate": 100,
       "byCheck": {
-        "recall:Immobilize|explained": "40/40",
-        "recall:Silence|explained": "47/47"
+        "recall:Immobilize|explained": "44/44",
+        "recall:Silence|explained": "51/51"
       }
     }
   ],
@@ -1134,18 +1150,18 @@
   ],
   "checks": {
     "(none predicted)|damage": {
-      "n": 29,
+      "n": 31,
       "pass": 0,
       "rate": 0
     },
     "(none predicted)|energy": {
-      "n": 56,
+      "n": 78,
       "pass": 0,
       "rate": 0
     },
     "(not visible to the recorder)|AscensionTravelBuff buff": {
-      "n": 13,
-      "pass": 13,
+      "n": 14,
+      "pass": 14,
       "rate": 100
     },
     "(not visible to the recorder)|DismissalArea buff": {
@@ -1154,8 +1170,8 @@
       "rate": 100
     },
     "(not visible to the recorder)|DragonRoar buff": {
-      "n": 6,
-      "pass": 6,
+      "n": 7,
+      "pass": 7,
       "rate": 100
     },
     "(not visible to the recorder)|DragonRoarMagnitude buff": {
@@ -1164,8 +1180,8 @@
       "rate": 100
     },
     "(not visible to the recorder)|DragonRoarSecond buff": {
-      "n": 1,
-      "pass": 1,
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
     "(not visible to the recorder)|DragonStormBarrage buff": {
@@ -1184,8 +1200,8 @@
       "rate": 100
     },
     "(not visible to the recorder)|StormBolt buff": {
-      "n": 16,
-      "pass": 16,
+      "n": 18,
+      "pass": 18,
       "rate": 100
     },
     "(target killed by the hit)|DragonRoar buff": {
@@ -1204,18 +1220,18 @@
       "rate": 100
     },
     "AscensionTravelBuff|buff:AscensionBuff": {
-      "n": 85,
-      "pass": 85,
+      "n": 91,
+      "pass": 91,
       "rate": 100
     },
     "AscensionTravelBuff|duration:AscensionBuff": {
-      "n": 85,
-      "pass": 85,
+      "n": 91,
+      "pass": 91,
       "rate": 100
     },
     "DismissalArea|duration:FFAPuffSelfKnockback": {
-      "n": 34,
-      "pass": 34,
+      "n": 39,
+      "pass": 39,
       "rate": 100
     },
     "DismissalArea|duration:Knockback": {
@@ -1224,33 +1240,33 @@
       "rate": 100
     },
     "DismissalArea|energy": {
-      "n": 11,
-      "pass": 5,
-      "rate": 45.45
-    },
-    "DismissalArea|knockback:FFAPuffSelfKnockback": {
-      "n": 34,
-      "pass": 34,
-      "rate": 100
-    },
-    "DismissalArea|knockback:Knockback": {
       "n": 13,
       "pass": 5,
       "rate": 38.46
     },
-    "DismissalArea|knockback:targetWithin0.35": {
+    "DismissalArea|knockback:FFAPuffSelfKnockback": {
       "n": 39,
-      "pass": 21,
-      "rate": 53.85
+      "pass": 39,
+      "rate": 100
+    },
+    "DismissalArea|knockback:Knockback": {
+      "n": 15,
+      "pass": 5,
+      "rate": 33.33
+    },
+    "DismissalArea|knockback:targetWithin0.35": {
+      "n": 44,
+      "pass": 23,
+      "rate": 52.27
     },
     "Dominion|buff:DominionFortify": {
-      "n": 11,
-      "pass": 11,
+      "n": 12,
+      "pass": 12,
       "rate": 100
     },
     "Dominion|duration:DominionFortify": {
-      "n": 11,
-      "pass": 11,
+      "n": 12,
+      "pass": 12,
       "rate": 100
     },
     "DragonRoarMagnitude|buff:FlamingPearlsBuff": {
@@ -1304,28 +1320,28 @@
       "rate": 100
     },
     "DragonRoarSecond|buff:Silence": {
-      "n": 4,
-      "pass": 4,
+      "n": 8,
+      "pass": 8,
       "rate": 100
     },
     "DragonRoarSecond|damage": {
-      "n": 4,
-      "pass": 4,
+      "n": 8,
+      "pass": 8,
       "rate": 100
     },
     "DragonRoarSecond|duration:Silence": {
-      "n": 4,
-      "pass": 4,
+      "n": 8,
+      "pass": 8,
       "rate": 100
     },
     "DragonRoarSecond|energy": {
-      "n": 4,
-      "pass": 4,
+      "n": 8,
+      "pass": 8,
       "rate": 100
     },
     "DragonRoarSecond|throw:landingTick": {
-      "n": 6,
-      "pass": 6,
+      "n": 12,
+      "pass": 12,
       "rate": 100
     },
     "DragonRoar|buff:FlamingPearlsBuff": {
@@ -1334,14 +1350,14 @@
       "rate": 100
     },
     "DragonRoar|buff:Immobilize": {
-      "n": 43,
-      "pass": 40,
-      "rate": 93.02
+      "n": 47,
+      "pass": 44,
+      "rate": 93.62
     },
     "DragonRoar|damage": {
-      "n": 44,
-      "pass": 43,
-      "rate": 97.73
+      "n": 48,
+      "pass": 47,
+      "rate": 97.92
     },
     "DragonRoar|duration:FlamingPearlsBuff": {
       "n": 29,
@@ -1349,18 +1365,18 @@
       "rate": 100
     },
     "DragonRoar|duration:Immobilize": {
-      "n": 40,
-      "pass": 40,
+      "n": 44,
+      "pass": 44,
       "rate": 100
     },
     "DragonRoar|energy": {
-      "n": 39,
-      "pass": 38,
-      "rate": 97.44
+      "n": 43,
+      "pass": 42,
+      "rate": 97.67
     },
     "DragonRoar|throw:landingTick": {
-      "n": 98,
-      "pass": 98,
+      "n": 104,
+      "pass": 104,
       "rate": 100
     },
     "DragonStormBarrage|buff:FlamingPearlsBuff": {
@@ -1414,28 +1430,28 @@
       "rate": 100
     },
     "JetStream|duration:JetStreamSelfKnockback": {
-      "n": 1,
-      "pass": 1,
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
     "JetStream|flight:rangeEnd": {
-      "n": 1,
-      "pass": 1,
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
     "JetStream|knockback:JetStreamSelfKnockback": {
-      "n": 1,
-      "pass": 1,
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
     "JetStream|knockback:targetWithin0.35": {
-      "n": 1,
-      "pass": 1,
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
     "JetStream|pierce:list": {
-      "n": 1,
-      "pass": 1,
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
     "LightningBoltSecond|buff:FlamingPearlsBuff": {
@@ -1449,8 +1465,8 @@
       "rate": 95.45
     },
     "LightningBoltSecond|damage": {
-      "n": 43,
-      "pass": 43,
+      "n": 44,
+      "pass": 44,
       "rate": 100
     },
     "LightningBoltSecond|damage(dummy health)": {
@@ -1464,8 +1480,8 @@
       "rate": 100
     },
     "LightningBoltSecond|duration:Knockback": {
-      "n": 45,
-      "pass": 45,
+      "n": 46,
+      "pass": 46,
       "rate": 100
     },
     "LightningBoltSecond|duration:Slow": {
@@ -1474,18 +1490,18 @@
       "rate": 100
     },
     "LightningBoltSecond|energy": {
-      "n": 33,
-      "pass": 33,
+      "n": 34,
+      "pass": 34,
       "rate": 100
     },
     "LightningBoltSecond|knockback:Knockback": {
-      "n": 45,
-      "pass": 45,
+      "n": 46,
+      "pass": 46,
       "rate": 100
     },
     "LightningBoltSecond|knockback:targetWithin0.35": {
-      "n": 45,
-      "pass": 45,
+      "n": 46,
+      "pass": 46,
       "rate": 100
     },
     "LightningBoltSecond|slowFactor:Slow": {
@@ -1494,8 +1510,8 @@
       "rate": 100
     },
     "LightningBoltSecond|throw:landingTick": {
-      "n": 91,
-      "pass": 91,
+      "n": 94,
+      "pass": 94,
       "rate": 100
     },
     "LightningBolt|buff:FlamingPearlsBuff": {
@@ -1509,8 +1525,8 @@
       "rate": 100
     },
     "LightningBolt|damage": {
-      "n": 41,
-      "pass": 41,
+      "n": 42,
+      "pass": 42,
       "rate": 100
     },
     "LightningBolt|damage(dummy health)": {
@@ -1524,8 +1540,8 @@
       "rate": 100
     },
     "LightningBolt|duration:Knockback": {
-      "n": 42,
-      "pass": 42,
+      "n": 43,
+      "pass": 43,
       "rate": 100
     },
     "LightningBolt|duration:Slow": {
@@ -1534,18 +1550,18 @@
       "rate": 100
     },
     "LightningBolt|energy": {
-      "n": 35,
-      "pass": 35,
+      "n": 36,
+      "pass": 36,
       "rate": 100
     },
     "LightningBolt|knockback:Knockback": {
-      "n": 42,
-      "pass": 42,
+      "n": 43,
+      "pass": 43,
       "rate": 100
     },
     "LightningBolt|knockback:targetWithin0.35": {
-      "n": 42,
-      "pass": 42,
+      "n": 43,
+      "pass": 43,
       "rate": 100
     },
     "LightningBolt|slowFactor:Slow": {
@@ -1554,8 +1570,8 @@
       "rate": 100
     },
     "LightningBolt|throw:landingTick": {
-      "n": 93,
-      "pass": 93,
+      "n": 97,
+      "pass": 97,
       "rate": 100
     },
     "ShockBlast|consume:FlamingPearlsBuff": {
@@ -1564,9 +1580,9 @@
       "rate": 100
     },
     "ShockBlast|damage": {
-      "n": 193,
-      "pass": 182,
-      "rate": 94.3
+      "n": 204,
+      "pass": 193,
+      "rate": 94.61
     },
     "ShockBlast|damage(dummy health)": {
       "n": 16,
@@ -1574,14 +1590,14 @@
       "rate": 100
     },
     "ShockBlast|energy": {
-      "n": 120,
-      "pass": 120,
+      "n": 128,
+      "pass": 128,
       "rate": 100
     },
     "ShockBlast|flight:hit": {
-      "n": 208,
-      "pass": 201,
-      "rate": 96.63
+      "n": 219,
+      "pass": 212,
+      "rate": 96.8
     },
     "ShockBlast|flight:other(consistent)": {
       "n": 2,
@@ -1589,8 +1605,8 @@
       "rate": 100
     },
     "ShockBlast|flight:rangeEnd": {
-      "n": 123,
-      "pass": 123,
+      "n": 132,
+      "pass": 132,
       "rate": 100
     },
     "ShockBlast|flight:wall": {
@@ -1599,13 +1615,13 @@
       "rate": 91.67
     },
     "SoaringThunderSecond|throw:landingTick": {
-      "n": 2,
-      "pass": 2,
+      "n": 4,
+      "pass": 4,
       "rate": 100
     },
     "SoaringThunder|damage": {
-      "n": 1,
-      "pass": 1,
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
     "SoaringThunder|damage(dummy health)": {
@@ -1614,8 +1630,8 @@
       "rate": 100
     },
     "SoaringThunder|throw:landingTick": {
-      "n": 2,
-      "pass": 2,
+      "n": 4,
+      "pass": 4,
       "rate": 100
     },
     "StormBolt|buff:FlamingPearlsBuff": {
@@ -1624,13 +1640,13 @@
       "rate": 100
     },
     "StormBolt|buff:StormStruckDebuff": {
-      "n": 32,
-      "pass": 31,
-      "rate": 96.88
+      "n": 33,
+      "pass": 32,
+      "rate": 96.97
     },
     "StormBolt|damage": {
-      "n": 48,
-      "pass": 48,
+      "n": 51,
+      "pass": 51,
       "rate": 100
     },
     "StormBolt|damage(dummy health)": {
@@ -1644,23 +1660,23 @@
       "rate": 100
     },
     "StormBolt|duration:StormStruckDebuff": {
-      "n": 31,
-      "pass": 31,
+      "n": 32,
+      "pass": 32,
       "rate": 100
     },
     "StormBolt|energy": {
-      "n": 27,
-      "pass": 27,
+      "n": 28,
+      "pass": 28,
       "rate": 100
     },
     "StormBolt|flight:hit": {
-      "n": 50,
-      "pass": 48,
-      "rate": 96
+      "n": 53,
+      "pass": 51,
+      "rate": 96.23
     },
     "StormBolt|flight:rangeEnd": {
-      "n": 37,
-      "pass": 37,
+      "n": 40,
+      "pass": 40,
       "rate": 100
     },
     "StormBolt|flight:wall": {
@@ -1669,17 +1685,17 @@
       "rate": 100
     },
     "recall:AscensionBuff|explained": {
-      "n": 85,
-      "pass": 85,
+      "n": 91,
+      "pass": 91,
       "rate": 100
     },
     "recall:DominionFortify|explained": {
-      "n": 13,
-      "pass": 11,
-      "rate": 84.62
+      "n": 14,
+      "pass": 12,
+      "rate": 85.71
     },
     "recall:DragonStormResistanceBuff|explained": {
-      "n": 7,
+      "n": 9,
       "pass": 0,
       "rate": 0
     },
@@ -1689,48 +1705,48 @@
       "rate": 0
     },
     "recall:FFAPuffSelfKnockback|explained": {
-      "n": 34,
-      "pass": 34,
+      "n": 39,
+      "pass": 39,
       "rate": 100
     },
     "recall:FlamingPearlsBuff|explained": {
-      "n": 129,
+      "n": 130,
       "pass": 122,
-      "rate": 94.57
+      "rate": 93.85
     },
     "recall:Immobilize|explained": {
-      "n": 40,
-      "pass": 40,
+      "n": 44,
+      "pass": 44,
       "rate": 100
     },
     "recall:JetStreamSelfKnockback|explained": {
-      "n": 1,
-      "pass": 1,
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
     "recall:Knockback|explained": {
-      "n": 140,
-      "pass": 131,
-      "rate": 93.57
+      "n": 142,
+      "pass": 133,
+      "rate": 93.66
     },
     "recall:RecastBuff|explained": {
-      "n": 7,
+      "n": 13,
       "pass": 0,
       "rate": 0
     },
     "recall:Silence|explained": {
-      "n": 47,
-      "pass": 47,
+      "n": 51,
+      "pass": 51,
       "rate": 100
     },
     "recall:Slow|explained": {
-      "n": 117,
+      "n": 119,
       "pass": 109,
-      "rate": 93.16
+      "rate": 91.6
     },
     "recall:StormStruckDebuff|explained": {
-      "n": 31,
-      "pass": 31,
+      "n": 32,
+      "pass": 32,
       "rate": 100
     },
     "recall:consume FlamingPearlsBuff|explained": {
@@ -1741,15 +1757,15 @@
   },
   "distributions": {
     "DismissalArea FFAPuffSelfKnockback TargetPosition error (m)": {
-      "n": 34,
+      "n": 39,
       "median": 0.348,
-      "p90": 0.357,
+      "p90": 0.358,
       "max": 0.387
     },
     "DismissalArea FFAPuffSelfKnockback |TP-P0| - predicted (m)": {
-      "n": 34,
+      "n": 39,
       "median": 0.044,
-      "p90": 0.305,
+      "p90": 0.324,
       "max": 0.347
     },
     "DismissalArea Knockback TargetPosition error (m)": {
@@ -1777,37 +1793,37 @@
       "max": 0.854
     },
     "JetStream JetStreamSelfKnockback TargetPosition error (m)": {
-      "n": 1,
+      "n": 2,
       "median": 0.009,
       "p90": 0.009,
       "max": 0.009
     },
     "JetStream JetStreamSelfKnockback |TP-P0| - predicted (m)": {
-      "n": 1,
+      "n": 2,
       "median": 0,
       "p90": 0,
       "max": 0
     },
     "LightningBolt Knockback TargetPosition error (m)": {
-      "n": 42,
+      "n": 43,
       "median": 0.247,
       "p90": 0.254,
       "max": 0.256
     },
     "LightningBolt Knockback |TP-P0| - predicted (m)": {
-      "n": 42,
-      "median": 0.085,
+      "n": 43,
+      "median": 0.077,
       "p90": 0.242,
       "max": 0.253
     },
     "LightningBoltSecond Knockback TargetPosition error (m)": {
-      "n": 45,
+      "n": 46,
       "median": 0.249,
       "p90": 0.261,
       "max": 0.335
     },
     "LightningBoltSecond Knockback |TP-P0| - predicted (m)": {
-      "n": 45,
+      "n": 46,
       "median": 0.092,
       "p90": 0.23,
       "max": 0.334
@@ -1934,7 +1950,9 @@
       "240725-050045 t16175 DragonStormResistanceBuff on 578:5 ability DragonStormAbility dur 0.449999988079071",
       "240725-050045 t24541 DragonStormResistanceBuff on 520:7 ability DragonStormAbility dur 0.449999988079071",
       "261130-051734 t5487 DragonStormResistanceBuff on 24:1 ability DragonStormAbility dur 0.449999988079071",
-      "261130-051734 t5562 DragonStormResistanceBuff on 24:1 ability DragonStormAbility dur 0.449999988079071"
+      "261130-051734 t5562 DragonStormResistanceBuff on 24:1 ability DragonStormAbility dur 0.449999988079071",
+      "261130-051741 t5487 DragonStormResistanceBuff on 24:1 ability DragonStormAbility dur 0.449999988079071",
+      "261130-051741 t5562 DragonStormResistanceBuff on 24:1 ability DragonStormAbility dur 0.449999988079071"
     ],
     "recall:Slow|explained": [
       "240725-050045 t4211 Slow on 32:1 ability DragonStormAbility dur 1",
@@ -1944,7 +1962,9 @@
       "240725-050045 t18695 Slow on 572:5 ability DragonStormBarrageRecastAbility dur 1",
       "240725-050045 t24541 Slow on 520:7 ability DragonStormAbility dur 1",
       "261130-051734 t5487 Slow on 24:1 ability DragonStormAbility dur 1",
-      "261130-051734 t5562 Slow on 24:1 ability DragonStormAbility dur 1"
+      "261130-051734 t5562 Slow on 24:1 ability DragonStormAbility dur 1",
+      "261130-051741 t5487 Slow on 24:1 ability DragonStormAbility dur 1",
+      "261130-051741 t5562 Slow on 24:1 ability DragonStormAbility dur 1"
     ],
     "recall:FlamingPearlsBuff|explained": [
       "240725-050045 t4211 FlamingPearlsBuff on 20:1 ability 0 dur 4.5",
@@ -1953,7 +1973,8 @@
       "240725-050045 t24541 FlamingPearlsBuff on 497:7 ability 0 dur 4.5",
       "240725-050045 t24571 FlamingPearlsBuff on 497:7 ability 0 dur 4.5",
       "240725-050045 t30073 FlamingPearlsBuff on 206:9 ability 0 dur 4.5",
-      "261130-051734 t4160 FlamingPearlsBuff on 18:1 ability 0 dur 4.5"
+      "261130-051734 t4160 FlamingPearlsBuff on 18:1 ability 0 dur 4.5",
+      "261130-051741 t4160 FlamingPearlsBuff on 18:1 ability 0 dur 4.5"
     ],
     "DismissalArea|energy": [
       "240725-050045 t6074 dEnergy 0 predicted 5",
@@ -1961,7 +1982,9 @@
       "240725-050045 t12459 dEnergy 0 predicted 5",
       "240725-050045 t18445 dEnergy 0 predicted 5",
       "261130-051734 t4160 dEnergy 0 predicted 5",
-      "261130-051734 t5416 dEnergy 0 predicted 5"
+      "261130-051734 t5416 dEnergy 0 predicted 5",
+      "261130-051741 t4160 dEnergy 0 predicted 5",
+      "261130-051741 t5416 dEnergy 0 predicted 5"
     ],
     "DismissalArea|knockback:Knockback": [
       "240725-050045 t6074 predicted Knockback on 32:1 (Dismissal); recorded owned spawns this tick: FFAPuffSelfKnockback-\u003e20:1",
@@ -1971,7 +1994,9 @@
       "240725-050045 t12459 predicted Knockback on 270:3 (Dismissal); recorded owned spawns this tick: FFAPuffSelfKnockback-\u003e259:3",
       "240725-050045 t18445 predicted Knockback on 578:5 (Dismissal); recorded owned spawns this tick: FFAPuffSelfKnockback-\u003e587:5",
       "261130-051734 t4160 predicted Knockback on 24:1 (Dismissal); recorded owned spawns this tick: FFAPuffSelfKnockback-\u003e18:1,FlamingPearlsBuff-\u003e18:1",
-      "261130-051734 t5416 predicted Knockback on 24:1 (Dismissal); recorded owned spawns this tick: FFAPuffSelfKnockback-\u003e18:1"
+      "261130-051734 t5416 predicted Knockback on 24:1 (Dismissal); recorded owned spawns this tick: FFAPuffSelfKnockback-\u003e18:1",
+      "261130-051741 t4160 predicted Knockback on 24:1 (Dismissal); recorded owned spawns this tick: FFAPuffSelfKnockback-\u003e18:1,FlamingPearlsBuff-\u003e18:1",
+      "261130-051741 t5416 predicted Knockback on 24:1 (Dismissal); recorded owned spawns this tick: FFAPuffSelfKnockback-\u003e18:1"
     ],
     "recall:DominionFortify|explained": [
       "240725-050045 t13119 DominionFortify on 10:3 ability DominionAbility dur 0.00999999977648258",
@@ -2003,7 +2028,12 @@
       "261130-051734 t3849 RecastBuff on 18:1 ability AscensionAbility dur 2.29999995231628",
       "261130-051734 t4217 RecastBuff on 18:1 ability AscensionAbility dur 2.29999995231628",
       "261130-051734 t4930 RecastBuff on 18:1 ability AscensionAbility dur 2.29999995231628",
-      "261130-051734 t5267 RecastBuff on 18:1 ability AscensionAbility dur 2.29999995231628"
+      "261130-051734 t5267 RecastBuff on 18:1 ability AscensionAbility dur 2.29999995231628",
+      "261130-051741 t2644 RecastBuff on 18:1 ability AscensionAbility dur 2.29999995231628",
+      "261130-051741 t3099 RecastBuff on 18:1 ability AscensionAbility dur 2.29999995231628",
+      "261130-051741 t3849 RecastBuff on 18:1 ability AscensionAbility dur 2.29999995231628",
+      "261130-051741 t4217 RecastBuff on 18:1 ability AscensionAbility dur 2.29999995231628",
+      "261130-051741 t4930 RecastBuff on 18:1 ability AscensionAbility dur 2.29999995231628"
     ]
   },
   "scripts": [

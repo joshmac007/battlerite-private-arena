@@ -1,256 +1,56 @@
 {
   "scope": "Jamila kit scripts (dataserver/Kits/Jamila; retail folder Characters\\Stalker) replay-seeded against every v409 recording with a Stalker (7 recordings; no v410 recording has one; v409 gameplay = v410, only SharedSeason* types differ). Replays decoded with dataserver/data/v409 (NetworkStructure.bin + Gameplay.go.bin); constants from the v410 retail catalog. Effects predicted by the scripts are compared with the recorded server on the same tick. Melee hits use the recorded TargetsHit; flights use the Projectile component on the recorded spawn seed; projectile hits use the recorded removal Target (Hook Shot: HookShotDash TargetHit); dash contacts are the gate\u0027s swept-step test.",
   "summary": {
-    "kitTableChecks": 5192,
-    "kitTablePass": 4785,
-    "kitTableRate": 92.16,
-    "allAttributedChecks": 5312,
-    "allAttributedPass": 4785,
+    "kitTableChecks": 4245,
+    "kitTablePass": 3924,
+    "kitTableRate": 92.44,
+    "allAttributedChecks": 4356,
+    "allAttributedPass": 3924,
     "allAttributedRate": 90.08,
-    "withUnpredictedChecks": 5549,
-    "withUnpredictedPass": 4791,
-    "withUnpredictedRate": 86.34
+    "withUnpredictedChecks": 4537,
+    "withUnpredictedPass": 3930,
+    "withUnpredictedRate": 86.62
   },
   "releases": {
-    "AssassinsCutAbility": 453,
-    "AssassinsCutFourthAbility": 194,
-    "AssassinsCutSecondAbility": 346,
-    "AssassinsCutThirdAbility": 255,
+    "AssassinsCutAbility": 374,
+    "AssassinsCutFourthAbility": 153,
+    "AssassinsCutSecondAbility": 291,
+    "AssassinsCutThirdAbility": 206,
     "BloodKunaiAbility": 4,
-    "DeadlyBlowAbility": 38,
-    "ElusiveStrikeChargedAbility": 112,
+    "DeadlyBlowAbility": 29,
+    "ElusiveStrikeChargedAbility": 83,
     "ElusiveStrikeChargedExtendedAbility": 16,
-    "GaloppAbility": 28,
-    "HookShotAbility": 107,
+    "GaloppAbility": 24,
+    "HookShotAbility": 78,
     "HookShotExtendedAbility": 43,
     "MountAbility": 11,
-    "PhantomShadowAbility": 15,
+    "PhantomShadowAbility": 13,
     "PuncturingStrikeAbility": 2,
-    "QuickStrikeAbility": 45,
-    "ShadowStalkAbility": 96,
-    "ShadowStarAbility": 157,
-    "ShadowStrikeAbility": 50
+    "QuickStrikeAbility": 36,
+    "ShadowStalkAbility": 72,
+    "ShadowStarAbility": 129,
+    "ShadowStrikeAbility": 40
   },
   "castObjectSpawns": {
-    "AssassinsCut (scripted)": 462,
-    "AssassinsCutFourth (scripted)": 194,
-    "AssassinsCutSecond (scripted)": 346,
-    "AssassinsCutThird (scripted)": 255,
+    "AssassinsCut (scripted)": 383,
+    "AssassinsCutFourth (scripted)": 153,
+    "AssassinsCutSecond (scripted)": 291,
+    "AssassinsCutThird (scripted)": 206,
     "BloodKunai (scripted)": 4,
-    "DeadlyBlow (scripted)": 38,
-    "ElusiveStrikeCharged (scripted)": 115,
+    "DeadlyBlow (scripted)": 29,
+    "ElusiveStrikeCharged (scripted)": 85,
     "ElusiveStrikeChargedExtended (scripted)": 16,
     "HookShotExtendedProjectile (scripted)": 44,
-    "HookShotProjectile (scripted)": 110,
-    "PhantomShadow": 15,
-    "PhantomStrikeChannel (scripted)": 22,
+    "HookShotProjectile (scripted)": 79,
+    "PhantomShadow": 13,
+    "PhantomStrikeChannel (scripted)": 16,
     "PuncturingStrike (scripted)": 2,
-    "QuickStrike (scripted)": 45,
-    "ShadowStalkTrance (scripted)": 93,
-    "ShadowStar (scripted)": 282,
-    "ShadowStrike (scripted)": 50
+    "QuickStrike (scripted)": 36,
+    "ShadowStalkTrance (scripted)": 69,
+    "ShadowStar (scripted)": 244,
+    "ShadowStrike (scripted)": 40
   },
   "replays": [
-    {
-      "recording": "240325-061509.clientreplay",
-      "folder": "Battlerite\\ClientReplays",
-      "gameplayVersion": 409,
-      "matchType": "PRIVATE",
-      "stalker": [
-        "38:1",
-        "715:1",
-        "30:2"
-      ],
-      "ticks": 11538,
-      "releases": 167,
-      "scriptedObjects": 191,
-      "rites": {
-        "32:1": [
-          "IceBreakerUpgrade",
-          "CrystallineLatticeUpgrade",
-          "FigureSkatingUpgrade",
-          "ArcticCloakUpgrade",
-          "SnowstormUpgrade"
-        ],
-        "38:1": [
-          "DeadlyStarUpgrade",
-          "CrippleUpgrade",
-          "DrawingBloodUpgrade",
-          "MomentumStrikeUpgrade",
-          "GoingForTheThroatUpgrade"
-        ],
-        "20:1": [
-          "CeremonialSpearUpgrade",
-          "FerociousStanceUpgrade",
-          "DirtyTricksUpgrade",
-          "ReadiedOffenseUpgrade",
-          "ThrustUpgrade"
-        ],
-        "26:1": [
-          "SurpriseShotUpgrade",
-          "DelightUpgrade",
-          "AmbushUpgrade",
-          "ExplosiveJumpUpgrade",
-          "BlackPowderUpgrade"
-        ],
-        "715:1": [
-          "DeadlyStarUpgrade",
-          "CrippleUpgrade",
-          "DrawingBloodUpgrade",
-          "MomentumStrikeUpgrade",
-          "GoingForTheThroatUpgrade"
-        ],
-        "709:1": [
-          "SurpriseShotUpgrade",
-          "DelightUpgrade",
-          "AmbushUpgrade",
-          "ExplosiveJumpUpgrade",
-          "BlackPowderUpgrade"
-        ],
-        "697:1": [
-          "CeremonialSpearUpgrade",
-          "FerociousStanceUpgrade",
-          "DirtyTricksUpgrade",
-          "ReadiedOffenseUpgrade",
-          "ThrustUpgrade"
-        ],
-        "703:1": [
-          "IceBreakerUpgrade",
-          "CrystallineLatticeUpgrade",
-          "FigureSkatingUpgrade",
-          "ArcticCloakUpgrade",
-          "SnowstormUpgrade"
-        ],
-        "30:2": [
-          "DeadlyStarUpgrade",
-          "CrippleUpgrade",
-          "DrawingBloodUpgrade",
-          "MomentumStrikeUpgrade",
-          "GoingForTheThroatUpgrade"
-        ],
-        "684:2": [
-          "SurpriseShotUpgrade",
-          "DelightUpgrade",
-          "AmbushUpgrade",
-          "ExplosiveJumpUpgrade",
-          "BlackPowderUpgrade"
-        ],
-        "680:2": [
-          "CeremonialSpearUpgrade",
-          "FerociousStanceUpgrade",
-          "DirtyTricksUpgrade",
-          "ReadiedOffenseUpgrade",
-          "ThrustUpgrade"
-        ],
-        "672:2": [
-          "IceBreakerUpgrade",
-          "CrystallineLatticeUpgrade",
-          "FigureSkatingUpgrade",
-          "ArcticCloakUpgrade",
-          "SnowstormUpgrade"
-        ]
-      }
-    },
-    {
-      "recording": "240402-044051.clientreplay",
-      "folder": "Battlerite\\ClientReplays",
-      "gameplayVersion": 409,
-      "matchType": "PRIVATE",
-      "stalker": [
-        "22:1",
-        "351:2",
-        "117:3"
-      ],
-      "ticks": 9730,
-      "releases": 201,
-      "scriptedObjects": 263,
-      "rites": {
-        "28:1": [
-          "IceBreakerUpgrade",
-          "CrystallineLatticeUpgrade",
-          "FigureSkatingUpgrade",
-          "ArcticCloakUpgrade",
-          "SnowstormUpgrade"
-        ],
-        "22:1": [
-          "TasteOfBloodUpgrade",
-          "QuickStrikeUpgrade",
-          "DrawingBloodUpgrade",
-          "MomentumStrikeUpgrade",
-          "GoingForTheThroatUpgrade"
-        ],
-        "16:1": [
-          "SubterraneanUpgrade",
-          "ParasiticStemsUpgrade",
-          "FearsomeUprootalUpgrade",
-          "RegrowthUpgrade",
-          "StranglingGraspUpgrade"
-        ],
-        "34:1": [
-          "DriveUpgrade",
-          "ShadowShotUpgrade",
-          "ExplosiveJumpUpgrade",
-          "DesperadoUpgrade",
-          "BlackPowderUpgrade"
-        ],
-        "351:2": [
-          "TasteOfBloodUpgrade",
-          "QuickStrikeUpgrade",
-          "DrawingBloodUpgrade",
-          "MomentumStrikeUpgrade",
-          "GoingForTheThroatUpgrade"
-        ],
-        "359:2": [
-          "DriveUpgrade",
-          "ShadowShotUpgrade",
-          "ExplosiveJumpUpgrade",
-          "DesperadoUpgrade",
-          "BlackPowderUpgrade"
-        ],
-        "350:2": [
-          "SubterraneanUpgrade",
-          "ParasiticStemsUpgrade",
-          "FearsomeUprootalUpgrade",
-          "RegrowthUpgrade",
-          "StranglingGraspUpgrade"
-        ],
-        "363:2": [
-          "IceBreakerUpgrade",
-          "CrystallineLatticeUpgrade",
-          "FigureSkatingUpgrade",
-          "ArcticCloakUpgrade",
-          "SnowstormUpgrade"
-        ],
-        "117:3": [
-          "TasteOfBloodUpgrade",
-          "QuickStrikeUpgrade",
-          "DrawingBloodUpgrade",
-          "MomentumStrikeUpgrade",
-          "GoingForTheThroatUpgrade"
-        ],
-        "104:3": [
-          "DriveUpgrade",
-          "ShadowShotUpgrade",
-          "ExplosiveJumpUpgrade",
-          "DesperadoUpgrade",
-          "BlackPowderUpgrade"
-        ],
-        "99:3": [
-          "SubterraneanUpgrade",
-          "ParasiticStemsUpgrade",
-          "FearsomeUprootalUpgrade",
-          "RegrowthUpgrade",
-          "StranglingGraspUpgrade"
-        ],
-        "106:3": [
-          "IceBreakerUpgrade",
-          "CrystallineLatticeUpgrade",
-          "FigureSkatingUpgrade",
-          "ArcticCloakUpgrade",
-          "SnowstormUpgrade"
-        ]
-      }
-    },
     {
       "recording": "240724-043212.clientreplay",
       "folder": "Battlerite\\ClientReplays",
@@ -1040,12 +840,12 @@
       "decision": "script",
       "mechanism": "melee hit list; per TargetsHit entry (two blades) Damage 6 + EnergyGain 3 (characters)",
       "status": "script, gated",
-      "checks": 432,
-      "pass": 424,
-      "rate": 98.15,
+      "checks": 356,
+      "pass": 350,
+      "rate": 98.31,
       "byCheck": {
-        "AssassinsCut|damage": "175/179",
-        "AssassinsCut|energy": "249/253"
+        "AssassinsCut|damage": "146/149",
+        "AssassinsCut|energy": "204/207"
       }
     },
     {
@@ -1054,12 +854,12 @@
       "decision": "script",
       "mechanism": "same script (inherits Damage 6 / EnergyGain 3)",
       "status": "script, gated",
-      "checks": 294,
-      "pass": 288,
-      "rate": 97.96,
+      "checks": 238,
+      "pass": 232,
+      "rate": 97.48,
       "byCheck": {
-        "AssassinsCutSecond|damage": "107/110",
-        "AssassinsCutSecond|energy": "181/184"
+        "AssassinsCutSecond|damage": "88/91",
+        "AssassinsCutSecond|energy": "144/147"
       }
     },
     {
@@ -1068,12 +868,12 @@
       "decision": "script",
       "mechanism": "same script (inherits Damage 6 / EnergyGain 3)",
       "status": "script, gated",
-      "checks": 241,
-      "pass": 235,
-      "rate": 97.51,
+      "checks": 192,
+      "pass": 186,
+      "rate": 96.88,
       "byCheck": {
-        "AssassinsCutThird|damage": "83/86",
-        "AssassinsCutThird|energy": "152/155"
+        "AssassinsCutThird|damage": "65/68",
+        "AssassinsCutThird|energy": "121/124"
       }
     },
     {
@@ -1082,12 +882,12 @@
       "decision": "script",
       "mechanism": "finisher Radius 2.3 / Angle 110: Damage 16 + EnergyGain 5",
       "status": "script, gated",
-      "checks": 172,
-      "pass": 164,
-      "rate": 95.35,
+      "checks": 130,
+      "pass": 124,
+      "rate": 95.38,
       "byCheck": {
-        "AssassinsCutFourth|damage": "50/54",
-        "AssassinsCutFourth|energy": "114/118"
+        "AssassinsCutFourth|damage": "36/39",
+        "AssassinsCutFourth|energy": "88/91"
       }
     },
     {
@@ -1096,21 +896,21 @@
       "decision": "script",
       "mechanism": "BouncingProjectile: hit k DamageList 20/14/8 (DeadlyStar 21/15/9) + EnergyGain 4, Slow 0.3 / 1.5 s (+BurdeningWounds 2); TasteOfBlood return",
       "status": "script, gated",
-      "checks": 1476,
-      "pass": 1438,
-      "rate": 97.43,
+      "checks": 1277,
+      "pass": 1241,
+      "rate": 97.18,
       "byCheck": {
-        "ShadowStar|buff:Slow": "198/198",
-        "ShadowStar|damage": "167/169",
-        "ShadowStar|duration:Slow": "198/198",
-        "ShadowStar|energy": "196/196",
-        "ShadowStar|flight:hit": "114/118",
-        "ShadowStar|flight:other(consistent)": "7/7",
-        "ShadowStar|flight:rangeEnd": "34/37",
-        "ShadowStar|slowFactor:Slow": "198/198",
-        "ShadowStar|spawn:TasteOfBloodReturnProjectile": "66/89",
-        "ShadowStar|spawnPosition\u003c=0.15:TasteOfBloodReturnProjectile": "62/66",
-        "recall:Slow|explained": "198/200"
+        "ShadowStar|buff:Slow": "172/172",
+        "ShadowStar|damage": "149/151",
+        "ShadowStar|duration:Slow": "172/172",
+        "ShadowStar|energy": "169/169",
+        "ShadowStar|flight:hit": "95/98",
+        "ShadowStar|flight:other(consistent)": "6/6",
+        "ShadowStar|flight:rangeEnd": "26/29",
+        "ShadowStar|slowFactor:Slow": "172/172",
+        "ShadowStar|spawn:TasteOfBloodReturnProjectile": "56/78",
+        "ShadowStar|spawnPosition\u003c=0.15:TasteOfBloodReturnProjectile": "52/56",
+        "recall:Slow|explained": "172/174"
       }
     },
     {
@@ -1119,12 +919,12 @@
       "decision": "script",
       "mechanism": "rite TasteOfBlood: homing return; arrival heals HealingList 6/8/10 by bounce",
       "status": "script, partial",
-      "checks": 138,
-      "pass": 123,
-      "rate": 89.13,
+      "checks": 119,
+      "pass": 104,
+      "rate": 87.39,
       "byCheck": {
-        "TasteOfBloodReturnProjectile|heal(support)": "57/63",
-        "recall:spawn TasteOfBloodReturnProjectile|explained": "66/75"
+        "TasteOfBloodReturnProjectile|heal(support)": "48/54",
+        "recall:spawn TasteOfBloodReturnProjectile|explained": "56/65"
       }
     },
     {
@@ -1166,19 +966,19 @@
       "decision": "script",
       "mechanism": "flight; hit Damage 8 + EnergyGain 3 (+PowerHook 2-6); pull Knockback toward Jamila; HookShotDash by the host",
       "status": "script, partial",
-      "checks": 510,
-      "pass": 475,
-      "rate": 93.14,
+      "checks": 356,
+      "pass": 334,
+      "rate": 93.82,
       "byCheck": {
-        "HookShotProjectile|damage": "45/45",
-        "HookShotProjectile|duration:Knockback": "42/65",
-        "HookShotProjectile|energy": "53/53",
-        "HookShotProjectile|flight:hit": "62/65",
-        "HookShotProjectile|flight:other(consistent)": "9/9",
-        "HookShotProjectile|flight:rangeEnd": "35/36",
-        "HookShotProjectile|knockback:Knockback": "65/65",
-        "HookShotProjectile|knockback:targetWithin0.35": "65/65",
-        "recall:Knockback|explained": "99/107"
+        "HookShotProjectile|damage": "32/32",
+        "HookShotProjectile|duration:Knockback": "30/43",
+        "HookShotProjectile|energy": "33/33",
+        "HookShotProjectile|flight:hit": "41/43",
+        "HookShotProjectile|flight:other(consistent)": "6/6",
+        "HookShotProjectile|flight:rangeEnd": "29/30",
+        "HookShotProjectile|knockback:Knockback": "43/43",
+        "HookShotProjectile|knockback:targetWithin0.35": "43/43",
+        "recall:Knockback|explained": "77/83"
       }
     },
     {
@@ -1207,15 +1007,15 @@
       "decision": "script",
       "mechanism": "dash to TargetHit; end: MomentumStrike Immobilize 0.8 s (+BonusDamage 2)",
       "status": "script, partial",
-      "checks": 305,
-      "pass": 259,
-      "rate": 84.92,
+      "checks": 221,
+      "pass": 188,
+      "rate": 85.07,
       "byCheck": {
-        "HookShotDash|buff:Immobilize": "44/55",
-        "HookShotDash|damage": "62/74",
-        "HookShotDash|duration:Immobilize": "44/44",
-        "HookShotDash|energy": "65/78",
-        "recall:Immobilize|explained": "44/54"
+        "HookShotDash|buff:Immobilize": "29/36",
+        "HookShotDash|damage": "52/62",
+        "HookShotDash|duration:Immobilize": "29/29",
+        "HookShotDash|energy": "49/59",
+        "recall:Immobilize|explained": "29/35"
       }
     },
     {
@@ -1224,15 +1024,15 @@
       "decision": "script",
       "mechanism": "charged piercing dash; contact MinDamage 12..MaxDamage 20 by Duration charge + EnergyGain 4; Cripple GradualSlow 2 s",
       "status": "script, partial",
-      "checks": 253,
-      "pass": 166,
-      "rate": 65.61,
+      "checks": 212,
+      "pass": 140,
+      "rate": 66.04,
       "byCheck": {
-        "ElusiveStrikeCharged|buff:GradualSlow": "32/47",
-        "ElusiveStrikeCharged|damage": "23/55",
-        "ElusiveStrikeCharged|duration:GradualSlow": "32/32",
-        "ElusiveStrikeCharged|energy": "46/75",
-        "recall:GradualSlow|explained": "33/44"
+        "ElusiveStrikeCharged|buff:GradualSlow": "27/41",
+        "ElusiveStrikeCharged|damage": "21/47",
+        "ElusiveStrikeCharged|duration:GradualSlow": "27/27",
+        "ElusiveStrikeCharged|energy": "37/59",
+        "recall:GradualSlow|explained": "28/38"
       }
     },
     {
@@ -1255,14 +1055,14 @@
       "decision": "script",
       "mechanism": "wall jump after PreWaitTime 0.75: contact EnergyGain 4 + Incapacitate 2 s (+Cripple 0.5)",
       "status": "script, partial",
-      "checks": 280,
-      "pass": 225,
-      "rate": 80.36,
+      "checks": 212,
+      "pass": 181,
+      "rate": 85.38,
       "byCheck": {
-        "ElusiveStrikeWall2|buff:Incapacitate": "57/76",
-        "ElusiveStrikeWall2|duration:Incapacitate": "57/57",
-        "ElusiveStrikeWall2|energy": "48/66",
-        "recall:Incapacitate|explained": "63/81"
+        "ElusiveStrikeWall2|buff:Incapacitate": "46/56",
+        "ElusiveStrikeWall2|duration:Incapacitate": "46/46",
+        "ElusiveStrikeWall2|energy": "37/47",
+        "recall:Incapacitate|explained": "52/63"
       }
     },
     {
@@ -1286,14 +1086,14 @@
       "decision": "script",
       "mechanism": "rite QuickStrike recast: melee dash; Damage 6 (x0.5 per earlier hit) + EnergyGain 3, QuickStrikePhantomCutBuff, knockback 1.4/0.2",
       "status": "script, partial",
-      "checks": 86,
-      "pass": 57,
-      "rate": 66.28,
+      "checks": 65,
+      "pass": 43,
+      "rate": 66.15,
       "byCheck": {
-        "QuickStrike|buff:QuickStrikePhantomCutBuff": "15/19",
-        "QuickStrike|damage": "12/15",
-        "QuickStrike|energy": "15/19",
-        "recall:QuickStrikePhantomCutBuff|explained": "15/33"
+        "QuickStrike|buff:QuickStrikePhantomCutBuff": "11/14",
+        "QuickStrike|damage": "10/12",
+        "QuickStrike|energy": "11/14",
+        "recall:QuickStrikePhantomCutBuff|explained": "11/25"
       }
     },
     {
@@ -1317,14 +1117,14 @@
       "decision": "script",
       "mechanism": "Trance counter; counter: ShadowStalkStealth + ShadowStalkImmaterialBuff (+CrimsonBlur GradualHaste, ShroudOfShadows)",
       "status": "script, partial",
-      "checks": 266,
-      "pass": 244,
-      "rate": 91.73,
+      "checks": 202,
+      "pass": 188,
+      "rate": 93.07,
       "byCheck": {
-        "ShadowStalkTrance|buff:ShadowStalkImmaterialBuff": "61/68",
-        "ShadowStalkTrance|buff:ShadowStalkStealth": "61/68",
-        "recall:ShadowStalkImmaterialBuff|explained": "61/65",
-        "recall:ShadowStalkStealth|explained": "61/65"
+        "ShadowStalkTrance|buff:ShadowStalkImmaterialBuff": "47/50",
+        "ShadowStalkTrance|buff:ShadowStalkStealth": "47/50",
+        "recall:ShadowStalkImmaterialBuff|explained": "47/51",
+        "recall:ShadowStalkStealth|explained": "47/51"
       }
     },
     {
@@ -1333,15 +1133,15 @@
       "decision": "script",
       "mechanism": "stealth melee: Damage 14 + EnergyGain 4, PhantomCutBuff; DrawingBlood heal 13",
       "status": "script, gated",
-      "checks": 194,
-      "pass": 187,
-      "rate": 96.39,
+      "checks": 164,
+      "pass": 157,
+      "rate": 95.73,
       "byCheck": {
-        "ShadowStrike|buff:PhantomCutBuff": "38/39",
-        "ShadowStrike|damage": "38/39",
-        "ShadowStrike|energy": "38/39",
-        "ShadowStrike|heal(support)": "35/39",
-        "recall:PhantomCutBuff|explained": "38/38"
+        "ShadowStrike|buff:PhantomCutBuff": "32/33",
+        "ShadowStrike|damage": "32/33",
+        "ShadowStrike|energy": "32/33",
+        "ShadowStrike|heal(support)": "29/33",
+        "recall:PhantomCutBuff|explained": "32/32"
       }
     },
     {
@@ -1350,12 +1150,12 @@
       "decision": "script",
       "mechanism": "debuff 2 s; Duration end: Damage 22 (+PhantomBlades 9) to the holder",
       "status": "script, gated",
-      "checks": 59,
-      "pass": 59,
+      "checks": 48,
+      "pass": 48,
       "rate": 100,
       "byCheck": {
-        "PhantomCutBuff|damage": "36/36",
-        "QuickStrikePhantomCutBuff|damage": "23/23"
+        "PhantomCutBuff|damage": "31/31",
+        "QuickStrikePhantomCutBuff|damage": "17/17"
       }
     },
     {
@@ -1364,15 +1164,15 @@
       "decision": "script",
       "mechanism": "melee Radius 2.4: Damage 20 (+GoingForTheThroat 6), Stun 0.25 s (+0.35)",
       "status": "script, partial",
-      "checks": 113,
-      "pass": 107,
-      "rate": 94.69,
+      "checks": 90,
+      "pass": 84,
+      "rate": 93.33,
       "byCheck": {
-        "DeadlyBlow|buff:Stun": "24/25",
-        "DeadlyBlow|damage": "20/21",
-        "DeadlyBlow|duration:Stun": "24/24",
-        "DeadlyBlow|heal(support)": "15/19",
-        "recall:Stun|explained": "24/24"
+        "DeadlyBlow|buff:Stun": "19/20",
+        "DeadlyBlow|damage": "16/17",
+        "DeadlyBlow|duration:Stun": "19/19",
+        "DeadlyBlow|heal(support)": "11/15",
+        "recall:Stun|explained": "19/19"
       }
     },
     {
@@ -1394,11 +1194,11 @@
       "decision": "script",
       "mechanism": "clone channel (buff on the clone): 5 ticks x Damage 4 over 0.7 s to enemies within Range 2.1 in front",
       "status": "script, partial",
-      "checks": 73,
-      "pass": 69,
-      "rate": 94.52,
+      "checks": 63,
+      "pass": 59,
+      "rate": 93.65,
       "byCheck": {
-        "PhantomStrikeChannel|damage": "69/73"
+        "PhantomStrikeChannel|damage": "59/63"
       }
     }
   ],
@@ -1528,27 +1328,27 @@
   ],
   "checks": {
     "(mixed)|damage": {
-      "n": 7,
+      "n": 6,
       "pass": 4,
-      "rate": 57.14
+      "rate": 66.67
     },
     "(mixed)|energy": {
-      "n": 8,
+      "n": 6,
       "pass": 2,
-      "rate": 25
+      "rate": 33.33
     },
     "(none predicted)|damage": {
-      "n": 69,
+      "n": 56,
       "pass": 0,
       "rate": 0
     },
     "(none predicted)|energy": {
-      "n": 149,
+      "n": 110,
       "pass": 0,
       "rate": 0
     },
     "(none predicted)|heal(support)": {
-      "n": 4,
+      "n": 3,
       "pass": 0,
       "rate": 0
     },
@@ -1563,49 +1363,49 @@
       "rate": 100
     },
     "(target killed by the hit)|ShadowStar buff": {
-      "n": 11,
-      "pass": 11,
+      "n": 8,
+      "pass": 8,
       "rate": 100
     },
     "AssassinsCutFourth|damage": {
-      "n": 54,
-      "pass": 50,
-      "rate": 92.59
+      "n": 39,
+      "pass": 36,
+      "rate": 92.31
     },
     "AssassinsCutFourth|energy": {
-      "n": 118,
-      "pass": 114,
-      "rate": 96.61
+      "n": 91,
+      "pass": 88,
+      "rate": 96.7
     },
     "AssassinsCutSecond|damage": {
-      "n": 110,
-      "pass": 107,
-      "rate": 97.27
+      "n": 91,
+      "pass": 88,
+      "rate": 96.7
     },
     "AssassinsCutSecond|energy": {
-      "n": 184,
-      "pass": 181,
-      "rate": 98.37
+      "n": 147,
+      "pass": 144,
+      "rate": 97.96
     },
     "AssassinsCutThird|damage": {
-      "n": 86,
-      "pass": 83,
-      "rate": 96.51
+      "n": 68,
+      "pass": 65,
+      "rate": 95.59
     },
     "AssassinsCutThird|energy": {
-      "n": 155,
-      "pass": 152,
-      "rate": 98.06
+      "n": 124,
+      "pass": 121,
+      "rate": 97.58
     },
     "AssassinsCut|damage": {
-      "n": 179,
-      "pass": 175,
-      "rate": 97.77
+      "n": 149,
+      "pass": 146,
+      "rate": 97.99
     },
     "AssassinsCut|energy": {
-      "n": 253,
-      "pass": 249,
-      "rate": 98.42
+      "n": 207,
+      "pass": 204,
+      "rate": 98.55
     },
     "BloodKunaiReturnProjectile|heal(support)": {
       "n": 2,
@@ -1643,24 +1443,24 @@
       "rate": 100
     },
     "DeadlyBlow|buff:Stun": {
-      "n": 25,
-      "pass": 24,
-      "rate": 96
+      "n": 20,
+      "pass": 19,
+      "rate": 95
     },
     "DeadlyBlow|damage": {
-      "n": 21,
-      "pass": 20,
-      "rate": 95.24
+      "n": 17,
+      "pass": 16,
+      "rate": 94.12
     },
     "DeadlyBlow|duration:Stun": {
-      "n": 24,
-      "pass": 24,
+      "n": 19,
+      "pass": 19,
       "rate": 100
     },
     "DeadlyBlow|heal(support)": {
-      "n": 19,
-      "pass": 15,
-      "rate": 78.95
+      "n": 15,
+      "pass": 11,
+      "rate": 73.33
     },
     "ElusiveStrikeChargedExtended|damage": {
       "n": 14,
@@ -1673,24 +1473,24 @@
       "rate": 100
     },
     "ElusiveStrikeCharged|buff:GradualSlow": {
-      "n": 47,
-      "pass": 32,
-      "rate": 68.09
+      "n": 41,
+      "pass": 27,
+      "rate": 65.85
     },
     "ElusiveStrikeCharged|damage": {
-      "n": 55,
-      "pass": 23,
-      "rate": 41.82
+      "n": 47,
+      "pass": 21,
+      "rate": 44.68
     },
     "ElusiveStrikeCharged|duration:GradualSlow": {
-      "n": 32,
-      "pass": 32,
+      "n": 27,
+      "pass": 27,
       "rate": 100
     },
     "ElusiveStrikeCharged|energy": {
-      "n": 75,
-      "pass": 46,
-      "rate": 61.33
+      "n": 59,
+      "pass": 37,
+      "rate": 62.71
     },
     "ElusiveStrikeWall2Extended|buff:Incapacitate": {
       "n": 12,
@@ -1708,39 +1508,39 @@
       "rate": 54.55
     },
     "ElusiveStrikeWall2|buff:Incapacitate": {
-      "n": 76,
-      "pass": 57,
-      "rate": 75
+      "n": 56,
+      "pass": 46,
+      "rate": 82.14
     },
     "ElusiveStrikeWall2|duration:Incapacitate": {
-      "n": 57,
-      "pass": 57,
+      "n": 46,
+      "pass": 46,
       "rate": 100
     },
     "ElusiveStrikeWall2|energy": {
-      "n": 66,
-      "pass": 48,
-      "rate": 72.73
+      "n": 47,
+      "pass": 37,
+      "rate": 78.72
     },
     "HookShotDash|buff:Immobilize": {
-      "n": 55,
-      "pass": 44,
-      "rate": 80
+      "n": 36,
+      "pass": 29,
+      "rate": 80.56
     },
     "HookShotDash|damage": {
-      "n": 74,
-      "pass": 62,
-      "rate": 83.78
+      "n": 62,
+      "pass": 52,
+      "rate": 83.87
     },
     "HookShotDash|duration:Immobilize": {
-      "n": 44,
-      "pass": 44,
+      "n": 29,
+      "pass": 29,
       "rate": 100
     },
     "HookShotDash|energy": {
-      "n": 78,
-      "pass": 65,
-      "rate": 83.33
+      "n": 59,
+      "pass": 49,
+      "rate": 83.05
     },
     "HookShotExtendedProjectile|damage": {
       "n": 30,
@@ -1783,54 +1583,54 @@
       "rate": 97.06
     },
     "HookShotProjectile|damage": {
-      "n": 45,
-      "pass": 45,
+      "n": 32,
+      "pass": 32,
       "rate": 100
     },
     "HookShotProjectile|duration:Knockback": {
-      "n": 65,
-      "pass": 42,
-      "rate": 64.62
+      "n": 43,
+      "pass": 30,
+      "rate": 69.77
     },
     "HookShotProjectile|energy": {
-      "n": 53,
-      "pass": 53,
+      "n": 33,
+      "pass": 33,
       "rate": 100
     },
     "HookShotProjectile|flight:hit": {
-      "n": 65,
-      "pass": 62,
-      "rate": 95.38
+      "n": 43,
+      "pass": 41,
+      "rate": 95.35
     },
     "HookShotProjectile|flight:other(consistent)": {
-      "n": 9,
-      "pass": 9,
+      "n": 6,
+      "pass": 6,
       "rate": 100
     },
     "HookShotProjectile|flight:rangeEnd": {
-      "n": 36,
-      "pass": 35,
-      "rate": 97.22
+      "n": 30,
+      "pass": 29,
+      "rate": 96.67
     },
     "HookShotProjectile|knockback:Knockback": {
-      "n": 65,
-      "pass": 65,
+      "n": 43,
+      "pass": 43,
       "rate": 100
     },
     "HookShotProjectile|knockback:targetWithin0.35": {
-      "n": 65,
-      "pass": 65,
+      "n": 43,
+      "pass": 43,
       "rate": 100
     },
     "PhantomCutBuff|damage": {
-      "n": 36,
-      "pass": 36,
+      "n": 31,
+      "pass": 31,
       "rate": 100
     },
     "PhantomStrikeChannel|damage": {
-      "n": 73,
-      "pass": 69,
-      "rate": 94.52
+      "n": 63,
+      "pass": 59,
+      "rate": 93.65
     },
     "PuncturingStrike|buff:GradualSlow": {
       "n": 3,
@@ -1848,37 +1648,37 @@
       "rate": 0
     },
     "QuickStrikePhantomCutBuff|damage": {
-      "n": 23,
-      "pass": 23,
+      "n": 17,
+      "pass": 17,
       "rate": 100
     },
     "QuickStrike|buff:QuickStrikePhantomCutBuff": {
-      "n": 19,
-      "pass": 15,
-      "rate": 78.95
+      "n": 14,
+      "pass": 11,
+      "rate": 78.57
     },
     "QuickStrike|damage": {
-      "n": 15,
-      "pass": 12,
-      "rate": 80
+      "n": 12,
+      "pass": 10,
+      "rate": 83.33
     },
     "QuickStrike|energy": {
-      "n": 19,
-      "pass": 15,
-      "rate": 78.95
+      "n": 14,
+      "pass": 11,
+      "rate": 78.57
     },
     "ShadowStalkTrance|buff:ShadowStalkImmaterialBuff": {
-      "n": 68,
-      "pass": 61,
-      "rate": 89.71
+      "n": 50,
+      "pass": 47,
+      "rate": 94
     },
     "ShadowStalkTrance|buff:ShadowStalkStealth": {
-      "n": 68,
-      "pass": 61,
-      "rate": 89.71
+      "n": 50,
+      "pass": 47,
+      "rate": 94
     },
     "ShadowStar bounce|flight:hit": {
-      "n": 114,
+      "n": 105,
       "pass": 0,
       "rate": 0
     },
@@ -1893,128 +1693,128 @@
       "rate": 0
     },
     "ShadowStar|buff:Slow": {
-      "n": 198,
-      "pass": 198,
+      "n": 172,
+      "pass": 172,
       "rate": 100
     },
     "ShadowStar|damage": {
-      "n": 169,
-      "pass": 167,
-      "rate": 98.82
+      "n": 151,
+      "pass": 149,
+      "rate": 98.68
     },
     "ShadowStar|duration:Slow": {
-      "n": 198,
-      "pass": 198,
+      "n": 172,
+      "pass": 172,
       "rate": 100
     },
     "ShadowStar|energy": {
-      "n": 196,
-      "pass": 196,
+      "n": 169,
+      "pass": 169,
       "rate": 100
     },
     "ShadowStar|flight:hit": {
-      "n": 118,
-      "pass": 114,
-      "rate": 96.61
+      "n": 98,
+      "pass": 95,
+      "rate": 96.94
     },
     "ShadowStar|flight:other(consistent)": {
-      "n": 7,
-      "pass": 7,
+      "n": 6,
+      "pass": 6,
       "rate": 100
     },
     "ShadowStar|flight:rangeEnd": {
-      "n": 37,
-      "pass": 34,
-      "rate": 91.89
+      "n": 29,
+      "pass": 26,
+      "rate": 89.66
     },
     "ShadowStar|slowFactor:Slow": {
-      "n": 198,
-      "pass": 198,
+      "n": 172,
+      "pass": 172,
       "rate": 100
     },
     "ShadowStar|spawn:TasteOfBloodReturnProjectile": {
-      "n": 89,
-      "pass": 66,
-      "rate": 74.16
+      "n": 78,
+      "pass": 56,
+      "rate": 71.79
     },
     "ShadowStar|spawnPosition\u003c=0.15:TasteOfBloodReturnProjectile": {
-      "n": 66,
-      "pass": 62,
-      "rate": 93.94
+      "n": 56,
+      "pass": 52,
+      "rate": 92.86
     },
     "ShadowStrike|buff:PhantomCutBuff": {
-      "n": 39,
-      "pass": 38,
-      "rate": 97.44
+      "n": 33,
+      "pass": 32,
+      "rate": 96.97
     },
     "ShadowStrike|damage": {
-      "n": 39,
-      "pass": 38,
-      "rate": 97.44
+      "n": 33,
+      "pass": 32,
+      "rate": 96.97
     },
     "ShadowStrike|energy": {
-      "n": 39,
-      "pass": 38,
-      "rate": 97.44
+      "n": 33,
+      "pass": 32,
+      "rate": 96.97
     },
     "ShadowStrike|heal(support)": {
-      "n": 39,
-      "pass": 35,
-      "rate": 89.74
+      "n": 33,
+      "pass": 29,
+      "rate": 87.88
     },
     "TasteOfBloodReturnProjectile|heal(support)": {
-      "n": 63,
-      "pass": 57,
-      "rate": 90.48
+      "n": 54,
+      "pass": 48,
+      "rate": 88.89
     },
     "recall:GradualSlow|explained": {
-      "n": 44,
-      "pass": 33,
-      "rate": 75
+      "n": 38,
+      "pass": 28,
+      "rate": 73.68
     },
     "recall:Immobilize|explained": {
-      "n": 54,
-      "pass": 44,
-      "rate": 81.48
+      "n": 35,
+      "pass": 29,
+      "rate": 82.86
     },
     "recall:Incapacitate|explained": {
-      "n": 81,
-      "pass": 63,
-      "rate": 77.78
+      "n": 63,
+      "pass": 52,
+      "rate": 82.54
     },
     "recall:Knockback|explained": {
-      "n": 107,
-      "pass": 99,
-      "rate": 92.52
+      "n": 83,
+      "pass": 77,
+      "rate": 92.77
     },
     "recall:PhantomCutBuff|explained": {
-      "n": 38,
-      "pass": 38,
+      "n": 32,
+      "pass": 32,
       "rate": 100
     },
     "recall:QuickStrikePhantomCutBuff|explained": {
-      "n": 33,
-      "pass": 15,
-      "rate": 45.45
+      "n": 25,
+      "pass": 11,
+      "rate": 44
     },
     "recall:ShadowStalkImmaterialBuff|explained": {
-      "n": 65,
-      "pass": 61,
-      "rate": 93.85
+      "n": 51,
+      "pass": 47,
+      "rate": 92.16
     },
     "recall:ShadowStalkStealth|explained": {
-      "n": 65,
-      "pass": 61,
-      "rate": 93.85
+      "n": 51,
+      "pass": 47,
+      "rate": 92.16
     },
     "recall:Slow|explained": {
-      "n": 200,
-      "pass": 198,
-      "rate": 99
+      "n": 174,
+      "pass": 172,
+      "rate": 98.85
     },
     "recall:Stun|explained": {
-      "n": 24,
-      "pass": 24,
+      "n": 19,
+      "pass": 19,
       "rate": 100
     },
     "recall:Weaken|explained": {
@@ -2028,9 +1828,9 @@
       "rate": 100
     },
     "recall:spawn TasteOfBloodReturnProjectile|explained": {
-      "n": 75,
-      "pass": 66,
-      "rate": 88
+      "n": 65,
+      "pass": 56,
+      "rate": 86.15
     }
   },
   "distributions": {
@@ -2059,153 +1859,64 @@
       "max": 3.724
     },
     "HookShotProjectile knockback TargetPosition error (m)": {
-      "n": 65,
+      "n": 43,
       "median": 0.063,
       "p90": 0.099,
       "max": 0.156
     },
     "HookShotProjectile knockback TargetPosition error without input influence (m)": {
-      "n": 65,
+      "n": 43,
       "median": 0.063,
       "p90": 0.099,
       "max": 0.156
     },
     "HookShotProjectile knockback |TargetPosition - P0post| (m)": {
-      "n": 65,
-      "median": 2.22,
-      "p90": 3.207,
+      "n": 43,
+      "median": 2.423,
+      "p90": 3.259,
       "max": 4.539
     },
     "ShadowStar -\u003e TasteOfBloodReturnProjectile spawn position error (m)": {
-      "n": 66,
-      "median": 0.05,
-      "p90": 0.125,
+      "n": 56,
+      "median": 0.042,
+      "p90": 0.138,
       "max": 0.228
     }
   },
   "failures": {
     "ShadowStar bounce|flight:hit": [
-      "240325-061509 t2590 recorded hit 7:1 predicted Hit@87561 11:1",
-      "240325-061509 t2598 recorded hit 12:1 predicted Hit@87866 7:1",
-      "240325-061509 t2877 recorded hit 12:1 predicted Hit@97330 7:1",
-      "240325-061509 t2885 recorded hit 7:1 predicted Hit@97602 12:1",
-      "240402-044051 t1274 recorded hit 228:1 predicted Hit@42985 228:1",
-      "240402-044051 t2987 recorded hit 28:1 predicted Hit@100927 16:1",
-      "240402-044051 t6714 recorded hit 363:2 predicted Hit@224972 350:2",
-      "240402-044051 t6722 recorded hit 350:2 predicted Hit@225243 363:2",
-      "240402-044051 t7464 recorded hit 122:3 predicted Hit@249614 122:3",
       "240724-043212 t1277 recorded hit 11:1 predicted Hit@43095 11:1",
       "240724-043212 t1286 recorded hit 13:1 predicted Hit@43333 11:1",
       "240724-043212 t3953 recorded hit 691:1 predicted Hit@132089 687:1",
       "240724-043212 t3962 recorded hit 693:1 predicted Hit@132394 691:1",
       "240724-043212 t5205 recorded hit 663:1 predicted Hit@174607 669:1",
-      "240724-043212 t5212 recorded hit 669:1 predicted Hit@174844 663:1"
-    ],
-    "HookShotProjectile|flight:hit": [
-      "240325-061509 t2716 recorded hit 11:1 predicted none",
-      "240724-043212 t11822 recorded hit 182:3 predicted Hit@394924 182:3",
-      "240724-043212 t12366 recorded hit 632:3 predicted Hit@413375 632:3"
+      "240724-043212 t5212 recorded hit 669:1 predicted Hit@174844 663:1",
+      "240724-043212 t8837 recorded hit 543:2 predicted Hit@295072 540:2",
+      "240724-043212 t8846 recorded hit 540:2 predicted Hit@295445 543:2",
+      "240724-043212 t10184 recorded hit 244:3 predicted Hit@339124 242:3",
+      "240724-043212 t10193 recorded hit 242:3 predicted Hit@339429 244:3",
+      "240724-043212 t12128 recorded hit 197:3 predicted Hit@405032 182:3",
+      "240724-051532 t5782 recorded hit 604:2 predicted Hit@195929 604:2",
+      "240724-051532 t5789 recorded hit 636:2 predicted Hit@196132 636:2",
+      "240724-051532 t8876 recorded hit 680:3 predicted Hit@299043 840:2",
+      "240724-051532 t8886 recorded hit 877:2 predicted Hit@299348 680:3"
     ],
     "HookShotProjectile|duration:Knockback": [
-      "240325-061509 t2716 recorded 0.349999994039536 predicted 0.3623658",
-      "240325-061509 t3038 recorded 0.150000005960464 predicted 0.1587354",
-      "240325-061509 t7319 recorded 0.209999993443489 predicted 0.2190263",
-      "240325-061509 t7599 recorded 0.280000001192093 predicted 0.2884156",
-      "240325-061509 t8232 recorded 0.449999988079071 predicted 0.4570952",
-      "240402-044051 t573 recorded 0.189999997615814 predicted 0.1799107",
-      "240402-044051 t652 recorded 0.319999992847443 predicted 0.3266291",
-      "240402-044051 t1507 recorded 0.129999995231628 predicted 0.1381026",
-      "240402-044051 t3003 recorded 0.200000002980232 predicted 0.2175382",
-      "240402-044051 t5561 recorded 0.439999997615814 predicted 0.4316282",
       "240724-043212 t2195 recorded 0.430000007152557 predicted 0.4360968",
       "240724-043212 t5922 recorded 0.360000014305115 predicted 0.3704795",
       "240724-051532 t662 recorded 0.0900000035762787 predicted 0.11",
       "240724-051532 t3019 recorded 0.449999988079071 predicted 0.4584362",
-      "240724-051532 t12691 recorded 0.340000003576279 predicted 0.351243"
-    ],
-    "ElusiveStrikeWall2|energy": [
-      "240325-061509 t2830 38:1 dEnergy 4 predicted 8 [ElusiveStrikeWall2:4, ElusiveStrikeWall2:4]",
-      "240325-061509 t7991 715:1 dEnergy 0 predicted 4 [ElusiveStrikeWall2:4]",
-      "240402-044051 t928 22:1 dEnergy 0 predicted 4 [ElusiveStrikeWall2:4]",
-      "240402-044051 t2619 22:1 dEnergy 0 predicted 4 [ElusiveStrikeWall2:4]",
-      "240402-044051 t3494 22:1 dEnergy 0 predicted 4 [ElusiveStrikeWall2:4]",
-      "240402-044051 t4758 351:2 dEnergy 0 predicted 4 [ElusiveStrikeWall2:4]",
-      "240402-044051 t7295 117:3 dEnergy 0 predicted 4 [ElusiveStrikeWall2:4]",
-      "240402-044051 t8715 117:3 dEnergy 0 predicted 4 [ElusiveStrikeWall2:4]",
-      "240724-043212 t11610 231:3 dEnergy 0 predicted 4 [ElusiveStrikeWall2:4]",
-      "240724-051532 t639 26:1 dEnergy 0 predicted 4 [ElusiveStrikeWall2:4]",
-      "240724-051532 t8025 884:2 dEnergy 0 predicted 4 [ElusiveStrikeWall2:4]",
-      "240724-051532 t20994 788:7 dEnergy 0 predicted 4 [ElusiveStrikeWall2:4]",
-      "240724-051532 t25271 788:7 dEnergy 0 predicted 3 [ElusiveStrikeWall2:4]",
-      "250714-050343 t1224 32:1 dEnergy 0 predicted 4 [ElusiveStrikeWall2:4]",
-      "250714-050343 t8687 401:3 dEnergy 8 predicted 4 [ElusiveStrikeWall2:4]"
-    ],
-    "ElusiveStrikeWall2|buff:Incapacitate": [
-      "240325-061509 t2830 predicted Incapacitate on 12:1(ArenaDummy) (Incapacitate); recorded owned spawns this tick: Incapacitate-\u003e7:1,EffectEventSpell-\u003e7:1,EffectEventSpell-\u003e7:1",
-      "240325-061509 t7991 predicted Incapacitate on 703:1(FrostMage) (Incapacitate); recorded owned spawns this tick: ",
-      "240402-044051 t928 predicted Incapacitate on 123:1(ArenaDummy) (Incapacitate); recorded owned spawns this tick: ",
-      "240402-044051 t1470 predicted Incapacitate on 341:1(ArenaDummy) (Incapacitate); recorded owned spawns this tick: EffectEventSpell-\u003e341:1,EffectEventSpell-\u003e341:1",
-      "240402-044051 t2619 predicted Incapacitate on 28:1(FrostMage) (Incapacitate); recorded owned spawns this tick: ",
-      "240402-044051 t3494 predicted Incapacitate on 28:1(FrostMage) (Incapacitate); recorded owned spawns this tick: ",
-      "240402-044051 t4758 predicted Incapacitate on 373:2(ArenaDummy) (Incapacitate); recorded owned spawns this tick: ",
-      "240402-044051 t7295 predicted Incapacitate on 122:3(ArenaDummy) (Incapacitate); recorded owned spawns this tick: ",
-      "240402-044051 t8715 predicted Incapacitate on 99:3(Thorn) (Incapacitate); recorded owned spawns this tick: ",
-      "240724-043212 t11610 predicted Incapacitate on 197:3(Glutton) (Incapacitate); recorded owned spawns this tick: ",
-      "240724-051532 t639 predicted Incapacitate on 15:1(ArenaDummy) (Incapacitate); recorded owned spawns this tick: ",
-      "240724-051532 t5514 predicted Incapacitate on 38:1(Gunner) (Incapacitate); recorded owned spawns this tick: ",
-      "240724-051532 t8025 predicted Incapacitate on 877:2(Gunner) (Incapacitate); recorded owned spawns this tick: ",
-      "240724-051532 t20994 predicted Incapacitate on 838:7(ArenaDummy) (Incapacitate); recorded owned spawns this tick: ",
-      "240724-051532 t25271 predicted Incapacitate on 806:7(MirrorMage) (Incapacitate); recorded owned spawns this tick: "
-    ],
-    "AssassinsCutFourth|damage": [
-      "240325-061509 t4195 38:1 dDamage 0 predicted 16 [AssassinsCutFourth-\u003e20:1(Spearmaster):16]",
-      "240724-043212 t8605 545:2 dDamage 0 predicted 16 [AssassinsCutFourth-\u003e540:2(Glutton):16]",
-      "240724-043212 t9271 545:2 dDamage 0 predicted 16 [AssassinsCutFourth-\u003e540:2(Glutton):16]",
-      "250714-050343 t6967 655:2 dDamage 0 predicted 16 [AssassinsCutFourth-\u003e616:2(Ravener):16]"
-    ],
-    "AssassinsCutFourth|energy": [
-      "240325-061509 t4195 38:1 dEnergy 0 predicted 5 [AssassinsCutFourth:5]",
-      "240724-043212 t8605 545:2 dEnergy 0 predicted 5 [AssassinsCutFourth:5]",
-      "240724-043212 t9271 545:2 dEnergy 0 predicted 5 [AssassinsCutFourth:5]",
-      "250714-050343 t6967 655:2 dEnergy 0 predicted 5 [AssassinsCutFourth:5]"
-    ],
-    "ElusiveStrikeCharged|damage": [
-      "240325-061509 t4226 38:1 dDamage 15 predicted 14.8 [ElusiveStrikeCharged-\u003e20:1(Spearmaster):14.8]",
-      "240325-061509 t8493 715:1 dDamage 15.5 predicted 15.2 [ElusiveStrikeCharged-\u003e697:1(Spearmaster):15.2]",
-      "240402-044051 t4092 22:1 dDamage 0 predicted 12 [ElusiveStrikeCharged-\u003e16:1(Thorn):12]",
-      "240402-044051 t5928 351:2 dDamage 0 predicted 15.6 [ElusiveStrikeCharged-\u003e350:2(Thorn):15.6]",
-      "240402-044051 t6729 351:2 dDamage 0 predicted 13.6 [ElusiveStrikeCharged-\u003e350:2(Thorn):13.6]",
-      "240402-044051 t8183 117:3 dDamage 0 predicted 14.8 [ElusiveStrikeCharged-\u003e99:3(Thorn):14.8]",
-      "240724-043212 t2367 26:1 dDamage 0 predicted 14 [ElusiveStrikeCharged-\u003e20:1(Glutton):14]",
-      "240724-043212 t8715 545:2 dDamage 0 predicted 20 [ElusiveStrikeCharged-\u003e543:2(FrostMage):20]",
-      "240724-043212 t9418 545:2 dDamage 17.9 predicted 17.6 [ElusiveStrikeCharged-\u003e540:2(Glutton):17.6]",
-      "240724-043212 t9421 545:2 dDamage 0 predicted 17.6 [ElusiveStrikeCharged-\u003e72:3(RiteOfAirObject):17.6]",
-      "240724-051532 t8601 884:2 dDamage 0 predicted 20 [ElusiveStrikeCharged-\u003e840:2(MirrorMage):20]",
-      "240724-051532 t10990 884:2 dDamage 0 predicted 20 [ElusiveStrikeCharged-\u003e877:2(Gunner):20]",
-      "240724-051532 t11262 884:2 dDamage 0 predicted 13.2 [ElusiveStrikeCharged-\u003e877:2(Gunner):13.2]",
-      "240724-051532 t12827 765:4 dDamage 17.8 predicted 17.6 [ElusiveStrikeCharged-\u003e642:4(Gunner):17.6]",
-      "240724-051532 t13118 765:4 dDamage 0 predicted 20 [ElusiveStrikeCharged-\u003e642:4(Gunner):20]"
-    ],
-    "(none predicted)|energy": [
-      "240325-061509 t4483 38:1 dEnergy 8 predicted 0 []",
-      "240325-061509 t4500 38:1 dEnergy 8 predicted 0 []",
-      "240325-061509 t4847 38:1 dEnergy 25 predicted 0 []",
-      "240325-061509 t7604 715:1 dEnergy 3 predicted 0 []",
-      "240325-061509 t7744 715:1 dEnergy 8 predicted 0 []",
-      "240325-061509 t7775 715:1 dEnergy 8 predicted 0 []",
-      "240325-061509 t7990 715:1 dEnergy 4 predicted 0 []",
-      "240325-061509 t8512 715:1 dEnergy 8 predicted 0 []",
-      "240325-061509 t8745 715:1 dEnergy 25 predicted 0 []",
-      "240325-061509 t11152 30:2 dEnergy 3 predicted 0 []",
-      "240325-061509 t11364 30:2 dEnergy 3 predicted 0 []",
-      "240325-061509 t11594 30:2 dEnergy 25 predicted 0 []",
-      "240325-061509 t11720 30:2 dEnergy 8 predicted 0 []",
-      "240402-044051 t576 22:1 dEnergy 3 predicted 0 []",
-      "240402-044051 t893 22:1 dEnergy 4 predicted 0 []"
+      "240724-051532 t12691 recorded 0.340000003576279 predicted 0.351243",
+      "240724-051532 t16640 recorded 0.330000013113022 predicted 0.3414817",
+      "240724-051532 t18767 recorded 0.300000011920929 predicted 0.3127103",
+      "240724-051532 t24520 recorded 0.469999998807907 predicted 0.4619232",
+      "240724-051532 t24805 recorded 0.439999997615814 predicted 0.4315931",
+      "250714-050343 t1685 recorded 0.310000002384186 predicted 0.317201",
+      "250714-050343 t3490 recorded 0.259999990463257 predicted 0.2755367",
+      "250714-050343 t5914 recorded 0.0900000035762787 predicted 0.11",
+      "250714-050343 t9468 recorded 0.270000010728836 predicted 0.25981"
     ],
     "HookShotDash|damage": [
-      "240325-061509 t7603 715:1 dDamage 0 predicted 10 [HookShotDash-\u003e703:1(FrostMage):10]",
-      "240325-061509 t11151 30:2 dDamage 0 predicted 10 [HookShotDash-\u003e680:2(Spearmaster):10]",
       "240724-043212 t2202 26:1 dDamage 0 predicted 10 [HookShotDash-\u003e38:1(FrostMage):10]",
       "240724-051532 t19118 360:6 dDamage 0 predicted 10 [HookShotDash-\u003e343:6(Gunner):10]",
       "240724-051532 t22712 788:7 dDamage 0 predicted 10 [HookShotDash-\u003e825:7(Gunner):10]",
@@ -2218,9 +1929,6 @@
       "250729-183454 t13133 400:3 dDamage 0 predicted 8 [HookShotDash-\u003e399:3(FrostMage):8]"
     ],
     "HookShotDash|energy": [
-      "240325-061509 t7603 715:1 dEnergy 0 predicted 3 [HookShotDash:3]",
-      "240325-061509 t11151 30:2 dEnergy 0 predicted 3 [HookShotDash:3]",
-      "240402-044051 t575 22:1 dEnergy 0 predicted 3 [HookShotDash:3]",
       "240724-043212 t2202 26:1 dEnergy 0 predicted 3 [HookShotDash:3]",
       "240724-051532 t16645 360:6 dEnergy 0 predicted 3 [HookShotDash:3]",
       "240724-051532 t19118 360:6 dEnergy 0 predicted 3 [HookShotDash:3]",
@@ -2233,10 +1941,6 @@
       "250729-183454 t12079 400:3 dEnergy 0 predicted 3 [HookShotDash:3]"
     ],
     "HookShotDash|buff:Immobilize": [
-      "240325-061509 t7603 predicted Immobilize on 703:1(FrostMage) (MomentumStrike); recorded owned spawns this tick: ",
-      "240325-061509 t11151 predicted Immobilize on 680:2(Spearmaster) (MomentumStrike); recorded owned spawns this tick: ",
-      "240402-044051 t6650 predicted Immobilize on 350:2(Thorn) (MomentumStrike); recorded owned spawns this tick: HookShotDash-\u003e351:2,Knockback-\u003e350:2",
-      "240402-044051 t7415 predicted Immobilize on 125:3(ArenaDummy) (MomentumStrike); recorded owned spawns this tick: HookShotDash-\u003e117:3,Knockback-\u003e125:3",
       "240724-043212 t2202 predicted Immobilize on 38:1(FrostMage) (MomentumStrike); recorded owned spawns this tick: ",
       "240724-051532 t16645 predicted Immobilize on 262:6(ArenaDummy) (MomentumStrike); recorded owned spawns this tick: ",
       "240724-051532 t19118 predicted Immobilize on 343:6(Gunner) (MomentumStrike); recorded owned spawns this tick: ",
@@ -2246,27 +1950,40 @@
       "250714-050343 t5914 predicted Immobilize on 670:2(ArenaDummy) (MomentumStrike); recorded owned spawns this tick: HookShotDash-\u003e655:2,Knockback-\u003e670:2"
     ],
     "(none predicted)|damage": [
-      "240325-061509 t7604 715:1 dDamage 10 predicted 0 []",
-      "240325-061509 t8299 715:1 dDamage 14 predicted 0 []",
-      "240325-061509 t8344 715:1 dDamage 18 predicted 0 []",
-      "240325-061509 t11152 30:2 dDamage 10 predicted 0 []",
-      "240325-061509 t11364 30:2 dDamage 6 predicted 0 []",
-      "240402-044051 t2804 22:1 dDamage 6 predicted 0 []",
-      "240402-044051 t3233 22:1 dDamage 6 predicted 0 []",
-      "240402-044051 t3559 22:1 dDamage 6 predicted 0 []",
-      "240402-044051 t4093 22:1 dDamage 12.1 predicted 0 []",
-      "240402-044051 t5929 351:2 dDamage 15.9 predicted 0 []",
-      "240402-044051 t6651 351:2 dDamage 10 predicted 0 []",
-      "240402-044051 t8184 117:3 dDamage 15.1 predicted 0 []",
-      "240402-044051 t8763 117:3 dDamage 6 predicted 0 []",
       "240724-043212 t2203 26:1 dDamage 10 predicted 0 []",
-      "240724-043212 t2368 26:1 dDamage 14 predicted 0 []"
+      "240724-043212 t2368 26:1 dDamage 14 predicted 0 []",
+      "240724-043212 t6464 675:1 dDamage 4 predicted 0 []",
+      "240724-043212 t6473 675:1 dDamage 4 predicted 0 []",
+      "240724-043212 t8716 545:2 dDamage 20 predicted 0 []",
+      "240724-043212 t8719 545:2 dDamage 20 predicted 0 []",
+      "240724-043212 t9422 545:2 dDamage 18 predicted 0 []",
+      "240724-043212 t11584 231:3 dDamage 15.5 predicted 0 []",
+      "240724-043212 t12138 231:3 dDamage 11 predicted 0 []",
+      "240724-051532 t5547 26:1 dDamage 18 predicted 0 []",
+      "240724-051532 t8602 884:2 dDamage 20 predicted 0 []",
+      "240724-051532 t8656 884:2 dDamage 6 predicted 0 []",
+      "240724-051532 t9613 884:2 dDamage 6 predicted 0 []",
+      "240724-051532 t10257 884:2 dDamage 18 predicted 0 []",
+      "240724-051532 t10991 884:2 dDamage 20 predicted 0 []"
+    ],
+    "(none predicted)|energy": [
+      "240724-043212 t2203 26:1 dEnergy 3 predicted 0 []",
+      "240724-043212 t2368 26:1 dEnergy 4 predicted 0 []",
+      "240724-043212 t2585 26:1 dEnergy 25 predicted 0 []",
+      "240724-043212 t5314 675:1 dEnergy 25 predicted 0 []",
+      "240724-043212 t5413 675:1 dEnergy 8 predicted 0 []",
+      "240724-043212 t5945 675:1 dEnergy 25 predicted 0 []",
+      "240724-043212 t8716 545:2 dEnergy 4 predicted 0 []",
+      "240724-043212 t8719 545:2 dEnergy 4 predicted 0 []",
+      "240724-043212 t8884 545:2 dEnergy 8 predicted 0 []",
+      "240724-043212 t8899 545:2 dEnergy 8 predicted 0 []",
+      "240724-043212 t10105 231:3 dEnergy 4 predicted 0 []",
+      "240724-043212 t11584 231:3 dEnergy 4 predicted 0 []",
+      "240724-043212 t12138 231:3 dEnergy 4 predicted 0 []",
+      "240724-043212 t12391 231:3 dEnergy 25 predicted 0 []",
+      "240724-043212 t12644 231:3 dEnergy 8 predicted 0 []"
     ],
     "recall:Immobilize|explained": [
-      "240325-061509 t7604 Immobilize on 703:1(FrostMage) ability HookShotAbility Duration 0.800000011920929",
-      "240325-061509 t11152 Immobilize on 680:2(Spearmaster) ability HookShotAbility Duration 0.800000011920929",
-      "240402-044051 t6651 Immobilize on 350:2(Thorn) ability HookShotAbility Duration 0.800000011920929",
-      "240402-044051 t7416 Immobilize on 125:3(ArenaDummy) ability HookShotAbility Duration 0.800000011920929",
       "240724-043212 t2203 Immobilize on 38:1(FrostMage) ability HookShotAbility Duration 0.800000011920929",
       "240724-051532 t16646 Immobilize on 262:6(ArenaDummy) ability HookShotAbility Duration 0.800000011920929",
       "240724-051532 t19119 Immobilize on 343:6(Gunner) ability HookShotAbility Duration 0.800000011920929",
@@ -2274,59 +1991,24 @@
       "240724-051532 t24034 Immobilize on 806:7(MirrorMage) ability HookShotAbility Duration 0.800000011920929",
       "250714-050343 t5915 Immobilize on 670:2(ArenaDummy) ability HookShotAbility Duration 0.800000011920929"
     ],
-    "recall:Incapacitate|explained": [
-      "240325-061509 t7990 Incapacitate on 703:1(FrostMage) ability ElusiveStrikeChargedAbility Duration 2.5",
-      "240402-044051 t927 Incapacitate on 123:1(ArenaDummy) ability ElusiveStrikeChargedAbility Duration 2",
-      "240402-044051 t2618 Incapacitate on 28:1(FrostMage) ability ElusiveStrikeChargedAbility Duration 2",
-      "240402-044051 t3493 Incapacitate on 28:1(FrostMage) ability ElusiveStrikeChargedAbility Duration 2",
-      "240402-044051 t4757 Incapacitate on 373:2(ArenaDummy) ability ElusiveStrikeChargedAbility Duration 2",
-      "240402-044051 t7296 Incapacitate on 122:3(ArenaDummy) ability ElusiveStrikeChargedAbility Duration 2",
-      "240402-044051 t8714 Incapacitate on 99:3(Thorn) ability ElusiveStrikeChargedAbility Duration 2",
-      "240724-051532 t638 Incapacitate on 15:1(ArenaDummy) ability ElusiveStrikeChargedAbility Duration 2",
-      "240724-051532 t8024 Incapacitate on 877:2(Gunner) ability ElusiveStrikeChargedAbility Duration 2",
-      "240724-051532 t20993 Incapacitate on 838:7(ArenaDummy) ability ElusiveStrikeChargedAbility Duration 2",
-      "240724-051532 t25270 Incapacitate on 806:7(MirrorMage) ability ElusiveStrikeChargedAbility Duration 2",
-      "250714-050343 t1223 Incapacitate on 15:1(ArenaDummy) ability ElusiveStrikeChargedAbility Duration 2.5",
-      "250714-050343 t8687 Incapacitate on 409:3(ArenaDummy) ability ElusiveStrikeChargedAbility Duration 2.5",
-      "250714-050343 t8700 Incapacitate on 439:3(ArenaDummy) ability ElusiveStrikeChargedAbility Duration 2.5",
-      "250728-061428 t9756 Incapacitate on 436:4(Glutton) ability ElusiveStrikeChargedAbility Duration 2.5"
-    ],
-    "(none predicted)|heal(support)": [
-      "240325-061509 t8299 715:1 dSupport 13 predicted 0 [] rises: 715:1(Stalker{ArenaInventoryManagerBuff,ArenaEquipmentQuickbladeBuff,ArenaEquipmentWindWalkersBuff,ShadowStalkStealth,ShadowStalkImmaterialBuff})+13/room40 dmg+14",
-      "240724-051532 t5829 26:1 dSupport 10 predicted 0 [TasteOfBloodReturnProjectile-\u003e26:1(Stalker):0(TasteOfBlood)] rises: 26:1(Stalker)+10/room39.9",
-      "240724-051532 t11068 884:2 dSupport 20 predicted 0 [] rises: 884:2(Stalker{ArenaInventoryManagerBuff,ArcaneCatalyst,Immobilize})+20/room40 dmg+20",
-      "250729-183454 t3584 20:1 dSupport 20 predicted 0 [] rises: 20:1(Stalker{ArenaInventoryManagerBuff,FrostDebuff})+20/room40 dmg+20"
-    ],
-    "recall:Knockback|explained": [
-      "240325-061509 t8344 Knockback on 697:1(Spearmaster) ability PhantomShadowAbility Duration 0.180000007152557",
-      "240402-044051 t1336 Knockback on 273:1(ArenaDummy) ability PhantomShadowAbility Duration 0.159999996423721",
-      "240724-051532 t5547 Knockback on 38:1(Gunner) ability PhantomShadowAbility Duration 0.219999998807907",
-      "240724-051532 t10257 Knockback on 877:2(Gunner) ability PhantomShadowAbility Duration 0.0799999982118607",
-      "240724-051532 t13596 Knockback on 642:4(Gunner) ability PhantomShadowAbility Duration 0.159999996423721",
-      "240724-051532 t25517 Knockback on 806:7(MirrorMage) ability PhantomShadowAbility Duration 0",
-      "250729-183454 t4449 Knockback on 32:1(FrostMage) ability PhantomShadowAbility Duration 0.159999996423721",
-      "250729-183454 t9959 Knockback on 695:2(FrostMage) ability PhantomShadowAbility Duration 0.119999997317791"
-    ],
-    "AssassinsCut|damage": [
-      "240325-061509 t11428 30:2 dDamage 0 predicted 6 [AssassinsCut-\u003e680:2(Spearmaster):6]",
-      "240724-043212 t5359 675:1 dDamage 0 predicted 6 [AssassinsCut-\u003e663:1(Glutton):6]",
-      "250714-050343 t6981 655:2 dDamage 0 predicted 6 [AssassinsCut-\u003e616:2(Ravener):6]",
-      "250728-061428 t16581 410:7 dDamage 0 predicted 6 [AssassinsCut-\u003e384:7(Astronomer):6]"
-    ],
-    "AssassinsCut|energy": [
-      "240325-061509 t11428 30:2 dEnergy 0 predicted 3 [AssassinsCut:3]",
-      "240724-043212 t5359 675:1 dEnergy 0 predicted 3 [AssassinsCut:3]",
-      "250714-050343 t6981 655:2 dEnergy 0 predicted 3 [AssassinsCut:3]",
-      "250728-061428 t16581 410:7 dEnergy 0 predicted 3 [AssassinsCut:3]"
+    "ElusiveStrikeCharged|damage": [
+      "240724-043212 t2367 26:1 dDamage 0 predicted 14 [ElusiveStrikeCharged-\u003e20:1(Glutton):14]",
+      "240724-043212 t8715 545:2 dDamage 0 predicted 20 [ElusiveStrikeCharged-\u003e543:2(FrostMage):20]",
+      "240724-043212 t9418 545:2 dDamage 17.9 predicted 17.6 [ElusiveStrikeCharged-\u003e540:2(Glutton):17.6]",
+      "240724-043212 t9421 545:2 dDamage 0 predicted 17.6 [ElusiveStrikeCharged-\u003e72:3(RiteOfAirObject):17.6]",
+      "240724-051532 t8601 884:2 dDamage 0 predicted 20 [ElusiveStrikeCharged-\u003e840:2(MirrorMage):20]",
+      "240724-051532 t10990 884:2 dDamage 0 predicted 20 [ElusiveStrikeCharged-\u003e877:2(Gunner):20]",
+      "240724-051532 t11262 884:2 dDamage 0 predicted 13.2 [ElusiveStrikeCharged-\u003e877:2(Gunner):13.2]",
+      "240724-051532 t12827 765:4 dDamage 17.8 predicted 17.6 [ElusiveStrikeCharged-\u003e642:4(Gunner):17.6]",
+      "240724-051532 t13118 765:4 dDamage 0 predicted 20 [ElusiveStrikeCharged-\u003e642:4(Gunner):20]",
+      "240724-051532 t18967 360:6 dDamage 0 predicted 19.2 [ElusiveStrikeCharged-\u003e343:6(Gunner):19.2]",
+      "240724-051532 t19806 360:6 dDamage 0 predicted 12.8 [ElusiveStrikeCharged-\u003e346:6(MirrorMage):12.8]",
+      "240724-051532 t22536 788:7 dDamage 0 predicted 15.6 [ElusiveStrikeCharged-\u003e825:7(Gunner):15.6]",
+      "240724-051532 t24555 788:7 dDamage 0 predicted 12.4 [ElusiveStrikeCharged-\u003e825:7(Gunner):12.4]",
+      "250714-050343 t3133 32:1 dDamage 0 predicted 20 [ElusiveStrikeCharged-\u003e26:1(Herald):20]",
+      "250714-050343 t4434 32:1 dDamage 0 predicted 20 [ElusiveStrikeCharged-\u003e26:1(Herald):20]"
     ],
     "ElusiveStrikeCharged|energy": [
-      "240402-044051 t892 22:1 dEnergy 0 predicted 4 [ElusiveStrikeCharged:4]",
-      "240402-044051 t1440 22:1 dEnergy 0 predicted 4 [ElusiveStrikeCharged:4]",
-      "240402-044051 t4092 22:1 dEnergy 0 predicted 4 [ElusiveStrikeCharged:4]",
-      "240402-044051 t5928 351:2 dEnergy 0 predicted 4 [ElusiveStrikeCharged:4]",
-      "240402-044051 t6729 351:2 dEnergy 0 predicted 4 [ElusiveStrikeCharged:4]",
-      "240402-044051 t7264 117:3 dEnergy 0 predicted 4 [ElusiveStrikeCharged:4]",
-      "240402-044051 t8183 117:3 dEnergy 0 predicted 4 [ElusiveStrikeCharged:4]",
       "240724-043212 t2367 26:1 dEnergy 0 predicted 4 [ElusiveStrikeCharged:4]",
       "240724-043212 t8715 545:2 dEnergy 0 predicted 4 [ElusiveStrikeCharged:4]",
       "240724-043212 t10104 231:3 dEnergy 0 predicted 4 [ElusiveStrikeCharged:4]",
@@ -2334,10 +2016,16 @@
       "240724-051532 t8601 884:2 dEnergy 0 predicted 4 [ElusiveStrikeCharged:4]",
       "240724-051532 t10990 884:2 dEnergy 0 predicted 4 [ElusiveStrikeCharged:4]",
       "240724-051532 t11262 884:2 dEnergy 0 predicted 4 [ElusiveStrikeCharged:4]",
-      "240724-051532 t13118 765:4 dEnergy 0 predicted 4 [ElusiveStrikeCharged:4]"
+      "240724-051532 t13118 765:4 dEnergy 0 predicted 4 [ElusiveStrikeCharged:4]",
+      "240724-051532 t16730 360:6 dEnergy 0 predicted 4 [ElusiveStrikeCharged:4]",
+      "240724-051532 t18967 360:6 dEnergy 0 predicted 4 [ElusiveStrikeCharged:4]",
+      "240724-051532 t19806 360:6 dEnergy 0 predicted 4 [ElusiveStrikeCharged:4]",
+      "240724-051532 t20964 788:7 dEnergy 0 predicted 4 [ElusiveStrikeCharged:4]",
+      "240724-051532 t22536 788:7 dEnergy 0 predicted 4 [ElusiveStrikeCharged:4]",
+      "240724-051532 t24555 788:7 dEnergy 0 predicted 4 [ElusiveStrikeCharged:4]",
+      "250714-050343 t1186 32:1 dEnergy 0 predicted 4 [ElusiveStrikeCharged:4]"
     ],
     "ElusiveStrikeCharged|buff:GradualSlow": [
-      "240402-044051 t1440 predicted GradualSlow on 341:1(ArenaDummy) (Cripple); recorded owned spawns this tick: ",
       "240724-043212 t2367 predicted GradualSlow on 20:1(Glutton) (Cripple); recorded owned spawns this tick: ",
       "240724-043212 t8715 predicted GradualSlow on 543:2(FrostMage) (Cripple); recorded owned spawns this tick: ",
       "240724-043212 t10104 predicted GradualSlow on 243:3(ArenaDummy) (Cripple); recorded owned spawns this tick: ElusiveStrikeCharged-\u003e231:3",
@@ -2354,7 +2042,6 @@
       "250728-061428 t16542 predicted GradualSlow on 384:7(Astronomer) (Cripple); recorded owned spawns this tick: "
     ],
     "recall:GradualSlow|explained": [
-      "240402-044051 t1441 GradualSlow on 341:1(ArenaDummy) ability ElusiveStrikeChargedAbility Duration 2",
       "240724-043212 t2368 GradualSlow on 20:1(Glutton) ability ElusiveStrikeChargedAbility Duration 2",
       "240724-043212 t8716 GradualSlow on 543:2(FrostMage) ability ElusiveStrikeChargedAbility Duration 2",
       "250714-050343 t3134 GradualSlow on 26:1(Herald) ability ElusiveStrikeChargedAbility Duration 2",
@@ -2366,93 +2053,20 @@
       "250728-061428 t16543 GradualSlow on 384:7(Astronomer) ability ElusiveStrikeChargedAbility Duration 2",
       "250729-183454 t735 GradualSlow on 11:1(ArenaDummy) ability PuncturingStrikeAbility Duration 1.5"
     ],
-    "ShadowStalkTrance|buff:ShadowStalkStealth": [
-      "240402-044051 t2495 predicted ShadowStalkStealth on 22:1(Stalker) (stealth); recorded owned spawns this tick: ",
-      "240402-044051 t5604 predicted ShadowStalkStealth on 351:2(Stalker) (stealth); recorded owned spawns this tick: ",
-      "240402-044051 t6609 predicted ShadowStalkStealth on 351:2(Stalker) (stealth); recorded owned spawns this tick: ",
-      "240402-044051 t6779 predicted ShadowStalkStealth on 351:2(Stalker) (stealth); recorded owned spawns this tick: ",
-      "240724-051532 t3776 predicted ShadowStalkStealth on 26:1(Stalker) (stealth); recorded owned spawns this tick: ",
-      "240724-051532 t14704 predicted ShadowStalkStealth on 765:4(Stalker) (stealth); recorded owned spawns this tick: ",
-      "240724-051532 t21231 predicted ShadowStalkStealth on 788:7(Stalker) (stealth); recorded owned spawns this tick: "
-    ],
-    "ShadowStalkTrance|buff:ShadowStalkImmaterialBuff": [
-      "240402-044051 t2495 predicted ShadowStalkImmaterialBuff on 22:1(Stalker) (immaterial); recorded owned spawns this tick: ",
-      "240402-044051 t5604 predicted ShadowStalkImmaterialBuff on 351:2(Stalker) (immaterial); recorded owned spawns this tick: ",
-      "240402-044051 t6609 predicted ShadowStalkImmaterialBuff on 351:2(Stalker) (immaterial); recorded owned spawns this tick: ",
-      "240402-044051 t6779 predicted ShadowStalkImmaterialBuff on 351:2(Stalker) (immaterial); recorded owned spawns this tick: ",
-      "240724-051532 t3776 predicted ShadowStalkImmaterialBuff on 26:1(Stalker) (immaterial); recorded owned spawns this tick: ",
-      "240724-051532 t14704 predicted ShadowStalkImmaterialBuff on 765:4(Stalker) (immaterial); recorded owned spawns this tick: ",
-      "240724-051532 t21231 predicted ShadowStalkImmaterialBuff on 788:7(Stalker) (immaterial); recorded owned spawns this tick: "
-    ],
-    "QuickStrike|damage": [
-      "240402-044051 t2798 22:1 dDamage 0 predicted 6 [QuickStrike-\u003e16:1(Thorn):6]",
-      "250728-061428 t12473 797:5 dDamage 0 predicted 6 [QuickStrike-\u003e783:5(Glutton):6]",
-      "250729-183454 t12145 400:3 dDamage 0 predicted 6 [QuickStrike-\u003e407:3(Druid):6]"
-    ],
-    "QuickStrike|energy": [
-      "240402-044051 t2798 22:1 dEnergy 0 predicted 3 [QuickStrike:3]",
-      "250728-061428 t8277 356:4 dEnergy 0 predicted 3 [QuickStrike:3]",
-      "250728-061428 t12473 797:5 dEnergy 0 predicted 3 [QuickStrike:3]",
-      "250729-183454 t12145 400:3 dEnergy 0 predicted 3 [QuickStrike:3]"
-    ],
-    "QuickStrike|buff:QuickStrikePhantomCutBuff": [
-      "240402-044051 t2798 predicted QuickStrikePhantomCutBuff on 16:1(Thorn) (PhantomCut); recorded owned spawns this tick: ",
-      "250728-061428 t8277 predicted QuickStrikePhantomCutBuff on 455:4(ArenaDummy) (PhantomCut); recorded owned spawns this tick: ",
-      "250728-061428 t12473 predicted QuickStrikePhantomCutBuff on 783:5(Glutton) (PhantomCut); recorded owned spawns this tick: ",
-      "250729-183454 t12145 predicted QuickStrikePhantomCutBuff on 407:3(Druid) (PhantomCut); recorded owned spawns this tick: "
-    ],
-    "recall:QuickStrikePhantomCutBuff|explained": [
-      "240402-044051 t2804 QuickStrikePhantomCutBuff on 28:1(FrostMage) ability QuickStrikeAbility Duration 2",
-      "240402-044051 t3233 QuickStrikePhantomCutBuff on 16:1(Thorn) ability QuickStrikeAbility Duration 2",
-      "240402-044051 t3559 QuickStrikePhantomCutBuff on 28:1(FrostMage) ability QuickStrikeAbility Duration 2",
-      "240402-044051 t8763 QuickStrikePhantomCutBuff on 99:3(Thorn) ability QuickStrikeAbility Duration 2",
-      "240724-051532 t8656 QuickStrikePhantomCutBuff on 840:2(MirrorMage) ability QuickStrikeAbility Duration 2",
-      "240724-051532 t9613 QuickStrikePhantomCutBuff on 840:2(MirrorMage) ability QuickStrikeAbility Duration 2",
-      "240724-051532 t16821 QuickStrikePhantomCutBuff on 490:6(ArenaDummy) ability QuickStrikeAbility Duration 2",
-      "250728-061428 t2096 QuickStrikePhantomCutBuff on 28:1(Seeker) ability QuickStrikeAbility Duration 2",
-      "250728-061428 t2741 QuickStrikePhantomCutBuff on 28:1(Seeker) ability QuickStrikeAbility Duration 2",
-      "250728-061428 t8278 QuickStrikePhantomCutBuff on 455:4(ArenaDummy) ability QuickStrikeAbility Duration 2",
-      "250728-061428 t9418 QuickStrikePhantomCutBuff on 290:4(Astronomer) ability QuickStrikeAbility Duration 2",
-      "250728-061428 t15714 QuickStrikePhantomCutBuff on 365:7(Seeker) ability QuickStrikeAbility Duration 2",
-      "250728-061428 t16220 QuickStrikePhantomCutBuff on 384:7(Astronomer) ability QuickStrikeAbility Duration 2",
-      "250729-183454 t2164 QuickStrikePhantomCutBuff on 13:1(ArenaDummy) ability QuickStrikeAbility Duration 2",
-      "250729-183454 t3287 QuickStrikePhantomCutBuff on 26:1(Druid) ability QuickStrikeAbility Duration 2"
-    ],
-    "(mixed)|damage": [
-      "240402-044051 t6650 351:2 dDamage 8 predicted 18 [HookShotProjectile-\u003e350:2(Thorn):8, HookShotDash-\u003e350:2(Thorn):10]",
-      "240724-051532 t24033 788:7 dDamage 8 predicted 18 [HookShotProjectile-\u003e806:7(MirrorMage):8, HookShotDash-\u003e806:7(MirrorMage):10]",
-      "250728-061428 t17004 410:7 dDamage 8 predicted 16 [HookShotExtendedProjectile-\u003e389:7(Glutton):8, HookShotDash-\u003e389:7(Glutton):8]"
-    ],
-    "(mixed)|energy": [
-      "240402-044051 t6650 351:2 dEnergy 3 predicted 6 [HookShotProjectile:3, HookShotDash:3]",
-      "240402-044051 t7415 117:3 dEnergy 3 predicted 6 [HookShotProjectile:3, HookShotDash:3]",
-      "240724-051532 t662 26:1 dEnergy 3 predicted 6 [HookShotProjectile:3, HookShotDash:3]",
-      "240724-051532 t24033 788:7 dEnergy 3 predicted 6 [HookShotProjectile:3, HookShotDash:3]",
-      "250714-050343 t5914 655:2 dEnergy 3 predicted 6 [HookShotProjectile:3, HookShotDash:3]",
-      "250728-061428 t17004 410:7 dEnergy 3 predicted 6 [HookShotExtendedProjectile:3, HookShotDash:3]"
-    ],
-    "ShadowStar|spawn:TasteOfBloodReturnProjectile": [
-      "240402-044051 t6714 predicted TasteOfBloodReturnProjectile at {X:-3.658821 Y:1.274215} (TasteOfBlood target FrostMage); recorded owned spawns: Slow,ShadowStar,EffectEventSpell,EffectEventSpell",
-      "240724-051532 t8867 predicted TasteOfBloodReturnProjectile at {X:8.770773 Y:2.00642} (TasteOfBlood target MirrorMage); recorded owned spawns: Slow,ShadowStar,EffectEventSpell,EffectEventSpell",
-      "240724-051532 t9864 predicted TasteOfBloodReturnProjectile at {X:2.943844 Y:-5.089184} (TasteOfBlood target MirrorMage); recorded owned spawns: Slow,ShadowStar,EffectEventSpell,EffectEventSpell",
-      "240724-051532 t12938 predicted TasteOfBloodReturnProjectile at {X:-12.65562 Y:-0.6832223} (TasteOfBlood target MirrorMage); recorded owned spawns: Slow,ShadowStar,EffectEventSpell,EffectEventSpell",
-      "240724-051532 t13494 predicted TasteOfBloodReturnProjectile at {X:0.07916404 Y:-9.170211} (TasteOfBlood target MirrorMage); recorded owned spawns: Slow,ShadowStar,EffectEventSpell,EffectEventSpell",
-      "240724-051532 t17668 predicted TasteOfBloodReturnProjectile at {X:-11.78269 Y:-6.147743} (TasteOfBlood target MirrorMage); recorded owned spawns: Slow,ShadowStar,EffectEventSpell,EffectEventSpell",
-      "240724-051532 t18838 predicted TasteOfBloodReturnProjectile at {X:2.420386 Y:-1.602045} (TasteOfBlood target MirrorMage); recorded owned spawns: Slow,ShadowStar,EffectEventSpell,EffectEventSpell",
-      "240724-051532 t21818 predicted TasteOfBloodReturnProjectile at {X:-8.343602 Y:-1.49517} (TasteOfBlood target Gunner); recorded owned spawns: Slow,ShadowStar,EffectEventSpell,EffectEventSpell",
-      "240724-051532 t22606 predicted TasteOfBloodReturnProjectile at {X:3.885281 Y:-8.306888} (TasteOfBlood target Gunner); recorded owned spawns: Slow,ShadowStar,EffectEventSpell,EffectEventSpell",
-      "240724-051532 t24151 predicted TasteOfBloodReturnProjectile at {X:7.280107 Y:-0.7106437} (TasteOfBlood target MirrorMage); recorded owned spawns: Slow,ShadowStar,EffectEventSpell,EffectEventSpell",
-      "250728-061428 t2386 predicted TasteOfBloodReturnProjectile at {X:-0.2431388 Y:-3.593711} (TasteOfBlood target Astronomer); recorded owned spawns: Slow,ShadowStar,EffectEventSpell,EffectEventSpell",
-      "250728-061428 t5209 predicted TasteOfBloodReturnProjectile at {X:24.51 Y:-2.55} (TasteOfBlood target ArenaDummy); recorded owned spawns: EffectEventSpell,EffectEventSpell,Slow,ShadowStar",
-      "250728-061428 t9194 predicted TasteOfBloodReturnProjectile at {X:-0.9847655 Y:5.021619} (TasteOfBlood target Seeker); recorded owned spawns: Slow,ShadowStar,EffectEventSpell,EffectEventSpell",
-      "250728-061428 t9881 predicted TasteOfBloodReturnProjectile at {X:4.506541 Y:-6.047748} (TasteOfBlood target Seeker); recorded owned spawns: ShadowStalkImmaterialBuff,ShadowStalkStealth,EffectEventSpell,EffectEventSpell,Slow,ShadowStar",
-      "250728-061428 t10167 predicted TasteOfBloodReturnProjectile at {X:8.235748 Y:-10.82075} (TasteOfBlood target Seeker); recorded owned spawns: Slow,ShadowStar,EffectEventSpell,EffectEventSpell"
-    ],
     "ShadowStar|flight:hit": [
-      "240402-044051 t8503 recorded hit 99:3 predicted Hit@285062 99:3",
       "240724-043212 t2437 recorded hit 20:1 predicted none",
       "240724-043212 t10175 recorded hit 242:3 predicted Hit@339057 242:3",
       "250714-050343 t6851 recorded hit 616:2 predicted Hit@230593 616:2"
+    ],
+    "AssassinsCut|damage": [
+      "240724-043212 t5359 675:1 dDamage 0 predicted 6 [AssassinsCut-\u003e663:1(Glutton):6]",
+      "250714-050343 t6981 655:2 dDamage 0 predicted 6 [AssassinsCut-\u003e616:2(Ravener):6]",
+      "250728-061428 t16581 410:7 dDamage 0 predicted 6 [AssassinsCut-\u003e384:7(Astronomer):6]"
+    ],
+    "AssassinsCut|energy": [
+      "240724-043212 t5359 675:1 dEnergy 0 predicted 3 [AssassinsCut:3]",
+      "250714-050343 t6981 655:2 dEnergy 0 predicted 3 [AssassinsCut:3]",
+      "250728-061428 t16581 410:7 dEnergy 0 predicted 3 [AssassinsCut:3]"
     ],
     "ShadowStar|flight:rangeEnd": [
       "240724-043212 t5465 recorded rangeEnd predicted Hit@183591 663:1",
@@ -2465,11 +2079,68 @@
       "240724-051532 t5614 26:1 dDamage 0 predicted 4 [PhantomStrikeChannel-\u003e38:1(Gunner):4(PhantomStrike)]",
       "240724-051532 t5619 26:1 dDamage 0 predicted 4 [PhantomStrikeChannel-\u003e38:1(Gunner):4(PhantomStrike)]"
     ],
+    "AssassinsCutFourth|damage": [
+      "240724-043212 t8605 545:2 dDamage 0 predicted 16 [AssassinsCutFourth-\u003e540:2(Glutton):16]",
+      "240724-043212 t9271 545:2 dDamage 0 predicted 16 [AssassinsCutFourth-\u003e540:2(Glutton):16]",
+      "250714-050343 t6967 655:2 dDamage 0 predicted 16 [AssassinsCutFourth-\u003e616:2(Ravener):16]"
+    ],
+    "AssassinsCutFourth|energy": [
+      "240724-043212 t8605 545:2 dEnergy 0 predicted 5 [AssassinsCutFourth:5]",
+      "240724-043212 t9271 545:2 dEnergy 0 predicted 5 [AssassinsCutFourth:5]",
+      "250714-050343 t6967 655:2 dEnergy 0 predicted 5 [AssassinsCutFourth:5]"
+    ],
+    "ElusiveStrikeWall2|energy": [
+      "240724-043212 t11610 231:3 dEnergy 0 predicted 4 [ElusiveStrikeWall2:4]",
+      "240724-051532 t639 26:1 dEnergy 0 predicted 4 [ElusiveStrikeWall2:4]",
+      "240724-051532 t8025 884:2 dEnergy 0 predicted 4 [ElusiveStrikeWall2:4]",
+      "240724-051532 t20994 788:7 dEnergy 0 predicted 4 [ElusiveStrikeWall2:4]",
+      "240724-051532 t25271 788:7 dEnergy 0 predicted 3 [ElusiveStrikeWall2:4]",
+      "250714-050343 t1224 32:1 dEnergy 0 predicted 4 [ElusiveStrikeWall2:4]",
+      "250714-050343 t8687 401:3 dEnergy 8 predicted 4 [ElusiveStrikeWall2:4]",
+      "250714-050343 t8688 401:3 dEnergy 0 predicted 4 [ElusiveStrikeWall2:4]",
+      "250714-050343 t8697 401:3 dEnergy 0 predicted 4 [ElusiveStrikeWall2:4]",
+      "250728-061428 t9757 356:4 dEnergy 0 predicted 4 [ElusiveStrikeWall2:4]"
+    ],
+    "ElusiveStrikeWall2|buff:Incapacitate": [
+      "240724-043212 t11610 predicted Incapacitate on 197:3(Glutton) (Incapacitate); recorded owned spawns this tick: ",
+      "240724-051532 t639 predicted Incapacitate on 15:1(ArenaDummy) (Incapacitate); recorded owned spawns this tick: ",
+      "240724-051532 t5514 predicted Incapacitate on 38:1(Gunner) (Incapacitate); recorded owned spawns this tick: ",
+      "240724-051532 t8025 predicted Incapacitate on 877:2(Gunner) (Incapacitate); recorded owned spawns this tick: ",
+      "240724-051532 t20994 predicted Incapacitate on 838:7(ArenaDummy) (Incapacitate); recorded owned spawns this tick: ",
+      "240724-051532 t25271 predicted Incapacitate on 806:7(MirrorMage) (Incapacitate); recorded owned spawns this tick: ",
+      "250714-050343 t1224 predicted Incapacitate on 15:1(ArenaDummy) (Incapacitate); recorded owned spawns this tick: ",
+      "250714-050343 t8688 predicted Incapacitate on 409:3(ArenaDummy) (Incapacitate); recorded owned spawns this tick: ",
+      "250714-050343 t8697 predicted Incapacitate on 439:3(ArenaDummy) (Incapacitate); recorded owned spawns this tick: ",
+      "250728-061428 t9757 predicted Incapacitate on 436:4(Glutton) (Incapacitate); recorded owned spawns this tick: "
+    ],
+    "HookShotProjectile|flight:hit": [
+      "240724-043212 t11822 recorded hit 182:3 predicted Hit@394924 182:3",
+      "240724-043212 t12366 recorded hit 632:3 predicted Hit@413375 632:3"
+    ],
     "ShadowStar bounce|flight:other(consistent)": [
       "240724-043212 t12138 predicted Hit@405372 197:3 payload -19607970,Negated,-1242974177",
       "250714-050343 t3675 predicted Hit@124277 20:1 payload 2083703273,Negated,-1242974177",
       "250728-061428 t6084 predicted Hit@203417 68:3 payload -19607970,Negated,-1242974177",
       "250729-183454 t7624 predicted Hit@254826 634:2 payload -6723727,262886846,-1404948945"
+    ],
+    "recall:Incapacitate|explained": [
+      "240724-051532 t638 Incapacitate on 15:1(ArenaDummy) ability ElusiveStrikeChargedAbility Duration 2",
+      "240724-051532 t8024 Incapacitate on 877:2(Gunner) ability ElusiveStrikeChargedAbility Duration 2",
+      "240724-051532 t20993 Incapacitate on 838:7(ArenaDummy) ability ElusiveStrikeChargedAbility Duration 2",
+      "240724-051532 t25270 Incapacitate on 806:7(MirrorMage) ability ElusiveStrikeChargedAbility Duration 2",
+      "250714-050343 t1223 Incapacitate on 15:1(ArenaDummy) ability ElusiveStrikeChargedAbility Duration 2.5",
+      "250714-050343 t8687 Incapacitate on 409:3(ArenaDummy) ability ElusiveStrikeChargedAbility Duration 2.5",
+      "250714-050343 t8700 Incapacitate on 439:3(ArenaDummy) ability ElusiveStrikeChargedAbility Duration 2.5",
+      "250728-061428 t9756 Incapacitate on 436:4(Glutton) ability ElusiveStrikeChargedAbility Duration 2.5",
+      "250729-183454 t3891 Incapacitate on 32:1(FrostMage) ability ElusiveStrikeChargedExtendedAbility Duration 2",
+      "250729-183454 t7448 Incapacitate on 104:2(FrostMage) ability ElusiveStrikeChargedExtendedAbility Duration 2",
+      "250729-183454 t9811 Incapacitate on 662:2(Druid) ability ElusiveStrikeChargedExtendedAbility Duration 2"
+    ],
+    "(mixed)|energy": [
+      "240724-051532 t662 26:1 dEnergy 3 predicted 6 [HookShotProjectile:3, HookShotDash:3]",
+      "240724-051532 t24033 788:7 dEnergy 3 predicted 6 [HookShotProjectile:3, HookShotDash:3]",
+      "250714-050343 t5914 655:2 dEnergy 3 predicted 6 [HookShotProjectile:3, HookShotDash:3]",
+      "250728-061428 t17004 410:7 dEnergy 3 predicted 6 [HookShotExtendedProjectile:3, HookShotDash:3]"
     ],
     "PuncturingStrike|energy": [
       "240724-051532 t1779 26:1 dEnergy 0 predicted 4 [PuncturingStrike:4]",
@@ -2494,15 +2165,71 @@
       "240724-051532 t23813 recorded TasteOfBloodReturnProjectile spawn at  not predicted",
       "250729-183454 t12434 recorded TasteOfBloodReturnProjectile spawn at  not predicted"
     ],
+    "ShadowStalkTrance|buff:ShadowStalkStealth": [
+      "240724-051532 t3776 predicted ShadowStalkStealth on 26:1(Stalker) (stealth); recorded owned spawns this tick: ",
+      "240724-051532 t14704 predicted ShadowStalkStealth on 765:4(Stalker) (stealth); recorded owned spawns this tick: ",
+      "240724-051532 t21231 predicted ShadowStalkStealth on 788:7(Stalker) (stealth); recorded owned spawns this tick: "
+    ],
+    "ShadowStalkTrance|buff:ShadowStalkImmaterialBuff": [
+      "240724-051532 t3776 predicted ShadowStalkImmaterialBuff on 26:1(Stalker) (immaterial); recorded owned spawns this tick: ",
+      "240724-051532 t14704 predicted ShadowStalkImmaterialBuff on 765:4(Stalker) (immaterial); recorded owned spawns this tick: ",
+      "240724-051532 t21231 predicted ShadowStalkImmaterialBuff on 788:7(Stalker) (immaterial); recorded owned spawns this tick: "
+    ],
     "ShadowStar bounce|flight:rangeEnd": [
       "240724-051532 t4313 recorded rangeEnd predicted Hit@145747 145:2",
       "240724-051532 t16894 recorded rangeEnd predicted Hit@567540 490:6"
+    ],
+    "recall:Knockback|explained": [
+      "240724-051532 t5547 Knockback on 38:1(Gunner) ability PhantomShadowAbility Duration 0.219999998807907",
+      "240724-051532 t10257 Knockback on 877:2(Gunner) ability PhantomShadowAbility Duration 0.0799999982118607",
+      "240724-051532 t13596 Knockback on 642:4(Gunner) ability PhantomShadowAbility Duration 0.159999996423721",
+      "240724-051532 t25517 Knockback on 806:7(MirrorMage) ability PhantomShadowAbility Duration 0",
+      "250729-183454 t4449 Knockback on 32:1(FrostMage) ability PhantomShadowAbility Duration 0.159999996423721",
+      "250729-183454 t9959 Knockback on 695:2(FrostMage) ability PhantomShadowAbility Duration 0.119999997317791"
+    ],
+    "(none predicted)|heal(support)": [
+      "240724-051532 t5829 26:1 dSupport 10 predicted 0 [TasteOfBloodReturnProjectile-\u003e26:1(Stalker):0(TasteOfBlood)] rises: 26:1(Stalker)+10/room39.9",
+      "240724-051532 t11068 884:2 dSupport 20 predicted 0 [] rises: 884:2(Stalker{ArenaInventoryManagerBuff,ArcaneCatalyst,Immobilize})+20/room40 dmg+20",
+      "250729-183454 t3584 20:1 dSupport 20 predicted 0 [] rises: 20:1(Stalker{ArenaInventoryManagerBuff,FrostDebuff})+20/room40 dmg+20"
     ],
     "ShadowStar|spawnPosition\u003c=0.15:TasteOfBloodReturnProjectile": [
       "240724-051532 t7916 recorded {X:-1.77 Y:-6.65} predicted {X:-1.656005 Y:-6.527701} (TasteOfBlood)",
       "240724-051532 t12948 recorded {X:-16.02 Y:-1.07} predicted {X:-15.98634 Y:-0.9090337} (TasteOfBlood)",
       "240724-051532 t14118 recorded {X:0.15 Y:4.83} predicted {X:0.01698352 Y:4.96946} (TasteOfBlood)",
       "250728-061428 t16079 recorded {X:8.99 Y:8.06} predicted {X:8.831102 Y:8.223974} (TasteOfBlood)"
+    ],
+    "recall:QuickStrikePhantomCutBuff|explained": [
+      "240724-051532 t8656 QuickStrikePhantomCutBuff on 840:2(MirrorMage) ability QuickStrikeAbility Duration 2",
+      "240724-051532 t9613 QuickStrikePhantomCutBuff on 840:2(MirrorMage) ability QuickStrikeAbility Duration 2",
+      "240724-051532 t16821 QuickStrikePhantomCutBuff on 490:6(ArenaDummy) ability QuickStrikeAbility Duration 2",
+      "250728-061428 t2096 QuickStrikePhantomCutBuff on 28:1(Seeker) ability QuickStrikeAbility Duration 2",
+      "250728-061428 t2741 QuickStrikePhantomCutBuff on 28:1(Seeker) ability QuickStrikeAbility Duration 2",
+      "250728-061428 t8278 QuickStrikePhantomCutBuff on 455:4(ArenaDummy) ability QuickStrikeAbility Duration 2",
+      "250728-061428 t9418 QuickStrikePhantomCutBuff on 290:4(Astronomer) ability QuickStrikeAbility Duration 2",
+      "250728-061428 t15714 QuickStrikePhantomCutBuff on 365:7(Seeker) ability QuickStrikeAbility Duration 2",
+      "250728-061428 t16220 QuickStrikePhantomCutBuff on 384:7(Astronomer) ability QuickStrikeAbility Duration 2",
+      "250729-183454 t2164 QuickStrikePhantomCutBuff on 13:1(ArenaDummy) ability QuickStrikeAbility Duration 2",
+      "250729-183454 t3287 QuickStrikePhantomCutBuff on 26:1(Druid) ability QuickStrikeAbility Duration 2",
+      "250729-183454 t7020 QuickStrikePhantomCutBuff on 101:2(Druid) ability QuickStrikeAbility Duration 2",
+      "250729-183454 t7482 QuickStrikePhantomCutBuff on 104:2(FrostMage) ability QuickStrikeAbility Duration 2",
+      "250729-183454 t8994 QuickStrikePhantomCutBuff on 662:2(Druid) ability QuickStrikeAbility Duration 2"
+    ],
+    "ShadowStar|spawn:TasteOfBloodReturnProjectile": [
+      "240724-051532 t8867 predicted TasteOfBloodReturnProjectile at {X:8.770773 Y:2.00642} (TasteOfBlood target MirrorMage); recorded owned spawns: Slow,ShadowStar,EffectEventSpell,EffectEventSpell",
+      "240724-051532 t9864 predicted TasteOfBloodReturnProjectile at {X:2.943844 Y:-5.089184} (TasteOfBlood target MirrorMage); recorded owned spawns: Slow,ShadowStar,EffectEventSpell,EffectEventSpell",
+      "240724-051532 t12938 predicted TasteOfBloodReturnProjectile at {X:-12.65562 Y:-0.6832223} (TasteOfBlood target MirrorMage); recorded owned spawns: Slow,ShadowStar,EffectEventSpell,EffectEventSpell",
+      "240724-051532 t13494 predicted TasteOfBloodReturnProjectile at {X:0.07916404 Y:-9.170211} (TasteOfBlood target MirrorMage); recorded owned spawns: Slow,ShadowStar,EffectEventSpell,EffectEventSpell",
+      "240724-051532 t17668 predicted TasteOfBloodReturnProjectile at {X:-11.78269 Y:-6.147743} (TasteOfBlood target MirrorMage); recorded owned spawns: Slow,ShadowStar,EffectEventSpell,EffectEventSpell",
+      "240724-051532 t18838 predicted TasteOfBloodReturnProjectile at {X:2.420386 Y:-1.602045} (TasteOfBlood target MirrorMage); recorded owned spawns: Slow,ShadowStar,EffectEventSpell,EffectEventSpell",
+      "240724-051532 t21818 predicted TasteOfBloodReturnProjectile at {X:-8.343602 Y:-1.49517} (TasteOfBlood target Gunner); recorded owned spawns: Slow,ShadowStar,EffectEventSpell,EffectEventSpell",
+      "240724-051532 t22606 predicted TasteOfBloodReturnProjectile at {X:3.885281 Y:-8.306888} (TasteOfBlood target Gunner); recorded owned spawns: Slow,ShadowStar,EffectEventSpell,EffectEventSpell",
+      "240724-051532 t24151 predicted TasteOfBloodReturnProjectile at {X:7.280107 Y:-0.7106437} (TasteOfBlood target MirrorMage); recorded owned spawns: Slow,ShadowStar,EffectEventSpell,EffectEventSpell",
+      "250728-061428 t2386 predicted TasteOfBloodReturnProjectile at {X:-0.2431388 Y:-3.593711} (TasteOfBlood target Astronomer); recorded owned spawns: Slow,ShadowStar,EffectEventSpell,EffectEventSpell",
+      "250728-061428 t5209 predicted TasteOfBloodReturnProjectile at {X:24.51 Y:-2.55} (TasteOfBlood target ArenaDummy); recorded owned spawns: EffectEventSpell,EffectEventSpell,Slow,ShadowStar",
+      "250728-061428 t9194 predicted TasteOfBloodReturnProjectile at {X:-0.9847655 Y:5.021619} (TasteOfBlood target Seeker); recorded owned spawns: Slow,ShadowStar,EffectEventSpell,EffectEventSpell",
+      "250728-061428 t9881 predicted TasteOfBloodReturnProjectile at {X:4.506541 Y:-6.047748} (TasteOfBlood target Seeker); recorded owned spawns: ShadowStalkImmaterialBuff,ShadowStalkStealth,EffectEventSpell,EffectEventSpell,Slow,ShadowStar",
+      "250728-061428 t10167 predicted TasteOfBloodReturnProjectile at {X:8.235748 Y:-10.82075} (TasteOfBlood target Seeker); recorded owned spawns: Slow,ShadowStar,EffectEventSpell,EffectEventSpell",
+      "250728-061428 t17589 predicted TasteOfBloodReturnProjectile at {X:4.729701 Y:-5.432778} (TasteOfBlood target Seeker); recorded owned spawns: EffectEventSpell,ShadowStar,Slow,EffectEventSpell"
     ],
     "DeadlyBlow|damage": [
       "240724-051532 t11071 884:2 dDamage 0 predicted 20 [DeadlyBlow-\u003e840:2(MirrorMage):20]"
@@ -2529,6 +2256,10 @@
       "250728-061428 t4007 22:1 dSupport 0 predicted 10 [TasteOfBloodReturnProjectile-\u003e22:1(Stalker):10(TasteOfBlood)] rises: ",
       "250728-061428 t12972 797:5 dSupport 3 predicted 6 [TasteOfBloodReturnProjectile-\u003e797:5(Stalker):6(TasteOfBlood)] rises: 797:5(Stalker{ArenaInventoryManagerBuff,Immobilize,DisablingTrapDebuff})+3/room18",
       "250729-183454 t3421 20:1 dSupport 0 predicted 10 [TasteOfBloodReturnProjectile-\u003e20:1(Stalker):10(TasteOfBlood)] rises: 38:1(Vanguard{ArenaInventoryManagerBuff,FrostDebuff})-15/room40"
+    ],
+    "(mixed)|damage": [
+      "240724-051532 t24033 788:7 dDamage 8 predicted 18 [HookShotProjectile-\u003e806:7(MirrorMage):8, HookShotDash-\u003e806:7(MirrorMage):10]",
+      "250728-061428 t17004 410:7 dDamage 8 predicted 16 [HookShotExtendedProjectile-\u003e389:7(Glutton):8, HookShotDash-\u003e389:7(Glutton):8]"
     ],
     "ShadowStrike|heal(support)": [
       "250714-050343 t3617 32:1 dSupport 9.7 predicted 13 [ShadowStrike-\u003e32:1(Stalker):13(DrawingBlood)] rises: 32:1(Stalker{ArenaInventoryManagerBuff,Static,ShadowStalkStealth,SandsOfTimeBuff})+9.7/room40 dmg+14",
@@ -2578,6 +2309,16 @@
       "250728-061428 t1969 recorded hit 34:1 predicted none",
       "250729-183454 t4024 recorded hit 26:1 predicted none"
     ],
+    "QuickStrike|energy": [
+      "250728-061428 t8277 356:4 dEnergy 0 predicted 3 [QuickStrike:3]",
+      "250728-061428 t12473 797:5 dEnergy 0 predicted 3 [QuickStrike:3]",
+      "250729-183454 t12145 400:3 dEnergy 0 predicted 3 [QuickStrike:3]"
+    ],
+    "QuickStrike|buff:QuickStrikePhantomCutBuff": [
+      "250728-061428 t8277 predicted QuickStrikePhantomCutBuff on 455:4(ArenaDummy) (PhantomCut); recorded owned spawns this tick: ",
+      "250728-061428 t12473 predicted QuickStrikePhantomCutBuff on 783:5(Glutton) (PhantomCut); recorded owned spawns this tick: ",
+      "250729-183454 t12145 predicted QuickStrikePhantomCutBuff on 407:3(Druid) (PhantomCut); recorded owned spawns this tick: "
+    ],
     "HookShotExtendedProjectile|duration:Knockback": [
       "250728-061428 t8358 recorded 0.430000007152557 predicted 0.4390978",
       "250728-061428 t10046 recorded 0.430000007152557 predicted 0.4382755",
@@ -2591,6 +2332,10 @@
       "250729-183454 t11323 recorded 0.409999996423721 predicted 0.4174571",
       "250729-183454 t12776 recorded 0.419999986886978 predicted 0.4315359",
       "250729-183454 t13125 recorded 0.430000007152557 predicted 0.4380226"
+    ],
+    "QuickStrike|damage": [
+      "250728-061428 t12473 797:5 dDamage 0 predicted 6 [QuickStrike-\u003e783:5(Glutton):6]",
+      "250729-183454 t12145 400:3 dDamage 0 predicted 6 [QuickStrike-\u003e407:3(Druid):6]"
     ],
     "ElusiveStrikeWall2Extended|energy": [
       "250729-183454 t2139 20:1 dEnergy 0 predicted 4 [ElusiveStrikeWall2Extended:4]",

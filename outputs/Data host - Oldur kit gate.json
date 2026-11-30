@@ -1,151 +1,14 @@
 {
   "scope": "Oldur kit scripts (dataserver/Kits/Oldur; retail folder Characters\\Herald) replay-seeded against every v409 recording with a Herald (decoded with dataserver/data/v409; constants from the v410 catalog). Effects predicted by the scripts are compared with the recorded server on the same tick. Flights use the Projectile component on the recorded spawn seed; projectile hits use the recorded removal Target; area hits are computed from mirrored poses.",
   "summary": {
-    "kitTableChecks": 7737,
-    "kitTablePass": 7058,
-    "kitTableRate": 91.22,
-    "allAttributedChecks": 7883,
-    "allAttributedPass": 7069,
-    "allAttributedRate": 89.67
+    "kitTableChecks": 4556,
+    "kitTablePass": 4116,
+    "kitTableRate": 90.34,
+    "allAttributedChecks": 4602,
+    "allAttributedPass": 4092,
+    "allAttributedRate": 88.92
   },
   "replays": [
-    {
-      "recording": "240124-081552.clientreplay",
-      "folder": "Battlerite",
-      "map": "0f4882342aed82c4aa7da471c1990591",
-      "mapGeometry": true,
-      "herald": 18,
-      "ticks": 12011,
-      "scriptedObjects": 1429,
-      "rites": {
-        "34:1": [
-          "ReversalUpgrade",
-          "RenewUpgrade",
-          "RewindUpgrade",
-          "ChronoShiftUpgrade",
-          "DehydrationNewUpgrade"
-        ],
-        "40:1": [
-          "EarthBombUpgrade",
-          "SandStormNewUpgrade",
-          "SandTombUpgrade",
-          "SandStruckUpgrade",
-          "TemporalStrikeUpgrade"
-        ],
-        "28:1": [
-          "SharedFateUpgrade",
-          "RecreateUpgrade",
-          "SandStormNewUpgrade",
-          "SandTombUpgrade",
-          "TemporalStrikeUpgrade"
-        ],
-        "52:1": [
-          "EarthBombUpgrade",
-          "SandStormNewUpgrade",
-          "SandTombUpgrade",
-          "SandStruckUpgrade",
-          "TemporalStrikeUpgrade"
-        ],
-        "46:1": [
-          "SandStormNewUpgrade",
-          "RewindUpgrade",
-          "DrainNewUpgrade",
-          "SandTombUpgrade",
-          "ReversalUpgrade"
-        ],
-        "22:1": [
-          "DehydrationNewUpgrade",
-          "RecreateUpgrade",
-          "RenewUpgrade",
-          "SharedFateUpgrade",
-          "TimeWalkerNewUpgrade"
-        ],
-        "158:2": [
-          "EarthBombUpgrade",
-          "SandStormNewUpgrade",
-          "SandTombUpgrade",
-          "SandStruckUpgrade",
-          "TemporalStrikeUpgrade"
-        ],
-        "148:2": [
-          "ReversalUpgrade",
-          "RenewUpgrade",
-          "RewindUpgrade",
-          "ChronoShiftUpgrade",
-          "DehydrationNewUpgrade"
-        ],
-        "141:2": [
-          "SharedFateUpgrade",
-          "RecreateUpgrade",
-          "SandStormNewUpgrade",
-          "SandTombUpgrade",
-          "TemporalStrikeUpgrade"
-        ],
-        "162:2": [
-          "DehydrationNewUpgrade",
-          "RecreateUpgrade",
-          "RenewUpgrade",
-          "SharedFateUpgrade",
-          "TimeWalkerNewUpgrade"
-        ],
-        "166:2": [
-          "SandStormNewUpgrade",
-          "RewindUpgrade",
-          "DrainNewUpgrade",
-          "SandTombUpgrade",
-          "ReversalUpgrade"
-        ],
-        "171:2": [
-          "EarthBombUpgrade",
-          "SandStormNewUpgrade",
-          "SandTombUpgrade",
-          "SandStruckUpgrade",
-          "TemporalStrikeUpgrade"
-        ],
-        "119:3": [
-          "EarthBombUpgrade",
-          "SandStormNewUpgrade",
-          "SandTombUpgrade",
-          "SandStruckUpgrade",
-          "TemporalStrikeUpgrade"
-        ],
-        "103:3": [
-          "ReversalUpgrade",
-          "RenewUpgrade",
-          "RewindUpgrade",
-          "ChronoShiftUpgrade",
-          "DehydrationNewUpgrade"
-        ],
-        "112:3": [
-          "SharedFateUpgrade",
-          "RecreateUpgrade",
-          "SandStormNewUpgrade",
-          "SandTombUpgrade",
-          "TemporalStrikeUpgrade"
-        ],
-        "121:3": [
-          "DehydrationNewUpgrade",
-          "RecreateUpgrade",
-          "RenewUpgrade",
-          "SharedFateUpgrade",
-          "TimeWalkerNewUpgrade"
-        ],
-        "835:2": [
-          "EarthBombUpgrade",
-          "SandStormNewUpgrade",
-          "SandTombUpgrade",
-          "SandStruckUpgrade",
-          "TemporalStrikeUpgrade"
-        ],
-        "131:3": [
-          "SandStormNewUpgrade",
-          "RewindUpgrade",
-          "DrainNewUpgrade",
-          "SandTombUpgrade",
-          "ReversalUpgrade"
-        ]
-      }
-    },
     {
       "recording": "240403-052448.clientreplay",
       "folder": "Battlerite",
@@ -405,22 +268,17 @@
       "decision": "script",
       "mechanism": "flight = Projectile; enemy hit Damage 10 + EnergyGain 7 + SandsOfTimeBuff; SandStorm shot +6, knockback 0.7/0.15, GradualSlow 1",
       "status": "script, gated",
-      "checks": 3577,
-      "pass": 3501,
-      "rate": 97.88,
+      "checks": 2065,
+      "pass": 2017,
+      "rate": 97.68,
       "byCheck": {
-        "SandsOfTime|buff:GradualSlow": "15/15",
-        "SandsOfTime|buff:SandsOfTimeBuff": "363/375",
-        "SandsOfTime|damage": "717/721",
-        "SandsOfTime|damage(dummy health)": "120/120",
-        "SandsOfTime|duration:GradualSlow": "15/15",
-        "SandsOfTime|duration:Knockback": "15/15",
-        "SandsOfTime|energy": "620/620",
-        "SandsOfTime|flight:hit": "818/856",
-        "SandsOfTime|flight:other(consistent)": "115/119",
-        "SandsOfTime|flight:rangeEnd": "673/691",
-        "SandsOfTime|knockback:Knockback": "15/15",
-        "SandsOfTime|knockback:targetWithin0.35": "15/15"
+        "SandsOfTime|buff:SandsOfTimeBuff": "216/226",
+        "SandsOfTime|damage": "443/446",
+        "SandsOfTime|damage(dummy health)": "35/35",
+        "SandsOfTime|energy": "307/307",
+        "SandsOfTime|flight:hit": "471/486",
+        "SandsOfTime|flight:other(consistent)": "57/61",
+        "SandsOfTime|flight:rangeEnd": "488/504"
       }
     },
     {
@@ -429,19 +287,18 @@
       "decision": "script",
       "mechanism": "EX flight = Projectile; Damage 18, knockback 1.75/0.35 along Direction, consumes SandsOfTimeBuff (detonation)",
       "status": "script, gated",
-      "checks": 116,
-      "pass": 112,
-      "rate": 96.55,
+      "checks": 39,
+      "pass": 38,
+      "rate": 97.44,
       "byCheck": {
-        "ChronoBolt|consume:SandsOfTimeBuff": "15/15",
-        "ChronoBolt|damage": "10/11",
-        "ChronoBolt|damage(dummy health)": "4/4",
-        "ChronoBolt|duration:Knockback": "16/17",
-        "ChronoBolt|flight:hit": "29/29",
-        "ChronoBolt|flight:other(consistent)": "1/1",
-        "ChronoBolt|flight:rangeEnd": "4/5",
-        "ChronoBolt|knockback:Knockback": "17/17",
-        "ChronoBolt|knockback:targetWithin0.35": "16/17"
+        "ChronoBolt|consume:SandsOfTimeBuff": "5/5",
+        "ChronoBolt|damage": "4/4",
+        "ChronoBolt|damage(dummy health)": "2/2",
+        "ChronoBolt|duration:Knockback": "5/5",
+        "ChronoBolt|flight:hit": "11/11",
+        "ChronoBolt|flight:rangeEnd": "1/2",
+        "ChronoBolt|knockback:Knockback": "5/5",
+        "ChronoBolt|knockback:targetWithin0.35": "5/5"
       }
     },
     {
@@ -450,14 +307,14 @@
       "decision": "script",
       "mechanism": "debuff 3.5 s; detonates for Damage 10 on Duration end or consumption; EarthBomb/SharedFate",
       "status": "script, partial",
-      "checks": 829,
-      "pass": 772,
-      "rate": 93.12,
+      "checks": 441,
+      "pass": 418,
+      "rate": 94.78,
       "byCheck": {
-        "SandsOfTimeBuff|damage": "292/307",
-        "SandsOfTimeBuff|damage(dummy health)": "46/47",
-        "recall:SandsOfTimeBuff|explained": "373/385",
-        "recall:consume SandsOfTimeBuff|explained": "61/90"
+        "SandsOfTimeBuff|damage": "176/180",
+        "SandsOfTimeBuff|damage(dummy health)": "12/13",
+        "recall:SandsOfTimeBuff|explained": "216/217",
+        "recall:consume SandsOfTimeBuff|explained": "14/31"
       }
     },
     {
@@ -466,13 +323,13 @@
       "decision": "script",
       "mechanism": "AOEProjectile landing (removal tick) at TargetPosition: allies in Radius 1.3 heal 12 + RejuvenateBuff; EnergyGain 6",
       "status": "script, partial",
-      "checks": 1302,
-      "pass": 1155,
-      "rate": 88.71,
+      "checks": 824,
+      "pass": 765,
+      "rate": 92.84,
       "byCheck": {
-        "RejuvenatingSands|buff:RejuvenateBuff": "329/381",
-        "RejuvenatingSands|energy": "387/417",
-        "RejuvenatingSands|heal(support)": "439/504"
+        "RejuvenatingSands|buff:RejuvenateBuff": "223/244",
+        "RejuvenatingSands|energy": "245/257",
+        "RejuvenatingSands|heal(support)": "297/323"
       }
     },
     {
@@ -481,12 +338,12 @@
       "decision": "script",
       "mechanism": "heal Healing 6 at Duration end",
       "status": "script, partial",
-      "checks": 608,
-      "pass": 461,
-      "rate": 75.82,
+      "checks": 424,
+      "pass": 303,
+      "rate": 71.46,
       "byCheck": {
-        "RejuvenateBuff|heal(support)": "132/273",
-        "recall:RejuvenateBuff|explained": "329/335"
+        "RejuvenateBuff|heal(support)": "80/196",
+        "recall:RejuvenateBuff|explained": "223/228"
       }
     },
     {
@@ -495,18 +352,16 @@
       "decision": "script",
       "mechanism": "Throw landing (removal tick) Radius 2: Damage 18 + EnergyGain 5, GradualSlow 1 s, consumes SandsOfTimeBuff",
       "status": "script, gated",
-      "checks": 509,
-      "pass": 497,
-      "rate": 97.64,
+      "checks": 306,
+      "pass": 296,
+      "rate": 96.73,
       "byCheck": {
-        "Quicksand|buff:GradualSlow": "94/102",
-        "Quicksand|buff:Immobilize": "28/28",
-        "Quicksand|consume:SandsOfTimeBuff": "45/45",
-        "Quicksand|damage": "105/107",
+        "Quicksand|buff:GradualSlow": "73/79",
+        "Quicksand|consume:SandsOfTimeBuff": "8/8",
+        "Quicksand|damage": "78/80",
         "Quicksand|damage(dummy health)": "4/4",
-        "Quicksand|duration:GradualSlow": "94/94",
-        "Quicksand|duration:Immobilize": "28/28",
-        "Quicksand|energy": "99/101"
+        "Quicksand|duration:GradualSlow": "73/73",
+        "Quicksand|energy": "60/62"
       }
     },
     {
@@ -514,16 +369,12 @@
       "family": "Strikes",
       "decision": "script",
       "mechanism": "SandStruck recast: Radius 1.8, same + SandsOfTimeBuff",
-      "status": "script, partial",
-      "checks": 22,
-      "pass": 15,
-      "rate": 68.18,
+      "status": "script, no v409 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
       "byCheck": {
-        "QuicksandRecast|buff:Immobilize": "5/5",
-        "QuicksandRecast|consume:SandsOfTimeBuff": "0/2",
-        "QuicksandRecast|damage": "5/5",
-        "QuicksandRecast|duration:Immobilize": "0/5",
-        "QuicksandRecast|energy": "5/5"
+        
       }
     },
     {
@@ -532,13 +383,13 @@
       "decision": "script",
       "mechanism": "TravelBuff; contacts once (owner post-move pose within Radius 1): allies Healing 12 + EnergyGain 4 x healed/12; enemies holding SandsOfTimeBuff: consumed (detonates); Damage 8 / Slow constants unused (measured); contact tick open",
       "status": "script, partial",
-      "checks": 49,
-      "pass": 13,
-      "rate": 26.53,
+      "checks": 23,
+      "pass": 5,
+      "rate": 21.74,
       "byCheck": {
-        "ShiftingSands|consume:SandsOfTimeBuff": "1/15",
-        "ShiftingSands|energy": "6/17",
-        "ShiftingSands|heal(support)": "6/17"
+        "ShiftingSands|consume:SandsOfTimeBuff": "1/7",
+        "ShiftingSands|energy": "2/8",
+        "ShiftingSands|heal(support)": "2/8"
       }
     },
     {
@@ -547,15 +398,15 @@
       "decision": "script",
       "mechanism": "PBAoE at Position Radius 1.8: knockback 1.5/0.2 from centre + StoneGlassDebuff 1 s",
       "status": "script, partial",
-      "checks": 147,
-      "pass": 127,
-      "rate": 86.39,
+      "checks": 98,
+      "pass": 86,
+      "rate": 87.76,
       "byCheck": {
-        "StoneGlass|buff:StoneGlassDebuff": "27/31",
-        "StoneGlass|duration:Knockback": "29/29",
-        "StoneGlass|duration:StoneGlassDebuff": "27/27",
-        "StoneGlass|knockback:Knockback": "29/31",
-        "StoneGlass|knockback:targetWithin0.35": "15/29"
+        "StoneGlass|buff:StoneGlassDebuff": "18/20",
+        "StoneGlass|duration:Knockback": "20/20",
+        "StoneGlass|duration:StoneGlassDebuff": "18/18",
+        "StoneGlass|knockback:Knockback": "20/20",
+        "StoneGlass|knockback:targetWithin0.35": "10/20"
       }
     },
     {
@@ -564,14 +415,14 @@
       "decision": "script",
       "mechanism": "Petrify 2.7 s at Duration end",
       "status": "script, gated",
-      "checks": 89,
-      "pass": 87,
-      "rate": 97.75,
+      "checks": 59,
+      "pass": 57,
+      "rate": 96.61,
       "byCheck": {
-        "StoneGlassDebuff|buff:Petrify": "20/22",
-        "StoneGlassDebuff|duration:Petrify": "20/20",
-        "recall:Petrify|explained": "20/20",
-        "recall:StoneGlassDebuff|explained": "27/27"
+        "StoneGlassDebuff|buff:Petrify": "13/15",
+        "StoneGlassDebuff|duration:Petrify": "13/13",
+        "recall:Petrify|explained": "13/13",
+        "recall:StoneGlassDebuff|explained": "18/18"
       }
     },
     {
@@ -579,19 +430,12 @@
       "family": "Strikes",
       "decision": "script",
       "mechanism": "at ImpactDelay: Radius 1.8 at owner+Direction*2: Damage 16, knockback 2/0.25, SandsOfTimeBuff, GradualSlow 1 s",
-      "status": "script, partial",
-      "checks": 91,
-      "pass": 85,
-      "rate": 93.41,
+      "status": "script, no v409 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
       "byCheck": {
-        "TemporalStrikeMeleeChannel|buff:GradualSlow": "13/13",
-        "TemporalStrikeMeleeChannel|buff:SandsOfTimeBuff": "10/13",
-        "TemporalStrikeMeleeChannel|damage": "12/12",
-        "TemporalStrikeMeleeChannel|damage(dummy health)": "1/1",
-        "TemporalStrikeMeleeChannel|duration:GradualSlow": "13/13",
-        "TemporalStrikeMeleeChannel|duration:Knockback": "13/13",
-        "TemporalStrikeMeleeChannel|knockback:Knockback": "13/13",
-        "TemporalStrikeMeleeChannel|knockback:targetWithin0.35": "10/13"
+        
       }
     },
     {
@@ -599,13 +443,13 @@
       "family": "Movement",
       "decision": "script",
       "mechanism": "ultimate TravelBuff; landing Radius 2.2: Stun 2 s",
-      "status": "script, partial",
-      "checks": 11,
-      "pass": 10,
-      "rate": 90.91,
+      "status": "script, gated",
+      "checks": 6,
+      "pass": 6,
+      "rate": 100,
       "byCheck": {
-        "TimeTravelFly|buff:Stun": "5/6",
-        "TimeTravelFly|duration:Stun": "5/5"
+        "TimeTravelFly|buff:Stun": "3/3",
+        "TimeTravelFly|duration:Stun": "3/3"
       }
     },
     {
@@ -614,12 +458,12 @@
       "decision": "exception",
       "mechanism": "DirectionalShield + DirectHitCounter: reflected projectiles become Oldur-owned (generic HitVocabulary on their recorded hits); melee counter knockback 5/0.4; recast stores RecastObjectAbility (TimeBenderSpellObject -\u003e CurveProjectile copies) - not scripted",
       "status": "exception, partial",
-      "checks": 172,
-      "pass": 101,
-      "rate": 58.72,
+      "checks": 116,
+      "pass": 52,
+      "rate": 44.83,
       "byCheck": {
         "(reflected projectile)|damage": "27/27",
-        "recall:Knockback|explained": "74/145"
+        "recall:Knockback|explained": "25/89"
       }
     },
     {
@@ -628,11 +472,11 @@
       "decision": "exception",
       "mechanism": "EX TimeBender area (ChronofluxThrow -\u003e area): ChronofluxGravity slow ramp on characters and projectiles (DeaccCurve) - not scripted",
       "status": "exception, partial",
-      "checks": 78,
+      "checks": 71,
       "pass": 0,
       "rate": 0,
       "byCheck": {
-        "recall:ChronofluxGravity|explained": "0/78"
+        "recall:ChronofluxGravity|explained": "0/71"
       }
     },
     {
@@ -641,27 +485,22 @@
       "decision": "generic",
       "mechanism": "applications scored on the applier rows",
       "status": "generic, partial",
-      "checks": 137,
-      "pass": 122,
-      "rate": 89.05,
+      "checks": 84,
+      "pass": 73,
+      "rate": 86.9,
       "byCheck": {
-        "recall:GradualSlow|explained": "122/129",
-        "recall:Slow|explained": "0/8"
+        "recall:GradualSlow|explained": "73/77",
+        "recall:Slow|explained": "0/7"
       }
     }
   ],
   "checks": {
     "(mixed)|damage": {
-      "n": 44,
-      "pass": 40,
-      "rate": 90.91
+      "n": 16,
+      "pass": 15,
+      "rate": 93.75
     },
     "(mixed)|damage(dummy health)": {
-      "n": 4,
-      "pass": 4,
-      "rate": 100
-    },
-    "(mixed)|energy": {
       "n": 1,
       "pass": 1,
       "rate": 100
@@ -672,43 +511,38 @@
       "rate": 100
     },
     "(none predicted)|damage": {
-      "n": 334,
+      "n": 245,
       "pass": 0,
       "rate": 0
     },
     "(none predicted)|energy": {
-      "n": 378,
+      "n": 238,
       "pass": 0,
       "rate": 0
     },
     "(none predicted)|heal(support)": {
-      "n": 92,
+      "n": 64,
       "pass": 0,
       "rate": 0
     },
     "(not visible to the recorder)|ChronoBolt buff": {
-      "n": 10,
-      "pass": 10,
+      "n": 4,
+      "pass": 4,
       "rate": 100
     },
     "(not visible to the recorder)|Quicksand buff": {
-      "n": 34,
-      "pass": 34,
-      "rate": 100
-    },
-    "(not visible to the recorder)|QuicksandRecast buff": {
-      "n": 1,
-      "pass": 1,
+      "n": 31,
+      "pass": 31,
       "rate": 100
     },
     "(not visible to the recorder)|RejuvenatingSands buff": {
-      "n": 7,
-      "pass": 7,
+      "n": 5,
+      "pass": 5,
       "rate": 100
     },
     "(not visible to the recorder)|SandsOfTime buff": {
-      "n": 203,
-      "pass": 203,
+      "n": 117,
+      "pass": 117,
       "rate": 100
     },
     "(not visible to the recorder)|StoneGlass buff": {
@@ -721,14 +555,9 @@
       "pass": 1,
       "rate": 100
     },
-    "(not visible to the recorder)|TemporalStrikeMeleeChannel buff": {
-      "n": 3,
-      "pass": 3,
-      "rate": 100
-    },
     "(not visible to the recorder)|TimeTravelFly buff": {
-      "n": 2,
-      "pass": 2,
+      "n": 1,
+      "pass": 1,
       "rate": 100
     },
     "(reflected projectile)|damage": {
@@ -742,13 +571,8 @@
       "rate": 100
     },
     "(target killed by the hit)|Quicksand buff": {
-      "n": 7,
-      "pass": 7,
-      "rate": 100
-    },
-    "(target killed by the hit)|QuicksandRecast buff": {
-      "n": 1,
-      "pass": 1,
+      "n": 3,
+      "pass": 3,
       "rate": 100
     },
     "(target killed by the hit)|SandsOfTime buff": {
@@ -757,94 +581,59 @@
       "rate": 100
     },
     "ChronoBolt|consume:SandsOfTimeBuff": {
-      "n": 15,
-      "pass": 15,
+      "n": 5,
+      "pass": 5,
       "rate": 100
     },
     "ChronoBolt|damage": {
-      "n": 11,
-      "pass": 10,
-      "rate": 90.91
-    },
-    "ChronoBolt|damage(dummy health)": {
       "n": 4,
       "pass": 4,
       "rate": 100
     },
-    "ChronoBolt|duration:Knockback": {
-      "n": 17,
-      "pass": 16,
-      "rate": 94.12
-    },
-    "ChronoBolt|flight:hit": {
-      "n": 29,
-      "pass": 29,
+    "ChronoBolt|damage(dummy health)": {
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
-    "ChronoBolt|flight:other(consistent)": {
-      "n": 1,
-      "pass": 1,
+    "ChronoBolt|duration:Knockback": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "ChronoBolt|flight:hit": {
+      "n": 11,
+      "pass": 11,
       "rate": 100
     },
     "ChronoBolt|flight:rangeEnd": {
-      "n": 5,
-      "pass": 4,
-      "rate": 80
+      "n": 2,
+      "pass": 1,
+      "rate": 50
     },
     "ChronoBolt|knockback:Knockback": {
-      "n": 17,
-      "pass": 17,
+      "n": 5,
+      "pass": 5,
       "rate": 100
     },
     "ChronoBolt|knockback:targetWithin0.35": {
-      "n": 17,
-      "pass": 16,
-      "rate": 94.12
-    },
-    "QuicksandRecast|buff:Immobilize": {
-      "n": 5,
-      "pass": 5,
-      "rate": 100
-    },
-    "QuicksandRecast|consume:SandsOfTimeBuff": {
-      "n": 2,
-      "pass": 0,
-      "rate": 0
-    },
-    "QuicksandRecast|damage": {
-      "n": 5,
-      "pass": 5,
-      "rate": 100
-    },
-    "QuicksandRecast|duration:Immobilize": {
-      "n": 5,
-      "pass": 0,
-      "rate": 0
-    },
-    "QuicksandRecast|energy": {
       "n": 5,
       "pass": 5,
       "rate": 100
     },
     "Quicksand|buff:GradualSlow": {
-      "n": 102,
-      "pass": 94,
-      "rate": 92.16
-    },
-    "Quicksand|buff:Immobilize": {
-      "n": 28,
-      "pass": 28,
-      "rate": 100
+      "n": 79,
+      "pass": 73,
+      "rate": 92.41
     },
     "Quicksand|consume:SandsOfTimeBuff": {
-      "n": 45,
-      "pass": 45,
+      "n": 8,
+      "pass": 8,
       "rate": 100
     },
     "Quicksand|damage": {
-      "n": 107,
-      "pass": 105,
-      "rate": 98.13
+      "n": 80,
+      "pass": 78,
+      "rate": 97.5
     },
     "Quicksand|damage(dummy health)": {
       "n": 4,
@@ -852,208 +641,138 @@
       "rate": 100
     },
     "Quicksand|duration:GradualSlow": {
-      "n": 94,
-      "pass": 94,
-      "rate": 100
-    },
-    "Quicksand|duration:Immobilize": {
-      "n": 28,
-      "pass": 28,
+      "n": 73,
+      "pass": 73,
       "rate": 100
     },
     "Quicksand|energy": {
-      "n": 101,
-      "pass": 99,
-      "rate": 98.02
+      "n": 62,
+      "pass": 60,
+      "rate": 96.77
     },
     "RejuvenateBuff|heal(support)": {
-      "n": 273,
-      "pass": 132,
-      "rate": 48.35
+      "n": 196,
+      "pass": 80,
+      "rate": 40.82
     },
     "RejuvenatingSands|buff:RejuvenateBuff": {
-      "n": 381,
-      "pass": 329,
-      "rate": 86.35
+      "n": 244,
+      "pass": 223,
+      "rate": 91.39
     },
     "RejuvenatingSands|energy": {
-      "n": 417,
-      "pass": 387,
-      "rate": 92.81
+      "n": 257,
+      "pass": 245,
+      "rate": 95.33
     },
     "RejuvenatingSands|heal(support)": {
-      "n": 504,
-      "pass": 439,
-      "rate": 87.1
+      "n": 323,
+      "pass": 297,
+      "rate": 91.95
     },
     "SandsOfTimeBuff|damage": {
-      "n": 307,
-      "pass": 292,
-      "rate": 95.11
+      "n": 180,
+      "pass": 176,
+      "rate": 97.78
     },
     "SandsOfTimeBuff|damage(dummy health)": {
-      "n": 47,
-      "pass": 46,
-      "rate": 97.87
-    },
-    "SandsOfTime|buff:GradualSlow": {
-      "n": 15,
-      "pass": 15,
-      "rate": 100
+      "n": 13,
+      "pass": 12,
+      "rate": 92.31
     },
     "SandsOfTime|buff:SandsOfTimeBuff": {
-      "n": 375,
-      "pass": 363,
-      "rate": 96.8
+      "n": 226,
+      "pass": 216,
+      "rate": 95.58
     },
     "SandsOfTime|damage": {
-      "n": 721,
-      "pass": 717,
-      "rate": 99.45
+      "n": 446,
+      "pass": 443,
+      "rate": 99.33
     },
     "SandsOfTime|damage(dummy health)": {
-      "n": 120,
-      "pass": 120,
-      "rate": 100
-    },
-    "SandsOfTime|duration:GradualSlow": {
-      "n": 15,
-      "pass": 15,
-      "rate": 100
-    },
-    "SandsOfTime|duration:Knockback": {
-      "n": 15,
-      "pass": 15,
+      "n": 35,
+      "pass": 35,
       "rate": 100
     },
     "SandsOfTime|energy": {
-      "n": 620,
-      "pass": 620,
+      "n": 307,
+      "pass": 307,
       "rate": 100
     },
     "SandsOfTime|flight:hit": {
-      "n": 856,
-      "pass": 818,
-      "rate": 95.56
+      "n": 486,
+      "pass": 471,
+      "rate": 96.91
     },
     "SandsOfTime|flight:other(consistent)": {
-      "n": 119,
-      "pass": 115,
-      "rate": 96.64
+      "n": 61,
+      "pass": 57,
+      "rate": 93.44
     },
     "SandsOfTime|flight:rangeEnd": {
-      "n": 691,
-      "pass": 673,
-      "rate": 97.4
-    },
-    "SandsOfTime|knockback:Knockback": {
-      "n": 15,
-      "pass": 15,
-      "rate": 100
-    },
-    "SandsOfTime|knockback:targetWithin0.35": {
-      "n": 15,
-      "pass": 15,
-      "rate": 100
+      "n": 504,
+      "pass": 488,
+      "rate": 96.83
     },
     "ShiftingSands|consume:SandsOfTimeBuff": {
-      "n": 15,
+      "n": 7,
       "pass": 1,
-      "rate": 6.67
+      "rate": 14.29
     },
     "ShiftingSands|energy": {
-      "n": 17,
-      "pass": 6,
-      "rate": 35.29
+      "n": 8,
+      "pass": 2,
+      "rate": 25
     },
     "ShiftingSands|heal(support)": {
-      "n": 17,
-      "pass": 6,
-      "rate": 35.29
+      "n": 8,
+      "pass": 2,
+      "rate": 25
     },
     "StoneGlassDebuff|buff:Petrify": {
-      "n": 22,
-      "pass": 20,
-      "rate": 90.91
+      "n": 15,
+      "pass": 13,
+      "rate": 86.67
     },
     "StoneGlassDebuff|duration:Petrify": {
+      "n": 13,
+      "pass": 13,
+      "rate": 100
+    },
+    "StoneGlass|buff:StoneGlassDebuff": {
+      "n": 20,
+      "pass": 18,
+      "rate": 90
+    },
+    "StoneGlass|duration:Knockback": {
       "n": 20,
       "pass": 20,
       "rate": 100
     },
-    "StoneGlass|buff:StoneGlassDebuff": {
-      "n": 31,
-      "pass": 27,
-      "rate": 87.1
-    },
-    "StoneGlass|duration:Knockback": {
-      "n": 29,
-      "pass": 29,
-      "rate": 100
-    },
     "StoneGlass|duration:StoneGlassDebuff": {
-      "n": 27,
-      "pass": 27,
+      "n": 18,
+      "pass": 18,
       "rate": 100
     },
     "StoneGlass|knockback:Knockback": {
-      "n": 31,
-      "pass": 29,
-      "rate": 93.55
+      "n": 20,
+      "pass": 20,
+      "rate": 100
     },
     "StoneGlass|knockback:targetWithin0.35": {
-      "n": 29,
-      "pass": 15,
-      "rate": 51.72
-    },
-    "TemporalStrikeMeleeChannel|buff:GradualSlow": {
-      "n": 13,
-      "pass": 13,
-      "rate": 100
-    },
-    "TemporalStrikeMeleeChannel|buff:SandsOfTimeBuff": {
-      "n": 13,
+      "n": 20,
       "pass": 10,
-      "rate": 76.92
-    },
-    "TemporalStrikeMeleeChannel|damage": {
-      "n": 12,
-      "pass": 12,
-      "rate": 100
-    },
-    "TemporalStrikeMeleeChannel|damage(dummy health)": {
-      "n": 1,
-      "pass": 1,
-      "rate": 100
-    },
-    "TemporalStrikeMeleeChannel|duration:GradualSlow": {
-      "n": 13,
-      "pass": 13,
-      "rate": 100
-    },
-    "TemporalStrikeMeleeChannel|duration:Knockback": {
-      "n": 13,
-      "pass": 13,
-      "rate": 100
-    },
-    "TemporalStrikeMeleeChannel|knockback:Knockback": {
-      "n": 13,
-      "pass": 13,
-      "rate": 100
-    },
-    "TemporalStrikeMeleeChannel|knockback:targetWithin0.35": {
-      "n": 13,
-      "pass": 10,
-      "rate": 76.92
+      "rate": 50
     },
     "TimeTravelFly|buff:Stun": {
-      "n": 6,
-      "pass": 5,
-      "rate": 83.33
+      "n": 3,
+      "pass": 3,
+      "rate": 100
     },
     "TimeTravelFly|duration:Stun": {
-      "n": 5,
-      "pass": 5,
+      "n": 3,
+      "pass": 3,
       "rate": 100
     },
     "recall:ArcaneCatalyst|explained": {
@@ -1062,12 +781,12 @@
       "rate": 0
     },
     "recall:ChronofluxGravity|explained": {
-      "n": 78,
+      "n": 71,
       "pass": 0,
       "rate": 0
     },
     "recall:DrainShieldBuff|explained": {
-      "n": 19,
+      "n": 13,
       "pass": 0,
       "rate": 0
     },
@@ -1077,14 +796,14 @@
       "rate": 0
     },
     "recall:GradualSlow|explained": {
-      "n": 129,
-      "pass": 122,
-      "rate": 94.57
+      "n": 77,
+      "pass": 73,
+      "rate": 94.81
     },
     "recall:Immobilize|explained": {
-      "n": 38,
-      "pass": 33,
-      "rate": 86.84
+      "n": 4,
+      "pass": 0,
+      "rate": 0
     },
     "recall:JavelinBuff|explained": {
       "n": 8,
@@ -1092,42 +811,37 @@
       "rate": 0
     },
     "recall:Knockback|explained": {
-      "n": 145,
-      "pass": 74,
-      "rate": 51.03
+      "n": 89,
+      "pass": 25,
+      "rate": 28.09
     },
     "recall:Petrify|explained": {
-      "n": 20,
-      "pass": 20,
+      "n": 13,
+      "pass": 13,
       "rate": 100
     },
     "recall:RecreateBuff|explained": {
-      "n": 13,
+      "n": 4,
       "pass": 0,
       "rate": 0
     },
     "recall:RejuvenateBuff|explained": {
-      "n": 335,
-      "pass": 329,
-      "rate": 98.21
+      "n": 228,
+      "pass": 223,
+      "rate": 97.81
     },
     "recall:RevolverShotRecharge|explained": {
       "n": 12,
       "pass": 0,
       "rate": 0
     },
-    "recall:SandStormBuff|explained": {
-      "n": 46,
-      "pass": 0,
-      "rate": 0
-    },
     "recall:SandsOfTimeBuff|explained": {
-      "n": 385,
-      "pass": 373,
-      "rate": 96.88
+      "n": 217,
+      "pass": 216,
+      "rate": 99.54
     },
     "recall:Slow|explained": {
-      "n": 8,
+      "n": 7,
       "pass": 0,
       "rate": 0
     },
@@ -1137,14 +851,14 @@
       "rate": 0
     },
     "recall:StoneGlassDebuff|explained": {
-      "n": 27,
-      "pass": 27,
+      "n": 18,
+      "pass": 18,
       "rate": 100
     },
     "recall:Stun|explained": {
-      "n": 23,
-      "pass": 5,
-      "rate": 21.74
+      "n": 18,
+      "pass": 3,
+      "rate": 16.67
     },
     "recall:Weaken|explained": {
       "n": 3,
@@ -1152,128 +866,74 @@
       "rate": 0
     },
     "recall:consume SandsOfTimeBuff|explained": {
-      "n": 90,
-      "pass": 61,
-      "rate": 67.78
+      "n": 31,
+      "pass": 14,
+      "rate": 45.16
     }
   },
   "distributions": {
     "ChronoBolt Knockback TargetPosition error with input influence (m)": {
-      "n": 17,
-      "median": 0.041,
-      "p90": 0.06,
-      "max": 1.364
+      "n": 5,
+      "median": 0.036,
+      "p90": 0.041,
+      "max": 0.041
     },
     "ChronoBolt Knockback(ChronoBolt) TargetPosition error (m)": {
-      "n": 17,
-      "median": 0.784,
+      "n": 5,
+      "median": 0.813,
       "p90": 0.833,
-      "max": 1.364
+      "max": 0.833
     },
     "ChronoBolt |TargetPosition - P0post| (m)": {
-      "n": 17,
-      "median": 1.845,
-      "p90": 2.495,
-      "max": 2.519
-    },
-    "SandsOfTime Knockback TargetPosition error with input influence (m)": {
-      "n": 15,
-      "median": 0.327,
-      "p90": 0.334,
-      "max": 0.338
-    },
-    "SandsOfTime Knockback(SandStorm) TargetPosition error (m)": {
-      "n": 15,
-      "median": 0.327,
-      "p90": 0.334,
-      "max": 0.338
-    },
-    "SandsOfTime |TargetPosition - P0post| (m)": {
-      "n": 15,
-      "median": 0.696,
-      "p90": 1.017,
-      "max": 1.023
+      "n": 5,
+      "median": 1.749,
+      "p90": 2.167,
+      "max": 2.167
     },
     "StoneGlass Knockback TargetPosition error with input influence (m)": {
-      "n": 29,
-      "median": 0.345,
-      "p90": 1.051,
-      "max": 1.259
+      "n": 20,
+      "median": 0.446,
+      "p90": 0.871,
+      "max": 1.249
     },
     "StoneGlass Knockback(StoneGlass) TargetPosition error (m)": {
-      "n": 29,
-      "median": 0.624,
-      "p90": 1.399,
-      "max": 1.471
+      "n": 20,
+      "median": 0.648,
+      "p90": 1.056,
+      "max": 1.406
     },
     "StoneGlass |TargetPosition - P0post| (m)": {
-      "n": 29,
-      "median": 1.5,
-      "p90": 1.977,
-      "max": 2.013
-    },
-    "TemporalStrikeMeleeChannel Knockback TargetPosition error with input influence (m)": {
-      "n": 13,
-      "median": 0.31,
-      "p90": 0.361,
-      "max": 0.366
-    },
-    "TemporalStrikeMeleeChannel Knockback(TemporalStrikeMeleeChannel) TargetPosition error (m)": {
-      "n": 13,
-      "median": 0.313,
-      "p90": 0.361,
-      "max": 0.386
-    },
-    "TemporalStrikeMeleeChannel |TargetPosition - P0post| (m)": {
-      "n": 13,
-      "median": 2.01,
-      "p90": 2.29,
-      "max": 2.303
+      "n": 20,
+      "median": 1.511,
+      "p90": 1.924,
+      "max": 1.95
     },
     "consume payload SandsOfTimeBuff Consumed": {
-      "n": 60,
-      "median": 1,
-      "p90": 1,
-      "max": 1
-    },
-    "consume payload SandsOfTimeBuff Other:621683456+1571808440+-391347891+1117904551+-1133438167": {
-      "n": 1,
+      "n": 14,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "removal reason ChronoBolt Hit": {
-      "n": 29,
-      "median": 1,
-      "p90": 1,
-      "max": 1
-    },
-    "removal reason ChronoBolt Other:-6723727+262886846+-1404948945": {
-      "n": 1,
+      "n": 11,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "removal reason ChronoBolt RangeEnd": {
-      "n": 5,
+      "n": 2,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "removal reason Quicksand Expired": {
-      "n": 310,
-      "median": 1,
-      "p90": 1,
-      "max": 1
-    },
-    "removal reason QuicksandRecast Expired": {
-      "n": 18,
+      "n": 215,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "removal reason RejuvenateBuff Duration": {
-      "n": 344,
+      "n": 230,
       "median": 1,
       "p90": 1,
       "max": 1
@@ -1285,13 +945,13 @@
       "max": 1
     },
     "removal reason RejuvenatingSands Expired": {
-      "n": 652,
+      "n": 420,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "removal reason SandsOfTime Hit": {
-      "n": 856,
+      "n": 486,
       "median": 1,
       "p90": 1,
       "max": 1
@@ -1303,13 +963,7 @@
       "max": 1
     },
     "removal reason SandsOfTime Other:-6723727+262886846+-1404948945": {
-      "n": 63,
-      "median": 1,
-      "p90": 1,
-      "max": 1
-    },
-    "removal reason SandsOfTime Other:2083703273+Negated+-1242974177": {
-      "n": 29,
+      "n": 34,
       "median": 1,
       "p90": 1,
       "max": 1
@@ -1321,19 +975,19 @@
       "max": 1
     },
     "removal reason SandsOfTime RangeEnd": {
-      "n": 691,
+      "n": 504,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "removal reason SandsOfTimeBuff Consumed": {
-      "n": 90,
+      "n": 31,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "removal reason SandsOfTimeBuff Duration": {
-      "n": 305,
+      "n": 177,
       "median": 1,
       "p90": 1,
       "max": 1
@@ -1345,55 +999,49 @@
       "max": 1
     },
     "removal reason SandsOfTimeBuff Other:1571808440+-391347891+1117904551+-1133438167": {
-      "n": 23,
+      "n": 15,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "removal reason SandsOfTimeBuff Other:621683456+1571808440+-391347891+1117904551+-1133438167": {
-      "n": 34,
+      "n": 19,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "removal reason ShiftingSands Expired": {
-      "n": 213,
+      "n": 142,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "removal reason StoneGlass Expired": {
-      "n": 35,
+      "n": 24,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "removal reason StoneGlassDebuff Duration": {
-      "n": 23,
+      "n": 16,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "removal reason StoneGlassDebuff Other:1571808440+-391347891+1117904551+-1133438167": {
-      "n": 3,
-      "median": 1,
-      "p90": 1,
-      "max": 1
-    },
-    "removal reason StoneGlassDebuff Other:621683456+1571808440+-391347891+1117904551+-1133438167": {
       "n": 2,
       "median": 1,
       "p90": 1,
       "max": 1
     },
-    "removal reason TemporalStrikeMeleeChannel Duration": {
-      "n": 18,
+    "removal reason StoneGlassDebuff Other:621683456+1571808440+-391347891+1117904551+-1133438167": {
+      "n": 1,
       "median": 1,
       "p90": 1,
       "max": 1
     },
     "removal reason TimeTravelFly Expired": {
-      "n": 43,
+      "n": 29,
       "median": 1,
       "p90": 1,
       "max": 1
@@ -1401,10 +1049,6 @@
   },
   "failures": {
     "(none predicted)|energy": [
-      "240124-081552 t384 52:1 dEnergy 7 predicted 0 []",
-      "240124-081552 t410 52:1 dEnergy 7 predicted 0 []",
-      "240124-081552 t437 52:1 dEnergy 7 predicted 0 []",
-      "240124-081552 t980 46:1 dEnergy 7 predicted 0 []",
       "240403-052448 t439 38:1 dEnergy 7 predicted 0 []",
       "240403-052448 t460 38:1 dEnergy 7 predicted 0 []",
       "240403-052448 t545 38:1 dEnergy 10 predicted 0 []",
@@ -1430,68 +1074,42 @@
       "250811-051810 t5427 67:2 dEnergy 7 predicted 0 []",
       "250811-051810 t5454 67:2 dEnergy 7 predicted 0 []"
     ],
-    "SandsOfTime|flight:hit": [
-      "240124-081552 t443 recorded hit 13:1 predicted Hit@14975 13:1",
-      "240124-081552 t3296 recorded hit 52:1 predicted Hit@111642 52:1",
-      "240124-081552 t3465 recorded hit 40:1 predicted none",
-      "240124-081552 t3682 recorded hit 52:1 predicted Hit@124481 40:1",
-      "240403-052448 t9521 recorded hit 695:2 predicted none",
-      "240403-052448 t13053 recorded hit 35:4 predicted Hit@439089 86:4",
-      "240724-051532 t17745 recorded hit 346:6 predicted none",
-      "240724-051532 t24844 recorded hit 806:7 predicted Hit@836192 806:7",
-      "240725-043318 t3701 recorded hit 20:1 predicted Hit@125585 20:1",
-      "240725-043318 t4598 recorded hit 26:1 predicted Hit@155792 26:1",
-      "240725-043318 t4674 recorded hit 20:1 predicted none",
-      "240725-043318 t7220 recorded hit 383:2 predicted Hit@243354 383:2",
-      "250728-063437 t5360 recorded hit 187:2 predicted Hit@179083 187:2",
-      "250728-063437 t6121 recorded hit 187:2 predicted Hit@204872 187:2",
-      "250811-051810 t4583 recorded hit 38:1 predicted none",
-      "250811-051810 t9186 recorded hit 515:2 predicted Hit@308677 515:2"
+    "recall:Stun|explained": [
+      "240403-052448 t2948 Stun on 26:1(Druid) ability TimeBenderRecastAbility",
+      "240403-052448 t13229 Stun on 86:4(Druid) ability TimeTravelAbility",
+      "240403-052448 t14429 Stun on 86:4(Druid) ability TimeTravelAbility",
+      "240403-052448 t18413 Stun on 784:5(Spearmaster) ability TimeTravelAbility",
+      "240724-051532 t4449 Stun on 38:1(Gunner) ability TimeTravelAbility",
+      "240724-051532 t11153 Stun on 877:2(Gunner) ability TimeTravelAbility",
+      "240724-051532 t14431 Stun on 642:4(Gunner) ability TimeTravelAbility",
+      "240724-051532 t21841 Stun on 825:7(Gunner) ability TimeBenderRecastAbility",
+      "240725-043318 t11949 Stun on 390:3(Gunner) ability TimeTravelAbility",
+      "240725-043318 t15247 Stun on 199:4(Gunner) ability TimeTravelAbility",
+      "250714-050343 t4258 Stun on 38:1(Gunner) ability TimeTravelAbility",
+      "250714-050343 t7214 Stun on 655:2(Stalker) ability TimeBenderRecastAbility",
+      "250714-050343 t10821 Stun on 401:3(Stalker) ability TimeTravelAbility",
+      "250728-063437 t6675 Stun on 198:2(Druid) ability TimeTravelAbility",
+      "250728-063437 t9909 Stun on 411:3(MirrorMage) ability TimeTravelAbility"
     ],
-    "recall:SandStormBuff|explained": [
-      "240124-081552 t2043 SandStormBuff on 28:1(Herald) ability ShiftingSandsAbility",
-      "240124-081552 t3046 SandStormBuff on 46:1(Herald) ability ShiftingSandsAbility",
-      "240124-081552 t3075 SandStormBuff on 40:1(Herald) ability ShiftingSandsAbility",
-      "240124-081552 t3135 SandStormBuff on 52:1(Herald) ability ShiftingSandsAbility"
-    ],
-    "ShiftingSands|consume:SandsOfTimeBuff": [
-      "240124-081552 t2975 predicted consume of SandsOfTimeBuff on 34:1",
-      "240124-081552 t3707 predicted consume of SandsOfTimeBuff on 40:1",
-      "240124-081552 t4032 predicted consume of SandsOfTimeBuff on 40:1",
-      "240124-081552 t4604 predicted consume of SandsOfTimeBuff on 34:1",
-      "240403-052448 t14798 predicted consume of SandsOfTimeBuff on 70:4",
-      "240403-052448 t15116 predicted consume of SandsOfTimeBuff on 70:4",
-      "240403-052448 t19479 predicted consume of SandsOfTimeBuff on 784:5",
-      "240725-043318 t5670 predicted consume of SandsOfTimeBuff on 20:1",
-      "240725-043318 t11003 predicted consume of SandsOfTimeBuff on 32:2",
-      "250728-063437 t9516 predicted consume of SandsOfTimeBuff on 444:3"
-    ],
-    "recall:consume SandsOfTimeBuff|explained": [
-      "240124-081552 t2976 recorded consumption of SandsOfTimeBuff on 34:1",
-      "240124-081552 t3708 recorded consumption of SandsOfTimeBuff on 40:1",
-      "240124-081552 t3968 recorded consumption of SandsOfTimeBuff on 28:1",
-      "240124-081552 t4033 recorded consumption of SandsOfTimeBuff on 40:1",
-      "240403-052448 t8095 recorded consumption of SandsOfTimeBuff on 624:2",
-      "240403-052448 t14799 recorded consumption of SandsOfTimeBuff on 70:4",
-      "240403-052448 t15117 recorded consumption of SandsOfTimeBuff on 70:4",
-      "240403-052448 t18433 recorded consumption of SandsOfTimeBuff on 784:5",
-      "240724-051532 t20137 recorded consumption of SandsOfTimeBuff on 346:6",
-      "240725-043318 t4546 recorded consumption of SandsOfTimeBuff on 26:1",
-      "240725-043318 t5671 recorded consumption of SandsOfTimeBuff on 20:1",
-      "240725-043318 t11004 recorded consumption of SandsOfTimeBuff on 32:2",
-      "250728-063437 t3146 recorded consumption of SandsOfTimeBuff on 22:1",
-      "250728-063437 t5380 recorded consumption of SandsOfTimeBuff on 187:2",
-      "250728-063437 t9517 recorded consumption of SandsOfTimeBuff on 444:3",
-      "250728-063437 t10623 recorded consumption of SandsOfTimeBuff on 462:3",
-      "250811-051810 t9304 recorded consumption of SandsOfTimeBuff on 515:2",
-      "250811-051810 t11405 recorded consumption of SandsOfTimeBuff on 515:2",
-      "250811-051810 t11829 recorded consumption of SandsOfTimeBuff on 515:2"
+    "recall:ChronofluxGravity|explained": [
+      "240403-052448 t3349 ChronofluxGravity on 26:1(Druid) ability ShiftingSandsAbility",
+      "240403-052448 t3503 ChronofluxGravity on 20:1(Spearmaster) ability ShiftingSandsAbility",
+      "240403-052448 t4039 ChronofluxGravity on 20:1(Spearmaster) ability ShiftingSandsAbility",
+      "240403-052448 t4174 ChronofluxGravity on 20:1(Spearmaster) ability ShiftingSandsAbility",
+      "240724-051532 t6065 ChronofluxGravity on 38:1(Gunner) ability ShiftingSandsAbility",
+      "240724-051532 t13624 ChronofluxGravity on 741:4(MirrorMage) ability ChronofluxAbility",
+      "240724-051532 t13810 ChronofluxGravity on 741:4(MirrorMage) ability ShiftingSandsAbility",
+      "240724-051532 t22362 ChronofluxGravity on 806:7(MirrorMage) ability ShiftingSandsAbility",
+      "240725-043318 t3738 ChronofluxGravity on 20:1(Ravener) ability ShiftingSandsAbility",
+      "240725-043318 t4835 ChronofluxGravity on 20:1(Ravener) ability ShiftingSandsAbility",
+      "240725-043318 t5110 ChronofluxGravity on 20:1(Ravener) ability ShiftingSandsAbility",
+      "240725-043318 t5381 ChronofluxGravity on 20:1(Ravener) ability ShiftingSandsAbility",
+      "250811-051810 t3342 ChronofluxGravity on 32:1(Thorn) ability ShiftingSandsAbility",
+      "250811-051810 t3865 ChronofluxGravity on 32:1(Thorn) ability ShiftingSandsAbility",
+      "250811-051810 t4160 ChronofluxGravity on 32:1(Thorn) ability ShiftingSandsAbility",
+      "250811-051810 t6128 ChronofluxGravity on 49:2(Thorn) ability ShiftingSandsAbility"
     ],
     "(none predicted)|damage": [
-      "240124-081552 t3092 34:1 dDamage 3 predicted 0 []",
-      "240124-081552 t3117 34:1 dDamage 3 predicted 0 []",
-      "240124-081552 t3128 34:1 dDamage 3 predicted 0 []",
-      "240124-081552 t3141 34:1 dDamage 3 predicted 0 []",
       "240403-052448 t3453 38:1 dDamage 18 predicted 0 []",
       "240403-052448 t4739 38:1 dDamage 0.5 predicted 0 []",
       "240403-052448 t4783 38:1 dDamage 0.5 predicted 0 []",
@@ -1516,11 +1134,40 @@
       "250811-051810 t7087 67:2 dDamage 6 predicted 0 []",
       "250811-051810 t11493 545:2 dDamage 18 predicted 0 []"
     ],
+    "recall:Knockback|explained": [
+      "240403-052448 t3503 Knockback on 20:1(Spearmaster) ability ShiftingSandsAbility",
+      "240403-052448 t4039 Knockback on 20:1(Spearmaster) ability ShiftingSandsAbility",
+      "240403-052448 t4119 Knockback on 20:1(Spearmaster) ability TimeBenderAbility",
+      "240403-052448 t4730 Knockback on 20:1(Spearmaster) ability TimeBenderAbility",
+      "240724-051532 t1979 Knockback on 32:1(Herald) ability ChronofluxAbility",
+      "240724-051532 t5578 Knockback on 20:1(MirrorMage) ability TimeBenderRecastAbility",
+      "240724-051532 t6031 Knockback on 38:1(Gunner) ability TimeBenderRecastAbility",
+      "240724-051532 t6065 Knockback on 38:1(Gunner) ability ShiftingSandsAbility",
+      "240725-043318 t3621 Knockback on 20:1(Ravener) ability TimeBenderAbility",
+      "240725-043318 t4835 Knockback on 20:1(Ravener) ability ShiftingSandsAbility",
+      "240725-043318 t11003 Knockback on 32:2(Ravener) ability ShiftingSandsAbility",
+      "240725-043318 t11023 Knockback on 32:2(Ravener) ability StormMaceAbility",
+      "250714-050343 t4139 Knockback on 32:1(Stalker) ability TimeBenderAbility",
+      "250714-050343 t4496 Knockback on 32:1(Stalker) ability TimeBenderAbility",
+      "250714-050343 t6786 Knockback on 655:2(Stalker) ability TimeBenderAbility",
+      "250714-050343 t7857 Knockback on 648:2(Gunner) ability TimeBenderRecastAbility",
+      "250811-051810 t6128 Knockback on 49:2(Thorn) ability ShiftingSandsAbility",
+      "250811-051810 t11405 Knockback on 515:2(Thorn) ability ShiftingSandsAbility"
+    ],
+    "recall:JavelinBuff|explained": [
+      "240403-052448 t3570 JavelinBuff on 38:1(Herald) ability TimeBenderRecastAbility",
+      "240403-052448 t5581 JavelinBuff on 38:1(Herald) ability TimeBenderRecastAbility",
+      "240403-052448 t6165 JavelinBuff on 38:1(Herald) ability TimeBenderRecastAbility",
+      "240403-052448 t6290 JavelinBuff on 38:1(Herald) ability TimeBenderRecastAbility"
+    ],
+    "recall:RejuvenateBuff|explained": [
+      "240403-052448 t4513 RejuvenateBuff on 38:1(Herald) ability RejuvenatingSandsAbility",
+      "240403-052448 t9663 RejuvenateBuff on 687:2(Swordmaster) ability RejuvenatingSandsAbility",
+      "240724-051532 t7662 RejuvenateBuff on 884:2(Stalker) ability RejuvenatingSandsAbility",
+      "240724-051532 t14916 RejuvenateBuff on 765:4(Stalker) ability RejuvenatingSandsAbility",
+      "240725-043318 t11377 RejuvenateBuff on 416:3(Ranid) ability RejuvenatingSandsAbility"
+    ],
     "(none predicted)|heal(support)": [
-      "240124-081552 t3128 52:1 dSupport 9 predicted 0 []",
-      "240124-081552 t3272 46:1 dSupport 16 predicted 0 []",
-      "240124-081552 t3619 46:1 dSupport 6 predicted 0 []",
-      "240124-081552 t3629 22:1 dSupport 14 predicted 0 []",
       "240403-052448 t4926 38:1 dSupport 12 predicted 0 []",
       "240403-052448 t5206 38:1 dSupport 12 predicted 0 []",
       "240403-052448 t5431 38:1 dSupport 7.5 predicted 0 []",
@@ -1541,70 +1188,23 @@
       "250811-051810 t9640 545:2 dSupport 20 predicted 0 []",
       "250811-051810 t11835 545:2 dSupport 10 predicted 0 []"
     ],
-    "RejuvenatingSands|heal(support)": [
-      "240124-081552 t3131 34:1 dSupport 12 predicted 24 [RejuvenatingSands-\u003e40:1:12(Rejuvenating), RejuvenatingSands-\u003e34:1:12(Rejuvenating)]",
-      "240124-081552 t3156 34:1 dSupport 12 predicted 24 [RejuvenatingSands-\u003e40:1:12(Rejuvenating), RejuvenatingSands-\u003e34:1:12(Rejuvenating)]",
-      "240124-081552 t3177 28:1 dSupport 12 predicted 24 [RejuvenatingSands-\u003e40:1:12(Rejuvenating), RejuvenatingSands-\u003e28:1:0(Rejuvenating), RejuvenatingSands-\u003e34:1:12(Rejuvenating)]",
-      "240124-081552 t3183 34:1 dSupport 12 predicted 20 [RejuvenatingSands-\u003e40:1:8(Rejuvenating), RejuvenatingSands-\u003e34:1:12(Rejuvenating)]",
-      "240403-052448 t9171 688:2 dSupport 0 predicted 12 [RejuvenatingSands-\u003e687:2:12(Rejuvenating)]",
-      "240403-052448 t10293 688:2 dSupport 6 predicted 12 [RejuvenatingSands-\u003e688:2:12(Rejuvenating)]",
-      "240403-052448 t19351 704:5 dSupport 0 predicted 12 [RejuvenatingSands-\u003e763:5:12(Rejuvenating)]",
-      "240724-051532 t3884 32:1 dSupport 12 predicted 24 [RejuvenatingSands-\u003e26:1:12(Rejuvenating), RejuvenatingSands-\u003e32:1:12(Rejuvenating)]",
-      "240724-051532 t3918 32:1 dSupport 12 predicted 17.2 [RejuvenatingSands-\u003e26:1:5.2(Rejuvenating), RejuvenatingSands-\u003e32:1:12(Rejuvenating)]",
-      "240724-051532 t3969 32:1 dSupport 12.1 predicted 24 [RejuvenatingSands-\u003e26:1:12(Rejuvenating), RejuvenatingSands-\u003e32:1:12(Rejuvenating)]",
-      "240724-051532 t5160 32:1 dSupport 12 predicted 22.5 [RejuvenatingSands-\u003e26:1:10.5(Rejuvenating), RejuvenatingSands-\u003e32:1:12(Rejuvenating)]",
-      "240725-043318 t7428 392:2 dSupport 0 predicted 12 [RejuvenatingSands-\u003e389:2:12(Rejuvenating)]",
-      "240725-043318 t13831 231:4 dSupport 0 predicted 12 [RejuvenatingSands-\u003e218:4:12(Rejuvenating)]",
-      "240725-043318 t14791 231:4 dSupport 0 predicted 12 [RejuvenatingSands-\u003e218:4:12(Rejuvenating), RejuvenatingSands-\u003e231:4:0(Rejuvenating)]",
-      "240725-043318 t15507 231:4 dSupport 0 predicted 10 [RejuvenatingSands-\u003e218:4:10(Rejuvenating)]",
-      "250714-050343 t8004 419:2 dSupport 0 predicted 12 [RejuvenatingSands-\u003e616:2:12(Rejuvenating)]",
-      "250714-050343 t9939 394:3 dSupport 12 predicted 24 [RejuvenatingSands-\u003e394:3:12(Rejuvenating), RejuvenatingSands-\u003e413:3:12(Rejuvenating)]",
-      "250714-050343 t10126 394:3 dSupport 12 predicted 24 [RejuvenatingSands-\u003e394:3:12(Rejuvenating), RejuvenatingSands-\u003e413:3:12(Rejuvenating)]",
-      "250728-063437 t6224 170:2 dSupport 12 predicted 24 [RejuvenatingSands-\u003e180:2:12(Rejuvenating), RejuvenatingSands-\u003e18:2:12(Rejuvenating)]",
-      "250728-063437 t9624 394:3 dSupport 12 predicted 24 [RejuvenatingSands-\u003e425:3:12(Rejuvenating), RejuvenatingSands-\u003e267:3:12(Rejuvenating)]",
-      "250728-063437 t9648 394:3 dSupport 12 predicted 24 [RejuvenatingSands-\u003e425:3:12(Rejuvenating), RejuvenatingSands-\u003e267:3:12(Rejuvenating)]",
-      "250811-051810 t6814 67:2 dSupport 0 predicted 12 [RejuvenatingSands-\u003e48:2:12(Rejuvenating)]",
-      "250811-051810 t11676 545:2 dSupport 12 predicted 24 [RejuvenatingSands-\u003e536:2:12(Rejuvenating), RejuvenatingSands-\u003e545:2:12(Rejuvenating)]",
-      "250811-051810 t11703 545:2 dSupport 12 predicted 24 [RejuvenatingSands-\u003e536:2:12(Rejuvenating), RejuvenatingSands-\u003e545:2:12(Rejuvenating)]",
-      "250811-051810 t14841 827:3 dSupport 12 predicted 24 [RejuvenatingSands-\u003e826:3:12(Rejuvenating), RejuvenatingSands-\u003e827:3:12(Rejuvenating)]"
+    "ShiftingSands|energy": [
+      "240403-052448 t5205 38:1 dEnergy 0 predicted 4 [ShiftingSands:4]",
+      "240403-052448 t15272 35:4 dEnergy 0 predicted 0.766667664051056 [ShiftingSands:0.7666677]",
+      "240403-052448 t18544 704:5 dEnergy 0 predicted 4 [ShiftingSands:4]",
+      "240724-051532 t5540 32:1 dEnergy 0 predicted 4 [ShiftingSands:4]",
+      "240725-043318 t15448 231:4 dEnergy 0 predicted 3 [ShiftingSands:3]",
+      "250714-050343 t3570 26:1 dEnergy 0 predicted 4 [ShiftingSands:4]"
     ],
-    "RejuvenatingSands|buff:RejuvenateBuff": [
-      "240124-081552 t3131 predicted RejuvenateBuff on 40:1(Herald) (Rejuvenate); recorded owned spawns this tick: RejuvenateBuff-\u003e34:1",
-      "240124-081552 t3156 predicted RejuvenateBuff on 40:1(Herald) (Rejuvenate); recorded owned spawns this tick: ",
-      "240124-081552 t3177 predicted RejuvenateBuff on 28:1(Herald) (Rejuvenate); recorded owned spawns this tick: RejuvenateBuff-\u003e40:1",
-      "240124-081552 t3177 predicted RejuvenateBuff on 34:1(Herald) (Rejuvenate); recorded owned spawns this tick: RejuvenateBuff-\u003e40:1",
-      "240403-052448 t9171 predicted RejuvenateBuff on 687:2(Swordmaster) (Rejuvenate); recorded owned spawns this tick: ",
-      "240724-051532 t3884 predicted RejuvenateBuff on 26:1(Stalker) (Rejuvenate); recorded owned spawns this tick: RejuvenateBuff-\u003e32:1",
-      "240724-051532 t3918 predicted RejuvenateBuff on 26:1(Stalker) (Rejuvenate); recorded owned spawns this tick: ",
-      "240724-051532 t5160 predicted RejuvenateBuff on 26:1(Stalker) (Rejuvenate); recorded owned spawns this tick: RejuvenateBuff-\u003e32:1",
-      "240724-051532 t14054 predicted RejuvenateBuff on 765:4(Stalker) (Rejuvenate); recorded owned spawns this tick: ",
-      "240725-043318 t7428 predicted RejuvenateBuff on 389:2(Ranid) (Rejuvenate); recorded owned spawns this tick: ",
-      "240725-043318 t13831 predicted RejuvenateBuff on 218:4(Ranid) (Rejuvenate); recorded owned spawns this tick: ",
-      "240725-043318 t14727 predicted RejuvenateBuff on 231:4(Herald) (Rejuvenate); recorded owned spawns this tick: RejuvenateBuff-\u003e218:4",
-      "250714-050343 t8004 predicted RejuvenateBuff on 616:2(Ravener) (Rejuvenate); recorded owned spawns this tick: ",
-      "250714-050343 t10126 predicted RejuvenateBuff on 394:3(Herald) (Rejuvenate); recorded owned spawns this tick: RejuvenateBuff-\u003e413:3",
-      "250728-063437 t6224 predicted RejuvenateBuff on 18:2(Igniter) (Rejuvenate); recorded owned spawns this tick: RejuvenateBuff-\u003e180:2",
-      "250728-063437 t6477 predicted RejuvenateBuff on 170:2(Herald) (Rejuvenate); recorded owned spawns this tick: RejuvenateBuff-\u003e18:2",
-      "250728-063437 t6502 predicted RejuvenateBuff on 170:2(Herald) (Rejuvenate); recorded owned spawns this tick: ",
-      "250728-063437 t9624 predicted RejuvenateBuff on 425:3(Vanguard) (Rejuvenate); recorded owned spawns this tick: RejuvenateBuff-\u003e267:3",
-      "250811-051810 t6814 predicted RejuvenateBuff on 48:2(Astronomer) (Rejuvenate); recorded owned spawns this tick: ",
-      "250811-051810 t14841 predicted RejuvenateBuff on 826:3(Astronomer) (Rejuvenate); recorded owned spawns this tick: RejuvenateBuff-\u003e827:3"
-    ],
-    "recall:DrainShieldBuff|explained": [
-      "240124-081552 t3246 DrainShieldBuff on 46:1(Herald) ability TimeBenderAbility",
-      "240124-081552 t3702 DrainShieldBuff on 46:1(Herald) ability TimeBenderAbility",
-      "240124-081552 t4444 DrainShieldBuff on 46:1(Herald) ability TimeBenderAbility",
-      "240124-081552 t6499 DrainShieldBuff on 166:2(Herald) ability TimeBenderAbility",
-      "240725-043318 t3621 DrainShieldBuff on 38:1(Herald) ability TimeBenderAbility",
-      "240725-043318 t3975 DrainShieldBuff on 38:1(Herald) ability TimeBenderAbility",
-      "240725-043318 t7615 DrainShieldBuff on 392:2(Herald) ability TimeBenderAbility",
-      "240725-043318 t8176 DrainShieldBuff on 392:2(Herald) ability TimeBenderAbility"
+    "ShiftingSands|heal(support)": [
+      "240403-052448 t5205 38:1 dSupport 0 predicted 12 [ShiftingSands-\u003e32:1:12(ShiftingSands)]",
+      "240403-052448 t15272 35:4 dSupport 0 predicted 2.3 [ShiftingSands-\u003e64:4:2.3(ShiftingSands)]",
+      "240403-052448 t18544 704:5 dSupport 0 predicted 12 [ShiftingSands-\u003e763:5:12(ShiftingSands)]",
+      "240724-051532 t5540 32:1 dSupport 0 predicted 12 [ShiftingSands-\u003e26:1:12(ShiftingSands)]",
+      "240725-043318 t15448 231:4 dSupport 0 predicted 9 [ShiftingSands-\u003e218:4:9(ShiftingSands)]",
+      "250714-050343 t3570 26:1 dSupport 0 predicted 12 [ShiftingSands-\u003e20:1:12(ShiftingSands)]"
     ],
     "RejuvenateBuff|heal(support)": [
-      "240124-081552 t3312 34:1 dSupport 7.5 predicted 6 [RejuvenateBuff-\u003e40:1:6(Rejuvenate end)]",
-      "240124-081552 t3340 22:1 dSupport 7.8 predicted 4.5 [RejuvenateBuff-\u003e46:1:4.5(Rejuvenate end)]",
-      "240124-081552 t3797 46:1 dSupport 14 predicted 6 [RejuvenateBuff-\u003e46:1:6(Rejuvenate end)]",
-      "240124-081552 t3996 34:1 dSupport 9 predicted 6 [RejuvenateBuff-\u003e40:1:6(Rejuvenate end)]",
       "240403-052448 t5366 38:1 dSupport 4.5 predicted 6 [RejuvenateBuff-\u003e38:1:6(Rejuvenate end)]",
       "240403-052448 t5641 38:1 dSupport 9.7 predicted 6 [RejuvenateBuff-\u003e38:1:6(Rejuvenate end)]",
       "240403-052448 t8701 688:2 dSupport 7.8 predicted 6 [RejuvenateBuff-\u003e688:2:6(Rejuvenate end)]",
@@ -1630,24 +1230,12 @@
       "250811-051810 t3938 26:1 dSupport 7.9 predicted 6 [RejuvenateBuff-\u003e26:1:6(Rejuvenate end)]",
       "250811-051810 t4286 26:1 dSupport 9.9 predicted 6 [RejuvenateBuff-\u003e26:1:6(Rejuvenate end)]"
     ],
-    "QuicksandRecast|duration:Immobilize": [
-      "240124-081552 t3393 recorded 0.5 predicted 1",
-      "240124-081552 t3393 recorded 0.5 predicted 1",
-      "240124-081552 t3676 recorded 0.5 predicted 1",
-      "240124-081552 t6510 recorded 0.5 predicted 1"
-    ],
-    "recall:SandsOfTimeBuff|explained": [
-      "240124-081552 t3393 SandsOfTimeBuff on 40:1(Herald) ability QuicksandRecastAbility",
-      "240124-081552 t3393 SandsOfTimeBuff on 34:1(Herald) ability QuicksandRecastAbility",
-      "240124-081552 t3676 SandsOfTimeBuff on 40:1(Herald) ability QuicksandRecastAbility",
-      "240124-081552 t3682 SandsOfTimeBuff on 52:1(Herald) ability SandsOfTimeAbility",
-      "240724-051532 t22587 SandsOfTimeBuff on 806:7(MirrorMage) ability SandsOfTimeAbility"
+    "recall:Weaken|explained": [
+      "240403-052448 t5373 Weaken on 26:1(Druid) ability ForceOfNatureAbility",
+      "240403-052448 t5421 Weaken on 26:1(Druid) ability TimeBenderRecastAbility",
+      "240403-052448 t6459 Weaken on 26:1(Druid) ability ForceOfNatureAbility"
     ],
     "RejuvenatingSands|energy": [
-      "240124-081552 t3434 34:1 dEnergy 5 predicted 6 [RejuvenatingSands:6, RejuvenatingSands:0]",
-      "240124-081552 t3459 34:1 dEnergy 0 predicted 4.5 [RejuvenatingSands:4.5, RejuvenatingSands:0]",
-      "240124-081552 t3525 34:1 dEnergy 2 predicted 6 [RejuvenatingSands:6, RejuvenatingSands:0]",
-      "240124-081552 t4327 34:1 dEnergy 0 predicted 4.5 [RejuvenatingSands:4.5]",
       "240403-052448 t5730 38:1 dEnergy 1 predicted 1.90000152587891 [RejuvenatingSands:1.900002]",
       "240403-052448 t9171 688:2 dEnergy 0 predicted 6 [RejuvenatingSands:6]",
       "240403-052448 t10293 688:2 dEnergy 3 predicted 6 [RejuvenatingSands:6]",
@@ -1660,57 +1248,115 @@
       "250714-050343 t8004 419:2 dEnergy 0 predicted 6 [RejuvenatingSands:6]",
       "250811-051810 t6814 67:2 dEnergy 0 predicted 6 [RejuvenatingSands:6]"
     ],
-    "recall:RecreateBuff|explained": [
-      "240124-081552 t3615 RecreateBuff on 22:1(Herald) ability ShiftingSandsAbility",
-      "240124-081552 t3615 RecreateBuff on 52:1(Herald) ability ShiftingSandsAbility",
-      "240124-081552 t7164 RecreateBuff on 148:2(Herald) ability ShiftingSandsAbility",
-      "240124-081552 t7164 RecreateBuff on 141:2(Herald) ability ShiftingSandsAbility",
-      "250728-063437 t10629 RecreateBuff on 425:3(Vanguard) ability ShiftingSandsAbility",
-      "250728-063437 t10629 RecreateBuff on 394:3(Herald) ability ShiftingSandsAbility",
-      "250728-063437 t11036 RecreateBuff on 394:3(Herald) ability ShiftingSandsAbility",
-      "250728-063437 t11036 RecreateBuff on 425:3(Vanguard) ability ShiftingSandsAbility"
+    "recall:Slow|explained": [
+      "240403-052448 t5992 Slow on 26:1(Druid) ability TimeBenderRecastAbility",
+      "240403-052448 t8436 Slow on 695:2(Druid) ability TimeBenderRecastAbility",
+      "240403-052448 t14422 Slow on 86:4(Druid) ability ChargedThwackAbility",
+      "240725-043318 t3370 Slow on 26:1(Gunner) ability 0",
+      "240725-043318 t7220 Slow on 383:2(Gunner) ability 0",
+      "250714-050343 t3715 Slow on 38:1(Gunner) ability TimeBenderRecastAbility",
+      "250811-051810 t13570 Slow on 813:3(Thorn) ability 0"
     ],
-    "ShiftingSands|energy": [
-      "240124-081552 t3617 46:1 dEnergy 0 predicted 2 [ShiftingSands:2, ShiftingSands:0]",
-      "240124-081552 t3711 52:1 dEnergy 0 predicted 3 [ShiftingSands:3]",
-      "240124-081552 t7163 141:2 dEnergy 0 predicted 1.46666717529297 [ShiftingSands:1.466667]",
-      "240124-081552 t11188 835:2 dEnergy 0 predicted 4 [ShiftingSands:4]",
-      "240403-052448 t5205 38:1 dEnergy 0 predicted 4 [ShiftingSands:4]",
-      "240403-052448 t15272 35:4 dEnergy 0 predicted 0.766667664051056 [ShiftingSands:0.7666677]",
-      "240403-052448 t18544 704:5 dEnergy 0 predicted 4 [ShiftingSands:4]",
-      "240724-051532 t5540 32:1 dEnergy 0 predicted 4 [ShiftingSands:4]",
-      "240725-043318 t15448 231:4 dEnergy 0 predicted 3 [ShiftingSands:3]",
-      "250714-050343 t3570 26:1 dEnergy 0 predicted 4 [ShiftingSands:4]"
+    "StoneGlass|knockback:targetWithin0.35": [
+      "240403-052448 t6092 Knockback err 0.61 |TP-P0| 1.00 predicted range 1.5",
+      "240403-052448 t10221 Knockback err 0.45 |TP-P0| 0.96 predicted range 1.5",
+      "240403-052448 t15229 Knockback err 0.87 |TP-P0| 0.88 predicted range 1.5",
+      "240724-051532 t8887 Knockback err 0.67 |TP-P0| 1.92 predicted range 1.5",
+      "240724-051532 t8887 Knockback err 0.47 |TP-P0| 1.49 predicted range 1.5",
+      "240725-043318 t4645 Knockback err 0.49 |TP-P0| 1.95 predicted range 1.5",
+      "240725-043318 t5601 Knockback err 1.25 |TP-P0| 0.98 predicted range 1.5",
+      "240725-043318 t15565 Knockback err 0.59 |TP-P0| 1.66 predicted range 1.5",
+      "240725-043318 t18990 Knockback err 0.86 |TP-P0| 1.79 predicted range 1.5"
     ],
-    "ShiftingSands|heal(support)": [
-      "240124-081552 t3617 46:1 dSupport 0 predicted 6 [ShiftingSands-\u003e22:1:6(ShiftingSands), ShiftingSands-\u003e52:1:0(ShiftingSands)]",
-      "240124-081552 t3711 52:1 dSupport 0 predicted 9 [ShiftingSands-\u003e46:1:9(ShiftingSands)]",
-      "240124-081552 t7163 141:2 dSupport 0 predicted 4.4 [ShiftingSands-\u003e148:2:4.4(ShiftingSands)]",
-      "240124-081552 t11188 835:2 dSupport 0 predicted 12 [ShiftingSands-\u003e121:3:12(ShiftingSands)]",
-      "240403-052448 t5205 38:1 dSupport 0 predicted 12 [ShiftingSands-\u003e32:1:12(ShiftingSands)]",
-      "240403-052448 t15272 35:4 dSupport 0 predicted 2.3 [ShiftingSands-\u003e64:4:2.3(ShiftingSands)]",
-      "240403-052448 t18544 704:5 dSupport 0 predicted 12 [ShiftingSands-\u003e763:5:12(ShiftingSands)]",
-      "240724-051532 t5540 32:1 dSupport 0 predicted 12 [ShiftingSands-\u003e26:1:12(ShiftingSands)]",
-      "240725-043318 t15448 231:4 dSupport 0 predicted 9 [ShiftingSands-\u003e218:4:9(ShiftingSands)]",
-      "250714-050343 t3570 26:1 dSupport 0 predicted 12 [ShiftingSands-\u003e20:1:12(ShiftingSands)]"
+    "recall:consume SandsOfTimeBuff|explained": [
+      "240403-052448 t8095 recorded consumption of SandsOfTimeBuff on 624:2",
+      "240403-052448 t14799 recorded consumption of SandsOfTimeBuff on 70:4",
+      "240403-052448 t15117 recorded consumption of SandsOfTimeBuff on 70:4",
+      "240403-052448 t18433 recorded consumption of SandsOfTimeBuff on 784:5",
+      "240724-051532 t20137 recorded consumption of SandsOfTimeBuff on 346:6",
+      "240725-043318 t4546 recorded consumption of SandsOfTimeBuff on 26:1",
+      "240725-043318 t5671 recorded consumption of SandsOfTimeBuff on 20:1",
+      "240725-043318 t11004 recorded consumption of SandsOfTimeBuff on 32:2",
+      "250728-063437 t3146 recorded consumption of SandsOfTimeBuff on 22:1",
+      "250728-063437 t5380 recorded consumption of SandsOfTimeBuff on 187:2",
+      "250728-063437 t9517 recorded consumption of SandsOfTimeBuff on 444:3",
+      "250728-063437 t10623 recorded consumption of SandsOfTimeBuff on 462:3",
+      "250811-051810 t9304 recorded consumption of SandsOfTimeBuff on 515:2",
+      "250811-051810 t11405 recorded consumption of SandsOfTimeBuff on 515:2",
+      "250811-051810 t11829 recorded consumption of SandsOfTimeBuff on 515:2"
     ],
-    "QuicksandRecast|consume:SandsOfTimeBuff": [
-      "240124-081552 t3676 predicted consume of SandsOfTimeBuff on 40:1",
-      "240124-081552 t6510 predicted consume of SandsOfTimeBuff on 148:2"
+    "RejuvenatingSands|heal(support)": [
+      "240403-052448 t9171 688:2 dSupport 0 predicted 12 [RejuvenatingSands-\u003e687:2:12(Rejuvenating)]",
+      "240403-052448 t10293 688:2 dSupport 6 predicted 12 [RejuvenatingSands-\u003e688:2:12(Rejuvenating)]",
+      "240403-052448 t19351 704:5 dSupport 0 predicted 12 [RejuvenatingSands-\u003e763:5:12(Rejuvenating)]",
+      "240724-051532 t3884 32:1 dSupport 12 predicted 24 [RejuvenatingSands-\u003e26:1:12(Rejuvenating), RejuvenatingSands-\u003e32:1:12(Rejuvenating)]",
+      "240724-051532 t3918 32:1 dSupport 12 predicted 17.2 [RejuvenatingSands-\u003e26:1:5.2(Rejuvenating), RejuvenatingSands-\u003e32:1:12(Rejuvenating)]",
+      "240724-051532 t3969 32:1 dSupport 12.1 predicted 24 [RejuvenatingSands-\u003e26:1:12(Rejuvenating), RejuvenatingSands-\u003e32:1:12(Rejuvenating)]",
+      "240724-051532 t5160 32:1 dSupport 12 predicted 22.5 [RejuvenatingSands-\u003e26:1:10.5(Rejuvenating), RejuvenatingSands-\u003e32:1:12(Rejuvenating)]",
+      "240725-043318 t7428 392:2 dSupport 0 predicted 12 [RejuvenatingSands-\u003e389:2:12(Rejuvenating)]",
+      "240725-043318 t13831 231:4 dSupport 0 predicted 12 [RejuvenatingSands-\u003e218:4:12(Rejuvenating)]",
+      "240725-043318 t14791 231:4 dSupport 0 predicted 12 [RejuvenatingSands-\u003e218:4:12(Rejuvenating), RejuvenatingSands-\u003e231:4:0(Rejuvenating)]",
+      "240725-043318 t15507 231:4 dSupport 0 predicted 10 [RejuvenatingSands-\u003e218:4:10(Rejuvenating)]",
+      "250714-050343 t8004 419:2 dSupport 0 predicted 12 [RejuvenatingSands-\u003e616:2:12(Rejuvenating)]",
+      "250714-050343 t9939 394:3 dSupport 12 predicted 24 [RejuvenatingSands-\u003e394:3:12(Rejuvenating), RejuvenatingSands-\u003e413:3:12(Rejuvenating)]",
+      "250714-050343 t10126 394:3 dSupport 12 predicted 24 [RejuvenatingSands-\u003e394:3:12(Rejuvenating), RejuvenatingSands-\u003e413:3:12(Rejuvenating)]",
+      "250728-063437 t6224 170:2 dSupport 12 predicted 24 [RejuvenatingSands-\u003e180:2:12(Rejuvenating), RejuvenatingSands-\u003e18:2:12(Rejuvenating)]",
+      "250728-063437 t9624 394:3 dSupport 12 predicted 24 [RejuvenatingSands-\u003e425:3:12(Rejuvenating), RejuvenatingSands-\u003e267:3:12(Rejuvenating)]",
+      "250728-063437 t9648 394:3 dSupport 12 predicted 24 [RejuvenatingSands-\u003e425:3:12(Rejuvenating), RejuvenatingSands-\u003e267:3:12(Rejuvenating)]",
+      "250811-051810 t6814 67:2 dSupport 0 predicted 12 [RejuvenatingSands-\u003e48:2:12(Rejuvenating)]",
+      "250811-051810 t11676 545:2 dSupport 12 predicted 24 [RejuvenatingSands-\u003e536:2:12(Rejuvenating), RejuvenatingSands-\u003e545:2:12(Rejuvenating)]",
+      "250811-051810 t11703 545:2 dSupport 12 predicted 24 [RejuvenatingSands-\u003e536:2:12(Rejuvenating), RejuvenatingSands-\u003e545:2:12(Rejuvenating)]",
+      "250811-051810 t14841 827:3 dSupport 12 predicted 24 [RejuvenatingSands-\u003e826:3:12(Rejuvenating), RejuvenatingSands-\u003e827:3:12(Rejuvenating)]"
     ],
-    "SandsOfTimeBuff|damage": [
-      "240124-081552 t3683 52:1 dDamage 14 predicted 10 [SandsOfTimeBuff-\u003e40:1:10(bomb(consumed))]",
-      "240124-081552 t3708 52:1 dDamage 14 predicted 10 [SandsOfTimeBuff-\u003e40:1:10(bomb(consumed))]",
-      "240124-081552 t4033 52:1 dDamage 14 predicted 10 [SandsOfTimeBuff-\u003e40:1:10(bomb(consumed))]",
-      "240124-081552 t4217 40:1 dDamage 14 predicted 10 [SandsOfTimeBuff-\u003e52:1:10(bomb(consumed))]",
-      "240724-051532 t19770 335:6 dDamage 11.5 predicted 10 [SandsOfTimeBuff-\u003e346:6:10(bomb)]",
-      "250728-063437 t3146 28:1 dDamage 30 predicted 12 [SandsOfTimeBuff-\u003e22:1:12(bomb(consumed))]",
-      "250728-063437 t5499 170:2 dDamage 0 predicted 12 [SandsOfTimeBuff-\u003e187:2:12(bomb)]",
-      "250728-063437 t5921 170:2 dDamage 0 predicted 12 [SandsOfTimeBuff-\u003e198:2:12(bomb)]"
+    "RejuvenatingSands|buff:RejuvenateBuff": [
+      "240403-052448 t9171 predicted RejuvenateBuff on 687:2(Swordmaster) (Rejuvenate); recorded owned spawns this tick: ",
+      "240724-051532 t3884 predicted RejuvenateBuff on 26:1(Stalker) (Rejuvenate); recorded owned spawns this tick: RejuvenateBuff-\u003e32:1",
+      "240724-051532 t3918 predicted RejuvenateBuff on 26:1(Stalker) (Rejuvenate); recorded owned spawns this tick: ",
+      "240724-051532 t5160 predicted RejuvenateBuff on 26:1(Stalker) (Rejuvenate); recorded owned spawns this tick: RejuvenateBuff-\u003e32:1",
+      "240724-051532 t14054 predicted RejuvenateBuff on 765:4(Stalker) (Rejuvenate); recorded owned spawns this tick: ",
+      "240725-043318 t7428 predicted RejuvenateBuff on 389:2(Ranid) (Rejuvenate); recorded owned spawns this tick: ",
+      "240725-043318 t13831 predicted RejuvenateBuff on 218:4(Ranid) (Rejuvenate); recorded owned spawns this tick: ",
+      "240725-043318 t14727 predicted RejuvenateBuff on 231:4(Herald) (Rejuvenate); recorded owned spawns this tick: RejuvenateBuff-\u003e218:4",
+      "250714-050343 t8004 predicted RejuvenateBuff on 616:2(Ravener) (Rejuvenate); recorded owned spawns this tick: ",
+      "250714-050343 t10126 predicted RejuvenateBuff on 394:3(Herald) (Rejuvenate); recorded owned spawns this tick: RejuvenateBuff-\u003e413:3",
+      "250728-063437 t6224 predicted RejuvenateBuff on 18:2(Igniter) (Rejuvenate); recorded owned spawns this tick: RejuvenateBuff-\u003e180:2",
+      "250728-063437 t6477 predicted RejuvenateBuff on 170:2(Herald) (Rejuvenate); recorded owned spawns this tick: RejuvenateBuff-\u003e18:2",
+      "250728-063437 t6502 predicted RejuvenateBuff on 170:2(Herald) (Rejuvenate); recorded owned spawns this tick: ",
+      "250728-063437 t9624 predicted RejuvenateBuff on 425:3(Vanguard) (Rejuvenate); recorded owned spawns this tick: RejuvenateBuff-\u003e267:3",
+      "250811-051810 t6814 predicted RejuvenateBuff on 48:2(Astronomer) (Rejuvenate); recorded owned spawns this tick: ",
+      "250811-051810 t14841 predicted RejuvenateBuff on 826:3(Astronomer) (Rejuvenate); recorded owned spawns this tick: RejuvenateBuff-\u003e827:3"
+    ],
+    "StoneGlassDebuff|buff:Petrify": [
+      "240403-052448 t9380 predicted Petrify on 695:2(Druid) (Petrify); recorded owned spawns this tick: ",
+      "240725-043318 t5631 predicted Petrify on 20:1(Ravener) (Petrify); recorded owned spawns this tick: "
+    ],
+    "SandsOfTime|flight:hit": [
+      "240403-052448 t9521 recorded hit 695:2 predicted none",
+      "240403-052448 t13053 recorded hit 35:4 predicted Hit@439089 86:4",
+      "240724-051532 t17745 recorded hit 346:6 predicted none",
+      "240724-051532 t24844 recorded hit 806:7 predicted Hit@836192 806:7",
+      "240725-043318 t3701 recorded hit 20:1 predicted Hit@125585 20:1",
+      "240725-043318 t4598 recorded hit 26:1 predicted Hit@155792 26:1",
+      "240725-043318 t4674 recorded hit 20:1 predicted none",
+      "240725-043318 t7220 recorded hit 383:2 predicted Hit@243354 383:2",
+      "250728-063437 t5360 recorded hit 187:2 predicted Hit@179083 187:2",
+      "250728-063437 t6121 recorded hit 187:2 predicted Hit@204872 187:2",
+      "250811-051810 t4583 recorded hit 38:1 predicted none",
+      "250811-051810 t9186 recorded hit 515:2 predicted Hit@308677 515:2"
+    ],
+    "recall:Immobilize|explained": [
+      "240403-052448 t10330 Immobilize on 624:2(Spearmaster) ability JavelinAbility",
+      "240403-052448 t11998 Immobilize on 70:4(Spearmaster) ability JavelinAbility",
+      "240403-052448 t17139 Immobilize on 784:5(Spearmaster) ability JavelinAbility",
+      "240403-052448 t17680 Immobilize on 784:5(Spearmaster) ability JavelinAbility"
+    ],
+    "recall:GradualSlow|explained": [
+      "240403-052448 t11940 GradualSlow on 70:4(Spearmaster) ability QuicksandAbility",
+      "240403-052448 t13413 GradualSlow on 86:4(Druid) ability QuicksandAbility",
+      "250728-063437 t3146 GradualSlow on 22:1(MetalWarden) ability QuicksandAbility",
+      "250811-051810 t11493 GradualSlow on 515:2(Thorn) ability QuicksandAbility"
     ],
     "SandsOfTime|flight:rangeEnd": [
-      "240124-081552 t3696 recorded rangeEnd predicted RangeEnd@124651",
-      "240124-081552 t10173 recorded rangeEnd predicted Hit@339335 131:3",
       "240403-052448 t12752 recorded rangeEnd predicted Hit@428919 372:4",
       "240403-052448 t18161 recorded rangeEnd predicted Hit@610774 784:5",
       "240724-051532 t3160 recorded rangeEnd predicted Hit@107204 20:1",
@@ -1726,101 +1372,18 @@
       "250728-063437 t7137 recorded rangeEnd predicted Hit@236634 187:2",
       "250728-063437 t9225 recorded rangeEnd predicted Hit@305885 444:3"
     ],
-    "recall:Stun|explained": [
-      "240124-081552 t4394 Stun on 28:1(Herald) ability TimeTravelAbility",
-      "240124-081552 t10521 Stun on 119:3(Herald) ability TimeTravelAbility",
-      "240124-081552 t10713 Stun on 103:3(Herald) ability TimeTravelAbility",
-      "240403-052448 t2948 Stun on 26:1(Druid) ability TimeBenderRecastAbility",
-      "240403-052448 t13229 Stun on 86:4(Druid) ability TimeTravelAbility",
-      "240403-052448 t14429 Stun on 86:4(Druid) ability TimeTravelAbility",
-      "240403-052448 t18413 Stun on 784:5(Spearmaster) ability TimeTravelAbility",
-      "240724-051532 t4449 Stun on 38:1(Gunner) ability TimeTravelAbility",
-      "240724-051532 t11153 Stun on 877:2(Gunner) ability TimeTravelAbility",
-      "240724-051532 t14431 Stun on 642:4(Gunner) ability TimeTravelAbility",
-      "240724-051532 t21841 Stun on 825:7(Gunner) ability TimeBenderRecastAbility",
-      "240725-043318 t11949 Stun on 390:3(Gunner) ability TimeTravelAbility",
-      "240725-043318 t15247 Stun on 199:4(Gunner) ability TimeTravelAbility",
-      "250714-050343 t4258 Stun on 38:1(Gunner) ability TimeTravelAbility",
-      "250714-050343 t7214 Stun on 655:2(Stalker) ability TimeBenderRecastAbility",
-      "250714-050343 t10821 Stun on 401:3(Stalker) ability TimeTravelAbility",
-      "250728-063437 t6675 Stun on 198:2(Druid) ability TimeTravelAbility",
-      "250728-063437 t9909 Stun on 411:3(MirrorMage) ability TimeTravelAbility"
+    "ShiftingSands|consume:SandsOfTimeBuff": [
+      "240403-052448 t14798 predicted consume of SandsOfTimeBuff on 70:4",
+      "240403-052448 t15116 predicted consume of SandsOfTimeBuff on 70:4",
+      "240403-052448 t19479 predicted consume of SandsOfTimeBuff on 784:5",
+      "240725-043318 t5670 predicted consume of SandsOfTimeBuff on 20:1",
+      "240725-043318 t11003 predicted consume of SandsOfTimeBuff on 32:2",
+      "250728-063437 t9516 predicted consume of SandsOfTimeBuff on 444:3"
     ],
-    "recall:ChronofluxGravity|explained": [
-      "240124-081552 t4481 ChronofluxGravity on 46:1(Herald) ability ShiftingSandsAbility",
-      "240124-081552 t7730 ChronofluxGravity on 166:2(Herald) ability ShiftingSandsAbility",
-      "240124-081552 t10523 ChronofluxGravity on 131:3(Herald) ability ShiftingSandsAbility",
-      "240124-081552 t10575 ChronofluxGravity on 119:3(Herald) ability ChronofluxAbility",
-      "240403-052448 t3349 ChronofluxGravity on 26:1(Druid) ability ShiftingSandsAbility",
-      "240403-052448 t3503 ChronofluxGravity on 20:1(Spearmaster) ability ShiftingSandsAbility",
-      "240403-052448 t4039 ChronofluxGravity on 20:1(Spearmaster) ability ShiftingSandsAbility",
-      "240403-052448 t4174 ChronofluxGravity on 20:1(Spearmaster) ability ShiftingSandsAbility",
-      "240724-051532 t6065 ChronofluxGravity on 38:1(Gunner) ability ShiftingSandsAbility",
-      "240724-051532 t13624 ChronofluxGravity on 741:4(MirrorMage) ability ChronofluxAbility",
-      "240724-051532 t13810 ChronofluxGravity on 741:4(MirrorMage) ability ShiftingSandsAbility",
-      "240724-051532 t22362 ChronofluxGravity on 806:7(MirrorMage) ability ShiftingSandsAbility",
-      "240725-043318 t3738 ChronofluxGravity on 20:1(Ravener) ability ShiftingSandsAbility",
-      "240725-043318 t4835 ChronofluxGravity on 20:1(Ravener) ability ShiftingSandsAbility",
-      "240725-043318 t5110 ChronofluxGravity on 20:1(Ravener) ability ShiftingSandsAbility",
-      "240725-043318 t5381 ChronofluxGravity on 20:1(Ravener) ability ShiftingSandsAbility",
-      "250811-051810 t3342 ChronofluxGravity on 32:1(Thorn) ability ShiftingSandsAbility",
-      "250811-051810 t3865 ChronofluxGravity on 32:1(Thorn) ability ShiftingSandsAbility",
-      "250811-051810 t4160 ChronofluxGravity on 32:1(Thorn) ability ShiftingSandsAbility",
-      "250811-051810 t6128 ChronofluxGravity on 49:2(Thorn) ability ShiftingSandsAbility"
-    ],
-    "(mixed)|damage": [
-      "240124-081552 t4525 52:1 dDamage 32 predicted 28 [SandsOfTimeBuff-\u003e28:1:10(bomb(consumed)), Quicksand-\u003e28:1:18]",
-      "240124-081552 t6494 171:2 dDamage 32 predicted 28 [SandsOfTimeBuff-\u003e158:2:10(bomb(consumed)), Quicksand-\u003e158:2:18]",
-      "240124-081552 t10428 835:2 dDamage 32 predicted 28 [Quicksand-\u003e103:3:18, SandsOfTimeBuff-\u003e119:3:10(bomb(consumed))]",
-      "250728-063437 t2822 28:1 dDamage 30.8 predicted 30 [SandsOfTimeBuff-\u003e52:1:12(bomb(consumed)), Quicksand-\u003e52:1:18]"
-    ],
-    "StoneGlass|knockback:targetWithin0.35": [
-      "240124-081552 t4795 Knockback err 0.49 |TP-P0| 0.99 predicted range 1.5",
-      "240124-081552 t4795 Knockback err 1.26 |TP-P0| 1.07 predicted range 1.5",
-      "240124-081552 t10443 Knockback err 1.05 |TP-P0| 2.01 predicted range 1.5",
-      "240124-081552 t10443 Knockback err 0.56 |TP-P0| 2.01 predicted range 1.5",
-      "240403-052448 t6092 Knockback err 0.61 |TP-P0| 1.00 predicted range 1.5",
-      "240403-052448 t10221 Knockback err 0.45 |TP-P0| 0.96 predicted range 1.5",
-      "240403-052448 t15229 Knockback err 0.87 |TP-P0| 0.88 predicted range 1.5",
-      "240724-051532 t8887 Knockback err 0.67 |TP-P0| 1.92 predicted range 1.5",
-      "240724-051532 t8887 Knockback err 0.47 |TP-P0| 1.49 predicted range 1.5",
-      "240725-043318 t4645 Knockback err 0.49 |TP-P0| 1.95 predicted range 1.5",
-      "240725-043318 t5601 Knockback err 1.25 |TP-P0| 0.98 predicted range 1.5",
-      "240725-043318 t15565 Knockback err 0.59 |TP-P0| 1.66 predicted range 1.5",
-      "240725-043318 t18990 Knockback err 0.86 |TP-P0| 1.79 predicted range 1.5"
-    ],
-    "TemporalStrikeMeleeChannel|buff:SandsOfTimeBuff": [
-      "240124-081552 t7087 predicted SandsOfTimeBuff on 171:2(Herald) (SandsOfTime); recorded owned spawns this tick: GradualSlow-\u003e171:2,Knockback-\u003e171:2,EffectEventSpell-\u003e141:2",
-      "240124-081552 t9949 predicted SandsOfTimeBuff on 131:3(Herald) (SandsOfTime); recorded owned spawns this tick: Immobilize-\u003e112:3,GradualSlow-\u003e131:3,Knockback-\u003e131:3,EffectEventSpell-\u003e112:3",
-      "240124-081552 t10751 predicted SandsOfTimeBuff on 835:2(Herald) (SandsOfTime); recorded owned spawns this tick: EffectEventSpell-\u003e112:3,GradualSlow-\u003e835:2,Knockback-\u003e835:2,SandsOfTimeBuff-\u003e131:3,GradualSlow-\u003e131:3,Knockback-\u003e131:3"
-    ],
-    "recall:Knockback|explained": [
-      "240124-081552 t7203 Knockback on 166:2(Herald) ability ChronofluxAbility",
-      "240124-081552 t7809 Knockback on 166:2(Herald) ability TimeBenderAbility",
-      "240124-081552 t10519 Knockback on 119:3(Herald) ability ShiftingSandsAbility",
-      "240124-081552 t10575 Knockback on 119:3(Herald) ability ChronofluxAbility",
-      "240403-052448 t3503 Knockback on 20:1(Spearmaster) ability ShiftingSandsAbility",
-      "240403-052448 t4039 Knockback on 20:1(Spearmaster) ability ShiftingSandsAbility",
-      "240403-052448 t4119 Knockback on 20:1(Spearmaster) ability TimeBenderAbility",
-      "240403-052448 t4730 Knockback on 20:1(Spearmaster) ability TimeBenderAbility",
-      "240724-051532 t1979 Knockback on 32:1(Herald) ability ChronofluxAbility",
-      "240724-051532 t5578 Knockback on 20:1(MirrorMage) ability TimeBenderRecastAbility",
-      "240724-051532 t6031 Knockback on 38:1(Gunner) ability TimeBenderRecastAbility",
-      "240724-051532 t6065 Knockback on 38:1(Gunner) ability ShiftingSandsAbility",
-      "240725-043318 t3621 Knockback on 20:1(Ravener) ability TimeBenderAbility",
-      "240725-043318 t4835 Knockback on 20:1(Ravener) ability ShiftingSandsAbility",
-      "240725-043318 t11003 Knockback on 32:2(Ravener) ability ShiftingSandsAbility",
-      "240725-043318 t11023 Knockback on 32:2(Ravener) ability StormMaceAbility",
-      "250714-050343 t4139 Knockback on 32:1(Stalker) ability TimeBenderAbility",
-      "250714-050343 t4496 Knockback on 32:1(Stalker) ability TimeBenderAbility",
-      "250714-050343 t6786 Knockback on 655:2(Stalker) ability TimeBenderAbility",
-      "250714-050343 t7857 Knockback on 648:2(Gunner) ability TimeBenderRecastAbility",
-      "250811-051810 t6128 Knockback on 49:2(Thorn) ability ShiftingSandsAbility",
-      "250811-051810 t11405 Knockback on 515:2(Thorn) ability ShiftingSandsAbility"
+    "SandsOfTimeBuff|damage(dummy health)": [
+      "240724-051532 t1187 dummy drop 0 predicted 10"
     ],
     "SandsOfTime|buff:SandsOfTimeBuff": [
-      "240124-081552 t7582 predicted SandsOfTimeBuff on 141:2(Herald) (SandsOfTime); recorded owned spawns this tick: RejuvenateBuff-\u003e148:2",
-      "240124-081552 t9979 predicted SandsOfTimeBuff on 112:3(Herald) (SandsOfTime); recorded owned spawns this tick: ",
       "240724-051532 t7746 predicted SandsOfTimeBuff on 255:3(MirrorImage) (SandsOfTime); recorded owned spawns this tick: ",
       "240724-051532 t9420 predicted SandsOfTimeBuff on 22:2(MirrorImage) (SandsOfTime); recorded owned spawns this tick: ",
       "240724-051532 t18666 predicted SandsOfTimeBuff on 193:7(MirrorImage) (SandsOfTime); recorded owned spawns this tick: ",
@@ -1828,98 +1391,15 @@
       "250728-063437 t10644 predicted SandsOfTimeBuff on 462:3(Druid) (SandsOfTime); recorded owned spawns this tick: "
     ],
     "StoneGlass|buff:StoneGlassDebuff": [
-      "240124-081552 t7809 predicted StoneGlassDebuff on 141:2(Herald) (StoneGlass); recorded owned spawns this tick: Knockback-\u003e166:2,EffectEventSpell-\u003e141:2,EffectEventSpell-\u003e166:2",
-      "240124-081552 t11514 predicted StoneGlassDebuff on 119:3(Herald) (StoneGlass); recorded owned spawns this tick: Knockback-\u003e131:3,EffectEventSpell-\u003e119:3,EffectEventSpell-\u003e131:3",
       "240724-051532 t8887 predicted StoneGlassDebuff on 680:3(ThePrestige) (StoneGlass); recorded owned spawns this tick: Knockback-\u003e680:3,StoneGlassDebuff-\u003e840:2,Knockback-\u003e840:2",
       "240724-051532 t19908 predicted StoneGlassDebuff on 498:7(ThePrestige) (StoneGlass); recorded owned spawns this tick: Knockback-\u003e346:6,StoneGlassDebuff-\u003e346:6,Knockback-\u003e498:7"
     ],
-    "StoneGlass|knockback:Knockback": [
-      "240124-081552 t7809 predicted Knockback on 141:2(Herald) (StoneGlass); recorded owned spawns this tick: Knockback-\u003e166:2,EffectEventSpell-\u003e141:2,EffectEventSpell-\u003e166:2",
-      "240124-081552 t11514 predicted Knockback on 119:3(Herald) (StoneGlass); recorded owned spawns this tick: Knockback-\u003e131:3,EffectEventSpell-\u003e119:3,EffectEventSpell-\u003e131:3"
-    ],
-    "recall:Slow|explained": [
-      "240124-081552 t9412 Slow on 131:3(Herald) ability 0",
-      "240403-052448 t5992 Slow on 26:1(Druid) ability TimeBenderRecastAbility",
-      "240403-052448 t8436 Slow on 695:2(Druid) ability TimeBenderRecastAbility",
-      "240403-052448 t14422 Slow on 86:4(Druid) ability ChargedThwackAbility",
-      "240725-043318 t3370 Slow on 26:1(Gunner) ability 0",
-      "240725-043318 t7220 Slow on 383:2(Gunner) ability 0",
-      "250714-050343 t3715 Slow on 38:1(Gunner) ability TimeBenderRecastAbility",
-      "250811-051810 t13570 Slow on 813:3(Thorn) ability 0"
-    ],
-    "recall:GradualSlow|explained": [
-      "240124-081552 t9508 GradualSlow on 119:3(Herald) ability QuicksandAbility",
-      "240124-081552 t10640 GradualSlow on 103:3(Herald) ability ChronoBoltAbility",
-      "240124-081552 t10781 GradualSlow on 112:3(Herald) ability QuicksandAbility",
-      "240403-052448 t11940 GradualSlow on 70:4(Spearmaster) ability QuicksandAbility",
-      "240403-052448 t13413 GradualSlow on 86:4(Druid) ability QuicksandAbility",
-      "250728-063437 t3146 GradualSlow on 22:1(MetalWarden) ability QuicksandAbility",
-      "250811-051810 t11493 GradualSlow on 515:2(Thorn) ability QuicksandAbility"
-    ],
-    "TemporalStrikeMeleeChannel|knockback:targetWithin0.35": [
-      "240124-081552 t9941 Knockback err 0.35 |TP-P0| 2.07 predicted range 2",
-      "240124-081552 t10751 Knockback err 0.37 |TP-P0| 2.30 predicted range 2",
-      "240124-081552 t10831 Knockback err 0.36 |TP-P0| 2.01 predicted range 2"
-    ],
-    "SandsOfTime|damage": [
-      "240124-081552 t10519 121:3 dDamage 13 predicted 10 [SandsOfTime-\u003e119:3:10]",
-      "240724-051532 t15026 740:4 dDamage 11.5 predicted 10 [SandsOfTime-\u003e642:4:10]",
-      "240724-051532 t15060 740:4 dDamage 11.5 predicted 10 [SandsOfTime-\u003e741:4:10]",
-      "240724-051532 t25124 854:7 dDamage 11.5 predicted 10 [SandsOfTime-\u003e806:7:10]"
-    ],
-    "ChronoBolt|damage": [
-      "240124-081552 t10640 131:3 dDamage 24 predicted 18 [ChronoBolt-\u003e103:3:18]"
-    ],
-    "ChronoBolt|duration:Knockback": [
-      "240124-081552 t10640 recorded 0.150000005960464 predicted 0.35"
-    ],
-    "ChronoBolt|knockback:targetWithin0.35": [
-      "240124-081552 t10640 Knockback err 1.36 |TP-P0| 0.41 predicted range 1.75"
-    ],
-    "TimeTravelFly|buff:Stun": [
-      "240124-081552 t10684 predicted Stun on 835:2(Herald) (Stun); recorded owned spawns this tick: "
-    ],
     "Quicksand|buff:GradualSlow": [
-      "240124-081552 t10779 predicted GradualSlow on 103:3(Herald) (slow); recorded owned spawns this tick: ",
-      "240124-081552 t10779 predicted GradualSlow on 112:3(Herald) (slow); recorded owned spawns this tick: ",
       "240724-051532 t9332 predicted GradualSlow on 22:2(MirrorImage) (slow); recorded owned spawns this tick: ",
       "240724-051532 t18382 predicted GradualSlow on 74:7(MirrorImage) (slow); recorded owned spawns this tick: ",
       "240724-051532 t18739 predicted GradualSlow on 51:7(ThePrestige) (slow); recorded owned spawns this tick: GradualSlow-\u003e346:6",
       "240724-051532 t19885 predicted GradualSlow on 498:7(ThePrestige) (slow); recorded owned spawns this tick: GradualSlow-\u003e346:6,SandsOfTimeBuff-\u003e498:7",
       "250728-063437 t10835 predicted GradualSlow on 739:4(MirrorImage) (slow); recorded owned spawns this tick: "
-    ],
-    "recall:Immobilize|explained": [
-      "240124-081552 t11639 Immobilize on 119:3(Herald) ability QuicksandAbility",
-      "240403-052448 t10330 Immobilize on 624:2(Spearmaster) ability JavelinAbility",
-      "240403-052448 t11998 Immobilize on 70:4(Spearmaster) ability JavelinAbility",
-      "240403-052448 t17139 Immobilize on 784:5(Spearmaster) ability JavelinAbility",
-      "240403-052448 t17680 Immobilize on 784:5(Spearmaster) ability JavelinAbility"
-    ],
-    "recall:RejuvenateBuff|explained": [
-      "240124-081552 t11658 RejuvenateBuff on 835:2(Herald) ability RejuvenatingSandsAbility",
-      "240403-052448 t4513 RejuvenateBuff on 38:1(Herald) ability RejuvenatingSandsAbility",
-      "240403-052448 t9663 RejuvenateBuff on 687:2(Swordmaster) ability RejuvenatingSandsAbility",
-      "240724-051532 t7662 RejuvenateBuff on 884:2(Stalker) ability RejuvenatingSandsAbility",
-      "240724-051532 t14916 RejuvenateBuff on 765:4(Stalker) ability RejuvenatingSandsAbility",
-      "240725-043318 t11377 RejuvenateBuff on 416:3(Ranid) ability RejuvenatingSandsAbility"
-    ],
-    "recall:JavelinBuff|explained": [
-      "240403-052448 t3570 JavelinBuff on 38:1(Herald) ability TimeBenderRecastAbility",
-      "240403-052448 t5581 JavelinBuff on 38:1(Herald) ability TimeBenderRecastAbility",
-      "240403-052448 t6165 JavelinBuff on 38:1(Herald) ability TimeBenderRecastAbility",
-      "240403-052448 t6290 JavelinBuff on 38:1(Herald) ability TimeBenderRecastAbility"
-    ],
-    "recall:Weaken|explained": [
-      "240403-052448 t5373 Weaken on 26:1(Druid) ability ForceOfNatureAbility",
-      "240403-052448 t5421 Weaken on 26:1(Druid) ability TimeBenderRecastAbility",
-      "240403-052448 t6459 Weaken on 26:1(Druid) ability ForceOfNatureAbility"
-    ],
-    "StoneGlassDebuff|buff:Petrify": [
-      "240403-052448 t9380 predicted Petrify on 695:2(Druid) (Petrify); recorded owned spawns this tick: ",
-      "240725-043318 t5631 predicted Petrify on 20:1(Ravener) (Petrify); recorded owned spawns this tick: "
-    ],
-    "SandsOfTimeBuff|damage(dummy health)": [
-      "240724-051532 t1187 dummy drop 0 predicted 10"
     ],
     "SandsOfTime|flight:other(consistent)": [
       "240724-051532 t11020 predicted Hit@371960 877:2",
@@ -1952,6 +1432,26 @@
       "240725-043318 t11121 RevolverShotRecharge on 417:3(Herald) ability TimeBenderRecastAbility",
       "250714-050343 t9995 RevolverShotRecharge on 394:3(Herald) ability TimeBenderRecastAbility"
     ],
+    "SandsOfTime|damage": [
+      "240724-051532 t15026 740:4 dDamage 11.5 predicted 10 [SandsOfTime-\u003e642:4:10]",
+      "240724-051532 t15060 740:4 dDamage 11.5 predicted 10 [SandsOfTime-\u003e741:4:10]",
+      "240724-051532 t25124 854:7 dDamage 11.5 predicted 10 [SandsOfTime-\u003e806:7:10]"
+    ],
+    "SandsOfTimeBuff|damage": [
+      "240724-051532 t19770 335:6 dDamage 11.5 predicted 10 [SandsOfTimeBuff-\u003e346:6:10(bomb)]",
+      "250728-063437 t3146 28:1 dDamage 30 predicted 12 [SandsOfTimeBuff-\u003e22:1:12(bomb(consumed))]",
+      "250728-063437 t5499 170:2 dDamage 0 predicted 12 [SandsOfTimeBuff-\u003e187:2:12(bomb)]",
+      "250728-063437 t5921 170:2 dDamage 0 predicted 12 [SandsOfTimeBuff-\u003e198:2:12(bomb)]"
+    ],
+    "recall:SandsOfTimeBuff|explained": [
+      "240724-051532 t22587 SandsOfTimeBuff on 806:7(MirrorMage) ability SandsOfTimeAbility"
+    ],
+    "recall:DrainShieldBuff|explained": [
+      "240725-043318 t3621 DrainShieldBuff on 38:1(Herald) ability TimeBenderAbility",
+      "240725-043318 t3975 DrainShieldBuff on 38:1(Herald) ability TimeBenderAbility",
+      "240725-043318 t7615 DrainShieldBuff on 392:2(Herald) ability TimeBenderAbility",
+      "240725-043318 t8176 DrainShieldBuff on 392:2(Herald) ability TimeBenderAbility"
+    ],
     "ChronoBolt|flight:rangeEnd": [
       "240725-043318 t8278 recorded rangeEnd predicted Hit@279053 383:2"
     ],
@@ -1965,6 +1465,15 @@
     "recall:Static|explained": [
       "240725-043318 t11023 Static on 32:2(Ravener) ability StormMaceAbility",
       "240725-043318 t19236 Static on 227:5(Ravener) ability TimeBenderRecastAbility"
+    ],
+    "(mixed)|damage": [
+      "250728-063437 t2822 28:1 dDamage 30.8 predicted 30 [SandsOfTimeBuff-\u003e52:1:12(bomb(consumed)), Quicksand-\u003e52:1:18]"
+    ],
+    "recall:RecreateBuff|explained": [
+      "250728-063437 t10629 RecreateBuff on 425:3(Vanguard) ability ShiftingSandsAbility",
+      "250728-063437 t10629 RecreateBuff on 394:3(Herald) ability ShiftingSandsAbility",
+      "250728-063437 t11036 RecreateBuff on 394:3(Herald) ability ShiftingSandsAbility",
+      "250728-063437 t11036 RecreateBuff on 425:3(Vanguard) ability ShiftingSandsAbility"
     ]
   },
   "scripts": [

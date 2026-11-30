@@ -6,329 +6,312 @@
         "recordings": [
           "240402-050538.clientreplay",
           "240724-050255.clientreplay",
+          "250717-044126.clientreplay",
           "250728-060024.clientreplay",
-          "friend-replays\\250717-044126.clientreplay"
+          "250728-060049.clientreplay"
         ],
-        "kitTableChecks": 7110,
-        "kitTablePass": 6713,
-        "kitTableRate": 94.42,
-        "allAttributedChecks": 7314,
-        "allAttributedPass": 6917,
-        "allAttributedRate": 94.57,
+        "kitTableChecks": 9470,
+        "kitTablePass": 8949,
+        "kitTableRate": 94.5,
+        "allAttributedChecks": 9709,
+        "allAttributedPass": 9188,
+        "allAttributedRate": 94.63,
         "checks": {
-          "(mixed)|damage": "1/1",
-          "(none predicted)|damage": "0/20",
-          "(none predicted)|energy": "0/217",
+          "(mixed)|damage": "2/2",
+          "(none predicted)|damage": "0/35",
+          "(none predicted)|energy": "0/276",
           "(not visible to the recorder)|ConcussionShot buff": "1/1",
           "(not visible to the recorder)|ConductorTazerProjectile buff": "4/4",
           "(not visible to the recorder)|FlameThrowerChannel buff": "2/2",
-          "(not visible to the recorder)|JetPack buff": "26/26",
-          "(not visible to the recorder)|OilBlaster buff": "9/9",
-          "(not visible to the recorder)|RocketLauncher buff": "20/20",
+          "(not visible to the recorder)|JetPack buff": "28/28",
+          "(not visible to the recorder)|OilBlaster buff": "13/13",
+          "(not visible to the recorder)|RocketLauncher buff": "26/26",
           "(not visible to the recorder)|TazerProjectile buff": "1/1",
           "(not visible to the recorder)|TractorBeam buff": "2/2",
-          "(not visible to the recorder)|Zap shield": "5/5",
-          "(research) tazer stun when casting|BloodAxeAbility": "2/2",
+          "(not visible to the recorder)|Zap shield": "6/6",
+          "(research) tazer stun when casting|BloodAxeAbility": "4/4",
           "(research) tazer stun when casting|ColdSnapAbility": "1/1",
           "(research) tazer stun when casting|CrescentStrikeAbility": "2/2",
           "(research) tazer stun when casting|CrescentStrikeChargedAbility": "1/1",
-          "(research) tazer stun when casting|ExtendedShieldDashAbility": "1/1",
+          "(research) tazer stun when casting|ExtendedShieldDashAbility": "2/2",
           "(research) tazer stun when casting|FireStormHeatAbility": "1/1",
           "(research) tazer stun when casting|FireballSecondAbility": "1/1",
-          "(research) tazer stun when casting|HealingPotionAbility": "4/4",
-          "(research) tazer stun when casting|IceLanceAbility": "2/2",
+          "(research) tazer stun when casting|HealingPotionAbility": "6/6",
+          "(research) tazer stun when casting|IceLanceAbility": "3/3",
           "(research) tazer stun when casting|LunarStrikeAbility": "1/1",
           "(research) tazer stun when casting|NourishAbility": "1/1",
-          "(research) tazer stun when casting|PanicFlaskAbility": "4/4",
-          "(research) tazer stun when casting|SplinterAbility": "3/3",
+          "(research) tazer stun when casting|PanicFlaskAbility": "6/6",
+          "(research) tazer stun when casting|SplinterAbility": "6/6",
           "(research) tazer stun when casting|SunlightAbility": "1/1",
           "(research) tazer stun when casting|ToxicBoltAbility": "2/2",
           "(research) tazer stun when casting|VolcanoEruptionAbility": "1/1",
-          "(research) tazer stun when casting|WarAxeAbility": "1/1",
-          "(target killed by the hit)|ConductorTazerProjectileSecond buff": "1/1",
+          "(research) tazer stun when casting|WarAxeAbility": "2/2",
+          "(target killed by the hit)|ConductorTazerProjectileSecond buff": "2/2",
           "(target killed by the hit)|RocketLauncher buff": "1/1",
-          "BoomstickProjectile|damage": "434/434",
+          "BoomstickProjectile|damage": "578/578",
           "BoomstickProjectile|damage(dummy health)": "100/103",
-          "BoomstickProjectile|energy": "424/424",
-          "BoomstickProjectile|flight:hit": "1196/1247",
-          "BoomstickProjectile|flight:other(consistent)": "41/41",
-          "BoomstickProjectile|flight:rangeEnd": "991/1044",
-          "BoomstickProjectile|flight:wall": "50/112",
-          "BurningOilDebuff|damage": "118/121",
+          "BoomstickProjectile|energy": "527/527",
+          "BoomstickProjectile|flight:hit": "1527/1598",
+          "BoomstickProjectile|flight:other(consistent)": "54/54",
+          "BoomstickProjectile|flight:rangeEnd": "1218/1287",
+          "BoomstickProjectile|flight:wall": "55/117",
+          "BurningOilDebuff|damage": "181/186",
           "BurningOilDebuff|damage(dummy health)": "0/2",
           "ConcussionShot|damage(dummy health)": "1/1",
           "ConcussionShot|flight:hit": "1/1",
-          "ConductorTazerProjectileSecond|buff:BurningOilDebuff": "1/1",
-          "ConductorTazerProjectileSecond|buff:TazerDebuff": "7/7",
-          "ConductorTazerProjectileSecond|buff:TazerSpellBlock": "19/19",
-          "ConductorTazerProjectileSecond|consume:OilDebuff": "1/1",
-          "ConductorTazerProjectileSecond|duration:BurningOilDebuff": "1/1",
-          "ConductorTazerProjectileSecond|duration:TazerDebuff": "7/7",
-          "ConductorTazerProjectileSecond|duration:TazerSpellBlock": "19/19",
-          "ConductorTazerProjectileSecond|energy": "23/23",
-          "ConductorTazerProjectileSecond|flight:hit": "26/27",
+          "ConductorTazerProjectileSecond|buff:BurningOilDebuff": "2/2",
+          "ConductorTazerProjectileSecond|buff:TazerDebuff": "12/12",
+          "ConductorTazerProjectileSecond|buff:TazerSpellBlock": "29/29",
+          "ConductorTazerProjectileSecond|consume:OilDebuff": "2/2",
+          "ConductorTazerProjectileSecond|duration:BurningOilDebuff": "2/2",
+          "ConductorTazerProjectileSecond|duration:TazerDebuff": "12/12",
+          "ConductorTazerProjectileSecond|duration:TazerSpellBlock": "29/29",
+          "ConductorTazerProjectileSecond|energy": "36/36",
+          "ConductorTazerProjectileSecond|flight:hit": "42/43",
           "ConductorTazerProjectileSecond|flight:wall": "1/1",
-          "ConductorTazerProjectile|bounce:directionWithin10deg": "21/21",
-          "ConductorTazerProjectile|buff:BurningOilDebuff": "10/10",
-          "ConductorTazerProjectile|buff:TazerDebuff": "22/22",
-          "ConductorTazerProjectile|buff:TazerSpellBlock": "45/52",
-          "ConductorTazerProjectile|consume:OilDebuff": "10/10",
-          "ConductorTazerProjectile|duration:BurningOilDebuff": "10/10",
-          "ConductorTazerProjectile|duration:TazerDebuff": "22/22",
-          "ConductorTazerProjectile|duration:TazerSpellBlock": "45/45",
-          "ConductorTazerProjectile|energy": "69/69",
-          "ConductorTazerProjectile|flight:hit": "77/78",
-          "ConductorTazerProjectile|flight:other(consistent)": "4/4",
-          "ConductorTazerProjectile|flight:rangeEnd": "40/45",
-          "ConductorTazerProjectile|flight:wall": "7/9",
-          "ConductorTazerProjectile|spawn:ConductorTazerProjectileSecond": "21/21",
-          "ConductorTazerProjectile|spawn:FiredFrom": "21/21",
-          "FlameThrowerChannel|buff:BurningOilDebuff": "11/11",
-          "FlameThrowerChannel|consume:OilDebuff": "11/11",
-          "FlameThrowerChannel|damage": "97/101",
+          "ConductorTazerProjectile|bounce:directionWithin10deg": "33/33",
+          "ConductorTazerProjectile|buff:BurningOilDebuff": "16/16",
+          "ConductorTazerProjectile|buff:TazerDebuff": "29/29",
+          "ConductorTazerProjectile|buff:TazerSpellBlock": "63/70",
+          "ConductorTazerProjectile|consume:OilDebuff": "16/16",
+          "ConductorTazerProjectile|duration:BurningOilDebuff": "16/16",
+          "ConductorTazerProjectile|duration:TazerDebuff": "29/29",
+          "ConductorTazerProjectile|duration:TazerSpellBlock": "63/63",
+          "ConductorTazerProjectile|energy": "92/92",
+          "ConductorTazerProjectile|flight:hit": "102/103",
+          "ConductorTazerProjectile|flight:other(consistent)": "5/5",
+          "ConductorTazerProjectile|flight:rangeEnd": "55/63",
+          "ConductorTazerProjectile|flight:wall": "8/10",
+          "ConductorTazerProjectile|spawn:ConductorTazerProjectileSecond": "33/33",
+          "ConductorTazerProjectile|spawn:FiredFrom": "33/33",
+          "FlameThrowerChannel|buff:BurningOilDebuff": "15/15",
+          "FlameThrowerChannel|consume:OilDebuff": "15/15",
+          "FlameThrowerChannel|damage": "135/140",
           "FlameThrowerChannel|damage(dummy health)": "28/29",
-          "FlameThrowerChannel|duration:BurningOilDebuff": "11/11",
+          "FlameThrowerChannel|duration:BurningOilDebuff": "15/15",
           "JetPack|buff:Haste": "100/100",
-          "JetPack|buff:OilBlasterBuff": "99/99",
-          "JetPack|buff:OilDebuff": "18/39",
+          "JetPack|buff:OilBlasterBuff": "156/156",
+          "JetPack|buff:OilDebuff": "27/52",
           "JetPack|duration:Haste": "100/100",
-          "JetPack|duration:OilBlasterBuff": "99/99",
-          "JetPack|duration:OilDebuff": "18/18",
-          "MachineGunProjectile|damage": "158/161",
+          "JetPack|duration:OilBlasterBuff": "156/156",
+          "JetPack|duration:OilDebuff": "27/27",
+          "MachineGunProjectile|damage": "230/234",
           "MachineGunProjectile|damage(dummy health)": "17/17",
-          "MachineGunProjectile|flight:other(consistent)": "5/5",
-          "MachineGunProjectile|flight:rangeEnd": "176/182",
-          "MachineGunProjectile|flight:wall": "58/84",
-          "MachineGunProjectile|pierce:componentListHas": "177/186",
-          "MachineGunProjectile|pierce:list": "258/266",
-          "OilBlaster|buff:OilDebuff": "32/33",
-          "OilBlaster|consume:OilBlasterBuff": "52/52",
-          "OilBlaster|duration:OilDebuff": "32/32",
-          "RocketLauncher|buff:BurningOilDebuff": "26/26",
-          "RocketLauncher|consume:OilDebuff": "26/26",
-          "RocketLauncher|damage": "105/107",
+          "MachineGunProjectile|flight:other(consistent)": "10/10",
+          "MachineGunProjectile|flight:rangeEnd": "257/267",
+          "MachineGunProjectile|flight:wall": "76/105",
+          "MachineGunProjectile|pierce:componentListHas": "251/267",
+          "MachineGunProjectile|pierce:list": "358/372",
+          "OilBlaster|buff:OilDebuff": "56/58",
+          "OilBlaster|consume:OilBlasterBuff": "87/87",
+          "OilBlaster|duration:OilDebuff": "56/56",
+          "RocketLauncher|buff:BurningOilDebuff": "35/35",
+          "RocketLauncher|consume:OilDebuff": "35/35",
+          "RocketLauncher|damage": "140/144",
           "RocketLauncher|damage(dummy health)": "4/4",
-          "RocketLauncher|duration:BurningOilDebuff": "26/26",
-          "RocketLauncher|duration:Knockback": "104/104",
-          "RocketLauncher|energy": "70/70",
-          "RocketLauncher|flight:hit": "81/84",
-          "RocketLauncher|flight:other(consistent)": "3/3",
-          "RocketLauncher|flight:rangeEnd": "56/57",
-          "RocketLauncher|flight:wall": "2/2",
-          "RocketLauncher|knockback:Knockback": "104/106",
-          "RocketLauncher|knockback:targetWithin0.35": "104/104",
-          "TazerDebuff|damage": "43/43",
+          "RocketLauncher|duration:BurningOilDebuff": "35/35",
+          "RocketLauncher|duration:Knockback": "139/139",
+          "RocketLauncher|energy": "88/88",
+          "RocketLauncher|flight:hit": "105/108",
+          "RocketLauncher|flight:other(consistent)": "4/4",
+          "RocketLauncher|flight:rangeEnd": "81/83",
+          "RocketLauncher|flight:wall": "3/3",
+          "RocketLauncher|knockback:Knockback": "139/142",
+          "RocketLauncher|knockback:targetWithin0.35": "139/139",
+          "TazerDebuff|damage": "69/69",
           "TazerProjectile|energy": "1/1",
           "TazerProjectile|flight:hit": "1/1",
-          "TazerSpellBlock|buff:TazerDebuff": "1/8",
-          "TazerSpellBlock|duration:TazerDebuff": "1/1",
+          "TazerSpellBlock|buff:TazerDebuff": "2/13",
+          "TazerSpellBlock|duration:TazerDebuff": "2/2",
           "TractorBeam|buff:TractorBuff": "10/10",
-          "Zap|shield": "82/86",
-          "recall:BurningOilDebuff|explained": "48/48",
+          "Zap|shield": "104/109",
+          "recall:BurningOilDebuff|explained": "68/73",
           "recall:Haste|explained": "100/100",
-          "recall:Knockback|explained": "104/104",
-          "recall:OilBlasterBuff|explained": "99/99",
-          "recall:OilDebuff|explained": "50/113",
-          "recall:TazerDebuff|explained": "30/71",
-          "recall:TazerSpellBlock|explained": "64/64",
+          "recall:Knockback|explained": "139/139",
+          "recall:OilBlasterBuff|explained": "156/156",
+          "recall:OilDebuff|explained": "83/166",
+          "recall:TazerDebuff|explained": "43/97",
+          "recall:TazerSpellBlock|explained": "92/92",
           "recall:TractorBuff|explained": "10/10",
-          "recall:consume OilBlasterBuff|explained": "52/52",
-          "recall:consume OilDebuff|explained": "48/48",
-          "recall:spawn ConductorTazerProjectileSecond|explained": "20/25"
+          "recall:consume OilBlasterBuff|explained": "87/88",
+          "recall:consume OilDebuff|explained": "68/73",
+          "recall:spawn ConductorTazerProjectileSecond|explained": "32/40"
         }
       },
       "v410": {
         "recordings": [
-          "friend-replays\\261130-051741.clientreplay"
+          "261130-051734.clientreplay",
+          "261130-051741.clientreplay"
         ],
-        "kitTableChecks": 380,
-        "kitTablePass": 347,
-        "kitTableRate": 91.32,
-        "allAttributedChecks": 392,
-        "allAttributedPass": 359,
-        "allAttributedRate": 91.58,
+        "kitTableChecks": 756,
+        "kitTablePass": 694,
+        "kitTableRate": 91.8,
+        "allAttributedChecks": 780,
+        "allAttributedPass": 718,
+        "allAttributedRate": 92.05,
         "checks": {
-          "(none predicted)|energy": "0/5",
-          "(not visible to the recorder)|RocketLauncher buff": "6/6",
-          "(research) tazer stun when casting|DragonRoarAbility": "1/1",
-          "BoomstickProjectile|damage": "34/34",
-          "BoomstickProjectile|energy": "27/27",
-          "BoomstickProjectile|flight:hit": "64/71",
-          "BoomstickProjectile|flight:other(consistent)": "8/8",
-          "BoomstickProjectile|flight:rangeEnd": "111/125",
-          "BoomstickProjectile|flight:wall": "7/12",
-          "JetPack|buff:OilDebuff": "1/1",
-          "JetPack|duration:OilDebuff": "1/1",
-          "MachineGunProjectile|damage": "3/3",
-          "MachineGunProjectile|flight:rangeEnd": "7/7",
-          "MachineGunProjectile|flight:wall": "7/8",
-          "MachineGunProjectile|pierce:componentListHas": "3/3",
-          "MachineGunProjectile|pierce:list": "15/15",
-          "RocketLauncher|buff:GradualSlow": "3/3",
-          "RocketLauncher|damage": "6/6",
-          "RocketLauncher|duration:GradualSlow": "3/3",
-          "RocketLauncher|duration:Knockback": "3/3",
-          "RocketLauncher|energy": "2/2",
-          "RocketLauncher|flight:hit": "5/5",
-          "RocketLauncher|flight:rangeEnd": "3/3",
-          "RocketLauncher|knockback:Knockback": "3/3",
-          "RocketLauncher|knockback:targetWithin0.35": "2/3",
-          "TazerProjectile|buff:TazerDebuff": "1/1",
-          "TazerProjectile|buff:TazerSpellBlock": "2/2",
-          "TazerProjectile|duration:TazerDebuff": "1/1",
-          "TazerProjectile|duration:TazerSpellBlock": "2/2",
-          "TazerProjectile|energy": "3/3",
-          "TazerProjectile|flight:hit": "3/3",
-          "TazerProjectile|flight:rangeEnd": "3/4",
-          "TractorBeamMoving|buff:TractorBuff": "6/6",
-          "Zap|shield": "4/4",
-          "recall:GradualSlow|explained": "3/3",
-          "recall:Knockback|explained": "3/3",
-          "recall:OilDebuff|explained": "1/1",
-          "recall:TazerDebuff|explained": "1/1",
-          "recall:TazerSpellBlock|explained": "2/2",
-          "recall:TractorBuff|explained": "6/10"
+          "(none predicted)|energy": "0/10",
+          "(not visible to the recorder)|RocketLauncher buff": "12/12",
+          "(research) tazer stun when casting|DragonRoarAbility": "2/2",
+          "BoomstickProjectile|damage": "68/68",
+          "BoomstickProjectile|energy": "54/54",
+          "BoomstickProjectile|flight:hit": "128/142",
+          "BoomstickProjectile|flight:other(consistent)": "16/16",
+          "BoomstickProjectile|flight:rangeEnd": "222/250",
+          "BoomstickProjectile|flight:wall": "14/20",
+          "JetPack|buff:OilDebuff": "2/2",
+          "JetPack|duration:OilDebuff": "2/2",
+          "MachineGunProjectile|damage": "6/6",
+          "MachineGunProjectile|flight:rangeEnd": "14/14",
+          "MachineGunProjectile|flight:wall": "14/16",
+          "MachineGunProjectile|pierce:componentListHas": "6/6",
+          "MachineGunProjectile|pierce:list": "30/30",
+          "RocketLauncher|buff:GradualSlow": "6/6",
+          "RocketLauncher|damage": "12/12",
+          "RocketLauncher|duration:GradualSlow": "6/6",
+          "RocketLauncher|duration:Knockback": "6/6",
+          "RocketLauncher|energy": "4/4",
+          "RocketLauncher|flight:hit": "10/10",
+          "RocketLauncher|flight:rangeEnd": "6/6",
+          "RocketLauncher|knockback:Knockback": "6/6",
+          "RocketLauncher|knockback:targetWithin0.35": "4/6",
+          "TazerProjectile|buff:TazerDebuff": "2/2",
+          "TazerProjectile|buff:TazerSpellBlock": "4/4",
+          "TazerProjectile|duration:TazerDebuff": "2/2",
+          "TazerProjectile|duration:TazerSpellBlock": "4/4",
+          "TazerProjectile|energy": "6/6",
+          "TazerProjectile|flight:hit": "6/6",
+          "TazerProjectile|flight:rangeEnd": "6/8",
+          "TractorBeamMoving|buff:TractorBuff": "12/12",
+          "Zap|shield": "8/8",
+          "recall:GradualSlow|explained": "6/6",
+          "recall:Knockback|explained": "6/6",
+          "recall:OilDebuff|explained": "2/2",
+          "recall:TazerDebuff|explained": "2/2",
+          "recall:TazerSpellBlock|explained": "4/4",
+          "recall:TractorBuff|explained": "12/20"
         }
       },
       "replaysDirs": [
-        "D:\\Battlerite replays\\friend-replays"
+        
       ],
       "extraRecordings": [
-        {
-          "recording": "250717-044126.clientreplay",
-          "folder": "D:\\Battlerite replays\\friend-replays",
-          "version": 409,
-          "decision": "new match"
-        },
-        {
-          "recording": "250728-060049.clientreplay",
-          "folder": "D:\\Battlerite replays\\friend-replays",
-          "version": 409,
-          "sameMatchAs": "250728-060024.clientreplay",
-          "decision": "dropped (duplicate perspective of a counted match)"
-        },
-        {
-          "recording": "261130-051741.clientreplay",
-          "folder": "D:\\Battlerite replays\\friend-replays",
-          "version": 410,
-          "sameMatchAs": "261130-051734.clientreplay",
-          "decision": "replaces (its client played the champion: owner-only fields)"
-        }
+        
       ],
       "combined": {
-        "recordings": 5,
-        "kitTableChecks": 7490,
-        "kitTablePass": 7060,
-        "kitTableRate": 94.26,
-        "allAttributedChecks": 7706,
-        "allAttributedPass": 7276,
-        "allAttributedRate": 94.42
+        "recordings": 7,
+        "kitTableChecks": 10226,
+        "kitTablePass": 9643,
+        "kitTableRate": 94.3,
+        "allAttributedChecks": 10489,
+        "allAttributedPass": 9906,
+        "allAttributedRate": 94.44
       }
     },
-    "recordings": 11,
-    "kitTableChecks": 7490,
-    "kitTablePass": 7060,
-    "kitTableRate": 94.26,
-    "allAttributedChecks": 7706,
-    "allAttributedPass": 7276,
-    "allAttributedRate": 94.42
+    "recordings": 13,
+    "kitTableChecks": 10226,
+    "kitTablePass": 9643,
+    "kitTableRate": 94.3,
+    "allAttributedChecks": 10489,
+    "allAttributedPass": 9906,
+    "allAttributedRate": 94.44
   },
   "coverage": {
     "BoomstickProjectile": {
-      "spawned": 2660,
-      "scripted": 2660
+      "spawned": 3484,
+      "scripted": 3484
     },
     "BoomstickRapidFireRecharge": {
-      "spawned": 7,
+      "spawned": 14,
       "scripted": 0
     },
     "BoomstickRecharge": {
-      "spawned": 789,
+      "spawned": 1026,
       "scripted": 0
     },
     "BurningOilDebuff": {
-      "spawned": 51,
-      "scripted": 51
+      "spawned": 76,
+      "scripted": 76
     },
     "ConcussionShot": {
       "spawned": 1,
       "scripted": 1
     },
     "ConductorTazerProjectile": {
-      "spawned": 136,
-      "scripted": 136
+      "spawned": 181,
+      "scripted": 181
     },
     "ConductorTazerProjectileSecond": {
-      "spawned": 28,
-      "scripted": 28
+      "spawned": 44,
+      "scripted": 44
     },
     "FlameThrowerChannel": {
-      "spawned": 35,
-      "scripted": 35
+      "spawned": 43,
+      "scripted": 43
     },
     "JetPack": {
-      "spawned": 224,
-      "scripted": 224
+      "spawned": 288,
+      "scripted": 288
     },
     "MachineGunChannel": {
-      "spawned": 17,
+      "spawned": 25,
       "scripted": 0
     },
     "MachineGunProjectile": {
-      "spawned": 286,
-      "scripted": 286
+      "spawned": 412,
+      "scripted": 412
     },
     "OilBlaster": {
-      "spawned": 53,
-      "scripted": 53
+      "spawned": 89,
+      "scripted": 89
     },
     "OilBlasterBuff": {
-      "spawned": 111,
+      "spawned": 170,
       "scripted": 0
     },
     "OilBlasterMachineGun": {
-      "spawned": 1,
-      "scripted": 1
+      "spawned": 2,
+      "scripted": 2
     },
     "OilDebuff": {
-      "spawned": 117,
+      "spawned": 171,
       "scripted": 0
     },
     "RocketLauncher": {
-      "spawned": 154,
-      "scripted": 154
+      "spawned": 214,
+      "scripted": 214
     },
     "TazerDebuff": {
-      "spawned": 72,
-      "scripted": 72
+      "spawned": 99,
+      "scripted": 99
     },
     "TazerProjectile": {
-      "spawned": 8,
-      "scripted": 8
+      "spawned": 15,
+      "scripted": 15
     },
     "TazerSpellBlock": {
-      "spawned": 67,
-      "scripted": 67
+      "spawned": 97,
+      "scripted": 97
     },
     "TractorBeam": {
       "spawned": 14,
       "scripted": 14
     },
     "TractorBeamMoving": {
-      "spawned": 5,
-      "scripted": 5
+      "spawned": 10,
+      "scripted": 10
     },
     "TractorBuff": {
-      "spawned": 22,
+      "spawned": 32,
       "scripted": 0
     },
     "UTurnRecastBuff": {
-      "spawned": 75,
+      "spawned": 115,
       "scripted": 0
     },
     "Zap": {
-      "spawned": 95,
-      "scripted": 95
+      "spawned": 123,
+      "scripted": 123
     }
   },
   "replays": [
@@ -421,6 +404,58 @@
       }
     },
     {
+      "recording": "250717-044126.clientreplay",
+      "set": "installed",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "matchType": "PRIVATE",
+      "engineer": [
+        "26:1",
+        "284:2",
+        "433:3",
+        "469:4",
+        "534:5"
+      ],
+      "ticks": 20815,
+      "scriptedObjects": 1206,
+      "rites": {
+        "26:1": [
+          "BoomUpgrade",
+          "RocketBoostersUpgrade",
+          "ConductorUpgrade",
+          "DurableShieldNewUpgrade",
+          "GungeUpgrade"
+        ],
+        "284:2": [
+          "BoomUpgrade",
+          "RocketBoostersUpgrade",
+          "ConductorUpgrade",
+          "DurableShieldNewUpgrade",
+          "GungeUpgrade"
+        ],
+        "433:3": [
+          "BoomUpgrade",
+          "RocketBoostersUpgrade",
+          "ConductorUpgrade",
+          "DurableShieldNewUpgrade",
+          "GungeUpgrade"
+        ],
+        "469:4": [
+          "BoomUpgrade",
+          "RocketBoostersUpgrade",
+          "ConductorUpgrade",
+          "DurableShieldNewUpgrade",
+          "GungeUpgrade"
+        ],
+        "534:5": [
+          "BoomUpgrade",
+          "RocketBoostersUpgrade",
+          "ConductorUpgrade",
+          "DurableShieldNewUpgrade",
+          "GungeUpgrade"
+        ]
+      }
+    },
+    {
       "recording": "250728-060024.clientreplay",
       "set": "installed",
       "map": "37bc7bd5353c26b4e93cb844b3c67c12",
@@ -473,6 +508,78 @@
       }
     },
     {
+      "recording": "250728-060049.clientreplay",
+      "set": "installed",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "matchType": "PRIVATE",
+      "engineer": [
+        "28:1",
+        "869:2",
+        "393:4",
+        "479:5",
+        "319:7"
+      ],
+      "ticks": 21518,
+      "scriptedObjects": 1042,
+      "rites": {
+        "28:1": [
+          "GungeUpgrade",
+          "UTurnUpgrade",
+          "OilBlasterUpgrade",
+          "IgnitingSparkUpgrade",
+          "ConductorUpgrade"
+        ],
+        "869:2": [
+          "GungeUpgrade",
+          "UTurnUpgrade",
+          "OilBlasterUpgrade",
+          "IgnitingSparkUpgrade",
+          "ConductorUpgrade"
+        ],
+        "393:4": [
+          "GungeUpgrade",
+          "UTurnUpgrade",
+          "OilBlasterUpgrade",
+          "IgnitingSparkUpgrade",
+          "ConductorUpgrade"
+        ],
+        "479:5": [
+          "GungeUpgrade",
+          "UTurnUpgrade",
+          "OilBlasterUpgrade",
+          "IgnitingSparkUpgrade",
+          "ConductorUpgrade"
+        ],
+        "319:7": [
+          "GungeUpgrade",
+          "UTurnUpgrade",
+          "OilBlasterUpgrade",
+          "IgnitingSparkUpgrade",
+          "ConductorUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "261130-051734.clientreplay",
+      "set": "installed",
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "matchType": "PRIVATE",
+      "engineer": [
+        "24:1"
+      ],
+      "ticks": 5630,
+      "scriptedObjects": 260,
+      "rites": {
+        "24:1": [
+          "HeavyRocketUpgrade",
+          "UTurnUpgrade",
+          "HyperspeedUpgrade",
+          "FlipTheSwitchUpgrade",
+          "AllSystemsOperationalUpgrade"
+        ]
+      }
+    },
+    {
       "recording": "261130-051741.clientreplay",
       "set": "installed",
       "map": "37bc7bd5353c26b4e93cb844b3c67c12",
@@ -489,58 +596,6 @@
           "HyperspeedUpgrade",
           "FlipTheSwitchUpgrade",
           "AllSystemsOperationalUpgrade"
-        ]
-      }
-    },
-    {
-      "recording": "250717-044126.clientreplay",
-      "set": "installed",
-      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
-      "matchType": "PRIVATE",
-      "engineer": [
-        "26:1",
-        "284:2",
-        "433:3",
-        "469:4",
-        "534:5"
-      ],
-      "ticks": 20815,
-      "scriptedObjects": 1206,
-      "rites": {
-        "26:1": [
-          "BoomUpgrade",
-          "RocketBoostersUpgrade",
-          "ConductorUpgrade",
-          "DurableShieldNewUpgrade",
-          "GungeUpgrade"
-        ],
-        "284:2": [
-          "BoomUpgrade",
-          "RocketBoostersUpgrade",
-          "ConductorUpgrade",
-          "DurableShieldNewUpgrade",
-          "GungeUpgrade"
-        ],
-        "433:3": [
-          "BoomUpgrade",
-          "RocketBoostersUpgrade",
-          "ConductorUpgrade",
-          "DurableShieldNewUpgrade",
-          "GungeUpgrade"
-        ],
-        "469:4": [
-          "BoomUpgrade",
-          "RocketBoostersUpgrade",
-          "ConductorUpgrade",
-          "DurableShieldNewUpgrade",
-          "GungeUpgrade"
-        ],
-        "534:5": [
-          "BoomUpgrade",
-          "RocketBoostersUpgrade",
-          "ConductorUpgrade",
-          "DurableShieldNewUpgrade",
-          "GungeUpgrade"
         ]
       }
     }
@@ -601,18 +656,18 @@
       "decision": "script",
       "mechanism": "4-pellet fan (BoomstickFireHelper Count 4 / Angle 12, not on the wire); flight = Projectile (consumed by the first hit); Damage 4 + EnergyGain 2 per pellet",
       "status": "scripted, partial",
-      "spawnsSeen": 2660,
-      "checks": 3682,
-      "pass": 3487,
-      "rate": 94.7,
+      "spawnsSeen": 3484,
+      "checks": 4814,
+      "pass": 4561,
+      "rate": 94.74,
       "byCheck": {
-        "BoomstickProjectile|damage": "468/468",
+        "BoomstickProjectile|damage": "646/646",
         "BoomstickProjectile|damage(dummy health)": "100/103",
-        "BoomstickProjectile|energy": "451/451",
-        "BoomstickProjectile|flight:hit": "1260/1318",
-        "BoomstickProjectile|flight:other(consistent)": "49/49",
-        "BoomstickProjectile|flight:rangeEnd": "1102/1169",
-        "BoomstickProjectile|flight:wall": "57/124"
+        "BoomstickProjectile|energy": "581/581",
+        "BoomstickProjectile|flight:hit": "1655/1740",
+        "BoomstickProjectile|flight:other(consistent)": "70/70",
+        "BoomstickProjectile|flight:rangeEnd": "1440/1537",
+        "BoomstickProjectile|flight:wall": "69/137"
       }
     },
     {
@@ -621,26 +676,26 @@
       "decision": "script",
       "mechanism": "flight = Projectile; direct Damage 26 (+Boom 4) + EnergyGain 9 (once) + Knockback 1 m / 0.25 s along the flight (KnockbackRules input influence applies); other enemies within AreaRadius 1.8 (+body) of the impact take AoEDamage 12 (+Boom 4) + the knockback away from the impact; the ring also fires at range end / wall; an oiled target is ignited; HeavyRocket slows",
       "status": "scripted, gated",
-      "spawnsSeen": 154,
-      "checks": 750,
-      "pass": 741,
-      "rate": 98.8,
+      "spawnsSeen": 214,
+      "checks": 1021,
+      "pass": 1007,
+      "rate": 98.63,
       "byCheck": {
-        "RocketLauncher|buff:BurningOilDebuff": "26/26",
-        "RocketLauncher|buff:GradualSlow": "3/3",
-        "RocketLauncher|consume:OilDebuff": "26/26",
-        "RocketLauncher|damage": "111/113",
+        "RocketLauncher|buff:BurningOilDebuff": "35/35",
+        "RocketLauncher|buff:GradualSlow": "6/6",
+        "RocketLauncher|consume:OilDebuff": "35/35",
+        "RocketLauncher|damage": "152/156",
         "RocketLauncher|damage(dummy health)": "4/4",
-        "RocketLauncher|duration:BurningOilDebuff": "26/26",
-        "RocketLauncher|duration:GradualSlow": "3/3",
-        "RocketLauncher|duration:Knockback": "107/107",
-        "RocketLauncher|energy": "72/72",
-        "RocketLauncher|flight:hit": "86/89",
-        "RocketLauncher|flight:other(consistent)": "3/3",
-        "RocketLauncher|flight:rangeEnd": "59/60",
-        "RocketLauncher|flight:wall": "2/2",
-        "RocketLauncher|knockback:Knockback": "107/109",
-        "RocketLauncher|knockback:targetWithin0.35": "106/107"
+        "RocketLauncher|duration:BurningOilDebuff": "35/35",
+        "RocketLauncher|duration:GradualSlow": "6/6",
+        "RocketLauncher|duration:Knockback": "145/145",
+        "RocketLauncher|energy": "92/92",
+        "RocketLauncher|flight:hit": "115/118",
+        "RocketLauncher|flight:other(consistent)": "4/4",
+        "RocketLauncher|flight:rangeEnd": "87/89",
+        "RocketLauncher|flight:wall": "3/3",
+        "RocketLauncher|knockback:Knockback": "145/148",
+        "RocketLauncher|knockback:targetWithin0.35": "143/145"
       }
     },
     {
@@ -649,16 +704,16 @@
       "decision": "script",
       "mechanism": "channel ticks (TickCount 10 over Duration 2.25, TickOnImpact, first tick spawn+1): enemies in the cone Range 5 (+body), half-angle Angle/2 = 7.5 deg (+body) along the synced channel Direction take Damage 5; an oiled target is ignited",
       "status": "scripted, gated",
-      "spawnsSeen": 35,
-      "checks": 163,
-      "pass": 158,
-      "rate": 96.93,
+      "spawnsSeen": 43,
+      "checks": 214,
+      "pass": 208,
+      "rate": 97.2,
       "byCheck": {
-        "FlameThrowerChannel|buff:BurningOilDebuff": "11/11",
-        "FlameThrowerChannel|consume:OilDebuff": "11/11",
-        "FlameThrowerChannel|damage": "97/101",
+        "FlameThrowerChannel|buff:BurningOilDebuff": "15/15",
+        "FlameThrowerChannel|consume:OilDebuff": "15/15",
+        "FlameThrowerChannel|damage": "135/140",
         "FlameThrowerChannel|damage(dummy health)": "28/29",
-        "FlameThrowerChannel|duration:BurningOilDebuff": "11/11"
+        "FlameThrowerChannel|duration:BurningOilDebuff": "15/15"
       }
     },
     {
@@ -667,14 +722,14 @@
       "decision": "script",
       "mechanism": "Ticks buff on the ignited target (owner Iva): TickCount 3 at (k+1) x 3/3 s, Damage 8 per tick",
       "status": "scripted, gated",
-      "spawnsSeen": 51,
-      "checks": 171,
-      "pass": 166,
-      "rate": 97.08,
+      "spawnsSeen": 76,
+      "checks": 261,
+      "pass": 249,
+      "rate": 95.4,
       "byCheck": {
-        "BurningOilDebuff|damage": "118/121",
+        "BurningOilDebuff|damage": "181/186",
         "BurningOilDebuff|damage(dummy health)": "0/2",
-        "recall:BurningOilDebuff|explained": "48/48"
+        "recall:BurningOilDebuff|explained": "68/73"
       }
     },
     {
@@ -683,13 +738,13 @@
       "decision": "exception",
       "mechanism": "oil mark (Duration OilDuration 3.5 + Gunge 1.5) applied by JetPack / OilBlaster scripts; ignition (Rocket, Flamethrower, IgnitingSpark Tazer) applies BurningOilDebuff and removes it (consume rows on the igniting objects)",
       "status": "exception, partial",
-      "spawnsSeen": 117,
-      "checks": 162,
-      "pass": 99,
-      "rate": 61.11,
+      "spawnsSeen": 171,
+      "checks": 241,
+      "pass": 153,
+      "rate": 63.49,
       "byCheck": {
-        "recall:OilDebuff|explained": "51/114",
-        "recall:consume OilDebuff|explained": "48/48"
+        "recall:OilDebuff|explained": "85/168",
+        "recall:consume OilDebuff|explained": "68/73"
       }
     },
     {
@@ -698,17 +753,17 @@
       "decision": "script",
       "mechanism": "TravelBuff leap = Movement; enemies whose post-move centre comes within Radius 0.8 of Iva\u0027s post-move pose during the flight get OilDebuff (partial: airborne poses are stale in the recordings); landing: RocketBoosters Haste 0.3 / 2 s, OilBlaster rite OilBlasterBuff 2.5 s",
       "status": "scripted, gated",
-      "spawnsSeen": 224,
-      "checks": 457,
-      "pass": 436,
-      "rate": 95.4,
+      "spawnsSeen": 288,
+      "checks": 595,
+      "pass": 570,
+      "rate": 95.8,
       "byCheck": {
         "JetPack|buff:Haste": "100/100",
-        "JetPack|buff:OilBlasterBuff": "99/99",
-        "JetPack|buff:OilDebuff": "19/40",
+        "JetPack|buff:OilBlasterBuff": "156/156",
+        "JetPack|buff:OilDebuff": "29/54",
         "JetPack|duration:Haste": "100/100",
-        "JetPack|duration:OilBlasterBuff": "99/99",
-        "JetPack|duration:OilDebuff": "19/19"
+        "JetPack|duration:OilBlasterBuff": "156/156",
+        "JetPack|duration:OilDebuff": "29/29"
       }
     },
     {
@@ -717,16 +772,16 @@
       "decision": "script",
       "mechanism": "OilBlaster rite: the Boomstick cast while OilBlasterBuff lives fires OilBlaster (area melee cone Radius 6 / Angle 25; hit list = TargetsHit); OilDebuff per enemy; the buff is consumed on spawn",
       "status": "scripted, gated",
-      "spawnsSeen": 53,
-      "checks": 268,
-      "pass": 267,
-      "rate": 99.63,
+      "spawnsSeen": 89,
+      "checks": 445,
+      "pass": 442,
+      "rate": 99.33,
       "byCheck": {
-        "OilBlaster|buff:OilDebuff": "32/33",
-        "OilBlaster|consume:OilBlasterBuff": "52/52",
-        "OilBlaster|duration:OilDebuff": "32/32",
-        "recall:OilBlasterBuff|explained": "99/99",
-        "recall:consume OilBlasterBuff|explained": "52/52"
+        "OilBlaster|buff:OilDebuff": "56/58",
+        "OilBlaster|consume:OilBlasterBuff": "87/87",
+        "OilBlaster|duration:OilDebuff": "56/56",
+        "recall:OilBlasterBuff|explained": "156/156",
+        "recall:consume OilBlasterBuff|explained": "87/88"
       }
     },
     {
@@ -735,27 +790,27 @@
       "decision": "script",
       "mechanism": "Conductor rite Tazer: bouncing flight; enemy hit: EnergyGain 7 + TazerSpellBlock 0.5 s, or TazerDebuff 1.2 s at once when the target\u0027s cast ends on the hit tick; no Slow (data SlowFactor 0.15 unused); first hit bounces (ConductorTazerProjectileSecond from the target, BounceDelay 0.33 hold) to the nearest other enemy within BounceTargetingRange 4; IgnitingSpark ignites oil",
       "status": "scripted, gated",
-      "spawnsSeen": 136,
-      "checks": 464,
-      "pass": 444,
-      "rate": 95.69,
+      "spawnsSeen": 181,
+      "checks": 651,
+      "pass": 625,
+      "rate": 96.01,
       "byCheck": {
-        "ConductorTazerProjectile|bounce:directionWithin10deg": "21/21",
-        "ConductorTazerProjectile|buff:BurningOilDebuff": "10/10",
-        "ConductorTazerProjectile|buff:TazerDebuff": "22/22",
-        "ConductorTazerProjectile|buff:TazerSpellBlock": "45/52",
-        "ConductorTazerProjectile|consume:OilDebuff": "10/10",
-        "ConductorTazerProjectile|duration:BurningOilDebuff": "10/10",
-        "ConductorTazerProjectile|duration:TazerDebuff": "22/22",
-        "ConductorTazerProjectile|duration:TazerSpellBlock": "45/45",
-        "ConductorTazerProjectile|energy": "69/69",
-        "ConductorTazerProjectile|flight:hit": "77/78",
-        "ConductorTazerProjectile|flight:other(consistent)": "4/4",
-        "ConductorTazerProjectile|flight:rangeEnd": "40/45",
-        "ConductorTazerProjectile|flight:wall": "7/9",
-        "ConductorTazerProjectile|spawn:ConductorTazerProjectileSecond": "21/21",
-        "ConductorTazerProjectile|spawn:FiredFrom": "21/21",
-        "recall:spawn ConductorTazerProjectileSecond|explained": "20/25"
+        "ConductorTazerProjectile|bounce:directionWithin10deg": "33/33",
+        "ConductorTazerProjectile|buff:BurningOilDebuff": "16/16",
+        "ConductorTazerProjectile|buff:TazerDebuff": "29/29",
+        "ConductorTazerProjectile|buff:TazerSpellBlock": "63/70",
+        "ConductorTazerProjectile|consume:OilDebuff": "16/16",
+        "ConductorTazerProjectile|duration:BurningOilDebuff": "16/16",
+        "ConductorTazerProjectile|duration:TazerDebuff": "29/29",
+        "ConductorTazerProjectile|duration:TazerSpellBlock": "63/63",
+        "ConductorTazerProjectile|energy": "92/92",
+        "ConductorTazerProjectile|flight:hit": "102/103",
+        "ConductorTazerProjectile|flight:other(consistent)": "5/5",
+        "ConductorTazerProjectile|flight:rangeEnd": "55/63",
+        "ConductorTazerProjectile|flight:wall": "8/10",
+        "ConductorTazerProjectile|spawn:ConductorTazerProjectileSecond": "33/33",
+        "ConductorTazerProjectile|spawn:FiredFrom": "33/33",
+        "recall:spawn ConductorTazerProjectileSecond|explained": "32/40"
       }
     },
     {
@@ -764,20 +819,20 @@
       "decision": "script",
       "mechanism": "bounce leg (same script, no further bounce); flight held BounceDelay then released toward the chosen target",
       "status": "scripted, gated",
-      "spawnsSeen": 28,
-      "checks": 106,
-      "pass": 105,
-      "rate": 99.06,
+      "spawnsSeen": 44,
+      "checks": 168,
+      "pass": 167,
+      "rate": 99.4,
       "byCheck": {
-        "ConductorTazerProjectileSecond|buff:BurningOilDebuff": "1/1",
-        "ConductorTazerProjectileSecond|buff:TazerDebuff": "7/7",
-        "ConductorTazerProjectileSecond|buff:TazerSpellBlock": "19/19",
-        "ConductorTazerProjectileSecond|consume:OilDebuff": "1/1",
-        "ConductorTazerProjectileSecond|duration:BurningOilDebuff": "1/1",
-        "ConductorTazerProjectileSecond|duration:TazerDebuff": "7/7",
-        "ConductorTazerProjectileSecond|duration:TazerSpellBlock": "19/19",
-        "ConductorTazerProjectileSecond|energy": "23/23",
-        "ConductorTazerProjectileSecond|flight:hit": "26/27",
+        "ConductorTazerProjectileSecond|buff:BurningOilDebuff": "2/2",
+        "ConductorTazerProjectileSecond|buff:TazerDebuff": "12/12",
+        "ConductorTazerProjectileSecond|buff:TazerSpellBlock": "29/29",
+        "ConductorTazerProjectileSecond|consume:OilDebuff": "2/2",
+        "ConductorTazerProjectileSecond|duration:BurningOilDebuff": "2/2",
+        "ConductorTazerProjectileSecond|duration:TazerDebuff": "12/12",
+        "ConductorTazerProjectileSecond|duration:TazerSpellBlock": "29/29",
+        "ConductorTazerProjectileSecond|energy": "36/36",
+        "ConductorTazerProjectileSecond|flight:hit": "42/43",
         "ConductorTazerProjectileSecond|flight:wall": "1/1"
       }
     },
@@ -787,18 +842,18 @@
       "decision": "script",
       "mechanism": "base Tazer (same script, MaximumHits 1: no bounce); not cast in the v409 recordings",
       "status": "scripted, partial",
-      "spawnsSeen": 8,
-      "checks": 18,
-      "pass": 17,
-      "rate": 94.44,
+      "spawnsSeen": 15,
+      "checks": 34,
+      "pass": 32,
+      "rate": 94.12,
       "byCheck": {
-        "TazerProjectile|buff:TazerDebuff": "1/1",
-        "TazerProjectile|buff:TazerSpellBlock": "2/2",
-        "TazerProjectile|duration:TazerDebuff": "1/1",
-        "TazerProjectile|duration:TazerSpellBlock": "2/2",
-        "TazerProjectile|energy": "4/4",
-        "TazerProjectile|flight:hit": "4/4",
-        "TazerProjectile|flight:rangeEnd": "3/4"
+        "TazerProjectile|buff:TazerDebuff": "2/2",
+        "TazerProjectile|buff:TazerSpellBlock": "4/4",
+        "TazerProjectile|duration:TazerDebuff": "2/2",
+        "TazerProjectile|duration:TazerSpellBlock": "4/4",
+        "TazerProjectile|energy": "7/7",
+        "TazerProjectile|flight:hit": "7/7",
+        "TazerProjectile|flight:rangeEnd": "6/8"
       }
     },
     {
@@ -807,15 +862,15 @@
       "decision": "script",
       "mechanism": "CastTriggeredEffect: while it lives, the holder\u0027s ability release gives TazerDebuff 1.2 s and ends the block (generic rule scripted on Iva\u0027s type; trigger condition partial)",
       "status": "scripted, partial",
-      "spawnsSeen": 67,
-      "checks": 147,
-      "pass": 99,
-      "rate": 67.35,
+      "spawnsSeen": 97,
+      "checks": 210,
+      "pass": 145,
+      "rate": 69.05,
       "byCheck": {
-        "TazerSpellBlock|buff:TazerDebuff": "1/8",
-        "TazerSpellBlock|duration:TazerDebuff": "1/1",
-        "recall:TazerDebuff|explained": "31/72",
-        "recall:TazerSpellBlock|explained": "66/66"
+        "TazerSpellBlock|buff:TazerDebuff": "2/13",
+        "TazerSpellBlock|duration:TazerDebuff": "2/2",
+        "recall:TazerDebuff|explained": "45/99",
+        "recall:TazerSpellBlock|explained": "96/96"
       }
     },
     {
@@ -824,12 +879,12 @@
       "decision": "script",
       "mechanism": "stun buff; IgnitingSpark rite: Damage 8 to the holder when it lands (TazerDebuff.UpgradeIgnitingSpark)",
       "status": "scripted, gated",
-      "spawnsSeen": 72,
-      "checks": 43,
-      "pass": 43,
+      "spawnsSeen": 99,
+      "checks": 69,
+      "pass": 69,
       "rate": 100,
       "byCheck": {
-        "TazerDebuff|damage": "43/43"
+        "TazerDebuff|damage": "69/69"
       }
     },
     {
@@ -854,12 +909,12 @@
       "mechanism": "beam channel (Duration 2); from spawn+1 the first enemy along Length 8 (Radius 0.4 + body) gets TractorBuff (one live at a time); the pull is Movement",
       "status": "scripted, partial",
       "spawnsSeen": 14,
-      "checks": 30,
-      "pass": 26,
-      "rate": 86.67,
+      "checks": 40,
+      "pass": 32,
+      "rate": 80,
       "byCheck": {
         "TractorBeam|buff:TractorBuff": "10/10",
-        "recall:TractorBuff|explained": "16/20"
+        "recall:TractorBuff|explained": "22/30"
       }
     },
     {
@@ -868,12 +923,12 @@
       "decision": "script",
       "mechanism": "shield buff on the cast target (SingleTarget pick = Cast pipeline): Shield ShieldAmount 28 (+DurableShield 12 self / 16 ally)",
       "status": "scripted, gated",
-      "spawnsSeen": 95,
-      "checks": 90,
-      "pass": 86,
-      "rate": 95.56,
+      "spawnsSeen": 123,
+      "checks": 117,
+      "pass": 112,
+      "rate": 95.73,
       "byCheck": {
-        "Zap|shield": "86/90"
+        "Zap|shield": "112/117"
       }
     },
     {
@@ -882,18 +937,18 @@
       "decision": "script",
       "mechanism": "ultimate bullets (spawned by MachineGunChannel ticks, replay seed): piercing; Damage 8 x (1-DamageReduction 0.5)^k for the k-th pierced enemy",
       "status": "scripted, partial",
-      "spawnsSeen": 286,
-      "checks": 937,
-      "pass": 884,
-      "rate": 94.34,
+      "spawnsSeen": 412,
+      "checks": 1344,
+      "pass": 1269,
+      "rate": 94.42,
       "byCheck": {
-        "MachineGunProjectile|damage": "161/164",
+        "MachineGunProjectile|damage": "236/240",
         "MachineGunProjectile|damage(dummy health)": "17/17",
-        "MachineGunProjectile|flight:other(consistent)": "5/5",
-        "MachineGunProjectile|flight:rangeEnd": "183/189",
-        "MachineGunProjectile|flight:wall": "65/92",
-        "MachineGunProjectile|pierce:componentListHas": "180/189",
-        "MachineGunProjectile|pierce:list": "273/281"
+        "MachineGunProjectile|flight:other(consistent)": "10/10",
+        "MachineGunProjectile|flight:rangeEnd": "271/281",
+        "MachineGunProjectile|flight:wall": "90/121",
+        "MachineGunProjectile|pierce:componentListHas": "257/273",
+        "MachineGunProjectile|pierce:list": "388/402"
       }
     },
     {
@@ -902,7 +957,7 @@
       "decision": "exception",
       "mechanism": "channel (InitialEnergyCost 25 + EnergyCost 75, TickCount 20 on TickCurve) spawning MachineGunProjectile; spawn timing not scripted (bullets come from the replay seed)",
       "status": "exception, no v409 checks",
-      "spawnsSeen": 17,
+      "spawnsSeen": 25,
       "checks": 0,
       "pass": 0,
       "rate": null,
@@ -1098,17 +1153,17 @@
   ],
   "checks": {
     "(mixed)|damage": {
-      "n": 1,
-      "pass": 1,
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
     "(none predicted)|damage": {
-      "n": 20,
+      "n": 35,
       "pass": 0,
       "rate": 0
     },
     "(none predicted)|energy": {
-      "n": 222,
+      "n": 286,
       "pass": 0,
       "rate": 0
     },
@@ -1128,18 +1183,18 @@
       "rate": 100
     },
     "(not visible to the recorder)|JetPack buff": {
-      "n": 26,
-      "pass": 26,
+      "n": 28,
+      "pass": 28,
       "rate": 100
     },
     "(not visible to the recorder)|OilBlaster buff": {
-      "n": 9,
-      "pass": 9,
+      "n": 13,
+      "pass": 13,
       "rate": 100
     },
     "(not visible to the recorder)|RocketLauncher buff": {
-      "n": 26,
-      "pass": 26,
+      "n": 38,
+      "pass": 38,
       "rate": 100
     },
     "(not visible to the recorder)|TazerProjectile buff": {
@@ -1153,13 +1208,13 @@
       "rate": 100
     },
     "(not visible to the recorder)|Zap shield": {
-      "n": 5,
-      "pass": 5,
+      "n": 6,
+      "pass": 6,
       "rate": 100
     },
     "(research) tazer stun when casting|BloodAxeAbility": {
-      "n": 2,
-      "pass": 2,
+      "n": 4,
+      "pass": 4,
       "rate": 100
     },
     "(research) tazer stun when casting|ColdSnapAbility": {
@@ -1178,13 +1233,13 @@
       "rate": 100
     },
     "(research) tazer stun when casting|DragonRoarAbility": {
-      "n": 1,
-      "pass": 1,
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
     "(research) tazer stun when casting|ExtendedShieldDashAbility": {
-      "n": 1,
-      "pass": 1,
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
     "(research) tazer stun when casting|FireStormHeatAbility": {
@@ -1198,13 +1253,13 @@
       "rate": 100
     },
     "(research) tazer stun when casting|HealingPotionAbility": {
-      "n": 4,
-      "pass": 4,
+      "n": 6,
+      "pass": 6,
       "rate": 100
     },
     "(research) tazer stun when casting|IceLanceAbility": {
-      "n": 2,
-      "pass": 2,
+      "n": 3,
+      "pass": 3,
       "rate": 100
     },
     "(research) tazer stun when casting|LunarStrikeAbility": {
@@ -1218,13 +1273,13 @@
       "rate": 100
     },
     "(research) tazer stun when casting|PanicFlaskAbility": {
-      "n": 4,
-      "pass": 4,
+      "n": 6,
+      "pass": 6,
       "rate": 100
     },
     "(research) tazer stun when casting|SplinterAbility": {
-      "n": 3,
-      "pass": 3,
+      "n": 6,
+      "pass": 6,
       "rate": 100
     },
     "(research) tazer stun when casting|SunlightAbility": {
@@ -1243,13 +1298,13 @@
       "rate": 100
     },
     "(research) tazer stun when casting|WarAxeAbility": {
-      "n": 1,
-      "pass": 1,
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
     "(target killed by the hit)|ConductorTazerProjectileSecond buff": {
-      "n": 1,
-      "pass": 1,
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
     "(target killed by the hit)|RocketLauncher buff": {
@@ -1258,8 +1313,8 @@
       "rate": 100
     },
     "BoomstickProjectile|damage": {
-      "n": 468,
-      "pass": 468,
+      "n": 646,
+      "pass": 646,
       "rate": 100
     },
     "BoomstickProjectile|damage(dummy health)": {
@@ -1268,34 +1323,34 @@
       "rate": 97.09
     },
     "BoomstickProjectile|energy": {
-      "n": 451,
-      "pass": 451,
+      "n": 581,
+      "pass": 581,
       "rate": 100
     },
     "BoomstickProjectile|flight:hit": {
-      "n": 1318,
-      "pass": 1260,
-      "rate": 95.6
+      "n": 1740,
+      "pass": 1655,
+      "rate": 95.11
     },
     "BoomstickProjectile|flight:other(consistent)": {
-      "n": 49,
-      "pass": 49,
+      "n": 70,
+      "pass": 70,
       "rate": 100
     },
     "BoomstickProjectile|flight:rangeEnd": {
-      "n": 1169,
-      "pass": 1102,
-      "rate": 94.27
+      "n": 1537,
+      "pass": 1440,
+      "rate": 93.69
     },
     "BoomstickProjectile|flight:wall": {
-      "n": 124,
-      "pass": 57,
-      "rate": 45.97
+      "n": 137,
+      "pass": 69,
+      "rate": 50.36
     },
     "BurningOilDebuff|damage": {
-      "n": 121,
-      "pass": 118,
-      "rate": 97.52
+      "n": 186,
+      "pass": 181,
+      "rate": 97.31
     },
     "BurningOilDebuff|damage(dummy health)": {
       "n": 2,
@@ -1313,49 +1368,49 @@
       "rate": 100
     },
     "ConductorTazerProjectileSecond|buff:BurningOilDebuff": {
-      "n": 1,
-      "pass": 1,
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
     "ConductorTazerProjectileSecond|buff:TazerDebuff": {
-      "n": 7,
-      "pass": 7,
+      "n": 12,
+      "pass": 12,
       "rate": 100
     },
     "ConductorTazerProjectileSecond|buff:TazerSpellBlock": {
-      "n": 19,
-      "pass": 19,
+      "n": 29,
+      "pass": 29,
       "rate": 100
     },
     "ConductorTazerProjectileSecond|consume:OilDebuff": {
-      "n": 1,
-      "pass": 1,
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
     "ConductorTazerProjectileSecond|duration:BurningOilDebuff": {
-      "n": 1,
-      "pass": 1,
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
     "ConductorTazerProjectileSecond|duration:TazerDebuff": {
-      "n": 7,
-      "pass": 7,
+      "n": 12,
+      "pass": 12,
       "rate": 100
     },
     "ConductorTazerProjectileSecond|duration:TazerSpellBlock": {
-      "n": 19,
-      "pass": 19,
+      "n": 29,
+      "pass": 29,
       "rate": 100
     },
     "ConductorTazerProjectileSecond|energy": {
-      "n": 23,
-      "pass": 23,
+      "n": 36,
+      "pass": 36,
       "rate": 100
     },
     "ConductorTazerProjectileSecond|flight:hit": {
-      "n": 27,
-      "pass": 26,
-      "rate": 96.3
+      "n": 43,
+      "pass": 42,
+      "rate": 97.67
     },
     "ConductorTazerProjectileSecond|flight:wall": {
       "n": 1,
@@ -1363,94 +1418,94 @@
       "rate": 100
     },
     "ConductorTazerProjectile|bounce:directionWithin10deg": {
-      "n": 21,
-      "pass": 21,
+      "n": 33,
+      "pass": 33,
       "rate": 100
     },
     "ConductorTazerProjectile|buff:BurningOilDebuff": {
-      "n": 10,
-      "pass": 10,
+      "n": 16,
+      "pass": 16,
       "rate": 100
     },
     "ConductorTazerProjectile|buff:TazerDebuff": {
-      "n": 22,
-      "pass": 22,
+      "n": 29,
+      "pass": 29,
       "rate": 100
     },
     "ConductorTazerProjectile|buff:TazerSpellBlock": {
-      "n": 52,
-      "pass": 45,
-      "rate": 86.54
+      "n": 70,
+      "pass": 63,
+      "rate": 90
     },
     "ConductorTazerProjectile|consume:OilDebuff": {
-      "n": 10,
-      "pass": 10,
+      "n": 16,
+      "pass": 16,
       "rate": 100
     },
     "ConductorTazerProjectile|duration:BurningOilDebuff": {
-      "n": 10,
-      "pass": 10,
+      "n": 16,
+      "pass": 16,
       "rate": 100
     },
     "ConductorTazerProjectile|duration:TazerDebuff": {
-      "n": 22,
-      "pass": 22,
+      "n": 29,
+      "pass": 29,
       "rate": 100
     },
     "ConductorTazerProjectile|duration:TazerSpellBlock": {
-      "n": 45,
-      "pass": 45,
+      "n": 63,
+      "pass": 63,
       "rate": 100
     },
     "ConductorTazerProjectile|energy": {
-      "n": 69,
-      "pass": 69,
+      "n": 92,
+      "pass": 92,
       "rate": 100
     },
     "ConductorTazerProjectile|flight:hit": {
-      "n": 78,
-      "pass": 77,
-      "rate": 98.72
+      "n": 103,
+      "pass": 102,
+      "rate": 99.03
     },
     "ConductorTazerProjectile|flight:other(consistent)": {
-      "n": 4,
-      "pass": 4,
+      "n": 5,
+      "pass": 5,
       "rate": 100
     },
     "ConductorTazerProjectile|flight:rangeEnd": {
-      "n": 45,
-      "pass": 40,
-      "rate": 88.89
+      "n": 63,
+      "pass": 55,
+      "rate": 87.3
     },
     "ConductorTazerProjectile|flight:wall": {
-      "n": 9,
-      "pass": 7,
-      "rate": 77.78
+      "n": 10,
+      "pass": 8,
+      "rate": 80
     },
     "ConductorTazerProjectile|spawn:ConductorTazerProjectileSecond": {
-      "n": 21,
-      "pass": 21,
+      "n": 33,
+      "pass": 33,
       "rate": 100
     },
     "ConductorTazerProjectile|spawn:FiredFrom": {
-      "n": 21,
-      "pass": 21,
+      "n": 33,
+      "pass": 33,
       "rate": 100
     },
     "FlameThrowerChannel|buff:BurningOilDebuff": {
-      "n": 11,
-      "pass": 11,
+      "n": 15,
+      "pass": 15,
       "rate": 100
     },
     "FlameThrowerChannel|consume:OilDebuff": {
-      "n": 11,
-      "pass": 11,
+      "n": 15,
+      "pass": 15,
       "rate": 100
     },
     "FlameThrowerChannel|damage": {
-      "n": 101,
-      "pass": 97,
-      "rate": 96.04
+      "n": 140,
+      "pass": 135,
+      "rate": 96.43
     },
     "FlameThrowerChannel|damage(dummy health)": {
       "n": 29,
@@ -1458,8 +1513,8 @@
       "rate": 96.55
     },
     "FlameThrowerChannel|duration:BurningOilDebuff": {
-      "n": 11,
-      "pass": 11,
+      "n": 15,
+      "pass": 15,
       "rate": 100
     },
     "JetPack|buff:Haste": {
@@ -1468,14 +1523,14 @@
       "rate": 100
     },
     "JetPack|buff:OilBlasterBuff": {
-      "n": 99,
-      "pass": 99,
+      "n": 156,
+      "pass": 156,
       "rate": 100
     },
     "JetPack|buff:OilDebuff": {
-      "n": 40,
-      "pass": 19,
-      "rate": 47.5
+      "n": 54,
+      "pass": 29,
+      "rate": 53.7
     },
     "JetPack|duration:Haste": {
       "n": 100,
@@ -1483,19 +1538,19 @@
       "rate": 100
     },
     "JetPack|duration:OilBlasterBuff": {
-      "n": 99,
-      "pass": 99,
+      "n": 156,
+      "pass": 156,
       "rate": 100
     },
     "JetPack|duration:OilDebuff": {
-      "n": 19,
-      "pass": 19,
+      "n": 29,
+      "pass": 29,
       "rate": 100
     },
     "MachineGunProjectile|damage": {
-      "n": 164,
-      "pass": 161,
-      "rate": 98.17
+      "n": 240,
+      "pass": 236,
+      "rate": 98.33
     },
     "MachineGunProjectile|damage(dummy health)": {
       "n": 17,
@@ -1503,64 +1558,64 @@
       "rate": 100
     },
     "MachineGunProjectile|flight:other(consistent)": {
-      "n": 5,
-      "pass": 5,
+      "n": 10,
+      "pass": 10,
       "rate": 100
     },
     "MachineGunProjectile|flight:rangeEnd": {
-      "n": 189,
-      "pass": 183,
-      "rate": 96.83
+      "n": 281,
+      "pass": 271,
+      "rate": 96.44
     },
     "MachineGunProjectile|flight:wall": {
-      "n": 92,
-      "pass": 65,
-      "rate": 70.65
+      "n": 121,
+      "pass": 90,
+      "rate": 74.38
     },
     "MachineGunProjectile|pierce:componentListHas": {
-      "n": 189,
-      "pass": 180,
-      "rate": 95.24
+      "n": 273,
+      "pass": 257,
+      "rate": 94.14
     },
     "MachineGunProjectile|pierce:list": {
-      "n": 281,
-      "pass": 273,
-      "rate": 97.15
+      "n": 402,
+      "pass": 388,
+      "rate": 96.52
     },
     "OilBlaster|buff:OilDebuff": {
-      "n": 33,
-      "pass": 32,
-      "rate": 96.97
+      "n": 58,
+      "pass": 56,
+      "rate": 96.55
     },
     "OilBlaster|consume:OilBlasterBuff": {
-      "n": 52,
-      "pass": 52,
+      "n": 87,
+      "pass": 87,
       "rate": 100
     },
     "OilBlaster|duration:OilDebuff": {
-      "n": 32,
-      "pass": 32,
+      "n": 56,
+      "pass": 56,
       "rate": 100
     },
     "RocketLauncher|buff:BurningOilDebuff": {
-      "n": 26,
-      "pass": 26,
+      "n": 35,
+      "pass": 35,
       "rate": 100
     },
     "RocketLauncher|buff:GradualSlow": {
-      "n": 3,
-      "pass": 3,
+      "n": 6,
+      "pass": 6,
       "rate": 100
     },
     "RocketLauncher|consume:OilDebuff": {
-      "n": 26,
-      "pass": 26,
+      "n": 35,
+      "pass": 35,
       "rate": 100
     },
     "RocketLauncher|damage": {
-      "n": 113,
-      "pass": 111,
-      "rate": 98.23
+      "n": 156,
+      "pass": 152,
+      "rate": 97.44
     },
     "RocketLauncher|damage(dummy health)": {
       "n": 4,
@@ -1568,108 +1623,108 @@
       "rate": 100
     },
     "RocketLauncher|duration:BurningOilDebuff": {
-      "n": 26,
-      "pass": 26,
+      "n": 35,
+      "pass": 35,
       "rate": 100
     },
     "RocketLauncher|duration:GradualSlow": {
-      "n": 3,
-      "pass": 3,
+      "n": 6,
+      "pass": 6,
       "rate": 100
     },
     "RocketLauncher|duration:Knockback": {
-      "n": 107,
-      "pass": 107,
+      "n": 145,
+      "pass": 145,
       "rate": 100
     },
     "RocketLauncher|energy": {
-      "n": 72,
-      "pass": 72,
+      "n": 92,
+      "pass": 92,
       "rate": 100
     },
     "RocketLauncher|flight:hit": {
-      "n": 89,
-      "pass": 86,
-      "rate": 96.63
+      "n": 118,
+      "pass": 115,
+      "rate": 97.46
     },
     "RocketLauncher|flight:other(consistent)": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "RocketLauncher|flight:rangeEnd": {
+      "n": 89,
+      "pass": 87,
+      "rate": 97.75
+    },
+    "RocketLauncher|flight:wall": {
       "n": 3,
       "pass": 3,
       "rate": 100
     },
-    "RocketLauncher|flight:rangeEnd": {
-      "n": 60,
-      "pass": 59,
-      "rate": 98.33
-    },
-    "RocketLauncher|flight:wall": {
-      "n": 2,
-      "pass": 2,
-      "rate": 100
-    },
     "RocketLauncher|knockback:Knockback": {
-      "n": 109,
-      "pass": 107,
-      "rate": 98.17
+      "n": 148,
+      "pass": 145,
+      "rate": 97.97
     },
     "RocketLauncher|knockback:targetWithin0.35": {
-      "n": 107,
-      "pass": 106,
-      "rate": 99.07
+      "n": 145,
+      "pass": 143,
+      "rate": 98.62
     },
     "TazerDebuff|damage": {
-      "n": 43,
-      "pass": 43,
+      "n": 69,
+      "pass": 69,
       "rate": 100
     },
     "TazerProjectile|buff:TazerDebuff": {
-      "n": 1,
-      "pass": 1,
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
     "TazerProjectile|buff:TazerSpellBlock": {
-      "n": 2,
-      "pass": 2,
+      "n": 4,
+      "pass": 4,
       "rate": 100
     },
     "TazerProjectile|duration:TazerDebuff": {
-      "n": 1,
-      "pass": 1,
-      "rate": 100
-    },
-    "TazerProjectile|duration:TazerSpellBlock": {
       "n": 2,
       "pass": 2,
       "rate": 100
     },
-    "TazerProjectile|energy": {
+    "TazerProjectile|duration:TazerSpellBlock": {
       "n": 4,
       "pass": 4,
+      "rate": 100
+    },
+    "TazerProjectile|energy": {
+      "n": 7,
+      "pass": 7,
       "rate": 100
     },
     "TazerProjectile|flight:hit": {
-      "n": 4,
-      "pass": 4,
+      "n": 7,
+      "pass": 7,
       "rate": 100
     },
     "TazerProjectile|flight:rangeEnd": {
-      "n": 4,
-      "pass": 3,
+      "n": 8,
+      "pass": 6,
       "rate": 75
     },
     "TazerSpellBlock|buff:TazerDebuff": {
-      "n": 8,
-      "pass": 1,
-      "rate": 12.5
+      "n": 13,
+      "pass": 2,
+      "rate": 15.38
     },
     "TazerSpellBlock|duration:TazerDebuff": {
-      "n": 1,
-      "pass": 1,
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
     "TractorBeamMoving|buff:TractorBuff": {
-      "n": 6,
-      "pass": 6,
+      "n": 12,
+      "pass": 12,
       "rate": 100
     },
     "TractorBeam|buff:TractorBuff": {
@@ -1678,18 +1733,18 @@
       "rate": 100
     },
     "Zap|shield": {
-      "n": 90,
-      "pass": 86,
-      "rate": 95.56
+      "n": 117,
+      "pass": 112,
+      "rate": 95.73
     },
     "recall:BurningOilDebuff|explained": {
-      "n": 48,
-      "pass": 48,
-      "rate": 100
+      "n": 73,
+      "pass": 68,
+      "rate": 93.15
     },
     "recall:GradualSlow|explained": {
-      "n": 3,
-      "pass": 3,
+      "n": 6,
+      "pass": 6,
       "rate": 100
     },
     "recall:Haste|explained": {
@@ -1698,145 +1753,145 @@
       "rate": 100
     },
     "recall:Knockback|explained": {
-      "n": 107,
-      "pass": 107,
+      "n": 145,
+      "pass": 145,
       "rate": 100
     },
     "recall:OilBlasterBuff|explained": {
-      "n": 99,
-      "pass": 99,
+      "n": 156,
+      "pass": 156,
       "rate": 100
     },
     "recall:OilDebuff|explained": {
-      "n": 114,
-      "pass": 51,
-      "rate": 44.74
+      "n": 168,
+      "pass": 85,
+      "rate": 50.6
     },
     "recall:TazerDebuff|explained": {
-      "n": 72,
-      "pass": 31,
-      "rate": 43.06
+      "n": 99,
+      "pass": 45,
+      "rate": 45.45
     },
     "recall:TazerSpellBlock|explained": {
-      "n": 66,
-      "pass": 66,
+      "n": 96,
+      "pass": 96,
       "rate": 100
     },
     "recall:TractorBuff|explained": {
-      "n": 20,
-      "pass": 16,
-      "rate": 80
+      "n": 30,
+      "pass": 22,
+      "rate": 73.33
     },
     "recall:consume OilBlasterBuff|explained": {
-      "n": 52,
-      "pass": 52,
-      "rate": 100
+      "n": 88,
+      "pass": 87,
+      "rate": 98.86
     },
     "recall:consume OilDebuff|explained": {
-      "n": 48,
-      "pass": 48,
-      "rate": 100
+      "n": 73,
+      "pass": 68,
+      "rate": 93.15
     },
     "recall:spawn ConductorTazerProjectileSecond|explained": {
-      "n": 25,
-      "pass": 20,
+      "n": 40,
+      "pass": 32,
       "rate": 80
     }
   },
   "distributions": {
     "Conductor bounce direction vs chosen target at release (deg)": {
-      "n": 21,
-      "median": 0.205,
+      "n": 33,
+      "median": 0.206,
       "p90": 0.552,
       "max": 2.197
     },
     "JetPack oil: dist post-move at spawn tick (m)": {
-      "n": 69,
+      "n": 89,
       "median": 0.894,
-      "p90": 1.351,
+      "p90": 1.325,
       "max": 1.471
     },
     "JetPack oil: dist pre-move at spawn tick (m)": {
-      "n": 69,
-      "median": 1.074,
-      "p90": 1.416,
+      "n": 89,
+      "median": 1.073,
+      "p90": 1.409,
       "max": 1.579
     },
     "JetPack oil: dist pre-move previous tick (m)": {
-      "n": 69,
+      "n": 89,
       "median": 1.323,
       "p90": 1.615,
       "max": 2.192
     },
     "JetPack oil: jet age at oil (ticks)": {
-      "n": 69,
-      "median": 19,
+      "n": 89,
+      "median": 20,
       "p90": 27,
       "max": 29
     },
     "JetPack oil: target post-move to owner move segment this tick (m)": {
-      "n": 69,
+      "n": 89,
       "median": 0.894,
-      "p90": 1.333,
+      "p90": 1.294,
       "max": 1.471
     },
     "JetPack oil: target pre-move to owner move segment previous tick (m)": {
-      "n": 69,
-      "median": 1.074,
-      "p90": 1.416,
+      "n": 89,
+      "median": 1.073,
+      "p90": 1.409,
       "max": 1.579
     },
     "JetPack oil: target pre-move to owner move segment this tick (m)": {
-      "n": 69,
+      "n": 89,
       "median": 0.89,
-      "p90": 1.298,
+      "p90": 1.297,
       "max": 1.391
     },
     "JetPack oil: target radius (m)": {
-      "n": 69,
+      "n": 89,
       "median": 0.55,
-      "p90": 0.6,
+      "p90": 0.7,
       "max": 0.7
     },
     "RocketLauncher Knockback TargetPosition error (m)": {
-      "n": 70,
+      "n": 91,
       "median": 0.044,
-      "p90": 0.079,
-      "max": 0.153
+      "p90": 0.102,
+      "max": 0.265
     },
     "RocketLauncher area Knockback TargetPosition error (m)": {
-      "n": 37,
-      "median": 0.079,
-      "p90": 0.152,
+      "n": 54,
+      "median": 0.078,
+      "p90": 0.155,
       "max": 0.513
     },
     "RocketLauncher direction error, no input (deg)": {
-      "n": 2,
+      "n": 3,
       "median": 0.276,
       "p90": 0.276,
       "max": 0.276
     },
     "RocketLauncher input offset across input (m)": {
-      "n": 105,
+      "n": 142,
       "median": 0.007,
       "p90": 0.032,
       "max": 0.066
     },
     "RocketLauncher input offset along / MovementSpeed (s)": {
-      "n": 105,
+      "n": 142,
       "median": 0.134,
-      "p90": 0.147,
+      "p90": 0.149,
       "max": 5.1
     },
     "RocketLauncher input offset along input (m)": {
-      "n": 105,
-      "median": 0.503,
-      "p90": 0.541,
-      "max": 0.606
+      "n": 142,
+      "median": 0.504,
+      "p90": 0.543,
+      "max": 0.613
     },
     "RocketLauncher |TP-P0| - predicted, no input (m)": {
-      "n": 2,
-      "median": -0.003,
+      "n": 3,
+      "median": -0.01,
       "p90": -0.003,
       "max": -0.003
     }
@@ -1861,7 +1916,10 @@
       "240724-050255 t11142 recorded rangeEnd predicted Hit@374943 286:3",
       "250728-060024 t9107 recorded rangeEnd predicted Hit@304417 872:2",
       "250728-060024 t14061 recorded rangeEnd predicted Hit@469043 452:5",
-      "250728-060024 t15202 recorded rangeEnd predicted Hit@506887 452:5"
+      "250728-060024 t15202 recorded rangeEnd predicted Hit@506887 452:5",
+      "250728-060049 t9107 recorded rangeEnd predicted Hit@304417 872:2",
+      "250728-060049 t14061 recorded rangeEnd predicted Hit@469043 452:5",
+      "250728-060049 t15202 recorded rangeEnd predicted Hit@506887 452:5"
     ],
     "recall:OilDebuff|explained": [
       "240402-050538 t3778 OilDebuff on 26:1 ability JetPackAbility dur 5",
@@ -1938,14 +1996,14 @@
       "240724-050255 t4076 dDamage 8 predicted 0 []",
       "240724-050255 t12060 dDamage 8 predicted 0 []",
       "240724-050255 t17253 dDamage 8 predicted 0 []",
+      "250717-044126 t12346 dDamage 8 predicted 0 []",
       "250728-060024 t3169 dDamage 8 predicted 0 []",
       "250728-060024 t4183 dDamage 8 predicted 0 []",
       "250728-060024 t4857 dDamage 4 predicted 0 []",
       "250728-060024 t6895 dDamage 16 predicted 0 []",
       "250728-060024 t9231 dDamage 2 predicted 0 []",
       "250728-060024 t9233 dDamage 4 predicted 0 []",
-      "250728-060024 t9236 dDamage 4 predicted 0 []",
-      "250728-060024 t9240 dDamage 4 predicted 0 []"
+      "250728-060024 t9236 dDamage 4 predicted 0 []"
     ],
     "ConductorTazerProjectile|flight:wall": [
       "240402-050538 t9686 recorded wall predicted Hit@326892 641:3",
@@ -1970,40 +2028,42 @@
       "240402-050538 t13879 recorded wall predicted Hit@467355 692:5",
       "240402-050538 t13880 recorded wall predicted Hit@467355 692:5",
       "240402-050538 t14307 recorded wall predicted Hit@481758 692:5",
-      "261130-051741 t1060 recorded wall predicted none",
-      "261130-051741 t1060 recorded wall predicted none",
-      "261130-051741 t1060 recorded wall predicted none",
-      "261130-051741 t1061 recorded wall predicted none",
-      "261130-051741 t4375 recorded wall predicted Wall@148528",
       "250717-044126 t573 recorded wall predicted none",
       "250717-044126 t718 recorded wall predicted Hit@24277 15:1",
-      "250717-044126 t718 recorded wall predicted Hit@24277 15:1"
+      "250717-044126 t718 recorded wall predicted Hit@24277 15:1",
+      "250717-044126 t718 recorded wall predicted Hit@24277 15:1",
+      "250717-044126 t734 recorded wall predicted none",
+      "250717-044126 t734 recorded wall predicted none",
+      "250717-044126 t734 recorded wall predicted none",
+      "250717-044126 t1128 recorded wall predicted none"
     ],
     "FlameThrowerChannel|damage": [
       "240402-050538 t13625 dDamage 0 predicted 5 [FlameThrowerChannel:5(tick 2)]",
       "240724-050255 t7052 dDamage 0 predicted 5 [FlameThrowerChannel:5(tick 9)]",
       "240724-050255 t7060 dDamage 0 predicted 5 [FlameThrowerChannel:5(tick 10)]",
-      "250728-060024 t11445 dDamage 10 predicted 5 [FlameThrowerChannel:5(tick 1)]"
+      "250728-060024 t11445 dDamage 10 predicted 5 [FlameThrowerChannel:5(tick 1)]",
+      "250728-060049 t11445 dDamage 10 predicted 5 [FlameThrowerChannel:5(tick 1)]"
     ],
     "Zap|shield": [
       "240402-050538 t14822 dShield 24 predicted +44",
       "240402-050538 t18679 dShield 24 predicted +44",
       "240402-050538 t19431 dShield 0 predicted +40",
-      "250728-060024 t9305 dShield 1 predicted +28"
+      "250728-060024 t9305 dShield 1 predicted +28",
+      "250728-060049 t9305 dShield 1 predicted +28"
     ],
     "MachineGunProjectile|flight:wall": [
       "240724-050255 t4025 recorded wall predicted Wall@136500",
       "240724-050255 t17767 recorded wall predicted none",
-      "250728-060024 t15948 recorded wall predicted none",
-      "250728-060024 t19559 recorded wall predicted Wall@651711",
-      "250728-060024 t19565 recorded wall predicted Wall@651881",
-      "261130-051741 t3872 recorded wall predicted none",
       "250717-044126 t2322 recorded wall predicted none",
       "250717-044126 t2328 recorded wall predicted none",
       "250717-044126 t2334 recorded wall predicted none",
       "250717-044126 t2340 recorded wall predicted none",
       "250717-044126 t2345 recorded wall predicted none",
-      "250717-044126 t2351 recorded wall predicted none"
+      "250717-044126 t2351 recorded wall predicted none",
+      "250717-044126 t2355 recorded wall predicted none",
+      "250717-044126 t2359 recorded wall predicted none",
+      "250717-044126 t2363 recorded wall predicted none",
+      "250717-044126 t2367 recorded wall predicted none"
     ],
     "MachineGunProjectile|pierce:list": [
       "240724-050255 t4069 recorded [] component [32:1]",
@@ -2013,78 +2073,51 @@
       "250728-060024 t19559 recorded [319:7] component [334:7]",
       "250728-060024 t19565 recorded [319:7] component [334:7]",
       "250728-060024 t19571 recorded [319:7] component [334:7]",
-      "250728-060024 t19576 recorded [319:7] component [334:7]"
+      "250728-060024 t19576 recorded [319:7] component [334:7]",
+      "250728-060049 t4250 recorded [46:1] component []",
+      "250728-060049 t19557 recorded [319:7] component [334:7]",
+      "250728-060049 t19559 recorded [319:7] component [334:7]",
+      "250728-060049 t19565 recorded [319:7] component [334:7]"
     ],
     "TazerSpellBlock|buff:TazerDebuff": [
       "240724-050255 t6498 predicted TazerDebuff on 397:2 (cast trigger (casting 0)); recorded owned spawns this tick: ",
       "240724-050255 t14974 predicted TazerDebuff on 632:3 (cast trigger (casting 713746381)); recorded owned spawns this tick: ",
+      "250717-044126 t8005 predicted TazerDebuff on 10:2 (cast trigger (casting 0)); recorded owned spawns this tick: ",
       "250728-060024 t3123 predicted TazerDebuff on 46:1 (cast trigger (casting 0)); recorded owned spawns this tick: ",
       "250728-060024 t3480 predicted TazerDebuff on 22:1 (cast trigger (casting 0)); recorded owned spawns this tick: ",
       "250728-060024 t8894 predicted TazerDebuff on 872:2 (cast trigger (casting 0)); recorded owned spawns this tick: ",
       "250728-060024 t20525 predicted TazerDebuff on 375:7 (cast trigger (casting 0)); recorded owned spawns this tick: ",
-      "250717-044126 t8005 predicted TazerDebuff on 10:2 (cast trigger (casting 0)); recorded owned spawns this tick: "
+      "250728-060049 t3123 predicted TazerDebuff on 46:1 (cast trigger (casting 0)); recorded owned spawns this tick: ",
+      "250728-060049 t3480 predicted TazerDebuff on 22:1 (cast trigger (casting 0)); recorded owned spawns this tick: ",
+      "250728-060049 t8894 predicted TazerDebuff on 872:2 (cast trigger (casting 0)); recorded owned spawns this tick: ",
+      "250728-060049 t20525 predicted TazerDebuff on 375:7 (cast trigger (casting 0)); recorded owned spawns this tick: "
     ],
     "recall:spawn ConductorTazerProjectileSecond|explained": [
       "240724-050255 t7101 recorded bounce from 397:2 not predicted",
       "250728-060024 t15454 recorded bounce from 517:5 not predicted",
       "250728-060024 t16027 recorded bounce from 517:5 not predicted",
       "250728-060024 t19057 recorded bounce from 334:7 not predicted",
-      "250728-060024 t20503 recorded bounce from 334:7 not predicted"
+      "250728-060024 t20503 recorded bounce from 334:7 not predicted",
+      "250728-060049 t15454 recorded bounce from 517:5 not predicted",
+      "250728-060049 t16027 recorded bounce from 517:5 not predicted",
+      "250728-060049 t19057 recorded bounce from 334:7 not predicted"
     ],
     "OilBlaster|buff:OilDebuff": [
-      "240724-050255 t10554 predicted OilDebuff on 267:3 (Oil); recorded owned spawns this tick: BoomstickRecharge-\u003e263:3,EffectEventSpell-\u003e263:3"
+      "240724-050255 t10554 predicted OilDebuff on 267:3 (Oil); recorded owned spawns this tick: BoomstickRecharge-\u003e263:3,EffectEventSpell-\u003e263:3",
+      "250728-060049 t7485 predicted OilDebuff on 872:2 (Oil); recorded owned spawns this tick: "
     ],
     "MachineGunProjectile|damage": [
       "240724-050255 t12061 dDamage 0 predicted 8 [MachineGunProjectile:8(pierce 0)]",
+      "250717-044126 t12347 dDamage 0 predicted 8 [MachineGunProjectile:8(pierce 0)]",
       "250728-060024 t4184 dDamage 0 predicted 8 [MachineGunProjectile:8(pierce 0)]",
-      "250717-044126 t12347 dDamage 0 predicted 8 [MachineGunProjectile:8(pierce 0)]"
+      "250728-060049 t14825 dDamage 0 predicted 8 [MachineGunProjectile:8(pierce 0)]"
     ],
     "BurningOilDebuff|damage": [
       "240724-050255 t17252 dDamage 0 predicted 8 [BurningOilDebuff:8(burn 3)]",
       "250728-060024 t3168 dDamage 0 predicted 8 [BurningOilDebuff:8(burn 2)]",
-      "250728-060024 t11885 dDamage 0 predicted 8 [BurningOilDebuff:8(burn 2)]"
-    ],
-    "MachineGunProjectile|pierce:componentListHas": [
-      "250728-060024 t4244 recorded pierce of 46:1 not in component list []",
-      "250728-060024 t14776 recorded pierce of 452:5 not in component list []",
-      "250728-060024 t14801 recorded pierce of 323:5 not in component list []",
-      "250728-060024 t14831 recorded pierce of 323:5 not in component list []",
-      "250728-060024 t19550 recorded pierce of 319:7 not in component list [334:7]",
-      "250728-060024 t19554 recorded pierce of 319:7 not in component list [334:7]",
-      "250728-060024 t19560 recorded pierce of 319:7 not in component list [334:7]",
-      "250728-060024 t19564 recorded pierce of 319:7 not in component list [334:7]",
-      "250728-060024 t19570 recorded pierce of 319:7 not in component list [334:7]"
-    ],
-    "RocketLauncher|damage": [
-      "250728-060024 t6928 dDamage 38 predicted 26 [RocketLauncher:26]",
-      "250728-060024 t13784 dDamage 0 predicted 12 [RocketLauncher:12(area)]"
-    ],
-    "RocketLauncher|flight:rangeEnd": [
-      "250728-060024 t13784 recorded rangeEnd predicted Hit@459646 323:5"
-    ],
-    "RocketLauncher|knockback:Knockback": [
-      "250728-060024 t13784 predicted Knockback on 323:5 (area); recorded owned spawns this tick: ",
-      "250717-044126 t13217 predicted Knockback on 419:3; recorded owned spawns this tick: "
-    ],
-    "MachineGunProjectile|flight:rangeEnd": [
-      "250728-060024 t14805 recorded rangeEnd predicted none",
-      "250728-060024 t14836 recorded rangeEnd predicted none",
-      "250728-060024 t16477 recorded rangeEnd predicted Wall@548384",
-      "250728-060024 t19557 recorded rangeEnd predicted Wall@651542",
-      "250728-060024 t19571 recorded rangeEnd predicted Wall@652050",
-      "250728-060024 t19576 recorded rangeEnd predicted Wall@652186"
-    ],
-    "RocketLauncher|knockback:targetWithin0.35": [
-      "261130-051741 t3204 Knockback (area) err 0.51 |TP-P0| 1.49 predicted 1.00"
-    ],
-    "recall:TractorBuff|explained": [
-      "261130-051741 t3361 TractorBuff on 18:1 ability TractorBeamMovingAbility dur -1",
-      "261130-051741 t4277 TractorBuff on 18:1 ability TractorBeamMovingAbility dur -1",
-      "261130-051741 t4318 TractorBuff on 18:1 ability TractorBeamMovingAbility dur -1",
-      "261130-051741 t4323 TractorBuff on 18:1 ability TractorBeamMovingAbility dur -1"
-    ],
-    "TazerProjectile|flight:rangeEnd": [
-      "261130-051741 t4854 recorded rangeEnd predicted RangeEnd@164342"
+      "250728-060024 t11885 dDamage 0 predicted 8 [BurningOilDebuff:8(burn 2)]",
+      "250728-060049 t3168 dDamage 0 predicted 8 [BurningOilDebuff:8(burn 2)]",
+      "250728-060049 t11885 dDamage 0 predicted 8 [BurningOilDebuff:8(burn 2)]"
     ],
     "FlameThrowerChannel|damage(dummy health)": [
       "250717-044126 t665 dummy drop 13 predicted 5"
@@ -2095,6 +2128,11 @@
     "ConductorTazerProjectileSecond|flight:hit": [
       "250717-044126 t11900 recorded hit 419:3 predicted none"
     ],
+    "RocketLauncher|knockback:Knockback": [
+      "250717-044126 t13217 predicted Knockback on 419:3; recorded owned spawns this tick: ",
+      "250728-060024 t13784 predicted Knockback on 323:5 (area); recorded owned spawns this tick: ",
+      "250728-060049 t13784 predicted Knockback on 323:5 (area); recorded owned spawns this tick: "
+    ],
     "BurningOilDebuff|damage(dummy health)": [
       "250717-044126 t13941 dummy drop 2 predicted 8",
       "250717-044126 t17421 dummy drop 3 predicted 8"
@@ -2103,6 +2141,77 @@
       "250717-044126 t17260 dummy drop 0 predicted 4",
       "250717-044126 t17274 dummy drop 0 predicted 8",
       "250717-044126 t17275 dummy drop 0 predicted 4"
+    ],
+    "MachineGunProjectile|pierce:componentListHas": [
+      "250728-060024 t4244 recorded pierce of 46:1 not in component list []",
+      "250728-060024 t14776 recorded pierce of 452:5 not in component list []",
+      "250728-060024 t14801 recorded pierce of 323:5 not in component list []",
+      "250728-060024 t14831 recorded pierce of 323:5 not in component list []",
+      "250728-060024 t19550 recorded pierce of 319:7 not in component list [334:7]",
+      "250728-060024 t19554 recorded pierce of 319:7 not in component list [334:7]",
+      "250728-060024 t19560 recorded pierce of 319:7 not in component list [334:7]",
+      "250728-060024 t19564 recorded pierce of 319:7 not in component list [334:7]",
+      "250728-060024 t19570 recorded pierce of 319:7 not in component list [334:7]",
+      "250728-060049 t4244 recorded pierce of 46:1 not in component list []",
+      "250728-060049 t14776 recorded pierce of 452:5 not in component list []",
+      "250728-060049 t19550 recorded pierce of 319:7 not in component list [334:7]"
+    ],
+    "RocketLauncher|damage": [
+      "250728-060024 t6928 dDamage 38 predicted 26 [RocketLauncher:26]",
+      "250728-060024 t13784 dDamage 0 predicted 12 [RocketLauncher:12(area)]",
+      "250728-060049 t6928 dDamage 38 predicted 26 [RocketLauncher:26]",
+      "250728-060049 t13784 dDamage 0 predicted 12 [RocketLauncher:12(area)]"
+    ],
+    "RocketLauncher|flight:rangeEnd": [
+      "250728-060024 t13784 recorded rangeEnd predicted Hit@459646 323:5",
+      "250728-060049 t13784 recorded rangeEnd predicted Hit@459646 323:5"
+    ],
+    "MachineGunProjectile|flight:rangeEnd": [
+      "250728-060024 t14805 recorded rangeEnd predicted none",
+      "250728-060024 t14836 recorded rangeEnd predicted none",
+      "250728-060024 t16477 recorded rangeEnd predicted Wall@548384",
+      "250728-060024 t19557 recorded rangeEnd predicted Wall@651542",
+      "250728-060024 t19571 recorded rangeEnd predicted Wall@652050",
+      "250728-060024 t19576 recorded rangeEnd predicted Wall@652186",
+      "250728-060049 t16477 recorded rangeEnd predicted Wall@548384",
+      "250728-060049 t19557 recorded rangeEnd predicted Wall@651542",
+      "250728-060049 t19571 recorded rangeEnd predicted Wall@652050",
+      "250728-060049 t19576 recorded rangeEnd predicted Wall@652186"
+    ],
+    "recall:BurningOilDebuff|explained": [
+      "250728-060049 t7212 BurningOilDebuff on 881:2 ability FlameThrowerAbility dur 3",
+      "250728-060049 t7828 BurningOilDebuff on 876:2 ability RocketLauncherAbility dur 3",
+      "250728-060049 t8130 BurningOilDebuff on 872:2 ability RocketLauncherAbility dur 3",
+      "250728-060049 t14639 BurningOilDebuff on 452:5 ability RocketLauncherAbility dur 3",
+      "250728-060049 t21080 BurningOilDebuff on 334:7 ability ConductorTazerAbility dur 3"
+    ],
+    "recall:consume OilDebuff|explained": [
+      "250728-060049 t7212 recorded removal of OilDebuff on 881:2 payload []",
+      "250728-060049 t7828 recorded removal of OilDebuff on 876:2 payload []",
+      "250728-060049 t8130 recorded removal of OilDebuff on 872:2 payload []",
+      "250728-060049 t14639 recorded removal of OilDebuff on 452:5 payload []",
+      "250728-060049 t21080 recorded removal of OilDebuff on 334:7 payload []"
+    ],
+    "recall:consume OilBlasterBuff|explained": [
+      "250728-060049 t7484 recorded removal of OilBlasterBuff on 869:2 payload []"
+    ],
+    "RocketLauncher|knockback:targetWithin0.35": [
+      "261130-051734 t3204 Knockback (area) err 0.51 |TP-P0| 1.49 predicted 1.00",
+      "261130-051741 t3204 Knockback (area) err 0.51 |TP-P0| 1.49 predicted 1.00"
+    ],
+    "recall:TractorBuff|explained": [
+      "261130-051734 t3361 TractorBuff on 18:1 ability TractorBeamMovingAbility dur -1",
+      "261130-051734 t4277 TractorBuff on 18:1 ability TractorBeamMovingAbility dur -1",
+      "261130-051734 t4318 TractorBuff on 18:1 ability TractorBeamMovingAbility dur -1",
+      "261130-051734 t4323 TractorBuff on 18:1 ability TractorBeamMovingAbility dur -1",
+      "261130-051741 t3361 TractorBuff on 18:1 ability TractorBeamMovingAbility dur -1",
+      "261130-051741 t4277 TractorBuff on 18:1 ability TractorBeamMovingAbility dur -1",
+      "261130-051741 t4318 TractorBuff on 18:1 ability TractorBeamMovingAbility dur -1",
+      "261130-051741 t4323 TractorBuff on 18:1 ability TractorBeamMovingAbility dur -1"
+    ],
+    "TazerProjectile|flight:rangeEnd": [
+      "261130-051734 t4854 recorded rangeEnd predicted RangeEnd@164342",
+      "261130-051741 t4854 recorded rangeEnd predicted RangeEnd@164342"
     ]
   },
   "scripts": [

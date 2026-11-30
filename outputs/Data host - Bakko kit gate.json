@@ -1,76 +1,29 @@
 {
   "scope": "Bakko kit scripts (dataserver/Kits/Bakko; retail folder Characters\\Vanguard) replay-seeded against every v409 recording with a Vanguard (no v410 recording has Bakko; v409 gameplay = v410). Decoded with the v409 schema (dataserver/data/v409), scored against v410 catalog constants. Effects predicted by the scripts are compared with the recorded server on the same tick. Flights use the Projectile component on the recorded spawn seed; melee hit lists use the recorded TargetsHit; dash grabs use the recorded control debuff spawn.",
   "summary": {
-    "kitTableChecks": 7671,
-    "kitTablePass": 7354,
-    "kitTableRate": 95.87,
-    "allAttributedChecks": 8397,
-    "allAttributedPass": 8045,
-    "allAttributedRate": 95.81
+    "kitTableChecks": 7300,
+    "kitTablePass": 7025,
+    "kitTableRate": 96.23,
+    "allAttributedChecks": 7987,
+    "allAttributedPass": 7678,
+    "allAttributedRate": 96.13
   },
   "releases": {
-    "BloodAxeAbility": 421,
-    "BulwarkAbility": 293,
-    "ExtendedShieldDashAbility": 348,
-    "GaloppAbility": 28,
-    "HeroicChargeAbility": 57,
+    "BloodAxeAbility": 402,
+    "BulwarkAbility": 284,
+    "ExtendedShieldDashAbility": 329,
+    "GaloppAbility": 25,
+    "HeroicChargeAbility": 53,
     "MountAbility": 2,
     "ShieldDashAbility": 21,
-    "ShieldSlamAbility": 5,
-    "ValiantLeapAbility": 363,
-    "WarAxeAbility": 875,
-    "WarAxeSecondAbility": 626,
-    "WarShoutAbility": 76,
-    "WarStompAbility": 9
+    "ShieldSlamAbility": 4,
+    "ValiantLeapAbility": 347,
+    "WarAxeAbility": 798,
+    "WarAxeSecondAbility": 563,
+    "WarShoutAbility": 70,
+    "WarStompAbility": 6
   },
   "replays": [
-    {
-      "recording": "240325-064701.clientreplay",
-      "folder": "D:\\Steam\\steamapps\\common\\Battlerite\\Battlerite\\ClientReplays",
-      "vanguard": [
-        "26:1",
-        "725:1",
-        "588:2"
-      ],
-      "ticks": 12351,
-      "scriptedObjects": 129,
-      "releases": {
-        "ValiantLeapAbility": 16,
-        "BulwarkAbility": 9,
-        "ExtendedShieldDashAbility": 19,
-        "BloodAxeAbility": 19,
-        "WarAxeAbility": 77,
-        "WarAxeSecondAbility": 63,
-        "WarShoutAbility": 6,
-        "ShieldSlamAbility": 1,
-        "WarStompAbility": 3,
-        "GaloppAbility": 3,
-        "HeroicChargeAbility": 4
-      },
-      "rites": {
-        "26:1": [
-          "TheRedAxeUpgrade",
-          "HamstringUpgrade",
-          "AdrenalineRushUpgrade",
-          "RagingRamUpgrade",
-          "MammothStompUpgrade"
-        ],
-        "725:1": [
-          "TheRedAxeUpgrade",
-          "HamstringUpgrade",
-          "AdrenalineRushUpgrade",
-          "RagingRamUpgrade",
-          "MammothStompUpgrade"
-        ],
-        "588:2": [
-          "TheRedAxeUpgrade",
-          "HamstringUpgrade",
-          "AdrenalineRushUpgrade",
-          "RagingRamUpgrade",
-          "MammothStompUpgrade"
-        ]
-      }
-    },
     {
       "recording": "240402-053145.clientreplay",
       "folder": "D:\\Steam\\steamapps\\common\\Battlerite\\Battlerite\\ClientReplays",
@@ -658,17 +611,17 @@
       "decision": "script",
       "mechanism": "melee hit list (Strikes); Damage 9 + EnergyGain 6 per character hit; Rage +1 per swing (cap 3); Blood Axe cooldown -0.6; AdrenalineRushBuff: +8 damage, knockback 0.7/0.15 along AimDirection (KnockbackRules ownerBuff variant), consumed",
       "status": "scripted, gated",
-      "checks": 1038,
-      "pass": 990,
-      "rate": 95.38,
+      "checks": 972,
+      "pass": 941,
+      "rate": 96.81,
       "byCheck": {
-        "WarAxe|consume:AdrenalineRushBuff": "79/79",
-        "WarAxe|damage": "304/305",
-        "WarAxe|duration:Knockback": "52/52",
-        "WarAxe|energy": "356/365",
-        "WarAxe|knockback:Knockback": "52/53",
-        "WarAxe|knockback:targetWithin0.35": "50/52",
-        "recall:consume AdrenalineRushBuff|explained": "97/132"
+        "WarAxe|consume:AdrenalineRushBuff": "76/76",
+        "WarAxe|damage": "281/282",
+        "WarAxe|duration:Knockback": "50/50",
+        "WarAxe|energy": "345/345",
+        "WarAxe|knockback:Knockback": "50/51",
+        "WarAxe|knockback:targetWithin0.35": "48/50",
+        "recall:consume AdrenalineRushBuff|explained": "91/118"
       }
     },
     {
@@ -677,16 +630,16 @@
       "decision": "script",
       "mechanism": "same script (second swing of the combo)",
       "status": "scripted, gated",
-      "checks": 496,
-      "pass": 490,
-      "rate": 98.79,
+      "checks": 461,
+      "pass": 459,
+      "rate": 99.57,
       "byCheck": {
-        "WarAxeSecond|consume:AdrenalineRushBuff": "18/18",
-        "WarAxeSecond|damage": "184/185",
-        "WarAxeSecond|duration:Knockback": "12/12",
-        "WarAxeSecond|energy": "252/257",
-        "WarAxeSecond|knockback:Knockback": "12/12",
-        "WarAxeSecond|knockback:targetWithin0.35": "12/12"
+        "WarAxeSecond|consume:AdrenalineRushBuff": "15/15",
+        "WarAxeSecond|damage": "172/173",
+        "WarAxeSecond|duration:Knockback": "9/9",
+        "WarAxeSecond|energy": "245/246",
+        "WarAxeSecond|knockback:Knockback": "9/9",
+        "WarAxeSecond|knockback:targetWithin0.35": "9/9"
       }
     },
     {
@@ -695,20 +648,20 @@
       "decision": "script",
       "mechanism": "flight = Projectile; spawn spends all Rage (synced RageOnCast); hit Damage 16 + 4/Rage + EnergyGain 6; TheRedAxe heal 2 + 2/Rage; Hamstring GradualSlow 1.2 s; WarlordsAxe +2 +1/Rage; HowlingAxes cooldown",
       "status": "scripted, gated",
-      "checks": 1948,
-      "pass": 1915,
-      "rate": 98.31,
+      "checks": 1871,
+      "pass": 1843,
+      "rate": 98.5,
       "byCheck": {
-        "BloodAxe|buff:GradualSlow": "208/216",
-        "BloodAxe|damage": "238/238",
-        "BloodAxe|duration:GradualSlow": "208/208",
-        "BloodAxe|energy": "245/249",
-        "BloodAxe|flight:hit": "271/282",
+        "BloodAxe|buff:GradualSlow": "197/205",
+        "BloodAxe|damage": "227/227",
+        "BloodAxe|duration:GradualSlow": "197/197",
+        "BloodAxe|energy": "238/238",
+        "BloodAxe|flight:hit": "261/271",
         "BloodAxe|flight:other(consistent)": "26/29",
         "BloodAxe|flight:rangeEnd": "66/70",
-        "BloodAxe|heal": "246/249",
-        "BloodAxe|heal(under enemy damage)": "26/26",
-        "BloodAxe|rageOnCast(ledger)": "381/381"
+        "BloodAxe|heal": "236/239",
+        "BloodAxe|heal(under enemy damage)": "25/25",
+        "BloodAxe|rageOnCast(ledger)": "370/370"
       }
     },
     {
@@ -717,20 +670,20 @@
       "decision": "script",
       "mechanism": "TravelBuff leap (Movement); landing at Duration: Radius 2.65 Damage 22 + EnergyGain 5, Slow 0.3 for 1 s, knockback 0.7/0.2 owner-\u003etarget; AdrenalineRush owner buff 4 s; Bravery; HeroicLeap Rage",
       "status": "scripted, gated",
-      "checks": 1648,
-      "pass": 1599,
-      "rate": 97.03,
+      "checks": 1576,
+      "pass": 1531,
+      "rate": 97.14,
       "byCheck": {
-        "ValiantLeap|buff:AdrenalineRushBuff": "175/179",
-        "ValiantLeap|buff:Slow": "154/169",
-        "ValiantLeap|damage": "147/157",
-        "ValiantLeap|duration:AdrenalineRushBuff": "175/175",
-        "ValiantLeap|duration:Knockback": "165/165",
-        "ValiantLeap|duration:Slow": "154/154",
-        "ValiantLeap|energy": "152/161",
-        "ValiantLeap|knockback:Knockback": "165/169",
-        "ValiantLeap|knockback:targetWithin0.35": "158/165",
-        "ValiantLeap|slowFactor:Slow": "154/154"
+        "ValiantLeap|buff:AdrenalineRushBuff": "169/173",
+        "ValiantLeap|buff:Slow": "146/161",
+        "ValiantLeap|damage": "142/151",
+        "ValiantLeap|duration:AdrenalineRushBuff": "169/169",
+        "ValiantLeap|duration:Knockback": "157/157",
+        "ValiantLeap|duration:Slow": "146/146",
+        "ValiantLeap|energy": "148/155",
+        "ValiantLeap|knockback:Knockback": "157/161",
+        "ValiantLeap|knockback:targetWithin0.35": "151/157",
+        "ValiantLeap|slowFactor:Slow": "146/146"
       }
     },
     {
@@ -791,17 +744,17 @@
       "decision": "script",
       "mechanism": "RagingRam variant (Range 6); ShieldDash script",
       "status": "scripted, partial",
-      "checks": 764,
-      "pass": 649,
-      "rate": 84.95,
+      "checks": 719,
+      "pass": 614,
+      "rate": 85.4,
       "byCheck": {
-        "ExtendedShieldDash|buff:HeroicChargeControlDebuff": "152/152",
-        "ExtendedShieldDash|buff:Stun": "41/41",
-        "ExtendedShieldDash|contact:tick": "63/174",
-        "ExtendedShieldDash|damage": "41/41",
-        "ExtendedShieldDash|duration:HeroicChargeControlDebuff": "152/152",
-        "ExtendedShieldDash|duration:Stun": "41/41",
-        "ExtendedShieldDash|energy": "159/163"
+        "ExtendedShieldDash|buff:HeroicChargeControlDebuff": "143/143",
+        "ExtendedShieldDash|buff:Stun": "38/38",
+        "ExtendedShieldDash|contact:tick": "60/165",
+        "ExtendedShieldDash|damage": "38/38",
+        "ExtendedShieldDash|duration:HeroicChargeControlDebuff": "143/143",
+        "ExtendedShieldDash|duration:Stun": "38/38",
+        "ExtendedShieldDash|energy": "154/154"
       }
     },
     {
@@ -823,17 +776,17 @@
       "decision": "script",
       "mechanism": "ultimate Dash; first contact: Damage 35 + ControlDebuff (carried); impact (control debuff release): AreaDamage 28 within DamageRadius 2.5 + carried target; Stun (MammothStomp)",
       "status": "scripted, partial",
-      "checks": 235,
-      "pass": 200,
-      "rate": 85.11,
+      "checks": 228,
+      "pass": 194,
+      "rate": 85.09,
       "byCheck": {
-        "HeroicCharge|buff:HeroicChargeControlDebuff": "28/28",
-        "HeroicCharge|buff:Stun": "30/33",
-        "HeroicCharge|contact:tick": "12/36",
-        "HeroicCharge|damage": "56/56",
-        "HeroicCharge|duration:HeroicChargeControlDebuff": "28/28",
+        "HeroicCharge|buff:HeroicChargeControlDebuff": "27/27",
+        "HeroicCharge|buff:Stun": "29/32",
+        "HeroicCharge|contact:tick": "12/35",
+        "HeroicCharge|damage": "54/54",
+        "HeroicCharge|duration:HeroicChargeControlDebuff": "27/27",
         "HeroicCharge|duration:Knockback": "8/8",
-        "HeroicCharge|duration:Stun": "30/30",
+        "HeroicCharge|duration:Stun": "29/29",
         "HeroicCharge|knockback:Knockback": "8/8",
         "HeroicCharge|knockback:targetWithin0.35": "0/8"
       }
@@ -844,12 +797,12 @@
       "decision": "script",
       "mechanism": "DirectionalShield (frontal damage x0.2, host Effects); enemy melee hit on the holder: attacker Stun 1.5 s once per attacker; HoldTheLine shield 14 to allies within 5",
       "status": "scripted, partial",
-      "checks": 36,
-      "pass": 26,
-      "rate": 72.22,
+      "checks": 31,
+      "pass": 22,
+      "rate": 70.97,
       "byCheck": {
-        "BulwarkBuff|buff:Stun": "13/23",
-        "BulwarkBuff|duration:Stun": "13/13"
+        "BulwarkBuff|buff:Stun": "11/20",
+        "BulwarkBuff|duration:Stun": "11/11"
       }
     },
     {
@@ -871,13 +824,13 @@
       "decision": "script",
       "mechanism": "PBAoE allies within 4 (IgnoreEnemies): WarShoutShield + 40 shield for 2.5 s on spawn+1; Rampage owner buff",
       "status": "scripted, gated",
-      "checks": 366,
-      "pass": 354,
-      "rate": 96.72,
+      "checks": 351,
+      "pass": 339,
+      "rate": 96.58,
       "byCheck": {
-        "WarShout|buff:WarShoutShield": "120/123",
-        "WarShout|duration:WarShoutShield": "120/120",
-        "WarShout|shield": "108/117",
+        "WarShout|buff:WarShoutShield": "115/118",
+        "WarShout|duration:WarShoutShield": "115/115",
+        "WarShout|shield": "103/112",
         "WarShout|shield(under enemy damage)": "6/6"
       }
     },
@@ -887,11 +840,11 @@
       "decision": "exception",
       "mechanism": "owner buff from ValiantLeap (AdrenalineRush) / ShieldDash (AdrenalineSlam); consumed by the WarAxe script",
       "status": "exception, gated",
-      "checks": 182,
-      "pass": 177,
-      "rate": 97.25,
+      "checks": 176,
+      "pass": 171,
+      "rate": 97.16,
       "byCheck": {
-        "recall:AdrenalineRushBuff|explained": "177/182"
+        "recall:AdrenalineRushBuff|explained": "171/176"
       }
     },
     {
@@ -900,11 +853,11 @@
       "decision": "exception",
       "mechanism": "shield buff; amount comes with the WarShout script\u0027s Shield effect",
       "status": "exception, gated",
-      "checks": 120,
-      "pass": 120,
+      "checks": 115,
+      "pass": 115,
       "rate": 100,
       "byCheck": {
-        "recall:WarShoutShield|explained": "120/120"
+        "recall:WarShoutShield|explained": "115/115"
       }
     },
     {
@@ -913,11 +866,11 @@
       "decision": "exception",
       "mechanism": "carry debuff applied by the ShieldDash / HeroicCharge scripts (Duration = remaining dash time)",
       "status": "exception, gated",
-      "checks": 185,
-      "pass": 185,
+      "checks": 175,
+      "pass": 175,
       "rate": 100,
       "byCheck": {
-        "recall:HeroicChargeControlDebuff|explained": "185/185"
+        "recall:HeroicChargeControlDebuff|explained": "175/175"
       }
     },
     {
@@ -926,13 +879,13 @@
       "decision": "script",
       "mechanism": "Vanguard Rage component: +1 per War Axe swing that hits (MaxRage 3), spent by Blood Axe (RageOnCast), reset at round start",
       "status": "scripted, gated",
-      "checks": 603,
-      "pass": 603,
+      "checks": 575,
+      "pass": 575,
       "rate": 100,
       "byCheck": {
-        "Rage(ledger)|rage:BloodAxe": "197/197",
-        "Rage(ledger)|rage:WarAxe": "259/259",
-        "Rage(ledger)|rage:WarAxeSecond": "147/147"
+        "Rage(ledger)|rage:BloodAxe": "189/189",
+        "Rage(ledger)|rage:WarAxe": "245/245",
+        "Rage(ledger)|rage:WarAxeSecond": "141/141"
       }
     },
     {
@@ -1146,31 +1099,16 @@
   ],
   "checks": {
     "(cooldown, not on the wire)|WarAxe WarAxe-\u003eBloodAxe": {
-      "n": 434,
-      "pass": 434,
+      "n": 411,
+      "pass": 411,
       "rate": 100
     },
     "(cooldown, not on the wire)|WarAxeSecond WarAxe-\u003eBloodAxe": {
-      "n": 300,
-      "pass": 300,
+      "n": 288,
+      "pass": 288,
       "rate": 100
     },
     "(foreign owner chain)|recall ArcaneCatalyst": {
-      "n": 2,
-      "pass": 2,
-      "rate": 100
-    },
-    "(foreign owner chain)|recall ArenaEquipmentHeartOfBoulderPassBuff": {
-      "n": 3,
-      "pass": 3,
-      "rate": 100
-    },
-    "(foreign owner chain)|recall ArenaEquipmentHeartOfBoulderPassInvulnerableBuff": {
-      "n": 3,
-      "pass": 3,
-      "rate": 100
-    },
-    "(foreign owner chain)|recall ArenaEquipmentTrinketOfEnergyBuff": {
       "n": 2,
       "pass": 2,
       "rate": 100
@@ -1181,8 +1119,8 @@
       "rate": 100
     },
     "(foreign owner chain)|recall BushStealth": {
-      "n": 3,
-      "pass": 3,
+      "n": 2,
+      "pass": 2,
       "rate": 100
     },
     "(foreign owner chain)|recall ChargedBoltSilence": {
@@ -1201,8 +1139,8 @@
       "rate": 100
     },
     "(foreign owner chain)|recall FrostDebuff": {
-      "n": 4,
-      "pass": 4,
+      "n": 3,
+      "pass": 3,
       "rate": 100
     },
     "(foreign owner chain)|recall GradualSlow": {
@@ -1276,12 +1214,12 @@
       "rate": 100
     },
     "(none predicted)|damage": {
-      "n": 183,
+      "n": 175,
       "pass": 0,
       "rate": 0
     },
     "(none predicted)|energy": {
-      "n": 553,
+      "n": 460,
       "pass": 0,
       "rate": 0
     },
@@ -1321,8 +1259,8 @@
       "rate": 100
     },
     "(not visible to the recorder)|WarAxe buff": {
-      "n": 26,
-      "pass": 26,
+      "n": 25,
+      "pass": 25,
       "rate": 100
     },
     "(not visible to the recorder)|WarAxeSecond buff": {
@@ -1341,13 +1279,13 @@
       "rate": 100
     },
     "(rage change, cast object not sent to the recorder)|Rage(ledger)": {
-      "n": 195,
-      "pass": 195,
+      "n": 168,
+      "pass": 168,
       "rate": 100
     },
     "(round reset)|Rage(ledger)": {
-      "n": 31,
-      "pass": 31,
+      "n": 29,
+      "pass": 29,
       "rate": 100
     },
     "(target killed by the hit)|BloodAxe buff": {
@@ -1366,29 +1304,29 @@
       "rate": 100
     },
     "BloodAxe|buff:GradualSlow": {
-      "n": 216,
-      "pass": 208,
-      "rate": 96.3
+      "n": 205,
+      "pass": 197,
+      "rate": 96.1
     },
     "BloodAxe|damage": {
+      "n": 227,
+      "pass": 227,
+      "rate": 100
+    },
+    "BloodAxe|duration:GradualSlow": {
+      "n": 197,
+      "pass": 197,
+      "rate": 100
+    },
+    "BloodAxe|energy": {
       "n": 238,
       "pass": 238,
       "rate": 100
     },
-    "BloodAxe|duration:GradualSlow": {
-      "n": 208,
-      "pass": 208,
-      "rate": 100
-    },
-    "BloodAxe|energy": {
-      "n": 249,
-      "pass": 245,
-      "rate": 98.39
-    },
     "BloodAxe|flight:hit": {
-      "n": 282,
-      "pass": 271,
-      "rate": 96.1
+      "n": 271,
+      "pass": 261,
+      "rate": 96.31
     },
     "BloodAxe|flight:other(consistent)": {
       "n": 29,
@@ -1401,88 +1339,88 @@
       "rate": 94.29
     },
     "BloodAxe|heal": {
-      "n": 249,
-      "pass": 246,
-      "rate": 98.8
+      "n": 239,
+      "pass": 236,
+      "rate": 98.74
     },
     "BloodAxe|heal(under enemy damage)": {
-      "n": 26,
-      "pass": 26,
+      "n": 25,
+      "pass": 25,
       "rate": 100
     },
     "BloodAxe|rageOnCast(ledger)": {
-      "n": 381,
-      "pass": 381,
+      "n": 370,
+      "pass": 370,
       "rate": 100
     },
     "BulwarkBuff|buff:Stun": {
-      "n": 23,
-      "pass": 13,
-      "rate": 56.52
+      "n": 20,
+      "pass": 11,
+      "rate": 55
     },
     "BulwarkBuff|duration:Stun": {
-      "n": 13,
-      "pass": 13,
+      "n": 11,
+      "pass": 11,
       "rate": 100
     },
     "ExtendedShieldDash|buff:HeroicChargeControlDebuff": {
-      "n": 152,
-      "pass": 152,
+      "n": 143,
+      "pass": 143,
       "rate": 100
     },
     "ExtendedShieldDash|buff:Stun": {
-      "n": 41,
-      "pass": 41,
+      "n": 38,
+      "pass": 38,
       "rate": 100
     },
     "ExtendedShieldDash|contact:tick": {
-      "n": 174,
-      "pass": 63,
-      "rate": 36.21
+      "n": 165,
+      "pass": 60,
+      "rate": 36.36
     },
     "ExtendedShieldDash|damage": {
-      "n": 41,
-      "pass": 41,
+      "n": 38,
+      "pass": 38,
       "rate": 100
     },
     "ExtendedShieldDash|duration:HeroicChargeControlDebuff": {
-      "n": 152,
-      "pass": 152,
+      "n": 143,
+      "pass": 143,
       "rate": 100
     },
     "ExtendedShieldDash|duration:Stun": {
-      "n": 41,
-      "pass": 41,
+      "n": 38,
+      "pass": 38,
       "rate": 100
     },
     "ExtendedShieldDash|energy": {
-      "n": 163,
-      "pass": 159,
-      "rate": 97.55
+      "n": 154,
+      "pass": 154,
+      "rate": 100
     },
     "HeroicCharge|buff:HeroicChargeControlDebuff": {
-      "n": 28,
-      "pass": 28,
+      "n": 27,
+      "pass": 27,
       "rate": 100
     },
     "HeroicCharge|buff:Stun": {
-      "n": 33,
-      "pass": 30,
-      "rate": 90.91
+      "n": 32,
+      "pass": 29,
+      "rate": 90.62
     },
     "HeroicCharge|contact:tick": {
-      "n": 36,
+      "n": 35,
       "pass": 12,
-      "rate": 33.33
+      "rate": 34.29
     },
     "HeroicCharge|damage": {
-      "n": 56,
-      "pass": 56,
+      "n": 54,
+      "pass": 54,
       "rate": 100
     },
     "HeroicCharge|duration:HeroicChargeControlDebuff": {
-      "n": 28,
-      "pass": 28,
+      "n": 27,
+      "pass": 27,
       "rate": 100
     },
     "HeroicCharge|duration:Knockback": {
@@ -1491,8 +1429,8 @@
       "rate": 100
     },
     "HeroicCharge|duration:Stun": {
-      "n": 30,
-      "pass": 30,
+      "n": 29,
+      "pass": 29,
       "rate": 100
     },
     "HeroicCharge|knockback:Knockback": {
@@ -1506,18 +1444,18 @@
       "rate": 0
     },
     "Rage(ledger)|rage:BloodAxe": {
-      "n": 197,
-      "pass": 197,
+      "n": 189,
+      "pass": 189,
       "rate": 100
     },
     "Rage(ledger)|rage:WarAxe": {
-      "n": 259,
-      "pass": 259,
+      "n": 245,
+      "pass": 245,
       "rate": 100
     },
     "Rage(ledger)|rage:WarAxeSecond": {
-      "n": 147,
-      "pass": 147,
+      "n": 141,
+      "pass": 141,
       "rate": 100
     },
     "ShieldDash|buff:HeroicChargeControlDebuff": {
@@ -1571,129 +1509,129 @@
       "rate": 100
     },
     "ValiantLeap|buff:AdrenalineRushBuff": {
-      "n": 179,
-      "pass": 175,
-      "rate": 97.77
+      "n": 173,
+      "pass": 169,
+      "rate": 97.69
     },
     "ValiantLeap|buff:Slow": {
-      "n": 169,
-      "pass": 154,
-      "rate": 91.12
+      "n": 161,
+      "pass": 146,
+      "rate": 90.68
     },
     "ValiantLeap|damage": {
-      "n": 157,
-      "pass": 147,
-      "rate": 93.63
+      "n": 151,
+      "pass": 142,
+      "rate": 94.04
     },
     "ValiantLeap|duration:AdrenalineRushBuff": {
-      "n": 175,
-      "pass": 175,
+      "n": 169,
+      "pass": 169,
       "rate": 100
     },
     "ValiantLeap|duration:Knockback": {
-      "n": 165,
-      "pass": 165,
+      "n": 157,
+      "pass": 157,
       "rate": 100
     },
     "ValiantLeap|duration:Slow": {
-      "n": 154,
-      "pass": 154,
+      "n": 146,
+      "pass": 146,
       "rate": 100
     },
     "ValiantLeap|energy": {
-      "n": 161,
-      "pass": 152,
-      "rate": 94.41
+      "n": 155,
+      "pass": 148,
+      "rate": 95.48
     },
     "ValiantLeap|knockback:Knockback": {
-      "n": 169,
-      "pass": 165,
-      "rate": 97.63
+      "n": 161,
+      "pass": 157,
+      "rate": 97.52
     },
     "ValiantLeap|knockback:targetWithin0.35": {
-      "n": 165,
-      "pass": 158,
-      "rate": 95.76
+      "n": 157,
+      "pass": 151,
+      "rate": 96.18
     },
     "ValiantLeap|slowFactor:Slow": {
-      "n": 154,
-      "pass": 154,
+      "n": 146,
+      "pass": 146,
       "rate": 100
     },
     "WarAxeSecond|consume:AdrenalineRushBuff": {
-      "n": 18,
-      "pass": 18,
+      "n": 15,
+      "pass": 15,
       "rate": 100
     },
     "WarAxeSecond|damage": {
-      "n": 185,
-      "pass": 184,
-      "rate": 99.46
+      "n": 173,
+      "pass": 172,
+      "rate": 99.42
     },
     "WarAxeSecond|duration:Knockback": {
-      "n": 12,
-      "pass": 12,
+      "n": 9,
+      "pass": 9,
       "rate": 100
     },
     "WarAxeSecond|energy": {
-      "n": 257,
-      "pass": 252,
-      "rate": 98.05
+      "n": 246,
+      "pass": 245,
+      "rate": 99.59
     },
     "WarAxeSecond|knockback:Knockback": {
-      "n": 12,
-      "pass": 12,
+      "n": 9,
+      "pass": 9,
       "rate": 100
     },
     "WarAxeSecond|knockback:targetWithin0.35": {
-      "n": 12,
-      "pass": 12,
+      "n": 9,
+      "pass": 9,
       "rate": 100
     },
     "WarAxe|consume:AdrenalineRushBuff": {
-      "n": 79,
-      "pass": 79,
+      "n": 76,
+      "pass": 76,
       "rate": 100
     },
     "WarAxe|damage": {
-      "n": 305,
-      "pass": 304,
-      "rate": 99.67
+      "n": 282,
+      "pass": 281,
+      "rate": 99.65
     },
     "WarAxe|duration:Knockback": {
-      "n": 52,
-      "pass": 52,
+      "n": 50,
+      "pass": 50,
       "rate": 100
     },
     "WarAxe|energy": {
-      "n": 365,
-      "pass": 356,
-      "rate": 97.53
+      "n": 345,
+      "pass": 345,
+      "rate": 100
     },
     "WarAxe|knockback:Knockback": {
-      "n": 53,
-      "pass": 52,
-      "rate": 98.11
+      "n": 51,
+      "pass": 50,
+      "rate": 98.04
     },
     "WarAxe|knockback:targetWithin0.35": {
-      "n": 52,
-      "pass": 50,
-      "rate": 96.15
+      "n": 50,
+      "pass": 48,
+      "rate": 96
     },
     "WarShout|buff:WarShoutShield": {
-      "n": 123,
-      "pass": 120,
-      "rate": 97.56
+      "n": 118,
+      "pass": 115,
+      "rate": 97.46
     },
     "WarShout|duration:WarShoutShield": {
-      "n": 120,
-      "pass": 120,
+      "n": 115,
+      "pass": 115,
       "rate": 100
     },
     "WarShout|shield": {
-      "n": 117,
-      "pass": 108,
-      "rate": 92.31
+      "n": 112,
+      "pass": 103,
+      "rate": 91.96
     },
     "WarShout|shield(under enemy damage)": {
       "n": 6,
@@ -1726,18 +1664,18 @@
       "rate": 100
     },
     "recall:AdrenalineRushBuff|explained": {
-      "n": 182,
-      "pass": 177,
-      "rate": 97.25
+      "n": 176,
+      "pass": 171,
+      "rate": 97.16
     },
     "recall:GradualSlow|explained": {
-      "n": 208,
-      "pass": 208,
+      "n": 197,
+      "pass": 197,
       "rate": 100
     },
     "recall:HeroicChargeControlDebuff|explained": {
-      "n": 185,
-      "pass": 185,
+      "n": 175,
+      "pass": 175,
       "rate": 100
     },
     "recall:Incapacitate|explained": {
@@ -1746,34 +1684,34 @@
       "rate": 100
     },
     "recall:Knockback|explained": {
-      "n": 244,
-      "pass": 237,
-      "rate": 97.13
+      "n": 231,
+      "pass": 224,
+      "rate": 96.97
     },
     "recall:Slow|explained": {
-      "n": 165,
-      "pass": 159,
-      "rate": 96.36
+      "n": 157,
+      "pass": 151,
+      "rate": 96.18
     },
     "recall:Stun|explained": {
-      "n": 108,
-      "pass": 86,
-      "rate": 79.63
+      "n": 101,
+      "pass": 80,
+      "rate": 79.21
     },
     "recall:WarShoutShield|explained": {
-      "n": 120,
-      "pass": 120,
+      "n": 115,
+      "pass": 115,
       "rate": 100
     },
     "recall:consume AdrenalineRushBuff|explained": {
-      "n": 132,
-      "pass": 97,
-      "rate": 73.48
+      "n": 118,
+      "pass": 91,
+      "rate": 77.12
     }
   },
   "distributions": {
     "ExtendedShieldDash contact predicted - recorded (ticks)": {
-      "n": 66,
+      "n": 62,
       "median": 0,
       "p90": 0,
       "max": 0
@@ -1797,7 +1735,7 @@
       "max": 0
     },
     "HeroicCharge control debuff: recorded release - grab (ms)": {
-      "n": 36,
+      "n": 35,
       "median": 442,
       "p90": 882,
       "max": 984
@@ -1809,40 +1747,40 @@
       "max": 0
     },
     "ValiantLeap Knockback TargetPosition error (m)": {
-      "n": 165,
+      "n": 157,
       "median": 0.014,
       "p90": 0.125,
       "max": 0.767
     },
     "ValiantLeap Knockback |TargetPosition - P0post| (m)": {
-      "n": 165,
+      "n": 157,
       "median": 0.703,
       "p90": 0.792,
-      "max": 0.984
+      "max": 0.977
     },
     "WarAxe Knockback TargetPosition error (m)": {
-      "n": 52,
+      "n": 50,
       "median": 0.059,
-      "p90": 0.163,
+      "p90": 0.175,
       "max": 1.485
     },
     "WarAxe Knockback |TargetPosition - P0post| (m)": {
-      "n": 52,
-      "median": 0.843,
-      "p90": 0.992,
+      "n": 50,
+      "median": 0.854,
+      "p90": 1.006,
       "max": 2.372
     },
     "WarAxeSecond Knockback TargetPosition error (m)": {
-      "n": 12,
-      "median": 0.126,
-      "p90": 0.182,
+      "n": 9,
+      "median": 0.127,
+      "p90": 0.239,
       "max": 0.239
     },
     "WarAxeSecond Knockback |TargetPosition - P0post| (m)": {
-      "n": 12,
-      "median": 0.904,
+      "n": 9,
+      "median": 0.844,
       "p90": 0.962,
-      "max": 1.024
+      "max": 0.962
     }
   },
   "removalPayloads": {
@@ -1850,157 +1788,100 @@
     "payload BloodAxe: [-1242974177,2083703273,Negated]": 2,
     "payload BloodAxe: [-1404948945,262886846,-6723727]": 21,
     "payload BloodAxe: [-1913042087,-845891075]": 70,
-    "payload BloodAxe: [-845891075,Target]": 282,
-    "payload BulwarkBuff: [-1335249111,-436697301]": 14,
-    "payload BulwarkBuff: [-1335249111]": 43,
+    "payload BloodAxe: [-845891075,Target]": 271,
+    "payload BulwarkBuff: [-1335249111,-436697301]": 13,
+    "payload BulwarkBuff: [-1335249111]": 42,
     "payload BulwarkBuff: [1117904551,-1133438167,1571808440,-391347891,621683456]": 1,
     "payload BulwarkBuff: [1117904551,-1133438167,1571808440,-391347891]": 3,
-    "payload BulwarkBuff: [Duration]": 229,
+    "payload BulwarkBuff: [Duration]": 222,
     "payload BulwarkBuff: []": 2,
     "payload ExtendedShieldDash: [1117904551,-1133438167,1571808440,-391347891,621683456]": 2,
-    "payload ExtendedShieldDash: [390104445]": 106,
+    "payload ExtendedShieldDash: [390104445]": 94,
     "payload ExtendedShieldDash: [Interrupted]": 5,
-    "payload ExtendedShieldDash: []": 235,
-    "payload HeroicCharge: []": 57,
+    "payload ExtendedShieldDash: []": 228,
+    "payload HeroicCharge: []": 53,
     "payload ShieldDash: [390104445]": 7,
     "payload ShieldDash: []": 13,
     "payload ShieldSlam: [390104445]": 1,
-    "payload ShieldSlam: []": 4,
+    "payload ShieldSlam: []": 3,
     "payload ValiantLeap: [1117904551,-1133438167,1571808440,-391347891,621683456]": 1,
-    "payload ValiantLeap: []": 363,
-    "payload WarAxe: []": 728,
-    "payload WarAxeSecond: []": 510,
-    "payload WarShout: []": 72,
-    "payload WarStomp: []": 9
+    "payload ValiantLeap: []": 347,
+    "payload WarAxe: []": 694,
+    "payload WarAxeSecond: []": 482,
+    "payload WarShout: []": 68,
+    "payload WarStomp: []": 6
   },
   "failures": {
     "(none predicted)|energy": [
-      "240325-064701 t668 dEnergy 10 predicted 0",
-      "240325-064701 t755 dEnergy 6 predicted 0",
-      "240325-064701 t787 dEnergy 6 predicted 0",
-      "240325-064701 t808 dEnergy 6 predicted 0",
-      "240325-064701 t825 dEnergy 6 predicted 0",
-      "240325-064701 t841 dEnergy 6 predicted 0",
-      "240325-064701 t880 dEnergy 6 predicted 0",
-      "240325-064701 t1018 dEnergy 6 predicted 0",
-      "240325-064701 t1036 dEnergy 6 predicted 0",
-      "240325-064701 t1060 dEnergy 6 predicted 0",
-      "240325-064701 t1078 dEnergy 6 predicted 0",
-      "240325-064701 t1095 dEnergy 6 predicted 0"
+      "240402-053145 t1039 dEnergy 5 predicted 0",
+      "240402-053145 t1146 dEnergy 10 predicted 0",
+      "240402-053145 t1526 dEnergy 6 predicted 0",
+      "240402-053145 t1632 dEnergy 5 predicted 0",
+      "240402-053145 t1755 dEnergy 6 predicted 0",
+      "240402-053145 t1772 dEnergy 6 predicted 0",
+      "240402-053145 t1819 dEnergy 6 predicted 0",
+      "240402-053145 t1923 dEnergy 6 predicted 0",
+      "240402-053145 t1940 dEnergy 6 predicted 0",
+      "240402-053145 t1975 dEnergy 5 predicted 0",
+      "240402-053145 t1991 dEnergy 6 predicted 0",
+      "240402-053145 t2019 dEnergy 6 predicted 0"
     ],
     "recall:consume AdrenalineRushBuff|explained": [
-      "240325-064701 t1297 recorded consumption of AdrenalineRushBuff on 26:1",
-      "240325-064701 t1697 recorded consumption of AdrenalineRushBuff on 26:1",
-      "240325-064701 t1933 recorded consumption of AdrenalineRushBuff on 26:1",
-      "240325-064701 t4572 recorded consumption of AdrenalineRushBuff on 725:1",
-      "240325-064701 t4891 recorded consumption of AdrenalineRushBuff on 725:1",
-      "240325-064701 t8075 recorded consumption of AdrenalineRushBuff on 588:2",
-      "240325-064701 t8300 recorded consumption of AdrenalineRushBuff on 588:2",
-      "240325-064701 t8597 recorded consumption of AdrenalineRushBuff on 588:2",
       "240402-053145 t1755 recorded consumption of AdrenalineRushBuff on 32:1",
       "240402-053145 t2035 recorded consumption of AdrenalineRushBuff on 32:1",
       "240402-053145 t6780 recorded consumption of AdrenalineRushBuff on 666:2",
-      "240402-053145 t13507 recorded consumption of AdrenalineRushBuff on 547:4"
+      "240402-053145 t13507 recorded consumption of AdrenalineRushBuff on 547:4",
+      "240402-053145 t17142 recorded consumption of AdrenalineRushBuff on 539:5",
+      "240402-053145 t17271 recorded consumption of AdrenalineRushBuff on 539:5",
+      "240724-045057 t3125 recorded consumption of AdrenalineRushBuff on 32:1",
+      "240724-045057 t9502 recorded consumption of AdrenalineRushBuff on 336:2",
+      "240724-045057 t14375 recorded consumption of AdrenalineRushBuff on 569:3",
+      "240724-050255 t1025 recorded consumption of AdrenalineRushBuff on 38:1",
+      "240724-050255 t1398 recorded consumption of AdrenalineRushBuff on 38:1",
+      "240724-050255 t2340 recorded consumption of AdrenalineRushBuff on 38:1"
     ],
-    "(none predicted)|damage": [
-      "240325-064701 t2532 dDamage 22 predicted 0 []",
-      "240325-064701 t3078 dDamage 15 predicted 0 []",
-      "240325-064701 t6016 dDamage 15 predicted 0 []",
-      "240325-064701 t6356 dDamage 15 predicted 0 []",
-      "240325-064701 t6377 dDamage 15 predicted 0 []",
-      "240325-064701 t6443 dDamage 12 predicted 0 []",
-      "240325-064701 t7033 dDamage 28 predicted 0 []",
-      "240325-064701 t9463 dDamage 9 predicted 0 []",
-      "240402-053145 t4625 dDamage 10 predicted 0 []",
-      "240402-053145 t4787 dDamage 10 predicted 0 []",
-      "240402-053145 t4808 dDamage 10 predicted 0 []",
-      "240402-053145 t4923 dDamage 10 predicted 0 []"
+    "BloodAxe|flight:other(consistent)": [
+      "240402-053145 t3279 predicted Hit@110959 38:1",
+      "240724-045057 t14258 predicted Hit@457572 549:3",
+      "251029-050819 t21623 predicted Hit@723125 32:6"
     ],
     "ExtendedShieldDash|contact:tick": [
-      "240325-064701 t2727 recorded grab of 38:1 predicted contact none",
-      "240325-064701 t5909 recorded grab of 737:1 predicted contact none",
-      "240325-064701 t6189 recorded grab of 737:1 predicted contact none",
-      "240325-064701 t6738 recorded grab of 737:1 predicted contact none",
-      "240325-064701 t9540 recorded grab of 43:2 predicted contact t9536",
-      "240325-064701 t9779 recorded grab of 43:2 predicted contact none",
       "240402-053145 t4320 recorded grab of 38:1 predicted contact none",
       "240402-053145 t4731 recorded grab of 26:1 predicted contact none",
       "240402-053145 t7807 recorded grab of 685:2 predicted contact none",
       "240402-053145 t7899 recorded grab of 693:2 predicted contact none",
       "240402-053145 t9568 recorded grab of 685:2 predicted contact none",
-      "240402-053145 t10502 recorded grab of 693:2 predicted contact none"
+      "240402-053145 t10502 recorded grab of 693:2 predicted contact none",
+      "240402-053145 t11811 recorded grab of 693:2 predicted contact none",
+      "240402-053145 t12847 recorded grab of 693:2 predicted contact none",
+      "240402-053145 t15358 recorded grab of 548:4 predicted contact none",
+      "240402-053145 t15738 recorded grab of 548:4 predicted contact none",
+      "240724-045057 t1738 recorded grab of 235:1 predicted contact none",
+      "240724-045057 t3860 recorded grab of 38:1 predicted contact none"
     ],
-    "BloodAxe|flight:hit": [
-      "240325-064701 t2758 recorded hit 32:1 predicted Hit@93380 38:1",
-      "240402-053145 t16173 recorded hit 548:4 predicted none",
-      "240724-045057 t7586 recorded hit 261:2 predicted Hit@255834 306:2",
-      "240725-044814 t8051 recorded hit 710:2 predicted none",
-      "240725-044814 t13834 recorded hit 465:4 predicted Hit@465587 427:4",
-      "250729-183454 t4117 recorded hit 26:1 predicted none",
-      "251029-050819 t4437 recorded hit 46:1 predicted Hit@150648 46:1",
-      "251029-050819 t5470 recorded hit 34:1 predicted Hit@184043 22:1",
-      "251029-050819 t12171 recorded hit 517:4 predicted Hit@407296 490:4",
-      "251029-050819 t18516 recorded hit 276:6 predicted RangeEnd@620232",
-      "251029-050819 t25240 recorded hit 56:6 predicted Hit@844251 230:8"
+    "(none predicted)|damage": [
+      "240402-053145 t4625 dDamage 10 predicted 0 []",
+      "240402-053145 t4787 dDamage 10 predicted 0 []",
+      "240402-053145 t4808 dDamage 10 predicted 0 []",
+      "240402-053145 t4923 dDamage 10 predicted 0 []",
+      "240402-053145 t7646 dDamage 10 predicted 0 []",
+      "240402-053145 t8907 dDamage 10 predicted 0 []",
+      "240402-053145 t9920 dDamage 10 predicted 0 []",
+      "240402-053145 t11227 dDamage 20 predicted 0 []",
+      "240402-053145 t11730 dDamage 10 predicted 0 []",
+      "240402-053145 t12037 dDamage 20 predicted 0 []",
+      "240402-053145 t12464 dDamage 20 predicted 0 []",
+      "240402-053145 t18264 dDamage 20 predicted 0 []"
     ],
-    "BulwarkBuff|buff:Stun": [
-      "240325-064701 t3087 predicted Stun on 38:1 (Bulwark counter); recorded owned spawns this tick: ",
-      "250728-060024 t3888 predicted Stun on 34:1 (Bulwark counter); recorded owned spawns this tick: ",
-      "250728-060024 t7147 predicted Stun on 893:2 (Bulwark counter); recorded owned spawns this tick: ",
-      "250728-060024 t14607 predicted Stun on 548:5 (Bulwark counter); recorded owned spawns this tick: ",
-      "250728-060024 t19523 predicted Stun on 363:7 (Bulwark counter); recorded owned spawns this tick: ",
-      "251029-045443 t2338 predicted Stun on 52:1 (Bulwark counter); recorded owned spawns this tick: ",
-      "251029-045443 t10820 predicted Stun on 584:4 (Bulwark counter); recorded owned spawns this tick: BulwarkBuff-\u003e527:4",
-      "251029-045443 t11611 predicted Stun on 584:4 (Bulwark counter); recorded owned spawns this tick: BulwarkBuff-\u003e527:4",
-      "251029-045443 t15776 predicted Stun on 233:6 (Bulwark counter); recorded owned spawns this tick: BulwarkBuff-\u003e213:6",
-      "251029-050819 t8641 predicted Stun on 194:3 (Bulwark counter); recorded owned spawns this tick: BulwarkBuff-\u003e14:3"
-    ],
-    "BloodAxe|energy": [
-      "240325-064701 t5937 dEnergy 7 predicted 6",
-      "240325-064701 t6143 dEnergy 7 predicted 6",
-      "240325-064701 t6938 dEnergy 7 predicted 6",
-      "240325-064701 t9503 dEnergy 7 predicted 6"
-    ],
-    "WarAxe|energy": [
-      "240325-064701 t6085 dEnergy 7 predicted 6",
-      "240325-064701 t6231 dEnergy 7 predicted 6",
-      "240325-064701 t6413 dEnergy 7 predicted 6",
-      "240325-064701 t6896 dEnergy 7 predicted 6",
-      "240325-064701 t7186 dEnergy 7 predicted 6",
-      "240325-064701 t9361 dEnergy 7 predicted 6",
-      "240325-064701 t9480 dEnergy 7 predicted 6",
-      "240325-064701 t9559 dEnergy 7 predicted 6",
-      "240325-064701 t9716 dEnergy 7 predicted 6"
-    ],
-    "ExtendedShieldDash|energy": [
-      "240325-064701 t6189 dEnergy 7 predicted 6",
-      "240325-064701 t6738 dEnergy 7 predicted 6",
-      "240325-064701 t9312 dEnergy 7 predicted 6",
-      "240325-064701 t9780 dEnergy 7 predicted 6"
-    ],
-    "WarAxeSecond|energy": [
-      "240325-064701 t6247 dEnergy 7 predicted 6",
-      "240325-064701 t6396 dEnergy 7 predicted 6",
-      "240325-064701 t6868 dEnergy 7 predicted 6",
-      "240325-064701 t9622 dEnergy 7 predicted 6",
-      "251029-045443 t8746 dEnergy 0 predicted 6"
-    ],
-    "recall:Stun|explained": [
-      "240325-064701 t6443 Stun on 731:1 ability ExtendedShieldDashAbility dur 0.449999988079071",
-      "240724-045057 t9012 Stun on 306:2 ability HeroicChargeAbility dur 1",
-      "240724-045057 t14294 Stun on 549:3 ability BulwarkAbility dur 1.5",
-      "240725-044814 t5028 Stun on 20:1 ability ExtendedShieldDashAbility dur 0.449999988079071",
-      "250728-060024 t7156 Stun on 893:2 ability BulwarkAbility dur 1.5",
-      "250728-060024 t8055 Stun on 893:2 ability ExtendedShieldDashAbility dur 0.449999988079071",
-      "250728-060024 t19533 Stun on 363:7 ability BulwarkAbility dur 1.5",
-      "250728-060024 t21127 Stun on 319:7 ability ExtendedShieldDashAbility dur 0.449999988079071",
-      "250728-063437 t6719 Stun on 198:2 ability ShieldDashAbility dur 0.449999988079071",
-      "251029-045443 t3439 Stun on 22:1 ability ExtendedShieldDashAbility dur 0.449999988079071",
-      "251029-045443 t5513 Stun on 326:2 ability ExtendedShieldDashAbility dur 0.449999988079071",
-      "251029-045443 t5762 Stun on 326:2 ability BulwarkAbility dur 1.5"
+    "ValiantLeap|knockback:targetWithin0.35": [
+      "240402-053145 t9286 Knockback err 0.59",
+      "240724-045057 t14356 Knockback err 0.77",
+      "240725-044814 t3019 Knockback err 0.47",
+      "240725-044814 t3908 Knockback err 0.62",
+      "250728-060024 t7308 Knockback err 0.40",
+      "251029-050819 t4328 Knockback err 0.75"
     ],
     "HeroicCharge|contact:tick": [
-      "240325-064701 t6492 recorded grab of 731:1 predicted contact none",
       "240402-053145 t9342 recorded grab of 685:2 predicted contact none",
       "240724-045057 t6271 recorded grab of 433:2 predicted contact none",
       "240724-050255 t16686 recorded grab of 361:4 predicted contact none",
@@ -2011,44 +1892,8 @@
       "250728-063437 t6312 recorded grab of 198:2 predicted contact none",
       "250729-183454 t1506 recorded grab of 164:1 predicted contact none",
       "250729-183454 t2056 recorded grab of 271:1 predicted contact none",
-      "250729-183454 t5717 recorded grab of 196:2 predicted contact none"
-    ],
-    "ValiantLeap|damage": [
-      "240325-064701 t6834 dDamage 66 predicted 44 [ValiantLeap:22-\u003e737:1/Paladin{ArenaInventoryManagerBuff ArenaEquipmentAegisOfSymphonyBuff ArenaEquipmentHeartOfBoulderPassBuff Immobilize DisablingTrapDebuff GlacialPrism Lightbringer}, ValiantLeap:22-\u003e731:1/FrostMage{ArenaInventoryManagerBuff ArenaEquipmentTrinketOfEnergyBuff ArenaEquipmentWindWalkersBuff Lightbringer ArenaEquipmentWindWalkersHasteBuff}]",
-      "240724-045057 t9169 dDamage 66 predicted 44 [ValiantLeap:22-\u003e316:3/Queen{MothBuff}, ValiantLeap:22-\u003e344:2/BloodPriest{ArenaInventoryManagerBuff QueenRecastBuff}]",
-      "240724-050255 t10905 dDamage 25 predicted 22 [ValiantLeap:22-\u003e267:3/Psychopomp{ArenaInventoryManagerBuff Barrier Pixie SpiritLink TazerDebuff}]",
-      "240725-044814 t15632 dDamage 0 predicted 22 [ValiantLeap:22-\u003e427:4/Druid{ArenaInventoryManagerBuff MothDebuff}]",
-      "250728-060024 t14524 dDamage 44 predicted 22 [ValiantLeap:22-\u003e557:5/Druid{ArenaInventoryManagerBuff NourishBuff}]",
-      "250728-063437 t2725 dDamage 0 predicted 22 [ValiantLeap:22-\u003e52:1/Druid{ArenaInventoryManagerBuff HeartsBuff}]",
-      "250728-063437 t10224 dDamage 47.2 predicted 44 [ValiantLeap:22-\u003e411:3/MirrorMage{ArenaInventoryManagerBuff NourishBuff ThePrestige ArcaneCatalyst HeartsBuff Knockback Slow}, ValiantLeap:22-\u003e356:4/ThePrestige{ThePrestigeTextBuff ArcaneCatalyst Knockback}]",
-      "251029-045443 t7691 dDamage 44 predicted 22 [ValiantLeap:22-\u003e184:2/BloodPriest{ArenaInventoryManagerBuff Knockback Slow}]",
-      "251029-045443 t16587 dDamage 0 predicted 22 [ValiantLeap:22-\u003e215:6/Ranid{ArenaInventoryManagerBuff NewCamouflage GradualHaste}]",
-      "251029-050819 t12991 dDamage 0 predicted 22 [ValiantLeap:22-\u003e490:4/Swordmaster{ArenaInventoryManagerBuff}]"
-    ],
-    "ValiantLeap|energy": [
-      "240325-064701 t6834 dEnergy 17 predicted 10",
-      "240325-064701 t7134 dEnergy 6 predicted 5",
-      "240724-045057 t9169 dEnergy 10 predicted 5",
-      "240725-044814 t15632 dEnergy 0 predicted 5",
-      "250728-060024 t14524 dEnergy 10 predicted 5",
-      "250728-063437 t2725 dEnergy 0 predicted 5",
-      "251029-045443 t7691 dEnergy 10 predicted 5",
-      "251029-045443 t16587 dEnergy 0 predicted 5",
-      "251029-050819 t12991 dEnergy 0 predicted 5"
-    ],
-    "ValiantLeap|knockback:targetWithin0.35": [
-      "240325-064701 t6834 Knockback err 0.75",
-      "240402-053145 t9286 Knockback err 0.59",
-      "240724-045057 t14356 Knockback err 0.77",
-      "240725-044814 t3019 Knockback err 0.47",
-      "240725-044814 t3908 Knockback err 0.62",
-      "250728-060024 t7308 Knockback err 0.40",
-      "251029-050819 t4328 Knockback err 0.75"
-    ],
-    "BloodAxe|flight:other(consistent)": [
-      "240402-053145 t3279 predicted Hit@110959 38:1",
-      "240724-045057 t14258 predicted Hit@457572 549:3",
-      "251029-050819 t21623 predicted Hit@723125 32:6"
+      "250729-183454 t5717 recorded grab of 196:2 predicted contact none",
+      "250729-183454 t9510 recorded grab of 695:2 predicted contact none"
     ],
     "recall:AdrenalineRushBuff|explained": [
       "240402-053145 t12906 AdrenalineRushBuff on 666:2 ability WarStompAbility dur 4",
@@ -2056,6 +1901,18 @@
       "250728-064341 t2550 AdrenalineRushBuff on 40:1 ability ValiantLeapAbility dur 4",
       "251029-045443 t15937 AdrenalineRushBuff on 213:6 ability ValiantLeapAbility dur 4",
       "251029-050819 t10100 AdrenalineRushBuff on 14:3 ability ValiantLeapAbility dur 4"
+    ],
+    "BloodAxe|flight:hit": [
+      "240402-053145 t16173 recorded hit 548:4 predicted none",
+      "240724-045057 t7586 recorded hit 261:2 predicted Hit@255834 306:2",
+      "240725-044814 t8051 recorded hit 710:2 predicted none",
+      "240725-044814 t13834 recorded hit 465:4 predicted Hit@465587 427:4",
+      "250729-183454 t4117 recorded hit 26:1 predicted none",
+      "251029-050819 t4437 recorded hit 46:1 predicted Hit@150648 46:1",
+      "251029-050819 t5470 recorded hit 34:1 predicted Hit@184043 22:1",
+      "251029-050819 t12171 recorded hit 517:4 predicted Hit@407296 490:4",
+      "251029-050819 t18516 recorded hit 276:6 predicted RangeEnd@620232",
+      "251029-050819 t25240 recorded hit 56:6 predicted Hit@844251 230:8"
     ],
     "ValiantLeap|buff:Slow": [
       "240724-045057 t3107 predicted Slow on 503:1 (Slow); recorded owned spawns this tick: AdrenalineRushBuff-\u003e32:1,Knockback-\u003e503:1",
@@ -2099,6 +1956,20 @@
       "240724-045057 t13855 predicted WarShoutShield on 555:3 (WarShout); recorded owned spawns this tick: WarShoutShield-\u003e569:3",
       "251029-050819 t10206 predicted WarShoutShield on 14:3 (WarShout); recorded owned spawns this tick: WarShoutShield-\u003e16:3"
     ],
+    "recall:Stun|explained": [
+      "240724-045057 t9012 Stun on 306:2 ability HeroicChargeAbility dur 1",
+      "240724-045057 t14294 Stun on 549:3 ability BulwarkAbility dur 1.5",
+      "240725-044814 t5028 Stun on 20:1 ability ExtendedShieldDashAbility dur 0.449999988079071",
+      "250728-060024 t7156 Stun on 893:2 ability BulwarkAbility dur 1.5",
+      "250728-060024 t8055 Stun on 893:2 ability ExtendedShieldDashAbility dur 0.449999988079071",
+      "250728-060024 t19533 Stun on 363:7 ability BulwarkAbility dur 1.5",
+      "250728-060024 t21127 Stun on 319:7 ability ExtendedShieldDashAbility dur 0.449999988079071",
+      "250728-063437 t6719 Stun on 198:2 ability ShieldDashAbility dur 0.449999988079071",
+      "251029-045443 t3439 Stun on 22:1 ability ExtendedShieldDashAbility dur 0.449999988079071",
+      "251029-045443 t5513 Stun on 326:2 ability ExtendedShieldDashAbility dur 0.449999988079071",
+      "251029-045443 t5762 Stun on 326:2 ability BulwarkAbility dur 1.5",
+      "251029-045443 t11813 Stun on 584:4 ability ExtendedShieldDashAbility dur 0.449999988079071"
+    ],
     "recall:Knockback|explained": [
       "240724-045057 t9012 Knockback on 306:2 ability HeroicChargeAbility dur 0.300000011920929",
       "240724-045057 t9169 Knockback on 306:2 ability ValiantLeapAbility dur 0.200000002980232",
@@ -2107,6 +1978,26 @@
       "251029-045443 t7690 Knockback on 326:2 ability ValiantLeapAbility dur 0.200000002980232",
       "251029-050819 t10100 Knockback on 194:3 ability ValiantLeapAbility dur 0.200000002980232",
       "251029-050819 t22267 Knockback on 26:6 ability HeroicChargeAbility dur 0.300000011920929"
+    ],
+    "ValiantLeap|damage": [
+      "240724-045057 t9169 dDamage 66 predicted 44 [ValiantLeap:22-\u003e316:3/Queen{MothBuff}, ValiantLeap:22-\u003e344:2/BloodPriest{ArenaInventoryManagerBuff QueenRecastBuff}]",
+      "240724-050255 t10905 dDamage 25 predicted 22 [ValiantLeap:22-\u003e267:3/Psychopomp{ArenaInventoryManagerBuff Barrier Pixie SpiritLink TazerDebuff}]",
+      "240725-044814 t15632 dDamage 0 predicted 22 [ValiantLeap:22-\u003e427:4/Druid{ArenaInventoryManagerBuff MothDebuff}]",
+      "250728-060024 t14524 dDamage 44 predicted 22 [ValiantLeap:22-\u003e557:5/Druid{ArenaInventoryManagerBuff NourishBuff}]",
+      "250728-063437 t2725 dDamage 0 predicted 22 [ValiantLeap:22-\u003e52:1/Druid{ArenaInventoryManagerBuff HeartsBuff}]",
+      "250728-063437 t10224 dDamage 47.2 predicted 44 [ValiantLeap:22-\u003e411:3/MirrorMage{ArenaInventoryManagerBuff NourishBuff ThePrestige ArcaneCatalyst HeartsBuff Knockback Slow}, ValiantLeap:22-\u003e356:4/ThePrestige{ThePrestigeTextBuff ArcaneCatalyst Knockback}]",
+      "251029-045443 t7691 dDamage 44 predicted 22 [ValiantLeap:22-\u003e184:2/BloodPriest{ArenaInventoryManagerBuff Knockback Slow}]",
+      "251029-045443 t16587 dDamage 0 predicted 22 [ValiantLeap:22-\u003e215:6/Ranid{ArenaInventoryManagerBuff NewCamouflage GradualHaste}]",
+      "251029-050819 t12991 dDamage 0 predicted 22 [ValiantLeap:22-\u003e490:4/Swordmaster{ArenaInventoryManagerBuff}]"
+    ],
+    "ValiantLeap|energy": [
+      "240724-045057 t9169 dEnergy 10 predicted 5",
+      "240725-044814 t15632 dEnergy 0 predicted 5",
+      "250728-060024 t14524 dEnergy 10 predicted 5",
+      "250728-063437 t2725 dEnergy 0 predicted 5",
+      "251029-045443 t7691 dEnergy 10 predicted 5",
+      "251029-045443 t16587 dEnergy 0 predicted 5",
+      "251029-050819 t12991 dEnergy 0 predicted 5"
     ],
     "recall:Slow|explained": [
       "240724-045057 t9169 Slow on 306:2 ability ValiantLeapAbility dur 1",
@@ -2142,6 +2033,17 @@
       "251029-045443 t16587 predicted AdrenalineRushBuff on 213:6 (AdrenalineRush); recorded owned spawns this tick: ",
       "251029-050819 t12991 predicted AdrenalineRushBuff on 206:4 (AdrenalineRush); recorded owned spawns this tick: "
     ],
+    "BulwarkBuff|buff:Stun": [
+      "250728-060024 t3888 predicted Stun on 34:1 (Bulwark counter); recorded owned spawns this tick: ",
+      "250728-060024 t7147 predicted Stun on 893:2 (Bulwark counter); recorded owned spawns this tick: ",
+      "250728-060024 t14607 predicted Stun on 548:5 (Bulwark counter); recorded owned spawns this tick: ",
+      "250728-060024 t19523 predicted Stun on 363:7 (Bulwark counter); recorded owned spawns this tick: ",
+      "251029-045443 t2338 predicted Stun on 52:1 (Bulwark counter); recorded owned spawns this tick: ",
+      "251029-045443 t10820 predicted Stun on 584:4 (Bulwark counter); recorded owned spawns this tick: BulwarkBuff-\u003e527:4",
+      "251029-045443 t11611 predicted Stun on 584:4 (Bulwark counter); recorded owned spawns this tick: BulwarkBuff-\u003e527:4",
+      "251029-045443 t15776 predicted Stun on 233:6 (Bulwark counter); recorded owned spawns this tick: BulwarkBuff-\u003e213:6",
+      "251029-050819 t8641 predicted Stun on 194:3 (Bulwark counter); recorded owned spawns this tick: BulwarkBuff-\u003e14:3"
+    ],
     "BloodAxe|heal": [
       "250728-060024 t4041 dHealth 24 predicted +6 (health 45.7000007629395/73.6999969482422)",
       "251029-045443 t8637 dHealth 10.4 predicted +4 (health 165.100006103516/183.100006103516)",
@@ -2167,6 +2069,9 @@
     ],
     "WarAxeSecond|damage": [
       "251029-045443 t8746 dDamage 0 predicted 9 [WarAxeSecond:9-\u003e326:2/Astronomer{ArenaInventoryManagerBuff MothBuff GradualSlow}]"
+    ],
+    "WarAxeSecond|energy": [
+      "251029-045443 t8746 dEnergy 0 predicted 6"
     ],
     "WarAxe|knockback:Knockback": [
       "251029-045443 t8922 predicted Knockback on 320:2 (ownerBuff:AdrenalineRushBuff); recorded owned spawns this tick: EffectEventSpell-\u003e320:2"
