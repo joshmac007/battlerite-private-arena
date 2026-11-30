@@ -258,7 +258,8 @@ namespace DataHost.Sim
         public readonly SortedDictionary<string, int> Gaps = new SortedDictionary<string, int>(StringComparer.Ordinal);
         public int Tick { get; private set; }
         public int NowMs { get; private set; }
-        int prevMs = -1; int frameMs = 34;
+        int prevMs = -1; int frameMs = 34; int stepCount;
+        readonly Dictionary<SimChampion, float> preMoveExternalSpeed = new Dictionary<SimChampion, float>();
         readonly List<CharacterView> views = new List<CharacterView>();
         readonly Dictionary<BuffInstance, SimObject> buffObjects = new Dictionary<BuffInstance, SimObject>();
         readonly List<BuffEvent> buffEvents = new List<BuffEvent>();
@@ -391,6 +392,17 @@ namespace DataHost.Sim
         public BuffInstance ApplyExternalBuff(SimChampion target, int buffTypeId, double duration, SimChampion owner = null, int abilityType = 0, double? slowFactor = null)
         {
             var def = Data.Buffs.Get(buffTypeId); if (def == null) return null;
+            // General-kit cast buffs (Galopp from GaloppAbility, mid-round MountBuff from MountAbility) release in Step 5
+            // after Step 4 movement in retail: hold the pre-buff MovementSpeed for Step 4 Move() and WalkHistory[Tick],
+            // while Stats/WriteNetwork already carry the new speed at end of tick (v410 10/10 Galopp spawns move at
+            // 5.20 m/s on dt=0 — e.g. 0.303 m vs 0.375 m on 261124-053721 r1 +14 — and local seats with lagTicks=2
+            // accelerate at dt+3 instead of dt+2 on 261124-055058 r4 +33 and 261124-060238 r3 +11).
+            if (stepCount > 0 && abilityType != 0 && def.Type.Path != null && def.Type.Path.StartsWith("Characters\\General", StringComparison.Ordinal)
+                && def.Speed.Count > 0 && !preMoveExternalSpeed.ContainsKey(target))
+            {
+                var ms = target.Stats.Get(StatNames.MovementSpeed);
+                preMoveExternalSpeed[target] = (float)(ms == null ? target.BaseSpeed : ms.Value.F);
+            }
             buffEvents.Clear();
             var b = Buffs.Apply(new ApplyRequest { Def = def, Target = target, Owner = owner ?? (object)"external", AbilityType = abilityType, Duration = duration, SlowFactor = slowFactor, Mode = ReapplyMode.Coexist }, buffEvents);
             HandleBuffEvents(owner, "External");
@@ -413,6 +425,7 @@ namespace DataHost.Sim
         public void Step(int tick, int ms, IDictionary<int, SeatInput> inputs)
         {
             if (tick != Tick || ms != NowMs || World != null && World.Tick != tick) BeginFrame(tick, ms);
+            stepCount++;
             double now = ms / 1000.0;
             // 1. pre-move views
             // Refresh MotionFlags for already-active displacements before live objects sweep (Step 3), keeping Position at
@@ -441,6 +454,7 @@ namespace DataHost.Sim
             Objects.RemoveAll(o => o.Dead);
             // 4. movement
             foreach (var c in Champions) Move(c, inputs != null && inputs.ContainsKey(c.Seat) ? inputs[c.Seat] : null);
+            preMoveExternalSpeed.Clear();
             StepPickups();
             // 5. casts
             foreach (var c in Champions) StepCast(c, inputs != null && inputs.ContainsKey(c.Seat) ? inputs[c.Seat] : null);
@@ -542,7 +556,10 @@ namespace DataHost.Sim
 
         void WalkCommands(SimChampion c, SeatInput inp, int from, int to)
         {
-            c.Walk.MovementSpeed = (float)(c.Stats.Get(StatNames.MovementSpeed) == null ? c.BaseSpeed : c.Stats.Get(StatNames.MovementSpeed).Value.F);
+            float preSpd;
+            c.Walk.MovementSpeed = (from == 0 && preMoveExternalSpeed.TryGetValue(c, out preSpd))
+                ? preSpd
+                : (float)(c.Stats.Get(StatNames.MovementSpeed) == null ? c.BaseSpeed : c.Stats.Get(StatNames.MovementSpeed).Value.F);
             c.Walk.SpeedFactor = (float)c.MoveFraction;
             c.Walk.Impaired = c.IsMovementImpaired;
             if (from == 0) { c.WalkHistory[Tick] = new[] { c.Walk.MovementSpeed, c.Walk.Impaired ? 1f : 0f }; c.WalkHistory.Remove(Tick - 16); }
