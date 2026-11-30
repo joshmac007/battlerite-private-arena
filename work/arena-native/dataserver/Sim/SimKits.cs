@@ -100,7 +100,7 @@ namespace DataHost.Sim
             if (o.Buff != null) { ko.State["Duration"] = (float)o.Buff.Duration; ko.State["Stacks"] = o.Buff.Stacks; if (o.Buff.Def.Type.Is("Slow")) ko.State["SlowFactor"] = (float)o.Buff.SlowFactor; }
             // KitApi: State = type defaults + the synced spawn fields (Spawn writes them before KitSpawn)
             if (o.Net != null)
-                foreach (var f in new[] { "Position", "StartPosition", "TargetPosition", "Direction", "Range", "Duration", "LifeTime", "Radius", "SlowFactor", "Stacks" })
+                foreach (var f in new[] { "Position", "StartPosition", "SpawnPosition", "TargetPosition", "Direction", "AimDirection", "Range", "Duration", "LifeTime", "Radius", "SlowFactor", "Stacks" })
                 {
                     if (!o.Net.Has(f)) continue;
                     try
@@ -117,6 +117,7 @@ namespace DataHost.Sim
                     catch (Exception) { }
                 }
             if (o.P != null) ko.State["Position"] = o.P.Position;
+            if (o.D != null) { ko.State["StartPosition"] = o.D.StartPosition; ko.State["TargetPosition"] = o.D.TargetPosition; ko.State["Direction"] = o.D.Direction; }
             return ko;
         }
 
@@ -186,10 +187,13 @@ namespace DataHost.Sim
         }
 
         // ------------------------------------------------------------------ hooks
-        void KitSpawn(SimObject o)
+        void KitSpawn(SimObject o, Vector2? origin = null, Vector2? aim = null, Vector2? cursor = null)
         {
             var script = KitRegistry.Get(o.Type.Id); if (script == null) return;
-            var ko = NewKitObject(o, (object)o.P ?? (object)o.M ?? (object)o.T ?? (object)o.A ?? (object)o.B);
+            var ko = NewKitObject(o, (object)o.P ?? (object)o.M ?? (object)o.T ?? (object)o.A ?? (object)o.B ?? (object)o.D);
+            if (o.Silent && origin.HasValue) ko.State["Position"] = origin.Value;
+            if (o.Silent && aim.HasValue) ko.State["Direction"] = aim.Value;
+            if (cursor.HasValue) ko.State["AimPoint"] = cursor.Value;
             kitObjects[o] = ko;
             Gap("kitScript:" + o.Type.Name);
             script.OnSpawn(Ctx, ko); Flush(o, null);
@@ -236,6 +240,7 @@ namespace DataHost.Sim
         {
             KitObject ko; if (!kitObjects.TryGetValue(o, out ko)) return;
             kitObjects.Remove(o);
+            if (o.D != null) { ko.State["StartPosition"] = o.D.StartPosition; ko.State["TargetPosition"] = o.D.TargetPosition; ko.State["Direction"] = o.D.Direction; }
             KitRegistry.Get(o.Type.Id).OnRemoved(Ctx, ko, MapReason(why)); Flush(o, null);
         }
         void KitMoved()
@@ -246,10 +251,12 @@ namespace DataHost.Sim
         bool KitOwnsBuff(BuffInstance b) { return kitBuffs.ContainsKey(b); }
         readonly List<BuffInstance> pendingBuffSpawns = new List<BuffInstance>();
         int flushDepth;
-        void KitBuffSpawned(BuffInstance b, SimObject o)
+        void KitBuffSpawned(BuffInstance b, SimObject o, Vector2? spawnPos = null, Vector2? aimDir = null)
         {
             var script = KitRegistry.Get(b.Def.Id); if (script == null) return;
             var ko = NewKitObject(o, b);
+            if (spawnPos.HasValue) { ko.State["SpawnPosition"] = spawnPos.Value; ko.State["Position"] = spawnPos.Value; }
+            if (aimDir.HasValue && V2.Len(aimDir.Value) > 1e-4f) ko.State["AimDirection"] = V2.Norm(aimDir.Value);
             kitBuffs[b] = new KeyValuePair<SimObject, KitObject>(o, ko);
             Gap("kitScript:" + b.Def.Name);
             if (flushDepth > 0) { pendingBuffSpawns.Add(b); return; }   // OnSpawn after the emitting script's effects are all applied
@@ -327,8 +334,9 @@ namespace DataHost.Sim
                         if (tgt != null)
                         {
                             var h = HealChampion(tgt, e.Amount, src, !ownMods); Emit(SimEventKind.Heal, cause != null ? cause.Type.Name : "kit", 0, src, tgt, h, e.Note);
-                            double v; healedByCause.TryGetValue(e.Cause, out v); healedByCause[e.Cause] = v + h;
-                            string k = e.Cause + "|" + e.Target; healedByCauseTarget.TryGetValue(k, out v); healedByCauseTarget[k] = v + h;
+                            // SelfHealing on a hit (TrickShotScript Note="self") does not grant ScaleByHealed energy (ZanderGate: only the "card" ally heal scales EnergyGain).
+                            if (e.Note != "self") { double v; healedByCause.TryGetValue(e.Cause, out v); healedByCause[e.Cause] = v + h; }
+                            { double v; string k = e.Cause + "|" + e.Target; healedByCauseTarget.TryGetValue(k, out v); healedByCauseTarget[k] = v + h; }
                         }
                         break;
                     case KitEffectKind.Energy:
@@ -386,12 +394,22 @@ namespace DataHost.Sim
                             var dir = V2.Len(e.Direction) > 1e-4f ? V2.Norm(e.Direction) : src.Aim;
                             // a kit-given TargetPosition is the spawn's cursor (throw landing point: Trapper's second trap 1.85 m on)
                             var cursor = e.Payload != null && e.Payload.Has("TargetPosition") && e.Payload["TargetPosition"] is Vector2 ? e.Payload.Vec("TargetPosition") : e.Position + dir * src.AimLength;
-                            var so = Spawn(type, src, e.AbilityType != 0 ? e.AbilityType : (cause != null ? cause.AbilityType : 0), e.Position, dir, cursor, "FollowUp", tgt);
-                            if (so != null && !so.Dead) ApplyPayload(so, e.Payload, type.Name);
+                            bool startExplicit = e.Payload != null && e.Payload.Has("StartPosition");
+                            var so = Spawn(type, src, e.AbilityType != 0 ? e.AbilityType : (cause != null ? cause.AbilityType : 0), e.Position, dir, cursor, "FollowUp", tgt,
+                                startExplicit: startExplicit, durationOverride: e.Duration > 0 ? (double?)e.Duration : null,
+                                spawnPos: type.Is(BuffCatalog.BuffTemplateId) ? (Vector2?)e.Position : null,
+                                health: type.Is(BuffCatalog.BuffTemplateId) && e.Amount > 0 ? (float?)e.Amount : null,
+                                aimDir: type.Is(BuffCatalog.BuffTemplateId) && V2.Len(e.Direction) > 1e-4f ? (Vector2?)dir : null);
+                            if (so != null && !so.Dead)
+                            {
+                                if (so.P != null && e.Payload != null && e.Payload.Has("FiredFrom")) so.P.State["FiredFrom"] = e.Payload.Id("FiredFrom");
+                                ApplyPayload(so, e.Payload, type.Name);
+                            }
                         }
                         break;
                     case KitEffectKind.RemoveSelf:
-                        if (buff != null) RemoveBuff(buff, e.Note ?? KitRemoveReason.Script); else if (cause != null) Kill(cause, e.Note ?? KitRemoveReason.Script);
+                        if (buff != null) RemoveBuff(buff, e.Note ?? KitRemoveReason.Script);
+                        else if (cause != null) { if (cause.Silent) kitObjects.Remove(cause); Kill(cause, e.Note ?? KitRemoveReason.Script, cause.Silent); }
                         break;
                     case KitEffectKind.SwapAbility:
                         if (tgt != null)

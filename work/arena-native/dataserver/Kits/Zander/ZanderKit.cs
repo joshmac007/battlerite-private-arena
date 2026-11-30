@@ -114,9 +114,16 @@ namespace DataHost.Kits.Zander
         {
             if (typeId != 0) ctx.Emit(new KitEffect { Kind = KitEffectKind.ApplyBuff, Source = o.Owner, Target = target, TypeId = typeId, Duration = duration, Cause = o.Id, AbilityType = o.AbilityType, Note = note });
         }
-        public void Spawn(IKitContext ctx, KitObject o, int typeId, Vector2 pos, Vector2 dir, EntityId target = default(EntityId), string note = null, float amount = 0, float duration = 0)
+        public void Spawn(IKitContext ctx, KitObject o, int typeId, Vector2 pos, Vector2 dir, EntityId target = default(EntityId), string note = null, float amount = 0, float duration = 0, StateBag payload = null)
         {
-            ctx.Emit(new KitEffect { Kind = KitEffectKind.Spawn, Source = o.Owner, Target = target, TypeId = typeId, Position = pos, Direction = dir, Amount = amount, Duration = duration, Cause = o.Id, AbilityType = o.AbilityType, Note = note });
+            ctx.Emit(new KitEffect { Kind = KitEffectKind.Spawn, Source = o.Owner, Target = target, TypeId = typeId, Position = pos, Direction = dir, Amount = amount, Duration = duration, Cause = o.Id, AbilityType = o.AbilityType, Note = note, Payload = payload });
+        }
+        /// <summary>Explicit projectile StartPosition (SpawnOffset already applied) and optional FiredFrom clone id for OwnerCollisionFilter cards.</summary>
+        public static StateBag CardPayload(Vector2 start, EntityId firedFrom = default(EntityId))
+        {
+            var sb = new StateBag(); sb["StartPosition"] = start;
+            if (!firedFrom.IsNone) sb["FiredFrom"] = firedFrom;
+            return sb;
         }
         public void Knockback(IKitContext ctx, KitObject o, CharacterView target, KnockbackSpec s, Vector2 dir, string note = null)
         {
@@ -213,28 +220,33 @@ namespace DataHost.Kits.Zander
             Vector2 p; if (!ctx.TryPosition(o.Owner, out p)) p = o.State.Vec("Position");
             var dir = V2.Norm(o.State.Vec("Direction")); if (V2.Len(dir) < 0.5f) dir = ctx.AimOf(o.Owner) ?? new Vector2(1, 0);
             var aim = o.State.Has("AimPoint") ? o.State.Vec("AimPoint") : p + dir * d.TrickShotLeft.Single("Range");
-            d.Spawn(ctx, o, t.TypeId("ProjectileLeft"), p + dir * off, dir, note: "owner");
-            d.Spawn(ctx, o, t.TypeId("ProjectileRight"), p + dir * off, dir, note: "owner");
+            var start = p + dir * off;
+            d.Spawn(ctx, o, t.TypeId("ProjectileLeft"), start, dir, note: "owner", payload: ZanderData.CardPayload(start));
+            d.Spawn(ctx, o, t.TypeId("ProjectileRight"), start, dir, note: "owner", payload: ZanderData.CardPayload(start));
             bool deck = ctx.HasRite(o.Owner, d.StackedDeckRite) && d.HasLiveBuff(ctx, o.Owner, d.StackedDeckBuff.Id);
             if (deck)
             {
-                d.Spawn(ctx, o, d.StackedDeckUp.TypeId("ExtraProjectile"), p + dir * off, dir, note: "StackedDeck");
+                d.Spawn(ctx, o, d.StackedDeckUp.TypeId("ExtraProjectile"), start, dir, note: "StackedDeck", payload: ZanderData.CardPayload(start));
                 ctx.Emit(new KitEffect { Kind = KitEffectKind.RemoveBuff, Source = o.Owner, Target = o.Owner, TypeId = d.StackedDeckBuff.Id, Cause = o.Id, Note = "consumed" });
             }
             Vector2 ip; var img = d.CloneOf(ctx, o.Owner, CloneKind.Image, out ip);
             if (img != null)
             {
-                var id = CloneDir(ip, aim, dir);
-                if (deck) { d.Spawn(ctx, o, d.StackedDeckUp.TypeId("DuplicateProjectileLeft"), ip + id * off, id, note: "image"); d.Spawn(ctx, o, d.StackedDeckUp.TypeId("DuplicateProjectileRight"), ip + id * off, id, note: "image"); }
-                else d.Spawn(ctx, o, t.TypeId("MirrorImageProjectile"), ip + id * off, id, note: "image");
+                var id = CloneDir(ip, aim, dir); var ist = ip + id * off;
+                if (deck)
+                {
+                    d.Spawn(ctx, o, d.StackedDeckUp.TypeId("DuplicateProjectileLeft"), ist, id, note: "image", payload: ZanderData.CardPayload(ist, img.Id));
+                    d.Spawn(ctx, o, d.StackedDeckUp.TypeId("DuplicateProjectileRight"), ist, id, note: "image", payload: ZanderData.CardPayload(ist, img.Id));
+                }
+                else d.Spawn(ctx, o, t.TypeId("MirrorImageProjectile"), ist, id, note: "image", payload: ZanderData.CardPayload(ist, img.Id));
             }
             Vector2 pp; var pre = d.CloneOf(ctx, o.Owner, CloneKind.Prestige, out pp);
             if (pre != null)
             {
-                var pd = CloneDir(pp, aim, dir);
-                d.Spawn(ctx, o, t.TypeId("DuplicateProjectileLeft"), pp + pd * off, pd, note: "prestige");
-                d.Spawn(ctx, o, t.TypeId("DuplicateProjectileRight"), pp + pd * off, pd, note: "prestige");
-                if (ctx.HasRite(o.Owner, d.ThreeOfAKindRite)) d.Spawn(ctx, o, d.ThreeUp.TypeId("ExtraProjectile"), pp + pd * off, pd, note: "ThreeOfAKind (unverified)");
+                var pd = CloneDir(pp, aim, dir); var pst = pp + pd * off;
+                d.Spawn(ctx, o, t.TypeId("DuplicateProjectileLeft"), pst, pd, note: "prestige", payload: ZanderData.CardPayload(pst, pre.Id));
+                d.Spawn(ctx, o, t.TypeId("DuplicateProjectileRight"), pst, pd, note: "prestige", payload: ZanderData.CardPayload(pst, pre.Id));
+                if (ctx.HasRite(o.Owner, d.ThreeOfAKindRite)) d.Spawn(ctx, o, d.ThreeUp.TypeId("ExtraProjectile"), pst, pd, note: "ThreeOfAKind (unverified)", payload: ZanderData.CardPayload(pst, pre.Id));
             }
             ctx.Emit(new KitEffect { Kind = KitEffectKind.RemoveSelf, Target = o.Id, Cause = o.Id, Note = "spawner" });
         }
@@ -297,7 +309,8 @@ namespace DataHost.Kits.Zander
             var aim = o.State.Has("AimPoint") ? o.State.Vec("AimPoint") : op + dir * o.Type.Single("Range");
             var v = aim - pp; var pd = ZanderKit.Measured.CloneAimsAtCursor && V2.Len(v) > 1e-3f ? V2.Norm(v) : dir;
             float off = o.Type.Vector2("SpawnOffset").Y > 0 ? (float)o.Type.Vector2("SpawnOffset").Y : 0.5f;
-            d.Spawn(ctx, o, o.Type.TypeId("DuplicateProjectile"), pp + pd * off, pd, note: "prestige");
+            var pst = pp + pd * off;
+            d.Spawn(ctx, o, o.Type.TypeId("DuplicateProjectile"), pst, pd, note: "prestige", payload: ZanderData.CardPayload(pst, pre.Id));
         }
         public override void OnHit(IKitContext ctx, KitObject o, CharacterView target, Vector2 at)
         {

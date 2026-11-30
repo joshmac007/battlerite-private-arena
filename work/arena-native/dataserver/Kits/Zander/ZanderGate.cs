@@ -423,7 +423,10 @@ static class ZanderGate
     {
         var st = Vec(e, "StartPosition"); var dir = Vec(e, "Direction"); double range = F(e, "Range", double.NaN);
         if (!st.HasValue || !dir.HasValue || double.IsNaN(range)) return;
-        var p = Projectile.FromSynced(ProjectileDef.For(type), Id(e), emitter, (int)F(e, "Team", 0), st.Value, dir.Value, (float)range, ms);
+        // Owner on the wire is Zander (champ); clone-fired copies (IsDuplicate + OwnerCollisionFilter) skip their emitting clone via FiredFrom
+        // and can hit Zander at OwnerCollisionRadius.
+        var p = Projectile.FromSynced(ProjectileDef.For(type), Id(e), champ, (int)F(e, "Team", 0), st.Value, dir.Value, (float)range, ms);
+        if (emitter != champ) p.State["FiredFrom"] = emitter;
         live[e] = new Live { E = e, Type = type.Name, P = p, Owner = champ };
     }
     static void ScoreFlight(Live l, RemovalRecord rem, ReplayTick t, Dictionary<EntityId, Char> chars)

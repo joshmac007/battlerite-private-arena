@@ -114,7 +114,8 @@ namespace DataHost.Effects
         {
             var t=d.Type;
             if(heal)return source?(t.HasConst("HealingIncrease")||t.Is("Empower")):(t.HasConst("HealingReduction")||t.HasConst("HealReduction")||t.HasConst("HealingIncrease")||d.Name.Contains("Toxic")||d.Name.Contains("Dehydration"));
-            return source?(t.Is("Empower")||t.Is("Weaken")||t.HasConst("DamageFactor")&&!t.Is("DirectionalShield")):(t.Is("Amplify")||t.Is("Fortify")||t.HasConst("AmplifyFactor"));
+            // HeartsBuff (0.15) and InfestAllyBuff (0.75) declare FortifyFactor without inheriting Fortify (261124-053721 r2 +159: SeismicShock 10 -> 8.5 under HeartsBuff).
+            return source?(t.Is("Empower")||t.Is("Weaken")||t.HasConst("DamageFactor")&&!t.Is("DirectionalShield")):(t.Is("Amplify")||t.Is("Fortify")||t.HasConst("AmplifyFactor")||t.HasConst("FortifyFactor"));
         }
         static double Term(BuffInstance b,string[] names)
         {

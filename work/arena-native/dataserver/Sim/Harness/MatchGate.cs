@@ -208,7 +208,11 @@ static class MatchGate
             if (kids.Count > 0)
             {
                 var kid = rec.Spawns.FirstOrDefault(x => x.OwnerIdx == c.Index && kids.Contains(x.TypeId) && x.Tick > f && x.Tick <= f + A.CastTicksRaw + 2);
-                if (kid != null) { pp.R = kid.Tick; pp.Released = true; }
+                // Take Aim/Cursor from the released child's wire Direction (same as regular cast objects on line 196).
+                // Using windup-start s.Aim (~10 ticks early) was off by >5 deg on 2,309/3,392 TrickShot casts across
+                // v410+v409 replays (median ~9 deg, p90 ~37 deg), causing missed/extra ally HeartsBuff hits and missed
+                // MountBuff dismount Slows (e.g. 261124-053721 r2 +154, r3 +112, r4 +171/+303; 250728-063437 r3 +85).
+                if (kid != null) { pp.R = kid.Tick; pp.Released = true; pp.Obj = kid; Aim(c, pp, kid); }
             }
             list.Add(pp);
         }
@@ -643,9 +647,20 @@ static class MatchGate
                             foreach (var sp in rec.Spawns) if (sp.RemoveTick == t && (seatOf.ContainsKey(sp.OwnerIdx) || seatOf.ContainsKey(sp.TargetIdx))) sb.Append("\n  rec- " + sp.Name + " own " + (seatOf.ContainsKey(sp.OwnerIdx) ? "s" + seatOf[sp.OwnerIdx] : "-") + " tgt " + (seatOf.ContainsKey(sp.TargetIdx) ? "s" + seatOf[sp.TargetIdx] : "-"));
                             Out.WriteLine(sb.ToString());
                         }
+                        // Ephemeral same-tick create+remove entities (e.g. HeartsBuff created by TrickShotLeft and replaced by
+                        // TrickShotRight on the same tick, v409 250728-063437 r2 +32 / r3 +85) never reach a network snapshot.
+                        var sameTickSpawned = new HashSet<long>(); var sameTickRemoved = new HashSet<long>();
+                        foreach (var e in sim.Events)
+                        {
+                            if (e.Category == "External" || e.Category == "GameMode" || e.EntityIndex < 0) continue;
+                            long k = ((long)e.EntityIndex << 8) | (uint)e.Generation;
+                            if (e.Kind == SimEventKind.Spawn) sameTickSpawned.Add(k);
+                            else if (e.Kind == SimEventKind.Remove) sameTickRemoved.Add(k);
+                        }
                         foreach (var e in sim.Events)
                         {
                             if (e.Category == "External" || e.Category == "GameMode") continue;
+                            if (e.EntityIndex >= 0) { long k = ((long)e.EntityIndex << 8) | (uint)e.Generation; if (sameTickSpawned.Contains(k) && sameTickRemoved.Contains(k)) continue; }
                             if (e.Kind == SimEventKind.Spawn) simSpawns.Add(e); else if (e.Kind == SimEventKind.Remove) simRemovals.Add(e);
                         }
                         // wire validity

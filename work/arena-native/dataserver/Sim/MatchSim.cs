@@ -157,8 +157,8 @@ namespace DataHost.Sim
     {
         public ObjKind Kind; public RetailType Type; public EffectiveType Eff; public SimChampion Owner; public int AbilityType; public string Category;
         public Entity Net; public EntityId Id;
-        public Projectile P; public Melee M; public Throw T; public AreaObject A; public PBAoE B; public BuffInstance Buff;
-        public int SpawnMs, RemoveAtMs = int.MaxValue, PierceSeen; public bool Dead;
+        public Projectile P; public Melee M; public Throw T; public AreaObject A; public PBAoE B; public BuffInstance Buff; public Displacement D;
+        public int SpawnMs, RemoveAtMs = int.MaxValue, PierceSeen; public bool Dead, Silent;
         /// <summary>Owner-recipient applications already done by this object (once per object).</summary>
         public readonly HashSet<int> OwnerApplied = new HashSet<int>();
         public SimChampion Target;
@@ -639,7 +639,8 @@ namespace DataHost.Sim
         }
 
         /// <summary>Spawn any object type with the matching component. origin = owner pose (or landing point for follow-ups).</summary>
-        public SimObject Spawn(RetailType t, SimChampion owner, int abilityType, Vector2 origin, Vector2 aim, Vector2 cursor, string category, SimChampion target)
+        public SimObject Spawn(RetailType t, SimChampion owner, int abilityType, Vector2 origin, Vector2 aim, Vector2 cursor, string category, SimChampion target,
+            bool startExplicit = false, double? durationOverride = null, Vector2? spawnPos = null, float? health = null, Vector2? aimDir = null)
         {
             var eff = owner.Loadout.Effective(t);
             var o = new SimObject { Type = t, Eff = eff, Owner = owner, AbilityType = abilityType, Category = category, SpawnMs = NowMs, Target = target };
@@ -660,7 +661,7 @@ namespace DataHost.Sim
                 }
                 else
                 {
-                    var start = origin + aim * def.SpawnOffset.Y + V2.Right(aim) * def.SpawnOffset.X;
+                    var start = startExplicit ? origin : origin + aim * def.SpawnOffset.Y + V2.Right(aim) * def.SpawnOffset.X;
                     float range = def.Rule != null && def.Rule.SyncedRange.HasValue ? def.Rule.SyncedRange.Value
                         : eff.IsModified("Range") ? (float)eff.Derived("Range", -def.SpawnOffset.Y) : def.SyncedRange;
                     o.P = Projectile.FromSynced(def, o.Id, ownerId, owner.Team, start, aim, range, NowMs);
@@ -707,6 +708,7 @@ namespace DataHost.Sim
                 var mover = target ?? owner;
                 var d = def.Kind == DisplacementKind.Dash ? Displacement.Dash(def, NowMs, mover.Position, cursor) : Displacement.Travel(def, NowMs, mover.Position, cursor);
                 d.Id = o.Id; d.Target = IdOf(mover); d.Owner = ownerId; d.Team = owner.Team; d.MoverRadius = mover.MapRadius;
+                o.D = d;
                 InstallDisplacement(mover, d, o);
                 Put(o.Net, "Target", mover.Net); Put(o.Net, "TargetPosition", d.TargetPosition); Put(o.Net, "Duration", d.Duration);
                 Put(o.Net, "Direction", d.Direction);   // TravelBuff/Dash wire (ThunderClap 234/234, Spring 449/449, SearingDisplacement 426/426)
@@ -714,9 +716,9 @@ namespace DataHost.Sim
             else if (t.Is(BuffCatalog.BuffTemplateId))
             {
                 if (t.Is("RecastBuff")) { Kill(o, null, silent: true); return o; }   // the cast pipeline owns RecastBuff windows
-                // buff cast object (channel, self buff, recast buff): lives on the owner
+                // buff cast object (channel, self buff, recast buff, or clone buff like MirrorImage / ThePrestige): lives on the target/owner
                 Kill(o, null, silent: true);
-                ApplyBuff(t, owner, target ?? owner, abilityType, t, eff, category);
+                ApplyBuff(t, owner, target ?? owner, abilityType, t, eff, category, durationOverride: durationOverride, spawnPos: spawnPos, health: health, aimDir: aimDir);
                 return o;
             }
             else
@@ -727,20 +729,34 @@ namespace DataHost.Sim
                 o.RemoveAtMs = NowMs + (int)Math.Round((kitOwned ? 10.0 : Math.Max(life, 0.034)) * 1000);
                 Put(o.Net, "Position", cursor);
                 Gap("genericObject:" + t.Name);
-                // spawner objects (TrickShotSpawn): every Projectile* type constant is spawned from the owner pose with the same aim
-                foreach (var cst in t.Consts.Values)
-                    if (cst.ValueType == "GameObjectTypeId" && cst.Owner.IsCharacterPath && cst.Name.StartsWith("Projectile", StringComparison.Ordinal))
-                    { var pt = t.TypeRef(cst.Name); if (pt != null && ProjectileDef.IsProjectileFamily(pt)) { Spawn(pt, owner, abilityType, origin, aim, cursor, "FollowUp", null); o.Kind = ObjKind.Buff; } }
-                if (o.Kind == ObjKind.Buff)
-                {   // the spawner itself never reaches the wire (v410: TrickShotSpawn is never sent); drop it in its spawn frame
-                    if (o.Net != null && World != null) World.Remove(o.Net);
-                    o.Dead = true; return o;
+                // spawner objects (TrickShotSpawn): never reach the wire (v410: TrickShotSpawn is never sent).
+                // When the champion's kit scripts the spawner (TrickShotSpawnScript: StackedDeck + MirrorImage / ThePrestige clone volleys),
+                // run its OnSpawn silently with origin/aim/cursor; otherwise fall back to spawning every Projectile* constant.
+                bool isSpawner = t.Consts.Values.Any(cst => cst.ValueType == "GameObjectTypeId" && cst.Owner.IsCharacterPath
+                    && cst.Name.StartsWith("Projectile", StringComparison.Ordinal) && t.TypeRef(cst.Name) != null && ProjectileDef.IsProjectileFamily(t.TypeRef(cst.Name)));
+                if (isSpawner)
+                {
+                    if (KitRegistry.Get(t.Id) != null)
+                    {
+                        o.Silent = true;
+                        KitSpawn(o, origin, aim, cursor);
+                        if (o.Dead) return o;
+                        o.Silent = false;
+                    }
+                    else
+                    {
+                        foreach (var cst in t.Consts.Values)
+                            if (cst.ValueType == "GameObjectTypeId" && cst.Owner.IsCharacterPath && cst.Name.StartsWith("Projectile", StringComparison.Ordinal))
+                            { var pt = t.TypeRef(cst.Name); if (pt != null && ProjectileDef.IsProjectileFamily(pt)) Spawn(pt, owner, abilityType, origin, aim, cursor, "FollowUp", null); }
+                        if (o.Net != null && World != null) World.Remove(o.Net);
+                        o.Dead = true; return o;
+                    }
                 }
             }
             Objects.Add(o);
             Emit(SimEventKind.Spawn, t.Name, t.Id, owner, target, 0, null, category, o.Net);
             ApplyRechargeBuff(o);
-            KitSpawn(o);
+            KitSpawn(o, origin, aim, cursor);
             if (o.Kind == ObjKind.Melee && o.M != null) foreach (var h in o.M.TargetsHit) Hit(o, ChampionOf(h), o.M.Position);
             return o;
         }
@@ -1083,7 +1099,8 @@ namespace DataHost.Sim
 
         /// <summary>Buff application with the duration resolved through the loadout (applier constants named by CC kind).</summary>
         BuffInstance ApplyBuff(RetailType bt, SimChampion owner, SimChampion target, int abilityType, RetailType applier, EffectiveType applierEff, string category, string constName = null,
-            RiteEffect trigger = null, BuffApplication app = null, double? durationOverride = null, double? slowFactor = null, int? stacks = null)
+            RiteEffect trigger = null, BuffApplication app = null, double? durationOverride = null, double? slowFactor = null, int? stacks = null,
+            Vector2? spawnPos = null, float? health = null, Vector2? aimDir = null)
         {
             var bd = Data.Buffs.Get(bt.Id); if (bd == null) { Gap("notABuff:" + bt.Name); return null; }
             double dur = 0;
@@ -1118,11 +1135,12 @@ namespace DataHost.Sim
             if (stacks.HasValue && bd.MaxStacks > 0) stacks = Math.Min(stacks.Value, bd.MaxStacks);
             var evs = new List<BuffEvent>();
             var inst = Buffs.Apply(new ApplyRequest { Def = bd, Target = target, Owner = owner, AbilityType = abilityType, Applier = applier == bt ? null : applier, Duration = dur, SlowFactor = slowFactor, Stacks = stacks }, evs);
-            HandleList(evs, owner, category);
+            HandleList(evs, owner, category, spawnPos, health, aimDir);
             if (inst != null) initialDuration[inst] = inst.Duration;
             return inst;
         }
         readonly Dictionary<BuffInstance, double> initialDuration = new Dictionary<BuffInstance, double>();
+        int nextBuffLocalId;
 
         void HandleBuffEvents(SimChampion owner, string category)
         {
@@ -1130,7 +1148,7 @@ namespace DataHost.Sim
             HandleList(copy, owner, category);
         }
 
-        void HandleList(List<BuffEvent> evs, SimChampion owner, string category)
+        void HandleList(List<BuffEvent> evs, SimChampion owner, string category, Vector2? spawnPos = null, float? health = null, Vector2? aimDir = null)
         {
             foreach (var ev in evs.ToList())
             {
@@ -1141,11 +1159,15 @@ namespace DataHost.Sim
                         {
                             var o = new SimObject { Kind = ObjKind.Buff, Type = b.Def.Type, Owner = bowner ?? owner, Buff = b, Target = target, AbilityType = b.AbilityType, Category = category ?? "Buff", SpawnMs = NowMs };
                             o.Net = NewEntity(b.Def.Type, o.Owner);
+                            o.Id = o.Net != null ? new EntityId(o.Net.Index, o.Net.Generation) : new EntityId(2000 + ++nextBuffLocalId, 1);
                             if (o.Net != null)
                             {
                                 Put(o.Net, "Target", target == null ? null : target.Net); Put(o.Net, "Owner", bowner == null ? null : bowner.Net); Put(o.Net, "Team", bowner == null ? (target == null ? 0 : target.Team) : bowner.Team);
                                 Put(o.Net, "Duration", (float)b.Duration); Put(o.Net, "ServerCreateTime", (float)b.CreateTime); if (b.AbilityType != 0) PutType(o.Net, "AbilityType", b.AbilityType);
                                 if (b.Stacks > 1) Put(o.Net, "Stacks", b.Stacks); if (b.Def.Type.Is("Slow")) Put(o.Net, "SlowFactor", (float)b.SlowFactor);
+                                if (spawnPos.HasValue) { Put(o.Net, "SpawnPosition", spawnPos.Value); Put(o.Net, "Position", spawnPos.Value); }
+                                if (health.HasValue) { Put(o.Net, "Health", health.Value); Put(o.Net, "MaxHealth", health.Value); }
+                                if (aimDir.HasValue && V2.Len(aimDir.Value) > 1e-4f) Put(o.Net, "AimDirection", V2.Norm(aimDir.Value));
                                 // spawn-parity fields: Direction (Panic: away from the owner; others: the owner's aim), same-named constants
                                 // of the applier or the buff (FlyingStun FlyDuration/FlyHeight 285/285, BurrowAlternate DescentDuration 290/290)
                                 if (o.Net.Has("Direction") && target != null)
@@ -1163,7 +1185,7 @@ namespace DataHost.Sim
                             buffObjects[b] = o;
                             Emit(SimEventKind.Spawn, b.Def.Name, b.Def.Id, o.Owner, target, b.Duration, null, o.Category, o.Net);
                             if (b.Def.Name == "SuddenDeathDebuff") suddenDeath[b] = SuddenDeathTicker.FromRetail(b.Def.Type);
-                            KitBuffSpawned(b, o);
+                            KitBuffSpawned(b, o, spawnPos, aimDir);
                             break;
                         }
                     case BuffEventKind.Refreshed:
