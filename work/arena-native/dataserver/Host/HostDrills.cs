@@ -102,7 +102,7 @@ namespace DataHost.Host
                 SimChampion who;if(lhs.Length<2 || !built.TryGetValue(lhs[1],out who))continue;
                 if(lhs[0]=="energy")who.V.Energy=v;
                 else if(lhs[0]=="rage")who.V.Rage=(int)v;
-                else if(lhs[0]=="health")who.V.Health=v;
+                else if(lhs[0]=="health")who.V.Health=v<0?who.V.MaxHealth+v:v;   // negative = MaxHealth + v (Matrix: self-heal drills start at MaxHealth - 60)
                 else Gap("drill:unknownPrecondition:"+lhs[0]);
             }
             log("{\"event\":\"drill-start\",\"k\":"+d.K+",\"drill\":"+HostMirror.Json(d.Id)+",\"tick\":"+tick+",\"window\":"+d.Window+"}");

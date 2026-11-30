@@ -62,6 +62,9 @@ Every drill runs through 4 real private clients and the sim host (`DATAHOST_MODE
 | Alysia, no battlerites | 34 | 34 | 34 | `4-mixed-3abfa0de` | - |
 | Sirius, no battlerites | 31 | 28 | 31 | `4-mixed-7a6cffa8` | CrescentStrikeSecond ×3 (chain link 1–2 ticks early) |
 | Raigon, no battlerites | 38 | 34 | 38 | `4-mixed-a1e96c41` | SwordSlashSecond ×4 (chain link) |
+| Poloma, no battlerites | 37 | 34 | 34 | `4-mixed-3cf64755` | - (3 unscored: offline unknown, recast window opening) |
+| Ulric, no battlerites | 29 | 26 | 29 | `4-mixed-f0dbaef2` | HammerOfJusticeSecond ×3 (chain link) |
+| Zander, no battlerites | 29 | 23 | 29 | `4-mixed-184872f8` | duration of MindgameIllusion2 ×2, RabbitFormBuff ×2, ThePrestige ×2 (sim never removes them, see below) |
 | Freya, no battlerites | 48 | 38 | 48 | `4-mixed-9e6a13cf` | BashComboSecond ×5, BashComboThird ×5 (chain link) |
 | Thorn, no battlerites | 48 | 39 | 48 | `4-mixed-5bdaadea` | RootClawSecond ×4, RootClawThird ×5 (chain link) |
 | Ashka, HeatUpgrade | 1 | 1 | 1 | `4-mixed-6b623d71` | - |
@@ -71,7 +74,9 @@ Every remaining fail is a chain link pressed while the previous link still casts
 castable tick, but live the cast reaches the server 2–4 ticks later (client→host delay). The server's windup rule caps latency
 compensation by idle time (`CastModel.WindupTicks`, c = min(2, idle + L − 2)). So a link that arrives later winds up 1–2 ticks
 shorter than the offline link that arrives exactly at castability. Example, Thorn RootClawSecond: live castable t24, start t28,
-windup 9; offline start t22, windup 11. Open decision: model the client→server delay offline (e.g. +2 ticks on sends), or accept
+windup 9; offline start t22, windup 11. **Sim gap found live (Zander):** buffs with `DestroyAfterDuration = False` never expire in the sim (`Buffs.DurationElapsed`), and the offline `duration:` check reads the spawn's nominal Duration, so it can't see this. Retail removes them at their Duration: v410 `261124-053721` RabbitFormBuff lives 59 ticks (Duration 2 s), ThePrestige 177–202 ticks (6 s); MindgameIllusion2 has no v410 sample. Live they stay until the drill reset. This needs a rule in Effects saying which `DestroyAfterDuration=False` buffs still expire.
+
+Open decision: model the client→server delay offline (e.g. +2 ticks on sends), or accept
 this class.
 
 ### Champion kits (all 28; verified 2026-11-29 19:30 in one sweep, 4 gates at a time after the concurrency fix)
