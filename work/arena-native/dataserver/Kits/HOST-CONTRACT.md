@@ -61,6 +61,7 @@ hosts may keep passing those where a kit relies on them.
 | `ApplyBuff.Stacks` | Apply this many stacks (0 = one application). Write the synced `Stacks` state, clamp to `MaxStacks`. |
 | `ApplyBuff.Amount` | Seeds the buff's primary magnitude state (SlowFactor with Note `Slow`, ShieldAmount, FrostFactor). |
 | `Payload` (StateBag) on Spawn / Knockback / ApplyBuff | Copy each field into the created object's synced state after defaults (Spawn: Health, Duration, LerpFactor, IsLesserBurrow, DescentDuration; Knockback: LerpFactor). Unknown names: ignore + count a gap. |
+| `Spawn.Position` (projectiles) | Already the wire `StartPosition` (includes `SpawnOffset`); the host must not add `SpawnOffset` a second time. |
 | `ExtendBuff` | Live buff `Subject` (or the first `TypeId` on `Target`): Duration += Amount, capped at `Duration` when > 0; sync Duration. Note `Refresh` with Amount 0: reset remaining time in place (no new entity). |
 | `ModifyState` | Object `Subject`: state `Note` += Amount (float/int), or set each `Payload` field; clamp to the field's min/max; sync. |
 | `ChargeProgress` | Champion `Target`: `AbilitySystem.AddChargedProgress(TypeId, Amount)`; with Note = resource field name, add Amount to that champion field (Rage, JusticeCharge). Replaces the legacy `ReduceCooldown` + Note `ChargeProgress:<src>` encoding (Sirius). |

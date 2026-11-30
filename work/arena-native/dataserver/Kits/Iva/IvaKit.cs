@@ -413,7 +413,12 @@ namespace DataHost.Kits.Iva
                 foreach (var c in ctx.Characters)
                     if (c.Id != target.Id && IvaData.Enemy(c, o.Team) && d.IsCharacter(c) && V2.Dist(c.Position, target.Position) <= best) { best = V2.Dist(c.Position, target.Position); next = c; }
                 if (next.HasValue)
-                    ctx.Emit(new KitEffect { Kind = KitEffectKind.Spawn, Source = o.Owner, Target = next.Value.Id, TypeId = o.Type.TypeId("ProjectileType"), Position = target.Position, Direction = V2.Norm(next.Value.Position - target.Position), Cause = o.Id, AbilityType = o.AbilityType, Note = "bounce" }.With("FiredFrom", target.Id));
+                {
+                    var bdir = V2.Norm(next.Value.Position - target.Position);
+                    var bproj = o.Type.TypeRef("ProjectileType"); var bdef = bproj != null ? ProjectileDef.For(bproj) : null;
+                    var bstart = bdef != null ? target.Position + bdir * bdef.SpawnOffset.Y + V2.Right(bdir) * bdef.SpawnOffset.X : target.Position;   // retail n=15: p50 fwd=1.00 (SpawnOffset.Y=1.00)
+                    ctx.Emit(new KitEffect { Kind = KitEffectKind.Spawn, Source = o.Owner, Target = next.Value.Id, TypeId = o.Type.TypeId("ProjectileType"), Position = bstart, Direction = bdir, Cause = o.Id, AbilityType = o.AbilityType, Note = "bounce" }.With("FiredFrom", target.Id));
+                }
             }
         }
     }

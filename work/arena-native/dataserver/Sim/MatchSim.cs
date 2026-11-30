@@ -411,10 +411,19 @@ namespace DataHost.Sim
             if (tick != Tick || ms != NowMs || World != null && World.Tick != tick) BeginFrame(tick, ms);
             double now = ms / 1000.0;
             // 1. pre-move views
+            // Refresh MotionFlags for already-active displacements before live objects sweep (Step 3), keeping Position at
+            // PrevPosition (pre-move). Retail clears IsUnHitable when a TravelBuff/Dash finishes Moving (enters PostWait or
+            // expires) before projectiles sweep on that tick, while newly cast displacements only spawn in Step 5 after objects
+            // sweep (10-replay corpus: 27/27 displacement IsUnHitable 1->0 retail hits — 13 expired + 14 entering PostWait —
+            // with 0/28 target movement on that tick and 0/93 0->1 hits from PreWait->Moving; fixes 28 1-tick-late hits vs 1).
             views.Clear();
             foreach (var c in Champions)
+            {
+                if (c.Motion.Active != null && !c.Motion.Active.Removed)
+                    c.MotionFlags = c.Motion.Active.PeekFlags(NowMs);
                 views.Add(new CharacterView { Id = IdOf(c), TypeId = c.Type.Id, Team = c.Team, Position = c.PrevPosition, SpellCollisionRadius = c.SpellRadius,
                     IsDead = c.Dead, IsUnHitable = c.IsUnHitable, IsImmaterial = c.MotionFlags.IsImmaterial });
+            }
             // 2. buffs
             buffEvents.Clear();
             Buffs.Step(now, frameMs / 1000.0, buffEvents);
@@ -638,8 +647,9 @@ namespace DataHost.Sim
             foreach (var tr in c.Loadout.Triggers(e.Ability.TypeId)) { if (tr.Target != null && tr.Target.Is("RecastBuff")) continue; Gap("riteTriggerNotExecuted:" + tr.Rite.Name + "." + (tr.Source == null ? "?" : tr.Source.Name)); Emit(SimEventKind.TriggerSkipped, tr.Rite.Name, tr.Rite.Id, c, null); }
         }
 
-        /// <summary>Spawn any object type with the matching component. origin = owner pose (or landing point for follow-ups).</summary>
-        public SimObject Spawn(RetailType t, SimChampion owner, int abilityType, Vector2 origin, Vector2 aim, Vector2 cursor, string category, SimChampion target)
+        /// <summary>Spawn any object type with the matching component. origin = owner pose (or final StartPosition when
+        /// <paramref name="positionIsStart"/> is true, e.g. KitEffectKind.Spawn which already includes SpawnOffset).</summary>
+        public SimObject Spawn(RetailType t, SimChampion owner, int abilityType, Vector2 origin, Vector2 aim, Vector2 cursor, string category, SimChampion target, bool positionIsStart = false)
         {
             var eff = owner.Loadout.Effective(t);
             var o = new SimObject { Type = t, Eff = eff, Owner = owner, AbilityType = abilityType, Category = category, SpawnMs = NowMs, Target = target };
@@ -660,7 +670,12 @@ namespace DataHost.Sim
                 }
                 else
                 {
-                    var start = origin + aim * def.SpawnOffset.Y + V2.Right(aim) * def.SpawnOffset.X;
+                    // Kit-emitted projectile spawns (SimKits KitEffectKind.Spawn) already pass the wire StartPosition (with
+                    // SpawnOffset applied, verified by AshkaGate/ThornGate/PearlGate/PestilusGate/EzmoGate/ZanderGate). Adding
+                    // SpawnOffset a second time shifted FireStormProjectile (n=365, offY=0.50, 22 early / 0 late hits in 10-replay
+                    // audit) and DireThornsProjectile (n=207, offY=0.50, 6 early / 0 late hits) +0.50 m forward, landing 1 tick early
+                    // (e.g. v410 261124-055058 r1 +194, r3 +210; v409 250811-052814 r1 +103; 251029-042822 r1 +256, r4 +269).
+                    var start = positionIsStart ? origin : origin + aim * def.SpawnOffset.Y + V2.Right(aim) * def.SpawnOffset.X;
                     float range = def.Rule != null && def.Rule.SyncedRange.HasValue ? def.Rule.SyncedRange.Value
                         : eff.IsModified("Range") ? (float)eff.Derived("Range", -def.SpawnOffset.Y) : def.SyncedRange;
                     o.P = Projectile.FromSynced(def, o.Id, ownerId, owner.Team, start, aim, range, NowMs);

@@ -386,7 +386,8 @@ namespace DataHost.Sim
                             var dir = V2.Len(e.Direction) > 1e-4f ? V2.Norm(e.Direction) : src.Aim;
                             // a kit-given TargetPosition is the spawn's cursor (throw landing point: Trapper's second trap 1.85 m on)
                             var cursor = e.Payload != null && e.Payload.Has("TargetPosition") && e.Payload["TargetPosition"] is Vector2 ? e.Payload.Vec("TargetPosition") : e.Position + dir * src.AimLength;
-                            var so = Spawn(type, src, e.AbilityType != 0 ? e.AbilityType : (cause != null ? cause.AbilityType : 0), e.Position, dir, cursor, "FollowUp", tgt);
+                            // KitEffectKind.Spawn.Position is already the wire StartPosition (includes SpawnOffset; see HOST-CONTRACT.md)
+                            var so = Spawn(type, src, e.AbilityType != 0 ? e.AbilityType : (cause != null ? cause.AbilityType : 0), e.Position, dir, cursor, "FollowUp", tgt, positionIsStart: true);
                             if (so != null && !so.Dead) ApplyPayload(so, e.Payload, type.Name);
                         }
                         break;

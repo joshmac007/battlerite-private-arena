@@ -370,6 +370,31 @@ namespace DataHost.Movement
             return r;
         }
 
+        /// <summary>
+        /// Pure read-only preview of the character MotionFlags this displacement holds on tick <paramref name="nowMillis"/>
+        /// without mutating phase, position, or removal state. Retail clears IsUnHitable when a TravelBuff/Dash finishes Moving
+        /// (enters PostWait or expires) before projectiles sweep on that tick, whereas newly cast displacements spawn after
+        /// projectiles sweep (10-replay corpus: 27/27 displacement IsUnHitable 1->0 retail hits — 13 expired + 14 entering
+        /// PostWait — with 0/28 target movement on that tick and 0/93 0->1 hits from PreWait->Moving transitions; fixes 28 vs 1).
+        /// </summary>
+        public MotionFlags PeekFlags(int nowMillis)
+        {
+            if (Removed) return FlagsFor(MotionPhase.Removed);
+            float worldAge = WorldAge(nowMillis);
+            float age = worldAge - Def.PreWaitTime;
+            bool inPre = Def.PreWaitTime > 0 ? worldAge <= Def.PreWaitTime + 0.0005f : worldAge <= 0;
+            if (inPre) return FlagsFor(Def.PreWaitTime > 0 ? MotionPhase.PreWait : MotionPhase.Moving);
+            // Delayed-retarget TravelBuff has not recomputed Duration until Step runs on its first moving tick.
+            if (!started && !Def.CalculateTargetOnSpawn && Def.Kind == DisplacementKind.Travel && !Retargeted)
+                return FlagsFor(MotionPhase.Moving);
+            bool wasPost = stopApplied || (ArrivalTickIsMoving ? lastAge >= Duration : age >= Duration);
+            bool keepToDuration = Def.DestroyAfterDuration || (Def.Rule != null && Def.Rule.HoldUntilDuration);
+            float end = ForcedStop && !keepToDuration ? StoppedAge : Duration;
+            bool removeNow = age >= end + (Def.Rule != null && Def.Rule.NoPostWait ? 0 : Def.PostWaitTime) - 1e-6f;
+            if (removeNow) return FlagsFor(MotionPhase.Removed);
+            return FlagsFor(wasPost ? MotionPhase.PostWait : MotionPhase.Moving);
+        }
+
         /// <summary>Character states for a phase (verified per type in movement.md 4.2, 5.2, 6.2).</summary>
         public MotionFlags FlagsFor(MotionPhase p)
         {
