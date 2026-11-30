@@ -116,6 +116,22 @@ Date 2026-11-29, gameplay 410. Tools: `Oracle/` built by `build_oracle.ps1` (`-I
 - **Adopt in**: `Movement` (walking). Replace the inferred blend with this function, or call `#E7b.#Ot` through RetailWorld-style
   reflection. The "Friction 20 vs 30" question: the state value is 30 (the Character state); 20 is the `NetworkMovement` constant.
 
+### 3b. Champion-vs-champion body push (`DynamicSpatialCollision.SolvePosition`, movement §9 open question 4): FOUND, PROVEN exactly (`ProbeBodyPush`)
+- `CollisionLibrary.DynamicSpatialCollision<T>.SolvePosition(entity, pos, radius, mass)`:
+  - Single-pass simultaneous sum over every overlapping body in the spatial grid (self skipped via `entity.Equals(other.Entity)`, exact coincident `dist == 0` skipped, non-overlapping `rSum^2 < distSq` skipped).
+  - For each overlap (`pen = dist - (radius + other.Radius) <= 0`):
+    - If `other.Mass <= 0` (immovable, e.g., `Queen`, `ForestSanctuary`, `MrStumpy`): `factor = 1.0`.
+    - Else: `ratio = mass / other.Mass`, `inv = 1 / ratio`, `factor = (inv / (inv + ratio)) / 2 = 0.5 * m2^2 / (m1^2 + m2^2)`. For equal masses (`Mass = 1` on all champions), **`factor = 0.25`** (25% of overlap per call, NOT 50%).
+    - `offset += ((other.Position - pos) / dist) * pen * factor`; returns `pos + offset`.
+- **Membership & filters (`#vNb.#b::#h3b` -> `#j3b` -> `#k3b`)**:
+  - Added to `DynamicSpatialCollision` grid: every live entity with `PhysicsCollisionRadius` state and `!IsImmaterial`. **No team filter** (allies and enemies both collide), **no `IsTravelling` exclusion** (knockbacks are pushed), **no `IsHidden` exclusion** (stealth only skips collision because stealth buffs set `IsImmaterial = true`; dead champions are `IsImmaterial = true` on 339,381/339,381 v410+v409 ticks).
+  - Pushed in end-of-frame `#b::#j3b`: every grid member with `Mass > 0` and `ControlledBy != UserId.Empty` (player champions), clamped against map walls (`CheckThickLineCollision`, ignore mask `424 = NPCBlocker|Ice|Bush|QuestZone`) to `CollisionPoint + CollisionNormal * (MapCollisionRadius + 0.0005f)`.
+- **Cadence (both per-command and per-frame)**:
+  - Per walking command (`#vNb.#E7b::#y7b` -> `#j3b`): calls `SolvePosition` against the grid built at the end of the **previous** tick (skipped if mover `IsImmaterial`), leaves `Velocity` untouched, then `#E7b::#i3b` runs `SolveSlideCollision`.
+  - End of frame (`#vNb.#b::#h3b` -> `#j3b` -> `#k3b`): rebuilds the grid from post-move poses and runs `SolvePosition` simultaneously with the `MapCollisionRadius + 0.0005f` wall clamp.
+- **Probe (`Oracle/ProbeBodyPush.cs`)**: retail vs transcription max error **0.0000000** across all 9 direct `SolvePosition` cases (equal/unequal/heavy/immovable mass, coincident, tangent, 3-body simultaneous) and **0.0000000** on `#vNb.#E7b::#Ot` walk command; all 7 `#vNb.#b` filter checks verified. On 1,006 v410 local-champion overlapping walking ticks (exact `FeelRecords` commands), per-command prev-grid + end-of-tick curr-grid drops median step error from **48.3 mm → 3.3 mm** (76.9% ≤ 1 cm vs 13.4% without push).
+- **Adopt in**: `Movement/BodyPush.cs`, `Movement/MovementCore.cs` (`ClampPush`), `Movement/Locomotion.cs`, `Effects/Buffs.cs` (`ImmaterialBuffs`), `Sim/MatchSim.cs`.
+
 ### 4. Casting movement fraction (effects "MoveSpeedFractionCasting … unknown"): FOUND, PROVEN (`ProbeFormulas` §1)
 - `#fe.#9d(prev, t, frac, in, dur, out)` with t = time since the cast command. Only for abilities with `CanMoveWhileCasting`
   and `frac > 0`; active from the WantsToCast command until `in + dur + out`.

@@ -100,7 +100,7 @@ namespace DataHost.Sim
         public readonly StatBlock StatsBlock = new StatBlock();
         public StatBlock Stats { get { return StatsBlock; } }
         public Vector2 Position, PrevPosition, Aim = new Vector2(1, 0); public float AimLength = 5;
-        public float SpellRadius = 0.6f, MapRadius = 0.6f, BaseSpeed = 3.75f;
+        public float SpellRadius = 0.6f, MapRadius = 0.6f, PhysicsRadius = 0.6f, Mass = 1f, BaseSpeed = 3.75f;
         public readonly Locomotion Walk = new Locomotion();
         public readonly CharacterDisplacements Motion = new CharacterDisplacements();
         public Displacement DisplacementNow; public Entity DisplacementEntity;
@@ -140,6 +140,10 @@ namespace DataHost.Sim
         /// <summary>Displacement flag, or a live buff in BuffCatalog.UnHitableBuffs (BuffUnHitable, refreshed by MatchSim before the sweep and the snapshot).</summary>
         public bool IsUnHitable { get { return MotionFlags.IsUnHitable || BuffUnHitable; } }
         public bool BuffUnHitable;
+        /// <summary>Displacement flag, a live buff in BuffCatalog.ImmaterialBuffs, or Dead (v410+v409: Dead is 339,381/339,381 IsImmaterial).
+        /// Skips DynamicSpatialCollision.SolvePosition body push both as mover and as blocker.</summary>
+        public bool IsImmaterial { get { return MotionFlags.IsImmaterial || BuffImmaterial || Dead; } }
+        public bool BuffImmaterial, PrevImmaterial;
         /// <summary>Synced MovementSpeed: modification fold (buffs) truncated to 0.01. The cast movement fraction is NOT in the synced
         /// value (v410: speed/base = 1.00 on 20,172/20,172 buff-free casting ticks); it only scales walking.</summary>
         public double MovementSpeed
@@ -260,6 +264,11 @@ namespace DataHost.Sim
         public int NowMs { get; private set; }
         int prevMs = -1; int frameMs = 34;
         readonly List<CharacterView> views = new List<CharacterView>();
+        readonly List<PhysicsBody> physicsBodies = new List<PhysicsBody>();
+        readonly List<Vector2> pushedPositions = new List<Vector2>();
+        /// <summary>Champion-vs-champion body push (retail DynamicSpatialCollision.SolvePosition: per walk command against previous
+        /// tick's bodies + end-of-tick simultaneous pass with wall clamp).</summary>
+        public static bool BodyPushEnabled = true;
         readonly Dictionary<BuffInstance, SimObject> buffObjects = new Dictionary<BuffInstance, SimObject>();
         readonly List<BuffEvent> buffEvents = new List<BuffEvent>();
         readonly Dictionary<BuffInstance, SuddenDeathTicker> suddenDeath = new Dictionary<BuffInstance, SuddenDeathTicker>();
@@ -302,6 +311,7 @@ namespace DataHost.Sim
             double maxH = st("MaxHealth", st("Health", 200)); if (maxH <= 0) maxH = st("Health", 200);
             double maxE = st("MaxEnergy", 100); if (maxE <= 0) maxE = 100;
             c.BaseSpeed = (float)st("MovementSpeed", 3.75); c.SpellRadius = (float)st("SpellCollisionRadius", 0.6); c.MapRadius = (float)st("MapCollisionRadius", 0.6);
+            c.PhysicsRadius = (float)st("PhysicsCollisionRadius", c.MapRadius); c.Mass = (float)st("Mass", 1.0);
             c.V = new VitalsState(VitalsConfig.FromRetail(type));          // round-start values: Health = MRH = MaxHealth state
             if (health.HasValue) c.V.Health = health.Value;
             c.V.MaxRecoveryHealth = maxRecovery ?? Math.Max(c.V.Health, c.V.MaxRecoveryHealth);
@@ -312,6 +322,7 @@ namespace DataHost.Sim
             c.Stats.Flag(StatNames.IsMovementImpaired); c.Stats.Flag(StatNames.IsInterrupted); c.Stats.Flag(StatNames.IsRotationImpaired); c.Stats.Flag(StatNames.IsDead);
             c.Stats.Float(StatNames.DamageStat); c.Stats.Float(StatNames.HealingStat);
             c.Walk.Position = position; c.Walk.MovementSpeed = c.BaseSpeed; c.Walk.Radius = c.MapRadius;
+            c.Walk.BodyId = seat; c.Walk.PhysicsRadius = c.PhysicsRadius; c.Walk.Mass = c.Mass;
             if (World != null)
             {
                 c.Net = World.Spawn(type, new SpawnParams { Owner = seat, Index = entityIndex, Generation = entityGeneration });   // host-fixed hero ids (200, 210, ...)
@@ -426,8 +437,9 @@ namespace DataHost.Sim
                 if (c.Motion.Active != null && !c.Motion.Active.Removed)
                     c.MotionFlags = c.Motion.Active.PeekFlags(NowMs);
                 c.BuffUnHitable = Buffs.On(c).Any(b => b.Def.UnHitable);
+                c.BuffImmaterial = Buffs.On(c).Any(b => b.Def.Immaterial);
                 views.Add(new CharacterView { Id = IdOf(c), TypeId = c.Type.Id, Team = c.Team, Position = c.PrevPosition, SpellCollisionRadius = c.SpellRadius,
-                    IsDead = c.Dead, IsUnHitable = c.IsUnHitable, IsImmaterial = c.MotionFlags.IsImmaterial });
+                    IsDead = c.Dead, IsUnHitable = c.IsUnHitable, IsImmaterial = c.IsImmaterial });
             }
             // 2. buffs
             buffEvents.Clear();
@@ -439,16 +451,27 @@ namespace DataHost.Sim
             // 3. objects
             foreach (var o in Objects.ToList()) if (!o.Dead) TickObject(o);
             Objects.RemoveAll(o => o.Dead);
-            // 4. movement
+            // 4. movement: snapshot solid champion bodies before anyone moves (retail #vNb.#E7b::#j3b queries the spatial grid
+            // built at the end of the previous tick, using the previous tick's IsImmaterial membership).
+            foreach (var c in Champions) c.BuffImmaterial = Buffs.On(c).Any(b => b.Def.Immaterial);
+            if (BodyPushEnabled && Positions != PositionSource.External) BuildPhysicsBodies(usePrevImmaterial: true);
+            else physicsBodies.Clear();
             foreach (var c in Champions) Move(c, inputs != null && inputs.ContainsKey(c.Seat) ? inputs[c.Seat] : null);
             StepPickups();
             // 5. casts
             foreach (var c in Champions) StepCast(c, inputs != null && inputs.ContainsKey(c.Seat) ? inputs[c.Seat] : null);
             foreach (var c in Champions) WalkAfterCast(c, inputs != null && inputs.ContainsKey(c.Seat) ? inputs[c.Seat] : null);
+            // A displacement installed after the movement stage (own travel/dash released by the cast stage) holds its character states
+            // on its spawn tick: retail sets them as the buff spawns before the end-of-frame Collision pass (#vNb.#b::#h3b/#j3b).
+            foreach (var c in Champions)
+            {
+                var d = c.Motion.Active;
+                if (d == null || d.Removed || d == c.DisplacementNow) continue;
+                c.MotionFlags = d.FlagsFor(d.Def.PreWaitTime > 0 ? MotionPhase.PreWait : MotionPhase.Moving);
+            }
+            if (BodyPushEnabled && Positions != PositionSource.External) ResolveBodyPush();
             KitMoved();   // after motion AND casts: objects spawned this tick get OnMoved on their spawn tick (as the kit replay gates call it)
-            // A displacement installed after the movement stage (own travel/dash released by the cast stage, kit knockbacks on moved objects)
-            // holds its character states on its spawn tick: retail sets them as the buff spawns (v410 261124-053721 Retribution: IsInterrupted
-            // and IsRotationImpaired on the release tick). The pose moves from the next tick on.
+            // Also refresh flags for any displacement installed by KitMoved() (e.g. kit knockbacks on moved objects).
             foreach (var c in Champions)
             {
                 var d = c.Motion.Active;
@@ -469,7 +492,7 @@ namespace DataHost.Sim
             foreach (var c in Champions) if (c.Cast.Charged == null) c.V.Tick(frameMs / 1000.0);   // RageTicker (Cast owns ChargedAbility rage)
             // 7. network fields
             if (World != null) WriteNetwork();
-            foreach (var c in Champions) c.PrevPosition = c.Position;
+            foreach (var c in Champions) { c.PrevPosition = c.Position; c.PrevImmaterial = c.IsImmaterial; }
         }
 
         // ------------------------------------------------------------------ movement
@@ -545,6 +568,8 @@ namespace DataHost.Sim
             c.Walk.MovementSpeed = (float)(c.Stats.Get(StatNames.MovementSpeed) == null ? c.BaseSpeed : c.Stats.Get(StatNames.MovementSpeed).Value.F);
             c.Walk.SpeedFactor = (float)c.MoveFraction;
             c.Walk.Impaired = c.IsMovementImpaired;
+            c.Walk.Immaterial = c.IsImmaterial;
+            var bodies = BodyPushEnabled ? physicsBodies : null;
             if (from == 0) { c.WalkHistory[Tick] = new[] { c.Walk.MovementSpeed, c.Walk.Impaired ? 1f : 0f }; c.WalkHistory.Remove(Tick - 16); }
             int lagTicks = WalkStateAtCommandTime && c.LatencyMs > 0 ? (int)Math.Round(c.LatencyMs / 33.4f) : 0;
             if (lagTicks > 0 && c.WalkPipe == null && inp != null && inp.Commands != null && inp.Commands.Count > from)
@@ -556,7 +581,7 @@ namespace DataHost.Sim
                     var cm = inp.Commands[k]; int back = lagTicks + (int)Math.Floor((lastT - cm.Time) * 30f + 1e-3f);
                     var h = WalkStateAt(c, Tick - back);
                     c.Walk.MovementSpeed = h != null ? h[0] : speedNow; c.Walk.Impaired = h != null ? h[1] != 0 : impNow;
-                    c.Walk.Execute(cm, Data.MoveMap);
+                    c.Walk.Execute(cm, Data.MoveMap, bodies);
                 }
                 c.Walk.MovementSpeed = speedNow; c.Walk.Impaired = impNow;
                 c.Position = c.Walk.Position;
@@ -570,9 +595,52 @@ namespace DataHost.Sim
                 else if (inp != null && from == 0) wp.Execute(new MoveCommand(inp.Move, frameMs / 1000f, NowMs / 1000f), Data.MoveMap);
                 c.Walk.Position = wp.Position; c.Walk.Velocity = wp.Velocity; c.Walk.LastCommandTime = wp.LastCommandTime;
             }
-            else if (inp != null && inp.Commands != null) for (int k = from; k < n; k++) c.Walk.Execute(inp.Commands[k], Data.MoveMap);
-            else if (inp != null && from == 0) c.Walk.Execute(new MoveCommand(inp.Move, frameMs / 1000f, NowMs / 1000f), Data.MoveMap);
+            else if (inp != null && inp.Commands != null) for (int k = from; k < n; k++) c.Walk.Execute(inp.Commands[k], Data.MoveMap, bodies);
+            else if (inp != null && from == 0) c.Walk.Execute(new MoveCommand(inp.Move, frameMs / 1000f, NowMs / 1000f), Data.MoveMap, bodies);
             c.Position = c.Walk.Position;
+        }
+
+        void BuildPhysicsBodies(bool usePrevImmaterial)
+        {
+            physicsBodies.Clear();
+            for (int i = 0; i < Champions.Count; i++)
+            {
+                var c = Champions[i];
+                bool imm = usePrevImmaterial ? c.PrevImmaterial : c.IsImmaterial;
+                if (c.Dead || imm || c.PhysicsRadius <= 0f) continue;
+                physicsBodies.Add(new PhysicsBody(c.Seat, c.Position, c.PhysicsRadius, c.Mass));
+            }
+        }
+
+        /// <summary>Retail end-of-frame DynamicCollision pass (#vNb.#b::#h3b -&gt; #j3b -&gt; #k3b): rebuilds the solid-body snapshot from
+        /// current post-move positions, solves body push simultaneously for every solid player champion, and clamps any push into
+        /// map geometry with MapCollisionRadius + 0.0005f.</summary>
+        void ResolveBodyPush()
+        {
+            for (int i = 0; i < Champions.Count; i++) Champions[i].BuffImmaterial = Buffs.On(Champions[i]).Any(b => b.Def.Immaterial);
+            BuildPhysicsBodies(usePrevImmaterial: false);
+            if (physicsBodies.Count < 2) return;
+            pushedPositions.Clear();
+            for (int i = 0; i < Champions.Count; i++)
+            {
+                var c = Champions[i];
+                if (c.Dead || c.IsImmaterial || c.Mass <= 0f || c.PhysicsRadius <= 0f)
+                {
+                    pushedPositions.Add(c.Position);
+                    continue;
+                }
+                pushedPositions.Add(BodyPush.Resolve(c.Seat, c.Position, c.PhysicsRadius, c.Mass, c.MapRadius, CollisionBits.CharacterDefault, physicsBodies, Data.MoveMap));
+            }
+            for (int i = 0; i < Champions.Count; i++)
+            {
+                var c = Champions[i];
+                var np = pushedPositions[i];
+                if (np.X != c.Position.X || np.Y != c.Position.Y)
+                {
+                    c.Position = np;
+                    c.Walk.Position = np;
+                }
+            }
         }
 
         /// <summary>Commands after the press frame (SeatInput.PressCommandIndex), run once the cast stage has started the cast.</summary>
@@ -1377,7 +1445,8 @@ namespace DataHost.Sim
                 else if (c.V.MaxRage > 0) { Put(e, "Rage", c.V.Rage); Put(e, "RageTickTimer", (float)c.V.RageTickTimer); } Put(e, "MovementSpeed", (float)c.MovementSpeed);
                 Put(e, "IsDead", c.Dead); Put(e, "IsMovementImpaired", c.IsMovementImpaired); Put(e, "IsInterrupted", c.IsInterrupted); Put(e, "IsRotationImpaired", c.IsRotationImpaired);
                 c.BuffUnHitable = Buffs.On(c).Any(b => b.Def.UnHitable);
-                Put(e, "IsUnHitable", c.IsUnHitable); Put(e, "IsImmaterial", c.MotionFlags.IsImmaterial); Put(e, "IsTravelling", c.MotionFlags.IsTravelling);
+                c.BuffImmaterial = Buffs.On(c).Any(b => b.Def.Immaterial);
+                Put(e, "IsUnHitable", c.IsUnHitable); Put(e, "IsImmaterial", c.IsImmaterial); Put(e, "IsTravelling", c.MotionFlags.IsTravelling);
                 Put(e, "IsMovementControlled", c.MotionFlags.IsMovementControlled);
                 var f = c.Fields;
                 Put(e, "IsCasting", f.IsCasting); Put(e, "IsPostCasting", f.IsPostCasting); Put(e, "CastingAbilityIsCasting", f.CastingAbilityIsCasting);

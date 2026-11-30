@@ -104,6 +104,7 @@ namespace DataHost.Sim
                 c.Motion.Add(null); c.DisplacementNow = null; c.DisplacementEntity = null; c.MotionFlags = default(MotionFlags);
                 Vector2 p; if (positions != null && positions.TryGetValue(c.Seat, out p)) { c.Position = c.PrevPosition = p; c.Walk.Position = p; c.Walk.Velocity = new Vector2(0, 0); }
                 c.V.ResetForRound(); c.Dead = false; c.Stats.Flag(StatNames.IsDead).Base = ModValue.Bool(false);
+                c.BuffUnHitable = false; c.BuffImmaterial = false; c.PrevImmaterial = false; c.Walk.Immaterial = false;
                 var model = c.Cast.Model;
                 c.Cast = AbilitySystem.ForCharacter(c.Lib, c.Type.Id, model); c.EventCursor = 0; c.PressLog.Clear();
                 ApplyLoadoutToCast(c);

@@ -2,6 +2,7 @@
 // own dt (LastCommandTime advances by the command dt), blends Velocity toward Input*MovementSpeed with the synced
 // Acceleration (150) and Friction (20 or 30), and moves with the retail slide solver (radius 0.6, ignore 511 & ~CollisionFlags).
 using System;
+using System.Collections.Generic;
 using DataHost.Components;
 using MathCore;
 
@@ -46,6 +47,12 @@ namespace DataHost.Movement
         public float MovementSpeed = 3.75f, Acceleration = 150f, Friction = 30f, LastCommandTime;
         /// <summary>The champion's own MapCollisionRadius state (0.5/0.55/0.6/0.7), not the Character default 0.6.</summary>
         public float Radius = 0.6f;
+        /// <summary>PhysicsCollisionRadius state (0.5/0.55/0.6/0.65/0.7) and Mass state (1 for champions) for body-vs-body push.</summary>
+        public float PhysicsRadius = 0.6f, Mass = 1f;
+        /// <summary>Identifier matching PhysicsBody.Id (so SolvePosition skips self); -1 disables self-skip match.</summary>
+        public int BodyId = -1;
+        /// <summary>IsImmaterial: skips DynamicSpatialCollision.SolvePosition (#vNb.#E7b::#j3b).</summary>
+        public bool Immaterial;
         /// <summary>Movement multiplier while casting (cast movement fraction, cast-pipeline R12); 1 when free.</summary>
         public float SpeedFactor = 1f;
         public int CollisionFlags = CollisionBits.CharacterDefault;
@@ -55,7 +62,10 @@ namespace DataHost.Movement
         public bool LastHitWall;
 
         /// <summary>Execute one command (velocity blend, then slide-collided move). Returns the new position.</summary>
-        public Vector2 Execute(MoveCommand c, IMovementMap map)
+        public Vector2 Execute(MoveCommand c, IMovementMap map) { return Execute(c, map, null); }
+
+        /// <summary>Execute one command with retail per-command body push (#vNb.#E7b::#y7b -&gt; #j3b -&gt; #i3b).</summary>
+        public Vector2 Execute(MoveCommand c, IMovementMap map, IList<PhysicsBody> bodies)
         {
             LastCommandTime = c.Time;
             InputDirection = Impaired ? new Vector2(0, 0) : c.Input;
@@ -65,6 +75,8 @@ namespace DataHost.Movement
             Velocity = NextVelocity(Velocity, InputDirection, MovementSpeed * SpeedFactor, ScaleAccelerationByFactor ? Acceleration * f : Acceleration, Friction, c.Dt);
             var v = IntegrateNewVelocity ? Velocity : v0;
             var to = new Vector2(Position.X + v.X * c.Dt, Position.Y + v.Y * c.Dt);
+            if (bodies != null && bodies.Count > 0 && !Immaterial && Mass > 0f && PhysicsRadius > 0f)
+                to = BodyPush.SolvePosition(BodyId, to, PhysicsRadius, Mass, bodies);
             bool hit = false;
             Position = map != null ? map.Move(Position, to, Radius, CollisionFlags, Walls, out hit) : to;
             LastHitWall = hit;

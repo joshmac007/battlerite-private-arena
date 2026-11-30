@@ -29,6 +29,9 @@ namespace DataHost.Movement
     public interface IMovementMap
     {
         Vector2 Move(Vector2 from, Vector2 to, float radius, int collideFlags, WallResponse response, out bool hit);
+        /// <summary>Retail #vNb.#b::#j3b wall clamp after body push: CheckThickLineCollision(from, to, mapRadius, ignore);
+        /// when colliding, clamps to CollisionPoint + CollisionNormal * (mapRadius + 0.0005f), else returns to.</summary>
+        Vector2 ClampPush(Vector2 from, Vector2 to, float radius, int collideFlags);
         /// <summary>Retail StaticCollisionSolver.PointInsideMap(from, to, ignore): true when <paramref name="to"/> is inside the playable map.</summary>
         bool PointInsideMap(Vector2 from, Vector2 to, int collideFlags);
         /// <summary>Landing-point validity for curve-travel buffs (CelestialSplit/CelestialRift): returns false (return trip) when
@@ -87,6 +90,17 @@ namespace DataHost.Movement
             if (!cd.IsColliding) return b;
             hit = true; Hits++;
             return CollisionResponse.GetFreePosition(r, cd.CollisionPoint, cd.CollisionNormal);
+        }
+
+        public Vector2 ClampPush(Vector2 a, Vector2 b, float r, int collideFlags)
+        {
+            if (a.X == b.X && a.Y == b.Y) return b;
+            Queries++;
+            var cd = solver.CheckThickLineCollision(a, b, r, Ignore(collideFlags));
+            if (!cd.IsColliding) return b;
+            Hits++;
+            float d = r + 0.0005f;
+            return new Vector2(cd.CollisionPoint.X + cd.CollisionNormal.X * d, cd.CollisionPoint.Y + cd.CollisionNormal.Y * d);
         }
 
         public bool PointInsideMap(Vector2 from, Vector2 to, int collideFlags)

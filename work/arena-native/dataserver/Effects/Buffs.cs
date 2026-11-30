@@ -64,6 +64,7 @@ namespace DataHost.Effects
         public double Damage,Healing;
         public bool IsTravel;                                    // TravelBuff / Dash: duration driven by the travel script
         public bool UnHitable;                                   // holder IsUnHitable while the buff lives (UnHitableBuffs)
+        public bool Immaterial;                                  // holder IsImmaterial while the buff lives (ImmaterialBuffs)
         /// <summary>GradualSlow / GradualHaste: the speed modification fades linearly to neutral over the buff's Duration (world clock age).</summary>
         public bool Gradual;
         public bool HasteFromApplier;                            // Panic: MultiplicativeBaseAdd +applier HasteFactor (SpellPanic 0.15, SoulEssenceSpellPanic 0.2, PanicFlask 0.3)
@@ -96,6 +97,14 @@ namespace DataHost.Effects
         public static readonly HashSet<string> UnHitableBuffs=new HashSet<string>{"RoundFinishedCC","OtherSideBuff","AscensionBuff","BurrowAlternate",
             "Fleetfoot","WrathOfTheTigerAreaSlash","ShadowStalkImmaterialBuff","ProwlBuff","AncestralSpiritTrigger","HideCharacterBuff","KunjuFleetfoot",
             "SpawnSummonBuff","WrathOfTheTigerDashAimChannel","GriefPreventerAlternate","TempestRushBuff","InfestingBuff","AerialStrikeDebuff","LawBringerInAir"};
+        /// <summary>Non-displacement buffs whose retail script makes the holder IsImmaterial for the buff's life (measured over 99 v410+v409
+        /// replays, non-travelling live ticks: every entry below is >=97.5% IsImmaterial, almost all 99.9-100%; Dead is 339,381/339,381 = 100%).
+        /// Used by body-vs-body push (DynamicSpatialCollision skips IsImmaterial bodies) and network state sync.</summary>
+        public static readonly HashSet<string> ImmaterialBuffs=new HashSet<string>{"RoundFinishedCC","HideCharacterBuff","SpawnSummonBuff",
+            "AscensionBuff","InstinctStealthCautious","LesserStealth","Fleetfoot","ShadowStalkStealth","ShadowStalkImmaterialBuff","ProwlBuff",
+            "AncestralSpiritTrigger","BushStealth","KunjuFleetfoot","WrathOfTheTigerDashAimChannel","SmokeBombShield","Deceit","TempestRushBuff",
+            "DragonSlayerControlDebuff","Stealth","OtherSideBuff","BurrowAlternate","WrathOfTheTigerAreaSlash","NewCamouflage",
+            "HeroicChargeControlDebuff","GriefPreventerAlternate","SurpriseShot"};
 
         public BuffCatalog(RetailCatalog cat)
         {
@@ -123,6 +132,7 @@ namespace DataHost.Effects
             d.ResistanceTypeFlag=EnumVal(t,"ResistanceTypeFlag");d.CCBarType=EnumVal(t,"CCBarType");
             d.IsTravel=t.Is("TravelBuff")||t.Is("Dash");
             d.UnHitable=UnHitableBuffs.Contains(t.Name);
+            d.Immaterial=ImmaterialBuffs.Contains(t.Name);
             // CC flags (3.1): template lineage first, ResistanceTypeFlag as fallback (1 stun-like, 2 knockback, 128 fear)
             if(t.Is("Stun")||t.Is("Petrify")||t.Is("Frozen")||t.Is("FlyingStun"))d.CC=CCFlags.Hard;
             else if(t.Is("Immobilize")||t.Is("Knockback"))d.CC=CCFlags.MovementImpaired;

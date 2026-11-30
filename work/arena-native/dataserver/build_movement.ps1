@@ -17,7 +17,7 @@ foreach($d in $data,$comp){ if(-not (Test-Path $d)){ throw "missing $d (build_da
 $lib="$bin\DataHost.Movement.dll"
 $refs=@("-r:$managed\MergedShared.dll","-r:$managed\MergedUnity.dll","-r:$data","-r:$comp")
 $common=@('-nologo','-langversion:7.3','-optimize+','-debug:pdbonly','-nowarn:1701,1702')
-$src=@('MovementCore','Displacement','Locomotion','KnockbackRules') | ForEach-Object { Join-Path $here "Movement/$_.cs" }
+$src=@('MovementCore','BodyPush','Displacement','Locomotion','KnockbackRules') | ForEach-Object { Join-Path $here "Movement/$_.cs" }
 Invoke-AtomicCsc $csc $lib (@($common) + '-target:library' + $refs + $src)
 Invoke-AtomicCsc $csc "$bin\MovementGate.exe" (@($common) + '-target:exe' + $refs + "-r:$lib" + '-r:System.Web.Extensions.dll' + (Join-Path $here 'Movement/MovementGate.cs') + (Join-Path $here 'Movement/KnockbackGate.cs'))
 Write-Host "built $lib and $bin\MovementGate.exe"
