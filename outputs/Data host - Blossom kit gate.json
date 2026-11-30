@@ -4,9 +4,9 @@
     "kitTableChecks": 15329,
     "kitTablePass": 14847,
     "kitTableRate": 96.86,
-    "allAttributedChecks": 16496,
-    "allAttributedPass": 15785,
-    "allAttributedRate": 95.69
+    "allAttributedChecks": 17196,
+    "allAttributedPass": 16485,
+    "allAttributedRate": 95.87
   },
   "releases": {
     "?": 9,
@@ -27,11 +27,11 @@
   "castObjectSpawns": {
     "BoomBloomProjectile (scripted)": 389,
     "ForceOfNatureChannel": 62,
-    "ForestSanctuaryThrow": 8,
+    "ForestSanctuaryThrow (scripted)": 8,
     "GustBuff": 25,
     "Instinct (scripted)": 422,
     "InstinctRecast (scripted)": 34,
-    "MrStumpyThrow": 355,
+    "MrStumpyThrow (scripted)": 355,
     "Nourish (scripted)": 1016,
     "Surprise (scripted)": 2,
     "Thwack (scripted)": 1458,
@@ -50,7 +50,7 @@
       ],
       "ticks": 9414,
       "releases": 291,
-      "scriptedObjects": 262,
+      "scriptedObjects": 297,
       "rites": {
         "20:1": [
           "ElectricConductionUpgrade",
@@ -151,7 +151,7 @@
       ],
       "ticks": 20403,
       "releases": 571,
-      "scriptedObjects": 662,
+      "scriptedObjects": 709,
       "rites": {
         "26:1": [
           "NaturesCycleUpgrade",
@@ -280,7 +280,7 @@
       ],
       "ticks": 20041,
       "releases": 723,
-      "scriptedObjects": 786,
+      "scriptedObjects": 864,
       "rites": {
         "26:1": [
           "NaturesCycleUpgrade",
@@ -408,7 +408,7 @@
       ],
       "ticks": 17651,
       "releases": 327,
-      "scriptedObjects": 407,
+      "scriptedObjects": 428,
       "rites": {
         "26:1": [
           "TheRedAxeUpgrade",
@@ -510,7 +510,7 @@
       ],
       "ticks": 31000,
       "releases": 548,
-      "scriptedObjects": 806,
+      "scriptedObjects": 852,
       "rites": {
         "32:1": [
           "NaturesCycleUpgrade",
@@ -666,7 +666,7 @@
       ],
       "ticks": 12707,
       "releases": 196,
-      "scriptedObjects": 255,
+      "scriptedObjects": 271,
       "rites": {
         "32:1": [
           "NaturesCycleUpgrade",
@@ -766,7 +766,7 @@
       ],
       "ticks": 12377,
       "releases": 217,
-      "scriptedObjects": 278,
+      "scriptedObjects": 295,
       "rites": {
         "22:1": [
           "StranglingGraspUpgrade",
@@ -910,7 +910,7 @@
       ],
       "ticks": 21300,
       "releases": 361,
-      "scriptedObjects": 427,
+      "scriptedObjects": 446,
       "rites": {
         "28:1": [
           "GungeUpgrade",
@@ -1136,7 +1136,7 @@
       ],
       "ticks": 11119,
       "releases": 157,
-      "scriptedObjects": 229,
+      "scriptedObjects": 242,
       "rites": {
         "22:1": [
           "PowerAttachmentUpgrade",
@@ -1278,7 +1278,7 @@
       ],
       "ticks": 11092,
       "releases": 145,
-      "scriptedObjects": 185,
+      "scriptedObjects": 195,
       "rites": {
         "46:1": [
           "IceBreakerUpgrade",
@@ -1421,7 +1421,7 @@
       ],
       "ticks": 13198,
       "releases": 216,
-      "scriptedObjects": 179,
+      "scriptedObjects": 188,
       "rites": {
         "20:1": [
           "TasteOfBloodUpgrade",
@@ -1554,7 +1554,7 @@
       ],
       "ticks": 19782,
       "releases": 780,
-      "scriptedObjects": 1038,
+      "scriptedObjects": 1088,
       "rites": {
         "21:1": [
           "HopAndSkipUpgrade",
@@ -1723,7 +1723,7 @@
       ],
       "ticks": 5055,
       "releases": 94,
-      "scriptedObjects": 57,
+      "scriptedObjects": 59,
       "rites": {
         "26:1": [
           "LeechBladeUpgrade",
@@ -2183,6 +2183,11 @@
       "pass": 3,
       "rate": 100
     },
+    "(not visible to the recorder)|MrStumpyThrow spawn": {
+      "n": 13,
+      "pass": 13,
+      "rate": 100
+    },
     "(not visible to the recorder)|Nourish buff": {
       "n": 11,
       "pass": 11,
@@ -2308,6 +2313,26 @@
       "pass": 98,
       "rate": 97.03
     },
+    "ForestSanctuaryThrow|spawn:ForestSanctuary": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "ForestSanctuaryThrow|spawn:HealthfulBarkForestSanctuary": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "ForestSanctuaryThrow|spawnPosition\u003c=0.15:ForestSanctuary": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "ForestSanctuaryThrow|spawnPosition\u003c=0.15:HealthfulBarkForestSanctuary": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
     "HealthfulBarkMrStumpy|heal(support)": {
       "n": 682,
       "pass": 621,
@@ -2351,6 +2376,26 @@
     "LesserBoomBloom|duration:Stun": {
       "n": 6,
       "pass": 6,
+      "rate": 100
+    },
+    "MrStumpyThrow|spawn:HealthfulBarkMrStumpy": {
+      "n": 235,
+      "pass": 235,
+      "rate": 100
+    },
+    "MrStumpyThrow|spawn:MrStumpy": {
+      "n": 107,
+      "pass": 107,
+      "rate": 100
+    },
+    "MrStumpyThrow|spawnPosition\u003c=0.15:HealthfulBarkMrStumpy": {
+      "n": 235,
+      "pass": 235,
+      "rate": 100
+    },
+    "MrStumpyThrow|spawnPosition\u003c=0.15:MrStumpy": {
+      "n": 107,
+      "pass": 107,
       "rate": 100
     },
     "MrStumpy|heal(support)": {
@@ -2607,11 +2652,35 @@
       "p90": 1.543,
       "max": 1.858
     },
+    "ForestSanctuaryThrow -\u003e ForestSanctuary spawn position error (m)": {
+      "n": 5,
+      "median": 0,
+      "p90": 0,
+      "max": 0
+    },
+    "ForestSanctuaryThrow -\u003e HealthfulBarkForestSanctuary spawn position error (m)": {
+      "n": 3,
+      "median": 0,
+      "p90": 0,
+      "max": 0
+    },
     "Instinct -\u003e LesserBoomBloom spawn position error (m)": {
       "n": 8,
       "median": 0.119,
       "p90": 0.132,
       "max": 0.132
+    },
+    "MrStumpyThrow -\u003e HealthfulBarkMrStumpy spawn position error (m)": {
+      "n": 235,
+      "median": 0,
+      "p90": 0,
+      "max": 0
+    },
+    "MrStumpyThrow -\u003e MrStumpy spawn position error (m)": {
+      "n": 107,
+      "median": 0,
+      "p90": 0,
+      "max": 0
     },
     "ThwackHeavy knockback TargetPosition error (m)": {
       "n": 240,
@@ -3102,7 +3171,7 @@
     ],
     "(mixed)|heal(support)": [
       "250728-060024 t7981 894:2 dSupport 9.6 predicted 12 [NourishBuff-\u003e894:2(Druid):2.4(hot), Nourish-\u003e894:2(Druid):9.6(nourish)] rises: 894:2(Druid{ArenaInventoryManagerBuff,NourishBuff,ToxicBoltDebuff})+9.6/room40",
-      "250728-064341 t9544 578:3 dSupport 6 predicted 9 [NourishBuff-\u003e772:3(?):3(hot), HealthfulBarkMrStumpy-\u003e571:3(Vanguard):6(tick), HealthfulBarkMrStumpy-\u003e578:3(Druid):0(tick)] rises: 571:3(Vanguard{ArenaInventoryManagerBuff,FrostDebuff,BulwarkBuff,NourishBuff})+6/room7",
+      "250728-064341 t9544 578:3 dSupport 6 predicted 9 [HealthfulBarkMrStumpy-\u003e571:3(Vanguard):6(tick), HealthfulBarkMrStumpy-\u003e578:3(Druid):0(tick), NourishBuff-\u003e772:3(?):3(hot)] rises: 571:3(Vanguard{ArenaInventoryManagerBuff,FrostDebuff,BulwarkBuff,NourishBuff})+6/room7",
       "251029-043923 t8429 78:3 dSupport 12 predicted 24 [HealthfulBarkMrStumpy-\u003e57:3(MirrorMage):6(tick), HealthfulBarkMrStumpy-\u003e78:3(Druid):6(tick), Nourish-\u003e78:3(Druid):12(nourish)] rises: 57:3(MirrorMage{ArenaInventoryManagerBuff,NourishBuff,Weaken})+3/room38 78:3(Druid{ArenaInventoryManagerBuff,Weaken})+9/room38.5"
     ],
     "recall:Ignite|explained": [
@@ -3196,6 +3265,14 @@
         "Surprise"
       ],
       "mechanism": "Dash; FarewellGift LesserBoomBloom at start; end: InstinctStealth (Cautious variant) when YieldStealth, NaturesPresence HealthfulBarkBuff to allies in Radius"
+    },
+    {
+      "script": "CreateObjectThrowScript",
+      "types": [
+        "MrStumpyThrow",
+        "ForestSanctuaryThrow"
+      ],
+      "mechanism": "Throw (instant); removal: CreateObject at TargetPosition (HealthfulBark variant)"
     }
   ],
   "findings": [

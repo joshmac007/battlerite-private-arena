@@ -57,7 +57,7 @@ static class MatchGate
     }
     sealed class RChamp
     {
-        public int Index, Gen, TypeId, Team, SpawnTick, RemoveTick = int.MaxValue; public string Name; public bool Local; public int[] AbilityRows; public int[] Rites = new int[0];
+        public int Index, Gen, TypeId, Team, SpawnTick, RemoveTick = int.MaxValue, LocalTicks; public string Name; public bool Local; public int[] AbilityRows; public int[] Rites = new int[0];
         public Dictionary<int, Sample> S = new Dictionary<int, Sample>();
         public Sample At(int t) { Sample s; return S.TryGetValue(t, out s) ? s : null; }
     }
@@ -143,8 +143,8 @@ static class MatchGate
                     Aim = V(e, "AimDirection") ?? new Vector2(1, 0), AimOff = V(e, "AimDirectionOffset") ?? V(e, "AimDirection") ?? new Vector2(1, 0), Input = V(e, "InputDirection") ?? new Vector2(0, 0) };
                 var p = e.Position; if (p.HasValue) { s.Pos = p.Value; s.HasPos = true; }
                 c.S[t.Number] = s;
-                if (e.Local) c.Local = true;   // LocalUser snapshots = the recording player's champion
-                if (c.Local && c.AbilityRows == null) c.AbilityRows = AbilityRows(w, e, cat);
+                if (e.Local) { c.Local = true; c.LocalTicks++; }   // LocalUser snapshots = the recording player's champion
+                if (e.Local && c.AbilityRows == null) c.AbilityRows = AbilityRows(w, e, cat);
             }
         }
         return rec;
@@ -268,7 +268,7 @@ static class MatchGate
     static void InstallRetail(string root) { DataHost.RetailServer.RetailHost.InstallResolver(root); }
     static int curRel; static bool recordedInput = true; static readonly Counter localPressOffset = new Counter();
     // --trace <replay>:<round>:<fromRel>:<toRel>[:mode]: per-tick dump of recorded vs simulated champion state, presses and sim events
-    static string traceRec, traceMode = "replay"; static int traceRound, traceFrom, traceTo;
+    static string traceRec, traceMode = "replay"; static int traceRound, traceFrom, traceTo; static bool traceFrames;
     static readonly Dictionary<string, int> slotMapSource = new Dictionary<string, int> { { "abilityTable", 0 }, { "majorityVote", 0 } };
     /// <summary>Client cast slot (#Xd.#a) -> sim slot index, by majority over the round: the slot whose ability family contains the ability
     /// whose windup starts within 15 ticks after the counter increments (the raw values are not 1..8 slot numbers: 10, 42, ... are seen).</summary>
@@ -346,7 +346,7 @@ static class MatchGate
     {
         string repo = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\.."));
         string outPath = Path.Combine(repo, "outputs", "Data host - match gate.json");
-        recordedInput = !args.Contains("--no-recorded-input"); fitAllPressLatency = !args.Contains("--fitted-latency"); useMapPickups = !args.Contains("--inferred-shards");
+        recordedInput = !args.Contains("--no-recorded-input"); traceFrames = args.Contains("--trace-frames"); fitAllPressLatency = !args.Contains("--fitted-latency"); useMapPickups = !args.Contains("--inferred-shards");
         var replays = DefaultReplays; bool replaysGiven = false; var modes = new[] { "replay", "sim" }; int maxRounds = int.MaxValue; var versions = new[] { "410", "409" };
         for (int i = 0; i < args.Length - 1; i++)
         {
@@ -523,7 +523,11 @@ static class MatchGate
                         else if (isBuff && seatOf.ContainsKey(sp.TargetIdx) && !kits.Contains(sp.TypeId)) env.Add(sp);
                     }
                     var envLive = new Dictionary<RSpawn, BuffInstance>();
-                    int localSeat = recordedInput && rec.Frames.Count > 0 ? rd.Champs.FindIndex(x => x.Local) : -1;
+                    // the recording player's champion: most LocalUser snapshots (v409 250714-051224: Alchemist 1,203 vs Druid 4,794 of ~5,990;
+                    // the client frames' cast counter follows the Druid's casts, so "any LocalUser snapshot" picked the wrong seat)
+                    int localSeat = -1;
+                    if (recordedInput && rec.Frames.Count > 0) { int best = 0; for (int q = 0; q < rd.Champs.Count; q++) if (rd.Champs[q].LocalTicks > best) { best = rd.Champs[q].LocalTicks; localSeat = q; } }
+                    if (traceRec != null && rec.Name.Contains(traceRec)) Out.WriteLine("local ticks: " + string.Join(", ", rd.Champs.Select(x => x.Name + "=" + x.LocalTicks + "/" + x.S.Count)));
                     var slotMap = localSeat >= 0 ? SlotMap(rec, rd, rd.Champs[localSeat], champs[localSeat]) : new Dictionary<int, int>();
                     int frameCursor = 0; int lastLocalCounter = -1;
                     int mapPickups = useMapPickups ? sim.AddMapPickups() : 0;   // real shard pads from Maps/<guid>.smo (health and energy)
@@ -629,6 +633,8 @@ static class MatchGate
                                     + " flags " + (s.Imp ? "M" : "m") + (s.Intr ? "I" : "i") + (s.Rot ? "R" : "r") + "/" + (c.IsMovementImpaired ? "M" : "m") + (c.IsInterrupted ? "I" : "i") + (c.IsRotationImpaired ? "R" : "r")
                                     + " spd " + Math.Round(s.Speed, 2) + "/" + Math.Round(c.MovementSpeed, 2) + " pos " + s.Pos + "/" + c.Position);
                                 var inp = inputs[k]; if (inp.ClientCastCounter.HasValue) sb.Append(" ccc " + inp.ClientCastCounter + " slot " + inp.CastSlot);
+                                if (k == localSeat && traceFrames) foreach (var fr in rec.Frames) if (fr.End > (rd.Champs[k].At(t - 1) ?? s).LastCmd + 1e-4f && fr.End <= s.LastCmd + 1e-4f)
+                                        sb.Append("\n     frame end " + Math.Round(fr.End, 4) + " flags " + fr.Flags + " ints [" + string.Join(",", fr.Ints) + "] bools [" + string.Join(",", fr.Bools.Select(b => b ? 1 : 0)) + "] floats [" + string.Join(",", fr.Floats.Select(x => Math.Round(x, 2))) + "]");
                                 if (k == localSeat && inp.Commands != null) sb.Append(" lct " + Math.Round(s.LastCmd, 4) + " cmds " + inp.Commands.Count + (inp.Commands.Count > 0 ? " [" + Math.Round(inp.Commands[0].Time, 4) + ".." + Math.Round(inp.Commands[inp.Commands.Count - 1].Time, 4) + "]" : ""));
                                 foreach (var pr in inp.Presses) { var pa = lib.Get(pr.ForceAbility); sb.Append(" press " + (pa == null ? "slot" + pr.Slot : pa.Name)); }
                             }

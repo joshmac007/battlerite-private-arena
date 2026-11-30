@@ -1,6 +1,6 @@
 # Data host - isolated per-ability drills
 
-Generated 2026-11-30T11:08:03 by `dataserver/bin/DrillRunner.exe` (sources `dataserver/Drills/`, build `build_drills.ps1`). Machine-readable: `Data host - drills.json`; live plan: `Data host - live drill plan.json`.
+Generated 2026-11-30T11:37:02 by `dataserver/bin/DrillRunner.exe` (sources `dataserver/Drills/`, build `build_drills.ps1`). Machine-readable: `Data host - drills.json`; live plan: `Data host - live drill plan.json`.
 
 Each scenario: one champion at a fixed open site facing +X, TutorialDummy targets that never act, a fresh `MatchSim`, expectations from retail constants (battlerites through `RiteLoadout.Effective`) and the measured rules in `specs/*.md`. `unknown` = no rule; only the observation is kept. Clock: 34 ms per tick (world clock), press on tick 5 after a 5-tick idle start. site -8,0; wall site -14,5 wall at +3.69. Dummy: TutorialDummy (1233344932), SpellCollisionRadius 0.6.
 
@@ -10,7 +10,7 @@ Each scenario: one champion at a fixed open site facing +X, TutorialDummy target
 | ---: | ---: | ---: | ---: |
 | 1500 | 1472 | 0 | 28 |
 
-Wire validity: 215398/215398 snapshot entries decoded over 121799 snapshots (0 failed).
+Wire validity: 215407/215407 snapshot entries decoded over 121799 snapshots (0 failed).
 
 Checks by kind:
 
@@ -20,7 +20,7 @@ Checks by kind:
 | cast.rejected | 84 | 0 | 0 |
 | cast.release | 1386 | 0 | 30 |
 | cast.started | 1470 | 0 | 30 |
-| caster.displacement | 143 | 0 | 26 |
+| caster.displacement | 139 | 0 | 30 |
 | damage | 643 | 0 | 314 |
 | duration | 428 | 0 | 131 |
 | energy.final | 668 | 0 | 431 |
@@ -867,10 +867,10 @@ Evidence: `replay` = the item (ability, cast object or rite) has v410/v409 repla
 | Blossom | BoomBloomAbility | ability | Projectile | Kits/Blossom | replay | 4 | 4 | 0 | 0 |
 | Blossom | ChargedThwackAbility | ability | Projectile | Kits/Blossom | replay | 4 | 4 | 0 | 0 |
 | Blossom | ForceOfNatureAbility | ability | Channel | - | drill-only | 3 | 3 | 0 | 0 |
-| Blossom | ForestSanctuaryAbility | ability | Throw | - | drill-only | 4 | 4 | 0 | 0 |
+| Blossom | ForestSanctuaryAbility | ability | Throw | Kits/Blossom | drill-only | 4 | 4 | 0 | 0 |
 | Blossom | GustAbility | ability | Channel | - | drill-only | 2 | 2 | 0 | 0 |
 | Blossom | InstinctAbility | ability | Dash | Kits/Blossom | replay | 3 | 3 | 0 | 0 |
-| Blossom | MrStumpyAbility | ability | Throw | - | drill-only | 3 | 3 | 0 | 0 |
+| Blossom | MrStumpyAbility | ability | Throw | Kits/Blossom | drill-only | 3 | 3 | 0 | 0 |
 | Blossom | NourishAbility | ability | AOEProjectile | Kits/Blossom | replay | 1 | 1 | 0 | 0 |
 | Blossom | SurpriseAbility | ability | Dash | Kits/Blossom | drill-only | 4 | 4 | 0 | 0 |
 | Blossom | ThwackAbility | ability | Projectile | Kits/Blossom | replay | 4 | 4 | 0 | 0 |
@@ -880,15 +880,15 @@ Evidence: `replay` = the item (ability, cast object or rite) has v410/v409 repla
 | Blossom | FarewellGiftUpgrade | rite | Dash | Kits/Blossom | drill-only | 1 | 1 | 0 | 0 |
 | Blossom | FlutteringGraceUpgrade | rite | AOEProjectile | Kits/Blossom | drill-only | 1 | 1 | 0 | 0 |
 | Blossom | GrowingPowerUpgrade | rite | Projectile | Kits/Blossom | drill-only | 1 | 1 | 0 | 0 |
-| Blossom | HealthfulBarkUpgrade | rite | Throw | - | drill-only | 1 | 1 | 0 | 0 |
+| Blossom | HealthfulBarkUpgrade | rite | Throw | Kits/Blossom | drill-only | 1 | 1 | 0 | 0 |
 | Blossom | HopAndSkipUpgrade | rite | Dash | Kits/Blossom | drill-only | 1 | 1 | 0 | 0 |
 | Blossom | KindheartedUpgrade | rite | AOEProjectile | Kits/Blossom | drill-only | 1 | 1 | 0 | 0 |
 | Blossom | NaturesCycleUpgrade | rite | Projectile | Kits/Blossom | drill-only | 1 | 1 | 0 | 0 |
 | Blossom | NaturesPresenceNewUpgrade | rite | Dash | Kits/Blossom | drill-only | 1 | 1 | 0 | 0 |
 | Blossom | PollenUpgrade | rite | Projectile | Kits/Blossom | drill-only | 1 | 1 | 0 | 0 |
 | Blossom | PuffUpgrade | rite | Projectile | - | drill-only | 1 | 1 | 0 | 0 |
-| Blossom | RefreshingSeedUpgrade | rite | Throw | - | drill-only | 1 | 1 | 0 | 0 |
-| Blossom | SharingUpgrade | rite | Throw | - | drill-only | 1 | 1 | 0 | 0 |
+| Blossom | RefreshingSeedUpgrade | rite | Throw | Kits/Blossom | drill-only | 1 | 1 | 0 | 0 |
+| Blossom | SharingUpgrade | rite | Throw | Kits/Blossom | drill-only | 1 | 1 | 0 | 0 |
 | Blossom | WeakeningPitchUpgrade | rite | Projectile | Kits/Blossom | drill-only | 1 | 1 | 0 | 0 |
 | Croak | BladeStrikeAbility | ability | Melee | Kits/Croak | replay | 3 | 3 | 0 | 0 |
 | Croak | BladeStrikeChargedAbility | ability | Melee | Kits/Croak | replay | 3 | 3 | 0 | 0 |

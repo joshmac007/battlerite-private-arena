@@ -71,6 +71,9 @@ namespace DataHost.Movement
         public bool MovingTarget;
         /// <summary>SunriseFly IsReturnTrip second leg (not modeled).</summary>
         public bool ReturnTrip;
+        /// <summary>The object ends at Duration although the type declares a PostWaitTime (Rook's Rush / RookBall: v409 synced-Duration
+        /// relative removal ages, Rush 0/237 at +6..7 ticks, modal +1; RookBall 2/55, RookBallLast 0/23; DragonPalm by contrast 41/136 at +6..7).</summary>
+        public bool NoPostWait;
     }
 
     public static class DisplacementRules
@@ -88,6 +91,8 @@ namespace DataHost.Movement
                 Note = "ForcedStop on hit, spawns its KnockbackType (DragonPalmKnockbackWall) on the enemy." });
             Register(new DisplacementRule { Name = "MoltenFist", RemoveOnContact = true, SpawnOnContact = new[] { "MoltenFistLaunch@owner", "Knockback" },
                 Note = "Removed on first champion hit (payload -462451296); MoltenFistLaunch rebound on the dasher, 0.55 s Knockback on the enemy." });
+            foreach (var n in new[] { "Rush", "RookBall", "RookBallLast" })
+                Register(new DisplacementRule { Name = n, NoPostWait = true, Note = "Removed at Duration; PostWaitTime 0.2 is not held (v409 removal ages)." });
             Register(new DisplacementRule { Name = "Retribution", HoldUntilDuration = true, Note = "Stops on contact/terrain, removal still at Duration (DestroyAfterDuration)." });
             Register(new DisplacementRule { Name = "PrismaticStrike", HoldUntilDuration = true, RemoveOnContact = false, Note = "As Retribution; curve starts slightly negative (data)." });
             foreach (var n in new[] { "ThunderClap", "ThunderSlam", "LawBringerLeap" })
@@ -336,7 +341,7 @@ namespace DataHost.Movement
             if (holding && ForcedStop) stopApplied = true;
             bool keepToDuration = Def.DestroyAfterDuration || (Def.Rule != null && Def.Rule.HoldUntilDuration);
             float end = ForcedStop && !keepToDuration ? StoppedAge : Duration;
-            bool removeNow = age >= end + Def.PostWaitTime - 1e-6f;
+            bool removeNow = age >= end + (Def.Rule != null && Def.Rule.NoPostWait ? 0 : Def.PostWaitTime) - 1e-6f;
             bool stepOnRemoval = Def.Kind == DisplacementKind.Dash ? DashStepsOnRemovalTick : Def.Kind == DisplacementKind.Travel ? TravelStepsOnRemovalTick : KnockbackStepsOnRemovalTick;
             if (!holding && !(removeNow && !stepOnRemoval))
             {

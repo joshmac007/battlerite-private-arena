@@ -120,6 +120,10 @@ namespace DataHost.Effects
             // life. v410 replays, holder ticks with the flag: LockRotation set 4,156/4,156 (SunriseTrance, WujuReform*, TidalWaveTrance,
             // KunjuBuff, WhirlwindBuff, PrismaticStrikeChannel, RetributionChannel, SkyStrikeCounter); clear 10/11,061 (other CC).
             if(t.Is("Channeling")&&(EnumVal(t,"ChannelOptions")&1)!=0)d.CC|=CCFlags.RotationImpaired;
+            // CelestialSplit (bespoke movement buff, its own script moves the holder; the position curve is not modelled here): the holder
+            // is IsMovementImpaired + IsInterrupted for the buff's life (v409 CelestialSplit 3,089/3,089 ticks M and I, ExtendedCelestialSplit
+            // 5,080/5,080 M and 5,074/5,080 I, never R).
+            if(t.Is("CelestialSplit"))d.CC|=CCFlags.MovementImpaired|CCFlags.Interrupted;
             // speed (1.2)
             d.SlowFactor=Num(t,"SlowFactor");
             SpeedMod bs;

@@ -201,7 +201,7 @@ namespace DataHost.Kits.Blossom
             Data = new BlossomData(cat);
             Scripts.AddRange(new KitScript[] {
                 new ThwackScript(Data), new BoomBloomProjectileScript(Data), new BoomBloomScript(Data), new NourishScript(Data), new NourishBuffScript(Data),
-                new MrStumpyScript(Data), new ForceOfNatureProjectileScript(Data), new InstinctScript(Data) });
+                new MrStumpyScript(Data), new ForceOfNatureProjectileScript(Data), new InstinctScript(Data), new CreateObjectThrowScript(Data) });
             foreach (var s in Scripts) KitRegistry.RegisterByName(cat, s);
         }
     }
@@ -351,6 +351,29 @@ namespace DataHost.Kits.Blossom
             float total = o.Type.Single("Healing") + (ctx.HasRite(o.Owner, d.KindheartedRite) ? d.KindheartedHoT : 0);
             float per = BlossomKit.Measured.HoTHealingIsTotal ? total / Math.Max(1, n) : total;
             for (int i = 0; i < fire; i++) d.Heal(ctx, o, o.Target, per, "hot");
+        }
+    }
+
+    // ---------------------------------------------------------------- MrStumpyThrow / ForestSanctuaryThrow (Strikes Throw, TimeUntilHit 0)
+    /// <summary>The throw's CreateObject appears at TargetPosition on the throw's removal tick; with HealthfulBark the rite's variant
+    /// (HealthfulBarkTreeOfLife = HealthfulBarkMrStumpy, HealthfulBarkForestSanctuary) replaces it (v409 240402-044801: HealthfulBarkMrStumpy
+    /// spawned on the MrStumpyThrow removal tick; the host never created either object before, so Tree of Life heals were missing).</summary>
+    public sealed class CreateObjectThrowScript : KitScript
+    {
+        readonly BlossomData d;
+        public CreateObjectThrowScript(BlossomData d) { this.d = d; }
+        public override string[] Types { get { return new[] { "MrStumpyThrow", "ForestSanctuaryThrow" }; } }
+        public override string Mechanism { get { return "Throw (instant); removal: CreateObject at TargetPosition (HealthfulBark variant)"; } }
+        public override void OnRemoved(IKitContext ctx, KitObject o, string reason)
+        {
+            var obj = o.Type.TypeRef("CreateObject"); if (obj == null) return;
+            if (ctx.HasRite(o.Owner, d.HealthfulBarkRite))
+            {
+                var hb = ctx.Catalog.Get(d.HealthfulBarkRite);
+                foreach (var n in new[] { "HealthfulBarkTreeOfLife", "HealthfulBarkForestSanctuary" }) { var v = hb.TypeRef(n); if (v != null && v.Is(obj.Id)) { obj = v; break; } }
+            }
+            Vector2 tp = o.State.Vec("TargetPosition"), sp = o.State.Has("StartPosition") ? o.State.Vec("StartPosition") : tp; var dir = tp - sp;
+            ctx.Emit(new KitEffect { Kind = KitEffectKind.Spawn, Source = o.Owner, TypeId = obj.Id, Position = tp, Direction = V2.Len(dir) > 1e-4f ? V2.Norm(dir) : new Vector2(1, 0), AbilityType = o.AbilityType, Cause = o.Id, Note = obj.Name });
         }
     }
 
