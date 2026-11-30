@@ -131,6 +131,8 @@ namespace DataHost.Host
             double ms=tickWatch.ElapsedTicks*1000.0/System.Diagnostics.Stopwatch.Frequency;
             if(ms>SpikeMs && spikeLines<400){
                 spikeLines++;
+                double rest=ms;foreach(var k in tickStage)if(k.Key!="tick")rest-=k.Value;
+                tickStage["other"]=rest;   // legacy room step, legacy envelope writers, waits (CPU contention with the clients)
                 log("{\"event\":\"tick-spike\",\"tick\":"+tickNo+",\"ms\":"+Math.Round(ms,2)+",\"gc\":["+(GC.CollectionCount(0)-gcAtBegin[0])+","+(GC.CollectionCount(1)-gcAtBegin[1])+","+(GC.CollectionCount(2)-gcAtBegin[2])+"]"+
                     ",\"stages\":{"+string.Join(",",tickStage.Select(k=>HostMirror.Json(k.Key)+":"+Math.Round(k.Value,2)))+"}}");
             }
@@ -157,7 +159,14 @@ namespace DataHost.Host
                 }
             }
             System.Runtime.GCSettings.LatencyMode=System.Runtime.GCLatencyMode.SustainedLowLatency;
-            WarmUpReport=methods+" methods JIT-compiled in "+sw.ElapsedMilliseconds+" ms ("+failed+" failed, "+asms.Count+" assemblies); GC "+System.Runtime.GCSettings.LatencyMode+(System.Runtime.GCSettings.IsServerGC?" server":" workstation");
+            // The live harness runs four game clients on the same machine; at normal priority the host thread loses its time slice
+            // to them mid-tick (spikes with no GC and no stage cost). A dedicated server has the box to itself; here the host asks
+            // the scheduler for it (DATAHOST_PRIORITY=0 keeps normal priority).
+            string prio="normal";
+            if(Environment.GetEnvironmentVariable("DATAHOST_PRIORITY")!="0"){
+                try{System.Diagnostics.Process.GetCurrentProcess().PriorityClass=System.Diagnostics.ProcessPriorityClass.High;System.Threading.Thread.CurrentThread.Priority=System.Threading.ThreadPriority.Highest;prio="high";}catch(Exception ex){prio="failed: "+ex.Message;}
+            }
+            WarmUpReport=methods+" methods JIT-compiled in "+sw.ElapsedMilliseconds+" ms ("+failed+" failed, "+asms.Count+" assemblies); GC "+System.Runtime.GCSettings.LatencyMode+(System.Runtime.GCSettings.IsServerGC?" server":" workstation")+"; priority "+prio;
             log("{\"event\":\"sim-warmup\",\"report\":"+HostMirror.Json(WarmUpReport)+"}");
         }
         public void Step(int tick,int ms,IDictionary<int,SeatInput> inputs)

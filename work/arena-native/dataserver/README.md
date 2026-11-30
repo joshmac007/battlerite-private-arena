@@ -51,8 +51,9 @@ Reports are `outputs/Data host - <report>`. Kit scripts: `Kits/KitApi.cs` (hooks
 
 ### Live drills (native clients, 2026-11-30)
 
-Every drill runs through 4 real private clients and the sim host (`DATAHOST_MODE=sim DATAHOST_TICK_CLOCK=34`; final host
-`datahost-drill23`, observer `datahost-drill-observer10`). Schedules come from `mixed-test/drill_schedule.py <champion> <out> --loadout none`. Unscored warm-up drills press every binding once before drill 0, and repeated chain keys are held 10 ticks. Scoring: `bin/LiveDrillObserve.exe <run>` then `mixed-test/score_live_drills.py`. Offline (`DrillRunner`, 1,500 scenarios: 1,471 pass / 1 fail / 28 unknown) works like the live harness:
+Every drill runs through 4 real private clients and the sim host (`DATAHOST_MODE=sim DATAHOST_TICK_CLOCK=34`; latest host
+`datahost-drill32`, observer `datahost-drill-observer12`). Run: `DATAHOST_DRILLS=<schedule> run_mixed.py 4 --timeout 600 --host <host>\MixedArenaHost.exe
+--observer <observer> --roster <Champion>,Ashka,Lucie,Freya --drill-plan <schedule> --ordered-seats`. Schedules come from `mixed-test/drill_schedule.py <champion> <out> --loadout none` (`--sic` appends the two ServerInterruptCounter drills below). Unscored warm-up drills press every binding once before drill 0, and repeated chain keys are held 10 ticks; the observer keeps a press's aim for the rest of the drill window. Scoring: `bin/LiveDrillObserve.exe <run>` then `mixed-test/score_live_drills.py`. Offline (`DrillRunner`, 1,500 scenarios: 1,472 pass / 0 fail / 28 unknown) works like the live harness:
 - presses go through the retail client intake (`AbilitySystem.ClientIntake`);
 - presses reach the sim `DrillMatrix.SendDelayTicks` (2, the live harness's measured delay) after the client sends them;
 - `duration:` checks measure the buff's actual removal.
@@ -74,9 +75,9 @@ Every drill runs through 4 real private clients and the sim host (`DATAHOST_MODE
 | Blossom | 32 | 32 | 32 | `4-mixed-3d083dad` | - |
 | Pestilus | 33 | 33 | 33 | `4-mixed-832d94d7` | - |
 | Oldur | 30 | 30 | 30 | `4-mixed-52670555` | - |
-| Croak | 34 | 33 | 34 | `4-mixed-7df65d5e` | FrogLeapRecastAbility.recast.Self (caster.displacement) |
-| Ezmo | 30 | 29 | 30 | `4-mixed-29b84685` | ShackleAbility.base.EnemyEdge (buff, damage, duration, energy.final, hit, hit.tick) |
-| Jamila | 42 | 41 | 42 | `4-mixed-a1ce99ef` | ElusiveStrikeChargedAbility.base.Self (caster.displacement) |
+| Croak | 34 | 34 | 34 | `4-mixed-fb626191` | - (was FrogLeapRecast Self; + SIC drills 2/2) |
+| Ezmo | 30 | 30 | 30 | `4-mixed-b422fa39` | - (was Shackle EnemyEdge) |
+| Jamila | 42 | 42 | 42 | `4-mixed-cc6c86e8` | - (was ElusiveStrikeCharged Self) |
 | Rook | 31 | 31 | 31 | `4-mixed-78ce5719` | - |
 | Jumong | 54 | 42 | 42 | `4-mixed-054a73a6` | - (12 recast drills offline-unknown, unscored) |
 | Pearl | 36 | 36 | 36 | `4-mixed-5fbd550b` | - |
@@ -84,16 +85,50 @@ Every drill runs through 4 real private clients and the sim host (`DATAHOST_MODE
 | Iva | 25 | 25 | 25 | `4-mixed-d08a1062` | - |
 | Shen Rao | 28 | 28 | 28 | `4-mixed-806ce321` | - |
 | Ruh Kaan | 40 | 40 | 40 | `4-mixed-7f2efc32` | - |
-| Taya | 25 | 24 | 25 | `4-mixed-8d216a66` | WindBombAbility.base.EnemyCenter (knockback.distance) |
+| Taya | 25 | 25 | 25 | `4-mixed-78434838` | - (was WindBomb EnemyCenter) |
 | Destiny | 31 | 31 | 31 | `4-mixed-ff118a78` | - |
-| Varesh | 35 | 34 | 35 | `4-mixed-b7340b4f` | HandOfPunishmentAbility.EX.ex.EnemyBehindWall (buff, damage, duration, hit, hit.tick) |
+| Varesh | 35 | 34 | 35 | `4-mixed-8e0cd873` | HandOfPunishmentAbility.EX.ex.EnemyBehindWall (rig: target radius, see below) |
 | Ashka, HeatUpgrade | 1 | 1 | 1 | `4-mixed-6b623d71` | - |
 
-All 28 champions run live (host `datahost-drill27`/earlier, observer `datahost-drill-observer11` for the v409 set). Totals: 986 drills; 965 pass offline (the other 21 are offline-unknown recasts, unscored live) and 960 pass live. Five live-only differences remain:
-- **Post-dash creep of ~0.4–0.5 m.** Croak FrogLeapRecast Self 5.0 vs 4.5 and Jamila ElusiveStrikeCharged Self 8.9 vs 8.5. Croak's NoxiousLunge Self shows the same creep, though it now passes. The dash ends at the expected distance, then the hero creeps 3–8 ticks later. Suspected reconciliation of the walk velocity after a dash; not investigated.
-- **Taya WindBomb EnemyCenter:** knockback 1.0 m vs 0.
-- **Varesh HandOfPunishment EX EnemyBehindWall:** no hit live.
-- **Ezmo Shackle EnemyEdge:** no hit live (range edge).
+All 28 champions run live. Totals: 986 drills; 965 pass offline (the other 21 are offline-unknown recasts, unscored live) and 964 pass live
+(sessions above; the rest from host `datahost-drill27`/earlier, observer `datahost-drill-observer11`). Resolved on 2026-11-30 (late):
+- **"Post-dash creep" was two different things, neither a creep after the dash.** Croak FrogLeapRecast Self dashed 5.0 m because the host
+  read the cast's aim from the newest client message, after the drill had released its aim (default 5 m). A counted cast now takes the
+  controls aim of the message that carried its client frame (`DataHostHook`), and the observer keeps the aim for the drill window.
+  Jamila ElusiveStrikeCharged Self moved 0.42 m during the windup: the client's frames carry an input direction on the press frame, and
+  MatchSim moved every command before starting the cast. Retail runs a command's cast intake before its movement (v409
+  `240325-061509` t2778: IsMovementImpaired 1 and Velocity decaying by Friction on the cast-start tick; `Feel/CastTrace.exe`), so the
+  host passes the press frame (`SeatInput.PressCommandIndex`) and MatchSim walks the commands from it after the cast stage. The same
+  retail trace shows `LastCommandTime` advancing and Velocity 0 through the travel and after it; MatchSim now acknowledges commands
+  while a displacement holds the hero (it froze LCT, so the client replayed the dash-time commands from the end pose).
+- **Ezmo Shackle EnemyEdge:** the same aim bug (cursor at 5 m instead of 4.25 m). Passes live.
+- **Taya WindBomb EnemyCenter:** retail pulls to the landing point (Taya gate WindBombPullMode 0, TargetPosition = landing 52/52), so a
+  target on the landing point stays put (offline 0 m is right). Live, the client's quantized aim (4.999) put the landing 1 mm off and
+  the sim pushed the full KnockbackRange along that 1 mm direction. The kit now passes the landing point as the knockback's
+  TargetPosition (`KitEffect` payload `TargetPosition`, honoured in `SimKits`). Passes live (`4-mixed-78434838`, host `datahost-drill32`); the live scorer also counts a Knockback object spawned on the target as `knockback = yes`, as offline does.
+- **Varesh HandOfPunishment EX EnemyBehindWall (open, rig):** the projectile reaches the wall on the same tick as the contact
+  (offline: contacts resolve first, retail SoulBolt evidence). The offline target is a TutorialDummy (SpellCollisionRadius 0.6), the
+  live target Ashka (0.55); 5 cm less contact radius puts the wall a tick ahead, so the projectile dies on the wall live. The server
+  follows the same rule in both; the drill geometry is marginal. Decision: move the behind-wall target 0.1 m closer to the wall
+  side or score it with the live target's radius.
+
+ServerInterruptCounter drills (`drill_schedule.py --sic`, roster seat 1 = Ashka, scored by `mixed-test/score_sic_drills.py`): 2/2 in
+`4-mixed-71d379dd` and `4-mixed-fb626191`. *SIC.Interrupt*: the host stuns seat 1 11 ticks into a Fire Storm windup (timed
+precondition `at:16:buff:enemy:WallHitStun=1`); the server interrupts, ServerInterruptCounter = the cast's client counter (2), the
+client sets ClientInterruptCastCounter 2, clears its cast and casts Fireball next with counter 3. *SIC.Refuse*: the host stuns the
+caster at age 7, after the client predicted M1 (counter 44) and before the press arrives; the server refuses (stunned), SIC 44, the
+client cancels and the next M1 runs with counter 45. Same semantics as the v410 Thorn owner recordings.
+
+Data-roster seats now get the derived default cosmetics (`VictoryPose_<Folder>_00`, `<Folder>_Standard_Weapon01`,
+`Outfit_<Folder>_01`) in their init user rows (`HostAll.ApplyWardrobe`; `wardrobeRows` in the host summary, 4 per data seat).
+
+Snapshot bursts (host stream, `feel.md` item 2): the sim host logs whole-tick cost (`tick` in `profileMs` with over10/20/50 counts,
+`tick-spike` lines with the stage split, an `other` remainder and the GC collections inside the tick). It JIT-compiles the DataHost,
+kit and host methods at start (6,370 methods, 1.5 s), uses SustainedLowLatency GC and runs at High priority (`DATAHOST_WARMUP=0`,
+`DATAHOST_PRIORITY=0` turn them off). Croak session without the priority (`4-mixed-fb626191`): tick mean 6.4 ms, 824 ticks over
+10 ms, 83 over 20, 5 over 50. With it (Jamila `4-mixed-cc6c86e8`, Taya, Ezmo, Varesh): mean 2.8-3.0 ms, 8-10 over 10 ms, 2-3 over 20,
+1 over 50 (the match-start tick). Most spikes had no GC and no stage cost: the four game clients on the same machine took the host's
+time slice. The two remaining in-match spikes (15-26 ms) are first casts in the warm-up drills (retail MergedUnity code JIT).
 
 Seats outside the legacy `ArenaChampion` enum run through `dataserver/Host/HostRoster.cs` (sim mode only).
 

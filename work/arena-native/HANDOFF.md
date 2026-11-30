@@ -1,6 +1,6 @@
 # Battlerite Private Arena developer handoff
 
-**November 29, 2026 (evening) · Steam build 25058153 · Gameplay v410 (v409 replays usable as evidence)**
+**November 30, 2026 (late) · Steam build 25058153 · Gameplay v410 (v409 replays usable as evidence)**
 
 The project runs private Arena matches in the actual Windows Battlerite client. On November 29 the server side was rebuilt the way the retail game was built: a **data-driven host** in [`dataserver/`](dataserver/README.md). Generic objects get their network fields from retail data. Shared components (cast pipeline, projectiles, melee/throw/area, movement, buffs and modifications, battlerites, vitals) are driven by retail constants. Per-champion scripts cover the bespoke rest. Every piece is gated against your original replays.
 
@@ -15,7 +15,7 @@ The older hand-written host (`MixedArenaHost.cs` + `TeamArena*.cs`) still works 
 | Champion kits | **All 28** built and gated. 12 kits now also read v410 and extra folders (November 30). | 174,190/181,866 kit checks (95.8%); 12 kits rerun November 30 with v409 / v410 / combined totals, 16 from the November 29 22:05 sweep; per-champion table in the dataserver README |
 | Isolated drills | Every ability and battlerite, offline through the sim. Expectations come from retail data plus measured rules; 511+ corrections where replays contradicted constants-only expectations, each tagged with its evidence. | `DrillRunner.exe`: 1,500 scenarios, **1,472 pass / 0 fail / 28 unknown**; unknowns are mostly recasts whose window opening isn't modelled |
 | Live host, new layer | Works with native clients. `DATAHOST_MODE=all`: the World composes every envelope, bit-identical to the old host, all verifiers pass. `DATAHOST_MODE=sim`: MatchSim drives gameplay; real client presses played a 2v2 to 3-1 with 0 client errors. | Runs listed under "Live runs" |
-| Live drills | All 28 champions, no battlerites: 960/965 live vs offline-passing drills (986 total, 21 offline-unknown). Five live-only differences listed in open problem 1. | live-drill table in `dataserver/README.md` |
+| Live drills | All 28 champions, no battlerites: 964/965 live vs offline-passing drills (986 total, 21 offline-unknown). Remaining live-only difference in open problem 1. ServerInterruptCounter drills 2/2. | live-drill table in `dataserver/README.md` |
 | Whole-match agreement | Partial. A simulated round stays in step with the original for ~4–5 s median before a missed event cascades. Deaths from missed heals lead. | `MatchGate.exe`, `outputs/Data host - match gate.json` |
 
 Nothing from November 29 is committed. Everything is in the working tree on `main`.
@@ -54,27 +54,17 @@ The manual launcher ([Play private 2v2.cmd](../../outputs/Play%20private%202v2.c
 
 ## Open problems, highest value first
 
-1. **Live drills (Nov 30): all 28 champions run live; 960/965.** The table is in [`dataserver/README.md`](dataserver/README.md). The sim host accepts any champion: `dataserver/Host/HostRoster.cs` uses two erased partial hooks in `MixedArenaHost` (`DataArgs`, `DataSeats`). The default build is method-identical apart from compiler-generated lambda ordinals.
-   - A seat outside the `ArenaChampion` enum enters as an unused placeholder enum champion with the Alchemist default wardrobe; the legacy room keeps that placeholder for match rules.
-   - The clients get the real champion: opening roster, hero wire type and row schema from `NetworkStructure`, and the owner ability table from `ArenaOwnerKits.KitFromDefinitions` over `Gameplay.go.bin`. The table includes the cast objects' recast abilities and the placeholder's rows unbound.
-   - Derived default cosmetics (`VictoryPose_<Folder>_00`, `<Folder>_Standard_Weapon01`, `Outfit_<Folder>_01`) equal all 9 hand-entered `WardrobeFor` rows. They are not applied yet: new seats keep the Alchemist default like Alysia/Lucie/Zander/Sirius/Poloma/Ulric.
+1. **Live drills (Nov 30, late): all 28 champions run live; 964/965.** The table and the per-fix evidence are in [`dataserver/README.md`](dataserver/README.md) ("Live drills").
+   - Fixed: cast aim now comes from the client frame that carried the cast (Croak FrogLeapRecast, Ezmo Shackle edge); a command's cast intake runs before its movement (`SeatInput.PressCommandIndex`, Jamila Elusive Strike charged windup creep; retail v409 trace via `Feel/CastTrace.exe`); `LastCommandTime` keeps advancing through displacements (retail); Wind Bomb's pull ends on the landing point (Taya EnemyCenter).
+   - ServerInterruptCounter exercised live (`drill_schedule.py --sic`, `score_sic_drills.py`): interrupt by stun and refused predicted cast, 2/2, client cancels like the Thorn v410 recordings.
+   - Data-roster seats get the derived default cosmetics in their init user rows (`HostAll.ApplyWardrobe`).
+   - **Open (decision):** Varesh HandOfPunishment EX EnemyBehindWall misses live because the live target (Ashka, SpellCollisionRadius 0.55) is 5 cm thinner than the offline TutorialDummy (0.6); wall and contact fall on the same tick offline. Server rule is the same; choose between moving the behind-wall target or scoring with the live target's radius.
+   - The sim host's counted presses come from the client cast counter; the scripted observer's own input direction sometimes carries (1,0) on single frames (seen as `move-frame` lines in drill logs); harmless now that intake precedes movement, but unexplained.
 
    Offline: 1,500 scenarios, 1,472 pass / 0 fail / 28 unknown.
-   - Retail client intake, a 2-tick send delay, and `duration:` checks that measure the real removal.
-   - Replacement chains are followed (v409+v410: GradualSlow 91 same-tick replacements in 2,069). This is why Oldur SandStruck now passes.
-   - Buff expiry rule B2b (Effects).
 
-   Observer: a held chain key is released once the client's cast counter moves.
-
-   **Open (5 live-only fails):**
-   - Post-dash creep of 0.4–0.5 m: Croak FrogLeapRecast Self, Jamila ElusiveStrikeCharged Self.
-   - Taya WindBomb EnemyCenter: knockback 1.0 m vs 0.
-   - Varesh HandOfPunishment EX behind the wall: no hit.
-   - Ezmo Shackle at the range edge: no hit.
-
-   Not yet exercised live: `ServerInterruptCounter`.
 2. **Whole-match divergence.** Missed heals cause early deaths in the sim (shard pads, arena items). Then the extra knockbacks and recast windows the match gate lists.
-3. **Snapshot bursts on the live sim host.** Average tick cost is ~3.6 ms; spikes up to 60–80 ms (GC/JIT suspected). Not fixed. Unreliable snapshots with acked baselines are not done either.
+3. **Snapshot bursts on the live sim host: mostly fixed.** The host now profiles whole ticks (`tick-spike` lines), pre-JITs its libraries, uses SustainedLowLatency GC and runs at High priority. Ticks over 10 ms per session: 824 → 8-10; over 20 ms: 83 → 2-3 (README "Live drills"). The cause was mostly CPU contention with the four clients on the same machine, not GC. Left: about one gen-0 GC every 3 ticks (allocation-heavy per-recipient envelope composition: parse, re-encode, LINQ), first-use JIT of retail MergedUnity code on first casts, and unreliable snapshots with acked baselines (not done). FeelProbe's client-side numbers are confounded today: every run since the first of this session has clients at half the frame rate (frame dt p50 11.4 ms vs 5.8 ms yesterday, also with an unchanged host), so receive spacing must be compared within one day: p5 10.4 ms (no warm-up/priority) → 13.1 (warm-up) → 17.5 (warm-up + priority); retail 26.6.
 4. **Retail server code as the cast backend.** `DATAHOST_CAST=retail` runs the retail ability state machine and walk step in MatchSim (`RetailServer/CastBackends.cs`). On its own cast gate it beats the library (full pass 79.1% vs 69.0%). End to end it is still worse (v409: diverges ~11 ticks sooner, IsCasting −3.5 points), because recast windows, cooldown boosters and battlerite recasts were server parts Stunlock never shipped. Next step: feed the library's recast and booster handling into the retail backend. Library stays default. Comparison runs: `outputs/Data host - match gate cast-backend {lib,ret}{410,409}.json`.
 5. **Battlerites without evidence.** Many rites were never equipped in any recording. They are scripted from retail constants but unverified. More replays would close these directly. November 30 closed a batch (newly equipped: Destiny 7, Varesh 7, Taya 4, Shen Rao 5, Iva 4, Jumong 4, Shifu 3, Pearl 2, Croak 1, Ezmo 1) and corrected Cross Cut, Meditation, Rejuvenating Shot, Keep Away, the Pinball damage index and Shatter energy; the census and the README fold section list what was confirmed and what is still open. Training dummies show no buffs (no position on the wire), so rite debuffs in training stay unscored; private matches score them.
 6. **Exactness work lists** (`build_exact.ps1 -Run`): real (non-rounding) failures: Projectile 46, Strikes 23, Movement 241 objects, Cast 1,525 (872 are the cosmetic cast-bar clock; ~487 fixed by per-player latency).

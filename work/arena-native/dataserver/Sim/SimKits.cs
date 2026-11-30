@@ -372,6 +372,10 @@ namespace DataHost.Sim
                         {
                             float lerp = 0; if (e.Payload != null && e.Payload.Has("LerpFactor")) lerp = e.Payload.Float("LerpFactor");
                             var d = Displacement.Knockback(DisplacementDef.For(type), NowMs, tgt.Position, e.Direction, e.Amount, e.Duration, lerp);
+                            // A kit-given TargetPosition (Payload "TargetPosition": Wind Bomb's pull to the landing point, Taya gate 52/52)
+                            // is where the knockback ends: a target standing on the landing point is not moved, not pushed the full range
+                            // along a millimetre-long direction (live Taya Wind Bomb EnemyCenter: 1.0 m pull for a 1 mm cursor offset).
+                            if (e.Payload != null && e.Payload.Has("TargetPosition") && e.Payload["TargetPosition"] is Vector2) { d.TargetPosition = e.Payload.Vec("TargetPosition"); }
                             InstallKnockback(src, tgt, type, d, e.AbilityType, true, "kit:" + (cause != null ? cause.Type.Name : "?"));
                             var ko2 = Objects.LastOrDefault(); if (ko2 != null && ko2.Type == type) { if (lerp != 0) Put(ko2.Net, "LerpFactor", lerp); ApplyPayload(ko2, e.Payload, type.Name); }
                         }

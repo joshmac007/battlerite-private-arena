@@ -130,6 +130,11 @@ Ranked by expected player impact × evidence. "Sim" means `DATAHOST_MODE=sim` (M
    keep the tick under 10 ms. Send each envelope as soon as its tick is computed rather than in batches. Call
    `timeBeginPeriod(1)` (Windows 10 2004+ and Windows 11 timer resolution is per process; without it `Sleep(1)` is about
    15.6 ms). Stamp `ms` from the stopwatch (see item 6).
+   *2026-11-30 (late), live sim host:* whole-tick profiling (`tick-spike` lines: stage split, `other` remainder, GC collections in the
+   tick) showed most 15-70 ms ticks had no GC and no stage cost: the four clients on the same machine preempted the host. The host now
+   runs at High priority, pre-JITs the DataHost/kit/host methods and uses SustainedLowLatency GC. Ticks over 10 ms: 824 -> 8-10 per
+   session; over 20 ms: 83 -> 2-3; tick mean 6.4 -> 2.9 ms (dataserver README "Live drills"). Still open: ~1 gen-0 GC per 3 ticks
+   (per-recipient parse/re-encode), first-use JIT of retail code, encoding the sim World once per tick.
 
 3. **Casts start from held-button edges, not from the client's cast counter (legacy and sim).** Retail clients predict
    the cast one frame after the press (10.9 ms) and send cast slot `#Xd.#a` plus counter `#Xd.#c`. While the hero is busy

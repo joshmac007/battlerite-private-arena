@@ -167,7 +167,10 @@ def observe(d, check, seat, offline_meta):
             return ("num", max(vals) if vals else None, start)
         dist = [((x - x0) ** 2 + (y - y0) ** 2) ** .5 for (r, ms, x), (_, _, y) in zip(xs, ys) if r > after and x is not None and x0 is not None]
         if check == "knockback":
-            return ("word", "yes" if dist and max(dist) > 0.3 else "no", start)
+            # offline counts the Knockback the hit installs even when it moves the target 0 m (Wind Bomb on its landing point):
+            # a Knockback object spawned on the hero is a knockback too
+            kb = any(t == "Knockback" and tg == entity for (r, i, t), tg in zip(d["spawns"], d.get("targets") or []) if r > after)
+            return ("word", "yes" if (dist and max(dist) > 0.3) or kb else "no", start)
         return ("num", round(max(dist), 2) if dist else None, start)
     if check == "caster.displacement":
         xs, ys = series(d, 0, "X"), series(d, 0, "Y")

@@ -356,6 +356,13 @@ namespace DataHost.Kits.Taya
             var u = dist > 1e-4f ? dir / dist : new Vector2(1, 0);
             int mode = (int)TayaKit.Measured.WindBombPullMode;
             Vector2 to = mode == 0 ? at : mode == 1 ? target.Position + u * range : target.Position + u * Math.Max(0, Math.Min(range, dist - o.Type.Single("KnockbackMinDistance")));
+            if (mode == 0)
+            {   // the pull ends on the landing point (TargetPosition), however close the target stands to it
+                var d0 = V2.Norm(dir);
+                ctx.Emit(new KitEffect { Kind = KitEffectKind.Knockback, Source = o.Owner, Target = target.Id, TypeId = o.Type.TypeId("KnockbackType"), Duration = o.Type.Single("KnockbackDuration"), Amount = range,
+                    Position = to, Direction = d0, Cause = o.Id, AbilityType = o.AbilityType, Note = "WindBombPull" }.With("TargetPosition", to));
+                return;
+            }
             d.Knockback(ctx, o, target, o.Type.TypeId("KnockbackType"), dir, range, o.Type.Single("KnockbackDuration"), to, "WindBombPull");
         }
     }
