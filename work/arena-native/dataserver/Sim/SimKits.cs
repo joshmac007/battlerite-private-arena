@@ -100,7 +100,7 @@ namespace DataHost.Sim
             if (o.Buff != null) { ko.State["Duration"] = (float)o.Buff.Duration; ko.State["Stacks"] = o.Buff.Stacks; if (o.Buff.Def.Type.Is("Slow")) ko.State["SlowFactor"] = (float)o.Buff.SlowFactor; }
             // KitApi: State = type defaults + the synced spawn fields (Spawn writes them before KitSpawn)
             if (o.Net != null)
-                foreach (var f in new[] { "Position", "StartPosition", "TargetPosition", "Direction", "Range", "Duration", "LifeTime", "Radius", "SlowFactor", "Stacks" })
+                foreach (var f in new[] { "Position", "StartPosition", "TargetPosition", "Direction", "Range", "Duration", "LifeTime", "Radius", "SlowFactor", "Stacks", "TargetHit", "FiredFrom", "LastTargetHit" })
                 {
                     if (!o.Net.Has(f)) continue;
                     try
@@ -112,6 +112,7 @@ namespace DataHost.Sim
                             case Gameplay.GameValueType.Int: { int x = v; ko.State[f] = x; break; }
                             case Gameplay.GameValueType.Vector2: { Vector2 x = v; ko.State[f] = x; break; }
                             case Gameplay.GameValueType.Bool: { bool x = v; ko.State[f] = x; break; }
+                            case Gameplay.GameValueType.GameObjectId: { Gameplay.GameObjects.GameObjectId g = v; if (g.Index != 0) ko.State[f] = new EntityId((int)g.Index, g.Generation); break; }
                         }
                     }
                     catch (Exception) { }

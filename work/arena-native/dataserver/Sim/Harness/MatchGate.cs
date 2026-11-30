@@ -108,7 +108,7 @@ static class MatchGate
                     int kid = -1; if (kf != null) try { GameObjectId g = kf.Value; kid = (int)g.Index; } catch { }
                     rec.OrbKills.Add(new KeyValuePair<int, int>(t.Number, kid));
                 }
-                RChamp c; if (live.TryGetValue(r.Index, out c) && c.Gen == r.Record.Generation) { c.RemoveTick = t.Number; live.Remove(r.Index); }
+                RChamp c; if (live.TryGetValue(r.Index, out c) && c.Gen == r.Record.Generation) { c.RemoveTick = t.Number; live.Remove(r.Index); bss.Remove(r.Index); }
                 RSpawn s; long k = ((long)r.Index << 8) | (uint)r.Record.Generation; if (spawnByKey.TryGetValue(k, out s)) { s.RemoveTick = t.Number; spawnByKey.Remove(k); }
             }
             foreach (var e in t.Spawned)
@@ -136,7 +136,9 @@ static class MatchGate
             foreach (var c in live.Values)
             {
                 var e = w.Entity(c.Index); if (e == null) continue;
-                int[] rites; if (c.Rites.Length == 0 && bss.TryGetValue(c.Index, out rites)) c.Rites = rites;
+                // Keep updating Rites from BattleriteStateSystem while drafting before fight start (v409 250729-183454 r1:
+                // Stalker swapped to FiringMechanismUpgrade at t2003 before fight start t2781; freezing the first non-empty set missed the swap)
+                int[] rites; if (bss.TryGetValue(c.Index, out rites)) c.Rites = rites;
                 var s = new Sample { Health = F(e, "Health", 0), Energy = F(e, "Energy", 0), Shield = F(e, "Shield", 0), Speed = F(e, "MovementSpeed", 0), Clock = F(e, "CastingAbilityCastTime", 0),
                     LastCmd = F(e, "LastCommandTime", 0), Mrh = F(e, "MaxRecoveryHealth"), Rage = F(e, "Rage", 0), Dead = B(e, "IsDead"), Imp = B(e, "IsMovementImpaired"), Intr = B(e, "IsInterrupted"), Rot = B(e, "IsRotationImpaired"),
                     Casting = B(e, "IsCasting"), CAIsCasting = B(e, "CastingAbilityIsCasting"), Mounted = B(e, "IsMounted"), CAType = TypeOf(e, "CastingAbilityType"),
@@ -174,7 +176,12 @@ static class MatchGate
         var rels = rec.Spawns.Where(s => s.OwnerIdx == c.Index && s.Tick >= rd.Start && s.Tick <= rd.End && s.AbilityType != 0).Where(s =>
         {
             var a = lib.Get(s.AbilityType); if (a == null || a.CastObject == 0) return false;
-            if (a.CastObject == s.TypeId) return true; RetailType t; if (!lib.Catalog.TryGet(s.TypeId, out t) || !t.Is(a.CastObject)) return false;
+            int expected = a.CastObject;
+            // Recastable cast-object wrappers (RainOfArrowsRecast -> RainOfArrowsThrow, BlackArrowRecast -> BlackArrow,
+            // SteadyShotRecast -> SteadyShot) never reach the wire; unwrap to their inner CastObject so Plan fits latency and Aim/Cursor.
+            RetailType co0;
+            if (lib.Catalog.TryGet(expected, out co0) && co0.Is("Recastable")) { int inner = co0.TypeId("CastObject"); if (inner != 0) expected = inner; }
+            if (expected == s.TypeId) return true; RetailType t; if (!lib.Catalog.TryGet(s.TypeId, out t) || !t.Is(expected)) return false;
             // a subtype spawned as an earlier object of the same ability ends is that object's follow-up, not a cast (TrapperUpgrade:
             // BearTrapThrowSecond on the BearTrapThrow landing tick)
             return !rec.Spawns.Any(x => x.OwnerIdx == s.OwnerIdx && x.AbilityType == s.AbilityType && x.Tick < s.Tick && x.RemoveTick == s.Tick);
@@ -529,7 +536,7 @@ static class MatchGate
                     if (recordedInput && rec.Frames.Count > 0) { int best = 0; for (int q = 0; q < rd.Champs.Count; q++) if (rd.Champs[q].LocalTicks > best) { best = rd.Champs[q].LocalTicks; localSeat = q; } }
                     if (traceRec != null && rec.Name.Contains(traceRec)) Out.WriteLine("local ticks: " + string.Join(", ", rd.Champs.Select(x => x.Name + "=" + x.LocalTicks + "/" + x.S.Count)));
                     var slotMap = localSeat >= 0 ? SlotMap(rec, rd, rd.Champs[localSeat], champs[localSeat]) : new Dictionary<int, int>();
-                    int frameCursor = 0; int lastLocalCounter = -1;
+                    int frameCursor = 0; int lastLocalCounter = -1; float lastLocalAimLen = 5f;
                     int mapPickups = useMapPickups ? sim.AddMapPickups() : 0;   // real shard pads from Maps/<guid>.smo (health and energy)
                     if (mapPickups == 0) foreach (var site in shardSitesByMap[rec.Map]) sim.AddPickupSite(site);
                     sim.PickupReach = reachByMap[rec.Map];
@@ -580,8 +587,9 @@ static class MatchGate
                                     {
                                         var fr = rec.Frames[fc]; inp.Commands.Add(new MoveCommand(fr.Move, fr.Duration, fr.End));
                                         if (fr.Ints.Length > 2 && fr.Ints[2] > counter) { if (counter >= 0 && fr.Ints[2] > counter) slot = MapSlot(slotMap, fr.Ints[0]); counter = fr.Ints[2]; }
-                                        if (!float.IsNaN(fr.TailA)) inp.AimLength = fr.TailA;
+                                        if (!float.IsNaN(fr.TailA)) lastLocalAimLen = fr.TailA;
                                     }
+                                    inp.AimLength = lastLocalAimLen;
                                     if (fc > frameCursor) { var prevFr = frameCursor > 0 ? rec.Frames[frameCursor - 1] : null; if (prevFr != null && prevFr.Ints.Length > 2 && rec.Frames[frameCursor].Ints.Length > 2 && rec.Frames[frameCursor].Ints[2] > prevFr.Ints[2]) slot = MapSlot(slotMap, rec.Frames[frameCursor].Ints[0]); }
                                     frameCursor = fc;
                                     if (counter >= 0) { inp.ClientCastCounter = counter; inp.CastSlot = slot; }
