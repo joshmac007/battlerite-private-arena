@@ -140,6 +140,12 @@ def observe(d, check, seat, offline_meta):
         tagged = [sp[0] for sp, tg in zip(d["spawns"], d.get("targets") or []) if tg == entity and sp[0] > after]
         if tagged and (hit_tick is None or tagged[0] < hit_tick):
             hit_tick = tagged[0]
+        # chain drills: the prefix link's projectile can still land after the tested cast object spawned (Jade RevolverShot at the
+        # range edge); offline excludes prefix hits by type, so take the tested cast object's own first hit from the server log
+        if offline_meta.get("_inputs", 1) > 1 and co and d.get("hits"):
+            own = [r for r, t, src, tgt, a, note in d["hits"] if tgt == hero and t == co and r > after - 1]
+            if own:
+                hit_tick = own[0]
         if check == "hit":
             return ("word", "yes" if hit_tick is not None else "no", start)
         if check == "hit.tick":

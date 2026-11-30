@@ -90,6 +90,20 @@ internal sealed partial class MixedArenaHost
         foreach(int id in newTypes){
             var kit=build.Invoke(null,new object[]{objects,thorn,id});
             var kitT=kit.GetType();
+            // recast abilities are rows too (the client binds the slot to the recast row while the window is open, HostSim);
+            // KitFromDefinitions only walks Ability1..7, their chains and EX (the legacy host added Poloma's/Raigon's by hand)
+            {
+                var constant=kt.GetMethod("Constant",bf);var fromStock=kt.GetMethod("FromStock",bf);
+                var rowsL=(System.Collections.IList)kitT.GetField("Rows",bf).GetValue(kit);
+                var have=new HashSet<int>();foreach(var a in rowsL)have.Add((int)a.GetType().GetField("Type",bf).GetValue(a));
+                foreach(int ab in have.ToList()){
+                    int co;var cos=(string)constant.Invoke(null,new object[]{objects,ab,"CastObject"});
+                    if(cos==null || !int.TryParse(cos,out co) || co==0 || !objects.ContainsKey(co))continue;
+                    int rc;var rcs=(string)constant.Invoke(null,new object[]{objects,co,"RecastAbility"});
+                    if(rcs==null || !int.TryParse(rcs,out rc) || rc==0 || !objects.ContainsKey(rc) || !have.Add(rc))continue;
+                    rowsL.Add(fromStock.Invoke(null,new object[]{objects,rc,-1,false,false}));
+                }
+            }
             if(((System.Collections.ICollection)kitT.GetField("Groups",bf).GetValue(kit)).Count==0)kitT.GetMethod("BuildGroups",bf).Invoke(kit,null);
             kits[id]=kit;
             // After the swap the legacy writers key the owner table by the placeholder. Its Initializer must carry the real table;
