@@ -1,0 +1,528 @@
+{
+ "output": "Data host - v410 projectile tracks.jsonl",
+ "recordings": [
+  {
+   "recording": "261124-053721.clientreplay",
+   "missingReleases": 0,
+   "decodeErrors": {
+    "object trailing:Index was outside the bounds of the array.": 2687,
+    "actor trailing:Index was outside the bounds of the array.": 416,
+    "actor trailing:Index was out of range. Must be non-negative and less than the size of the collection.\r\nParameter name: startIndex": 1,
+    "object trailing:Index was out of range. Must be non-negative and less than the size of the collection.\r\nParameter name: startIndex": 3
+   },
+   "snapshots": 19556,
+   "objects": 1393
+  },
+  {
+   "recording": "261124-055058.clientreplay",
+   "missingReleases": 0,
+   "decodeErrors": {
+    "actor trailing:Index was outside the bounds of the array.": 319,
+    "object trailing:Index was outside the bounds of the array.": 974,
+    "actor trailing:Index was out of range. Must be non-negative and less than the size of the collection.\r\nParameter name: startIndex": 10
+   },
+   "snapshots": 19195,
+   "objects": 540
+  },
+  {
+   "recording": "261124-060238.clientreplay",
+   "missingReleases": 0,
+   "decodeErrors": {
+    "object trailing:Index was outside the bounds of the array.": 1317,
+    "actor trailing:Index was outside the bounds of the array.": 426,
+    "actor trailing:Index was out of range. Must be non-negative and less than the size of the collection.\r\nParameter name: startIndex": 21,
+    "object trailing:Index was out of range. Must be non-negative and less than the size of the collection.\r\nParameter name: startIndex": 1
+   },
+   "snapshots": 24867,
+   "objects": 766
+  },
+  {
+   "recording": "261126-032744.clientreplay",
+   "missingReleases": 0,
+   "decodeErrors": {
+    "actor trailing:Index was outside the bounds of the array.": 107,
+    "object trailing:Index was outside the bounds of the array.": 43,
+    "actor trailing:Index was out of range. Must be non-negative and less than the size of the collection.\r\nParameter name: startIndex": 2
+   },
+   "snapshots": 2122,
+   "objects": 31
+  },
+  {
+   "recording": "260623-093850.clientreplay",
+   "missingReleases": 0,
+   "decodeErrors": {
+    "object trailing:Index was outside the bounds of the array.": 38,
+    "actor trailing:Index was outside the bounds of the array.": 66
+   },
+   "snapshots": 499,
+   "objects": 20
+  }
+ ],
+ "byObjectType": [
+  {
+   "objectTypeId": 100153,
+   "objectName": "TrickShotLeft",
+   "template": "Projectile",
+   "attributed": false,
+   "objects": 338,
+   "removalClasses": {
+    "hit": 203,
+    "rangeEnd": 126,
+    "wall": 9
+   }
+  },
+  {
+   "objectTypeId": 524050210,
+   "objectName": "TrickShotRight",
+   "template": "Projectile",
+   "attributed": false,
+   "objects": 338,
+   "removalClasses": {
+    "hit": 175,
+    "rangeEnd": 156,
+    "wall": 7
+   }
+  },
+  {
+   "objectTypeId": 574221259,
+   "objectName": "SoulBolt",
+   "template": "Projectile",
+   "attributed": true,
+   "objects": 333,
+   "removalClasses": {
+    "rangeEnd": 103,
+    "hit": 213,
+    "wall": 15,
+    "blocked": 2
+   }
+  },
+  {
+   "objectTypeId": 205791846,
+   "objectName": "Splinter",
+   "template": "Projectile",
+   "attributed": true,
+   "objects": 265,
+   "removalClasses": {
+    "hit": 125,
+    "wall": 6,
+    "rangeEnd": 124,
+    "blocked": 10
+   }
+  },
+  {
+   "objectTypeId": 645237674,
+   "objectName": "Fireball",
+   "template": "Projectile",
+   "attributed": true,
+   "objects": 187,
+   "removalClasses": {
+    "hit": 66,
+    "rangeEnd": 107,
+    "blocked": 11,
+    "wall": 3
+   }
+  },
+  {
+   "objectTypeId": 29,
+   "objectName": "FireStormProjectile",
+   "template": "Projectile",
+   "attributed": false,
+   "objects": 185,
+   "removalClasses": {
+    "hit": 80,
+    "wall": 20,
+    "rangeEnd": 74,
+    "blocked": 11
+   }
+  },
+  {
+   "objectTypeId": 417957450,
+   "objectName": "FireballSecond",
+   "template": "Projectile",
+   "attributed": true,
+   "objects": 138,
+   "removalClasses": {
+    "hit": 47,
+    "blocked": 10,
+    "rangeEnd": 73,
+    "wall": 8
+   }
+  },
+  {
+   "objectTypeId": 1708536024,
+   "objectName": "ToxicBolt",
+   "template": "Projectile",
+   "attributed": true,
+   "objects": 103,
+   "removalClasses": {
+    "rangeEnd": 61,
+    "hit": 39,
+    "blocked": 2,
+    "wall": 1
+   }
+  },
+  {
+   "objectTypeId": 1559217305,
+   "objectName": "HealingPotion",
+   "template": "AOEProjectile",
+   "attributed": true,
+   "objects": 71,
+   "removalClasses": {
+    "noPayload": 71
+   }
+  },
+  {
+   "objectTypeId": 1613158271,
+   "objectName": "DireThornsProjectile",
+   "template": "Projectile",
+   "attributed": false,
+   "objects": 66,
+   "removalClasses": {
+    "hit": 39,
+    "rangeEnd": 22,
+    "blocked": 2,
+    "wall": 3
+   }
+  },
+  {
+   "objectTypeId": 1093610073,
+   "objectName": "IceLance",
+   "template": "Projectile",
+   "attributed": true,
+   "objects": 63,
+   "removalClasses": {
+    "hit": 42,
+    "rangeEnd": 20,
+    "blocked": 1
+   }
+  },
+  {
+   "objectTypeId": 871644270,
+   "objectName": "SoulBoltPixie",
+   "template": "Projectile",
+   "attributed": false,
+   "objects": 46,
+   "removalClasses": {
+    "hit": 26,
+    "rangeEnd": 16,
+    "wall": 3,
+    "blocked": 1
+   }
+  },
+  {
+   "objectTypeId": 840760244,
+   "objectName": "DuplicateTrickShotLeft",
+   "template": "Projectile",
+   "attributed": false,
+   "objects": 42,
+   "removalClasses": {
+    "hit": 22,
+    "rangeEnd": 20
+   }
+  },
+  {
+   "objectTypeId": 624923570,
+   "objectName": "DuplicateTrickShotRight",
+   "template": "Projectile",
+   "attributed": false,
+   "objects": 42,
+   "removalClasses": {
+    "rangeEnd": 22,
+    "hit": 20
+   }
+  },
+  {
+   "objectTypeId": 1610903509,
+   "objectName": "TrickShotSingleProjectile",
+   "template": "Projectile",
+   "attributed": false,
+   "objects": 38,
+   "removalClasses": {
+    "rangeEnd": 23,
+    "hit": 13,
+    "wall": 2
+   }
+  },
+  {
+   "objectTypeId": 584792349,
+   "objectName": "DivineShieldProjectile",
+   "template": "Projectile",
+   "attributed": false,
+   "objects": 38,
+   "removalClasses": {
+    "pierceHit": 11,
+    "rangeEnd": 18,
+    "wall": 9
+   }
+  },
+  {
+   "objectTypeId": 1241403055,
+   "objectName": "StormMace",
+   "template": "Projectile",
+   "attributed": true,
+   "objects": 36,
+   "removalClasses": {
+    "rangeEnd": 11,
+    "hit": 22,
+    "blocked": 1,
+    "wall": 2
+   }
+  },
+  {
+   "objectTypeId": 1289574040,
+   "objectName": "SeismicShock",
+   "template": "Projectile",
+   "attributed": true,
+   "objects": 34,
+   "removalClasses": {
+    "hit": 23,
+    "rangeEnd": 9,
+    "wall": 2
+   }
+  },
+  {
+   "objectTypeId": 621307373,
+   "objectName": "MalevolentSpirit",
+   "template": "BouncingProjectile",
+   "attributed": true,
+   "objects": 31,
+   "removalClasses": {
+    "hit": 18,
+    "rangeEnd": 10,
+    "wall": 3
+   }
+  },
+  {
+   "objectTypeId": 78542358,
+   "objectName": "EntanglingRootsProjectile",
+   "template": "Projectile",
+   "attributed": true,
+   "objects": 29,
+   "removalClasses": {
+    "guideContact": 17,
+    "rangeEnd": 10,
+    "wall": 2
+   }
+  },
+  {
+   "objectTypeId": 541112097,
+   "objectName": "PanicFlask",
+   "template": "Projectile",
+   "attributed": true,
+   "objects": 29,
+   "removalClasses": {
+    "rangeEnd": 11,
+    "hit": 17,
+    "blocked": 1
+   }
+  },
+  {
+   "objectTypeId": 1552111764,
+   "objectName": "SmiteProjectile",
+   "template": "Projectile",
+   "attributed": true,
+   "objects": 29,
+   "removalClasses": {
+    "hit": 17,
+    "rangeEnd": 9,
+    "wall": 1,
+    "blocked": 2
+   }
+  },
+  {
+   "objectTypeId": 1782236708,
+   "objectName": "GrandConjuration",
+   "template": "Projectile",
+   "attributed": true,
+   "objects": 28,
+   "removalClasses": {
+    "pierceHit": 16,
+    "rangeEnd": 10,
+    "wall": 2
+   }
+  },
+  {
+   "objectTypeId": 1785016253,
+   "objectName": "CannonShot",
+   "template": "Projectile",
+   "attributed": false,
+   "objects": 28,
+   "removalClasses": {
+    "hit": 28
+   }
+  },
+  {
+   "objectTypeId": 110760197,
+   "objectName": "SmiteProjectileSecond",
+   "template": "Projectile",
+   "attributed": true,
+   "objects": 26,
+   "removalClasses": {
+    "hit": 14,
+    "blocked": 2,
+    "rangeEnd": 9,
+    "wall": 1
+   }
+  },
+  {
+   "objectTypeId": 618024029,
+   "objectName": "SpiritGuide",
+   "template": "Projectile",
+   "attributed": true,
+   "objects": 25,
+   "removalClasses": {
+    "guideContact": 21,
+    "rangeEnd": 3,
+    "blocked": 1
+   }
+  },
+  {
+   "objectTypeId": 2068321058,
+   "objectName": "SmiteProjectileThird",
+   "template": "Projectile",
+   "attributed": true,
+   "objects": 22,
+   "removalClasses": {
+    "rangeEnd": 2,
+    "hit": 18,
+    "wall": 2
+   }
+  },
+  {
+   "objectTypeId": 1344667619,
+   "objectName": "StackedDeckLeft",
+   "template": "Projectile",
+   "attributed": false,
+   "objects": 20,
+   "removalClasses": {
+    "rangeEnd": 9,
+    "wall": 5,
+    "hit": 6
+   }
+  },
+  {
+   "objectTypeId": 342726782,
+   "objectName": "StackedDeckRight",
+   "template": "Projectile",
+   "attributed": false,
+   "objects": 20,
+   "removalClasses": {
+    "rangeEnd": 10,
+    "hit": 6,
+    "wall": 4
+   }
+  },
+  {
+   "objectTypeId": 1736058159,
+   "objectName": "StackedDeckProjectile",
+   "template": "Projectile",
+   "attributed": false,
+   "objects": 20,
+   "removalClasses": {
+    "rangeEnd": 9,
+    "hit": 11
+   }
+  },
+  {
+   "objectTypeId": 544518831,
+   "objectName": "MalevolentSpiritSecond",
+   "template": "BouncingProjectile",
+   "attributed": false,
+   "objects": 16,
+   "removalClasses": {
+    "hit": 16
+   }
+  },
+  {
+   "objectTypeId": 37028856,
+   "objectName": "SlicingWindsProjectile",
+   "template": "Projectile",
+   "attributed": false,
+   "objects": 14,
+   "removalClasses": {
+    "rangeEnd": 4,
+    "pierceHit": 9,
+    "wall": 1
+   }
+  },
+  {
+   "objectTypeId": 408290768,
+   "objectName": "BlazeFireballProjectileHeavy",
+   "template": "Projectile",
+   "attributed": true,
+   "objects": 14,
+   "removalClasses": {
+    "hit": 7,
+    "rangeEnd": 6,
+    "wall": 1
+   }
+  },
+  {
+   "objectTypeId": 705462423,
+   "objectName": "AegisOfValor",
+   "template": "CurveProjectile",
+   "attributed": true,
+   "objects": 9,
+   "removalClasses": {
+    "guideContact": 6,
+    "blocked": 1,
+    "noPayload": 2
+   }
+  },
+  {
+   "objectTypeId": 988185825,
+   "objectName": "LawBringerProjectile",
+   "template": "Projectile",
+   "attributed": false,
+   "objects": 9,
+   "removalClasses": {
+    "hit": 6,
+    "rangeEnd": 3
+   }
+  },
+  {
+   "objectTypeId": 1102358322,
+   "objectName": "PolarBarrierProjectileAlt",
+   "template": "Projectile",
+   "attributed": false,
+   "objects": 8,
+   "removalClasses": {
+    "rangeEnd": 2,
+    "other": 6
+   }
+  },
+  {
+   "objectTypeId": 465423928,
+   "objectName": "GrandConjurationDuplicate",
+   "template": "Projectile",
+   "attributed": false,
+   "objects": 7,
+   "removalClasses": {
+    "pierceHit": 4,
+    "rangeEnd": 3
+   }
+  },
+  {
+   "objectTypeId": 240426655,
+   "objectName": "CrescentGale",
+   "template": "Projectile",
+   "attributed": true,
+   "objects": 2,
+   "removalClasses": {
+    "hit": 2
+   }
+  },
+  {
+   "objectTypeId": 1083345687,
+   "objectName": "SoulTransfer",
+   "template": "Projectile",
+   "attributed": true,
+   "objects": 1,
+   "removalClasses": {
+    "wall": 1
+   }
+  }
+ ],
+ "totalAttributed": 1475,
+ "totalUnattributed": 1275
+}

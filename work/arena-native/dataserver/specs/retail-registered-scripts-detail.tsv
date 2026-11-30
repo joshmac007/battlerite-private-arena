@@ -1,0 +1,1402 @@
+typeId	objectName	scriptClass	ilInstructions	flags	dataNamesReferenced
+1001113777	DuelPhase	#f.#bK	2		
+100153	TrickShotLeft	#f.#OR	65		EffectState,ImpactEffectAlly,MissEffect,Position,ProjectileEffect,Target
+1001566141	CampaignTaskBase	#f.#6K	32		Ability
+1001647684	SDraftChampionPicking	#f.#dT	0		
+1001830484	IlluminationBuff	#f.#LA	8		Effect,EffectState
+1003213595	ToxinMuck	#f.#He	82		EffectState,ImpactEffect,TargetAllyEffect,TargetEnemyEffect,TargetPosition,ThrowEffect
+1005652473	TrialEnergy_Task_Wave1_JunkShot	#f.#KH	122	writesState	Ability,Age,EnemyBurstCount,Player,TaskInfo,TaskListDelay,TotalUnits,UnitsDeadThisWave
+1006312234	ToxinBlades	#f.#ow	8		Effect,EffectState
+1006750817	LobbyCreatingMatchPhase	#f.#hT	55		Duration,StartDuration,StartingMatch,Time
+1006915546	FadeCameraTransition	#f.#Hx	432	curve,writesState	CameraColorOverlayFactor,CameraOverlayColor,CameraRenderType,CameraRenderType_Unknown,CouldBeVisibleThisFrame,FadeColor,FadeCurve,FadeFromSolidColorDuration,FadeToSolidColorDuration,FullColorExposureMax,FullColorExposureMin,SolidColorDuration,SourceCamera,StartTransitionDelay,TargetCamera,TransitionIsDone,TransitionStartTime,UseRealTimeSpace
+1007309409	LoadingConnectingPhase	#f.#Hz	674	writesState	Arena,AutoDestroy,CameraLayer_Cinematic,CameraTransition_Fade,CinematicBlackDuration,CinematicDuration,CinematicFadeFromBlackDuration,CinematicFadeToBlackDuration,CinematicPreset_Intro,ConnectedMessage,DelayedSpawnCalled,Duration,ForceShowShards,ForceStart,IsExitingCinematic,IsInCinematic,ServerSoonShutdownWarning,ShardManager,ShowCinematic,SolidBlackCamera,StillWaitingForPlayersText,TimeIntoCinematic,UltimateFanMessage,UseDebugGameMode
+1008194476	RewardsComponent	#f.#iN	18		SendRewards
+1009010056	SpinningBoomerangReturn	#f.#xu	133	writesState	AgeModifier,Effect,EffectState,EndEffect,InitEffect,LastPosition,Position,Radius,Speed,StartPosition
+1009671355	Camouflage	#f.#ye	60	modification	Effect,EffectState,EffectState2,InitEffect,IsHudInvisible,IsModelInvisible
+1009698221	FFACarrotSprint	#f.#S8	51		Effect,EffectState,MountBuff,MountSprintEffect,MountType
+1011967946	RejuvenateBuff	#f.#cA	24		Duration,Effect,EffectState,EndEffect
+1014407920	AncestralSpiritTrigger	#f.#au	119	writesState	Animation,CreateTime,Direction,Duration,Effect,EffectState,TargetEffectAlly,TargetEffectEnemy,TargetEffectState,TargetPosition,Team
+1016148602	SlowmotionTrackerOutOfEnergyJunkShot	#f.#3H	2		
+1016816985	FFAInfoPopupSlowMotionBase	#f.#pab	163		Ability,ArrowPosition_Horizontal,ArrowPosition_Vertical,AutoAddKeybind,Delay,HideAbilityHotkey,Icon,InfoDataList,InfoPopupAbility,InfoPopupImage,InfoPopupText,SlowmoDuration,SlowmotionTimer,Text,UnlockedCameraModification
+1017640624	AerialStrikeDebuff	#f.#BC	205	curve,modification,writesState	Age,Animation,CameraHeight,CameraHeightOffset,CameraOffsetModification,CreateTime,FlyDuration,Height,HeightCurve,HeightFactor,HeightModification,StartHeight
+1020253388	AegisOfValorBuff	#f.#FT	9		Effect,EffectState
+1021848576	Unit	#f.#3V	0		
+1024716100	ArenaEquipmentUnholyWarBladeItem	#f.#bhb	0		
+1025230563	DefensiveMatrix	#f.#dG	49		BuffEffect,Effect,EffectState,EffectState2,SwitchEffect,SwitchEffect2
+1025818540	TractorBuff	#f.#sv	24		EffectState,EnemyEffect
+1026630877	RuneSpawner	#f.#Rc	42	writesState	Age,Effect,EffectState,Percent,SpawnTime
+1026835057	KunjuFly	#f.#Pc	174	modification,writesState	EffectState,EndTranceEffect,HudInvisibleModId,HudModification,InitEffect,IsHudInvisible,IsModelInvisible,ModelDirection,ModelInvisibleModId,ModelModification,Position,StartPosition,TargetPosition,TriggerBuff
+1027580093	WarShoutShield	#f.#hf	8		Effect,EffectState
+1027992959	SCT	#f.#YP	0		
+1028441685	ShadowMarkDebuff	#f.#eR	83		ConsumeEffect,ConsumeEffectTarget,Damage,Duration,Effect,EffectState,EndEffect
+1028564040	SnowboardLauncher	#f.#tR	182	writesState	Direction,Effect,EffectState,EffectState2,EndEffect,ForceHideClientSide,InitEffect,Position,SelfDestruct,SendObjectHud,Tilt,UpgradePermafrost
+1029486089	KunjuBuff	#f.#Oc	1		
+1029498819	ShieldDash	#f.#Fe	55		Animation,CreateTime,InitEffect,LoopEffect,LoopEffectState,PreWaitTime,TravelingCompanion
+1029617847	TaskLoweredCooldown	#f.#lH	0		
+103020883	Fleetfoot	#f.#Hc	36		ChannelEffect,Effect,EffectState,UpgradePrecisionStrikes
+1034245439	EggBaseProjectile	#f.#8ib	39		EffectState,ProjectileEffect,ProjectileEffectAlly,ProjectileEffectEnemy
+103896187	WTCPayloadRocket	#f.#xP	36		DestroyEffect,Effect,EffectState,TargetPosition
+1039860663	OverlordBuff	#f.#BN	0		
+1043448354	TastyFishBuff	#f.#OB	8		Effect,EffectState
+1044071488	FFAItemHookProjectile	#f.#x5	279	writesState	ChainBroken,ChainDestroyEffect,ChainEffect,ChainReturnEffect,Direction,Distance,EffectState,EffectState2,OriginalOwner,PlayedChainBreak,Position,ProjectileEffect,StartPosition,TargetPosition
+1044432427	PhantomShadowDashWall	#f.#jU	250	modification,writesState	AimPosition,BuffType,DashAnimation,DashEffect,DashEndAnimation,Direction,EffectState,EndTime,InitEffect,IsDashing,ModelDirection,Position,PreDashAnimation,PreDashEffect,PreWaitTime,Radius,Range,ReStealthEffect,RotationSpeed,StartTime,UpgradeAgileShadow
+1044583616	RiteOfTheEmperorTransferSpell	#f.#iF	17		ImpactEffect
+1050793290	CameraLayer	Battlerite.CameraLayerClient	1772	writesState	ActiveCameraDataObject,BaseLayer,BoundLayerId,CameraManager,CameraMode,CameraModeType,CameraRenderType_Unknown,CouldBeVisibleThisFrame,DefaultCamera,FocusedCameraMode,HasActiveLayerAbove,InternalTransition,IsInitialized,IsTopFocusedLayer,LayerBelow,LayerState,LayerState_Disabled,LayerState_Enabled,LayerState_TransitioningToDisabled,LayerState_TransitioningToEnabled,SolidBlackCamera,SourceCamera,SourceCameraTag,TargetCamera,TargetCameraTag,TopLayer,TransitionAgainstLayerBelow,TransitionIsDone,TransitionType,UpdateCounter
+1051712613	ArenaEquipmentWindWalkersHasteBuff	#f.#0hb	25		Effect,EffectState,EffectTrigger
+1052653576	ArenaRuneWardBuff	#f.#nib	22		DestroyEffect,Effect,EffectState,FadeEffect
+1053796373	TastyFishObject	#f.#6y	20		AllyEffect,EffectState,EnemyEffect
+1054065875	RampageBuff	#f.#NA	9		Effect,EffectState
+1056030779	WTCMinion	#f.#XO	58		IsDead,MinimapIcon,MinimapIconShow,Position,SpawnEffect
+1057237691	Deceit	#f.#ef	62	modification	Effect,EffectState,EffectState2,InitEffect,IsHudInvisible,IsModelInvisible
+1060501417	ArcaneBarrierBuff	#f.#bB	91		Direction,MeleeEffectId,Position,ReflectEffectId
+1061405897	MeleeMinionAttack	#f.#9V	0		
+1062298023	WaveSpawnerBase	#f.#fH	75		IsDead,LastUnitArrowMinRange,LastUnitGoalArrow,LastUnitId,Player,Position
+1063108181	Crusade	#f.#TM	39		Animation,EffectState,EndTime,InitEffect,LoopEffect,PreWaitTime,StartTime
+1066052270	FFAExplosiveBarrelObject	#f.#69	148	writesState	DeathEffect,Direction,Effect,EffectInit,EffectState,EffectTrigger,Position,Target,TriggerExplosion
+1066623147	ForestSanctuaryBuff	#f.#pG	83	writesState	BuffSource,Direction,Distance,Effect,EffectState,Position,StartPosition,TargetPosition
+1066846729	UpgradeHUD	#f.#hw	152		AbilityType,HideDisabledAbilityRites,IsDisabled,UpgradeAbilitySlot
+1067269085	FFATemporalStrikeDash	#f.#3fb	66	modification	Animation,Effect,EffectState,EndEffect,EndTime,InitEffect,IsHudInvisible,IsModelInvisible,StartTime
+1069225485	RetributionAimPreview	#f.#wC	150		AimPosition,BonusRange,CastAbilityTypeId,CharacterId,CharacterPosition,FakeRadius,MaxRange,MinRange,Radius,Range,UpgradeHeadlongRush
+1070070785	StormBoltAimPreview	#f.#Cdb	98		AimPositionOffset,BonusRange,CastAbilityTypeId,CharacterId,CharacterPosition,Radius,Range,UpgradePuppeteer
+1072981301	TrialHealth_Volcano	#f.#4G	37		ImpactEffect,TargetAllyEffect,TargetEnemyEffect,TargetPosition
+1074281413	RecreateBuff	#f.#bA	8		Effect,EffectState
+1074372198	MarkoftheWildDebuff	#f.#PY	8		Effect,EffectState
+1077803229	ShadowFuryBuff	#f.#FA	0		
+107860035	KunjuFleetfoot	#f.#At	8		ChannelEffect,EffectState
+1080653258	SlowmotionTrackerDisablingShotSiriusUlt	#f.#3I	0		
+1080741009	SpawnStep	#f.#DE	14		Camera_Duration
+1083345687	SoulTransfer	#f.#5	14		EffectState,ProjectileEffect
+1084659222	FFADeathHealLink	#f.#Reb	93	writesState	AreaSpell,Direction,Distance,EffectState,LeashEffectAlly,LeashEffectState,Position,StartPosition,TargetPosition,TickEffect
+1087686144	IceLanceSpecialAimPreview	#f.#e	98		AimPositionOffset,BonusRange,CastAbilityTypeId,CharacterId,CharacterPosition,Radius,Range,UpgradePiercingLance
+1088096463	FFAStatsBoosterHeartBuff	#f.#YY	24		BuffType,Effect,EffectState
+1089624206	InfestAllyBuff	#f.#pB	8		Effect,EffectState
+1089889183	CompanionCallHomingProjectile	#f.#Nu	185	writesState	AgeModifier,Direction,Effect,EffectState,InitEffect,LastPosition,Position,Radius,Speed,StartPosition
+1089958696	CryogenicLanceUpgrade	#f.#lR	0		
+1092626405	BotIntroductionStepBase	#f.#wE	3		
+1092904491	Incapacitate	#f.#Jc	34		CreateTime,Duration,Effect,EffectState,StunAnimation
+1093610073	IceLance	#f.#pP	70		Effect,EffectState,Position,ProjectileEffect,Target,UpgradeCryogenicLance
+1094075288	Ticks	#f.#Wb	76		LastTick,TickCount,TicksDone
+1102358322	PolarBarrierProjectileAlt	#f.#QR	41	writesState	AgeModifier,EffectState,HasHit,ProjectileAllyEffect,ProjectileEnemyEffect
+110269240	Confused	#f.#t	21		Animation,CreateTime
+1102840313	UntouchableBuff	#f.#Ddb	8		ChannelEffect,EffectState
+1103507256	TowerBarrier	#f.#KV	13		Effect,EffectState,EndEffect
+1103520698	FFADrainShieldBuff	#f.#K5	8		Effect,EffectState
+1106963883	FFAOutOfCombatHealBuff	#f.#ZZ	8		Effect,EffectState
+110712030	EatBuff	#f.#9y	8		Effect,EffectState
+1108344431	DragonStormBarragePreFire	#f.#Fcb	82		Age,Duration,Effect,EffectState,OriginalPosition,Position,SpinSpeed
+1108401056	HideWeaponAttachment	#f.#9ib	47		HideShieldEffect,HideShieldEffectState,HideWeaponEffect,HideWeaponEffectState,ShowShield,ShowWeapon
+1110398363	StealthDetectable	#f.#kZ	0		
+1110505162	DuelHud	#f.#aK	973	writesState	AbilityBar_HideEmptySlots,AbilityBarHiddenSlots,ActivePhase,Age,ControlledBy,CurrentRound,DamageBonus,DamageIncrease,Delay,Duration,ElevatorDone,ElevatorTime,Energy,GameMode,Gold,Health,HideEmptyConsumableSlots,HideEmptyEquipmentSlots,HUDHide,HUDShowScoreboard,Icon,IntroDuration,IsArena,IsInCinematic,IsIntroStarted,IsMatchFinished,IsMatchStarted,IsRoundEnding,IsRoundFinished,IsRoundStarted,LastWinningTeam,LastWon,Level,LimitBreakAbility,LoadoutPhase,LockedRounds,MatchState,MaxGold,MaxHealth,MovementSpeed,Name,OverloadEnabled,PostRoundDelay,PostRoundHighlightStart,PostRoundScoreboardStart,PreRoundDuration,PreRoundPhase,RoundsToWin,RoundTime,ShowAbilityBar,Stacks,StartDelay,StartPhase,StartTimeElevator,Team1Characters,Team1RuneKills,Team1Score,Team2Characters,Team2RuneKills,Team2Score
+1110584373	ArachnophobiaSpecialAimPreview	#f.#zB	155		AimPosition,BonusRadius,CastAbilityTypeId,CharacterId,CharacterPosition,MaxRange,MinRange,Radius,Range,SelfCast,UpgradeEggCarrier
+1112644163	Pixie	#f.#xw	127	writesState	AimPositionOffset,DestroyEffect,Direction,Effect,EffectState,GuardianMinDistance,GuardianRadius,InitEffect,MovementFraction,Position
+111315539	DireThornsChannel	#f.#vL	106	writesState	AimPositionOffset,Duration,Effect,EffectState,LastTick,Position,ProjectileType,Radius,Range,TickCount,TicksDone
+1114247788	CharacterRespawnerComponent	#f.#vK	159		GameMode,Player,RespawnTime,Team1Characters,Team1TimeUntilRespawn,Team2Characters,Team2TimeUntilRespawn,TeamSize,TimeOfDeath
+1115567793	StackedDeckBuff	#f.#0S	8		Effect,EffectState
+1118501513	BlackArrowProjectile	#f.#wF	14		EffectState,ProjectileEffect
+111851348	WispLinkEffectEventSpell	#f.#7B	105	writesState	Direction,Distance,Effect,EffectState,FromTarget,Position,StartPosition,TargetPosition,ToTarget
+1119358282	EggBrawlPostMatchPhase	#f.#iV	184		Age,Arena,AutoDestroy,CameraLayer_Cinematic,CameraTransition_Fade,CenterCameraPostMatch,CenteredTopDownCamera,EnablePostMatch,FocusedCameraMode,ObserverRoundStartZoom,PostMatchDuration,StartZoom,UseDebugGameMode,UseDebugPlayAgain
+1120844195	CastSlowAimRotation	#f.#dQ	0		
+1124727148	SuddenDeathFog	#f.#QI	48	writesState	Effect,EffectScale,EffectState,Radius
+1125076027	ArenaStatsBoosterItem	#f.#ehb	5		
+1127847863	Infest	#f.#yE	95		CreateTime,EffectState,EndAnimation,EndEffect,EndTime,HitTarget,InitEffect,LoopEffect,PreWaitTime,StartTime
+1127912632	Javelin	#f.#Kc	14		EffectState,ProjectileEffect
+112801900	FFAMeatHookDash	#f.#1fb	240	writesState	ChainEffect,ChainReturnEffect,DashAnimationEnemy,DashAnimationSelf,Direction,Distance,EffectState,EffectState2,InitEffect,LoopEffect,PlayedChainBreak,Position,PreWaitTime,StartPosition,StartTime,TargetPosition
+1128154862	PickBanSequence	#f.#fT	0		
+1128296862	PhantomCutBuff	#f.#XS	38		Duration,Effect,EffectState,EndEffect
+1128670647	MinionTarget	#f.#wV	0		
+1129456473	TutorialDummyAI_Move	#f.#Q	42	modification	AimDirection,AimDirectionModificationId,AimLength,AimLengthModificationId,Position
+1131497827	StormStruckDebuff	#f.#Acb	395	curve,modification,writesState	Age,Animation,CameraHeight,CameraHeightOffset,CameraOffsetModification,CreateTime,Direction,Duration,Effect,EffectState,EffectStateArea,EndEffect,Height,HeightCurve,HeightFactor,HeightModification,InitEffect,InitialDirection,IsMovementControlled,LesserEyewall,ModelDirection,ModelDirectionModId,Position,Speed,SpinSpeed,UpgradeEyewall
+1136139778	WaveBurstSpawner	#f.#1H	0		
+1137504969	LethalToxinsUpgrade	#f.#gR	0		
+1139440135	TrialHealth_BoulderToss	#f.#PG	75		EffectState,HitEffect,TargetAllyEffect,TargetEnemyEffect,TargetPosition,ThrowEffect
+1140164381	RaidQueenPlacement	#f.#JQ	0		
+1140671883	PlasmaWallLineArea	#f.#6F	297		AllyEffect,Effect,EffectLasting,EffectState,EffectStateHaste,EnemyEffect,Position,Position01,Position02,ProjectileCategoryFilter,ProjectileSlowEffect,ProjectileTargets,Radius,StartPosition,UpgradeLastingPlasma,UpgradePlasmaBooster
+1143712416	Instinct	#f.#4B	26		Animation,EndTime,InitEffect,StartTime
+1143773992	TacticsPhase	#f.#RT	159		ActiveRequests,Duration,FromUserId,StartingMatch,Time,ToUserId
+1150056563	FFAStatsBoosterLeechBuff	#f.#1W	16		Effect,EffectState,Stacks
+115389000	TurretRechargeBuff	#f.#3Y	120		Age,Animation,AnimationDelay,AnimationDuration,Duration,Effect,EffectDelay,EffectInit,EffectState,EffectStateInit,PlayEffect,ReloadEffectDelay
+1154414637	ArcaneCatalyst	#f.#RR	8		Effect,EffectState
+1155532040	AstralBeamBuff	#f.#kf	33		Animation,CreateTime,Effect,EffectState,EndEffect
+1156354576	PBAoEAimPreview	#f.#az	35		CastAbilityTypeId,CharacterPosition,Radius
+1157297903	DuelRaigon_VOListeners	#f.#9I	555	writesState	Age,BakkoId,CurrentRound,InterruptAstral,InterruptAstralRespond,IsDead,IsInterrupted,JadeId,JadePetrified,MatchStart,MatchStartDelay,PetrifyCounter,PetrifyPlayAfterHits,Position,SnipeHits,TransmissionBakko,TransmissionCharacter,TransmissionType,VoiceOver,VoiceOverPlayer,VoiceOverTimer
+115731650	HandOfCorruption	#f.#JC	14		EffectState,ProjectileEffect
+1158667068	Snowboard	#f.#jP	174	modification,writesState	AbilityType,Animation,AnimationEnd,CanRecast,Effect,EffectState,EndTime,Height,HeightCurve,HeightFactor,HeightModification,ImpactEffect,InitEffect,PreWaitTime,StartPosition,StartTime,TravelInitEffect,TravelInitPlayed
+1160175544	FFAPlaceableTurretObject	#f.#ZY	131	writesState	DeathEffect,DestroyedChestEffect,Direction,Effect,EffectState,InitEffect,Position,VisionRange
+1160851924	WrathOfTheTigerDashAimChannel	#f.#yC	210		AimDirection,AimPosition,AimPreviewRadius,CastObject,InitEffect,MapCollisionRadius,MaxRange,MinRange,Position,Radius,Range,UpgradeDragonStrike
+1164405874	PlasmaWallLeashDebuff	#f.#9F	8		Effect,EffectState
+1165176308	ObjectHud	#f.#Vd	878		AbilityCastCount,AbilityInterruptCount,AbilityStateSystem,Age,AimDirection,AimLength,BreastplateBuff,CastingAbilityStartCastTime,CastingAbilityType,CastTime,CCBarInvertDirection,CCBarIsDisabled,CCBarName,CCBarPriority,CCBarPriorityLocal,CCBarShowOnlyLocal,CCBarShowOnlyOwner,CCBarShowOwnerAndTarget,CCBarType,ChannelPercent,ControlledBy,Duration,GameMode,HasTriggered,Health,HideCastBar,HUD_UseExperience,HUDHeight,HudHeightOffset,IsCasting,IsHudInvisible,IsNeutralCharacter,LimitBreakBuff,LoSHudModificationId,MaxHealth,MaxStacks,MountOffset,Name,OverrideCCBarName,Owner,Position,PreWaitTime,SendObjectHud,ShowCCBar,Stacks,SuggestedAbilityBig,SuggestedAbilityId,SuggestedAbilitySlotId,Team,UseBigHealthbar
+1168509017	PlaySlowmoOnDeath	#f.#zX	0		
+1170720740	EmpowerGuidedThrow	#f.#RM	123	writesState	Age,Duration,EffectState,PickUpEffect,Position,StartPosition,Target,ThrowEffect
+1176536188	BouncingProjectile	#f.#Pb	58	writesState	EffectState,FiredFrom,IsDelayingBounce,Position,ProjectileEffect,StartPosition
+1177182695	GoalArrow	#f.#7G	235	writesState	ArrowType,Direction,GoalArrow_Effect_DirectionArrow,GoalArrow_Effect_DirectionArrow_Assault,GoalArrow_Effect_DirectionArrow_Defend,GoalArrow_Effect_Target,GoalArrow_EffectState,GoalArrow_EffectStateTarget,GoalArrow_HideEndArrow,GoalArrow_Target,GoalArrow_WorldPos,Position
+1178645011	SoulBind	#f.#vd	8		Effect,EffectState
+1181560485	ArenaEquipmentUnholyWarBladeDebuff	#f.#8hb	8		Effect,EffectState
+1182721702	MountBuff	#f.#0c	332	modification,writesState	Animation,ControlledBy,CreateTime,DismountEffect,Effect,Effect_Dismount,Effect_Init,Effect_Mounted,EffectState_Dismount,EffectState_Idle,EffectState_Mounted,FootstepEffect,FootstepModification,FootstepRateCurve,FootstepRateCurveType,FootstepRateModification,FootstepRateTypeModification,ForceDefaultMount,ForcedMount,ForceSpecificMount,IdleGameplayEffect,IsModelInvisible,MountDismountEffect,MountEffect,MountInitEffect,MountType,Velocity
+1183308595	BoomBloomProjectile	#f.#LF	14		EffectState,ProjectileEffect
+1186966540	TutorialDummyGrenade	#f.#U	56		EffectState,HitEffect,TargetEnemyEffect,TargetPosition,ThrowEffect
+1187664467	HealthShardLane	#f.#hW	1		
+1188780912	BulwarkBash	#f.#Py	33		Animation,CreateTime,InitEffect,LoopEffect,LoopEffectState,PreWaitTime
+1189396713	SandsOfTime	#f.#lE	105		EffectState,InitEffect,ProjectileEffect,ProjectileHitEffect,ProjectileInitEffect,SandStorm,SandStormBuff
+1190083666	BaseBalloon	#f.#jK	116		ModelAsset,ModelDirection,ModelRotationSpeed,MovementDirection,Position,TurnToMovementDir
+1190323419	ShadowBolt	#f.#Hv	14		EffectState,ProjectileEffect
+1191222558	TremorShockwave	#f.#xA	61	writesState	Direction,EffectState2,Position,StartPosition,TremorEffect
+1191538655	ArenaBot_Rook	#f.#Lab	0		
+1191564783	LawBringerLeap	#f.#PT	136	modification,writesState	AbilityType,AimDirection,Animation,Direction,Effect,EffectState,EffectState2,EndTime,Height,HeightCurve,HeightModification,ImpactEffect,StartTime
+1196096488	ShapeShiftFireball	#f.#vE	14		EffectState,ProjectileEffect
+1198274961	DeadRoots	#f.#KG	266	writesState	Age,CreateTime,Direction,Duration,Effect,EffectState,EndAnimation,EndEffect,ImpactEffect,InitEffect,Position,PreWaitTime,ShowModelTimer,StartEffect,TargetPosition,Ticks,TrailDistance,TrailDistanceFirst,TrailEffect,TrailLastPosition
+1200093703	PreMatchLobby	#f.#7S	69		AllowSameChampionInTeam,CurrentPhase,GameMode,PhaseType,SelectedMap
+1201881457	FFAMeatHookProjectile	#f.#0fb	279	writesState	ChainBroken,ChainDestroyEffect,ChainEffect,ChainReturnEffect,Direction,Distance,EffectState,EffectState2,OriginalOwner,PlayedChainBreak,Position,ProjectileEffect,StartPosition,TargetPosition
+1203409009	FFAExplosiveBarrelRoll	#f.#aab	21		EffectState,HitEffect,InitEffect,ProjectileEffect
+1203461679	DuelJumong_Task_Intro_01_SpaceIntoPosition	#f.#fJ	68		Age,Bot,ChallengerHeader,ChallengerSub,Delay,IntroVo,IsComplete
+1204624245	WindBombWindStreamArea	#f.#NB	45		AllyEffect,AreaEffect,EffectState,EnemyEffect,UpgradeWindStream
+1204795597	ArenaPhase	#f.#iz	17	writesState	Age,AgeStartTime
+1204950615	OtherMinionsIsChanneling	#f.#rQ	0		
+1205240786	SkyStrikeChannelBuff	#f.#XF	619	curve,modification,writesState	Age,AimPosition,AimPreviewRadius,AimStartPosition,AnimationChannel,AnimationFire,AnimationReturn,AnimationTravel,CameraHeightOffset,CameraOffsetModification,CreateTime,DurationChannel,DurationReturn,DurationTravel,Effect,EffectState,FireEffect,HasPlayedFireEffect,Height,HeightCurveChannel,HeightCurveReturn,HeightCurveTravel,HeightModification,LockingTime,MaxRangeSpell,Position,PositionCurveReturn,PositionCurveTravel,Radius,StartPosition,TargetPosition,TravelEffect,TravelEffectReturn,TravelEffectState,UpgradePlasmaRainsFromAbove
+120901538	AegisOfValorPickUp	#f.#CT	32		EffectAlly,EffectEnemy,EffectState
+1210338477	PolarBarrierHelper	#f.#Pjb	0		
+1211004004	HeavenlyStrike	#f.#kB	90	modification	Animation,AttackEffect,Effect,EffectState,EndAnimation,EndTime,Height,HeightCurve,HeightModification,StartTime
+1211227311	Harpoon	#f.#gw	14		EffectState,ProjectileEffect
+1212128294	InsectPossession	#f.#SQ	95		CreateTime,EffectState,EndAnimation,EndEffect,EndTime,HitTarget,InitEffect,LoopEffect,PreWaitTime,StartTime
+1217182498	ScarabEvaluation	#f.#KQ	0		
+12177620	SoaringThunder	#f.#zV	79		EffectState,ImpactEffect,TargetAllyEffect,TargetEnemyEffect,TargetPosition,ThrowEffect
+1217992332	MegaSphereProjectile	#f.#eM	57		Blaster,EffectState,ExplosionEffect,ExplosionEffectBlaster,ExplosionEffectShield,ExplosionEffectSpellblock,ProjectileAllyEffect,ProjectileEnemyEffect,ShieldBlaster,TriggeredExplosion
+1219942142	MusicComponent	#f.#KL	156		CombatMusic,CurrentAmbientTrack,FinalRoundMusic,IsFinalRound,PlayScoreboardMusic,SuddenDeathMusic,SuddenDeathMusicTeam1,SuddenDeathMusicTeam2,TeamHasWon,ThemeTrackPlaylist
+1222831502	LaningModeObjectivePhase	#f.#RV	0		
+1223038258	SpotlightThrow	#f.#BS	139		EffectState,HitEffect,Radius,TargetAllyEffect,TargetEnemyEffect,TargetPosition,ThrowEffectAlly,ThrowEffectEnemy
+122328147	FractalUpgrade	#f.#oR	0		
+1224231052	ArenaInteractBuff	#f.#1gb	344	modification	Age,AimPosition,Animation,Effect,EffectDisenchant,EffectState,EffectStateTarget,IsTNTBarrel,MaxAngle,ModelDirection,MountBuff,Position,RequireHoldButton,TargetObject
+122701728	CompanionCallCancel	#f.#2hb	2		
+1230301359	PoofExplosion	#f.#TS	21		ImpactEffect,Position
+1230476150	ShadowBlackArrow	#f.#BQ	140	modification	AnimationBack,AnimationForward,AnimationLeft,AnimationRight,Direction,Effect,EffectState,EndTime,ImpactEffect,ProjectileDirection,RotationSpeed,StartTime
+1231550835	VillainousChargeMarker	#f.#WI	126	writesState	CastObject,ChargeAbility,ChargeEffect,ChargeMarkerActive,ChargeRadius,Color,EffectState,Position,Radius,Range,StartPosition,TargetPosition,TourokChargePos
+1233803272	SwapCharacterStompLeap	#f.#Wv	97	modification	Animation,EndTime,Height,HeightCurve,HeightModification,ImpactEffect,StartTime,TargetAllyEffect,TargetEnemyEffect,TargetPosition
+1238419164	PlasmaWallSnareDebuff	#f.#fG	8		Effect,EffectState
+1238995545	TremorLeap1	#f.#Uy	120	modification	AbilityType,Animation,AnimationEnd,Effect,EffectState,EndTime,Height,HeightCurve,HeightModification,IsRotationImpaired,StartTime
+1239644819	WTCTourokMeleeLaunch	#f.#VO	111	modification,writesState	AimDirection,AimDirectionOffset,Animation,Direction,EndEffect,EndTime,Height,HeightCurve,HeightModification,RealAimDirection,RealAimDirectionOffset,StartTime
+1239680829	PrismaticStrikeChannel	#f.#4x	23		Animation,CreateTime
+1240111090	GlacialPrismSingleTarget	#f.#UP	0		
+1240409320	WTCGuardianGate	#f.#VM	66	writesState	AllyEffect,EffectState,EnemyEffect,IgnoreElevator,Position
+1241403055	StormMace	#f.#Dt	50		EffectState,HitEffect,ProjectileEffect,StaticImpactEffect,WallEffect
+1241599145	Bash	#f.#Gt	66		ConsumeEffect,Position,SpringBuff,StaticBuff,Target
+1241731822	AshkaLaughChannel	#f.#OI	19		Animation,CreateTime
+1242961827	FigureSkatingUpgrade	#f.#8Q	0		
+1245733812	RiteOfAirObject	#f.#Qw	0		
+1247492234	SmartPing	#f.#Ygb	643	writesState	AbilityKeybind,AbilitySlot,CarrotName,Character,FFAChestObjectBaseOptimized,FFAFakeChestObject,GoldName,HitTarget,IsAirDrop,IsEpicChest,IsLegendaryChest,ItemInventoryType,MapPingColor,MapPingColors,Name,Owner,PingColors,PrimaryTarget,Rarity,SmartPingColor,SmartPingType,Team
+1247743968	CardShieldBuff	#f.#4R	8		Effect,EffectState
+1249016600	RageTicker	#f.#BA	5		IsDead
+1251444930	LobbyConnectingPhase	#f.#gT	144		DelayTime,Duration,EveryoneConnected,TeamsNotConnected,Time,WaitingForPlayers,WaitTime
+1252972965	TrialEnergy_Task_Wave2_SnapShot_Basic	#f.#LH	72		Ability,Age,IsComplete,Player,SpawnMinionsDelay,TaskInfo
+1254295768	BrainBugProjectile	#f.#DA	14		EffectState,ProjectileEffect
+1254354767	ThePrestigeThrow	#f.#IJ	1		
+1254357273	CripplingGooThrow	#f.#yc	75		EffectState,HitEffect,TargetAllyEffect,TargetEnemyEffect,TargetPosition,ThrowEffect
+1255932922	FFAMerchant	#f.#YZ	187	writesState	Direction,Effect,EffectState,InteractionPointOffset,LastPosition,MinimapColor,MinimapIcon,Name,Position,Target
+1255940594	ChargedAbility	#f.#tJ	3		
+1256336125	FFAStatsBoosterMountBuff	#f.#3W	1		
+1257101524	AerialStrike	#f.#AC	262	modification	Age,CameraHeight,CameraHeightOffset,CameraOffsetModification,CreateTime,Effect,EffectState,EndTime,FallingCurve,FallingEffect,Height,HeightCurve,HeightFactor,HeightModification,ImpactEffect,KickAnimation,LandAnimation,LandAnimationTime,LandStillTime,PreWaitTime,StartTime
+125714877	Aiming	#f.#Ne	275	writesState	AimDirection,AimDirectionOffset,AimLength,AimLengthOffset,AimPosition,AimPositionOffset,DisplayObserverCursor,IsRotationImpaired,Position
+1260895905	SiphonLifeChannel	#f.#YA	71	modification	AimDirection,ChannelAnimation,ChannelingDirectionState,CreateTime,Effect,EffectState,ModelDirection,RotationSpeed
+1261849663	PhantomShadowDash	#f.#5T	151	modification,writesState	AimDirectionOffset,Animation,DashEndAnimation,Direction,EndTime,InitEffect2,IsDashing,ModelDirection,Position,RotationSpeed,StartTime
+1262316927	BladeFlurry_DeceitAlt	#f.#SR	17		StrikeEffect
+1263416253	ExportedAnimationCameraMode	#f.#sF	851	writesState	Animation,AnimationReplayID,AutoFocus,CameraColorOverlayFactor,CameraOverlayColor,CameraPosition,CameraRotation,Character,ClipPlaneFar,ClipPlaneNear,CouldBeVisibleThisFrame,CurrentAnimationTime,DepthOfFieldAperture,DepthOfFieldAutoFocalLengthFactor,DepthOfFieldFocalLength,DepthOfFieldFocalSize,DistanceFogEndBonus,DistanceFogStartBonus,FallbackFogBonus,FallbackPosition,FallbackRotation,FieldOfView,Fog_EndDistanceBonus,Fog_StartDistanceBonus,IsActiveCamera,IsDead,IsPlaying,MapObject,OverlayColor_A,PlayOnSpawn,Position,Projectile,Radius,SpellCollisionRadius,TargetableObjectCount,TargetableObjects
+1266434682	ArcaneWard	#f.#8z	8		Effect,EffectState
+1267401155	Shatter_CorruptionHeal	#f.#GR	0		
+1267886585	ReapingScytheBuff	#f.#7u	18		EffectState,EndEffect,LoopingEffect
+1268843066	SlowmotionTrackerBase	#f.#0H	0		
+1270273624	RangeMinionAttack	#f.#aW	28		EffectState,HitEffect,ProjectileEffect,TargetPosition
+12704403	QuestManager	#f.#5fb	0		
+1274247864	BattleritePickingPhase	#f.#zz	71		Arena,IsReady,PhaseTime,TimeInThisPhase
+1277317045	SheepTrick	#f.#LJ	273		Age,DuplicateBuff,Duration,EffectState,EffectStateHide,EffectStateHideIllusion,EffectStateIllusion,HideEffect,HideEffectIllusion,ImpactEffect,IsDuplicate,Position,StartPosition,TargetAllyDuplicateEffect,TargetAllyEffect,TargetEnemyDuplicateEffect,TargetEnemyEffect,TargetPosition,ThrowEffect,ThrowEffectIllusion,ThrowEffectOffsetPercent
+1278528844	PickUp	#f.#Tc	108	writesState	Effect,EffectState,IgnoreElevator,PickUpEffect,Target
+1278685676	ArenaItemSystem	#f.#4gb	22		IsDead
+1279946239	SuddenDeathDebuff	#f.#PI	68	writesState	Effect,EffectState,ImpactEffect,StartDelay,TickDuration,TickTime
+1281419659	WinTheCrowd	#f.#DM	156	writesState	ActiveCamera,AudienceCheering,CameraLayer_Cinematic,CameraManager,CinematicId,FameIncreaseAmount,GameMode,Player,RespawnTime,ShowMinimap
+1282231300	SandStormBuff	#f.#CN	10		Effect,EffectState
+1283697503	WhiplashAlternate	#f.#IN	17		CreateTime,EffectState,LoopingEffect
+1283936323	ThrowArcAimPreview	#f.#Wy	83		AimPosition,CastAbilityTypeId,CharacterId,CharacterPosition,MaxRange,MinRange,Radius,SelfCast
+1287430683	FootstepData	#f.#cib	0		
+1287471484	FFAChestDestroyedBase	#f.#hbb	90	writesState	Direction,Effect,EffectState,MapObjectId,Position
+1287632814	BashCombo	#f.#tF	66		ConsumeEffect,Position,SpringBuff,StaticBuff,Target
+1289574040	SeismicShock	#f.#RB	19		EffectState,InitEffect,ProjectileEffect
+1291417133	FFARocketBootsControlDebuff	#f.#4U	16		Animation
+1293027655	CrystalGardenBlizzardArea	#f.#MR	0		
+1294925769	SmokeBomb	#f.#1B	20	writesState	InitEffect,Position
+1295057154	ArenaRabbitAttackLaunch	#f.#ihb	61	modification	Animation,Height,HeightCurve,HeightFactor,HeightModification,StartTime
+1297897802	VolatileWaterCharged	#f.#PC	119		BubbleEffectState,BubbleUpgraded,EffectState,HitEffect,MissEffect,ProjectileEffect,RipplingWatersEmpoweredEffect,SplashDamageEffect,SplashOnWalls,Target,UpgradeRipplingWaters,UpgradeSplashDamage
+1300686631	WarStomp	#f.#GA	236	modification	Animation,BraveryAllyEffect,BraveryHeroicLeapAllyEffect,Effect,EffectAlly,EffectEnemy,EffectState,EndTime,Height,HeightCurve,HeightFactor,HeightModification,ImpactEffect,PreWaitTime,StartTime,TargetAllyEffect,TargetEnemyEffect,TargetPosition,UpgradeBravery,UpgradeHeroicLeap
+1301984332	Shatter_JudgementCC	#f.#HR	0		
+1304940929	ArcticBlastUpgrade	#f.#5R	0		
+1309504779	FlamingPearlsBuff	#f.#F2	203	curve	Age,Duration,ExtendCurve,ExtendDuration,InitEffect,InitialDirection,PearlEffect,PearlLife,Position,RetractCurve,RetractDuration,SpinRadius,SpinSpeed
+1310238725	SteadyShot	#f.#3z	19		EffectState,InitEffect,ProjectileEffect
+1313325511	DivineShieldBuff	#f.#GT	256	modification	AimDirectionOffset,AimPosition,Angle,EffectRighteousness,EffectStateRighteousness,EffectStateShield,EndAnimation,EndAnimationTime,ModelRotationSpeed,Position,ProjectilesLevel2,ProjectilesLevel2Count,ProjectilesLevel3,ProjectilesLevel3Count,ProjectileType,Range,RotationSpeed,ShieldChargedEffect,ShieldEffect,ShieldStacks,SpellType,UpgradeRighteousness
+1315562927	ArenaPet	#f.#9hb	268	writesState	Age,ControlledBy,Health,HealthFactorThreshold,HealthLossTimeStamp,Height,IsDead,IsHudInvisible,IsModelInvisible,IsSkydiving,LastHealthFactor,MaxHealth,Model,ModelDirection,OutOfCombatTime,Position,ShowPets,Target
+1315972072	FirstBloodHandler	#f.#cL	0		
+1316269710	WindStrikeGale	#f.#MB	99		EffectAlly,EffectEnemy,EffectState,Position,ProjectileCategoryFilter,ProjectileTargets,Radius
+1318296289	VoiceOverEffectEvent	#f.#XW	161	writesState	Affected,ClipEnumTypeHash,ClipEnumValue,EffectState,Entity,Position,SoundKeyGuidENG,SoundKeyGuidKOR,Type,VoiceOverEffect
+1318870096	RaidQueenMothDebuff	#f.#kR	8		Effect,EffectState
+1320064861	RazorBoomerangHasteReflected	#f.#Fu	45		Effect,EffectState,MissEffect,ProjectileEffect,SpellParent,TurbulentStrike,UpgradeTurbulentStrike
+1320568391	MapPickingBase	#f.#8S	0		
+13216683	BladeFlurry_Deceit	#f.#gf	17		StrikeEffect
+1321821895	IntroCinematicComponent	#f.#yK	427	writesState	AutoDestroy,CameraLayer_Cinematic,CameraLayer_Gameplay,CameraTransition_Fade,CinematicBlackDuration,CinematicDuration,CinematicFadeFromBlackDuration,CinematicFadeToBlackDuration,CinematicPreset_Intro,DefaultCamera,DisableIntroCinematic,FocusedCameraMode,ForceStart,GameplayCameraMode,IsExitingCinematic,IsInCinematic,SolidBlackCamera,TimeIntoCinematic
+1323591379	LaunchTutorial	#f.#C	111	modification,writesState	AimDirection,AimDirectionOffset,Animation,Direction,EndEffect,EndTime,Height,HeightCurve,HeightModification,RealAimDirection,RealAimDirectionOffset,StartTime
+1324021139	ChargedPlasma	#f.#jL	14		Effect,EffectState
+1324289020	PingAble	#f.#3hb	0		
+1324667888	DragonRoarSecond	#f.#mT	79		EffectState,ImpactEffect,TargetAllyEffect,TargetEnemyEffect,TargetPosition,ThrowEffect
+1326854118	EvilClutch	#f.#vG	248	writesState	Age,DespawnRange,DestroyEffect,Direction,Effect,EffectAlly,EffectEnemy,EffectState,HasMoved,HasStartedMoving,ImpactEffect,InitEffect,Position,PreEffectAlly,PreEffectEnemy,PreWaitTime,Speed,UpgradeStranglingGrasp
+1327099912	IceBlock	#f.#fP	64	modification	AnimatorSpeed,Effect,EffectState,EndEffect,Height,HeightOffset
+1327463508	UnburrowAlternate	#f.#gQ	0		
+1328017166	SteadyShotRecast	#f.#4z	0		
+1329763076	MinionMountBuff	#f.#fW	256	writesState	Animation,ControlledBy,CreateTime,DismountEffect,Effect,Effect_Dismount,Effect_Init,Effect_Mounted,EffectState_Dismount,EffectState_Mounted,ForceDefaultMount,ForcedMount,ForceSpecificMount,IsModelInvisible,MountDismountEffect,MountEffect,MountInitEffect,MountType
+1331805045	TempestBuff	#f.#Jw	8		Effect,EffectState
+1334780546	BoomstickFireHelper	#f.#MC	0		
+1336833026	FFANearbyInteractBuff	#f.#Feb	48		InteractionKeySendTimer,UseInteractionKey
+1339936481	RabbitFormBuff	#f.#rO	58	modification	EffectState,EndEffect,InitEffect,Model,PolymorphModel,PolymorphModelFriend,ShieldEffect
+1339982385	ArenaEquipmentUnholyWarBladeBuff	#f.#chb	8		Effect,EffectState
+1342395989	ShadowStar	#f.#XT	29		FiredFrom,InitEffect
+1342758769	TutorialDummyAI_Healer	#f.#N	15		Animation
+1343115633	LightningBolt	#f.#cS	286	writesState	Direction,Distance,EffectLink,EffectState,EffectStateLink,EndEffectLink,Height,HitEffect,InitEffect,Position,StartPosition,TargetAllyEffect,TargetEnemyEffect,TargetPosition,ThrowEffect
+1343984169	ArenaRocketBootsControlDebuff	#f.#khb	16		Animation
+1345028108	TazerProjectile	#f.#Pv	14		EffectState,ProjectileEffect
+1349590820	PlasmaPrisonThrow	#f.#2v	41		TargetAllyEffect,TargetEnemyEffect,TargetPosition
+1350178018	FFADummyMerchantSlot	#f.#Cab	49		MinimapColor,MinimapIcon,Name,Position
+1351506208	SpellPanic	#f.#Wu	8		Effect,EffectState
+1352424350	ArenaRabbitPotionSingleTarget	#f.#aib	0		
+1352704278	QueenCommand	#f.#tB	0		
+1353251658	Breakable2	#f.#wd	109	writesState	Direction,Effect,IgnoreElevator,Owner,Position,SendObjectHud,SpawnEffect,Target
+1354707897	BoomstickProjectile	#f.#NC	14		EffectState,ProjectileEffect
+1355172070	Toxin	#f.#we	8		Effect,EffectState
+1356152343	EasterEventRoundPhase	#f.#VE	0		
+1358607042	BotIntroductionTaskComponent	#f.#yH	0		
+1360261898	SnowConeChannel	#f.#PR	71	modification	AimDirection,ChannelAnimation,ChannelingDirectionState,CreateTime,Effect,EffectState,ModelDirection,RotationSpeed
+1363871976	DuelElevatorPhase	#f.#cK	58	writesState	Age,CombatMusic,Duel,StartingMessage
+1365266133	StormMaceKnockback	#f.#8	8		Effect,EffectState
+1369609980	InspirationUpgrade	#f.#kw	0		
+1370081663	ChronofluxArea	#f.#Av	107		Effect,EffectAlly,EffectEnemy,EffectState,EffectState2,Position,ProjectileCategoryFilter,ProjectileTargets,Radius
+1371792884	FFAPet	#f.#Ugb	258	writesState	Age,ControlledBy,Health,HealthFactorThreshold,HealthLossTimeStamp,Height,IsDead,IsHudInvisible,IsModelInvisible,IsSkydiving,LastHealthFactor,MaxHealth,Model,ModelDirection,OutOfCombatTime,Position,Target
+1374591536	SlowmotionTrackerSnapShotRoot	#f.#6H	2		
+1375395636	WindStrike	#f.#Tt	10		Effect,EffectState
+1377766456	DirectionalShield	#f.#cB	126	modification,writesState	AimDirection,ChannelAnimation,ChannelEffect,CreateTime,Direction,EffectState,ModelDirection,ModelDirectionState,RotateSpeed,UseDirtectionalShieldAnimationCode
+137879893	AegisOfValorReturn	#f.#ET	139	writesState	AgeModifier,Effect,EffectAlly,EffectState,InitEffect,LastPosition,Position,Radius,Speed,StartPosition
+1380514540	TosserAI	#f.#VG	0		
+138092433	VillainousCharge	#f.#L	89		Animation,AreaImpactEffect,CreateTime,EffectState,EndAnimation,EndTime,ImpactDelay,LoopEffect,LoopEffectState,PreWaitTime,StartTime,WallHit
+1381280837	SunriseFly	#f.#jf	120		AimPosition,CreateTime,DaybreakTargetEffect,Effect,EffectState,ImpactEffect,InitEffect,IsReturnTrip,MaxRange,Position,PreWaitTime,Radius,StartTime,TargetPosition,UpgradeDaybreak
+1383125013	MoveToCenter	#f.#CE	28		Announcement_Header,Announcement_SubHeader
+138459772	ArcaneBarrage	#f.#eB	31		EffectState,InitEffect,ProjectileEffect
+1385003140	RootClaw	#f.#BL	116	modification,writesState	Age,GrippedTarget,GripRotationSpeed,MinRangeLockRotation,ModelDirection,Position,ProlongedInitEffect,ProlongedInitEffectState,ProlongedInitEffectTime,RotationSpeed,RotationSpeedModId
+1385419965	PowerHookUpgrade	#f.#VT	0		
+1389468772	BerserkerRush	#f.#09	55		Animation,EndAnimation,InitEffect,LoopEffect,LoopEffectState,ObjectHit,PreWaitTime,StartTime
+1390787859	UTurnRecastBuff	#f.#Pw	0		
+1394337002	TazerDebuff	#f.#Rv	35		CreateTime,Duration,Effect,EffectState,StunAnimation
+1402031540	EngineerSnipe	#f.#RH	40		EffectState,HitEffect,InitEffect,ProjectileEffect
+1404051045	JawsSwallowedDebuff	#f.#ev	379	modification,writesState	AimPosition,AimPreviewCircle,AimPreviewLeap,Animation,AreaBuff,CircleEffectState,Color,Effect,EffectState,EffectStateImage,Height,HeightCurve,HeightCurveInit,HeightFactor,HeightModification,ImpactEffect,LeapEffectState,MaxRange,Position,PreWaitTime,Radius,RangeBonus,RecastAbilityId,StartPosition,StartTime,TargetEffect,TargetPosition,TargetPositionSet,UpgradeTerrorOfTheDeep
+1404139472	ConsumeBuff	#f.#pv	91		Direction,MeleeEffectId,Position,ReflectEffectId
+1406288744	RaidBossScarabProjectile	#f.#HQ	14		EffectState,ProjectileEffect
+1412462006	EnergyShardBig	#f.#4N	1		
+1413470750	RiteOfMap9Object	#f.#Kjb	0		
+1413979106	Backstab	#f.#UM	0		
+1417654633	FFAStatsBoosterHunterBuff	#f.#U9	33		Age,CritTimeStamp,Effect,EffectState,InternalCooldown
+1418027497	FFABorrowedTimeTravel	#f.#Vfb	133		CreateTime,EffectState,EffectState2,ImpactEffect,InitEffect,MaxRange,PreWaitTime,Radius,StartTime,TargetAllyEffect,TargetEnemyEffect,TargetPosition
+1420817579	BasicGameMode	#f.#nK	242	collision	Age,ElevatorSecretModifier,ElevatorTime,IsInCinematic,KeepEverythingAtSpawn,StartTimeElevator,Team,Team1Characters,Team1TimeUntilRespawn,Team2Characters,Team2TimeUntilRespawn
+1424443139	ShadowStalkImmaterialBuff	#f.#OS	9		ChannelEffect,EffectState
+1427415519	RiteOfDeathNightObject	#f.#IA	0		
+1428321833	FFATurret	#f.#0Y	160	writesState	AimDirection,AnimatorSpeed,ConstructionEffect,DeathEffect,Direction,Effect,EffectState,EffectStateConstruction,ForceHideClientSide,InitEffect,ModelDirection,Position,SendObjectHud,Target,UnderConstruction
+1429146188	HandOfJudgement	#f.#Kt	14		EffectState,ProjectileEffect
+1430907733	FFASpringTrapSpellActivated	#f.#0ab	34		AllyActivatingEffect,DestroyEffect,EffectState,EnemyActivatingEffect,ImpactEffect
+143096614	BloodAxe	#f.#Zt	74		EffectState,HitEffect,HitEffectMaxRage,MaxRage,ProjectileEffect,ProjectileSpecialEffect,RageOnCast
+1431139545	TurbulentStrikeBuff	#f.#kU	10		Effect,EffectState
+1431821424	WTCObjective	#f.#zM	156	writesState	Active,Age,ClientActive,GoalArrowDistance,Position,PositionTeam2,ShowGoalArrow,ShowGoalArrowEnd,Team
+1432209620	DeadlyInjectionProjectile	#f.#vt	14		EffectState,ProjectileEffect
+1432929320	Trance	#f.#Wc	33		ChannelAnimation,ChannelEffect,CreateTime,EffectState,EndEffect
+1434470211	TrialEnergy_SuddenDeathFog	#f.#OH	48	writesState	Effect,EffectScale,EffectState,Radius
+1436175694	RootNetworkTravel	#f.#DL	425	curve,modification	Age,AlliedBuff,AllyAnimation,AnimationOffset,CameraHeight,CameraHeightOffset,CameraOffsetModification,Duration,Effect,EffectState,EndAnimation,EndTime,Height,HeightCurve,HeightFactor,HeightModification,InvisibleModId,IsModelInvisible,PostWaitTime,PreWaitTime,RemoveInvisibilityTime,StartTime,TimeBeforeInvisibility
+1436929492	FFACritTimeStamp	#f.#Rgb	0		
+143925921	Footsteps	#f.#iib	207	curve,writesState	FootstepEffect,FootstepEffectState,FootStepPosition,FootstepRateCurve,FootstepRateCurveType,IsCasting,IsMovementImpaired,LocalPlayerFootstepVolume,Position,Velocity
+1439488599	PreRoundPhase	#f.#Tz	71		Age,Arena,CurrentRound,Round
+1439786198	RagingFireProjectileHeavy	#f.#jE	19		EffectState,InitEffect,ProjectileEffect
+1440771965	WindShieldBuff	#f.#ebb	25		DestroyEffect,Effect,EffectState
+1441222467	ShadowBearTrap	#f.#3P	143	writesState	ActivationTime,Age,AllyActivatingEffect,AllyEffect,Duration,EffectState,EffectState2,EnemyActivatingEffect,EnemyEffect,ImpactEffect,Linked,LinkEffect,Position,StartPosition,TargetPosition
+144342294	TourokVoices	#f.#1I	709	writesState	Age,BotIntro_Execute,CastingAbilityType,ConfusedAbility,ConfusedText,ConfusedTimer,ConfusedVo,DeathVo,EffectStartAge,GreetTextFinal,GreetTextFirst,GreetTextLost,GreetTextWon,GreetVoFinal,GreetVoFirst,GreetVoLost,GreetVoWon,HarshLessonAbility,HarshLessonText,HarshLessonTimer,HarshLessonVo,HitHarshLesson,IsDead,JumpAbility,JumpText,JumpTimer,JumpVo,LaughAbility,LaughAtRoundStart,LaughText,LaughTimer,LaughVo,ReflectAbility,ReflectCastText,ReflectCastTimer,ReflectCastVo,ReflectedAnAttack,ReflectText,ReflectTimer,ReflectVo,Team1Score,Team2Score,TourokAnnouncer,TransmissionType,VoiceOverPlaying,VoiceOverTimer,VoiceOverVariation
+1447505334	BulwarkBuff	#f.#Yt	91		Direction,MeleeEffectId,Position,ReflectEffectId
+1448982069	DragonStormResistanceBuff	#f.#1bb	0		
+1449167981	Dominion	#f.#sS	175	writesState	AllyEffect,DeathEffect,Direction,EffectAlly,EffectEnemy,EffectState,EndEffect,EnemyEffect,InitEffect,LastTick,Position,TriggeredExplosion,UpgradeFairWinds
+1449563649	FFASpringTrapSpell	#f.#Zab	207	aim/path,collision,writesState	ActivationTime,Age,AllyActivatingEffect,AllyEffect,Direction,Duration,EffectLength,EffectState,EffectState2,EnemyActivatingEffect,EnemyEffect,ImpactEffect,ImpactSpell,MapCollisionRadius,MarkEffect,MaxRange,PlayedEffect,Position,StealthEffect,TargetAimPosition,TimeBeforeStealth
+1449626246	SlowmotionTrackerDisablingShot	#f.#GH	2		
+1451391820	EasterParry	#f.#bjb	142		Age,ChannelAnimation,LastParryAge,ParryAnimationTime,ParryDirection,RepeatedParry
+1452336568	GrimoireOfChaosSurgeDebuff	#f.#3A	77	writesState	AreaSpell,BuffLinkEffect,BuffLinkEffectState,Effect,EffectState,Position,StartPosition,TargetPosition
+1453709021	DragonStormBarrage	#f.#Ccb	24		EffectState,HitEffect,ProjectileEffect
+1455411173	Curse	#f.#yA	1		
+1455564741	TazerSpellBlock	#f.#Qv	8		Effect,EffectState
+1456176503	WTCPositionGroup	#f.#AM	0		
+1461564424	ControllableCritter	#f.#WY	0		
+1465385791	Experience	#f.#0M	0		
+1466864578	BladeFlurry_Camouflage	#f.#ff	17		StrikeEffect
+1466911943	FFAChronoBoltDebuff	#f.#Wfb	157	curve,modification	Age,Animation,CameraHeight,CameraHeightOffset,CameraOffsetModification,CreateTime,EndEffect,FlyDuration,Height,HeightCurve,HeightFactor,HeightModification
+1468608445	SearingFireBuff	#f.#ww	10		Effect,EffectState
+1469580857	Taunt	#f.#bE	129	writesState	Age,Animation,CastTime,CreateTime,Delay,Effect,EffectState,StartAnimation,Target
+1469722587	PhantomShadow	#f.#4T	151	writesState	ChaseTarget,ChaseTargetEffect,DestroyEffect,Direction,EffectState,EffectState2,IsDashing,LastObjectHit,LoopEffect,ModelDirection,Position,RangeEffectAlly,RangeEffectEnemy,RangeEffectState
+1470624369	MindgameThrow	#f.#2R	1		
+1474051067	SlowmotionTrackerSuddenDeath	#f.#gI	2		
+1474714404	RetrievableObject	#f.#99	0		
+1475619578	EasterPalm	#f.#7ib	103	writesState	Age,Animation,EffectState,EndAnimation,EndAnimationTime,HitPlayer,InitEffect,LoopEffect,MissEffect,SecondaryEffect,SecondaryEffectDelay,SecondaryEffectTrigger,StartTime
+1479996768	TectonicShockDebuff	#f.#UB	157	curve,modification	Age,Animation,CameraHeight,CameraHeightOffset,CameraOffsetModification,CreateTime,EndEffect,FlyDuration,Height,HeightCurve,HeightFactor,HeightModification
+1480518137	ShieldBlasterBuff	#f.#cG	21		Effect,EffectState,EffectState2,EndEffect,InitEffect
+1481210847	FreezeUnitsBuff	#f.#gH	8		EffectStateSpawn,SpawnEffect
+1483820351	SlicingWindsActivate	#f.#CC	0		
+1484503801	QuickArcherAI	#f.#UH	1		
+148500234	EggBrawlRoundPhase	#f.#8U	37	writesState	Arena,CurrentRound,SuddenStartTime,TimeUntilSudden
+1485070608	ShadowDoubleFly	#f.#vZ	157	modification,writesState	EffectState,EndEffect,HudInvisibleModId,HudModification,InitEffect,IsHudInvisible,IsModelInvisible,ModelDirection,ModelInvisibleModId,ModelModification,Position,StartPosition,TargetPosition
+1486272462	Quicksand	#f.#Gw	75		EffectState,HitEffect,TargetAllyEffect,TargetEnemyEffect,TargetPosition,ThrowEffect
+1486905256	Destructible	#f.#gB	115	writesState	AimDirection,AimDirectionOffset,ForceSyncToServerPosition,IsMovementControlled,LastPosition,MapObjectId,Position
+1488116488	RaidQueenEvaluation	#f.#MQ	0		
+1488851268	FireWallLine	#f.#iv	43		AllyEffect,EffectState,EnemyEffect,StartPosition
+1491125388	SlowmotionTrackerCancelCastRaigon	#f.#oI	0		
+1492120810	BattleriteStateSystem	#f.#NY	0		
+149405268	MagneticStormTravel	#f.#ZF	60	modification	Animation,EndTime,Height,HeightCurve,HeightModification,StartTime
+1494527360	HandOfJudgementBuff	#f.#Lt	8		Effect,EffectState
+1499120154	ElusiveStarsUpgrade	#f.#9T	0		
+1499765723	WTCHeroConeAttackLaunch	#f.#YM	111	modification,writesState	AimDirection,AimDirectionOffset,Animation,Direction,EndEffect,EndTime,Height,HeightCurve,HeightModification,RealAimDirection,RealAimDirectionOffset,StartTime
+1500081439	UI_BattlePassSeasonBoost	#f.#Lfb	0		
+1500883576	TrialHealth_Task_GetHealing	#f.#dI	88		HealingSource,Health,MaxRecoveryHealth,Player,TaskInfo
+1501657326	RazorBoomerangCooldownBuff	#f.#Eu	8		Effect,EffectState
+1505038693	FFAMysteryRabbitForm	#f.#Bb	92	modification,writesState	Effect,EffectState,EndEffect,Height,InitEffect,Model,PolymorphModelFriend,Position,Target
+1507389425	Lesson	#f.#E	5		InitEffect
+1510393056	RiteOfTheEmperorObject	#f.#hF	0		
+1511407016	HookShotProjectile	#f.#3T	279	writesState	ChainBroken,ChainDestroyEffect,ChainEffect,ChainReturnEffect,Direction,Distance,EffectState,EffectState2,OriginalOwner,PlayedChainBreak,Position,ProjectileEffect,StartPosition,TargetPosition
+1512345257	BuffReset	#f.#Bib	0		
+1513078279	WTCGunnerShot	#f.#mN	19		EffectState,InitEffect,ProjectileEffect
+1514435189	DragonStormBuff	#f.#Nbb	184	curve	Age,Duration,EndEffect,ExtendCurve,ExtendDuration,InitEffect,InitialDirection,PearlEffect,PearlLife,Position,RetractCurve,RetractDuration,SpinRadius,SpinSpeed
+1518356957	SludgeSpitDebuff	#f.#rw	8		Effect,EffectState
+1519367100	FFASandsOfTimeBuff	#f.#F5	86		Duration,Effect,Effect2,EffectState,EndEffect,EndEffect2,MaxStacks,Stacks
+1520073245	JawsArea	#f.#av	57		AllyEffect,EndEffect,EnemyEffect,Hit,MissEffect,Position
+1524552949	HealthShard	#f.#5N	1		
+1526588086	DuelPreRoundPhase	#f.#fK	0		
+1529700824	DuelMVPPhase	#f.#7R	36		Duel,InHighlightCinematic,InMVPCinematic,MVPid
+1532536011	CripplingGooDebuff	#f.#xc	8		Effect,EffectState
+1533006633	GeneralUpgrades	#f.#vw	0		
+1533269464	VenomWind	#f.#Ae	18		EffectState,EndEffect,InitEffect,LoopEffect
+1534049690	VictoryPose	#f.#Bw	110	writesState	Age,Animation,CastTime,CreateTime,Delay,Effect,EffectState,StartAnimation,Target
+1537904446	ShadowStalkTrance	#f.#PS	95		Animation,ChannelAnimation,CreateTime,Duration,Effect,EndAnimation,TriggerEffect,UpgradeBladeSwirl
+1538130676	Swarm	#f.#0v	13		Effect,EffectState,EndEffect
+1539435544	FFAStatsBoosterLeechItem	#f.#2W	0		
+1540721826	BerserkBuff	#f.#2y	8		Effect,EffectState
+1541276971	ShockVault	#f.#PA	77	modification	Animation,Effect,EffectState,EndTime,Height,HeightCurve,HeightFactor,HeightModification,InitEffect,PreWaitTime,StartTime
+1542592337	MirrorImage	#f.#7K	444	modification,writesState	Ability1,Age,AimPositionOffset,BuffType,CastAnimation,CastEffect,CastEffectState,CastingAbilityStartCastTime,CastTime,CurrentCastAbility,DefaultAnimation,DestroyEffect,Direction,Effect,EffectAlly,EffectEnemy,EffectState,EffectStateExplosion,EndAnimationTime,ImpactEffect,InitEffect,IsCasting,IsImmaterial,Model,Position,PostTravelAnimation,PostTravelAnimationTime,StartAnimationTime,UpgradeStackedDeck,UpgradeVolatileEnergies
+1542970669	ProjectileAimPreview	#f.#Ry	136		AimPositionOffset,CastAbilityTypeId,CharacterPosition,Length,MaxRange,MinRange,Radius,Range
+1543078744	BuffLinkEffect	#f.#ht	380	writesState	BonusRadiusFactor,BuffLinkEffect,BuffLinkEffectState,BuffType,IsDebuff,IsModelInvisible,Link,LinkBuffId,LinkToObject,Position,Radius,StartPosition,Target,TargetPosition,UpgradeDarkSouls
+1545378204	HealingWaveChannel	#f.#Xu	65		AimPosition,Effect,EffectState,Position,ProjectileType,Radius,Range
+1547764654	RiteOfMap8Buff	#f.#jab	8		Effect,EffectState
+1549080737	LaningModeBuff	#f.#WV	0		
+1549355774	MrStumpy	#f.#OF	145	writesState	DeathEffect,EffectAlly,EffectEnemy,EffectState,EndEffect,ForceHideClientSide,InitEffect,LastTick,Position,SendObjectHud,TickEffect,TriggeredExplosion
+1551277992	AggroSystem	#f.#WO	54		AggroMarker,CurrentTarget,EffectState,IsDead,ShouldDisplayAggroMarker
+1551719555	BlazeBuff	#f.#nw	9		Effect,EffectState
+1551801790	FearsomeUprootalShieldBuff	#f.#cR	25		DestroyEffect,Effect,EffectState
+1552111764	SmiteProjectile	#f.#nM	28		EffectState,ProjectileEffect,WallEffect
+1552652879	SuddenDeathFFADebuff	#f.#RU	68	writesState	Effect,EffectState,ImpactEffect,StartDelay,TickDuration,TickTime
+1554308905	ArenaEquipmentAegisOfSymphonyDebuff	#f.#2ib	279	writesState	Effect,EffectState,EffectStates,ProtectionEffect,ProtectionEndEffect,ProtectionEndSuperEffect,ProtectionSuperEffect,TheOtherBuff
+1555470377	Dive	#f.#Gu	261	modification	AbilityType,Animation,AnimationEnd,Effect,EndEffect,EndTime,Height,HeightCurve,HeightCurveEnd,HeightModification,ImpactEffect,InitEffect,InitImpactEffect,Position,StartPosition,StartTime,TargetPosition,UpgradeRiptide,UpgradeSpringWater
+1555667559	LaningModePositionGroup	#f.#0V	0		
+1558716064	RaidQueenMothProjectile	#f.#jR	44		EffectState,HitEffectEnemy,InitEffect,MissEffect,ProjectileEffect,Target
+1558748051	Lightbringer	#f.#xT	9		Effect,EffectState
+1559217305	HealingPotion	#f.#Wt	28		EffectState,HitEffect,ProjectileEffect,TargetPosition
+1559230596	FFAStatsBoosterItem	#f.#0W	5		
+1560255624	ArenaBot_Ashka	#f.#Dab	0		
+1563553018	AIControllable	#f.#bib	0		
+1564804551	InstinctStealth	#f.#5B	179	modification	Effect,EffectState,HopAndSkipRecastAbility,HudModification,InitEffect,IsCasting,IsHudInvisible,IsModelInvisible,ModelModification,OnlyRecast,Position,SuggestedAbilityId,UpgradeHopAndSkip
+1565050504	FFAJumpPad	#f.#1V	152	writesState	Age,Cooldown,Direction,Effect,EffectState,InactiveEffect,IsActive,Owner,Percent,Position,SkydiveBuff,SkydiveBuff2,Target,TriggerAge
+156664232	TutorialDummyAI_Grenader	#f.#M	0		
+1569691730	LightningStrikeLeap	#f.#It	63		ImpactEffect,InitEffect,TargetAllyEffect,TargetEnemyEffect,TargetPosition
+1574878681	DuplicateThrowAimPreview	#f.#sL	157		AimPosition,AllowCastAnimations,CastAbilityTypeId,CharacterId,CharacterPosition,DuplicateBuff,DuplicateRadius,IsImmaterial,MaxRange,MinRange,Radius,Range,SelfCast
+1583796281	DeceitAlt	#f.#TR	86	modification	Effect,Effect2,EffectState,EffectState2,HasUsedFirstAttack,InitEffect,IsHudInvisible,IsModelInvisible
+1583799551	WTCHeroHealthSystem	#f.#FN	1		
+1585639983	QuickStrikeUpgradeOld	#f.#bU	0		
+1586430554	ArenaRocketBoots	#f.#lhb	137		Animation,AreaImpactEffect,CreateTime,Direction,EffectState,EndAnimation,EndTime,ImpactDelay,IsDead,LoopEffect,LoopEffectState,Position,PreWaitTime,StartTime,TravelingCompanion,TravelingCompanionOffset
+1588087424	DuelTourok_Task_Intro_02_Smash	#f.#mJ	18		Bot,IntroVo
+158951168	DivineShieldFireHelper	#f.#JT	0		
+1590247375	WreckingBall	#f.#X9	190	modification	Animation,AnimationDuration,Duration,Effect,EffectState,Height,HeightCurve,HeightFactor,HeightModification,ImpactEffect,InitEffect,PreWaitTime,StartTime,TargetAllyEffect,TargetEnemyEffect,TargetPosition
+1591651278	MinionSpawner	#f.#vV	0		
+1593239658	DiveAimPreview	#f.#hz	156		AimPosition,CastAbilityTypeId,CharacterId,CharacterPosition,MapCollisionRadius,MaxRange,MinRange,Radius,Range,UpgradeRiptide,UpgradeSpringWater
+1593798185	ArenaBot_Lucie	#f.#Iab	0		
+1594427815	WTCMiniBossTourok	#f.#FM	154	writesState	Active,BossId,BossSpawnEffect,EffectState,IsDead,MinimapIcon,Position,PositionTeam2
+1597037275	RoundPhase	#f.#Vz	99	writesState	Arena,CurrentRound,Round,SuddenStartTime,Team1Score,Team2Score,TimeUntilSudden
+159755418	RadiantShieldBuff	#f.#LT	9		Effect,EffectState
+1598082686	WrathOfTheTigerDashOut	#f.#XB	47		Animation,EffectState,EndAnimation,EndEffect,EndTime,LoopEffect,PreWaitTime,StartTime
+1599242432	SeekersArrowOrb	#f.#6z	42	writesState	EffectState,MissEffect,PreviousSpell,ProjectileEffect
+1599299060	RootNetworkSelfBuff	#f.#CL	58		Effect,EffectState,ImpactEffect,PreWaitTime,TargetAllyEffect,TargetEnemyEffect,TargetPosition
+1604505534	CampaignStepBase	#f.#bH	380	collision,writesState	AbilityBar_HideEmptySlots,ActiveCamera,Age,AllowRespawn,CameraLayer_Cinematic,CameraManager,ChallengeLostAnnouncementHeader,ChallengeLostAnnouncementSub,CinematicId,CurrentAmbientTrack,ElevatorPercent,ExitMissionFadeStarted,ExitMissionStarted,ExitMissionTimer,FadeInStep,IsDead,MissionFailed,Player,RespawnFadeActive,RespawnTime,SetBlackCinematicOnStart,ShowChallengeLostSub,ShowMinimap,SpawnBlock
+1604881438	PrismaticStrike	#f.#0x	27		Animation,EffectState,EndTime,LoopEffect,PreWaitTime,StartTime
+1605424836	UnstableBubbleArea	#f.#kv	92		Effect,EffectState,ImpactEffect,Position,ProjectileCategoryFilter,ProjectileTargets,Radius
+1607182232	SlowmotionTrackerBlastVault	#f.#HH	2		
+1607513247	TasteOfBloodReturnProjectile	#f.#dU	219	writesState	Age,AgeModifier,DestroyEffect,Effect,EffectState,HasStartedTravelling,ImpactEffect,LastPosition,LastTargetHit,Position,Radius,Speed,StartPosition,StartTravellingDelay
+1607548978	PostRoundPhase	#f.#Sz	854	writesState	Age,Arena,AudienceCheering,AutoDestroy,CameraLayer_Cinematic,CameraTransition_Fade,CenterCameraPostMatch,CenteredTopDownCamera,CharacterModel,CheeringCurve,CinematicBlackDuration,CinematicCamera_HighlightTeam1,CinematicCamera_HighlightTeam2,CinematicDelay,CinematicDuration,CinematicFadeDuration,CustomPostMatchCameraZoom,DefaultVictoryPose,DisplayObserverCursor,ExitedPhase,FinalPostRound,HasSpawnedMvpModels,HideTeamCircle,InHighlightCinematic,LastWinningTeam,MvpCharacterModel,MvpEffects,MvpRank,ObserverRoundStartZoom,RoundCharacters,RoundsToWin,Score,SendAbilityHud,SendObjectHud,SkipPostRoundIntro,SolidBlackCamera,StartTimeIntoAnimation,StartZoom,Team,Team1Characters,Team2Characters,TeamSize,TimeIntoCinematic,TotalPhaseDuration,VictoryPose,WinningTeam
+1610903509	TrickShotSingleProjectile	#f.#gL	90		EffectState,ImpactEffectAlly,InitEffect,MissEffect,Position,ProjectileEffect,StartPosition,Target
+1611106027	WTCHeroChargedAttackStun	#f.#OO	42		CreateTime,Duration,Effect,EffectState,StunAnimation
+1612784323	Galopp	#f.#9c	51		Effect,EffectState,MountBuff,MountSprintEffect,MountType
+1613158271	DireThornsProjectile	#f.#xL	21		EffectState,HitEffect,ProjectileEffect
+1613414314	FFABorrowedTimeRecastTrigger	#f.#Yfb	0		
+1614409246	InhibitorsGuard	#f.#Nt	13		Effect,EffectState,EndEffect
+1618932517	RiteOfDeathNightBuff	#f.#HA	8		Effect,EffectState
+1619184549	DeceptiveMomentumUpgrade	#f.#uZ	0		
+1620470263	TrialHealth_Task_Ambush	#f.#uH	0		
+162111521	ShockVaultBuff	#f.#QA	8		Effect,EffectState
+1621595348	BlastingPistolsBuff	#f.#kN	8		Effect,EffectState
+1621884959	WTCTourokMeleeThird	#f.#SO	1		
+1623413288	TectonicShock	#f.#TB	19		EffectState,InitEffect,ProjectileEffect
+1625139291	QuickArrow	#f.#TH	19		EffectState,InitEffect,ProjectileEffect
+1626324860	WTCTourokJump	#f.#UO	146	modification	Animation,EndAnimation,EndTime,Height,HeightCurve,HeightFactor,HeightModification,ImpactEffect,InitEffect,StartTime,TargetAllyEffect,TargetEnemyEffect,TargetPosition
+1626604741	RiteOfBonesObject	#f.#Ct	0		
+1627756236	FFATemporalStrikeAimPreview	#f.#jib	171		AimPosition,CastAbilityTypeId,CharacterId,CharacterPosition,DashRadius,MaxRange,MinRange,Offset,Radius,Range,SpellType
+1627925732	WinterIsComingUpgrade	#f.#NR	0		
+1627967686	MoltenFistLaunch	#f.#eu	70	modification	Animation,Effect,EffectState,Height,HeightCurve,HeightFactor,HeightModification,PreWaitTime,StartTime
+1629871224	HeroicCharge	#f.#it	137		Animation,AreaImpactEffect,CreateTime,Direction,EffectState,EndAnimation,EndTime,ImpactDelay,IsDead,LoopEffect,LoopEffectState,Position,PreWaitTime,StartTime,TravelingCompanion,TravelingCompanionOffset
+1630823643	WrathOfTheTigerDash	#f.#VB	46		Animation,EffectState,EndAnimation,EndTime,InitEffect,LoopEffect,StartTime
+1633112631	FFAKillGrantEnergyBuff	#f.#16	8		Effect,EffectState
+1633331665	TutorialDummyExplosiveShellsChannel	#f.#S	13		Effect,EffectState
+1633509311	KillDummyWithFireball	#f.#EE	92		Camera_Duration,Header,HUD_EndTime,HUD_StartTime,HudInfo_Header,HudInfo_Icon,HudInfo_SubHeader,Icon,SubHeader,TimeInStep
+1633814442	ArenaStatsBoosterCCBuff	#f.#6gb	1		
+1634925185	TargetIsInLineOfSightSimple	#f.#f0	0		
+1635475152	EasterEventElevatorPhase	#f.#XE	86		Age,Arena,StartingMessage,Team1Characters,Team2Characters,VoiceIntro
+163749600	SpinningBoomerang	#f.#uu	8		EffectState,ProjectileEffect
+1639936821	ObjectHolder	#f.#hjb	26		HoldEffectState,HoldObjectType
+1640123000	LaningModePhase	#f.#YV	16		GameMode,ShowMinimap
+1641118681	Frozen	#f.#8u	32	modification	AnimatorSpeed,Effect,EffectState,EndEffect
+1641658923	ProwlBuff	#f.#AF	22		Effect,EffectState,EndEffect
+1642091402	AstralSelfBuff	#f.#bL	16		EffectState,SelfEffect
+164320492	ArenaRangeDummy	#f.#q	52	writesState	AimDirection,AimDirectionOffset,AimLength,AimLengthOffset,RealAimLength,RealAimLengthOffset
+1643427881	FFAMeteorRock	#f.#oX	125	writesState	DeathEffect,EffectAlly,EffectEnemy,EffectState,EndEffect,ForceHideClientSide,InitEffect,LastTick,Position,SendObjectHud,TriggeredExplosion
+1644822262	PuncturingStrike	#f.#WS	149		BuffType,DashAnimation,DashEndAnimation,DashInitAnimation,EffectState,InitEffect,IsReturn,LoopEffect,PreDashEffect,PreWaitTime,ReStealthEffect,SpellTypeBounce,StartTime,UpgradeAgileShadow
+1645757716	BlastVaultAimPreview	#f.#gz	116		AimPosition,CastAbilityTypeId,CharacterId,CharacterPosition,MapCollisionRadius,MaxRange,MinRange,Radius,Range
+1646376990	QuicknessBuff	#f.#QY	13		Effect,EffectState,InitEffect
+1646811604	ArtilleryAI	#f.#WH	1		
+1647123759	FFAGiantSnowBall	#f.#hcb	101	modification	Animation,BounceEffect,Bounces,Direction,EffectState,EndAnimation,EndAnimationTime,EndEffect,InitEffect,LoopEffect,SpawnedAnotherDash,StartTime,Velocity
+1648421667	PortalBuff	#f.#MS	448	writesState	Age,AgeModifier,AimPosition,AimPreviewRadius,ClientCreateTime,DashAge,DashAgeModificationId,DashAgeModifier,DashDisabledModificationId,DashObjectId,EffectState,EffectState2,EffectState3,FullScreenEffect,ImpactEffectAlly,ImpactEffectEnemy,InitEffect,IsDisabled,LastPosition,MaxRange,MinRange,PortalAimEffect,Position,PreviousAge,PreWaitTime,StartPosition,TargetEffectAlly1,TargetEffectEnemy1,TargetPosition
+164966500	DeadlyInjectionBuff	#f.#ut	20		Effect,EffectState,EndEffect
+1650230000	ArenaExplosiveBarrelArea	#f.#Fhb	19		AllyEffect,EffectState,EnemyEffect
+1650937514	Blaster	#f.#1v	14		EffectState,ProjectileEffect
+1651433516	DashBashDebuff	#f.#W9	164	curve,modification	Age,Animation,CameraHeight,CameraHeightOffset,CameraOffsetModification,CreateTime,Effect,EffectState,EndEffect,FlyDuration,Height,HeightCurve,HeightFactor,HeightModification
+1651596	WTCCapturePoint	#f.#QO	300	writesState	AllowedCaptureDesync,AreaEffectState,Captured,CaptureDirection,CaptureEffectAlly,CaptureEffectEnemy,CaptureEffectNeutral,CaptureRadius,CaptureSpeed,CaptureTime,Contested,ContestedEffect,ContestedEffectState,Direction,EffectAlly,EffectEnemy,EffectUncappedAlly,EffectUncappedEnemy,Owner,Percent,Position,Radius,StartPosition,Target,Team,TimeOnPoint,TimeOnPointClient
+1652247682	Immobilize	#f.#Ic	8		Effect,EffectState
+1653934652	AreaBuffAimPreview	#f.#Vy	30		AimPosition
+1655632415	WTCHeroChargedAttack	#f.#NO	156	writesState	Diagonal,EffectState,HitEffect,MinimapIconAlly,MinimapIconAllyDiagonal,MinimapIconEnemy,MinimapIconEnemyDiagonal,Position,TargetPosition,ThrowEffectAlly,ThrowEffectEnemy
+1657645143	DashAimPreview	#f.#Xy	135		AimPosition,CastAbilityTypeId,CharacterPosition,DashMinRange,FakeRadius,MaxRange,MinRange,Radius,Range,UseMinRange
+1658542325	TrialEnergy_Start_ElevatorRide	#f.#hH	173	writesState	Age,DelayBeforeElevator,ElevatorDuration,ElevatorPercent,FirstUpdateAge,IsDead,LoadingCompleteTime,Player,Step,Voice_Trigger01_Timer,VoiceIntro
+1659180034	IceBuff	#f.#Uhb	253	writesState	CastObject,Effect,EffectState,InputDirection,MountAbility,MountDirection,MountDirectionModId,MovementSpeed,RunAnimationVelocity,RunAnimationVelocityModId
+1661692006	SimultaneousDraftPicking	#f.#jT	0		
+16643688	PetrifyStone	#f.#iu	32	modification	AnimatorSpeed,Effect,EffectState,EndEffect
+1665575655	FFAQuicksandDebuff	#f.#Nfb	69	modification	Age,Duration,Effect,EffectState,Height,HeightCurve,HeightModification,ParentObjectType
+1668608124	VRManager	#f.#yD	31		CameraLayer_VR
+1668662915	DragonSlayer	#f.#1z	125		ChargeupFraction,Direction,EffectState,IsDead,MissEffect,Position,ProjectileEffect,ProjectileEffect2,ProjectileEffect3,TravelingCompanion,TravelingCompanionOffset
+1669440009	ClawOfTheWickedSpecialAimPreview	#f.#YN	98		AimPositionOffset,BonusRangeFactor,CastAbilityTypeId,CharacterId,CharacterPosition,Radius,Range,Upgrade
+1670767214	TornadoBuff	#f.#tu	248	curve,modification	Age,AimPosition,Animation,CreateTime,Duration,Effect,EffectState,Height,HeightCurve,HeightCurveInit,HeightFactor,HeightModification,ImpactEffect,InitEffect,MaxRange,MinRange,Position,PreWaitTime,Radius
+1672126360	FFARejuvenateBuff	#f.#C5	24		Duration,Effect,EffectState,EndEffect
+1672250431	TutorialDummyAI_Shielder	#f.#R	0		
+1674811187	AgileShadowUpgrade	#f.#cU	0		
+1678044800	TrialHealth_FlameStrikeBarrage	#f.#3G	6		
+1678773711	TrialHealth_Task_RideElevator	#f.#sH	173	writesState	Age,DelayBeforeElevator,ElevatorDuration,ElevatorPercent,FirstUpdateAge,IsDead,LoadingCompleteTime,Player,Step,Voice_Trigger01_Timer,VoiceIntro
+1679446205	WTCTourokDash	#f.#RO	103	writesState	Animation,EndAnimation,EndTime,ImpactEffect,LoopEffect,LoopEffectState,ObjectHit,PlayedImpactEffect,Position,PreWaitTime,StartTime
+1681181420	QuickStrike	#f.#YT	48		Animation,AttackEffect,DashEndAnimation,EffectState,EndTime,LoopEffect,PreWaitTime,StartTime
+1683732864	FFAGiantSnowBallDebuff	#f.#icb	32	modification	IsHudInvisible,IsModelInvisible
+1684509382	Emote_ChannelBase	#f.#idb	175	modification	CreateTime,Duration,EffectState,EffectState2,EmoteAnimation,EmoteAnimationSpeedModifier,EmoteBaseObject,EmoteEffect,EmoteEffect2,EmoteInitEffect,EmoteLoopingAnimation,HideAttachment
+1686883275	EggItemSystem	#f.#6ib	22		IsDead
+168704763	BladeSwirlUpgrade	#f.#aU	0		
+1687435992	FFATimeBenderBuff	#f.#H5	91		Direction,MeleeEffectId,Position,ReflectEffectId
+1688825829	SpringBuff	#f.#Jt	8		Effect,EffectState
+1688919347	Snipe	#f.#zc	40		EffectState,HitEffect,InitEffect,ProjectileEffect
+1689015582	GriefPreventerAlternate	#f.#ZM	8		Effect,EffectState
+1689047791	TempestRushBuff	#f.#Xc	8		ChannelEffect,EffectState
+1689949298	AOEProjectile	#f.#Qb	156	writesState	Age,Direction,Duration,LastPosition,LifeTime,Position,StartPosition,TargetPosition
+1694979140	TurretBullet	#f.#1Y	15		EffectState,ProjectileEffect
+169581118	Invulnerability	#f.#hS	8		Effect,EffectState
+1696586374	TowerStrike	#f.#lW	63		ImpactEffect,TargetAllyEffect,TargetEnemyEffect,TargetPosition
+1697408689	WTCScorpionSludgeDebuff	#f.#qQ	8		Effect,EffectState
+1697556482	AngryBird	#f.#tG	14		EffectState,InitEffect,ProjectileEffect
+1698398922	TractorBeam	#f.#qv	28		Animation,CreateTime,Effect,EffectState
+1700311561	BladeStrikeHasteBuff	#f.#Lhb	10		Effect,EffectState
+1701247268	ArenaMeteorRock	#f.#xhb	125	writesState	DeathEffect,EffectAlly,EffectEnemy,EffectState,EndEffect,ForceHideClientSide,InitEffect,LastTick,Position,SendObjectHud,TriggeredExplosion
+1701488355	AcrobaticsUpgrade	#f.#UN	5		
+1701886301	HealingWave	#f.#Yu	28		EffectState,ImpactEffect,ProjectileEffect,TargetPosition
+1702635681	RagingFireBuff	#f.#gE	10		Effect,EffectState
+1704317719	DaybreakRecastBuff	#f.#uN	0		
+1707701244	CameraFadeHelper	#f.#aH	338	curve,writesState	BoundCamera,CameraColorOverlayFactor,CameraOverlayColor,Color,CurveFullColorExposureEnd,CurveFullColorExposureStart,FadeCurve,FadeFromColorDuration,FadeStartDelay,FadeStartTime,FadeToColorDuration,FullColorDuration,PeakAlpha,UseRealTimeSpace
+1708536024	ToxicBolt	#f.#k	14		EffectState,ProjectileEffect
+1708552484	BlackArrowRecast	#f.#xF	0		
+1711619879	FFAFakeChestObject	#f.#bX	323	writesState	DeathEffect,DestroyedChestEffect,Direction,Effect,EffectState,EffectStateSymbol,EffectStateUnlock,EffectSymbol,EffectUnlock,InitEffect,IsBeingUnlocked,Position,Target
+1713889028	FFASnowBallChill	#f.#5bb	15		Effect,Effect2,EffectState,EffectState2
+171393591	DuelRaigon_Task_Intro_03_Healing	#f.#kJ	20		Bot,IntroVo
+1714066489	RootClawDebuff	#f.#0Q	16		Animation
+1714326571	DuelTourok_Task_Intro_01_Start	#f.#lJ	59		Age,Bot,ChallengerHeader,ChallengerSub,Delay,LaughVo
+1714391944	InsectPossessionDebuff	#f.#TQ	8		Effect,EffectState
+1714635524	Static	#f.#Et	8		Effect,EffectState
+1718113913	MVPHandler	#f.#AK	857	writesState	Age,AudienceCheering,AutoDestroy,CameraLayer_Cinematic,CameraTransition_Fade,CenteredTopDownCamera,CharacterModel,CheeringCurve,CinematicBlackDuration,CinematicCamera_HighlightTeam1,CinematicCamera_HighlightTeam2,CinematicDelay,CinematicDuration,CinematicFadeDuration,CustomPostMatchCameraZoom,DefaultVictoryPose,DisplayObserverCursor,Duration,FadeToBlack,FadeToCenteredCamera,HasSpawnedMvpModels,HideTeamCircle,InHighlightCinematic,IsLayerActive,MvpCharacterModel,MVPCharacters,MvpEffects,MvpRank,ObserverRoundStartZoom,RoundCharacters,Score,SendAbilityHud,SendObjectHud,SkipPostRoundIntro,SolidBlackCamera,StartTimeIntoAnimation,StartZoom,Team,TeamSize,TimeIntoCinematic,VictoryPose,VictoryVOState,VoiceWinGame,WinningTeam
+1718959440	BurrowAlternate	#f.#fQ	642	curve,modification,writesState	Age,AlternateAscentCurve,AnimationDelay,AscendAnimation,AscentAllyEffect,AscentCameraCurve,AscentCurve,AscentDuration,AscentEffectState,AscentEnemyEffect,CameraHeight,CameraHeightOffset,CameraOffsetModification,CreateTime,DescentCameraCurve,DescentCurve,DescentDuration,DescentEffect,DescentEffectGhost,Duration,Effect,EffectGhost,EffectState,EffectStateStealth,Height,HeightFactor,HeightModification,HideRoots,ImpactEffect,InitEffect,InputDirection,IsHudInvisible,IsModelInvisible,LoopAnimation,ModelDirection,ModelInvisibleId,ProlongedInitEffect,ProlongedInitEffectState,ProlongedInitEffectTime,RotationModId,RotationSpeed,TimeUntilInvisible,UpgradeSubterranean
+1719246391	NoxiousLunge	#f.#ze	29		Animation,EffectState,EndTime,LoopEffect,PreWaitTime,StartTime
+1722273303	ThornBarrageChannel	#f.#OM	106	writesState	AimPositionOffset,Duration,Effect,EffectState,LastTick,Position,ProjectileType,Radius,Range,TickCount,TicksDone
+1722735142	FFASnowBallProjectile	#f.#4bb	119		Direction,EffectState,HitEffect,MissEffect,Position,ProjectileEffect,Target
+1725408923	WrathOfTheTigerTargetDebuff	#f.#YB	142	writesState	Age,Direction,Duration,Effect,EffectState,EndPosition,ImpactEffect,Position,StartPosition,Target
+1728721417	Petrify	#f.#at	32	modification	AnimatorSpeed,Effect,EffectState,EndEffect
+1728855344	FFAIceWaterRectangleThrow	#f.#Tdb	20		Effect,Position
+173046501	SwiftRollBuff	#f.#Jx	9		Effect,EffectState
+1730556915	CampaignAIMapping	#f.#2Q	0		
+1731431753	ThornBarrageProjectile	#f.#QM	21		EffectState,HitEffect,ProjectileEffect
+1732225246	ScarabDebuff	#f.#UA	8		Effect,EffectState
+1732300326	ActiveMelee	#f.#fF	131	writesState	AimDirectionOffset,CollideWithAllies,CollideWithEnemies,Direction,HitEffect,InitEffect,Position,Target,TargetsHit
+1732679717	ArenaBot_Shifu	#f.#Nab	0		
+1733162751	Arena	#f.#yz	1949	collision,writesState	ActiveCamera,AfkAllowForfeit,BattleriteLoadoutPhase,BattleritePickingPhase,CameraLayer_Cinematic,CameraLayer_Gameplay,CameraManager,CanForfeitEnemy,CanForfeitLocal,CinematicId,ControlledBy,CurrentAmbientTrack,CurrentPhase,CurrentRound,Dead,ElevatorPhase,ForfeitEnemyTeam,ForfeitText,ForfeitYourTeam,HasForfeited,HUDShowScoreboard,IntroDuration,IsDead,IsInCinematic,IsIntroStarted,IsMatchFinished,IsMatchStarted,IsRoundEnding,IsRoundFinished,IsRoundStarted,KeepEverythingAtSpawn,LastWinningTeam,LoadingConnectingPhase,LockedRounds,MatchState,PostRoundDelay,PostRoundHighlightStart,PostRoundScoreboardStart,PreRoundDuration,PreRoundPhase,RoundPhase,RoundsToWin,RoundTime,SendTopbarHud,ShowHighlight,ShowMinimap,ShowPets,ShowSystemMessages,SkipToRoundPhase,SpawnBlock,Team,Team1CanForfeit,Team1Characters,Team1HasForfeited,Team1RuneKills,Team1Score,Team2CanForfeit,Team2Characters,Team2HasForfeited,Team2RuneKills
+1735346889	TrialCombat_Task_Wave6_Energy	#f.#rH	162	writesState	Age,Energy,IsDead,Player,SpawnMinionsDelay,TaskInfo,TaskInfo2,UnitsRemaining,Voice_Trigger01,Voice_Trigger01_Timer
+1735669998	TrialEnergy_Task_Wave5_Final	#f.#XH	164	writesState	Age,Announcement_Header,Announcement_SubHeader,ChallengeDelay,ChallengePopupDelay,EnemyBurstCount,SpawnMinionsDelay,TaskInfo,TotalUnits,UnitsDeadThisWave
+1736439303	Beam	#f.#ct	95		Direction,IncludeAllies,Length,Position,Radius,Target
+1739145714	BrainBugDebuff	#f.#EA	216	modification	AimDirection,AimDirectionOffset,AimModificationId,AimOffsetModificationId,Direction,Effect,EffectState,EffectStateImage,InputDirection,IsMovementControlled,IsMoving,MapCollisionRadius,ModificationId,Position,TargetEffect,TargetPosition
+1740557574	GoldenEggBounce	#f.#YE	25		EffectState,ProjectileEffectAlly,ProjectileEffectEnemy
+1741036538	ArenaSkyDive	#f.#Phb	1140	curve,modification,writesState	Age,AimDirectionOffset,Animation,AnimationLanding,CameraHeightCurveFall,CameraHeightCurveJump,CameraHeightCurveLanding,CameraHeightIntroTime,CameraHeightOffset,CameraOffsetModification,CameraPitchOffset,CameraPitchOffsetModification,ClientCreateTime,CreateTime,CurveZoom,Direction,DirectionState,Effect,EffectOnPlayer,EffectState,EffectStatePlayer,EffectStateTarget,FallCurve,FallCurveTime,FallMaxSpeed,FootstepEffect,FootstepModification,HasLockPosition,HasPlayedHitGroundEffect,Height,HeightModification,ImpactEffect,InitEffect,IsSkydiving,IsSkydivingModId,LandingTime,LastValidPosition,LockPosition,LockSecondsUntilImpact,ModelDirection,PitchCurve,PitchOffset,Position,PositionCurve,RotationSpeed,SkyDiveCompleted,StartHeight,StartLandingAnimationTimeBeforeImpact,StartZoom,StunRadius,TargetEffectAlly,TargetEffectEnemy,TargetZoom,TimeLandedBeforeDestroy,TimeUntilImpactTargetEffect,UnlockedCameraModification
+1743244580	ShardManagerLaningMode	#f.#jW	306		Age,Effect,Effect_Active,EnergyGain,EnergyShards,ForceShowShards,GamemodeShards,HealthGain,HealthShards,IgnoreElevator,Percent,Position,ShardEffectState,ShardPosition,ShardTimestamp,ShardType,SpawnTime,TeamShards
+1745836902	ChargedWaterStaffBuff	#f.#Uu	30		Effect,EffectState,EnergyMaxed,HideAttachment,IsModelInvisible
+1745845130	ForceOfNatureProjectile	#f.#mG	18		EffectState,InitEffect,MissEffect,ProjectileEffect
+1747175573	BloodKunai	#f.#nU	14		EffectState,ProjectileEffect
+1748616347	DuelAshka_Task_Intro_02_SpaceAndVolcano	#f.#eJ	20		Bot,IntroVo
+1749434834	BlazeNewBuff	#f.#aN	9		Effect,EffectState
+1749744768	InAirBuff	#f.#gS	159	curve,modification	Age,Animation,CameraHeight,CameraHeightOffset,CameraOffsetModification,CreateTime,EndEffect,FlyDuration,Height,HeightCurve,HeightModification
+1749802612	RiteOfMap7Object	#f.#hab	0		
+1750027042	ArcherAI	#f.#AH	0		
+1750946015	WTCGuardianGateLong	#f.#PO	66	writesState	AllyEffect,EffectState,EnemyEffect,IgnoreElevator,Position
+1751804610	SmartFallbackPing	#f.#lgb	565	writesState	AbilityKeybind,AbilitySlot,CarrotName,Character,FFAChestObjectBaseOptimized,FFAFakeChestObject,GoldName,HitTarget,IsAirDrop,IsEpicChest,IsLegendaryChest,ItemInventoryType,MapPingColor,Name,Owner,PingColors,PrimaryTarget,Rarity,SmartPingType,Team
+175277174	MinimapObjectPersistent	#f.#Mcb	139	writesState	IsMinimapIconVisible,LineOfSightUpdateRange,MinimapColor,MinimapIcon,MinimapLegendName,Position,VisionRange
+1753691755	ArenaEquipmentAegisOfSymphonyLastStand	#f.#1ib	64		EffectState,ProtectionEffect,TheOtherBuff
+1754704719	DuelEndRoundPhase	#f.#eK	217	writesState	Age,AutoDestroy,BlackTime,BoundCamera,CameraFadeHelper,CameraLayer_Cinematic,CameraLayer_Gameplay,CameraTransition_Fade,CenteredTopDownCamera,CustomPostMatchCameraZoom,Duel,FadeFromColorDuration,FadeInTime,FadeOutTime,FadeToBlackDelay,FadeToColorDuration,Fading,FocusedCameraMode,FullColorDuration,ObserverRoundStartZoom,RoundsToWin,StartZoom,Team1Score,Team2Score
+1754874731	PlasmaWall	#f.#0F	187	writesState	Direction,Distance,EffectState,EffectStateLink,LinkEffectAlly,LinkEffectEnemy,Position,Position01,Position02,StartPosition,TargetAllyEffect,TargetEnemyEffect,TargetPosition,Team
+175708433	LesserStealth	#f.#Ijb	0		
+1759785395	KunjuMeleeAttackBuff	#f.#oE	8		Effect,EffectState
+176046456	LookAtManager	#f.#zZ	84	writesState	LastLookAtRequestTimestamp,LookAtId,LookAtRequestCooldown,UseLookAtId
+1762403277	SandsOfTimeBuff	#f.#ez	24		Duration,Effect,EffectState,EndEffect
+1764925504	DeadlyTrapDebuff	#f.#BF	8		Effect,EffectState
+1765452764	ArcticCloakUpgrade	#f.#6R	0		
+1767335500	InfoPopupSlowMotionBase	#f.#4I	163		Ability,ArrowPosition_Horizontal,ArrowPosition_Vertical,AutoAddKeybind,Delay,HideAbilityHotkey,Icon,InfoDataList,InfoPopupAbility,InfoPopupImage,InfoPopupText,SlowmoDuration,SlowmotionTimer,Text,UnlockedCameraModification
+1767964073	SoulTransferBuff	#f.#6	138	writesState	Direction,EffectAlly,EffectEnemy,EffectStateOwner,EffectStateOwnerInit,InitEffectAlly,InitEffectEnemy,Position,StartPosition,TargetPosition
+176987475	SunlightAreaSpell	#f.#MA	8		Effect,EffectState
+1769897997	WaypointSystem	#f.#CK	34		InvertPositions,Position,WaypointGamemodeId,WaypointPositions
+1770183675	InstantCameraTransition	#f.#wx	66	writesState	TargetCamera,TransitionIsDone
+1771744057	FFAScareCrowAreaSpell	#f.#4ab	158	writesState	DeathEffect,Direction,Effect,EffectState,EffectStateArea,InitEffect,Owner,Position,PulseEffect,Target,TargetAllyEffect,TargetEnemyEffect,Team
+1773319430	SeekersMarkBuff	#f.#CA	83		ConsumeEffect,ConsumeEffectTarget,Damage,Duration,Effect,EffectState,EndEffect
+1775089644	ProtectorMinion	#f.#xV	0		
+1777384236	ChronofluxThrow	#f.#yv	60		EffectState,TargetAllyEffect,TargetEnemyEffect,TargetPosition,ThrowEffect
+1777979395	LeapAimPreview	#f.#4y	114		AimPosition,CastAbilityTypeId,CharacterId,CharacterPosition,MapCollisionRadius,MaxRange,MinRange,Radius,Range
+1778356403	InfestingBuff	#f.#Yv	116	modification,writesState	Debuff,Height,HudVisibilityMod,IsHudInvisible,IsModelInvisible,Position,Target,VisibilityMod
+1779952770	AdBundle	#f.#zib	0		
+1781674011	TutorialDummyWindShieldBuff	#f.#Z	13		Effect,EffectState,EndEffect
+178183132	BlindPickPicking	#f.#iT	0		
+1782236708	GrandConjuration	#f.#zJ	46	writesState	EffectState,HitEffect,InitEffect,Position,ProjectileEffect,StartPosition
+1782481752	FFAItemAbilityBase	#f.#pV	6		
+1783052232	SpellBlockersDelight	#f.#Ew	0		
+1785016253	CannonShot	#f.#r	15		EffectState,ProjectileEffect
+1785864941	FFAStatsBoosterEyeDebuff	#f.#4ib	59		Effect,EffectState,MinimapColor,MinimapIcon,Position
+1790910122	ThePrestige	#f.#HJ	355	modification,writesState	AimPositionOffset,BuffEffect,BuffEffectEnemy,CastEffectState,CastingAbilityStartCastTime,CastTime,CurrentCastAbility,DefaultAnimation,DestroyEffect,Direction,Effect,EffectAllyUltimate,EffectEnemy,EffectEnemyUltimate,EffectState,EffectState2,EffectStateExplosion,ImpactEffect,InitEffect,InitEffectEnemy,IsImmaterial,Model,Position,UpgradeVolatileEnergies
+179245929	WTCMinionFrenzy	#f.#zP	124		Active,Age,EnemiesRemaingText,EnemiesRemaingTextSingular,MinimapIcon,MinionsAlive,Position,PositionTeam2
+1792660937	ShockBlast	#f.#iS	14		EffectState,ProjectileEffect
+1792857331	AstralBuff	#f.#Tu	55	writesState	AllyEffect,Direction,EffectState,EnemyEffect,ModelDirection,Team
+1796556430	RabbitAttack	#f.#Fb	94	modification	Age,AimDirection,Duration,EffectState,Height,HeightCurve,HeightFactor,HeightModification,InitEffect,LoopEffect,Velocity
+1798331078	RiteOfMap6Buff	#f.#dab	8		Effect,EffectState
+1798847940	InfestEnemyDebuff	#f.#Zv	8		Effect,EffectState
+1799060722	ArenaBot_Ezmo	#f.#Gab	0		
+180811636	LimitBreak	#f.#Shb	45		EffectAlly,EffectEnemy,EffectState,EndEffectAlly,EndEffectEnemy,InitEffectAlly,InitEffectEnemy
+1809928468	PossessEvaluation	#f.#LQ	0		
+181382055	FrozenMuseUpgrade	#f.#DR	0		
+1814439384	PortalRecast	#f.#SS	2		
+1814471496	SpellSnare	#f.#2E	8		Effect,EffectState
+1815382221	LaningModeHealingArea	#f.#NV	119		Effect,EffectState,MinimapIcon,Position,SquareEffect,Team
+1816089906	EmpowerThrow	#f.#7L	62	writesState	EffectState,HitEffect,OrbThrowEffect,TargetPosition
+1817911795	ConeTargetLineAimPreview	#f.#AP	141		AimPosition,AimPositionOffset,CastAbilityTypeId,CharacterPosition,InverseArrow,InverseCone,MaxRange,MinRange,Radius,Range
+1818861054	FFAItemHookDash	#f.#tab	183	writesState	ChainEffect,ChainReturnEffect,DashAnimation,Direction,Distance,EffectState,EffectState2,InitEffect,LoopEffect,PlayedChainBreak,Position,PreWaitTime,StartPosition,StartTime,TargetPosition
+1819229138	CelestialRift	#f.#lf	107		Age,Duration,Effect,EffectState,ImpactEffect,InitEffect,OneWayTrip,PositionCurve,StartPosition,TargetPosition
+1822603559	UltFlamingPearlsProjectile	#f.#Pbb	14		EffectState,ProjectileEffect
+1824055248	FlamingPearlsPreFire	#f.#y5	82		Age,Duration,Effect,EffectState,OriginalPosition,Position,SpinSpeed
+1825225540	BearTrap	#f.#yF	143	writesState	ActivationTime,Age,AllyActivatingEffect,AllyEffect,Duration,EffectState,EffectState2,EnemyActivatingEffect,EnemyEffect,ImpactEffect,Linked,LinkEffect,Position,StartPosition,TargetPosition
+1825514541	MagneticOrbBounce	#f.#gN	133	modification	Animation,Effect,EffectState,EndTime,Height,HeightCurve,HeightFactor,HeightModification,ImpactEffect,PreWaitTime,StartTime,TargetAllyEffect,TargetEnemyEffect,TargetPosition
+1826436008	LaningModeStartPhase	#f.#SV	245	writesState	Age,BattleritesDone,BattleritesStarted,BattleriteTimestamp,CombatMusic,Duration,ForceShowShards,GameMode,IsExitingCinematic,IsReady,LoadoutPickingTime,ServerSoonShutdownWarning,ShardManager,StartTimeElevator,StillWaitingForPlayersText,UnlockedCameraModification
+1827659437	ElusiveStrikeWall2	#f.#2S	185	writesState	AimDirection,AimPreviewRadius,BuffType,DashAnimation,DashEffect,DashEndAnimation,Direction,EffectState,EndTime,InitEffect,ModelDirection,Position,PreDashAnimation,PreDashEffect,PreWaitTime,Range,ReStealthEffect,StartTime,UpgradeAgileShadow
+1828104739	ArenaEquipmentTrinketOfEnergyBuff	#f.#Ehb	1		
+1828994066	TomeOfRestorationBuff	#f.#eQ	91	writesState	AreaSpell,Direction,Distance,LeashEffectAlly,LeashEffectState,Position,StartPosition,TargetPosition,UpgradeType
+1830036678	SpinningBoomerangArea	#f.#wu	8		Effect,EffectState
+1830082018	FractalSplinter	#f.#sR	28		EffectState,InitEffect,ProjectileEffect,Splits
+1830695810	WTCFameShardSpawner	#f.#nN	8		Effect,EffectState
+1830818269	ExplosiveShellsProjectile	#f.#Fc	19		EffectState,InitEffect,ProjectileEffect
+1832300743	NewCamouflage	#f.#Mhb	60	modification	Effect,EffectState,EffectState2,InitEffect,IsHudInvisible,IsModelInvisible
+1834551315	PingHUD	#f.#bgb	121		FallBackPing,HelpPing,OnMyWayPing,PingWheelDragThreshold,SmartFallBackPing,SmartPing,TargetPing
+1837717987	Silence	#f.#h	8		Effect,EffectState
+1838138625	ArenaBot_Jade	#f.#Hab	0		
+1838922462	DuelAshka_Task_Loading	#f.#hI	25		
+1840417957	EmberFireBuff	#f.#GZ	25		DestroyEffect,Effect,EffectState
+1841960396	SinisterStrike	#f.#Lu	53		Animation,ConeEffect,Effect,EffectState,EndAnimation,EndTime,StartTime
+1842043055	RiteOfMap6Object	#f.#eab	0		
+1848609946	BubbleShield	#f.#fu	13		Effect,EffectState,ImpactEffect
+1851976958	WTCBrawlers	#f.#KO	162		Active,Age,EnemiesRemaingText,EnemiesRemaingTextSingular,FightersPerTeam,MinimapIcon,MinionsAlive,Position,PositionTeam2,Waves,WavesDone
+18550811	ShadowSteadyShot	#f.#2P	19		EffectState,InitEffect,ProjectileEffect
+1855839330	TrialHealth_BearTrap	#f.#ZG	147	writesState	ActivationTime,Age,AllyActivatingEffect,AllyEffect,Effect,EffectState,EffectState2,EnemyActivatingEffect,EnemyEffect,ImpactEffect,Linked,LinkEffect,Position,StartPosition,TargetPosition
+1856768394	WTCCaptureThePoint	#f.#EM	188	writesState	Active,Captured,CapturePoint,ClientReaction,MinimapIcon,Position,Team
+1857388137	EnergyShieldBuff	#f.#rI	25		DestroyEffect,Effect,EffectState
+1859147830	WTCStartPhase	#f.#UL	275	writesState	Age,BattleritesDone,BattleritesStarted,BattleriteTimestamp,CombatMusic,Duration,ForceShowShards,GameMode,IsExitingCinematic,IsReady,LoadoutPickingTime,ServerSoonShutdownWarning,ShardManager,StartTimeElevator,StillWaitingForPlayersText,UnlockedCameraModification
+1859269552	CinematicCameraMode	#f.#px	92	writesState	CinematicCameraType,CinematicDuration,CinematicId,CinematicNormalizedEntryTime,CinematicType,StartTimeIntoAnimation
+1860604611	CrystallineLatticeUpgrade	#f.#pR	0		
+1861128228	DuelRaigon_Task_Intro_02_StoneAndMobility	#f.#jJ	2		
+1862336829	PinkEggProjectile	#f.#0E	1		
+1864873437	TimeBenderRecastBuff	#f.#dz	57	modification	AbilityType,Effect,EffectState,RecastObjectAbility,SuggestedAbilityId,SuggestedAbilitySlotId
+1866434699	FFATransportSkyDive	#f.#9W	1116	curve,modification,writesState	Age,AimDirectionOffset,Animation,AnimationLanding,CameraHeightCurveFall,CameraHeightCurveJump,CameraHeightCurveLanding,CameraHeightIntroTime,CameraHeightOffset,CameraOffsetModification,CameraPitchOffset,CameraPitchOffsetModification,ClientCreateTime,CreateTime,CurveZoom,Direction,DirectionState,Effect,EffectOnPlayer,EffectState,EffectStatePlayer,EffectStateTarget,FallCurve,FallCurveTime,FallMaxSpeed,FootstepEffect,FootstepModification,HasLockPosition,HasPlayedHitGroundEffect,Height,HeightModification,ImpactEffect,InitEffect,IsSkydiving,IsSkydivingModId,LandingTime,LastValidPosition,LockPosition,LockSecondsUntilImpact,ModelDirection,PitchCurve,PitchOffset,Position,PositionCurve,RotationSpeed,SkyDiveCompleted,StartHeight,StartLandingAnimationTimeBeforeImpact,StartZoom,TargetEffect,TargetZoom,TimeLandedBeforeDestroy,TimeUntilImpactTargetEffect,UnlockedCameraModification
+1867221241	DragonRoarAimPreview	#f.#Edb	201		AimPosition,CastAbilityTypeId,CharacterId,CharacterPosition,MaxRange,MinRange,Radius,Radius2,Range,SelfCast
+1871857794	WTCHeroDeath	#f.#GP	89	writesState	AnimationTime,CameraMode_WTCEnd,CameraTransition_PanZoom,ClientCreateTime,CustomCameraPosition,DeathAnimation,Effect,EffectState,Position,UseCustomCameraPosition
+1873593072	TutorialDummyHealingWave	#f.#W	13		EffectState,HitEffect,ProjectileEffect
+1875238680	CripplingGooSlow	#f.#Kw	8		Effect,EffectState
+1876422263	FFAInteractDisruptedBuff	#f.#Neb	8		Effect,EffectState
+1877894972	ShadowBearTrapThrow	#f.#4P	17		EffectState,ProjectileEffect
+1878166038	ShadowTrapEval	#f.#aQ	0		
+1878537557	OrbitCameraMode	#f.#Zx	1034	writesState	AimDirection,AnchorHeightOffset,AnchorHeightSensitivity,AutomaticRotationSpeed,AutoRotationSensitivity,CameraPosition,CameraRotation,ClipPlaneFar,ClipPlaneNear,CouldBeVisibleThisFrame,CurrentAnchorRotation,CurrentOrbitDistance,CurrentOrbitEuler,CurrentPosition,CustomLookAtTarget,EnableInputControl,FieldOfView,FixedSmoothingFramerate,FocusingLookAtTarget,FollowElevator,FollowElevatorOffsetFactorTeam1,FollowElevatorOffsetFactorTeam2,FollowTargetObjectRotation,LockMousePosition,LookAtPosition,MouseRotationSensitivity,OrbitDistance,OrbitRotationPitch,OrbitRotationYaw,OverTheShoulderOffset,OverTheShoulderSensitivity,Position,RemainingDelta,RotationLerpFactor,SmoothLerpingEnabled,Team,TranslationLerpFactor,UseCustomLookAtTarget,ZoomLerpFactor
+187863023	TeamCircle	#f.#ue	320	writesState	Energy,FadeGeometryEffectState,FadeNearbyGeometryEffect,HideTeamCircle,IsDead,IsHudInvisible,LightEffect,LightEffectState,LightEffectUltimate,Team,TeamCircleEffect,TeamCircleEffectAlly,TeamCircleEffectEnemy,TeamCircleEffectState,TeamCircleEffectUltimate
+1879078309	FFAOrbitCameraMode	#f.#gcb	275	curve,writesState	CameraHeightOffset,DepthOfField_FadeCurve,DepthOfField_FadeMaxHeight,DepthOfField_FadeMinHeight,DepthOfField_FlightValue,DepthOfField_GroundValue,DepthOfFieldAperture,DistanceDarknessFactor,DistanceFogAlphaMultiply,DistanceVisuals_FadeCurve,DistanceVisuals_FadeMaxHeight,DistanceVisuals_FadeMinHeight,FogAlpha_FlightValue,FogBonus_FadeCurve,FogBonus_FadeMaxHeight,FogBonus_FadeMinHeight,FogEndBonus_FlightValue,FogOfWarFactor,FogStartBonus_FlightValue,SecondaryDistanceFogEndBonus,SecondaryDistanceFogStartBonus
+1879311026	EngineerAllyAI	#f.#QH	70		AimDirection,Direction,Effect,EffectState,EffectStateSpawn,IsDead,Owner,Position,SpawnEffect
+1880135421	UpgradeSystem	#f.#iw	18		ClientHUDObject,Target
+1880664984	FarewellPresentArea	#f.#lN	19		DestroyEffect,EffectState,TargetEffectAlly,TargetEffectEnemy
+1883293537	Intervene	#f.#vT	66		Animation,EndTime,HitAnimation,HitEnemy,InitEffect,LoopEffect,LoopEffectState,PreWaitTime,StartTime
+1887470330	WTCPayloadGoalBeacon	#f.#HM	45		Effect,EffectState,StartPosition,Triggered,TriggeredEffect
+1889407702	RabbitAttackLaunch	#f.#Gb	61	modification	Animation,Height,HeightCurve,HeightFactor,HeightModification,StartTime
+1889625023	SlowmotionTrackerJunkShot	#f.#2H	2		
+1892960466	VictoryPose_Rarity_Common	#f.#dA	129	writesState	Age,Animation,CastTime,CreateTime,Delay,Effect,EffectState,StartAnimation,Target
+1896292006	RiteOfTheEmperorBuff	#f.#gF	8		Effect,EffectState
+1897330198	MoonlightBuff	#f.#FZ	0		
+1899817558	MachineGunProjectile	#f.#Gv	40		EffectState,HitEffect,InitEffect,ProjectileEffect
+1902043692	FFAStatsBoosterCCBuff	#f.#4W	1		
+1902446315	ConeAimPreview	#f.#5y	90		AimDirection,Angle,CastAbilityTypeId,CharacterPosition,Length,Radius,Range
+1902894321	HeroicChargeControlDebuff	#f.#jt	16		Animation
+1903675547	PBAoE	#f.#ud	111	writesState	Age,ChargingEffect,EffectState,FollowsOwner,ImpactDelay,ImpactEffect,Lingering,Position
+190370512	WTCHealingArea	#f.#SM	119		Effect,EffectState,MinimapIcon,Position,SquareEffect,Team
+1903893253	SwapCharacterDeath	#f.#Uv	69	writesState	AbilitySlotQueued,Effect,EffectState,NewCharacter,Position,PreviousCastSlot,SpawnEffect
+1903897980	RiteOfMap8TransferSpell	#f.#lab	17		ImpactEffect
+1904343377	Crush	#f.#Nw	63		ImpactEffect,TargetAllyEffect,TargetEnemyEffect,TargetPosition
+1906103926	DeathRecapComponent	#f.#TN	195		Dead,IsDead,TimeOfDeath,Type,Value
+190844745	BearTrapAimPreview	#f.#4J	112		AimDirection,AimPosition,CastAbilityTypeId,CharacterId,CharacterPosition,Distance,MaxRange,Radius,SelfCast,UpgradeTrapper
+1910877223	ChampionPicking	#f.#9S	118		ActiveReveal,CurrentPickers,CurrentPickSequence,DraftTimeDurations,Duration,PickingAboutToBegin,PreDelayDone,Time
+1911589563	DragonForce	#f.#Icb	0		
+1912246865	ShadowSteadyEval	#f.#9P	0		
+1914079348	RiteOfAirBuff	#f.#Ow	8		Effect,EffectState
+1915110087	PhantomStrikeChannel	#f.#7T	63	writesState	AimDirection,Animation,CreateTime,Direction,EffectState,InitEffect1
+1916770862	LaningModeEndPhase	#f.#QV	59	writesState	Age,CombatMusic,Duration,EndMatchTimestamp,GameMode
+1921640552	BloodKunaiReturnProjectile	#f.#oU	289	writesState	Age,AgeModifier,BounceTarget,BounceTargetingRange,DestroyEffect,Direction,Effect,EffectState,HasStartedTravelling,ImpactEffect,InitEffect,LastPosition,LastTargetHit,Position,Radius,Speed,StartPosition,StartTravellingDelay
+1922345830	Movement	#f.#vQ	207	collision,writesState	DeadReckoningInnerRadius,DeadReckoningRadius,LastPosition,LastSyncPosition,MinimumClientPositionDelta,Position,SendPosition,SpawnPosition,TargetObject,TargetPosition
+192373853	JunkShotFireHelper	#f.#Zc	0		
+1926281961	SanctuaryShield	#f.#UT	8		Effect,EffectState
+1932129102	ArenaBot_RuhKaan	#f.#Mab	0		
+1933423761	FFAFakeChestBomb	#f.#cX	93		Age,Duration,EffectState,EffectState2,HitEffect,TargetEnemyEffect,TargetPosition,ThrowEffect,VisualStartPosition
+1935956622	FFABorrowedTimeBuff	#f.#Ufb	25	writesState	Effect,EffectState,ModelDirection,OriginalModelDirection
+1936423581	EntanglingRootsBuff	#f.#VI	122		CircleEffectAlly,CircleEffectEnemy,CreateTime,Duration,EffectAlly,EffectEnemy,EffectState,EffectStateUpgrade,LesserVersion,OnHitEffect,StunAnimation,UpgradeCreepingRoots,UpgradeSinisterSap
+1936723400	CompanionCallMountShieldBuff	#f.#Bu	8		Effect,EffectState
+193672866	BladeSwirl	#f.#US	27		Animation,Effect,EffectState
+1940704154	ShiftingSands	#f.#xv	43	writesState	Effect,EffectState,ImpactEffect,InitEffect,PreWaitTime,TravelInitEffect,TravelInitPlayed
+1940990762	OriginalOwner	#f.#vJ	1		
+1943871986	JavelinSpecialAimPreview	#f.#hE	98		AimPositionOffset,CastAbilityTypeId,CharacterId,CharacterPosition,JavelinMasterBonusRangeFactor,Radius,Range,UpgradeJavelinMaster
+1944422112	WTCPayloadBalloon	#f.#GM	137	writesState	AreaEffectState,CaptureRadius,ContestedEffect,ContestedEffectState,Controlled,DestroyEffect,Direction,EffectAlly,EffectEnemy,EffectState,EffectState2,FireAtGuardian,FireEffect1,FireEffect2,Owner,Percent,Position,Radius,Target
+1944737157	HealthShardBig	#f.#6N	1		
+1945476919	DisconnectPause	#f.#qA	143		Age,DisconnectedTimers,DisconnectedUsers,GamePausedText,ResumeTime,TimeToResume
+1945538136	ExplosiveShellsChannel	#f.#Ec	80	writesState	AbilityType,Duration,Effect,EffectState,LastTick,TickCount,TicksDone
+19457426	DragonStormBarrageChannel	#f.#Dcb	111	writesState	AttackCount,Duration,EndAnimated,LastTick,TickCount,TicksDone
+1946973053	ShadowStalkStealth	#f.#ZT	145	modification,writesState	Ability3,CastObject,Effect,EffectState,ExtendedAbility,IsHudInvisible,IsModelInvisible,ModelInvisibleModId,RevealEffect,SpellTypeBounce,UpgradeAgileShadow,UpgradePushOff
+1948840019	RiteOfMap6TransferSpell	#f.#fab	17		ImpactEffect
+1952087296	FFASpringTrapFlyDebuff	#f.#Yab	185	curve,modification	Age,Animation,CameraHeight,CameraHeightOffset,CameraOffsetModification,CreateTime,EndEffect,FlyDuration,Height,HeightCurve,HeightFactor,HeightModification,InitEffect,IsSkydiving,IsSkydivingModId
+1952114838	WTCZoneControl	#f.#4O	133	writesState	Active,ClientReaction,MinimapIcon,Position,Team,ZoneControlObject
+1952838821	FFABloodsuckerLinkEffectEventSpell	#f.#C3	137	writesState	Direction,Distance,Effect,EffectState,EndPosition,FromTarget,Position,StartPosition,TargetPosition,ToTarget
+1953218560	GreenEggProjectile	#f.#ZE	51		HealingEffect,Target
+1956698054	Riposte	#f.#DC	29		ChannelAnimation,CreateTime,EffectState,LoopingEffect
+1958356980	TrialEnergy_Task_Wave4_SmokeVeil_Basic	#f.#MH	119	writesState	Ability,Age,EnemyBurstCount,Player,SpawnMinionsDelay,TaskInfo,TotalUnits,UnitsDeadThisWave
+1959257042	RainOfArrowsThrow	#f.#EF	43		InitEffect,TargetAllyEffect,TargetEnemyEffect,TargetPosition
+1960463385	SlowmotionTrackerExplosiveShells	#f.#JH	2		
+1962081625	AfkDetection	#f.#nP	262	writesState	AfkCasual,AfkCasualIfContinues,AfkPenalty,AfkPenaltyIfContinues,AfkProtection,AfkProtectionIfContinues,ControlledBy,GameObject,IsMarkedAsAFK,LastTimeAFK,User
+1966804031	ArenaQuestManager	#f.#6fb	0		
+1970723556	ArenaGrapplingHookDash	#f.#ghb	183	writesState	ChainEffect,ChainReturnEffect,DashAnimation,Direction,Distance,EffectState,EffectState2,InitEffect,LoopEffect,PlayedChainBreak,Position,PreWaitTime,StartPosition,StartTime,TargetPosition
+1971007488	FFAMeteor	#f.#nX	63		ImpactEffect,TargetAllyEffect,TargetEnemyEffect,TargetPosition
+1973137254	MvpEffects	#f.#wA	162	writesState	FlowerEffect,MvpEffectTeam1,MvpEffectTeam2,MvpMapEffect,MvpMapEffectType,MvpOriginDirection,MvpOriginPosition,WinningTeam
+197424631	FrogLeap	#f.#xe	85	modification	Animation,Effect,EffectState,EndAnimation,EndTime,Height,HeightCurve,HeightModification,StartTime
+197620360	LaningModeAIMapping	#f.#VV	0		
+197631617	RiteOfBonesTransferSpell	#f.#Vc	17		ImpactEffect
+1976537500	Dash	#f.#nd	894	modification,writesState	Age,AimDirection,CreateTime,DashDone,DashOptions,Direction,Duration,EndTime,ForcedStop,InvertedDashDirection,IsDisabled,LastPosition,ModelDirection,ModelDirectionModId,ModelRotationModId,ModifiedAge,Position,PositionCurve,PostDashOptions,PostWaitTime,PreDashOptions,PreviousAge,PreWaitDone,PreWaitTime,StartPosition,StartTime,StoppedAge,TargetPosition
+1977962190	ArenaHolyFlameDebuff	#f.#yib	8		Effect,EffectState
+1978199189	StealthDetection	#f.#3E	98		CanDetectStealth,IsDead,IsHidden,StealthDetectionEffects,StealthDetectionEffectState,StealthDetectionLevel,Team
+1979660731	FFAChronoBoltProjectile	#f.#Tfb	41		EffectState,HitEffectHasBuff,InitEffect,ProjectileEffect,Target
+1979824997	MoltenFist	#f.#du	18		EffectState,EndEffect,InitEffect,LoopEffect
+1979935395	RazorBoomerangHaste	#f.#Du	82		Effect,EffectInit,EffectState,EndEffect,ProjectileEffectEmpowered,ProjectileInitEffect,TurbulentStrike,UpgradeTurbulentStrike
+1981527740	BlizzardUpgrade	#f.#KR	0		
+1982631142	ConcussionShot	#f.#mv	14		EffectState,ProjectileEffect
+1983723919	Zap	#f.#Dv	70		BlastShieldEffect,Effect,EffectState,EffectState2,HyperspeedEffect,Target,UpgradeBlastShield,UpgradeHyperspeed
+1984386180	SpiritualWindBuff	#f.#pw	8		Effect,EffectState
+1985952918	FFAScareCrowThrowSpell	#f.#3ab	137		Age,Duration,EffectState,ImpactEffect,StartPosition,TargetAllyEffect,TargetEnemyEffect,TargetPosition,ThrowEffect,ThrowEffectOffsetPercent
+1986561168	SingleTarget	#f.#XN	124	writesState	Direction,Position,SpawnPointReference,StartPosition,TargetPosition
+1988373209	RaidQueen	#f.#IQ	267	modification,writesState	AimDirection,DeathEffect,Direction,Effect,EffectState,EffectStateArea,EndEffect,ForceHideClientSide,InitEffect,InputDirection,ModelDirection,ModificationId,Owner,Position,ProjectileSpawnEffect,SendObjectHud,Target,TargetEnemyEffect,Team,TriggeredExplosion
+1988960424	HeartsBuff	#f.#ZS	8		Effect,EffectState
+1989744011	SmiteBuff	#f.#oM	53		Charges,Effect1,Effect2,Effect3,EffectState,InitEffect
+1990704159	FFAExplosiveBarrelArea	#f.#79	8		Effect,EffectState
+1992717676	ShadowBeastCancel	#f.#rJ	21		EffectState,InitEffect,InitEffectState,ProjectileEffect
+199276129	BoulderTossThrow	#f.#Ov	75		EffectState,HitEffect,TargetAllyEffect,TargetEnemyEffect,TargetPosition,ThrowEffect
+1994785814	SwiftFeetBuff	#f.#iE	8		Effect,EffectState
+1996206991	TrialCombat_Task_Wave3_BlastVault	#f.#kH	255	writesState	AbilityBlastVault,AbilityHighlightModId,Age,AllUnitsCount,CheeredFirstBomberKill,EnemyBurstCount,IsDead,Player,SpawnMinionsDelay,TaskInfo,UnitsDeadThisWave,Voice_Trigger01,Voice_Trigger02,Voice_Trigger02_Timer
+1996299486	VortexArea	#f.#fz	19		AllyEffect,EffectState,EnemyEffect
+1997322	DismissalDirectional	#f.#Uab	60	writesState	Age,AimDirectionOffset,CreateTime,Direction,EndAnimation,EndAnimationDuration
+1997717612	Haste	#f.#Hw	8		Effect,EffectState
+2003384110	WinTheCrowdHUD	#f.#8M	1047	writesState	Age,AssaultResults,AttackingTeam,CurrentExtraLives,CurrentRound,Duration,ElevatorDone,ElevatorTime,EndMatch,EndMatchTimestamp,GamemodeState,Health,HUDHeroHealth,HUDHeroShield,HUDHide,HUDTimestamp,HUDTimestampFreeze,InitialDelay,IntroDuration,IsInCinematic,IsIntroStarted,IsMatchFinished,IsMatchStarted,IsRoundEnding,IsRoundFinished,IsRoundStarted,LastWinningTeam,LockedRounds,MatchEndTime,MatchStartTime,MatchState,MaxAssaults,MaxHealth,MaximumFame,MaxRecoveryHealth,Phase,PostRoundDelay,PostRoundHighlightStart,PostRoundScoreboardStart,PreRoundDuration,RoundsToWin,RoundTime,Shield,StartElevator,StartTimeElevator,Team1Fame,Team1Hero,Team1RuneKills,Team1Score,Team2Fame,Team2Hero,Team2RuneKills,Team2Score,Time,TimeIntoIntro,TimeIntoIntroDelay,TimeIntoPostMatch,TimeIntoPostRound,TimeIntoPostRoundDelay,TimeIntoPreRound
+2004183306	FFAChronoBoltUpgrade	#f.#R8	0		
+2005938313	LaneMinion	#f.#uV	51	writesState	Direction,EffectState,LoopEffectAlly,LoopEffectEnemy,ModelDirection
+2010348490	ArenaHUD	#f.#shb	437		AbilityBar_HideEmptySlots,AbilityBarHiddenSlots,ArmoryEnabled,ControlledBy,DamageBonus,DamageIncrease,Energy,GameMode,Gold,GoldLimit,Health,HideEmptyConsumableSlots,HideEmptyEquipmentSlots,HUDHide,Icon,InventoryManagerBuff,IsArena,Level,LimitBreakAbility,MaxGold,MaxHealth,MovementSpeed,Name,OverloadEnabled,ShowAbilityBar,Stacks,UseArmory,UseOverload
+2010975177	DuelJumong_Task_Intro_03_Steady	#f.#hJ	20		Bot,IntroVo
+2013471163	CrimsonBlurUpgrade	#f.#rZ	0		
+2013571326	RiteOfDeathNightTransferSpell	#f.#JA	17		ImpactEffect
+2015218568	DebugMenu	#f.#Vv	112		AllowDebugCommands,DebugMenuEnabled,DeveloperMenuEnabled,IsRoyale,TimeScale,UseDebugCooldowns,UseDebugEnergyCost,UseDebugGameMode,UseDebugHealth,UseSuddenDeath,WaitForFullServer
+2017303992	EggBrawlBaseThrow	#f.#gV	44		EffectState,HitEffect01,TargetPosition,ThrowEffect01
+201943014	VenomStrikeUpgradeDebuff	#f.#sw	21		Duration,Effect,EffectState,ImpactEffect
+2019991535	SlicingWindsBuff	#f.#ZB	13		BuffEffect,EffectState,InitEffect
+2021159469	GreenScreen_Map	#f.#Oeb	0		
+2021563213	WTCDoubleAssaultPhase	#f.#KP	55		Age,AttackerDelay,AttackStarted,PrepareToAttackText
+2021714075	SheepTrickDebuff	#f.#MJ	116	modification	EffectState,EffectStateTurbo,EndEffect,InitEffect,Model,MovementSpeed,MovementSpeedReq,PolymorphModel,PolymorphModel2,PolymorphModel3,SlowEffect,TurboEffect,UpgradeTransformationSickness
+2021793894	LaneTower	#f.#FV	310	writesState	Ability1,Age,AimDirection,AimDirectionOffset,Direction,EffectAngle,EffectScale,EffectState,EnemyPositions,InvulnerableEffect,IsDead,IsInvulnerable,MinimapIcon,Model,ModelEnemy,PlayerMinimapIcon,Position,Range,Team,VisionRange,WinPosition
+2024798961	TargetPing	#f.#agb	75	writesState	ChatMessage,MapPingColor,Name,Owner
+2025831158	ColdSnapArea	#f.#MP	19		EffectAlly,EffectEnemy,EffectState
+203429395	TutorialDummyInvurableShield	#f.#Y	8		ChannelEffect,EffectState
+2036877811	ShieldSlam	#f.#re	51		Animation,EndAnimation,HitPlayer,InitEffect,LoopEffect,LoopEffectState,PreWaitTime,StartTime
+2040115601	SlowmotionTrackerBlastVaultTourok	#f.#fI	2		
+2040307167	BerserkTrance	#f.#0y	0		
+2041470906	XStrikeReflected	#f.#hB	13		EffectState,MissEffect,ProjectileEffect
+2043044929	SeismicShockDebuff	#f.#SB	157	curve,modification	Age,Animation,CameraHeight,CameraHeightOffset,CameraOffsetModification,CreateTime,EndEffect,FlyDuration,Height,HeightCurve,HeightFactor,HeightModification
+2046833332	GradualSlow	#f.#ed	8		Effect,EffectState
+2047719287	TrialCombat_Task_RideElevator	#f.#cH	173	writesState	Age,DelayBeforeElevator,ElevatorDuration,ElevatorPercent,FirstUpdateAge,IsDead,LoadingCompleteTime,Player,Step,Voice_Trigger01_Timer,VoiceIntro
+2048527880	DrawingBloodUpgrade	#f.#hU	0		
+2050673085	MagneticOrbAlternate	#f.#oL	171	modification	Effect,Effect2,Effect3,Effect4,EffectSFX,EffectSFX2,EffectState,EffectStateSFX,EndEffect,HasDischarged,InitEffect,IsInterrupted,IsMovementImpaired,KnockbackType,Model,OrbModel,Position,Velocity
+2052840947	ShadowSlayerStun	#f.#6P	19		CreateTime,StunAnimation
+2056600895	FFAFlashShard	#f.#q6	10		EndEffect,InitEffect
+205791846	Splinter	#f.#VP	14		EffectState,ProjectileEffect
+2058715837	GameMode	#f.#Xb	0		
+2059484108	RiteOfAirTransferSpell	#f.#Rw	17		ImpactEffect
+2060299068	LinkEffectEventSpell	#f.#kE	133	writesState	Direction,Distance,Effect,EffectStates,FromTarget,Position,StartPosition,TargetPosition,ToTargets
+2060492530	JawsRecast	#f.#fv	0		
+2062340178	TremorChannel	#f.#Ty	1		
+2063652621	CooldownBooster	#f.#8y	1		
+206457982	FFASnowBallFrozen	#f.#6bb	32	modification	AnimatorSpeed,Effect,EffectState,EndEffect
+2064826356	MapObject	#f.#Vu	59	writesState	Direction,LastPosition,MapObjectId,Position
+2066931354	ChargedBolt	#f.#IF	110		ChargeupFraction,Effect,Effect2,Effect3,EffectState,HitEffect2,HitEffect3,MissEffect2,MissEffect3,Position,StunEffect,Target
+2068846625	TornadoBoomerang	#f.#Ujb	8		EffectState,ProjectileEffect
+2068930478	WTCMiniBossBossilus	#f.#NQ	154	writesState	Active,BossId,BossSpawnEffect,EffectState,IsDead,MinimapIcon,Position,PositionTeam2
+2072731432	WindBombThrow	#f.#su	75		EffectState,HitEffect,TargetAllyEffect,TargetEnemyEffect,TargetPosition,ThrowEffect
+2074278315	LightningSpeedBuff	#f.#sN	8		Effect,EffectState
+2078062270	ArenaEquipmentWindWalkersBuff	#f.#Dhb	1		
+2078121068	SoulTransferRecastBuff	#f.#mt	81	writesState	Age,Direction,Duration,EffectState,Position,TargetPosition,TargetPositionEffect
+2078713760	FFANearbyVendorBuff	#f.#A0	557		AbilitySlot,AllBattlerites,BuffTypeInventoryManager,CostModifier,Gold,GoldLimit,IsStandingStill,ItemCategory,ItemInventoryType,ItemSystemType,Name,Portrait,ShopTable_ItemType,ShopTable_Rarity,ShopTable_SoldOut,TriggerBuySound,VendorAbilityType,VendorConsumableType,VendorEquipmentType,VendorMerchantTutorialType,VendorMerchantType,VendorMerchantWinterType,VendorObject,VendorType
+2080307592	RiteOfMap7TransferSpell	#f.#iab	17		ImpactEffect
+208390048	Launch	#f.#nZ	157	curve,modification	Age,Animation,CameraHeight,CameraHeightOffset,CameraOffsetModification,CreateTime,Duration,EndEffect,Height,HeightCurve,HeightFactor,HeightModification
+2084939720	DefaultBotTemplates	#f.#RQ	0		
+2086015415	Shackle	#f.#7z	63		ImpactEffect,TargetAllyEffect,TargetEnemyEffect,TargetPosition
+2088837070	NeedHelpPing	#f.#7fb	75	writesState	ChatMessage,MapPingColor,Name,Owner
+2091585795	AncestralSpirit	#f.#9t	76	writesState	DestroyEffect,Direction,EffectAlly,EffectEnemy,EffectState,InitEffect,Team
+2091713260	BotIntroductionAIBase	#f.#cJ	2		
+2092951091	FFALastStandBuff	#f.#gX	56	modification	DestroyEffect,Effect,EffectInit,EffectState,Model,PolymorphModel
+2094797144	RandomFactor	#f.#sQ	0		
+2095509253	IOThrottlingDebuff	#f.#Xeb	8		Effect,EffectState
+2095745043	DuelTourok_Task_Arena	#f.#EH	128	writesState	AbilityBar_HideEmptySlots,Age,Arena,GameMode,IsIntroStarted,MusicSet,TaskDelay,TaskText,TaskTip,Team1Score,ThemeTrackPlaylist
+2096723866	WTCHeroBarrier	#f.#GN	68		CreateTime,Duration,Effect,EffectState,EndEffect,ImpactEffect,Position,StunAnimation
+2096835699	MothBuff	#f.#RC	8		Effect,EffectState
+2098479591	ShadowSlayerEval	#f.#cQ	0		
+2098524861	Greet	#f.#v	32		Animation,CreateTime,Duration
+2103673506	RecastBuff	#f.#Ce	81	modification	IsCasting,RecastAbility,RecastSlotId,SuggestedAbilityId
+2105710562	TemporalStrikeDash	#f.#Rjb	66	modification	Animation,Effect,EffectState,EndEffect,EndTime,InitEffect,IsHudInvisible,IsModelInvisible,StartTime
+2105884030	RegrowthBuff	#f.#ZO	0		
+2106383044	BulletStormChannel	#f.#BH	57	writesState	Animation,ChannelEffect,CreateTime,EffectState2,TickTime
+2108114111	FFAPickupObject	#f.#DX	1215	writesState	AbilityKeybind,AbilitySlot,AbilityType,CarrotName,Category,DisenchantEnabled,Effect01,Effect02,Effect03,Effect04,EffectDisenchant,EffectMesh,EffectNewItem,EffectOwned,EffectPickup01,EffectPickup02,EffectPickup03,EffectPickup04,EffectPickupExtra,EffectState,EffectStateDisenchant,EffectStateExtra,EffectStateMesh,EffectStateStatus,EffectStateUpgrade,EffectUpgrade01,EffectUpgrade02,EffectUpgrade03,EffectUpgrade04,FFAGaloppAbility,FFAInventoryManagerBuff,Gold,GoldLimit,GoldName,Header,InputDirection,IsBeingUpgraded,ItemCategory,ItemInventoryType,LineOfSightUpdateRange,MaxRarity,MaxStacks,MinimapColorCommon,MinimapColorEpic,MinimapColorLegendary,MinimapColorMythical,MinimapColorRare,MinimapIcon,Name,NearestPickupObject,Position,Rarity,Stacks,Target,Velocity,VisionRange
+2111901242	DragonRoar	#f.#tS	79		EffectState,ImpactEffect,TargetAllyEffect,TargetEnemyEffect,TargetPosition,ThrowEffect
+2113992445	EntryBarrier2Buff	#f.#u	195	modification,writesState	AimDirection,ChannelAnimation,ChannelEffect,CreateTime,Direction,Duration,EffectState,MeleeEffectId,ModelDirection,ModelDirectionState,Position,ReflectedAnAttack,ReflectEffectId
+2115065110	StaticCameraMode	#f.#vx	31	writesState	CameraPosition,CameraRotation
+2116103473	ObserverManager	#f.#ND	1001	writesState	AllowDebugCommands,Animation,AutoDestroy,CameraLayer_Debug,CameraLayer_Observer,CameraLayer_VR,CameraLayerType_Debug,CameraMode_BasicVR,CameraMode_CinematicMapIntro,CameraMode_CinematicMvpTeam1,CameraMode_CinematicMvpTeam2,CameraMode_FFAOrbit,CameraMode_Free,CameraMode_Orbit,CameraMode_TopDownFree,CameraModeEnum_BasicVR,CameraModeEnum_CinematicMapIntro,CameraModeEnum_CinematicMvpTeam1,CameraModeEnum_CinematicMvpTeam2,CameraModeEnum_DefaultPlayerCamera,CameraModeEnum_FFAOrbit,CameraModeEnum_Free,CameraModeEnum_Orbit,CameraModeEnum_SolidBlack,CameraModeEnum_TopDownFree,CameraModeType,CameraTransition_Fade,CameraTransition_Smooth,CinematicId,CurrentObserverMode,DisableFogOfWar,ExportedAnimationCameraMode,ForceDisableObserverFog,ForceDisableObserverHealthBars,IsInCinematic,IsLayerActive,LastCinematic,ObserverRoundStartZoom,SolidBlackCamera,StartZoom,TransitionType,UseRealTimeSpace,Value
+211763491	NetworkMovementLightweight	#f.#ZK	92	writesState	MaxPosOffset,MovementDirection,MovementSpeed,Position,SpawnPosition
+2118277350	EnergyShard	#f.#3N	1		
+2121286570	RookBall	#f.#Qjb	112	writesState	Animation,EndAnimation,ImpactEffect,InitEffect,LoopEffect,LoopEffectState,ObjectHit,PlayedImpactEffect,Position,PreWaitTime,StartTime
+2121425431	SlideBuff	#f.#0jb	447	curve,modification,writesState	Acceleration,AccelerationMod,Age,BaseAcceleration,BaseFriction,Duration,Effect,EffectState,FactorCurve,Friction,FrictionMod,InputDirection,MountBuffType,MountDirection,MountDirectionModId,MovementSpeed,MovementSpeedMod,RunAnimationVelocity,RunAnimationVelocityModId,SpeedFactor
+2122486072	ShadowStrikeAbility	#f.#8T	0		
+2123050976	DefensiveMatrixBuffCheck	#f.#kL	1		
+2124476011	Buffable	#f.#Jd	164		Age,Duration,Icon,IsDebuff,PostWaitTime,PreWaitTime,ShowDuration,ShowInBuffBar,Stacks
+2125746767	Laugh	#f.#B	22		Animation,CreateTime
+2126689927	RegalAura	#f.#y7	99		EffectAlly,EffectEnemy,EffectState,Position,ProjectileCategoryFilter,ProjectileTargets,Radius
+2128713649	ArenaWalkingDummy	#f.#s	52	writesState	AimDirection,AimDirectionOffset,AimLength,AimLengthOffset,RealAimLength,RealAimLengthOffset
+2132140508	HuntingArrow	#f.#uF	14		EffectState,ProjectileEffect
+213436461	PanicBlock	#f.#5t	8		Effect,EffectState
+2134445770	Penitence	#f.#wT	9		Effect,EffectState
+2135372242	EasterPalmKnockbackWall	#f.#ajb	48	writesState	Animation,CreateTime,Effect,EffectState,Position,StartPosition
+213584728	ArenaEquipmentCircletOfPowerShieldBuff	#f.#Chb	16		DestroyEffect,Effect,EffectState
+2136337560	Jaws	#f.#9u	63		ImpactEffect,TargetAllyEffect,TargetEnemyEffect,TargetPosition
+2138449964	MachineGunChannel	#f.#Fv	77	modification,writesState	Animation,ChannelEffect,CreateTime,EffectState,RotationSpeed,TickTime
+2138848107	TornadoBoomerangReflected	#f.#Wjb	13		EffectState,MissEffect,ProjectileEffect
+2140461301	SpearSlashSpacing	#f.#GF	50		Effect,ExBuff,ExEffect
+2140745796	LesserNewCamouflage	#f.#Yjb	0		
+2141371551	WTCZoneControlObject	#f.#5O	322	writesState	Age,AreaEffectState,AreaGloryEffectState,CaptureEffectAlly,CaptureEffectEnemy,CaptureEffectNeutral,CaptureRadius,Direction,Duration,EffectAlly,EffectEnemy,EffectGlory,EffectNeutral,GloryPerTick,GloryPool,Owner,Percent,Position,Radius,StartPosition,Target,Team,TickCount,TimeSinceLastTick
+2144423904	Fear	#f.#sd	70	modification	Direction,Effect,EffectState,InputDirection,IsMovementControlled,ModelDirection
+2145340242	BlastVault	#f.#Dc	116	modification,writesState	Age,Animation,BombThrown,Effect,EffectState,EndTime,Height,HeightCurve,HeightFactor,HeightModification,ImpactDelay,ImpactEffect,StartTime
+2145508378	SoulOrb	#f.#Gjb	252	writesState	AllyEffect01,AllyEffect02,AllyEffect03,AllyEffect04,AllyImpactEffect,Direction,EffectState,EnemyEffect01,EnemyEffect02,EnemyEffect03,EnemyEffect04,EnemyImpactEffect,EnergyAmount,EnergyAmount01,EnergyAmount02,EnergyAmount03,Owner,Position,Target
+2145666059	ValiantLeap	#f.#se	188	modification	Animation,BraveryAllyEffect,BraveryHeroicLeapAllyEffect,Effect,EffectState,EndTime,Height,HeightCurve,HeightFactor,HeightModification,ImpactEffect,PreWaitTime,StartTime,TargetAllyEffect,TargetEnemyEffect,TargetPosition,UpgradeBravery,UpgradeHeroicLeap
+2147483646	BasicVRCameraMode	#f.#KB	991	writesState	CameraManager,CameraPosition,CameraRotation,ClipPlaneFar,DepthOfFieldAperture,DepthOfFieldFocalLength,DepthOfFieldFocalSize,DistanceFogEndBonus,DistanceFogStartBonus,FieldOfView,IntermediateCameraTarget,IntermediateForward,IntermediateLookAtTarget,IntermediatePosition,IntermediateTarget,IntermediateUp,LookAtPosition,MaxInterpolation,OnSwitchPrepDone,SpeedFactor
+215893962	ArenaGrapplingHookProjectile	#f.#fhb	279	writesState	ChainBroken,ChainDestroyEffect,ChainEffect,ChainReturnEffect,Direction,Distance,EffectState,EffectState2,OriginalOwner,PlayedChainBreak,Position,ProjectileEffect,StartPosition,TargetPosition
+216378478	DuelTourok_Task_Loading	#f.#cI	25		
+216911095	SlamLineAimPreview	#f.#Xz	77		AimPositionOffset,CastAbilityTypeId,CharacterPosition,Radius,SlamRadius,SlamRange
+216972926	MarkoftheWild	#f.#OY	19		EffectState,InitEffect,ProjectileEffect
+217074770	DismissalPoof	#f.#nT	5		Effect
+218763730	OtherSideBuff	#f.#7	126	modification	Age,Effect,EffectInvisible,EffectState,EndEffect,InitEffect,InvisibilityDuration,IsHudInvisible,IsModelInvisible,ModelModId,UpgradeSpecter
+219230472	DuelRoundPhase	#f.#gK	84	writesState	Duel,HasSpawnedSuddenDeath,SuddenDeathMusicTeam1,SuddenDeathMusicTeam2,TimeUntilSudden
+220138778	SlowmotionTrackerStealth	#f.#FH	2		
+224445961	CharacterStats	#f.#XU	0		
+225863491	ArenaBot_Varesh	#f.#Pab	0		
+226133157	PostMatchPhase	#f.#Jz	225		Age,Arena,AutoDestroy,CameraLayer_Cinematic,CameraTransition_Fade,CenterCameraPostMatch,CenteredTopDownCamera,EnablePostMatch,FocusedCameraMode,ObserverRoundStartZoom,PostMatchDuration,StartZoom,Team1Score,Team2Score,UseDebugGameMode,UseDebugPlayAgain
+228921236	Zephyr	#f.#oA	88	modification	Animation,ConeEffect,Effect,EffectState,EndAnimation,Height,HeightCurve,HeightModification,StartTime
+230255121	AbilitySystem	#f.#Zd	456	writesState	AbilityCastCount,AbilityStateSystem,CastingAbilityCastTime,CastingAbilityIndex,CastingAbilityIndexLastFrame,CastingAbilityIsCasting,CastingAbilityIsPostCasting,CastingAbilityPostCastTime,CastingAbilityStartCastTime,CastingAbilityType,CastTime,LastClientCastCounter,Owner,ServerAbilitiesChangedThisFrame,ServerInterruptCounter,StopPostCastAnimation,WaitForServerCast,WaitingForServerCast,WantsToCastCounter
+230630657	TrialHealth_Task_HealthShards	#f.#vH	139		HealthShards,MaxShards,Player,Position,ShardsLeft,TaskInfo
+231471074	TrialHealth_BearTrapThrow	#f.#0G	17		EffectState,ProjectileEffect
+233029331	HaloShieldBuff	#f.#MT	25		DestroyEffect,Effect,EffectState
+233205831	HideCharacterBuff	#f.#mw	31	modification	IsHudInvisible,IsModelInvisible
+234661287	PortalArea	#f.#YS	136	writesState	DestroyEffectAlly,DestroyEffectAllyHit,DestroyEffectEnemy,DisappearEffectAlly,DisappearEffectEnemy,EffectState,InactiveEffectAlly,InactiveEffectAllyHit,InactiveEffectEnemy,IsInactive,PlayedEffect,PortalEffectAlly,PortalEffectEnemy,TeleportedCharacters
+234929697	PerilousHeightArea	#f.#WN	5		ImpactEffect
+23556941	HealingPotionBuff	#f.#Xt	8		Effect,EffectState
+235965231	ScatterProjectile	#f.#vB	56		EffectState,HitEffectAlly,HitEffectEnemy,MissEffect,ProjectileEffect,Target
+236063414	StormcallerExtraEffects	#f.#2fb	38		Blessings,Effect,EffectState,IsDead,IsModelInvisible,MaxBlessings
+236574125	Nourish	#f.#MF	44		EffectState,HitEffect,IsHidden,ProjectileEffect,TargetPosition
+239315331	FFAShiftingSands	#f.#G5	43	writesState	Effect,EffectState,ImpactEffect,InitEffect,PreWaitTime,TravelInitEffect,TravelInitPlayed
+240309307	TrialCombat_Task_Wave2_Snipe	#f.#jH	230	writesState	AbilityHighlightModId,AbilitySnipe,Age,EnemyBurstCount,IsDead,Player,SpawnMinionsDelay,TaskInfo,TotalUnits,UnitsDeadThisWave,Voice_Trigger01,Voice_Trigger02,Voice_Trigger02_Timer
+240426655	CrescentGale	#f.#if	14		EffectState,ProjectileEffect
+241673387	FFASandStormBuff	#f.#L5	10		Effect,EffectState
+242323970	BulletStormRocket	#f.#IH	14		EffectState,ProjectileEffect
+243434058	RiteOfDeathTransferSpell	#f.#lA	17		ImpactEffect
+244995711	TrialCombat_Task_Wave1_Revolver	#f.#eH	270	writesState	AbilityHighlightModId,AbilityRevolverShot,Age,Announcement_ActiveTime,Announcement_Header,Announcement_StartTime,Announcement_SubHeader,AutoAddKeybind,EnemyBurstCount,IsComplete,IsDead,Player,SpawnMinionsDelay,TaskText,TotalUnits,UnitsDeadThisWave,Voice_Trigger02,Voice_Trigger02_Timer
+245740170	KnockbackWallEffect	#f.#1t	23	writesState	Position,StartPosition
+246299153	FFAQuicksandArea	#f.#Mfb	13		Effect,EffectState,EndEffect
+248609961	RechargeBuff	#f.#3x	150		Age,Animation,AnimationDelay,AnimationDuration,Duration,Effect,EffectDelay,EffectDestroy,EffectEnd,EffectInit,EffectState,EffectStateInit,PlayEffect,ReloadEffectDelay
+248715780	EasterBulwarkBuff	#f.#KE	91		Direction,MeleeEffectId,Position,ReflectEffectId
+25	Projectile	#f.#5b	126	projectilePos,writesState	DestroyOnMapCollision,Direction,LastPosition,Position,ProjectileInitEffect,StartPosition
+250218368	DragonPalm	#f.#tC	68		Animation,EffectState,EndAnimation,EndAnimationTime,HitPlayer,InitEffect,LoopEffect,MissEffect,StartTime
+25021852	AscensionBuff	#f.#aS	413	curve,modification	Age,Animation,CameraHeight,CameraOffsetModification,CreateTime,Duration,Effect,EffectState,EndEffect,Height,HeightCurve,HeightFactor,HeightModification,HudHeightModification,HudHeightOffset,InitEffect,IsCasting,Position,PostEffectCameraHeightOffset,UpgradeHeavenlyGrace
+253415594	ArenaInteractDisruptedBuff	#f.#2gb	8		Effect,EffectState
+255828363	TrialHealth_TrapSpawner	#f.#QG	2		
+256798756	FlyingStun	#f.#uv	109	modification	Age,Animation,CreateTime,FlyDuration,FlyHeight,Height,HeightCurve,HeightModification,StunAnimation
+258508016	ShadowDoubleRecastBuff	#f.#xZ	0		
+259284154	AllyProtection	#f.#Ejb	0		
+26	Ignite	#f.#tE	8		Effect,EffectState
+26099204	Channeling	#f.#Rb	281	modification,writesState	Age,AimDirectionOffset,ChannelingDirectionState,ChannelOptions,ChannelRotationSpeed,ChannelTargetNumOfInputs,Direction,Duration,InterruptOnMove,InterruptVoiceFrame,IsInterrupted,ModelDirection,NumOfInputs,SkipVoiceInterrupt,StopVoiceOnInterrupt,UseChannelRotationSpeed
+261427072	FervorBuff	#f.#hN	0		
+263862754	ForceOfNatureChannel	#f.#lG	80	writesState	AbilityType,Duration,Effect,EffectState,LastTick,TickCount,TicksDone
+263936961	NourishBuff	#f.#kG	18		Effect,EffectState,InitEffect,TickEffect
+265062531	SlowmotionTrackerSmokeVeil	#f.#9H	2		
+26581007	TutorialDummyHealingWaveChannel	#f.#X	13		Effect,EffectState
+27	Character	#f.#6b	170	writesState	ControlledBy,IsDead,Pet,Target,Team,WasDead
+272249792	RiteOfDeathBuff	#f.#jA	8		Effect,EffectState
+273118230	JetPack	#f.#Bv	66	modification	Animation,Effect,EffectState,EndTime,Height,HeightCurve,HeightModification,StartTime
+274138105	CrushingBlow	#f.#KA	204	modification	AbilityType,AimDirection,AimPosition,Animation,CreateTime,Direction,Effect,EffectState,Height,HeightCurve,HeightModification,ImpactEffect,Offset,Position,UpgradeCrushingLeap
+275467539	FFATemporalStrikeShockwave	#f.#sgb	10		CreateTime
+279771571	ScarabBuff	#f.#TA	8		Effect,EffectState
+282682464	TravelBuff	#f.#tt	700	modification,writesState	Age,AimDirection,CreateTime,Direction,Duration,EndTime,HudInvisibleModId,IsHudInvisible,IsModelInvisible,IsRotationImpaired,ModelDirection,ModelInvisibleModId,ModelRotationModId,Position,PositionCurve,PostTravelOptions,PostWaitTime,PreTravelOptions,PreWaitDone,PreWaitTime,RotationLockModId,SimulateStartPosition,StartPosition,StartTime,TargetPosition,TravelDone,TravelOptions
+283455164	RiteOfEarthTransferSpell	#f.#mu	17		ImpactEffect
+284641730	JunkerAI	#f.#DH	1		
+288987097	WTCMinionScorpion_Range	#f.#oQ	0		
+29	FireStormProjectile	#f.#nE	14		EffectState,ProjectileEffect
+29446317	TrialHealth_Task_RunToCenter	#f.#tH	58		AutoAddKeybind,IsComplete,TaskText,Text
+30	FireStormChannel	#f.#mE	70		AimPositionOffset,Effect,EffectState,Position,ProjectileType,Radius,Range
+301896237	HandOfCorruptionBuff	#f.#Mt	8		Effect,EffectState
+302433820	DuelRaigon_Task_Intro_01_DynamicEntry	#f.#iJ	112		Age,Bot,Bot2,ChallengerHeader,ChallengerSub,Delay,IntroDelay1,IntroDelay2,IntroVo1,IntroVo2
+302489609	ArenaBot_Raigon	#f.#Kab	0		
+304769027	RabbitKick	#f.#8R	94	modification	Age,AimDirection,Duration,EffectState,Height,HeightCurve,HeightFactor,HeightModification,InitEffect,LoopEffect,Velocity
+304806750	FFAStatsBoosterMovementSpeedBuff	#f.#w9	1		
+305486432	ChargedDashAimPreview	#f.#1T	180		AbilityTypeId,AimPosition,CastAbilityTypeId,CastingAbilityCastTime,CastTime,CharacterId,CharacterPosition,ChargeupMinTime,FakeRadius,MaxRange,MinRange,Radius,Range
+306461617	NetworkMovement	#f.#cf	1147	modification,writesState	ErrorCorrection,ErrorCorrectionDuration,FromPosition,FromTime,InputDirection,IsDead,IsHudInvisible,IsImmaterial,IsInLineOfSight,IsModelInvisible,IsMovementControlled,IsTravelling,LastCommandTime,LastPosition,LastTimeGotSynced,LoSServerModification1,LoSServerModification2,LoSServerModification3,NetworkMovement,Position,PreviousLastCommandTime,RemotePosition,SkipInterpolation,TeleportMaxRange,ToPosition,ToTime,Velocity
+307642	FFAStatsBoosterHealthShieldBuff	#f.#v9	8		Effect,EffectState
+310784994	LunarStrike	#f.#mf	63		ImpactEffect,TargetAllyEffect,TargetEnemyEffect,TargetPosition
+311712684	WTCObjectivePhase	#f.#wM	120		ActiveObjective,Age,DelayBetweenObjectives,NewObjectiveTime,UntilNextEvent
+311889296	VictoryPose_Rarity_Legendary	#f.#gA	129	writesState	Age,Animation,CastTime,CreateTime,Delay,Effect,EffectState,StartAnimation,Target
+312038655	ArenaBot_Poloma	#f.#Jab	0		
+313523612	PlasmaPrison	#f.#3v	135		AllyEffect,AllyEffect2,EffectState,EffectStateHaste,EnemyEffect,EnemyEffect2,EXEffect,EXEffectLasting,Position,UpgradeLastingPlasma,UpgradePlasmaBooster
+314020089	WTCHeroResistances	#f.#QL	29		Dead,EffectAlly,EffectEnemy,EffectState,Vulnerable
+315037504	FFADeathHeal	#f.#Qeb	285	writesState	Direction,Effect,EffectOffset,EffectState,EndEffect,HealsDone,HealStackEffect,InitEffect,MaxHealTicks,Position
+3152314	Thwack	#f.#NF	80	writesState	Direction,EffectState,HitEffectEnemy,InitEffect,ProjectileEffect
+315331318	VictoryPose_Rarity_Rare	#f.#eA	129	writesState	Age,Animation,CastTime,CreateTime,Delay,Effect,EffectState,StartAnimation,Target
+316344612	QuickStrikePhantomCutBuff	#f.#qZ	38		Duration,Effect,EffectState,EndEffect
+316616153	PushbackNew	#f.#AE	28	writesState	Position,StartPosition
+317230417	SwapCharacterDeathPost	#f.#Xv	70	modification,writesState	Effect,EffectState,IsModelInvisible,LastPosition,Position
+317813080	FFABorrowedTimeImage	#f.#pgb	102	modification,writesState	DestroyEffect,Effect,EffectEnemy,EffectState,InitEffect,Model,Position
+322727625	Barbs	#f.#PM	29		Effect,EffectState,EffectStateSlow,SlowEffect,UpgradeHamstringBriars
+324381453	DuelAshka_Task_Intro_01_WalkFireball	#f.#dJ	74		Age,AnnouncementTimer,Bot,ChallengerHeader,ChallengerSub,Delay,IntroVo
+326402974	Blessings	#f.#Iw	60	writesState	Blessings,IsDead,MaxBlessings,MaxBlessingsEffect,MaxBlessingsEffectState
+332685482	NetherVoidTravelBuff	#f.#6u	60		EffectState,EndEffect,TargetAllyEffect,TargetEnemyEffect,TargetPosition,TravelPreEffect
+333627101	HoldTheLineShield	#f.#yZ	8		Effect,EffectState
+335874442	SmiteCancel	#f.#mM	2		
+3360678	DashAreaAttackPreview	#f.#3J	115		AimPosition,CastAbilityTypeId,CharacterId,CharacterPosition,DashRadius,MaxRange,MinRange,Radius,Range
+336351167	FreeTopDownCameraMode	#f.#VD	882	writesState	AutoDetectFreePos,BasePitch,CameraManager,CameraPosition,CameraRotation,CinematicId,ClipPlaneFar,ClipPlaneNear,CouldBeVisibleThisFrame,CurrentLookAtGroundPosition,CurrentZoom,CustomCameraPosition,DisableFogOfWar,EnableCameraLockToggleBinding,FieldOfView,FlipCameraForTeam2,FocusingLookAtTarget,FollowElevatorOffsetFactorTeam1,FollowElevatorOffsetFactorTeam2,FreeCamPosition,FreeCamSpeed,HasBeenInitialized,InputsEnabled,LerpEnabled,LockMousePosition,MaxZoom,MinZoom,Position,StartRotation,StartZoom,TargetZoom,UseCustomCameraPosition,VRZoomRatio,VRZoomSpeed,VRZoomStickSpeed,ZoomSpeed
+33694641	UltraCharge	#f.#I	61		Animation,AreaImpactEffect,CreateTime,EffectState,EndAnimation,EndTime,LoopEffect,LoopEffectState,PreWaitTime,StartTime
+337250195	IceAgeUpgrade	#f.#rR	0		
+337556541	ArenaRabbitAttack	#f.#hhb	94	modification	Age,AimDirection,Duration,EffectState,Height,HeightCurve,HeightFactor,HeightModification,InitEffect,LoopEffect,Velocity
+338106977	TourokAdditionalCooldownManagement	#f.#2I	0		
+338846238	FFAInventoryManager	#f.#PU	127		Age,Autobuy,BuffTypeInventoryManager,FFAItemSystem,GameMode,Gold,HasSkydived,Phase,StartingGold,StartPhase
+34	Stun	#f.#7b	35		CreateTime,Duration,Effect,EffectState,StunAnimation
+34007261	Displace	#f.#IC	19		Effect,EffectState,ImpactEffect,InitEffect
+340484747	WTCHero	#f.#PL	352	writesState	Ability1,Age,AimDirection,AimDirectionOffset,AimEffect,Angle,Color,Direction,EffectAngle,EffectScale,EffectState,EnemyPositions,IsDead,MinimapIcon,Model,ModelEnemy,PlayerMinimapIcon,Position,Range,TargetPosition,Team,VisionRange,WinPosition
+341944579	StalkerExtraEffects	#f.#OT	45		AbilityType,Effect,EffectState,HideAttachment,IsDead
+343877120	ThunderSlam	#f.#Kx	117	modification,writesState	AimDirection,Animation,CreateTime,Direction,Effect,EffectState,EffectState2,Height,HeightCurve,HeightModification,ImpactEffect
+344802472	SpinningBoomerangReflected	#f.#vu	13		EffectState,MissEffect,ProjectileEffect
+346764060	AbilityHud	#f.#oe	654		AbilityGroupIndex,AbilitySlotQueued,AddedAbilities,Blessings,Charges,Cooldown,CooldownModifier,DebugCooldownPercent,Disabled,Energy,EnergyCost,EXAbility,ForceShowLookAtTargetAbilityBar,GameMode,GlobalCooldown,GlobalCooldownLeft,Hide,IsConsumableAbility,IsDisabled,IsEXAbility,IsHidden,IsHighlighted,IsLimitBreakAbility,IsMountedAbility,IsSpellBlocked,IsUltimateAbility,IsUpgradeAbility,Level,MaxCharges,PostCastTime,Rage,SendAbilityHud,ShareCharges,ShareCooldown,SlotId,Stacks,SwapCost,UseDebugCooldowns
+348194808	CampaignUnit	#f.#RG	52		DisplayTargetAimEffect,EffectState,IsDead,Position,Target,TargetAimEffect
+355366074	Fortify	#f.#jw	8		Effect,EffectState
+357930473	TrialHealth_SuddenDeathFog	#f.#5G	48	writesState	Effect,EffectScale,EffectState,Radius
+358973290	AutoRemove	#f.#kib	42		AutoRemoveModifications
+358987156	RocketLauncher	#f.#Ev	14		EffectState,ProjectileEffect
+359002684	AnnouncementObjectTemplate	#f.#iK	198	writesState	Age,AnnouncementType,Delay,Header,HeaderUserID,HeaderValue,SecondaryHeader,SecondaryHeaderUserID,SecondaryHeaderValue,SecondarySubHeader,SecondarySubHeaderUserID,SecondarySubHeaderValue,SubHeader,SubHeaderUserID,SubHeaderValue,Target,TargetTeam,Team
+36069922	WTCPayloadRace	#f.#WM	298	writesState	Active,MinimapIcon,PayloadTeam1,PayloadTeam2,Position,PositionTeam2,Team
+362296356	DuelRaigon_Task_Arena	#f.#jI	107	writesState	AbilityBar_HideEmptySlots,Arena,GameMode,IsIntroStarted,MusicSet,TaskText,Team1Score,ThemeTrackPlaylist
+362441621	ThunderingSpringUpgrade	#f.#tN	0		
+363090753	Living	#f.#Gd	706	writesState	ActualTimeOfDeath,Character,ControlledBy,DamageBlinkEffect,DeathBlinkEffect,DeathEffectAlly,DeathEffectEnemy,DeathOriginType,DeathOwner,DefaultForcePreset,ForcePreset,GameMode,GibEffect,HealBlinkEffect,Health,HealthLastUpdate,IgnoreRagdoll,IsBot,IsDead,IsGibbed,MatchOver,MaxHealthLastUpdate,MaxRecoveryHealth,RecoveryBlinkEffect,SuddenDeathFog,Target,Team,TimeOfDeath,VoiceHeavyWound,VoiceWound,WasDead
+363608803	CelestialSplit	#f.#bt	107		Age,Duration,Effect,EffectState,ImpactEffect,InitEffect,OneWayTrip,PositionCurve,StartPosition,TargetPosition
+366582494	FrostDebuff	#f.#7O	89	writesState	Effect,EffectState,EffectState2,FrostFactor,Position,ScalingEffect
+367366910	FFAExplosiveBarrelIgniteDebuff	#f.#89	8		Effect,EffectState
+368564081	BlindDebuff	#f.#Dw	8		Effect,EffectState
+37	Slow	#f.#8b	8		Effect,EffectState
+37028856	SlicingWindsProjectile	#f.#0B	35		EffectState,HitEffect,MissEffect,ProjectileEffect
+372215790	WTCScorpionObjective	#f.#pQ	124		Active,Age,EnemiesRemaingText,EnemiesRemaingTextSingular,MinimapIcon,MinionsAlive,Position,PositionTeam2
+374362101	ShadowSlayer	#f.#5P	125		ChargeupFraction,Direction,EffectState,IsDead,MissEffect,Position,ProjectileEffect,ProjectileEffect2,ProjectileEffect3,TravelingCompanion,TravelingCompanionOffset
+375925496	PolarBarrier	#f.#bR	21		DestroyedEffect,EffectState,ProjectileEffect
+376678403	ConductorTazerProjectile	#f.#3y	22		EffectState,IsDelayingBounce,ProjectileEffect
+37720752	Roll	#f.#lw	27		Animation,Effect,EffectState,EndTime,StartTime
+37954740	Amplify	#f.#ad	8		Effect,EffectState
+381251424	RaidBossScarabDebuff	#f.#GQ	8		Effect,EffectState
+382242155	TrialHealth_Task_Challenge	#f.#xH	220		Age,Announcement_Header,Announcement_SubHeader,AnnouncementEndTimer,ChallengeActive,ChallengeCompleted,ChallengeDelay,ChangeMusic,Player,Position,Radius,ShowAnnouncementEnd,ShowAnnouncementStart,SuddenDeath,TaskText1,Victory_Header
+38314593	FFARagingMooseRush	#f.#Kcb	192	writesState	Animation,Direction,EndAnimation,ImpactEffect,InitEffect,InputDirection,LoopEffect,LoopEffectState,ModelDirection,MountDirection,MountDirectionModId,ObjectHit,PlayedImpactEffect,Position,PreWaitTime,StartTime
+384281915	DuelistSlicingWindsActivate	#f.#VN	0		
+384299742	TrialHealthAmbushSpell	#f.#2G	19		AllyEffect,EffectState,EnemyEffect
+39	Knockback	#f.#9b	28	writesState	Position,StartPosition
+39713054	DuelRaigon_Task_Loading	#f.#kI	25		
+397976308	BlackArrow	#f.#vF	140	modification	AnimationBack,AnimationForward,AnimationLeft,AnimationRight,Direction,Effect,EffectState,EndTime,ImpactEffect,ProjectileDirection,RotationSpeed,StartTime
+399343767	RevolverShotRecharge	#f.#3jb	0		
+40	Buff	#f.#ec	14		
+400055458	FireWardBuff	#f.#fw	25		DestroyEffect,Effect,EffectState
+401742104	OilDebuff	#f.#Cv	8		Effect,EffectState
+401866666	Panic	#f.#zt	70	modification	Direction,Effect,EffectState,InputDirection,IsMovementControlled,ModelDirection
+401897520	Stealth	#f.#Gc	66	modification	Effect,EffectState,InitEffect,IsHudInvisible,IsModelInvisible,RevealEffect
+40415041	TrialEnergy_Task_Wave3_SnapShot_Root	#f.#SH	119	writesState	Ability,Age,EnemyBurstCount,Player,SpawnMinionsDelay,TaskInfo,TotalUnits,UnitsDeadThisWave
+405116557	DirectHitCounter	#f.#Mjb	0		
+405374039	Surprise	#f.#MI	23		Animation,EndTime,InitEffect,StartTime
+405961835	TornadoBoomerangArea	#f.#Vjb	8		Effect,EffectState
+408246873	BurningOilDebuff	#f.#nv	8		Effect,EffectState
+408290768	BlazeFireballProjectileHeavy	#f.#bN	19		EffectState,InitEffect,ProjectileEffect
+409018015	TutorialDummyExplosiveShellsProjectile	#f.#T	19		EffectState,InitEffect,ProjectileEffect
+41	BaseObject	#f.#ic	130	writesState	CreateTime,Owner,Position,Target,UseDebugObjectSpawnText
+410117561	FFATrapSpellActivated	#f.#iZ	27		AllyActivatingEffect,EffectState,EnemyActivatingEffect,ImpactEffect
+415401518	ArenaEquipmentAegisOfSymphonyBuff	#f.#3ib	1		
+416413488	ArenaSounds	#f.#rb	1118	curve,writesState	AnnouncementSound,Announcer,Arena,AudienceEffect,BaseCheerPulsing,BaseCheerPulsingTime,CameraColorOverlayFactor,CameraFadeToCheer,CameraManager,CheerChangeRate,CheerFallAcceleration,CheerFallRate,CheerHangTime,CheerStrength,CheerStrengthTarget,CurveLength,DefaultAnnouncer,ElevatorLowPassIntro,ElevatorPercent,ElevatorVolumeCurve,Energy,HangTimeCurve,IntroDuration,IsMatchStarted,LastReactionTime,LowPassCurve,LowPassCurveHeight,LowPassCurveOwner,PlayAudience,PlayingAdvanced,PlayingAdvancedStart,Position,ReactionClip,ReactionClipCount,ReactionColdownTime,ReactionCooldownCurve,ReactionStrength,StrengthCurve,StrengthCurveHeight,StrengthCurveOwner,Team,TimeIntoIntro
+416551890	Emote_Rarity_Common	#f.#4S	129	writesState	Age,Animation,CastTime,CreateTime,Delay,Effect,EffectState,StartAnimation,Target
+419671721	WujuReformFly	#f.#2	70		AimPosition,EffectState,ImpactEffect,InitEffect,MaxRange,Position,Radius
+420182224	BomberThrow	#f.#WG	56		EffectState,HitEffect,TargetEnemyEffect,TargetPosition,ThrowEffect
+420275581	MinionQuickArcher	#f.#XI	0		
+420591709	CharacterModel	#f.#4e	937	writesState	Age,AimDirectionOffset,AimLengthOffset,AnimatorSpeed,CanMount,CharacterCustomizationSet,ControlledBy,DeathForceStrength,DeathOriginPosition,DeathOriginType,DeathOwner,DefaultAttachment,DefaultForcePreset,DefaultMount,DefaultOutfit,DissolveEffect,DissolveEffectState,ForceDefaultMount,ForcedMount,ForceHideClientSide,ForcePreset,ForceSpecificMount,Height,HideAttachment,InputDirection,IsDead,IsGibbed,IsModelInvisible,IsMounted,IsMovementImpaired,IsRotationImpaired,LoSModelModificationId,Model,ModelDirection,ModelIsPlaceholder,ModelOffset,MountDirection,MountOffset,MovementDirection,OffsetHUD,OutfitAttachment,Position,RemoveAfterDuration,RotateTowardsAim,RotationSpeed,RunAnimationVelocity,TimeOfDeath,Velocity,VisionRange
+420725329	RazorBoomerangReflected	#f.#zu	45		Effect,EffectState,MissEffect,ProjectileEffect,SpellParent,TurbulentStrike,UpgradeTurbulentStrike
+421786779	WinTheCrowdAIMapping	#f.#FQ	0		
+422568092	AvalancheStatue	#f.#JR	69		Effect,EffectEnemy,EndEffect,Position,UpgradeWinterIsComing
+427912262	FFAWerebearForm	#f.#T9	162	modification	Age,CameraHeightBonus,CameraHeightOffset,Effect,EffectState,EndEffect,FootstepEffect,FootstepModification,FootstepRateCurve,FootstepRateCurveType,FootstepRateModification,FootstepRateTypeModification,InitEffect,Model,TransformAnimationDuration,TransformationAnimation,TransformationModel
+429019648	TurretRevolverShot	#f.#2Y	31		EffectState,InitEffect,ProjectileEffect
+429309841	WrathOfTheTigerAreaSlash	#f.#WB	92	writesState	AllyEffect,CircleEffect,CircleEffectState,Direction,EnemyEffect,Position,Team,TeamEffectState
+43015467	TrackAbilityUsage	#f.#rE	0		
+431222351	HasteBuff	#f.#ou	8		Effect,EffectState
+433639619	KnockbackArrow	#f.#zH	19		EffectState,InitEffect,ProjectileEffect
+43546204	ElevatorPhase	#f.#Az	38		Age,Arena,StartingMessage
+435660096	Training	#f.#Lv	243	collision,writesState	CameraLayer_Gameplay,CameraMode_DefaultTopDown,CameraTransition_Fade,SpawnBlock,Team,Team1Characters,Team2Characters,ThemeTrackPlaylist,TopDownCamera
+440392223	LeapLineAimPreview	#f.#nB	155		AimDirection,AimPosition,CastAbilityTypeId,CharacterId,CharacterPosition,MapCollisionRadius,MaxRange,MinRange,Radius,Range
+440498346	ArcaneSurge	#f.#wP	36	writesState	EffectState,InitEffect,Position,ProjectileEffect,StartPosition
+441952931	ArenaBot_Blossom	#f.#Fab	0		
+442790859	TrialEnergy_Task_EnergyShards	#f.#ZH	140		Energy,EnergyShard,Player,Position,TaskInfo
+444487395	PolarBarrierProjectile	#f.#WP	11		EffectState,ProjectileEffect
+445755539	SunScreenBuff	#f.#zC	25		DestroyEffect,Effect,EffectState
+44649312	WTCAssaultDefendPhase	#f.#RL	346		Age,AttackEndingTimestamp,AttackerDelay,AttackingTeam,AttackStarted,AttackText,DeathBuff,DefendingHero,DefendText,EffectShieldRechargeAlly,EffectShieldRechargeEnemy,EffectState,GameMode,HUDHide,Position,PrepareToAttackText,PrepareToDefendText,ShieldRechargeEffectTime,Team,Team1Hero,Team2Hero
+446847561	EnergyShardPickUp	#f.#Ob	1		
+450504391	ToxicBoltDebuff	#f.#l	8		Effect,EffectState
+452029435	TitanMode	#f.#TC	186	collision,writesState	CameraLayer_Gameplay,CameraMode_DefaultTopDown,CameraTransition_Fade,SpawnBlock,Team,Team1Characters,Team2Characters,ThemeTrackPlaylist,TopDownCamera
+453554874	TutorJump	#f.#A	146	modification	Animation,EndAnimation,EndTime,Height,HeightCurve,HeightFactor,HeightModification,ImpactEffect,InitEffect,StartTime,TargetAllyEffect,TargetEnemyEffect,TargetPosition
+454043276	Rage	#f.#Ut	136	writesState	HideAttachment,IsDead,MaxRage,MaxRageEffect,MaxRageEffectHideDuringBuff,MaxRageEffectState,Model,Rage,UseSecondaryRageEffect
+454377157	SlowmotionTrackerOutOfEnergySmokeVeil	#f.#aI	2		
+455841885	HolyLight	#f.#FR	73		ImpactEffect,InitEffect,TargetAllyEffect,TargetEnemyEffect,TargetPosition
+457484152	AnnouncementBase	#f.#MO	363	writesState	Champion,Header,IsActive,OverrideHeader,OverridePlayerName,OverridePlayerName2,OverrideSubHeader,PlayerBot,PlayerBot2,PlayerID,PlayerID2,ScreenPos_X,ScreenPos_Y,ShowStroke,Sound,SoundEnum,SubHeader,Text_Header,Text_SubHeader,ToPlayer,ToTeam,TransissionType,TransitionInDuration,TransitionOutDuration,Value,ValueTwo
+46	SearingDisplacement	#f.#1	72	writesState	AbilityType,Effect,EffectState,ImpactEffect,InitEffect,PreWaitTime,TravelInitEffect,TravelInitPlayed
+460784730	ShadowStrike	#f.#QS	17		InitEffect
+462915395	VictoryPose_Rarity_Epic	#f.#fA	129	writesState	Age,Animation,CastTime,CreateTime,Delay,Effect,EffectState,StartAnimation,Target
+46578901	FFATrapSpell	#f.#hZ	118	writesState	ActivationTime,Age,AllyActivatingEffect,AllyEffect,Duration,EffectLength,EffectState,EnemyActivatingEffect,EnemyEffect,ImpactEffect,PlayedEffect,StealthEffect,TimeBeforeStealth
+466794389	HookShotDash	#f.#2T	404	writesState	ChainBroken,ChainEffect,ChainReturnEffect,DashAnimation,DashEndAnimation,DashEndEffect,Direction,Distance,EffectState,EffectState2,InitEffect,IsDead,IsUnHitable,LoopEffect,Owner,PlayedChainBreak,Position,PreWaitTime,StartPosition,StartTime,TargetHit,TargetPosition
+467431440	EternalDunesBuff	#f.#EZ	0		
+467607758	PowersCombinedFly1	#f.#cu	119	writesState	AimDirection,AimPosition,CreateTime,Direction,Effect,EffectEnd,EffectMissEnd,EffectState,InitEffect,InitEffect2,IsHit,MaxRange,MinRange,Position,PreWaitTime,Radius,StartTime
+471335190	FFAQuicksand	#f.#B5	75		EffectState,HitEffect,TargetAllyEffect,TargetEnemyEffect,TargetPosition,ThrowEffect
+474779304	SpotlightArea	#f.#CS	46		AllyEffect,EffectAlly,EffectEnemy,EffectState,EnemyEffect
+475932169	SlowmotionTrackerStealthJumong	#f.#nI	2		
+47612983	TrialCombat_Task_Wave5_DisablingShot	#f.#nH	141	writesState	AbilityDisablingShot,AbilityHighlightModId,Age,Cheered,IsComplete,Player,SpawnMinionsDelay,TaskInfo,Voice_Trigger01
+477049528	BearTrapThrow	#f.#zF	17		EffectState,ProjectileEffect
+47724403	ClawOfTheWicked	#f.#tv	14		EffectState,ProjectileEffect
+478678070	BulletStormProjectile	#f.#CH	29		EffectState,HitEffect,InitEffect,ProjectileEffect
+478758384	ArmorBreak	#f.#9A	8		Effect,EffectState
+479718289	ScarabPackBuff	#f.#RA	98		Ability1,Ability2,Ability3,FiredBolts,IsCasting,IsPostCasting
+480127743	JetStream	#f.#ubb	41		EffectState,EndEffect,Position,Position02,ProjectileEffect,Trail
+480906857	LaningMode	#f.#UV	156	writesState	ActiveCamera,AudienceCheering,CameraLayer_Cinematic,CameraManager,CinematicId,FameIncreaseAmount,GameMode,Player,RespawnTime,ShowMinimap
+481812597	ArenaInvinciDummy	#f.#yR	0		
+482222451	TourokAim	#f.#TI	0		
+483940117	FFARocketBoots	#f.#3U	137		Animation,AreaImpactEffect,CreateTime,Direction,EffectState,EndAnimation,EndTime,ImpactDelay,IsDead,LoopEffect,LoopEffectState,Position,PreWaitTime,StartTime,TravelingCompanion,TravelingCompanionOffset
+486893068	SelfDestruct	#f.#TY	0		
+486917176	ArenaEquipmentCircletOfPowerBuff	#f.#Khb	1		
+489008717	RootNetworkAimPreview	#f.#HN	126		AimPosition,CastAbilityTypeId,CharacterId,CharacterPosition,MapCollisionRadius,MaxRange,MinRange,Radius,Range
+489242181	FFAStoneTossProjectile	#f.#dX	119		Direction,EffectState,HitEffect,MissEffect,Position,ProjectileEffect,Target
+489855563	GradualHaste	#f.#ot	16		Effect,EffectState,PlayEffect
+49119316	DragonSlayerStun	#f.#2z	19		CreateTime,StunAnimation
+494302804	Empower	#f.#uw	8		Effect,EffectState
+49546360	ShieldBlaster	#f.#bG	147		BuffType,EffectState,HitEffectAlly,HitEffectEnemy,MissEffect,ProjectileEffect,ShieldEffect,Target
+496991853	RiteOfMap7Buff	#f.#gab	8		Effect,EffectState
+497019426	ElusiveStrikeCharged	#f.#0T	151	writesState	BuffType,ChargeupFraction,DashAnimation,DashEndAnimation,EffectState,InitEffect,LoopEffect,Position,PreWaitTime,ReStealthEffect,SpellTypeBounce,StartTime,UpgradeAgileShadow
+497338452	Throw	#f.#Uc	145	writesState	Age,Direction,Duration,Position,SpawnPointReference,StartPosition,TargetPosition
+499803413	BaseRootEffects	#f.#qN	119		BaseRootEffect,Effect,EffectState,Height,HideRoots,IsDead,IsModelInvisible,IsMounted,IsTravelling,RootClawThirdExtendedType,RootClawThirdType,RootEffectState
+504343304	ArenaRabbitPotionRabbitForm	#f.#jhb	92	modification,writesState	Effect,EffectState,EndEffect,Height,InitEffect,Model,PolymorphModelFriend,Position,Target
+505136527	FlyingStunEndEffect	#f.#iR	109	modification	Age,Animation,CreateTime,FlyDuration,FlyHeight,Height,HeightCurve,HeightModification,StunAnimation
+506540189	HandOfPunishment	#f.#Mw	14		EffectState,ProjectileEffect
+50759577	Impale	#f.#gu	29		EffectState,EndEffect,EndEffect2,FullyCharged
+509501107	FFAChestObjectSilverChestDestroyed	#f.#ibb	0		
+509525040	FlamingPearlsProjectile	#f.#Mbb	14		EffectState,ProjectileEffect
+510997643	DuelJumong_Task_Loading	#f.#qI	25		
+511296024	Retribution	#f.#sB	24		Animation,EffectState,LoopEffect,PreWaitTime,StartTime
+511351608	FFATimeBenderRecastBuff	#f.#I5	57	modification	AbilityType,Effect,EffectState,RecastObjectAbility,SuggestedAbilityId,SuggestedAbilitySlotId
+512795072	TrialHealth_BearTrapBarrage	#f.#1G	5		
+515895924	ArenaHealingPotionShieldBuff	#f.#wib	8		Effect,EffectState
+517977014	ForestSanctuary	#f.#oG	120	writesState	DeathEffect,EffectAlly,EffectEnemy,EffectState,EndEffect,ForceHideClientSide,InitEffect,LastTick,Position,SendObjectHud
+519288205	SuddenDeathEggBrawlDebuff	#f.#7V	68	writesState	Effect,EffectState,ImpactEffect,StartDelay,TickDuration,TickTime
+519747789	TrialCombat_Task_Wave4_Stealth	#f.#mH	112	writesState	AbilityHighlightModId,AbilityStealth,Age,IsComplete,Player,SpawnMinionsDelay,TaskInfo,Voice_Trigger01
+52	BLC	#f.#tc	691	writesState	AllChatDisabledWhenNotDead,CameraLayer_Cinematic,CameraLayer_Gameplay,CameraLayer_Observer,CameraLayer_VR,CameraLayerType_Cinematic,CameraLayerType_Gameplay,CameraLayerType_Observer,CameraLayerType_VR,CameraManager,CameraManagerType,CharacterType,ChatBanned,ChatBannedDays,ChatBannedHours,Emote,EmoteAbility,HudSettings,HudSettingsType,IsDead,Owner,Position,Team,Value
+523061689	ParryNormal	#f.#TZ	0		
+523250140	DragonPalmKnockbackWall	#f.#rC	48	writesState	Animation,CreateTime,Effect,EffectState,Position,StartPosition
+524524775	ForfeitComponent	#f.#xK	362	writesState	AfkAllowForfeit,CanForfeitEnemy,CanForfeitLocal,ForfeitEnemyTeam,ForfeitText,ForfeitYourTeam,HasForfeited,Team1CanForfeit,Team1HasForfeited,Team2CanForfeit,Team2HasForfeited,User
+525791444	ArenaHealingPotionBuff	#f.#Jhb	14		Effect,EffectState,InitEffect
+528228498	VenomWindMomentumBuff	#f.#tw	8		Effect,EffectState
+528273165	FractalBuff	#f.#uR	25		Effect,Effect2,EffectState,EffectState2
+528398803	PanZoomCameraTransition	#f.#QP	726	curve,writesState	CameraColorOverlayFactor,CameraOverlayColor,CameraPosition,CameraPositionWithoutZoom,CouldBeVisibleThisFrame,DisableFogOfWar,Duration,EnableSkybox,FirstFrame,FocusingLookAtTarget,LastFramePercent,LerpCurve,LockMousePosition,MaxZoomHeight,SourceCamera,StartTransitionDelay,TargetCamera,TransitionDuration,TransitionIsDone,TransitionStartTime,ZoomCurve,ZoomFactorCurve
+528852801	LobbyPhase	#f.#bT	49	writesState	IsPaused,Time
+528911895	CurveProjectile2	#f.#Iu	158	writesState	Age,BreaksOnMapCollision,CurveTarget,DestroyOnReturnCollision,Direction,IgnoreMapCollision,LastPosition,Position,Return,ReturnTime,Reversed,StartPosition,UseReflectionVector
+531558433	SlowMotionTrigger	#f.#JE	3		
+531951318	FrostNovaUpgrade	#f.#mR	0		
+53522852	EndStep	#f.#IE	34		CameraLayer_Gameplay,CameraMode_TopDown
+535724896	KatanaCutBuff	#f.#hA	18		Effect,EffectState,EndEffect,InitEffect
+536357929	ArenaGlobalMerchant	#f.#5gb	543		AbilitySlot,AbilityType,BuffTypeInventoryManager,CostModifier,CurrentRound,Gold,GoldLimit,ItemCategory,ItemInventoryType,ItemSystemType,Name,Portrait,ShopTableItems,ShopTableRarity,Stacks,TriggerBuySound
+538231934	AssassinsCut	#f.#Yhb	0		
+53864155	RelocateTravelBuff	#f.#Adb	93		Animation,Effect,EffectState,EffectState2,EndTime,InitEffect,PreWaitTime,Radius,StartPosition,StartTime,TargetPosition,TravelPreEffect
+541112097	PanicFlask	#f.#yt	43		ChaosEffect,EffectState,ProjectileEffect,Target,UpgradeChaos
+542479032	AdrenalineRushBuff	#f.#Aw	10		Effect,EffectState
+543001672	PuncturingHideHudBuff	#f.#IT	16	modification	IsHudInvisible
+543045632	HostDataMapPicking	#f.#KT	0		
+54369833	PortalThrow	#f.#NS	74		EffectState,TargetAllyEffect,TargetEnemyEffect,TargetPosition,ThrowEffectAlly,ThrowEffectEnemy
+544356049	BerserkShield	#f.#1y	8		Effect,EffectState
+545548178	EnergyTransferOrb	#f.#8c	13		Effect,EffectState,ImpactEffect
+547342126	DominionFortify	#f.#2bb	8		Effect,EffectState
+548537189	DuelStartPhase	#f.#hK	113		Duel,Duration,ForceShowShards,ServerSoonShutdownWarning,ShardManager,StillWaitingForPlayersText
+54921853	SpiritGuideRecastBuff	#f.#7t	119	writesState	Age,Direction,Duration,EffectState,Position,RecastTarget,TargetPosition,TargetPositionEffect
+54971892	WreakHavocBuff	#f.#PB	5		
+550675137	LastMinuteAdjustmentUpgrade	#f.#BR	0		
+551232985	Taunt_Rarity_Common	#f.#cE	129	writesState	Age,Animation,CastTime,CreateTime,Delay,Effect,EffectState,StartAnimation,Target
+551683878	ShardManager	#f.#AN	306		Age,Effect,Effect_Active,EnergyGain,EnergyShards,ForceShowShards,GamemodeShards,HealthGain,HealthShards,IgnoreElevator,Percent,Position,ShardEffectState,ShardPosition,ShardTimestamp,ShardType,SpawnTime,TeamShards
+552336243	ShadowClaw	#f.#Zu	14		EffectState,ProjectileEffect
+553298206	SoaringThunderSpecialAimPreview	#f.#Bdb	165		AimPosition,CastAbilityTypeId,CharacterId,CharacterPosition,MaxRange,MinRange,Radius,Range,SecondAreaType,SecondRangeMultiplier,SelfCast
+554724131	TsunamiProjectile	#f.#hR	45		BubbleEffectState,BubbleUpgraded,EffectState,ProjectileEffect,RipplingWatersEffect,UpgradeRipplingWaters
+555071340	Volcano	#f.#EC	37		ImpactEffect,TargetAllyEffect,TargetEnemyEffect,TargetPosition
+555721483	DoubleThrowArcAimPreview	#f.#Xab	127		AimPosition,CastAbilityTypeId,CharacterId,CharacterPosition,ImpactRadius,MaxRange,MinRange,Offset,Radius,SelfCast
+558488930	SkyStrikeAreaSpell	#f.#YF	75		EffectState,HitEffect,TargetAllyEffect,TargetEnemyEffect,TargetPosition,ThrowEffect
+55929565	DuelJumong_Task_Arena	#f.#pI	107	writesState	AbilityBar_HideEmptySlots,Arena,GameMode,IsIntroStarted,MusicSet,TaskText,Team1Score,ThemeTrackPlaylist
+559978416	DismissalArea	#f.#bS	18		Effect,EffectState,EndEffect,InitEffect
+561511229	IceBreakerUpgrade	#f.#nR	0		
+562784471	PriorityCollision	#f.#Rhb	0		
+564795234	MarkedDebuff	#f.#jZ	59		Effect,EffectState,MinimapColor,MinimapIcon,Position
+56567547	AreaOffsetAimPreview	#f.#OA	145		AimPosition,CastAbilityTypeId,CharacterId,CharacterPosition,MaxRange,MinRange,Offset,Radius,Range,SelfCast
+565905976	FFAQuicksandAreaLesser	#f.#rgb	8		Effect,EffectState
+567187171	RiteOfMap8Object	#f.#kab	0		
+567666372	SpellBlock	#f.#Bc	8		Effect,EffectState
+568352592	LaningModeHUD	#f.#XV	1047	writesState	Age,AssaultResults,AttackingTeam,CurrentExtraLives,CurrentRound,Duration,ElevatorDone,ElevatorTime,EndMatch,EndMatchTimestamp,GamemodeState,Health,HUDHeroHealth,HUDHeroShield,HUDHide,HUDTimestamp,HUDTimestampFreeze,InitialDelay,IntroDuration,IsInCinematic,IsIntroStarted,IsMatchFinished,IsMatchStarted,IsRoundEnding,IsRoundFinished,IsRoundStarted,LastWinningTeam,LockedRounds,MatchEndTime,MatchStartTime,MatchState,MaxAssaults,MaxHealth,MaximumFame,MaxRecoveryHealth,Phase,PostRoundDelay,PostRoundHighlightStart,PostRoundScoreboardStart,PreRoundDuration,RoundsToWin,RoundTime,Shield,StartElevator,StartTimeElevator,Team1Fame,Team1Hero,Team1RuneKills,Team1Score,Team2Fame,Team2Hero,Team2RuneKills,Team2Score,Time,TimeIntoIntro,TimeIntoIntroDelay,TimeIntoPostMatch,TimeIntoPostRound,TimeIntoPostRoundDelay,TimeIntoPreRound
+569242838	SoulEssenceSpellPanic	#f.#rN	8		Effect,EffectState
+570468786	ArenaEquipmentHeartOfBoulderPassBuff	#f.#yhb	1		
+572769891	WTCGuardianPlayerShield	#f.#XP	12		EffectAlly,EffectEnemy,EffectState
+574221259	SoulBolt	#f.#KC	60		EffectState,HitEffectAlly,HitEffectEnemy,InitEffect,MissEffect,ProjectileEffect,Target
+575862323	WTCHeroChargedAttackChannel	#f.#HP	143		Age,ChannelAnimation,ClientCreateTime,Duration,EffectChannelAlly,EffectChannelEnemy,EffectEndAlly,EffectEndEnemy,EffectState,EndAnimation,EndAnimationDuration
+57688274	FollowTopDownCameraMode	#f.#aE	1606	curve,writesState	AimDirection,AimLength,BasePitch,CameraHeightOffset,CameraMouseFollowFactor,CameraPitchOffset,CameraPosition,CameraRotation,Character,ClipPlaneFar,ClipPlaneNear,ControlledBy,CouldBeVisibleThisFrame,CurrentLookAtGroundPosition,CurrentLookAtTarget,CurrentZoom,DeathSpectateTime,EnableCameraLockToggleBinding,EnableMouseToggleOnNonControlledObjects,FieldOfView,FlipCameraForTeam2,FocusingLookAtTarget,FollowElevatorOffsetFactorTeam1,FollowElevatorOffsetFactorTeam2,HasBeenInitialized,Height,HorizontalFloatiness,InputsEnabled,InstantSwitchToNewTarget,IsDead,LastLookAtWorldPosition,LastMousePositionOffset,LerpEnabled,MaxDistance,MaxZoom,MinZoom,Position,PostEffectCameraHeightOffset,StartRotation,StartZoom,TargetZoom,Team,TimeOfDeath,UnlockedAffectionCurve,UnlockedCameraAffectionChangeSpeed,UnlockedCameraAffectionFactor,ZoomSpeed
+577764821	OnDeathRecourseManager	#f.#eW	0		
+580008986	ArenaMeteor	#f.#whb	63		ImpactEffect,TargetAllyEffect,TargetEnemyEffect,TargetPosition
+58079450	NoPickingMode	#f.#WT	0		
+581403312	ShadowDoubleHelper	#f.#wZ	0		
+581445403	ArachnophobiaLesser	#f.#yB	79		EffectState,ImpactEffect,TargetAllyEffect,TargetEnemyEffect,TargetPosition,ThrowEffect
+581607794	PlayerPickingState	#f.#eT	0		
+583211090	TrialHealth_RainOfArrows	#f.#XG	19		AllyEffect,EffectState,EnemyEffect
+584792349	DivineShieldProjectile	#f.#HT	26		EffectState,HitEffect,ProjectileEffect
+586075904	KillDummyWithCombo	#f.#GE	102		Camera_Duration,Header,HUD_EndTime,HUD_StartTime,HudInfo_Header,HudInfo_Icon,HudInfo_SubHeader,HudInfo_Tips,Icon,SubHeader,TimeInStep
+586239461	SlowmotionTrackerOutOfEnergySnapShot	#f.#5H	2		
+588792919	GlacialPrism	#f.#TP	80		DelayBuff,Effect,EffectState,EndEffect,JumpingEffect,UpgradeArcticBlast
+59334761	AshkaTaunt	#f.#NI	102	writesState	Duration,EffectIndex,LaughVOs,LaughVOVariations,TransmissionCharacter,TransmissionTexts,TransmissionType
+593834068	TimeBenderBuff	#f.#cz	91		Direction,MeleeEffectId,Position,ReflectEffectId
+594295844	RazorBoomerang	#f.#yu	82		Effect,EffectInit,EffectState,EndEffect,ProjectileEffect,ProjectileInitEffect,TurbulentStrike,UpgradeTurbulentStrike
+595429945	ClawOfTheUndying	#f.#0z	14		EffectState,ProjectileEffect
+595752703	DefiledBolt	#f.#Ju	31		EffectState,InitEffect,ProjectileEffect
+595929484	WTCMinionCaptureDudeAI	#f.#QQ	0		
+598321022	GrimoireOfChaosArea	#f.#2A	66		AllyEffect,EffectState,EffectState2,EnemyEffect,ImpactEffect,InitEffect,Position,PullEffect
+598835627	GamePause	#f.#pA	148		Age,Duration,GamePausedText,ResumeTime,TimeToResume,User,UserPausedText
+599102839	TrialHealth_BoulderBarrage	#f.#YG	5		
+600121952	HealthShardPickUp	#f.#7c	1		
+602658307	SpiritGuideRecastMoveBuff	#f.#8t	18		Effect,EffectState,ImpactEffect,InitEffect
+603779099	ShadowBeastBuff	#f.#Ku	18		Effect,EffectState,EndEffect,InitEffect
+606320099	EggBrawlQuestManager	#f.#wjb	0		
+608680433	WinTheCrowdPhase	#f.#NL	16		GameMode,ShowMinimap
+60883569	FFAItemThrow	#f.#QU	286	writesState	Age,Direction,Duration,EffectState,EffectStateThrowItem,HasUpgrade,Height,HeightFactor,HitEffect01,HitEffect02,HitEffect03,HitEffect04,Percent,Position,Rarity,Target,TargetPosition,ThrowEffect01,ThrowEffect02,ThrowEffect03,ThrowEffect04,ThrowEffectItem
+610437185	SlowmotionTrackerSnapShot	#f.#4H	2		
+612401765	RiteOfDeathObject	#f.#kA	0		
+613761153	TrialHealth_Task_CenterOrb	#f.#wH	114	writesState	GoalArrowDelay,GoalArrowTimer,IsComplete,OrbId,OrbSpawnPoint,TaskDelay,TaskInfo
+615378312	RiteOfEarthBuff	#f.#ku	8		Effect,EffectState
+616251347	FFAStealthPotionBuff	#f.#aX	46	modification	Effect,EffectState,IsHudInvisible,IsModelInvisible
+618024029	SpiritGuide	#f.#6t	9		EffectState,ProjectileEffect
+619401015	KineticEnergyTravel	#f.#9M	101	writesState	AimDirection,AimPosition,Direction,Effect,EffectState,EndEffect,InitEffect,MaxRange,MinRange,Position,PreWaitTime,Radius,TravelPreEffect
+620491620	EggBrawlMode	#f.#7U	1797	collision,writesState	ActiveCamera,AfkAllowForfeit,CameraLayer_Cinematic,CameraLayer_Gameplay,CameraManager,CanForfeitEnemy,CanForfeitLocal,CinematicId,ControlledBy,CurrentAmbientTrack,CurrentPhase,CurrentRound,Dead,ForfeitEnemyTeam,ForfeitText,ForfeitYourTeam,HasForfeited,HUDShowScoreboard,IntroDuration,IsDead,IsInCinematic,IsIntroStarted,IsMatchFinished,IsMatchStarted,IsRoundEnding,IsRoundFinished,IsRoundStarted,KeepEverythingAtSpawn,LastWinningTeam,LoadingConnectingPhase,LockedRounds,MatchState,PostRoundDelay,PostRoundHighlightStart,PostRoundScoreboardStart,PreRoundDuration,RoundPhase,RoundsToWin,RoundTime,SendTopbarHud,ShowHighlight,ShowMinimap,ShowSystemMessages,SkipToRoundPhase,SpawnBlock,Team,Team1CanForfeit,Team1Characters,Team1HasForfeited,Team1RuneKills,Team1Score,Team2CanForfeit,Team2Characters,Team2HasForfeited,Team2RuneKills,Team2Score,TeamSize,ThemeTrackPlaylist,Time,TimeIntoIntro
+621203484	FrozenMuseBuff	#f.#ER	8		Effect,EffectState
+621307373	MalevolentSpirit	#f.#HF	19		InitEffect,IsDelayingBounce
+623568617	TimeTravelFly	#f.#Fw	119		AimPosition,CreateTime,EffectState,EffectState2,ImpactEffect,InitEffect,MaxRange,Position,PreWaitTime,Radius,StartTime,TargetAllyEffect,TargetEnemyEffect,TargetPosition
+623735440	VolatileWaterHeavy	#f.#OC	45		BubbleEffectState,BubbleUpgraded,EffectState,ProjectileEffect,RipplingWatersEffect,UpgradeRipplingWaters
+627000209	CameraTransition	#f.#ox	248	writesState	BoundLayerId,CameraManager,CameraModeType,CameraTransitionType,CanDestroySourceCameraMode,IsInitialized,SourceCamera,TargetCamera
+629318720	MirrorImageMoveBuff	#f.#hL	124		AbilityType,EffectState,EffectState2,PostTravelEffect,PreTravelEffect,PreWaitTime,StartPosition,TargetEffect,TargetPosition,TravelEffect,TravelEffectProjectile
+629982387	WTCFameShardPickUp	#f.#pN	93		DestroyEffect,Effect,MinimapIcon,PickUpEffect,Position,Target
+631415065	SurpriseShot	#f.#3Q	5		
+632547197	HarshLesson	#f.#D	20	writesState	Hit,HitHarshLesson
+634071252	SnapShot	#f.#yw	40		EffectState,HitEffect,InitEffect,ProjectileEffect
+634676333	JumpCastingCircle	#f.#SI	67		CastObject,JumpAbility,JumpCircleActive,JumpEffect,MaxRange,Position,TourokJumpPos
+637053915	UltraChargeTrigger	#f.#J	131	writesState	Animation,Color,CreateTime,Direction,Duration,Effect,EffectState,Position,Radius,Range,StartPosition,TargetPosition
+639536935	GrimoireOfChaosThrow	#f.#1A	18		EffectState,ThrowEffect
+642413570	WTCMovingCapturePoint	#f.#OQ	153		Active,CaptureHolder,CapturePoint,MinimapIcon,Position,Team
+645237674	Fireball	#f.#sE	19		EffectState,InitEffect,ProjectileEffect
+646471105	FFARejuvenatingSands	#f.#D5	28		EffectState,HitEffect,ProjectileEffect,TargetPosition
+646668174	FFAChestObjectBaseOptimized	#f.#tb	530	writesState	AlwaysShowOnMinimap,DamageHealthPercent01,DamageHealthPercent02,DeathEffect,Direction,Effect,EffectDamaged01,EffectDamaged02,EffectDamaged03,EffectState,EffectStateSymbol,EffectStateUnlock,EffectSymbol,EffectUnlock,GameMode,Health,Height,HeightWhenSpotChests,HideChestsWhenFalling,HideMinimapIcon,InitEffect,IsBeingUnlocked,IsBot,MaxHealth,Position,SkydiveBuff,SkydiveBuff2,Target,TutorialShowArrowDistance
+648279519	JetStreamLine	#f.#wbb	239	writesState	Direction,Distance,EffectLink,EffectStateLink,EndEffectLink,EnemyEffectLink,EnemyEndEffectLink,Position01,Position02,ProjectileCategoryFilter,ProjectileTargets,Radius,StartPosition
+650105216	MindGameAimPreview	#f.#3R	173		AimPosition,AreaRadius,CastAbilityTypeId,CharacterPosition,Length,MaxRange,MinRange,Radius,Range
+65123262	PreMatchLobbyPlayer	#f.#aT	1069	writesState	AccountId,Attachment,Champion,Emotes,FreeRotation,HasLockedIn,IsBanning,IsBot,IsCaptain,IsConnected,IsPicking,LockedInChampion,Mount,Outfit,Pet,SelectedChampion,ServerEmotes,ServerSelectedChampion,ShowChampion,Slot,TacticReady,Team,TimeLastSynced,UserId,VictoryPose
+65219761	CurveProjectile	#f.#Qt	257	writesState	Age,Boomerang,BreaksOnMapCollision,CurveTarget,DestroyOnReturnCollision,Direction,LastPosition,LifeTime,PlayBaseInitEffect,Position,ProjectileInitEffect,Range,Return,ReturnTime,Reversed,StartPosition,TargetPosition,UseReflectionVector,YPosition
+65234809	ThrowAimPreview	#f.#Yy	117		AimPosition,CastAbilityTypeId,CharacterId,CharacterPosition,MaxRange,MinRange,Radius,Range,SelfCast
+653588821	FFAAfkProtection	#f.#Qab	29		Effect,EffectState,Height
+655229480	SlowmotionTrackerBlastVaultAshka	#f.#mI	2		
+657743212	ArenaExplosiveBarrelIgniteDebuff	#f.#Ghb	8		Effect,EffectState
+658871020	Barrier	#f.#uc	13		Effect,EffectState,EndEffect
+662934247	ShadowBlackArrowProjectile	#f.#CQ	14		EffectState,ProjectileEffect
+663289169	ArcticWindAimPreview	#f.#IR	132		AimPosition,CastAbilityTypeId,CharacterId,CharacterPosition,MapCollisionRadius,MaxRange,MinRange,Radius,Range
+664311953	SpawnSummonBuff	#f.#wt	61	modification	Effect,EffectState,HideTeamCircle,IsHudInvisible,IsModelInvisible
+665172206	BushStealth	#f.#AO	239	modification,writesState	Age,BushId,Effect,EffectState,HudModification,InitEffect,IsHudInvisible,IsModelInvisible,ModelModification,Team,VisibleUntilAge
+667404538	TomeOfDestruction	#f.#dB	75	writesState	AimPositionOffset,DestroyEffect,Direction,Effect,EffectState,InitEffect,Position
+668413932	Sunlight	#f.#xt	63		ImpactEffect,TargetAllyEffect,TargetEnemyEffect,TargetPosition
+669707345	MothProjectile	#f.#QC	60		EffectState,HitEffectAlly,HitEffectEnemy,InitEffect,MissEffect,ProjectileEffect,Target
+672549441	DrainShieldBuff	#f.#DN	8		Effect,EffectState
+678955262	WhirlwindBuff	#f.#Mc	33		ChannelAnimation,CreateTime,EffectState,EndEffect,LoopingEffect
+680682281	DuelJumong_Task_Intro_02_RoA	#f.#gJ	2		
+680853131	BloodsuckerLinkEffectEventSpell	#f.#rB	137	writesState	Direction,Distance,Effect,EffectState,EndPosition,FromTarget,Position,StartPosition,TargetPosition,ToTarget
+681120994	Transmission	#f.#5x	337	writesState	Age,Delay,Duration,EndTime,HideTransmissionUI,Icon,IsLooping,LoopDelay,Name,PrioritizedPopupTypes,SourceType,StartTime,Text,TransmissionVO,TransmissionVOState,VO
+682207899	Queen	#f.#jB	353	modification,writesState	AimDirection,DeathEffect,Direction,Effect,EffectScale,EffectState,EffectStateArea,EffectStateImage,EndEffect,ForceHideClientSide,InitEffect,InputDirection,IsMoving,LastTick,ModelDirection,ModificationId,Owner,PanicEffect,Position,PulseEffect,SendObjectHud,Target,TargetAllyEffect,TargetEffect,TargetEnemyEffect,TargetPosition,Team,TriggeredExplosion,UpgradeSacrifice
+682287537	CripplingGoo	#f.#wc	19		AllyEffect,EffectState,EnemyEffect
+683792054	MeleeFighterAI	#f.#SG	0		
+68438929	Bloodsucker	#f.#iB	14		EffectState,ProjectileEffect
+684493196	WTCScorpionSludge	#f.#nQ	14		EffectState,ProjectileEffect
+685503986	FallbackPing	#f.#1hb	75	writesState	ChatMessage,MapPingColor,Name,Owner
+692164397	RootClawControlBuff	#f.#EQ	115		Age,AnimationDelay,AnimationDuration,AttackAnimation,ClientCreateTime,ObjectHit
+693318666	AbilityInformativeBuff	#f.#Qy	177	writesState	AbilityHighlightModId,AbilityTarget,Age,AutoAddKeybind,Delay,Duration,HasCastAbility,ScreenTip,SlowmoTime,Text,WaitForAbility
+694478903	WTCEndGameResistances	#f.#LP	0		
+696208819	BattleritePickingPhaseEasterEventArena	#f.#LE	129		Arena,ProceedToElevator,Team,Team1Characters,Team2Characters,TeamSize,TimeIntoIntroDelay,VoiceGreeting
+698121508	MomentumStrikeUpgrade	#f.#iU	0		
+698535387	IFireProjectileHeavy	#f.#uE	19		EffectState,InitEffect,ProjectileEffect
+699538220	FFAUltimatePotionBuff	#f.#26	5		InitEffect
+701551640	JumongTaunt	#f.#LI	0		
+701604909	PingBase	#f.#9fb	327	writesState	Age,Duration,EffectState,HitTarget,IsHiddenOnMinimap,IsTargetPing,LatePingSpawn,MapPingColor,MinimapIcon,Owner,ParticleLifetime,PingAble,PingEffect,Position,PrimaryTarget,Radius,SpawnCollisionFilter,TargetEffect
+704072648	KineticEnergy	#f.#3L	67		AimPosition,EffectState,ImpactEffect,InitEffect,MaxRange,Position,PreWaitTime,Radius
+705074209	ArenaBot_Bakko	#f.#Eab	0		
+705462423	AegisOfValor	#f.#zT	19		EffectState,ProjectileEffect,ProjectileEffectAlly
+707339842	Duel	#f.#8J	39		LockedRounds,RoundsToWin,TeamSize
+707456467	SeekersArrow	#f.#5z	14		EffectState,InitEffect,ProjectileEffect
+708485702	UserConnectionInfoComponent	#f.#1Q	152		Character,ConnectedText,ControllingId,DisconnectedText,LeftGameText,Name,ShowSystemMessages
+710101512	WTCMinionCaptureDude	#f.#PQ	0		
+711721191	TemporalStrikeMeleeChannel	#f.#Sjb	23		Animation,CreateTime
+7122974	TrialEnergy_Task_End	#f.#II	49		Age,Announcement_ActiveTime,IsComplete,Victory_Header
+71286338	SnowstormUpgrade	#f.#qR	0		
+71313789	AimPreviewBase	#f.#Sy	247	writesState	AbilityTypeId,AimDirection,AimDirectionOffset,AimPosition,AimPositionOffset,CastAbilityTypeId,CharacterId,CharacterPosition,ForceColor,IsDead,Position,ShouldForceColor,Team,UsedThisFrame
+71616007	Melee	#f.#Bt	165	writesState	AimDirectionOffset,CollideWithAllies,CollideWithEnemies,Direction,HitEffect,InitEffect,Position,Target,TargetsHit
+716903160	ColdSnapThrow	#f.#IP	130		Age,Duration,EffectState,ImpactEffect,InitEffect,PositionCurve,StartPosition,TargetAllyEffect,TargetEnemyEffect,TargetPosition,ThrowEffect
+720091076	AscensionTravelBuff	#f.#Gcb	282	curve,modification	Age,Animation,CameraHeight,CameraOffsetModification,Direction,Duration,Effect,EffectState,EndTime,Height,HeightCurve,HeightFactor,HeightModification,InitEffect,IsHudInvisible,Length,Position,PostEffectCameraHeightOffset,PreWaitTime,Radius,StartPosition,StartTime,TargetPosition,TravelPreEffect
+721373621	MindgameMoveBuff	#f.#1R	139		AbilityType,EffectState,EffectState2,PostTravelEffect,PreTravelEffect,PreWaitTime,StartPosition,TargetEffect,TargetPosition,TravelEffect,TravelEffectProjectile
+721380080	JumongTrashTalk	#f.#fR	379	writesState	Ability5,Age,CastingAbilityType,EffectStartAge,IsDead,Player,StunBuff,TimeLastHit,TimeToTrashTalk,TransmissionCharacter,TransmissionType,VoiceEffectTimer,VoiceOver,VoiceOverVariation
+721445786	MapCollision	#f.#Sb	58		MapCollisionRadius,Position,SpellCollisionRadius
+721988535	FFAInteractBuff	#f.#Meb	349	modification	Age,AimPosition,Animation,Effect,EffectDisenchant,EffectState,EffectStateTarget,IsTNTBarrel,MaxAngle,ModelDirection,MountBuff,Position,RequireHoldButton,TargetObject
+72216502	FFAIceWaterRectangleArea	#f.#Sdb	14		Effect,EffectState,EndEffect
+723520781	FFADisguiseLeapRoll	#f.#Q1	16		ImpactEffect,LoopEffect,LoopEffectState,PreWaitTime
+723695169	XStrikeBoomerangLeft	#f.#St	13		EffectState,InitEffect,ProjectileEffect
+728810482	UnstableBubbleThrow	#f.#lv	16		EffectState,ThrowEffect
+729251835	RandomChampionPicking	#f.#cT	0		
+7318554	HammerOfJusticeCharged	#f.#lM	17		InitEffect
+734228704	BattleriteLoadoutPhase	#f.#7J	225	writesState	Arena,IsReady,PhaseTime,SecondsInThisPhase,TimeInThisPhase,UnlockedCameraModification
+735600812	TrialCombat_Task_RunToCenter	#f.#dH	132	writesState	AutoAddKeybind,BeaconPos,IsComplete,IsDead,Player,TaskText,Text,Voice_Trigger01,Voice_Trigger01_Timer
+7360353	SlowmotionTrackerSnapShotReminder	#f.#7H	2		
+737536138	MinimapObject	#f.#tbb	81		AlwaysShowOnMinimap,HideMinimapIcon,MinimapColor,MinimapIcon,MinimapLegendName,MinimapVisionRadius,Position
+740043771	TimeRiftAlternate	#f.#Jv	8		EffectState,TimeRiftTrailEffect
+741546505	FFADisguiseBuff	#f.#pZ	248	modification,writesState	Dash,Direction,Effect,EffectInit,EffectMoving,EffectReveal,EffectState,ForceVisible,Height,IsHudInvisible,IsModelInvisible,LastMoveDirection,Owner,Position,ShakeCooldown,ShakeDuration,Target,Velocity
+742039884	SmokeBombShield	#f.#2B	25		DestroyEffect,Effect,EffectState
+742208834	AegisOfValorReflected	#f.#DT	24		EffectState,MissEffect,ProjectileEffect,ProjectileEffectAlly
+742583664	Retort	#f.#G2	24		DestroyEffect,EffectState,InitEffect,ProjectileEffect
+743246864	LaneTowerResistances	#f.#GV	20		Dead,EffectAlly,EffectEnemy,EffectState
+744223290	ArenaEquipmentDryadsWardBuff	#f.#thb	1		
+745375517	RiteOfMap9Buff	#f.#Jjb	8		Effect,EffectState
+746415566	RejuvenatingSands	#f.#bz	28		EffectState,HitEffect,ProjectileEffect,TargetPosition
+746533797	TrialCombat_Task_End	#f.#bI	64		Age,Announcement_ActiveTime,Announcement_Header,Announcement_StartTime,IsComplete
+748573432	MovementPing	#f.#cgb	75	writesState	ChatMessage,MapPingColor,Name,Owner
+748657014	StormBolt	#f.#Lcb	53		EffectState,HitVOChance,HitVoiceOver,ProjectileEffect,Target,UpgradeEntertainment
+752664274	Emote	#f.#3S	110	writesState	Age,Animation,CastTime,CreateTime,Delay,Effect,EffectState,StartAnimation,Target
+752928280	PoseStep	#f.#FE	143		Animation_EndTime,Animation_StartTime,Announcement_Header,Announcement_SubHeader,Camera_Duration,Header,HudInfo_Header,HudInfo_Icon,HudInfo_SubHeader,Icon,Owner,PoseAnimation,SubHeader,TimeInStep
+756656581	BloodSuckerSpecialAimPreview	#f.#Zjb	98		AimPositionOffset,BonusRange,CastAbilityTypeId,CharacterId,CharacterPosition,Radius,Range,UpgradeProliferate
+759127040	ChampionPickReveal	#f.#TT	153	writesState	ChampionId,LocalPlayers,LockedInChampion,Players,RevealDuration,RevealIndex,ShowChampion,Team,Time,UserId
+759677032	RiteOfBonesBuff	#f.#ju	25		DestroyEffect,Effect,EffectState
+760032016	EnergyShardOrb	#f.#2c	13		Effect,EffectState,ImpactEffect
+765941725	RainOfArrows	#f.#DF	19		AllyEffect,EffectState,EnemyEffect
+766149367	MegaSphereAimPreview	#f.#3B	181		AimPosition,AimPositionOffset,CastAbilityTypeId,CharacterPosition,ExplosionRadius,Length,MaxRange,MinRange,Radius,Range
+773159264	ArtilleryThrow	#f.#VH	56		EffectState,HitEffect,TargetEnemyEffect,TargetPosition,ThrowEffect
+774146602	FFADisguiseLeap	#f.#P1	49		AbilityType,Effect,EffectState,InitEffect,PreWaitTime
+777188908	FireWall	#f.#hv	77	writesState	Direction,Position01,Position02,TargetAllyEffect,TargetEnemyEffect,TargetPosition
+777784205	ArenaEquipmentAegisOfSymphonyItem	#f.#0ib	0		
+780270201	MirrorImageThrow	#f.#8K	1		
+780998218	LeapConeAimPreview	#f.#Wz	96		AimPosition,Angle,CastAbilityTypeId,CharacterPosition,MaxRange,MinRange,Radius,Range
+782413873	FlameThrowerChannel	#f.#ov	71	modification	AimDirection,ChannelAnimation,ChannelingDirectionState,CreateTime,Effect,EffectState,ModelDirection,RotationSpeed
+7850780	HungerEffect	#f.#7y	59	writesState	BuffLinkEffect,BuffLinkEffectState,Position,StartPosition,TargetPosition
+78542358	EntanglingRootsProjectile	#f.#JG	42		EffectState,InitEffect,LesserVersion,Position,ProjectileEffect
+786040866	FFAStatsBoosterEyeBuff	#f.#5ib	232	writesState	Age,CharacterPulseEffect,EffectScale,EffectScales,EffectStates,InputDirection,IsHudInvisible,MarkEffectStrong,MarkEffectWeak,MarkerPositions,MarkerTargets,NextPulseAge,Position,PulseDelay,Stacks,StopDelay
+786590680	ScoreSystem	#f.#EP	224		PrimarySortingColumn,ScoreboardLayout,ScoreboardStyle_FFA,ShowCenterScoreboardRounds
+789783572	BubbleBarrierThrow	#f.#5u	18		EffectState,ThrowEffect
+790359984	FFAItemSystem	#f.#nV	161	writesState	Autobuy,BuffTypeInventoryManager,Gold,Interaction_TargetObject,IsDead,NearestPickupObject,StartingGold
+79450627	SpearSlash	#f.#Nc	171		Effect,ExEffect,HitEffectKunju,HitEffectNormal,HitEffectTempestRush,IsChargedAttack,KunjuMeleeBuffType,Position,TargetsHit,TempestRushType
+797609114	CampaignUnitAI	#f.#TG	0		
+79766327	ImpalingRoots	#f.#YO	63		ImpactEffect,TargetAllyEffect,TargetEnemyEffect,TargetPosition
+801125270	SludgeSpit	#f.#qw	19		EffectState,InitEffect,ProjectileEffect
+801388389	Shatter	#f.#Rt	63		ImpactEffect,TargetAllyEffect,TargetEnemyEffect,TargetPosition
+802079394	WrathOfTheTigerOnEnemy	#f.#UZ	0		
+802283702	FreeCameraMode	#f.#ux	558	curve,writesState	CameraManager,CameraPosition,CameraRotation,ClipPlaneFar,ClipPlaneNear,CouldBeVisibleThisFrame,FieldOfView,FlightSpeed,LockMousePosition,LookAtPosition,Position,PositionDampingMaxSpeedDistance,Rotation,RotationSensitivity,RotationSmoothingSpeed,SmoothDampingCurve,SpeedBoostModifier,SpeedChangeModifier,SpeedCrawlModifier,TargetPosition,TargetRotation
+803304735	EmpowerBuff	#f.#wK	44		EmpowerEffectList,EmpowerEffectState,Stacks
+804905712	RiteOfEarthObject	#f.#lu	0		
+805654782	BurningFeetBuff	#f.#cN	9		Effect,EffectState
+806039778	ArenaEquipmentHeartOfBoulderPassInvulnerableBuff	#f.#zhb	8		Effect,EffectState
+807771809	TimeLimitPassed	#f.#DQ	0		
+808715094	ArenaEquipmentUnholyWarBladeKillBuff	#f.#uhb	8		Effect,EffectState
+809212413	EasterEventArena	#f.#RE	1689	collision,writesState	CameraLayer_Gameplay,CanForfeitEnemy,CanForfeitLocal,ConnectedText,ControlledBy,CurrentAmbientTrack,CurrentPhase,CurrentRound,Dead,DisconnectedText,ForfeitEnemyTeam,ForfeitText,ForfeitYourTeam,HasForfeited,IntroDuration,IsDead,IsInCinematic,IsIntroStarted,IsMatchFinished,IsMatchStarted,IsRoundEnding,IsRoundFinished,IsRoundStarted,KeepEverythingAtSpawn,LastWinningTeam,LeftGameText,LoadingConnectingPhase,MatchState,Name,PostRoundDelay,PostRoundHighlightStart,PostRoundScoreboardStart,PreRoundDuration,RoundsToWin,RoundTime,SendTopbarHud,ShowHighlight,ShowSystemMessages,SpawnBlock,Team,Team1CanForfeit,Team1Characters,Team1HasForfeited,Team1RuneKills,Team1Score,Team2CanForfeit,Team2Characters,Team2HasForfeited,Team2RuneKills,Team2Score,TeamSize,ThemeTrackPlaylist,Time,TimeIntoIntro,TimeIntoIntroDelay,TimeIntoPostMatch,TimeIntoPostRound,TimeIntoPostRoundDelay,TimeIntoPreRound,TimeIntoRound
+812282859	Ram	#f.#pd	5		LoopEffect
+812722435	RainOfArrowsRecast	#f.#FF	0		
+813063633	DuelAshka_Task_Arena	#f.#iI	111	writesState	AbilityBar_HideEmptySlots,Arena,GameMode,IsIntroStarted,MusicSet,TaskText,TaskTip,Team1Score,ThemeTrackPlaylist
+815068150	ClarityPotion	#f.#Vt	36		EffectState,HitEffect,TargetPosition,ThrowEffect
+815468300	TrialCombat_Task_Wave7_Ultimate	#f.#oH	230	writesState	AbilityExplosiveShells,AbilityHighlightModId,Age,EnemyBurstCount,IsDead,Player,SpawnMinionsDelay,TaskInfo,TotalUnits,UnitsDeadThisWave,Voice_Trigger01,Voice_Trigger02,Voice_Trigger02_Timer
+81577201	AshkaLaugh	#f.#KI	105	writesState	Duration,EffectIndex,IsInIntro,LaughText,LaughVO,LaughVOVariations,TransmissionCharacter,TransmissionType
+817578079	TrialHealth_HealingAreaBase	#f.#eI	45		CircleEffectSize,Effect,EffectState,Position,TickEffect
+819898499	ChronoBolt	#f.#nA	19		EffectState,InitEffect,ProjectileEffect
+821952025	EasterEventPostMatchPhase	#f.#SE	181		Age,Arena,AutoDestroy,CameraLayer_Cinematic,CameraTransition_Fade,CenterCameraPostMatch,CenteredTopDownCamera,EnablePostMatch,FocusedCameraMode,ObserverRoundStartZoom,PostMatchDuration,StartZoom,UseDebugGameMode,UseDebugPlayAgain
+826255057	RoamMiddleSimple	#f.#wR	0		
+826699126	MeatBolt	#f.#mA	14		EffectState,ProjectileEffect
+827201096	DuelLoadoutPhase	#f.#ZR	217	writesState	CurrentRound,Delay,Duel,IsFinalRound,IsReady,PhaseTime,Round,RoundsToWin,Team1Score,Team2Score,TimeInThisPhase,UnlockedCameraModification
+827976781	TornadoBoomerangReturn	#f.#Xjb	133	writesState	AgeModifier,Effect,EffectState,EndEffect,InitEffect,LastPosition,Position,Radius,Speed,StartPosition
+829189139	ArenaChronometerHasteBuffAlternate	#f.#Aib	58		AllyEffect,DestroyEffect,EffectState,InitEffect,InitOwnerEffect,OwnerEffect
+829484893	WTCTourokMelee	#f.#TO	5		InitEffect
+832540570	GuidedArrow	#f.#CF	19		InitEffect,IsDelayingBounce
+833398736	Pinball	#f.#gG	106	modification	Animation,Direction,EffectState,EndAnimation,EndAnimationTime,InitEffect,LoopEffect,MissEffect,Model,OrbModel,StartTime,Velocity
+833934912	DeadRootsLineArea	#f.#LG	0		
+836664685	AbilityStateSystem	#f.#JY	1777	writesState	Abilities,AbilityCastCounter,AbilityQueueTime,AbilitySlotQueued,AbilitySlots,AbilityType,AbilityTypeId,CastAnimation,CastAnimationIsLooping,CastEffect,CastEffectAlly,CastEffectEnemy,CastingAbilityCastTime,CastingAbilityEffect,CastingAbilityEffectConditionBased,CastingAbilityIndexLastFrame,CastingAbilityIsCasting,CastingAbilityIsPostCasting,CastingAbilityStartCastTime,CastingAbilityStartPostCastTime,CastingAbilityType,CastTime,ChannelCurrentDuration,ChannelDuration,ChargeAbilitySlots,ChargeupAbility,ChargeupMinTime,CooldownSCTDelay,Disabled,EnableAbilityQueue,EXAbility,HoverId,IgnorePostCasting,IsDead,IsUltimateAbility,LastInputFlags,MaxCharges,Owner,Percent,PlayVoice,PlayVoiceInPostCast,Position,PostCastAnimation,PostCastTime,Priority,QueueMinCastTime,QueueMinChannelTime,QueueMinCooldown,QueueTimeout,ServerAbilitiesChangedThisFrame,ServerInterruptCounter,SlotId,StopPostCastAnimation,TimeUntilNextCooldownSCT,VoiceOver,WantsToCastCounter,WantsToCastCurrentReleaseCounter,WantsToCastIndex,WantsToCastSlot,WantsToReleaseChargeupCounter
+83708017	MvpCharacterModel	#f.#vA	647	modification,writesState	CharacterCustomizationSet,CharacterModel,ControlledBy,CustomVictoryPose,DefaultAttachment,DefaultForcePreset,DefaultMount,DefaultOutfit,DefaultVictoryPose,ForceHideClientSide,ForcePresetAsset,Height,Model,ModelIsPlaceholder,MvpRank,OutfitAttachment,Owner,Rage,Target,Team,TeamSize,VictoryPose,VictoryPoseType
+837961717	RevolverShot	#f.#FC	62		EffectState,InitEffect,Position,ProjectileEffect,TriggerEffect,UpgradeDrive
+838548292	ScarabProjectile	#f.#SA	14		EffectState,ProjectileEffect
+843570206	ArenaNearbyInteractBuff	#f.#3gb	48		InteractionKeySendTimer,UseInteractionKey
+84456417	EffectEventSpell	#f.#Ge	211	writesState	Effect,EffectState,ForceVisible,OnlyLocalPlayer,Owner,PlayInUpdate,PlayOnPosition,Position,Target
+844858127	FFAStatsBoosterDamageBuff	#f.#jV	16		Effect,EffectState,Stacks
+845000245	InvisEnemyNearby	#f.#vR	0		
+846418497	EggWhiteProjectileAimPreview	#f.#VU	182		AimPositionOffset,CastAbilityTypeId,CharacterId,CharacterPosition,Length,MaxRange,MinRange,Radius,Range,RangeFactor,UpgradeType
+84791500	BotStepIntroductionComponent	#f.#qH	37		
+849438304	MoveToCenter2	#f.#HE	92		Camera_Duration,Header,HUD_EndTime,HUD_StartTime,HudInfo_Header,HudInfo_Icon,HudInfo_SubHeader,Icon,SubHeader,TimeInStep
+850012682	EmpowerPickUp	#f.#6L	42		Effect,PickUpEffect,Position,Target
+852995054	ArcaneFireDuplicate	#f.#HC	22		DuplicateInitEffect,StartPosition
+855808081	FlashFreezeAimPreview	#f.#UR	174		AimDirection,AimPosition,CastAbilityTypeId,CharacterId,CharacterPosition,DistanceRatio,MaxRange,MinRange,Radius,Range,SelfCast,UpgradeIceAge
+856017106	FFAMountBuff	#f.#5V	332	modification,writesState	Animation,ControlledBy,CreateTime,DismountEffect,Effect,Effect_Dismount,Effect_Init,Effect_Mounted,EffectState_Dismount,EffectState_Idle,EffectState_Mounted,FootstepEffect,FootstepModification,FootstepRateCurve,FootstepRateCurveType,FootstepRateModification,FootstepRateTypeModification,ForceDefaultMount,ForcedMount,ForceSpecificMount,IdleGameplayEffect,IsModelInvisible,MountDismountEffect,MountEffect,MountInitEffect,MountType,Velocity
+857483839	DisablingShot	#f.#Ac	113	writesState	EffectState,HitEffect,InitEffect,Position,ProjectileEffect,Targets,TargetsPlayedEffectOn,UpgradeMagicBullet
+859341576	Spring	#f.#Ht	77	modification	Animation,Effect,EffectState,EndTime,Height,HeightCurve,HeightFactor,HeightModification,InitEffect,PreWaitTime,StartTime
+859941362	Energized	#f.#Kd	47		DisplayUltimateEffect,EffectStateUltimate,Energy,UltimateEffect
+859976536	DashBash	#f.#S9	68		Animation,EffectState,EndAnimation,EndAnimationTime,HitPlayer,InitEffect,LoopEffect,MissEffect,StartTime
+860402920	ChaosGrip	#f.#aB	14		Effect,EffectState
+861359719	GradualBlind	#f.#wB	8		Effect,EffectState
+862930379	JunkShot	#f.#Yc	35		EffectState,HitEffect,ProjectileEffect
+869136226	PinkEggSmall	#f.#1E	14		EffectState,ProjectileEffect
+869940268	PortalIllusionBuff	#f.#RS	46		Age,EffectState,EffectState3,ImpactEffectAlly,ImpactEffectEnemy,PreWaitTime,TargetEffectAlly1,TargetEffectEnemy1,TargetPosition
+870604094	RiteObject	#f.#wv	227	writesState	DestroyEffectAlly,DestroyEffectEnemy,Direction,EffectSpawnGlowsState,EffectState,Health,IsMovementControlled,IsTravelling,KillerId,LastAttackTeam1,LastAttackTeam2,MaxHealth,MaxWooohTiming,Owner,Position,SpawnGlowsEffect,StartPosition,Target
+870636681	AffectionReturn	#f.#1N	114	writesState	Age,DespawnRange,DestroyEffect,Direction,Effect,EffectState,Position,PreWaitTime,Speed
+871644270	SoulBoltPixie	#f.#LC	60		EffectState,HitEffectAlly,HitEffectEnemy,InitEffect,MissEffect,ProjectileEffect,Target
+873515012	EmpowerShard	#f.#8N	0		
+876099280	Weaken	#f.#i	8		Effect,EffectState
+876464524	WTCFameShardThrow	#f.#oN	65	writesState	EffectState,HitEffect,OrbThrowEffect,Owner,TargetPosition
+87775094	EasterEventPreRoundPhase	#f.#UE	38		Arena,CurrentRound,Round
+878364051	WinTheCrowdBuff	#f.#2L	0		
+879400155	ElectricShieldSecondary	#f.#0t	8		Effect,EffectState
+879611707	LimitBreakCapable	#f.#Thb	0		
+88070464	SoulTransferRecastMoveBuff	#f.#nt	18		Effect,EffectState,ImpactEffect,InitEffect
+88126620	ArenaExplosiveBarrelObject	#f.#Qhb	148	writesState	DeathEffect,Direction,Effect,EffectInit,EffectState,EffectTrigger,Position,Target,TriggerExplosion
+881921403	Rush	#f.#Nv	112	writesState	Animation,EndAnimation,ImpactEffect,InitEffect,LoopEffect,LoopEffectState,ObjectHit,PlayedImpactEffect,Position,PreWaitTime,StartTime
+882777067	FFATemporalStrikeMeleeChannel	#f.#4fb	23		Animation,CreateTime
+883688190	RabbitKickLaunch	#f.#9R	70	modification	Animation,Effect,EffectState,Height,HeightCurve,HeightFactor,HeightModification,PreWaitTime,StartTime
+888133632	Arachnophobia	#f.#iA	79		EffectState,ImpactEffect,TargetAllyEffect,TargetEnemyEffect,TargetPosition,ThrowEffect
+890511922	WalkBeacon	#f.#pH	20		Effect,EffectState,Triggered,TriggeredEffect
+894912292	ChargedProjectileAimPreview	#f.#ZA	155		AbilityTypeId,AimPositionOffset,CastAbilityTypeId,CastingAbilityCastTime,CastTime,CharacterId,CharacterPosition,ChargeupMinTime,MaxRange,MinRange,Radius
+895761837	SoaringThunderSecond	#f.#AV	130		Age,Duration,EffectState,ImpactEffect,StartPosition,TargetAllyEffect,TargetEnemyEffect,TargetPosition,ThrowEffect,TimeOffset
+899586699	JavelinBuff	#f.#Lc	71	modification	Animation,Duration,Height,HeightCurve,HeightModification,MinDurationForHeightCurve,StartTime
+903032664	SmoothCameraTransition	#f.#Gx	510	writesState	CameraColorOverlayFactor,CameraOverlayColor,CouldBeVisibleThisFrame,DisableFogOfWar,Duration,EnableSkybox,FocusingLookAtTarget,LastFramePercent,LockMousePosition,SourceCamera,StartTransitionDelay,TargetCamera,TransitionDuration,TransitionIsDone,TransitionStartTime
+903830081	RedEggDebuff	#f.#WE	141	curve,modification	Age,Animation,CameraHeight,CameraHeightOffset,CameraOffsetModification,CreateTime,EndEffect,FlyDuration,FlyHeight,Height,HeightCurve,HeightModification
+90478996	PetrifyDart	#f.#kt	36		EffectState,HitEffect,MissEffect,ProjectileEffect
+914074991	WTCEndPhase	#f.#SL	59	writesState	Age,CombatMusic,Duration,EndMatchTimestamp,GameMode
+91547852	ArenaEquipmentTimeStonePendantBuff	#f.#Hjb	87	writesState	AccumulatedEnergy,Effect,EffectState,EnergyTrigger,IsModelInvisible,Percent,Position
+917510920	FFAStatsBoosterHealthBuff	#f.#kV	1		
+92007525	Puff	#f.#nJ	24		DestroyEffect,EffectState,InitEffect,ProjectileEffect
+925232732	InfernalDisplacement	#f.#vv	206	writesState	Direction,Effect,EffectState,EndEffect,ImpactEffect,InitEffect,Position,PreWaitTime,StartEffect,TargetPosition,Ticks,TrailDistance,TrailDistanceFirst,TrailEffect,TrailLastPosition
+925768944	CameraManager	#f.#gx	987	writesState	ActiveCamera,ActiveCameraDataObject,AutoDestroy,AutoFocus,BaseLayer,CameraColorOverlayFactor,CameraLayer,CameraManager,CameraModeType,CameraOverlayColor,CameraTransitionType,CouldBeVisibleThisFrame,DepthOfFieldAutoFocalLengthFactor,DepthOfFieldFocalLength,DepthOfFieldFocalSize,FieldOfView,FocusedCameraMode,FogMultiplier,ForceDisableObserverFog,ForceDisableObserverHealthBars,HasActiveLayerAbove,IsLayerActive,LayerAbove,LayerBelow,LightEnd,LightStart,LightStrengthMultiplier,ReferenceCounter,RegisteredCameraModes,SolidBlackBase,SolidBlackCamera,TopLayer,TransitionAgainstLayerBelow
+929162105	FFARagingMooseForm	#f.#Jcb	284	modification,writesState	AimDirection,Effect,EffectState,EndEffect,FootstepEffect,FootstepModification,FootstepRateCurve,FootstepRateCurveType,FootstepRateModification,Height,InitEffect,IsCasting,Model,MountDirection,MountDirectionModId,PolymorphModelFriend,Position,Target
+929904432	TrialEnergy_Task_RunToCenter	#f.#NH	58		AutoAddKeybind,IsComplete,TaskText,Text
+930299284	WTCHeroConeAttack	#f.#XM	64	writesState	AimDirection,AreaEffectAlly,AreaEffectEnemy,Direction,EffectState
+930796776	FFADummyMerchantWinterSlot	#f.#7bb	49		MinimapColor,MinimapIcon,Name,Position
+932087512	AegisOfValorInAirSpell	#f.#BT	55		EffectState,HitEffect,TargetPosition,ThrowEffect,ThrowEffectAlly
+932727612	FFASandsOfTime	#f.#E5	105		EffectState,InitEffect,ProjectileEffect,ProjectileHitEffect,ProjectileInitEffect,SandStorm,SandStormBuff
+933594923	AegisOfValorArea	#f.#AT	19		Effect,EffectAlly,EffectState
+936573834	ArenaBot_Sirius	#f.#Oab	0		
+941011687	SpiritLink	#f.#4	8		Effect,EffectState
+941475040	FFAHealingPotionBuff	#f.#x3	7		InitEffect
+941517599	ArcaneFire	#f.#GC	63		EffectState,ExhaustEffect,InitEffect,Position,ProjectileEffect,Target,UpgradeExhaust
+945688806	EggBrawlManager	#f.#fV	242		Age,Direction,Effect01,EffectSpawn01,IgnoreElevator,ItemActive,ItemDirection,ItemEffectState,ItemPosition,ItemType,Owner,Position,SpawnEffects,Target
+946097989	WTCMiniBossJumong	#f.#8P	154	writesState	Active,BossId,BossSpawnEffect,EffectState,IsDead,MinimapIcon,Position,PositionTeam2
+946779441	Parry	#f.#lB	174		Age,ChannelAnimation,InitEffect,LastParryAge,ParryAnimationTime,ParryDirection,Position,RepeatedParry,UpgradeInvigorate
+947723044	FFAIceWaterDebuff	#f.#Rdb	242	writesState	Effect,EffectState,InputDirection,MountBuffType,MountDirection,MountDirectionModId,MovementSpeed,RunAnimationVelocity,RunAnimationVelocityModId
+94812479	MothDebuff	#f.#SC	8		Effect,EffectState
+948272802	ForceOfNatureLeap	#f.#nG	92	modification	AbilityType,Animation,Effect,EffectState,EndTime,Height,HeightCurve,HeightFactor,HeightModification,StartTime
+949678595	MeleeFighterAttack	#f.#UG	27		MyHitEffect,PlayHitOnSelf
+94968848	ArenaHolyFlame	#f.#xib	37		EffectState,ImpactEffect,TargetPosition,ThrowEffect
+951988203	QuickStrikeUpgrade	#f.#sZ	0		
+952101036	GustBuff	#f.#oJ	96		Direction,Position,ProjectileTargets,ReflectEffectId
+954969696	FFAExplosiveBarrelResistBuff	#f.#tgb	0		
+956862383	PhantomBladesUpgrade	#f.#gU	0		
+962280317	EggBrawlInventoryManager	#f.#hV	65		EffectEggPunch,EffectState,EffectStateEggPunch,EggType,HandEffect01,HasEgg,UpgradesEggPunch
+963313152	InsectPossessionBuff	#f.#UQ	116	modification,writesState	Debuff,Height,HudVisibilityMod,IsHudInvisible,IsModelInvisible,Position,Target,VisibilityMod
+964826671	ChainEffect	#f.#Lw	60	writesState	BuffLinkEffect,BuffLinkEffectState,Position,StartPosition,TargetPosition
+966148123	WTCTourok	#f.#1M	86	writesState	DeathOwner,DestroyEffectAlly,DestroyEffectEnemy,EffectState,HasStartedDeathEffect,IsDead,Position
+967692250	StoneGlassDebuff	#f.#JF	13		Effect,EffectState,ImpactEffect
+96808587	BubbleBarrierArea	#f.#Su	99		EffectAlly,EffectEnemy,EffectState,Position,ProjectileCategoryFilter,ProjectileTargets,Radius
+968834830	GrandArrival	#f.#3bb	217	curve,modification,writesState	CameraHeight,CameraOffsetModification,Effect,EffectState,Height,HeightCurve,HeightFactor,HeightModification,ImpactEffect,PostEffectCameraHeightOffset,PreWaitTime,StartHeight,TravelInitEffect,TravelInitPlayed,UpgradeHeavenlyGrace
+974180980	PlasmaPrisonDebuff	#f.#4v	122	writesState	Direction,Distance,Effect,EffectEnemy,EffectState,LeashAreaPosition,Position,StartPosition,TargetPosition,Triggered,TriggerEffect
+974800484	EggBrawlPickingPhase	#f.#rV	133		Arena,CurrentRound,IsIntroStarted,IsMatchStarted,IsReady,PhaseTime,TimeInThisPhase,TimeIntoIntroDelay
+975022037	RetributionChannel	#f.#uB	80	writesState	Animation,CreateTime,Direction,Effect,EffectState,MaxEffect,MaxRage,Rage
+975588400	LawBringerInAir	#f.#3	8		Effect,EffectState
+975611969	FFAStatsBoosterEnergyBuff	#f.#lV	16		Effect,EffectState,Stacks
+977762899	CompanionCall	#f.#Au	104	writesState	Direction,EffectState,ImpactEffect,Position,TargetAllyEffect,TargetEnemyEffect,TargetPosition
+979059286	CrippleUpgrade	#f.#fU	0		
+980990031	Age	#f.#LZ	161	writesState	Age,AgeModifier,ClientCreateTime,ModifiedAge,ServerCreateTime
+981134410	EasterEventPostRoundPhase	#f.#TE	819	writesState	Age,Arena,AutoDestroy,CameraLayer_Cinematic,CameraTransition_Fade,CenterCameraPostMatch,CenteredTopDownCamera,CharacterModel,CinematicBlackDuration,CinematicCamera_HighlightTeam1,CinematicCamera_HighlightTeam2,CinematicDelay,CinematicDuration,CinematicFadeDuration,DefaultVictoryPose,DisplayObserverCursor,ExitedPhase,FinalPostRound,HasSpawnedMvpModels,HideTeamCircle,InHighlightCinematic,LastWinningTeam,MvpCharacterModel,MvpEffects,MvpRank,ObserverRoundStartZoom,RoundCharacters,RoundsToWin,Score,SendAbilityHud,SendObjectHud,SkipPostRoundIntro,SolidBlackCamera,StartTimeIntoAnimation,StartZoom,Team,Team1Characters,Team2Characters,TeamSize,TimeIntoCinematic,TotalPhaseDuration,VictoryPose,VictoryVOState,VoiceWinGame,WinningTeam
+983388029	ShieldScatterProjectile	#f.#xB	14		EffectState,ProjectileEffect
+986929187	VenomWindDebuff	#f.#Be	13		Effect,EffectState,ImpactEffect
+987306262	DuelEndMatchPhase	#f.#dK	75	writesState	Age,Duel,Duration,PlayScoreboardMusic,Team1Score,Team2Score
+988185825	LawBringerProjectile	#f.#QT	19		EffectState,InitEffect,ProjectileEffect
+988283489	ThunderClap	#f.#nu	87	modification	Animation,CreateTime,Effect,EffectState,Height,HeightCurve,HeightModification,ImpactEffect,TargetPosition
+988546240	EmoteHUD	#f.#Odb	304		ActivePhase,ControlledBy,CurrentPhase,Emotes,enableEmotes,GameMode,Icon,IsDead,Phase
+988562417	BarbedHuskBuff	#f.#hM	34		EffectAlly,EffectEnemy,EffectState,EndEffect
+98970138	ArenaEquipmentQuickbladeBuff	#f.#rhb	121	writesState	Age,Effect,EffectState,InternalCooldown,IsHidden,Percent,Position,Target,TimerEffect,TimeStamp
+991818992	RiteOfMap9TransferSpell	#f.#Ljb	17		ImpactEffect
+992029284	ArenaJumpPad	#f.#Nhb	112	writesState	Age,Cooldown,Direction,Effect,EffectState,InactiveEffect,IsActive,Owner,Percent,Position,Target,TriggerAge
+992693196	CameraMode	#f.#ix	28	writesState	AutoDestroy,CameraManager
+994481367	FFATransportMountTravelBuff	#f.#5U	554	curve,modification,writesState	Age,Animation,CameraHeightAboveCharacter,CameraHeightOffset,CameraOffsetModification,CameraPitch,CameraPitchOffset,CameraPitchOffsetModification,CreateTime,Duration,Effect,EffectState,EndEffect,EndHeight,HasTargetPosition,Height,HeightModification,HeightOffsetCurve,IsHudInvisible,IsModelInvisible,ModelDirection,ModelDirMod,MountLeanFactor,OffsetStartHeight,PitchOffset,PitchSpeed,PitchSpeedDecline,PitchStart,Position,QueuePositionOffset,StartHeight,StartHeightOffset,StartPosition,TargetPosition,TransportMount,TravelDirection
+994611697	DuplicateProjectileAimPreview	#f.#JJ	148		AimPositionOffset,AllowCastAnimations,CastAbilityTypeId,CharacterId,CharacterPosition,DuplicateBuff,IsImmaterial,Position,Radius,Range,RangeFactor,UpgradeArcaneShenanigans
+994932421	BoomBloom	#f.#hG	25		AllyEffect,EnemyEffect
+99519834	CrystalGardenBlizzardAbility	#f.#LR	0		
+997274445	Overload_LowHealth	#f.#fib	0		
+997801580	ChampionSwapRequest	#f.#ST	42		ChampionId,FromUserId,ToUserId
+998923016	TeamShard	#f.#7N	1		

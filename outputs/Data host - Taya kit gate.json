@@ -1,0 +1,1559 @@
+{
+  "scope": "Taya kit scripts (dataserver/Kits/Taya; retail folder Characters\\Nomad, champion type Nomad 154382530) replay-seeded against the five v409 recordings with a Nomad (decoded with dataserver/data/v409; v409 gameplay = v410). Effects predicted by the scripts are compared with the recorded server on the same tick. Boomerang / Wind Strike / homing contacts use the recorded hit effects (EffectEventSpell with the type\u0027s hit effect asset); Wind Bomb landings use the Strikes Throw component on the recorded spawn seed.",
+  "summary": {
+    "kitTableChecks": 2713,
+    "kitTablePass": 2620,
+    "kitTableRate": 96.57,
+    "allAttributedChecks": 2713,
+    "allAttributedPass": 2620,
+    "allAttributedRate": 96.57
+  },
+  "replays": [
+    {
+      "recording": "240403-051412.clientreplay",
+      "gameplayVersion": 409,
+      "map": "0f4882342aed82c4aa7da471c1990591",
+      "nomad": [
+        "20:1",
+        "570:3",
+        "584:5"
+      ],
+      "ticks": 13640,
+      "releases": 444,
+      "scriptedObjects": 511,
+      "rites": {
+        "20:1": [
+          "BreathOfAirUpgrade",
+          "ColdWindUpgrade",
+          "TailwindUpgrade",
+          "GaleUpgrade",
+          "TrackingUpgrade"
+        ],
+        "570:3": [
+          "BreathOfAirUpgrade",
+          "ColdWindUpgrade",
+          "TailwindUpgrade",
+          "GaleUpgrade",
+          "TrackingUpgrade"
+        ],
+        "584:5": [
+          "BreathOfAirUpgrade",
+          "ColdWindUpgrade",
+          "TailwindUpgrade",
+          "GaleUpgrade",
+          "TrackingUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "260428-175134.clientreplay",
+      "gameplayVersion": 409,
+      "map": "73bcf75c6bc6e8e4b95ce6f69035beca",
+      "nomad": [
+        "20:1"
+      ],
+      "ticks": 5055,
+      "releases": 21,
+      "scriptedObjects": 22,
+      "rites": {
+        "20:1": [
+          "BreathOfAirUpgrade",
+          "CycloneUpgrade",
+          "HeavyBoomerangsUpgrade",
+          "VortexUpgrade",
+          "TrackingUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "260430-125337.clientreplay",
+      "gameplayVersion": 409,
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "nomad": [
+        "21:1"
+      ],
+      "ticks": 63273,
+      "releases": 118,
+      "scriptedObjects": 126,
+      "rites": {
+        
+      }
+    },
+    {
+      "recording": "260502-144920.clientreplay",
+      "gameplayVersion": 409,
+      "map": "960a7618e93c75a409682d4b43d3ff3b",
+      "nomad": [
+        "18:1"
+      ],
+      "ticks": 7684,
+      "releases": 19,
+      "scriptedObjects": 24,
+      "rites": {
+        "18:1": [
+          "BreathOfAirUpgrade",
+          "CycloneUpgrade",
+          "HeavyBoomerangsUpgrade",
+          "VortexUpgrade",
+          "TrackingUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "260505-192130.clientreplay",
+      "gameplayVersion": 409,
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "nomad": [
+        "21:1"
+      ],
+      "ticks": 7232,
+      "releases": 31,
+      "scriptedObjects": 33,
+      "rites": {
+        
+      }
+    }
+  ],
+  "counts": {
+    "hit effect attribution: 2 live candidates (RazorBoomerangHaste)": 19,
+    "hit effect attribution: 2 live candidates (XStrikeBoomerangLeft)": 7,
+    "hit effect attribution: 2 live candidates (XStrikeBoomerangRight)": 33,
+    "hit effect without a live scripted object: 4d41e3b37dfd95642a410ab75a276299": 30,
+    "hit effect without a live scripted object: 616c43156c99a9e44871e155453aeb9a": 19,
+    "hit effect without a live scripted object: 63b642b8aec267c459f547bd27c73928": 117,
+    "hit effect without a live scripted object: 6662eb51da1205643aac6eeccf2cc9aa": 32,
+    "hit effect without a live scripted object: 7f54491e84862ba4a94c7b8e3687f70c": 10,
+    "hit effect without a live scripted object: a275a7787eb0d464695d5f3141408b7b": 1,
+    "hit effect without a live scripted object: c30af6fc8fcea4947a2de5fe99f1fb05": 3,
+    "hit effect without a live scripted object: dc533188cf6d24c4486fb067a65062c7": 1,
+    "hit effect without a live scripted object: f7996d599e375794aa8a8e210f142ccd": 27,
+    "hit effect without a live scripted object: f8b3b8e3acff39643bf91fd3910c5707": 358,
+    "negated WindBombThrow by Parry": 1,
+    "release CompanionCallAbility": 13,
+    "release CompanionCallCancelAbility": 2,
+    "release GaloppAbility": 2,
+    "release HasteAbility": 116,
+    "release RazorBoomerangAbility": 149,
+    "release RazorBoomerangHasteAbility": 183,
+    "release RazorBoomerangHasteUltimateAbility": 47,
+    "release SpinningBoomerangAbility": 1,
+    "release TornadoAbility": 4,
+    "release WindBombAbility": 52,
+    "release WindStrikeAbility": 26,
+    "release XStrikeAbility": 38
+  },
+  "measuredSwitches": {
+    "ReductionPerRepeatTarget": false,
+    "ReductionCompounds": true,
+    "TrackingBonus": true,
+    "TrackingMaxHits": false,
+    "TrackingExtends": true,
+    "XStrikeCrossSlackMs": 1,
+    "WindBombSlow": false,
+    "WindBombPullMode": 0,
+    "WindStrikeKnockMode": 0,
+    "WindStreamSkipSpawnTick": true,
+    "WindStreamOnlyFirstTick": false,
+    "TrackingAtSpawn": false,
+    "EnergyReduction": true,
+    "EnergyCharactersOnly": true,
+    "CooldownBuffOnSpawn": true,
+    "CooldownBuffDuration": 0.9,
+    "TurbulentBonusOnHit": true,
+    "ColdWindOnHasteOnly": true,
+    "BreathOfAirHealsAllies": true,
+    "XStrikeFirstHitStun": true,
+    "XStrikeStunMaxAgeFrac": 0.5,
+    "XStrikeStunOnlyFirstHit": false,
+    "RoundDamage": true,
+    "TrackingFirstHitOnly": true,
+    "XStrikeCrossBonusDamage": true,
+    "WindBombPull": true,
+    "TargetRadiusInAreas": true,
+    "MountOnHomingRemoval": true,
+    "TailwindAlliesOnly": true
+  },
+  "measuredAlternatives": [
+    {
+      "switch": "ReductionCompounds",
+      "chosen": "true",
+      "kitTableRate": 96.57,
+      "alternative": "false (single halving after the first hit)",
+      "alternativeRate": 90.45
+    },
+    {
+      "switch": "ReductionPerRepeatTarget",
+      "chosen": "false (any earlier hit of the boomerang)",
+      "kitTableRate": 96.57,
+      "alternative": "true (repeat hit on the same target)",
+      "alternativeRate": 87.03
+    },
+    {
+      "switch": "RoundDamage",
+      "chosen": "true (Mathf.Round)",
+      "kitTableRate": 96.57,
+      "alternative": "false",
+      "alternativeRate": 92.58
+    },
+    {
+      "switch": "XStrikeStunMaxAgeFrac",
+      "chosen": "0.5 (stun only on hits while age \u003c= LifeTime/2)",
+      "kitTableRate": 96.57,
+      "alternative": "0 (any first hit)",
+      "alternativeRate": 96.14
+    },
+    {
+      "switch": "XStrikeStunOnlyFirstHit",
+      "chosen": "false",
+      "kitTableRate": 96.57,
+      "alternative": "true",
+      "alternativeRate": 96.42
+    },
+    {
+      "switch": "XStrikeCrossBonusDamage",
+      "chosen": "true (+6 inside the 0.1 s mark)",
+      "kitTableRate": 96.57,
+      "alternative": "false",
+      "alternativeRate": 96.24
+    },
+    {
+      "switch": "TrackingFirstHitOnly",
+      "chosen": "true",
+      "kitTableRate": 96.57,
+      "alternative": "false",
+      "alternativeRate": 96.13
+    },
+    {
+      "switch": "TrackingMaxHits",
+      "chosen": "false",
+      "kitTableRate": 96.57,
+      "alternative": "true (bonus capped at MaxHits 5 per ultimate)",
+      "alternativeRate": 96.42
+    },
+    {
+      "switch": "WindBombSlow",
+      "chosen": "false",
+      "kitTableRate": 96.57,
+      "alternative": "true (GradualSlow SlowDuration on landing)",
+      "alternativeRate": 96.04
+    },
+    {
+      "switch": "WindStreamSkipSpawnTick",
+      "chosen": "true",
+      "kitTableRate": 96.57,
+      "alternative": "false",
+      "alternativeRate": 95.9
+    },
+    {
+      "switch": "WindStreamOnlyFirstTick",
+      "chosen": "false",
+      "kitTableRate": 96.57,
+      "alternative": "true",
+      "alternativeRate": 96.28
+    },
+    {
+      "switch": "TargetRadiusInAreas",
+      "chosen": "true",
+      "kitTableRate": 96.57,
+      "alternative": "false",
+      "alternativeRate": 95.51
+    },
+    {
+      "switch": "gate AttributeByDirection",
+      "chosen": "true (hit-effect Direction picks the boomerang)",
+      "kitTableRate": 96.57,
+      "alternative": "false (approximate curve position)",
+      "alternativeRate": 95.8
+    },
+    {
+      "switch": "gate ParryNegatesBoomerangs",
+      "chosen": "false",
+      "kitTableRate": 96.57,
+      "alternative": "true",
+      "alternativeRate": 96.13
+    },
+    {
+      "switch": "gate EnergyFloorWire",
+      "chosen": "false (fractional predictions within +-1)",
+      "kitTableRate": 96.57,
+      "alternative": "true (floor shadow of internal energy)",
+      "alternativeRate": 95.28
+    },
+    {
+      "switch": "gate KnockbackPullClamp",
+      "chosen": "true",
+      "kitTableRate": 96.57,
+      "alternative": "false",
+      "alternativeRate": 96.57
+    }
+  ],
+  "alternativesNote": "Alternative rates: one switch flipped at a time against the default configuration (rates of rows above TrackingMaxHits were measured with TrackingMaxHits on, baseline 96.42%; final baseline 96.57%).",
+  "kitTable": [
+    {
+      "object": "RazorBoomerang",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "CurveProjectile (host contacts; flight not modelled by the Projectile component); per enemy hit Damage 14 x 0.5^k and EnergyGain 6 x 0.5^k (k = earlier hits of this boomerang, any target), damage rounded (Mathf.Round: 3.5 -\u003e 4); RazorBoomerangCooldownBuff 0.9 s on Taya at the throw",
+      "status": "script, gated",
+      "checks": 756,
+      "pass": 756,
+      "rate": 100,
+      "byCheck": {
+        "RazorBoomerang|buff:RazorBoomerangCooldownBuff": "149/149",
+        "RazorBoomerang|damage": "47/47",
+        "RazorBoomerang|damage(dummy health)": "240/240",
+        "RazorBoomerang|duration:RazorBoomerangCooldownBuff": "149/149",
+        "RazorBoomerang|energy": "123/123",
+        "RazorBoomerang|energy(fractional, wire +-1)": "48/48"
+      }
+    },
+    {
+      "object": "RazorBoomerangHaste",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "same script (Haste slot swap and the ultimate\u0027s RazorBoomerangHasteUltimateAbility); Cold Wind: GradualSlow 0.4 s per enemy character hit; Tracking: +2 on the unreduced hit while the ultimate buff lives (ExtendBuff +0.8 s emitted, not scored)",
+      "status": "script, gated",
+      "checks": 976,
+      "pass": 929,
+      "rate": 95.18,
+      "byCheck": {
+        "RazorBoomerangHaste|buff:GradualSlow": "68/71",
+        "RazorBoomerangHaste|buff:RazorBoomerangCooldownBuff": "230/230",
+        "RazorBoomerangHaste|damage": "100/102",
+        "RazorBoomerangHaste|damage(dummy health)": "98/101",
+        "RazorBoomerangHaste|duration:GradualSlow": "68/68",
+        "RazorBoomerangHaste|duration:RazorBoomerangCooldownBuff": "230/230",
+        "RazorBoomerangHaste|energy": "126/164",
+        "RazorBoomerangHaste|energy(fractional, wire +-1)": "9/10"
+      }
+    },
+    {
+      "object": "XStrikeBoomerangLeft",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "CurveProjectile2 (host contacts); Damage 12 x 0.5^k, EnergyGain 4 per hit; first early hit of the cast on a target (age \u003c= LifeTime/2): Stun 0.5 (+Heavy Boomerangs 0.2) + XStrikeHitBuff 0.1; the other boomerang inside that 0.1 s: +BonusDamage 6",
+      "status": "script, gated",
+      "checks": 48,
+      "pass": 47,
+      "rate": 97.92,
+      "byCheck": {
+        "XStrikeBoomerangLeft|buff:Stun": "3/3",
+        "XStrikeBoomerangLeft|buff:XStrikeHitBuff": "3/3",
+        "XStrikeBoomerangLeft|damage": "11/11",
+        "XStrikeBoomerangLeft|damage(dummy health)": "7/8",
+        "XStrikeBoomerangLeft|duration:Stun": "3/3",
+        "XStrikeBoomerangLeft|duration:XStrikeHitBuff": "3/3",
+        "XStrikeBoomerangLeft|energy": "17/17"
+      }
+    },
+    {
+      "object": "XStrikeBoomerangRight",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "same script",
+      "status": "script, gated",
+      "checks": 52,
+      "pass": 52,
+      "rate": 100,
+      "byCheck": {
+        "XStrikeBoomerangRight|buff:Stun": "5/5",
+        "XStrikeBoomerangRight|buff:XStrikeHitBuff": "5/5",
+        "XStrikeBoomerangRight|damage": "11/11",
+        "XStrikeBoomerangRight|damage(dummy health)": "6/6",
+        "XStrikeBoomerangRight|duration:Stun": "5/5",
+        "XStrikeBoomerangRight|duration:XStrikeHitBuff": "5/5",
+        "XStrikeBoomerangRight|energy": "15/15"
+      }
+    },
+    {
+      "object": "SpinningBoomerang",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "EX X-Strike: Damage 16 + Stun 0.7 out; SpinningBoomerangReturn DamageReturn 24 (1 v409 cast)",
+      "status": "script, gated",
+      "checks": 3,
+      "pass": 3,
+      "rate": 100,
+      "byCheck": {
+        "SpinningBoomerangReturn|damage(dummy health)": "1/1",
+        "SpinningBoomerang|damage(dummy health)": "2/2"
+      }
+    },
+    {
+      "object": "WindBombThrow",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "Throw landing (Strikes Throw, 52/52 landing ticks); enemy character: pull Knockback (type 39, 1 m / 0.25 s) toward the landing point; no GradualSlow on the wire (BuffType/SlowDuration unused)",
+      "status": "script, partial",
+      "checks": 85,
+      "pass": 75,
+      "rate": 88.24,
+      "byCheck": {
+        "WindBombThrow|buff:Knockback": "11/11",
+        "WindBombThrow|duration:Knockback": "11/11",
+        "WindBombThrow|knockback:targetPosition(post-move P0, \u003c=0.15 m)": "1/11",
+        "WindBombThrow|landing:tick": "52/52"
+      }
+    },
+    {
+      "object": "WindBombWindStreamArea",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "Wind Stream area: allies (Taya included) inside RadiusApply 2 (+ body radius) get HasteBuffLesser 1.2 s once per ally, from the tick after the spawn",
+      "status": "script, partial",
+      "checks": 41,
+      "pass": 36,
+      "rate": 87.8,
+      "byCheck": {
+        "WindBombWindStreamArea|buff:HasteBuffLesser": "18/23",
+        "WindBombWindStreamArea|duration:HasteBuffLesser": "18/18"
+      }
+    },
+    {
+      "object": "HasteBuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "cast object (Effects haste + slot swap to RazorBoomerangHasteAbility); Tailwind: Haste 2.2 s on allies (not Taya) within TailwindRadius 4",
+      "status": "script, partial",
+      "checks": 83,
+      "pass": 72,
+      "rate": 86.75,
+      "byCheck": {
+        "HasteBuff|buff:Haste": "36/47",
+        "HasteBuff|duration:Haste": "36/36"
+      }
+    },
+    {
+      "object": "WindStrike",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "impact contacts at spawn (ImpactEffect): Damage 10 + EnergyGain 5 + Knockback 4.5 / 0.4 away from Taya",
+      "status": "script, partial",
+      "checks": 34,
+      "pass": 27,
+      "rate": 79.41,
+      "byCheck": {
+        "WindStrike|buff:Knockback": "6/7",
+        "WindStrike|damage": "8/8",
+        "WindStrike|duration:Knockback": "6/6",
+        "WindStrike|energy": "7/7",
+        "WindStrike|knockback:targetPosition(post-move P0, \u003c=0.15 m)": "0/6"
+      }
+    },
+    {
+      "object": "CompanionCallHomingProjectile",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "ultimate: homing contacts Damage 30 + Knockback 1.8 / 0.3; removal mounts Taya (CompanionCallMountBuff + CompanionCallMountShieldBuff 5 s)",
+      "status": "script, gated",
+      "checks": 50,
+      "pass": 50,
+      "rate": 100,
+      "byCheck": {
+        "CompanionCallHomingProjectile|buff:CompanionCallMountBuff": "13/13",
+        "CompanionCallHomingProjectile|buff:CompanionCallMountShieldBuff": "13/13",
+        "CompanionCallHomingProjectile|damage": "1/1",
+        "CompanionCallHomingProjectile|damage(dummy health)": "10/10",
+        "CompanionCallHomingProjectile|duration:CompanionCallMountShieldBuff": "13/13"
+      }
+    },
+    {
+      "object": "CompanionCall",
+      "family": "Strikes",
+      "decision": "generic",
+      "mechanism": "Throw (Strikes) that spawns the homing projectile at the target point",
+      "status": "generic, gated",
+      "checks": 13,
+      "pass": 13,
+      "rate": 100,
+      "byCheck": {
+        "CompanionCall|landing:tick": "13/13"
+      }
+    },
+    {
+      "object": "RazorBoomerangCooldownBuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "applied by the boomerang script at the throw (Duration 0.9 measured; no Duration constant)",
+      "status": "script, gated",
+      "checks": 379,
+      "pass": 379,
+      "rate": 100,
+      "byCheck": {
+        "recall:RazorBoomerangCooldownBuff|explained": "379/379"
+      }
+    },
+    {
+      "object": "XStrikeHitBuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "mark + Stun from the X-Strike script",
+      "status": "script, partial",
+      "checks": 21,
+      "pass": 16,
+      "rate": 76.19,
+      "byCheck": {
+        "recall:Stun|explained": "8/11",
+        "recall:XStrikeHitBuff|explained": "8/10"
+      }
+    },
+    {
+      "object": "GradualSlow",
+      "family": "Effects",
+      "decision": "generic",
+      "mechanism": "Cold Wind slow (Effects fold); Wind Bomb pull knockbacks; Cyclone wall effect",
+      "status": "generic, partial",
+      "checks": 90,
+      "pass": 85,
+      "rate": 94.44,
+      "byCheck": {
+        "recall:GradualSlow|explained": "68/71",
+        "recall:KnockbackWallEffect|explained": "0/1",
+        "recall:Knockback|explained": "17/18"
+      }
+    },
+    {
+      "object": "Haste",
+      "family": "Effects",
+      "decision": "generic",
+      "mechanism": "Tailwind / Wind Stream hastes",
+      "status": "generic, gated",
+      "checks": 56,
+      "pass": 54,
+      "rate": 96.43,
+      "byCheck": {
+        "recall:HasteBuffLesser|explained": "18/19",
+        "recall:Haste|explained": "36/37"
+      }
+    },
+    {
+      "object": "CompanionCallMountBuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "mount + shield from the homing projectile removal",
+      "status": "script, gated",
+      "checks": 26,
+      "pass": 26,
+      "rate": 100,
+      "byCheck": {
+        "recall:CompanionCallMountBuff|explained": "13/13",
+        "recall:CompanionCallMountShieldBuff|explained": "13/13"
+      }
+    }
+  ],
+  "riteTable": [
+    {
+      "rite": "ColdWindUpgrade",
+      "decision": "script",
+      "mechanism": "Razor Boomerang (Haste / ultimate variant only) enemy character hit: GradualSlow ColdWindDuration 0.4",
+      "evidence": "equipped (240403): 68/71 predicted; 3 recorded slows on unattributed hits"
+    },
+    {
+      "rite": "TrackingUpgrade",
+      "decision": "script",
+      "mechanism": "+BonusDamage 2 on the unreduced boomerang hit while CompanionCallMountShieldBuff lives (MaxHits 5 is not a cap on the bonus: switch off measured better); each bonus hit emits ExtendBuff +TrackingDurationIncrease 0.8 on the ultimate buff (shield lifetimes up to 9 s); the spawn Duration stays 5",
+      "evidence": "equipped (all three rite sets)"
+    },
+    {
+      "rite": "TailwindUpgrade",
+      "decision": "script",
+      "mechanism": "Haste cast: Haste TailwindDuration 2.2 on allies within TailwindRadius 4 (11 false positives at 2.5-4.5 m: a further condition is unknown)",
+      "evidence": "equipped (240403)"
+    },
+    {
+      "rite": "HeavyBoomerangsUpgrade",
+      "decision": "script",
+      "mechanism": "X-Strike stun + BaseBonusDuration 0.2 (0.7 s); IntersectBonusDuration not observed",
+      "evidence": "equipped (260428, 260502)"
+    },
+    {
+      "rite": "GaleUpgrade",
+      "decision": "exception",
+      "mechanism": "Haste cast spawns WindStrikeGale (projectile-slowing area, cast pipeline); its projectile slow is not scripted",
+      "evidence": "equipped (240403)"
+    },
+    {
+      "rite": "CycloneUpgrade",
+      "decision": "exception",
+      "mechanism": "Wind Strike knockback into a wall: KnockbackWallEffect + Stun CycloneDuration 0.8 (needs a knockback wall event; 1 v409 case)",
+      "evidence": "equipped (260428, 260502)"
+    },
+    {
+      "rite": "VortexUpgrade",
+      "decision": "exception",
+      "mechanism": "Wind Bomb spawns VortexArea (PullForce 1.4, Radius 2.2): pull area not scripted",
+      "evidence": "equipped (260428, 260502)"
+    },
+    {
+      "rite": "BreathOfAirUpgrade",
+      "decision": "exception",
+      "mechanism": "Healing 6 (Razor Boomerang): the script heals allies a boomerang reaches, but no ally contact is on the wire (no checks)",
+      "evidence": "equipped (all), not observed"
+    },
+    {
+      "rite": "WindStreamUpgrade",
+      "decision": "script",
+      "mechanism": "Wind Bomb landing spawns WindBombWindStreamArea (scripted above)",
+      "evidence": "area present on all 52 landings"
+    },
+    {
+      "rite": "CrossCutUpgrade",
+      "decision": "script",
+      "mechanism": "X-Strike +CrossCutBaseDamage 2, cross +CrossCutBonusDamage 4",
+      "evidence": "no v409 evidence"
+    },
+    {
+      "rite": "TurbulentStrikeUpgrade",
+      "decision": "script",
+      "mechanism": "synced TurbulentStrike on the boomerang: +BonusDamage 4",
+      "evidence": "no v409 evidence"
+    },
+    {
+      "rite": "WindShieldUpgrade",
+      "decision": "exception",
+      "mechanism": "Tornado: WindShieldBuff ShieldValue 14 / 3 s, CooldownReduction 2",
+      "evidence": "no v409 evidence"
+    },
+    {
+      "rite": "WindFuryUpgrade",
+      "decision": "exception",
+      "mechanism": "Wind Strike: HasteBuff 2 s / HasteBuffLesser 1 s",
+      "evidence": "no v409 evidence"
+    },
+    {
+      "rite": "SurpriseAttackUpgrade",
+      "decision": "generic",
+      "mechanism": "X-Strike empowered variants (ability swap, cast pipeline); same X-Strike script",
+      "evidence": "no v409 evidence"
+    },
+    {
+      "rite": "ThrowingTechniqueUpgrade",
+      "decision": "generic",
+      "mechanism": "X-Strike Throwing Technique variants (MaxRange 9.35); same X-Strike script",
+      "evidence": "no v409 evidence"
+    },
+    {
+      "rite": "TornadoBoomerangUpgrade",
+      "decision": "generic",
+      "mechanism": "Tornado -\u003e TornadoBoomerang ability swap; the SpinningBoomerang script covers TornadoBoomerang",
+      "evidence": "no v409 evidence"
+    }
+  ],
+  "otherObjects": [
+    {
+      "object": "CompanionCallAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "CompanionCallCancel",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "CompanionCallCancelAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "CompanionCallMountShieldBuff",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "HasteAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "HasteBuffLesser",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "Nomad",
+      "decision": "champion"
+    },
+    {
+      "object": "RazorBoomerangAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "RazorBoomerangHasteAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "RazorBoomerangHasteReflected",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "RazorBoomerangHasteUltimateAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "RazorBoomerangReflected",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "SpinningBoomerangAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "SpinningBoomerangArea",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "SpinningBoomerangReflected",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "SpinningBoomerangReturn",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "TornadoAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "TornadoBoomerang",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "TornadoBoomerangAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "TornadoBoomerangArea",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "TornadoBoomerangReflected",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "TornadoBoomerangReturn",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "TornadoBuff",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "TornadoSingleTarget",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "TurbulentStrikeBuff",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "VortexArea",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "WindBombAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "WindShieldBuff",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "WindStrikeAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "WindStrikeGale",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "XStrikeAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "XStrikeEmpoweredAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "XStrikeEmpoweredBoomerangLeft",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "XStrikeEmpoweredBoomerangRight",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "XStrikeEmpoweredSpawn",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "XStrikeEmpoweredThrowingTechniqueAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "XStrikeEmpoweredThrowingTechniqueBoomerangLeft",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "XStrikeEmpoweredThrowingTechniqueBoomerangRight",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "XStrikeEmpoweredThrowingTechniqueReflected",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "XStrikeEmpoweredThrowingTechniqueSpawn",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "XStrikeReflected",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "XStrikeSpawn",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "XStrikeThrowingTechniqueAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "XStrikeThrowingTechniqueBoomerangLeft",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "XStrikeThrowingTechniqueBoomerangRight",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "XStrikeThrowingTechniqueReflected",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "XStrikeThrowingTechniqueSpawn",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "Zephyr",
+      "decision": "no v409 evidence / not scripted"
+    },
+    {
+      "object": "ZephyrAbility",
+      "decision": "generic (Cast pipeline)"
+    }
+  ],
+  "checks": {
+    "(invincible dummy: no health drop)|RazorBoomerang": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "(mixed)|damage": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "(mixed)|damage(dummy health)": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(mixed)|energy": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "(negated by a counter buff: no OnHit)|WindBombThrow": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(none predicted)|damage": {
+      "n": 3,
+      "pass": 0,
+      "rate": 0
+    },
+    "(none predicted)|energy": {
+      "n": 2,
+      "pass": 0,
+      "rate": 0
+    },
+    "(none predicted, no damage)|energy": {
+      "n": 27,
+      "pass": 0,
+      "rate": 0
+    },
+    "(not visible to the recorder)|CompanionCallHomingProjectile buff": {
+      "n": 10,
+      "pass": 10,
+      "rate": 100
+    },
+    "(not visible to the recorder)|RazorBoomerangHaste buff": {
+      "n": 76,
+      "pass": 76,
+      "rate": 100
+    },
+    "(not visible to the recorder)|SpinningBoomerang buff": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "(not visible to the recorder)|WindBombThrow buff": {
+      "n": 24,
+      "pass": 24,
+      "rate": 100
+    },
+    "(not visible to the recorder)|WindStrike buff": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "(not visible to the recorder)|XStrikeBoomerangLeft buff": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "(not visible to the recorder)|XStrikeBoomerangRight buff": {
+      "n": 10,
+      "pass": 10,
+      "rate": 100
+    },
+    "CompanionCallHomingProjectile|buff:CompanionCallMountBuff": {
+      "n": 13,
+      "pass": 13,
+      "rate": 100
+    },
+    "CompanionCallHomingProjectile|buff:CompanionCallMountShieldBuff": {
+      "n": 13,
+      "pass": 13,
+      "rate": 100
+    },
+    "CompanionCallHomingProjectile|damage": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "CompanionCallHomingProjectile|damage(dummy health)": {
+      "n": 10,
+      "pass": 10,
+      "rate": 100
+    },
+    "CompanionCallHomingProjectile|duration:CompanionCallMountShieldBuff": {
+      "n": 13,
+      "pass": 13,
+      "rate": 100
+    },
+    "CompanionCall|landing:tick": {
+      "n": 13,
+      "pass": 13,
+      "rate": 100
+    },
+    "HasteBuff|buff:Haste": {
+      "n": 47,
+      "pass": 36,
+      "rate": 76.6
+    },
+    "HasteBuff|duration:Haste": {
+      "n": 36,
+      "pass": 36,
+      "rate": 100
+    },
+    "RazorBoomerangHaste|buff:GradualSlow": {
+      "n": 71,
+      "pass": 68,
+      "rate": 95.77
+    },
+    "RazorBoomerangHaste|buff:RazorBoomerangCooldownBuff": {
+      "n": 230,
+      "pass": 230,
+      "rate": 100
+    },
+    "RazorBoomerangHaste|damage": {
+      "n": 102,
+      "pass": 100,
+      "rate": 98.04
+    },
+    "RazorBoomerangHaste|damage(dummy health)": {
+      "n": 101,
+      "pass": 98,
+      "rate": 97.03
+    },
+    "RazorBoomerangHaste|duration:GradualSlow": {
+      "n": 68,
+      "pass": 68,
+      "rate": 100
+    },
+    "RazorBoomerangHaste|duration:RazorBoomerangCooldownBuff": {
+      "n": 230,
+      "pass": 230,
+      "rate": 100
+    },
+    "RazorBoomerangHaste|energy": {
+      "n": 164,
+      "pass": 126,
+      "rate": 76.83
+    },
+    "RazorBoomerangHaste|energy(fractional, wire +-1)": {
+      "n": 10,
+      "pass": 9,
+      "rate": 90
+    },
+    "RazorBoomerang|buff:RazorBoomerangCooldownBuff": {
+      "n": 149,
+      "pass": 149,
+      "rate": 100
+    },
+    "RazorBoomerang|damage": {
+      "n": 47,
+      "pass": 47,
+      "rate": 100
+    },
+    "RazorBoomerang|damage(dummy health)": {
+      "n": 240,
+      "pass": 240,
+      "rate": 100
+    },
+    "RazorBoomerang|duration:RazorBoomerangCooldownBuff": {
+      "n": 149,
+      "pass": 149,
+      "rate": 100
+    },
+    "RazorBoomerang|energy": {
+      "n": 123,
+      "pass": 123,
+      "rate": 100
+    },
+    "RazorBoomerang|energy(fractional, wire +-1)": {
+      "n": 48,
+      "pass": 48,
+      "rate": 100
+    },
+    "SpinningBoomerangReturn|damage(dummy health)": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "SpinningBoomerang|damage(dummy health)": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "WindBombThrow|buff:Knockback": {
+      "n": 11,
+      "pass": 11,
+      "rate": 100
+    },
+    "WindBombThrow|duration:Knockback": {
+      "n": 11,
+      "pass": 11,
+      "rate": 100
+    },
+    "WindBombThrow|knockback:targetPosition(post-move P0, \u003c=0.15 m)": {
+      "n": 11,
+      "pass": 1,
+      "rate": 9.09
+    },
+    "WindBombThrow|landing:tick": {
+      "n": 52,
+      "pass": 52,
+      "rate": 100
+    },
+    "WindBombWindStreamArea|buff:HasteBuffLesser": {
+      "n": 23,
+      "pass": 18,
+      "rate": 78.26
+    },
+    "WindBombWindStreamArea|duration:HasteBuffLesser": {
+      "n": 18,
+      "pass": 18,
+      "rate": 100
+    },
+    "WindStrike|buff:Knockback": {
+      "n": 7,
+      "pass": 6,
+      "rate": 85.71
+    },
+    "WindStrike|damage": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "WindStrike|duration:Knockback": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "WindStrike|energy": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "WindStrike|knockback:targetPosition(post-move P0, \u003c=0.15 m)": {
+      "n": 6,
+      "pass": 0,
+      "rate": 0
+    },
+    "XStrikeBoomerangLeft|buff:Stun": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "XStrikeBoomerangLeft|buff:XStrikeHitBuff": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "XStrikeBoomerangLeft|damage": {
+      "n": 11,
+      "pass": 11,
+      "rate": 100
+    },
+    "XStrikeBoomerangLeft|damage(dummy health)": {
+      "n": 8,
+      "pass": 7,
+      "rate": 87.5
+    },
+    "XStrikeBoomerangLeft|duration:Stun": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "XStrikeBoomerangLeft|duration:XStrikeHitBuff": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "XStrikeBoomerangLeft|energy": {
+      "n": 17,
+      "pass": 17,
+      "rate": 100
+    },
+    "XStrikeBoomerangRight|buff:Stun": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "XStrikeBoomerangRight|buff:XStrikeHitBuff": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "XStrikeBoomerangRight|damage": {
+      "n": 11,
+      "pass": 11,
+      "rate": 100
+    },
+    "XStrikeBoomerangRight|damage(dummy health)": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "XStrikeBoomerangRight|duration:Stun": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "XStrikeBoomerangRight|duration:XStrikeHitBuff": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "XStrikeBoomerangRight|energy": {
+      "n": 15,
+      "pass": 15,
+      "rate": 100
+    },
+    "recall:CompanionCallMountBuff|explained": {
+      "n": 13,
+      "pass": 13,
+      "rate": 100
+    },
+    "recall:CompanionCallMountShieldBuff|explained": {
+      "n": 13,
+      "pass": 13,
+      "rate": 100
+    },
+    "recall:GradualSlow|explained": {
+      "n": 71,
+      "pass": 68,
+      "rate": 95.77
+    },
+    "recall:HasteBuffLesser|explained": {
+      "n": 19,
+      "pass": 18,
+      "rate": 94.74
+    },
+    "recall:Haste|explained": {
+      "n": 37,
+      "pass": 36,
+      "rate": 97.3
+    },
+    "recall:KnockbackWallEffect|explained": {
+      "n": 1,
+      "pass": 0,
+      "rate": 0
+    },
+    "recall:Knockback|explained": {
+      "n": 18,
+      "pass": 17,
+      "rate": 94.44
+    },
+    "recall:RazorBoomerangCooldownBuff|explained": {
+      "n": 379,
+      "pass": 379,
+      "rate": 100
+    },
+    "recall:Stun|explained": {
+      "n": 11,
+      "pass": 8,
+      "rate": 72.73
+    },
+    "recall:XStrikeHitBuff|explained": {
+      "n": 10,
+      "pass": 8,
+      "rate": 80
+    }
+  },
+  "distributions": {
+    "CompanionCallHomingProjectile hit: age at contact (ticks)": {
+      "n": 11,
+      "median": 1,
+      "p10": 1,
+      "p90": 1.029,
+      "max": 4
+    },
+    "RazorBoomerang hit: age at contact (ticks)": {
+      "n": 299,
+      "median": 9,
+      "p10": 3.029,
+      "p90": 25.147,
+      "max": 28.147
+    },
+    "RazorBoomerangHaste hit: age at contact (ticks)": {
+      "n": 208,
+      "median": 9.971,
+      "p10": 2.971,
+      "p90": 27.941,
+      "max": 32.941
+    },
+    "SpinningBoomerang hit: age at contact (ticks)": {
+      "n": 2,
+      "median": 8.971,
+      "p10": 8.971,
+      "p90": 8.971,
+      "max": 8.971
+    },
+    "SpinningBoomerangReturn hit: age at contact (ticks)": {
+      "n": 1,
+      "median": 1,
+      "p10": 1,
+      "p90": 1,
+      "max": 1
+    },
+    "Tailwind ally distance applied": {
+      "n": 36,
+      "median": 2.92,
+      "p10": 1.33,
+      "p90": 4.17,
+      "max": 4.28
+    },
+    "Tailwind ally distance not applied": {
+      "n": 11,
+      "median": 3.81,
+      "p10": 2.48,
+      "p90": 4.41,
+      "max": 4.48
+    },
+    "WindBombThrow knockback TargetPosition error, post-move rule (m)": {
+      "n": 11,
+      "median": 0.509,
+      "p10": 0.265,
+      "p90": 2.004,
+      "max": 2.176
+    },
+    "WindBombThrow knockback TargetPosition error, pre-move estimate (m)": {
+      "n": 11,
+      "median": 0.679,
+      "p10": 0.311,
+      "p90": 0.742,
+      "max": 0.75
+    },
+    "WindBombThrow knockback post-move: P0 + unit x Amount error (m)": {
+      "n": 11,
+      "median": 0.542,
+      "p10": 0.265,
+      "p90": 2.004,
+      "max": 2.176
+    },
+    "WindBombThrow knockback post-move: landing point error (m)": {
+      "n": 11,
+      "median": 0.679,
+      "p10": 0.311,
+      "p90": 0.742,
+      "max": 0.75
+    },
+    "WindStrike hit: age at contact (ticks)": {
+      "n": 9,
+      "median": 0,
+      "p10": 0,
+      "p90": 0,
+      "max": 0
+    },
+    "WindStrike knockback TargetPosition error, post-move rule (m)": {
+      "n": 6,
+      "median": 1.404,
+      "p10": 0.811,
+      "p90": 1.751,
+      "max": 1.751
+    },
+    "WindStrike knockback TargetPosition error, pre-move estimate (m)": {
+      "n": 6,
+      "median": 1.501,
+      "p10": 0.804,
+      "p90": 1.821,
+      "max": 1.821
+    },
+    "XStrikeBoomerangLeft hit: age at contact (ticks)": {
+      "n": 21,
+      "median": 17.971,
+      "p10": 13.941,
+      "p90": 28.088,
+      "max": 32.118
+    },
+    "XStrikeBoomerangRight hit: age at contact (ticks)": {
+      "n": 19,
+      "median": 16.941,
+      "p10": 6,
+      "p90": 27.971,
+      "max": 28.147
+    }
+  },
+  "failures": {
+    "XStrikeBoomerangLeft|damage(dummy health)": [
+      "240403-051412 t956 dummy 8:1 drop 18 predicted 12"
+    ],
+    "RazorBoomerangHaste|energy": [
+      "240403-051412 t1153 20:1 en9/100 dEnergy 0 predicted 6 (wire 6) dDamage 0",
+      "240403-051412 t1175 20:1 en9/100 dEnergy 0 predicted 6 (wire 6) dDamage 0",
+      "240403-051412 t1185 20:1 en9/100 dEnergy 0 predicted 3 (wire 3) dDamage 0",
+      "240403-051412 t1224 20:1 en9/100 dEnergy 0 predicted 6 (wire 6) dDamage 0",
+      "240403-051412 t1266 20:1 en9/100 dEnergy 0 predicted 6 (wire 6) dDamage 0",
+      "240403-051412 t1274 20:1 en9/100 dEnergy 0 predicted 3 (wire 3) dDamage 0",
+      "240403-051412 t1281 20:1 en9/100 dEnergy 0 predicted 6 (wire 6) dDamage 0",
+      "240403-051412 t2630 20:1 en6/100 dEnergy 0 predicted 6 (wire 6) dDamage 0",
+      "240403-051412 t2638 20:1 en6/100 dEnergy 0 predicted 3 (wire 3) dDamage 0",
+      "240403-051412 t2659 20:1 en6/100 dEnergy 0 predicted 6 (wire 6) dDamage 0",
+      "240403-051412 t2710 20:1 en6/100 dEnergy 0 predicted 6 (wire 6) dDamage 0",
+      "240403-051412 t2722 20:1 en6/100 dEnergy 0 predicted 6 (wire 6) dDamage 0",
+      "240403-051412 t2753 20:1 en6/100 dEnergy 0 predicted 6 (wire 6) dDamage 0",
+      "240403-051412 t2754 20:1 en6/100 dEnergy 0 predicted 3 (wire 3) dDamage 0"
+    ],
+    "RazorBoomerangHaste|energy(fractional, wire +-1)": [
+      "240403-051412 t2813 20:1 en6/100 dEnergy 0 predicted 1.5 (wire 1.5) dDamage 0"
+    ],
+    "HasteBuff|buff:Haste": [
+      "240403-051412 t2959 predicted Haste on 26:1 (Tailwind d3.16); recorded owned spawns this tick: HasteBuff-\u003e20:1",
+      "240403-051412 t5779 predicted Haste on 26:1 (Tailwind d2.45); recorded owned spawns this tick: HasteBuff-\u003e20:1",
+      "240403-051412 t6240 predicted Haste on 26:1 (Tailwind d4.41); recorded owned spawns this tick: HasteBuff-\u003e20:1",
+      "240403-051412 t6513 predicted Haste on 26:1 (Tailwind d2.86); recorded owned spawns this tick: HasteBuff-\u003e20:1",
+      "240403-051412 t8026 predicted Haste on 577:3 (Tailwind d4.07); recorded owned spawns this tick: HasteBuff-\u003e570:3",
+      "240403-051412 t8664 predicted Haste on 577:3 (Tailwind d4.48); recorded owned spawns this tick: HasteBuff-\u003e570:3",
+      "240403-051412 t9324 predicted Haste on 577:3 (Tailwind d3.44); recorded owned spawns this tick: HasteBuff-\u003e570:3",
+      "240403-051412 t9677 predicted Haste on 577:3 (Tailwind d4.27); recorded owned spawns this tick: HasteBuff-\u003e570:3",
+      "240403-051412 t10144 predicted Haste on 577:3 (Tailwind d4.04); recorded owned spawns this tick: HasteBuff-\u003e570:3",
+      "240403-051412 t11312 predicted Haste on 577:3 (Tailwind d3.81); recorded owned spawns this tick: HasteBuff-\u003e570:3",
+      "240403-051412 t12404 predicted Haste on 577:3 (Tailwind d2.48); recorded owned spawns this tick: HasteBuff-\u003e570:3"
+    ],
+    "recall:Knockback|explained": [
+      "240403-051412 t3827 Knockback on 32:1 ability WindBombAbility dur 0.25"
+    ],
+    "(none predicted, no damage)|energy": [
+      "240403-051412 t4028 20:1 en27/100 dEnergy 25 predicted 0 (wire 0) dDamage 0",
+      "240403-051412 t5013 20:1 en3/100 dEnergy 25 predicted 0 (wire 0) dDamage 0",
+      "240403-051412 t5312 20:1 en28/100 dEnergy 8 predicted 0 (wire 0) dDamage 0",
+      "240403-051412 t5316 20:1 en36/100 dEnergy 8 predicted 0 (wire 0) dDamage 0",
+      "240403-051412 t6614 20:1 en0/100 dEnergy 25 predicted 0 (wire 0) dDamage 0",
+      "240403-051412 t10370 570:3 en42/100 dEnergy 8 predicted 0 (wire 0) dDamage 0",
+      "240403-051412 t10379 570:3 en50/100 dEnergy 8 predicted 0 (wire 0) dDamage 0",
+      "240403-051412 t10419 570:3 en58/100 dEnergy 25 predicted 0 (wire 0) dDamage 0",
+      "240403-051412 t11206 570:3 en0/100 dEnergy 25 predicted 0 (wire 0) dDamage 0",
+      "240403-051412 t12145 570:3 en83/100 dEnergy 17 predicted 0 (wire 0) dDamage 0",
+      "240403-051412 t12773 570:3 en41/100 dEnergy 25 predicted 0 (wire 0) dDamage 0",
+      "260428-175134 t2639 20:1 en56/100 dEnergy 25 predicted 0 (wire 0) dDamage 0",
+      "260430-125337 t19856 21:1 en9/100 dEnergy 8 predicted 0 (wire 0) dDamage 0",
+      "260430-125337 t19868 21:1 en17/100 dEnergy 8 predicted 0 (wire 0) dDamage 0"
+    ],
+    "WindBombThrow|knockback:targetPosition(post-move P0, \u003c=0.15 m)": [
+      "240403-051412 t4663 recorded {X:-1.11 Y:7.97} predicted {X:-0.8002334 Y:5.815719} P0 {X:-0.6183062 Y:4.832407}",
+      "240403-051412 t5767 recorded {X:4.8 Y:0.79} predicted {X:5.218965 Y:1.133847} P0 {X:6.035553 Y:0.5566261}",
+      "240403-051412 t6291 recorded {X:-4.63 Y:4.2} predicted {X:-3.680417 Y:2.435231} P0 {X:-3.358678 Y:1.488403}",
+      "240403-051412 t7245 recorded {X:4.62 Y:-6.35} predicted {X:4.42 Y:-6.55} P0 {X:4.85703 Y:-6.203477}",
+      "240403-051412 t8718 recorded {X:-7.92 Y:-4.03} predicted {X:-7.22559 Y:-3.391327} P0 {X:-7.076742 Y:-2.402467}",
+      "240403-051412 t9097 recorded {X:-5.13 Y:-1.16} predicted {X:-5.227946 Y:-1.406192} P0 {X:-4.250206 Y:-1.616013}",
+      "240403-051412 t9247 recorded {X:1.6 Y:-1.18} predicted {X:2.187088 Y:-0.6353109} P0 {X:3.186244 Y:-0.5942366}",
+      "240403-051412 t9461 recorded {X:-0.25 Y:-4.83} predicted {X:0.21 Y:-4.83} P0 {X:1.072318 Y:-4.442446}",
+      "240403-051412 t10038 recorded {X:-9.28 Y:6.53} predicted {X:-9.064983 Y:6.321012} P0 {X:-8.350018 Y:5.621853}",
+      "260502-144920 t6674 recorded {X:-1.41 Y:-1.98} predicted {X:-1.449714 Y:-2.487911} P0 {X:-1.441472 Y:-3.487877}"
+    ],
+    "recall:XStrikeHitBuff|explained": [
+      "240403-051412 t5685 XStrikeHitBuff on 32:1 ability XStrikeAbility dur 0.100000001490116",
+      "240403-051412 t9983 XStrikeHitBuff on 544:3 ability XStrikeAbility dur 0.100000001490116"
+    ],
+    "WindBombWindStreamArea|buff:HasteBuffLesser": [
+      "240403-051412 t5788 predicted HasteBuffLesser on 26:1 (WindStream d2.50 age714); recorded owned spawns this tick: ",
+      "240403-051412 t9895 predicted HasteBuffLesser on 577:3 (WindStream d0.92 age34); recorded owned spawns this tick: HasteBuffLesser-\u003e570:3",
+      "240403-051412 t10664 predicted HasteBuffLesser on 577:3 (WindStream d2.38 age1018); recorded owned spawns this tick: ",
+      "240403-051412 t11097 predicted HasteBuffLesser on 577:3 (WindStream d2.23 age644); recorded owned spawns this tick: ",
+      "240403-051412 t12171 predicted HasteBuffLesser on 570:3 (WindStream d2.59 age1561); recorded owned spawns this tick: "
+    ],
+    "WindStrike|knockback:targetPosition(post-move P0, \u003c=0.15 m)": [
+      "240403-051412 t5986 recorded {X:-2.23 Y:-3.18} predicted {X:-2.632263 Y:-1.851946} P0 {X:-2.451019 Y:2.644403}",
+      "240403-051412 t6855 recorded {X:-7.34 Y:2.69} predicted {X:-7.145058 Y:1.085817} P0 {X:-3.56406 Y:3.81097}",
+      "240403-051412 t7030 recorded {X:-4.54 Y:-7.6} predicted {X:-2.800692 Y:-7.804315} P0 {X:-1.202975 Y:-3.597499}",
+      "240403-051412 t9092 recorded {X:-3.24 Y:-2.73} predicted {X:-3.673642 Y:-3.414837} P0 {X:-6.04112 Y:0.4120481}",
+      "240403-051412 t9886 recorded {X:-10.34 Y:9.31} predicted {X:-11.33308 Y:8.316825} P0 {X:-7.758923 Y:5.582712}",
+      "240403-051412 t10626 recorded {X:-5.82 Y:-1.07} predicted {X:-4.766349 Y:-0.4987693} P0 {X:-2.674128 Y:3.485276}"
+    ],
+    "(none predicted)|damage": [
+      "240403-051412 t6532 20:1 en98 dDamage 14 predicted 0 []",
+      "240403-051412 t10835 570:3 en0 dDamage 16 predicted 0 []",
+      "240403-051412 t12594 570:3 en12 dDamage 14 predicted 0 []"
+    ],
+    "(none predicted)|energy": [
+      "240403-051412 t6532 20:1 en98/100 dEnergy 2 predicted 0 (wire 0) dDamage 14",
+      "240403-051412 t12594 570:3 en12/100 dEnergy 6 predicted 0 (wire 0) dDamage 14"
+    ],
+    "recall:GradualSlow|explained": [
+      "240403-051412 t6532 GradualSlow on 32:1 ability RazorBoomerangHasteAbility dur 0.400000005960464",
+      "240403-051412 t10835 GradualSlow on 568:3 ability RazorBoomerangHasteUltimateAbility dur 0.400000005960464",
+      "240403-051412 t12594 GradualSlow on 568:3 ability RazorBoomerangHasteAbility dur 0.400000005960464"
+    ],
+    "RazorBoomerangHaste|damage": [
+      "240403-051412 t6558 20:1 en100 dDamage 7 predicted 14 [RazorBoomerangHaste:14-\u003e32:1:Swordmaster/T1]",
+      "240403-051412 t12618 570:3 en18 dDamage 7 predicted 14 [RazorBoomerangHaste:14-\u003e568:3:Gunner/T1]"
+    ],
+    "RazorBoomerangHaste|buff:GradualSlow": [
+      "240403-051412 t6901 predicted GradualSlow on 32:1 (ColdWind); recorded owned spawns this tick: ",
+      "240403-051412 t7266 predicted GradualSlow on 38:1 (ColdWind); recorded owned spawns this tick: ",
+      "240403-051412 t10742 predicted GradualSlow on 544:3 (ColdWind); recorded owned spawns this tick: "
+    ],
+    "RazorBoomerangHaste|damage(dummy health)": [
+      "240403-051412 t8114 dummy 712:3 drop 16.7999992370605 predicted 14",
+      "240403-051412 t8149 dummy 712:3 drop 16.8000011444092 predicted 14",
+      "240403-051412 t8150 dummy 573:3 drop 8.40000009536743 predicted 7"
+    ],
+    "recall:Haste|explained": [
+      "240403-051412 t8230 Haste on 577:3 ability HasteAbility dur 2.20000004768372"
+    ],
+    "recall:Stun|explained": [
+      "240403-051412 t12047 Stun on 568:3 ability XStrikeAbility dur 0.5",
+      "240403-051412 t12681 Stun on 568:3 ability XStrikeAbility dur 0.5",
+      "260502-144920 t7314 Stun on 24:1 ability WindStrikeAbility dur 0.800000011920929"
+    ],
+    "recall:HasteBuffLesser|explained": [
+      "240403-051412 t12172 HasteBuffLesser on 570:3 ability WindBombAbility dur 1.20000004768372"
+    ],
+    "WindStrike|buff:Knockback": [
+      "260502-144920 t7312 predicted Knockback on 24:1 (WindStrike); recorded owned spawns this tick: WindStrike-\u003e18:1,KnockbackWallEffect-\u003e24:1"
+    ],
+    "recall:KnockbackWallEffect|explained": [
+      "260502-144920 t7312 KnockbackWallEffect on 24:1 ability WindStrikeAbility dur 0.400000005960464"
+    ]
+  },
+  "scripts": [
+    {
+      "script": "RazorBoomerangScript",
+      "types": [
+        "RazorBoomerang",
+        "RazorBoomerangHaste"
+      ],
+      "mechanism": "CurveProjectile contacts (host); Damage/EnergyGain x(1-Reduction) on the repeat hit; TurbulentStrike +BonusDamage; ColdWind slow (Haste); BreathOfAir ally heal; RazorBoomerangCooldownBuff at the throw"
+    },
+    {
+      "script": "XStrikeScript",
+      "types": [
+        "XStrikeBoomerangLeft",
+        "XStrikeBoomerangRight",
+        "XStrikeEmpoweredBoomerangLeft",
+        "XStrikeEmpoweredBoomerangRight",
+        "XStrikeThrowingTechniqueBoomerangLeft",
+        "XStrikeThrowingTechniqueBoomerangRight",
+        "XStrikeEmpoweredThrowingTechniqueBoomerangLeft",
+        "XStrikeEmpoweredThrowingTechniqueBoomerangRight"
+      ],
+      "mechanism": "CurveProjectile2 contacts (host); Damage x(1-DamageReduction)^k per earlier hit of the boomerang, EnergyGain per hit; first hit of the cast on a target: Stun + XStrikeHitBuff; cross (other boomerang while the mark lives): +BonusDamage; CrossCut / HeavyBoomerangs"
+    },
+    {
+      "script": "SpinningBoomerangScript",
+      "types": [
+        "SpinningBoomerang",
+        "TornadoBoomerang",
+        "SpinningBoomerangReturn",
+        "TornadoBoomerangReturn"
+      ],
+      "mechanism": "Curve contacts (host); out: Damage + BuffType BuffDuration; return object: SpinningBoomerangType.DamageReturn"
+    },
+    {
+      "script": "WindBombScript",
+      "types": [
+        "WindBombThrow"
+      ],
+      "mechanism": "Throw landing (Strikes Throw); enemy: GradualSlow SlowDuration + pull Knockback to the landing point"
+    },
+    {
+      "script": "WindStreamAreaScript",
+      "types": [
+        "WindBombWindStreamArea"
+      ],
+      "mechanism": "area at the Wind Bomb landing: ally inside RadiusApply -\u003e HasteBuffLesser BuffDuration (once per ally)"
+    },
+    {
+      "script": "HasteBuffScript",
+      "types": [
+        "HasteBuff"
+      ],
+      "mechanism": "cast-object haste (Effects); Tailwind: Haste TailwindDuration on allies within TailwindRadius"
+    },
+    {
+      "script": "WindStrikeScript",
+      "types": [
+        "WindStrike"
+      ],
+      "mechanism": "impact contacts (host): Damage + EnergyGain + Knockback away from Taya"
+    },
+    {
+      "script": "HomingProjectileScript",
+      "types": [
+        "CompanionCallHomingProjectile"
+      ],
+      "mechanism": "homing contacts (host): Damage + Knockback along travel; removal: Taya gets MountType + MountShieldBuff"
+    }
+  ],
+  "findings": [
+    "Taya\u0027s retail folder is Characters\\Nomad (champion type Nomad 154382530 = ledger Taya id). No v410 recording has a Nomad; the five v409 recordings (240403-051412 with 3 Nomad entities / 444 releases; 260428-175134, 260430-125337, 260502-144920, 260505-192130 in Old\\409 with 189) decode with dataserver/data/v409 and are scored against the v410 catalog constants.",
+    "Boomerang contacts are on the wire as Taya-owned EffectEventSpell events whose Effect is the object type\u0027s HitEffect (RazorBoomerang 6e7291.., RazorBoomerangHaste HitEffectEmpowered 1bf7d6.., X-Strike / SpinningBoomerang 47e029.., CompanionCallHomingProjectile a0cc43.., WindStrike / Zephyr ImpactEffect 373204..), Target = the hit character. Their Direction is the boomerang\u0027s synced Direction on the out pass and reversed on the return pass or after a wall reflection (Target = Taya, WallImpact), so it picks the right boomerang when two are live (95.8% -\u003e 96.6%).",
+    "Razor Boomerang damage falls per hit of the same boomerang on any target: 14, 7, 3.5, 1.75 (x (1 - DamageReduction 0.5)^k), rounded with Mathf.Round (3.5 -\u003e 4, 1.75 -\u003e 2); EnergyGain 6 x (1 - EnergyReduction 0.5)^k. Per-target repeat reduction scores 87.0%, a single halving 90.5%. Razor Boomerang 100% (756 checks).",
+    "X-Strike: Damage 12 x 0.5^k per hit of the same boomerang (no EnergyReduction constant: EnergyGain 4 every hit). The first hit of the cast on a target while the boomerang\u0027s age \u003c= LifeTime/2 stuns (StunDuration 0.5; Heavy Boomerangs BaseBonusDuration +0.2 = 0.7) and applies XStrikeHitBuff 0.1 s (StunEffect event); later or late hits never stun. The other boomerang hitting inside the 0.1 s mark deals XStrikeHitBuff.BonusDamage 6 more (12 + 12 + 6 = 30 on one tick).",
+    "Tracking (ultimate rite): boomerang hits deal +2 while CompanionCallMountShieldBuff lives, only on the unreduced (first) hit; MaxHits 5 is not a cap on the bonus. The shield buff spawns with Duration 5 (13/13); its lifetime reaches 9 s, consistent with +0.8 s per hit (ExtendBuff emitted, not scored here).",
+    "RazorBoomerangCooldownBuff (Taya, Duration 0.9 for both boomerang variants, no Duration constant) spawns on every throw: 379/379.",
+    "Wind Bomb: Strikes Throw lands on the recorded tick 52/52; enemy characters get a Knockback (type 39, KnockbackDuration 0.25) pulling them toward the landing point; the throw\u0027s BuffType GradualSlow / SlowDuration 1.5 never appears on the wire (switch on: 96.0%). Every landing spawns WindBombWindStreamArea; allies inside RadiusApply 2 (+ body radius) get HasteBuffLesser 1.2 s from the tick after its spawn.",
+    "Cold Wind: Razor Boomerang Haste (and ultimate) enemy character hits apply GradualSlow 0.4 s (68/71); plain Razor Boomerang hits never do.",
+    "Wind Strike: the buff\u0027s impact lands at spawn (age 0): Damage 10 + EnergyGain 5 per enemy (8/8 damage, 7/7 energy), Knockback 4.5 / 0.4 (type and Duration 6/6).",
+    "Companion Call: CompanionCall throw lands on the recorded tick 13/13 and the homing projectile hits Damage 30 (dummy Health 10/10, champion 1/1); its removal mounts Taya (CompanionCallMountBuff + CompanionCallMountShieldBuff 5 s: 13/13 each).",
+    "Parry (Swordmaster) does not negate boomerang contacts: 7/7 recorded hits through Parry deal damage. ArenaRangeDummy / ArenaWalkingDummy / ArenaInvinciDummy targets do not raise Taya\u0027s Damage stat: scored on the dummy\u0027s Health drop (invincible dummy excluded)."
+  ],
+  "remaining": [
+    "Knockback TargetPosition rules: Wind Bomb pull (0.5 m median error from the post-move pose, 1/11 within 0.15 m) and Wind Strike push (1.4 m median, 0/6) are not settled; type and Duration match (11/11, 6/6).",
+    "Tailwind: 11 of 47 predicted ally hastes are not on the wire although the ally is within 4 m (applied median 2.9 m, missed median 3.8 m); a further condition (line of sight, facing, ally state) is unknown.",
+    "Wind Stream area: 5 predicted late-entry hastes are not on the wire while 12 late entries are; the entry rule is not settled.",
+    "Energy: the Energy field arrives as whole numbers, so fractional boomerang gains (6 x 0.5^k) are scored within +-1 under their own check name; no consistent floor/round shadow fits. 38 Razor Boomerang (Haste) energy rises are missing on warm-up dummy hits (Energy stays at 9) - not a kit rule.",
+    "Curve flight: RazorBoomerang / XStrike / SpinningBoomerang motion (RangeCurve, WidthCurve, TurnPoint, CurveWidth, wall reflection with UseReflectionVector) is not modelled; contacts in the gate come from the recorded hit effects. A host needs CurveProjectile / CurveProjectile2 motion and contact events (once per pass, reflected direction after a wall).",
+    "Not scripted (no or too little v409 evidence): Tornado / TornadoBuff travel (4 casts), Zephyr, VortexArea pull, WindStrikeGale projectile slow, Cyclone wall stun, Wind Shield, Wind Fury, Breath of Air heal, Turbulent Strike, Cross Cut, Throwing Technique / Surprise Attack variants (same X-Strike script), CompanionCallCancel.",
+    "27 \u0027(none predicted, no damage)\u0027 energy rises (+25 / +8) are arena energy pickups, not kit."
+  ],
+  "changeRequests": [
+    "Components/Projectile: CurveProjectile / CurveProjectile2 motion (TargetPosition out, back to CurveTarget = owner; RangeCurve, WidthCurve, TurnPoint, CurveWidth lateral bow; BreaksOnMapCollision=false wall reflection with UseReflectionVector; DestroyOnReturnCollision) and contact events once per pass per target. Today the template bounds only the lifetime; Taya\u0027s whole kit (and Jumong\u0027s SeekersArrowOrb, Ulric\u0027s AegisOfValor) needs it.",
+    "Host contract / KitApi (additive): a hit \u0027pass\u0027 or travel direction on OnHit for curve projectiles (out / return / reflected) would let scripts tell the passes apart; Taya\u0027s rules only need the per-object hit count, which scripts keep themselves.",
+    "Effects/Damage: hit damage is rounded with Mathf.Round after multiplicative reductions (Taya 3.5 -\u003e 4, 1.75 -\u003e 2); DamageResolver should round the same way (the kit rounds its own amounts today).",
+    "Vitals: the champion Energy field is synced as a whole number while internal energy keeps fractions (EnergyGain x 0.5^k); hosts must keep the float internally and only quantize on the wire.",
+    "Movement/KnockbackRules: Wind Bomb pull TargetPosition (KnockbackRange 1, KnockbackMinDistance 0.2 toward the landing point) and Wind Strike push (KnockbackRange 4.5 away from Taya) do not match P0 + dir x range from the post-move pose (0.5 m / 1.4 m median); a rule per source type is needed. Cyclone needs a knockback wall-hit event (KnockbackWallEffect + Stun).",
+    "Gate host: Parry should not be in the generic counter list for projectile / curve contacts (Bakko-gate list); the IsCountering rule needs the source family.",
+    "Net/NetworkSchema.LoadNames: same FileShare request as the Croak gate (two gates loading data/v409 at once fall back to a temp copy)."
+  ],
+  "notScored": "\u0027(not visible to the recorder)\u0027 rows are predictions whose owner or target was out of the recording client\u0027s sight; \u0027(none predicted)\u0027 / \u0027(mixed)\u0027 rows are stat rises with no or several predicted causes. recall:* rows count recorded Taya-owned buff spawns explained by a prediction on the same tick."
+}

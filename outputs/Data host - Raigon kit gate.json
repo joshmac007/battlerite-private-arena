@@ -1,0 +1,1693 @@
+{
+  "scope": "Raigon kit scripts (dataserver/Kits/Raigon) replay-seeded against every v410 recording with a Swordmaster (432 kit releases observed by the gate; 356 attributed releases in \u0027Battlerite - v410 attributed original releases.json\u0027). Effects predicted by the scripts are compared with the recorded server on the same tick. Melee hit lists use the Strikes Melee component, flights the Projectile component on the recorded spawn seed; recorded TargetsHit / projectile hits drive OnHit.",
+  "replays": [
+    {
+      "recording": "261124-053721.clientreplay",
+      "swordmasters": [
+        "38:1",
+        "380:2",
+        "32:3",
+        "430:5"
+      ],
+      "ticks": 19556,
+      "scriptedObjects": 493,
+      "kitReleases": 432,
+      "rites": {
+        "38:1": [
+          "OverflowingPowerUpgrade",
+          "PerilousHeightUpgrade",
+          "BindingLightUpgrade",
+          "RoyalDescentUpgrade",
+          "InvigorateUpgrade"
+        ],
+        "380:2": [
+          "OverflowingPowerUpgrade",
+          "PerilousHeightUpgrade",
+          "BindingLightUpgrade",
+          "RoyalDescentUpgrade",
+          "InvigorateUpgrade"
+        ],
+        "32:3": [
+          "OverflowingPowerUpgrade",
+          "PerilousHeightUpgrade",
+          "BindingLightUpgrade",
+          "RoyalDescentUpgrade",
+          "InvigorateUpgrade"
+        ],
+        "430:5": [
+          "OverflowingPowerUpgrade",
+          "PerilousHeightUpgrade",
+          "BindingLightUpgrade",
+          "RoyalDescentUpgrade",
+          "InvigorateUpgrade"
+        ]
+      }
+    }
+  ],
+  "measuredSwitches": {
+    "HeavenlyLookAhead": 0,
+    "HeavenlyShape": 0,
+    "HeavenlyLandAtOwner": true,
+    "HeavenlyEnergyPerTarget": true,
+    "OverflowingPerTarget": true,
+    "ChannelLookAhead": false,
+    "ChannelPostMove": false,
+    "RageSpentOnStrike": false,
+    "RageResetAtChannelEnd": true,
+    "ObjectHitsGiveRage": true,
+    "CounterLockout": false,
+    "PerilousSplitDamage": true,
+    "WindMeleeHeals": true,
+    "PalmPushFromOwner": false,
+    "ChannelPushAlongDirection": true,
+    "DashContactPrevStep(gate)": false,
+    "DashContactMapRadius(gate)": false,
+    "DashContactSlack(gate)": 0
+  },
+  "totals": {
+    "checks": 1243,
+    "pass": 1185,
+    "rate": 95.33
+  },
+  "kitTable": [
+    {
+      "object": "SwordSlash",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "Melee hit list generic (Strikes 330/330); hit: Damage 10 + EnergyGain 6, Rage +1 (MaxRage 3), Retribution cooldown -1 s",
+      "status": "scripted, gated",
+      "checks": 175,
+      "pass": 172,
+      "rate": 98.29,
+      "byCheck": {
+        "damage": "25/26",
+        "damage(dummy health)": "10/10",
+        "energy": "28/29",
+        "melee:hits": "109/110"
+      }
+    },
+    {
+      "object": "SwordSlashSecond",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "chain link (Cast AbilityNext); same hit residue as SwordSlash (BuffWasDestroyed = presentation)",
+      "status": "scripted, gated",
+      "checks": 133,
+      "pass": 131,
+      "rate": 98.5,
+      "byCheck": {
+        "damage": "20/21",
+        "damage(dummy health)": "6/6",
+        "energy": "21/22",
+        "melee:hits": "84/84"
+      }
+    },
+    {
+      "object": "SlicingWinds",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "empowered primary: stance buff swap + charges-1, CastProjectile next tick; hit Damage 10 + Energy 6 + owner heal 12 + Rage",
+      "status": "scripted, gated",
+      "checks": 61,
+      "pass": 59,
+      "rate": 96.72,
+      "byCheck": {
+        "buff:SlicingWindsBuffSecond": "0/1",
+        "damage": "6/6",
+        "energy": "6/6",
+        "heal(support)": "5/6",
+        "melee:hits": "14/14",
+        "removeBuff:SlicingWindsBuff": "14/14",
+        "spawn:SlicingWindsProjectile": "14/14"
+      }
+    },
+    {
+      "object": "SlicingWindsSecond",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "second stance link (same script; no v410 release)",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "SlicingWindsProjectile",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "piercing projectile (component, PierceHits seeded with the melee target); per target k: 10*0.65^k damage, owner heal 14*0.65^k",
+      "status": "scripted, gated",
+      "checks": 30,
+      "pass": 30,
+      "rate": 100,
+      "byCheck": {
+        "damage": "6/6",
+        "flight:other(consistent)": "10/10",
+        "flight:pierceTargets": "4/4",
+        "flight:rangeEnd": "4/4",
+        "heal(support)": "6/6"
+      }
+    },
+    {
+      "object": "SlicingWindsSecondProjectile",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "same script (no v410 evidence)",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "SlicingWindsBuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "stance buff; charges in the kit ledger (MaxCharges 3): appears on 0-\u003en (OverflowingPower per champion hit, EX activation, Duelist)",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "SlicingWindsBuffSecond",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "second stance buff: added by SlicingWinds when charges remain, removed by SlicingWindsSecond",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "SlicingWindsActivate",
+      "family": "(none)",
+      "decision": "script",
+      "mechanism": "EX activation BaseObject: +Charges 2 (no v410 activation)",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "DuelistSlicingWindsActivate",
+      "family": "(none)",
+      "decision": "script",
+      "mechanism": "Duelist activation BaseObject: +Charges 1 (rite not equipped in v410)",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "HeavenlyStrike",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "TravelBuff motion = Movement; landing at Duration: capsule Range 2.25 x Radius 0.5 + body ahead of the landing pose; Damage 20 (+8 RoyalDescent) + slow 1.2, EnergyGain 7, OverflowingPower charges per champion hit",
+      "status": "scripted, gated",
+      "checks": 66,
+      "pass": 64,
+      "rate": 96.97,
+      "byCheck": {
+        "buff:GradualSlow": "13/14",
+        "buff:SlicingWindsBuff": "13/13",
+        "damage": "12/12",
+        "damage(dummy health)": "2/2",
+        "duration:GradualSlow": "13/13",
+        "energy": "11/12"
+      }
+    },
+    {
+      "object": "HeavenlyStrikeExtended",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "Acrobatics/TigerAndDragon variant (MaxRange 7.475); same script (no v410 evidence)",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "Retribution",
+      "family": "Movement",
+      "decision": "exception",
+      "mechanism": "Dash with DisplacementRules \u0027Retribution\u0027 (stop on contact/terrain, removal at Duration); SpellType RetributionChannel = host chain",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "RetributionChannel",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "strike at ImpactDelay: cone 2.4/120 nearest first; (11+3*Rage)*0.65^k damage, (7+2*Rage)*0.65^k owner heal, EnergyGain 7, push 0.5/0.15, BindingLight slow 0.5+0.3*Rage; Rage spent",
+      "status": "scripted, partial",
+      "checks": 108,
+      "pass": 97,
+      "rate": 89.81,
+      "byCheck": {
+        "buff:GradualSlow": "12/15",
+        "damage": "10/12",
+        "damage(dummy health)": "3/3",
+        "duration:GradualSlow": "12/12",
+        "duration:Knockback": "12/12",
+        "energy": "11/13",
+        "heal(support)": "13/14",
+        "knockback:Knockback": "12/15",
+        "knockback:targetWithin0.35": "12/12"
+      }
+    },
+    {
+      "object": "Parry",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "Trance (Duration 1.5, slow = Effects); incoming direct hit: ParryCounterattack (lockout ParryAnimationTime), Riposte/Duelist hooks; end: Invigorate heal 8 within 2.5",
+      "status": "scripted, partial",
+      "checks": 39,
+      "pass": 36,
+      "rate": 92.31,
+      "byCheck": {
+        "heal(support)": "26/27",
+        "spawn:ParryCounterattack": "10/12"
+      }
+    },
+    {
+      "object": "ParryCounterattack",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "Melee with the AimDirection exception (StrikeRules); hit: Damage 14 + Stun 0.5",
+      "status": "scripted, gated",
+      "checks": 41,
+      "pass": 40,
+      "rate": 97.56,
+      "byCheck": {
+        "buff:Stun": "10/10",
+        "damage": "9/10",
+        "duration:Stun": "10/10",
+        "melee:hits": "11/11"
+      }
+    },
+    {
+      "object": "Riposte",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "Riposte spin Ticks 2: Damage/2 + Stun 0.3 within 2.25 (no v410 evidence)",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "SeismicShock",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "generic flight; hit: Damage 10 + EnergyGain 7, knock-up debuff (PerilousHeight variant) 1.4 s + Knockback 2/1.6 along Direction",
+      "status": "scripted, gated",
+      "checks": 174,
+      "pass": 172,
+      "rate": 98.85,
+      "byCheck": {
+        "buff:SeismicShockDebuff": "1/1",
+        "buff:SeismicShockDebuffPerilousHeight": "18/19",
+        "damage": "19/19",
+        "damage(dummy health)": "4/4",
+        "duration:Knockback": "19/19",
+        "duration:SeismicShockDebuff": "1/1",
+        "duration:SeismicShockDebuffPerilousHeight": "18/18",
+        "energy": "20/20",
+        "flight:hit": "23/23",
+        "flight:other(consistent)": "2/2",
+        "flight:rangeEnd": "9/9",
+        "knockback:Knockback": "19/20",
+        "knockback:targetWithin0.35": "19/19"
+      }
+    },
+    {
+      "object": "TectonicShock",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "EX variant (Tectonic debuff); same script (no v410 evidence)",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "SeismicShockDebuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "knock-up debuff (Effects timing); no residue without PerilousHeight",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "SeismicShockDebuffPerilousHeight",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "expiry spawns PerilousHeightArea at the target",
+      "status": "scripted, gated",
+      "checks": 18,
+      "pass": 18,
+      "rate": 100,
+      "byCheck": {
+        "spawn:PerilousHeightArea": "18/18"
+      }
+    },
+    {
+      "object": "TectonicShockDebuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "Incapacitate knock-up (Effects); no v410 evidence",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "TectonicShockDebuffPerilousHeight",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "expiry spawns PerilousHeightArea (no v410 evidence)",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "PerilousHeightArea",
+      "family": "(none)",
+      "decision": "script",
+      "mechanism": "BaseObject: landed (unhittable) target TargetDamage 10, other enemies in Radius 2 AreaDamage 16 + FadingSnare 1.2",
+      "status": "scripted, gated",
+      "checks": 27,
+      "pass": 26,
+      "rate": 96.3,
+      "byCheck": {
+        "buff:GradualSlow": "4/4",
+        "damage": "15/16",
+        "damage(dummy health)": "3/3",
+        "duration:GradualSlow": "4/4"
+      }
+    },
+    {
+      "object": "DragonPalm",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "Dash (Movement ForcedStop rule); contact (0.8*FakeRadius + body, this step): Damage 10, DragonPalmKnockbackWall 5/0.3 along the dash, FadingSnare 1.0",
+      "status": "scripted, partial",
+      "checks": 69,
+      "pass": 56,
+      "rate": 81.16,
+      "byCheck": {
+        "buff:GradualSlow": "11/12",
+        "damage": "10/11",
+        "damage(dummy health)": "1/1",
+        "duration:DragonPalmKnockbackWall": "11/11",
+        "duration:GradualSlow": "11/11",
+        "knockback:DragonPalmKnockbackWall": "11/12",
+        "knockback:targetWithin0.35": "1/11"
+      }
+    },
+    {
+      "object": "DragonPalmRecast",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "DragonMastery recast; same script (no v410 evidence)",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "DragonPalmKnockbackWall",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "knockback (Movement); wall-collision removal (payload -659385717): Damage 10",
+      "status": "scripted, gated",
+      "checks": 5,
+      "pass": 5,
+      "rate": 100,
+      "byCheck": {
+        "damage": "4/4",
+        "damage(dummy health)": "1/1"
+      }
+    },
+    {
+      "object": "AerialStrike",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "TravelBuff to a knocked-up enemy; Damage 6 + AerialSlashDebuff + knockback (no v410 evidence)",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "AerialStrikeDebuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "knock-up debuff (Effects); registered with the AerialStrike script (no v410 evidence)",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "WrathOfTheTigerDash",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "Dash; contact: Damage 20 + spawns WrathOfTheTigerAreaSlash",
+      "status": "scripted, gated",
+      "checks": 2,
+      "pass": 2,
+      "rate": 100,
+      "byCheck": {
+        "damage": "1/1",
+        "spawn:WrathOfTheTigerAreaSlash": "1/1"
+      }
+    },
+    {
+      "object": "WrathOfTheTigerAreaSlash",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "Ticks (k+1)*3/15: next enemy in Radius 5 (least recent first) gets WrathOfTheTigerTargetDebuff",
+      "status": "scripted, partial",
+      "checks": 15,
+      "pass": 13,
+      "rate": 86.67,
+      "byCheck": {
+        "buff:WrathOfTheTigerTargetDebuff": "13/15"
+      }
+    },
+    {
+      "object": "WrathOfTheTigerTargetDebuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "spawn: Damage 6",
+      "status": "scripted, gated",
+      "checks": 14,
+      "pass": 14,
+      "rate": 100,
+      "byCheck": {
+        "damage": "14/14"
+      }
+    },
+    {
+      "object": "WrathOfTheTigerDashAimChannel",
+      "family": "Effects",
+      "decision": "promote",
+      "mechanism": "channel; EndSpell = host chain; no residue (effects gate 15/15)",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "WrathOfTheTigerDashOut",
+      "family": "Movement",
+      "decision": "promote",
+      "mechanism": "dash out; no residue (movement 1/1)",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "WrathOfTheTigerRecast",
+      "family": "(none)",
+      "decision": "promote",
+      "mechanism": "recast object: DestroyObjectType removes the AreaSlash (generic removal)",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "Rage(ledger)",
+      "family": "Rites",
+      "decision": "script",
+      "mechanism": "Swordmaster Rage component: +Rage per primary hit (cap 3), read by RetributionChannel, cleared at the channel end",
+      "status": "scripted, partial",
+      "checks": 59,
+      "pass": 56,
+      "rate": 94.92,
+      "byCheck": {
+        "rage": "56/59"
+      }
+    }
+  ],
+  "otherObjects": [
+    {
+      "object": "SwordSlashAbility / SwordSlashSecondAbility",
+      "family": "Cast",
+      "decision": "generic (Cast open item)",
+      "evidence": "cast gate 5/110, 7/84 (release clock of chained primaries, Cast stream)"
+    },
+    {
+      "object": "SlicingWindsAbility / SlicingWindsSecondAbility",
+      "family": "Cast",
+      "decision": "generic (Cast open item)",
+      "evidence": "cast gate 0/14: PrimaryAttack override by the stance buff (Cast stream)"
+    },
+    {
+      "object": "HeavenlyStrikeAbility",
+      "family": "Cast",
+      "decision": "generic, gated",
+      "evidence": "cast gate 33/36"
+    },
+    {
+      "object": "RetributionAbility",
+      "family": "Cast",
+      "decision": "generic, gated",
+      "evidence": "cast gate 26/31"
+    },
+    {
+      "object": "ParryAbility",
+      "family": "Cast",
+      "decision": "generic, gated",
+      "evidence": "cast gate 24/28"
+    },
+    {
+      "object": "SeismicShockAbility",
+      "family": "Cast",
+      "decision": "generic, gated",
+      "evidence": "cast gate 24/34"
+    },
+    {
+      "object": "DragonPalmAbility",
+      "family": "Cast",
+      "decision": "generic, gated",
+      "evidence": "cast gate 14/18"
+    },
+    {
+      "object": "WrathOfTheTigerAbility",
+      "family": "Cast",
+      "decision": "generic, gated",
+      "evidence": "cast gate 1/1"
+    },
+    {
+      "object": "SlicingWindsActivateAbility, RiposteAbility, AerialStrikeAbility, TectonicShockAbility, DragonPalmRecastAbility, HeavenlyStrikeExtendedAbility, WrathOfTheTigerRecastAbility",
+      "family": "Cast",
+      "decision": "generic, no evidence",
+      "evidence": ""
+    },
+    {
+      "object": "OverflowingPowerUpgrade",
+      "family": "Rites",
+      "decision": "script, gated (indirect)",
+      "evidence": "HeavenlyStrikeScript grants OverflowingPowerCharges per champion hit (SlicingWindsBuff spawns/removals)"
+    },
+    {
+      "object": "RoyalDescentUpgrade",
+      "family": "Rites",
+      "decision": "script, gated (indirect)",
+      "evidence": "HeavenlyStrikeScript +8 damage and GradualSlow 1.2 on landing hits"
+    },
+    {
+      "object": "BindingLightUpgrade",
+      "family": "Rites",
+      "decision": "script, gated (indirect)",
+      "evidence": "RetributionChannelScript GradualSlow 0.5 + 0.3*Rage"
+    },
+    {
+      "object": "InvigorateUpgrade",
+      "family": "Rites",
+      "decision": "script, gated (indirect)",
+      "evidence": "ParryScript end heal 8 within 2.5 (heal checks)"
+    },
+    {
+      "object": "PerilousHeightUpgrade",
+      "family": "Rites",
+      "decision": "script, gated (indirect)",
+      "evidence": "SeismicShockScript debuff variant + PerilousHeightArea spawn"
+    },
+    {
+      "object": "HawkDiveUpgrade",
+      "family": "Rites",
+      "decision": "script, no evidence",
+      "evidence": "HeavenlyStrikeScript Weaken BuffType 2 s on landing hits"
+    },
+    {
+      "object": "HeadlongRushUpgrade",
+      "family": "Rites",
+      "decision": "generic (Rites range modifier), no evidence",
+      "evidence": "Retribution Range x(1+BonusRange)"
+    },
+    {
+      "object": "RiposteUpgrade",
+      "family": "Rites",
+      "decision": "script, no evidence",
+      "evidence": "ParryScript RecastBuff + slot swap to RiposteAbility (remaining + MinRecastAbilityDuration)"
+    },
+    {
+      "object": "DuelistUpgrade",
+      "family": "Rites",
+      "decision": "script, no evidence",
+      "evidence": "ParryScript heal 4 + DuelistSlicingWindsActivate (MaxChargeGain 1 per parry)"
+    },
+    {
+      "object": "SeismicRetributionUpgrade",
+      "family": "Rites",
+      "decision": "script, no evidence",
+      "evidence": "SeismicShockScript Rage +WeaponCharges 2, Retribution cooldown -1.5"
+    },
+    {
+      "object": "SoaringSpeedUpgrade",
+      "family": "Rites",
+      "decision": "script, no evidence",
+      "evidence": "SeismicShockScript haste on the owner (HasteFactor 0.7, 2.5 s)"
+    },
+    {
+      "object": "AerialStrikeUpgrade",
+      "family": "Rites",
+      "decision": "generic (Rites recast), no evidence",
+      "evidence": "recast slot 4 -\u003e AerialStrikeAbility (Rites/Cast)"
+    },
+    {
+      "object": "DragonMasteryUpgrade",
+      "family": "Rites",
+      "decision": "generic (Rites recast), no evidence",
+      "evidence": "recast slot 5 -\u003e DragonPalmRecastAbility"
+    },
+    {
+      "object": "TheTigerAndTheDragonUpgrade",
+      "family": "Rites",
+      "decision": "generic (Rites cast object swap), no evidence",
+      "evidence": "CastObject HeavenlyStrikeExtended after the ultimate"
+    },
+    {
+      "object": "AcrobaticsUpgrade",
+      "family": "Rites",
+      "decision": "generic (Rites slot swap + cooldown), no evidence",
+      "evidence": "AcrobaticsAbility = HeavenlyStrikeExtendedAbility, CooldownReduction 1"
+    }
+  ],
+  "unattributedRows": {
+    "(none predicted)|damage": "0/3",
+    "(none predicted)|energy": "0/19",
+    "(none predicted)|heal(support)": "0/6"
+  },
+  "checks": {
+    "(none predicted)|damage": {
+      "n": 3,
+      "pass": 0,
+      "rate": 0
+    },
+    "(none predicted)|energy": {
+      "n": 19,
+      "pass": 0,
+      "rate": 0
+    },
+    "(none predicted)|heal(support)": {
+      "n": 6,
+      "pass": 0,
+      "rate": 0
+    },
+    "DragonPalmKnockbackWall|damage": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "DragonPalmKnockbackWall|damage(dummy health)": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "DragonPalm|buff:GradualSlow": {
+      "n": 12,
+      "pass": 11,
+      "rate": 91.67
+    },
+    "DragonPalm|damage": {
+      "n": 11,
+      "pass": 10,
+      "rate": 90.91
+    },
+    "DragonPalm|damage(dummy health)": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "DragonPalm|duration:DragonPalmKnockbackWall": {
+      "n": 11,
+      "pass": 11,
+      "rate": 100
+    },
+    "DragonPalm|duration:GradualSlow": {
+      "n": 11,
+      "pass": 11,
+      "rate": 100
+    },
+    "DragonPalm|knockback:DragonPalmKnockbackWall": {
+      "n": 12,
+      "pass": 11,
+      "rate": 91.67
+    },
+    "DragonPalm|knockback:targetWithin0.35": {
+      "n": 11,
+      "pass": 1,
+      "rate": 9.09
+    },
+    "HeavenlyStrike|buff:GradualSlow": {
+      "n": 14,
+      "pass": 13,
+      "rate": 92.86
+    },
+    "HeavenlyStrike|buff:SlicingWindsBuff": {
+      "n": 13,
+      "pass": 13,
+      "rate": 100
+    },
+    "HeavenlyStrike|damage": {
+      "n": 12,
+      "pass": 12,
+      "rate": 100
+    },
+    "HeavenlyStrike|damage(dummy health)": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "HeavenlyStrike|duration:GradualSlow": {
+      "n": 13,
+      "pass": 13,
+      "rate": 100
+    },
+    "HeavenlyStrike|energy": {
+      "n": 12,
+      "pass": 11,
+      "rate": 91.67
+    },
+    "ParryCounterattack|buff:Stun": {
+      "n": 10,
+      "pass": 10,
+      "rate": 100
+    },
+    "ParryCounterattack|damage": {
+      "n": 10,
+      "pass": 9,
+      "rate": 90
+    },
+    "ParryCounterattack|duration:Stun": {
+      "n": 10,
+      "pass": 10,
+      "rate": 100
+    },
+    "ParryCounterattack|melee:hits": {
+      "n": 11,
+      "pass": 11,
+      "rate": 100
+    },
+    "Parry|heal(support)": {
+      "n": 27,
+      "pass": 26,
+      "rate": 96.3
+    },
+    "Parry|spawn:ParryCounterattack": {
+      "n": 12,
+      "pass": 10,
+      "rate": 83.33
+    },
+    "PerilousHeightArea|buff:GradualSlow": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "PerilousHeightArea|damage": {
+      "n": 16,
+      "pass": 15,
+      "rate": 93.75
+    },
+    "PerilousHeightArea|damage(dummy health)": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "PerilousHeightArea|duration:GradualSlow": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "Rage(ledger)|rage": {
+      "n": 59,
+      "pass": 56,
+      "rate": 94.92
+    },
+    "RetributionChannel|buff:GradualSlow": {
+      "n": 15,
+      "pass": 12,
+      "rate": 80
+    },
+    "RetributionChannel|damage": {
+      "n": 12,
+      "pass": 10,
+      "rate": 83.33
+    },
+    "RetributionChannel|damage(dummy health)": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "RetributionChannel|duration:GradualSlow": {
+      "n": 12,
+      "pass": 12,
+      "rate": 100
+    },
+    "RetributionChannel|duration:Knockback": {
+      "n": 12,
+      "pass": 12,
+      "rate": 100
+    },
+    "RetributionChannel|energy": {
+      "n": 13,
+      "pass": 11,
+      "rate": 84.62
+    },
+    "RetributionChannel|heal(support)": {
+      "n": 14,
+      "pass": 13,
+      "rate": 92.86
+    },
+    "RetributionChannel|knockback:Knockback": {
+      "n": 15,
+      "pass": 12,
+      "rate": 80
+    },
+    "RetributionChannel|knockback:targetWithin0.35": {
+      "n": 12,
+      "pass": 12,
+      "rate": 100
+    },
+    "SeismicShockDebuffPerilousHeight|spawn:PerilousHeightArea": {
+      "n": 18,
+      "pass": 18,
+      "rate": 100
+    },
+    "SeismicShock|buff:SeismicShockDebuff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "SeismicShock|buff:SeismicShockDebuffPerilousHeight": {
+      "n": 19,
+      "pass": 18,
+      "rate": 94.74
+    },
+    "SeismicShock|damage": {
+      "n": 19,
+      "pass": 19,
+      "rate": 100
+    },
+    "SeismicShock|damage(dummy health)": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "SeismicShock|duration:Knockback": {
+      "n": 19,
+      "pass": 19,
+      "rate": 100
+    },
+    "SeismicShock|duration:SeismicShockDebuff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "SeismicShock|duration:SeismicShockDebuffPerilousHeight": {
+      "n": 18,
+      "pass": 18,
+      "rate": 100
+    },
+    "SeismicShock|energy": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "SeismicShock|flight:hit": {
+      "n": 23,
+      "pass": 23,
+      "rate": 100
+    },
+    "SeismicShock|flight:other(consistent)": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "SeismicShock|flight:rangeEnd": {
+      "n": 9,
+      "pass": 9,
+      "rate": 100
+    },
+    "SeismicShock|knockback:Knockback": {
+      "n": 20,
+      "pass": 19,
+      "rate": 95
+    },
+    "SeismicShock|knockback:targetWithin0.35": {
+      "n": 19,
+      "pass": 19,
+      "rate": 100
+    },
+    "SlicingWindsBuff (end kind)|round end / dispel payload": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "SlicingWindsProjectile|damage": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "SlicingWindsProjectile|flight:other(consistent)": {
+      "n": 10,
+      "pass": 10,
+      "rate": 100
+    },
+    "SlicingWindsProjectile|flight:pierceTargets": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "SlicingWindsProjectile|flight:rangeEnd": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "SlicingWindsProjectile|heal(support)": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "SlicingWinds|buff:SlicingWindsBuffSecond": {
+      "n": 1,
+      "pass": 0,
+      "rate": 0
+    },
+    "SlicingWinds|damage": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "SlicingWinds|energy": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "SlicingWinds|heal(support)": {
+      "n": 6,
+      "pass": 5,
+      "rate": 83.33
+    },
+    "SlicingWinds|melee:hits": {
+      "n": 14,
+      "pass": 14,
+      "rate": 100
+    },
+    "SlicingWinds|removeBuff:SlicingWindsBuff": {
+      "n": 14,
+      "pass": 14,
+      "rate": 100
+    },
+    "SlicingWinds|spawn:SlicingWindsProjectile": {
+      "n": 14,
+      "pass": 14,
+      "rate": 100
+    },
+    "SwordSlashSecond|damage": {
+      "n": 21,
+      "pass": 20,
+      "rate": 95.24
+    },
+    "SwordSlashSecond|damage(dummy health)": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "SwordSlashSecond|energy": {
+      "n": 22,
+      "pass": 21,
+      "rate": 95.45
+    },
+    "SwordSlashSecond|melee:hits": {
+      "n": 84,
+      "pass": 84,
+      "rate": 100
+    },
+    "SwordSlash|damage": {
+      "n": 26,
+      "pass": 25,
+      "rate": 96.15
+    },
+    "SwordSlash|damage(dummy health)": {
+      "n": 10,
+      "pass": 10,
+      "rate": 100
+    },
+    "SwordSlash|energy": {
+      "n": 29,
+      "pass": 28,
+      "rate": 96.55
+    },
+    "SwordSlash|melee:hits": {
+      "n": 110,
+      "pass": 109,
+      "rate": 99.09
+    },
+    "WrathOfTheTigerAreaSlash|buff:WrathOfTheTigerTargetDebuff": {
+      "n": 15,
+      "pass": 13,
+      "rate": 86.67
+    },
+    "WrathOfTheTigerDash|damage": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "WrathOfTheTigerDash|spawn:WrathOfTheTigerAreaSlash": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "WrathOfTheTigerTargetDebuff|damage": {
+      "n": 14,
+      "pass": 14,
+      "rate": 100
+    },
+    "recall:ArcaneCatalyst|explained": {
+      "n": 2,
+      "pass": 0,
+      "rate": 0
+    },
+    "recall:DragonPalmKnockbackWall|explained": {
+      "n": 11,
+      "pass": 11,
+      "rate": 100
+    },
+    "recall:GradualSlow|explained": {
+      "n": 42,
+      "pass": 40,
+      "rate": 95.24
+    },
+    "recall:HeartsBuff|explained": {
+      "n": 1,
+      "pass": 0,
+      "rate": 0
+    },
+    "recall:Knockback|explained": {
+      "n": 34,
+      "pass": 31,
+      "rate": 91.18
+    },
+    "recall:SeismicShockDebuffPerilousHeight|explained": {
+      "n": 18,
+      "pass": 18,
+      "rate": 100
+    },
+    "recall:SeismicShockDebuff|explained": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "recall:SlicingWindsBuffSecond|explained": {
+      "n": 1,
+      "pass": 0,
+      "rate": 0
+    },
+    "recall:SlicingWindsBuff|explained": {
+      "n": 15,
+      "pass": 13,
+      "rate": 86.67
+    },
+    "recall:Stun|explained": {
+      "n": 10,
+      "pass": 10,
+      "rate": 100
+    },
+    "recall:WrathOfTheTigerTargetDebuff|explained": {
+      "n": 14,
+      "pass": 13,
+      "rate": 92.86
+    },
+    "recall:removeBuff|SlicingWindsBuff": {
+      "n": 14,
+      "pass": 14,
+      "rate": 100
+    },
+    "recall:spawn|ParryCounterattack": {
+      "n": 11,
+      "pass": 10,
+      "rate": 90.91
+    },
+    "recall:spawn|PerilousHeightArea": {
+      "n": 18,
+      "pass": 18,
+      "rate": 100
+    },
+    "recall:spawn|SlicingWindsProjectile": {
+      "n": 14,
+      "pass": 14,
+      "rate": 100
+    },
+    "recall:spawn|WrathOfTheTigerAreaSlash": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    }
+  },
+  "distributions": {
+    "DragonPalm knockback TargetPosition error with KnockbackRules.Plan input influence (m)": {
+      "n": 11,
+      "median": 1.214,
+      "p90": 1.238,
+      "max": 1.309
+    },
+    "DragonPalm knockback TargetPosition error without input influence (m)": {
+      "n": 11,
+      "median": 1.214,
+      "p90": 1.238,
+      "max": 1.309
+    },
+    "DragonPalm knockback angle push vs script dir (deg)": {
+      "n": 11,
+      "median": 12.553,
+      "p90": 13.943,
+      "max": 14.176
+    },
+    "DragonPalm knockback |TargetPosition - P0| (m)": {
+      "n": 11,
+      "median": 4.645,
+      "p90": 5.73,
+      "max": 5.808
+    },
+    "HeavenlyStrike: removal age (s)": {
+      "n": 36,
+      "median": 0.78,
+      "p90": 0.781,
+      "max": 0.782
+    },
+    "Rage: recorded drop with no kit cause, ms since the last rise": {
+      "n": 9,
+      "median": 4139,
+      "p90": 18182,
+      "max": 18182
+    },
+    "RetributionChannel knockback TargetPosition error with KnockbackRules.Plan input influence (m)": {
+      "n": 12,
+      "median": 0.078,
+      "p90": 0.084,
+      "max": 0.095
+    },
+    "RetributionChannel knockback TargetPosition error without input influence (m)": {
+      "n": 12,
+      "median": 0.078,
+      "p90": 0.084,
+      "max": 0.095
+    },
+    "RetributionChannel knockback angle push vs script dir (deg)": {
+      "n": 12,
+      "median": 5.42,
+      "p90": 8.312,
+      "max": 9.432
+    },
+    "RetributionChannel knockback |TargetPosition - P0| (m)": {
+      "n": 12,
+      "median": 0.474,
+      "p90": 0.509,
+      "max": 0.572
+    },
+    "SeismicShock knockback TargetPosition error with KnockbackRules.Plan input influence (m)": {
+      "n": 19,
+      "median": 0.871,
+      "p90": 0.911,
+      "max": 1.089
+    },
+    "SeismicShock knockback TargetPosition error without input influence (m)": {
+      "n": 19,
+      "median": 0.263,
+      "p90": 0.288,
+      "max": 0.323
+    },
+    "SeismicShock knockback angle push vs script dir (deg)": {
+      "n": 19,
+      "median": 3.673,
+      "p90": 7.988,
+      "max": 8.183
+    },
+    "SeismicShock knockback |TargetPosition - P0| (m)": {
+      "n": 19,
+      "median": 2,
+      "p90": 2.261,
+      "max": 2.29
+    },
+    "spawn delay ticks: ParryCounterattack": {
+      "n": 10,
+      "median": 0,
+      "p90": 0,
+      "max": 0
+    },
+    "spawn delay ticks: PerilousHeightArea": {
+      "n": 18,
+      "median": 0,
+      "p90": 0,
+      "max": 0
+    },
+    "spawn delay ticks: SlicingWindsProjectile": {
+      "n": 14,
+      "median": 1,
+      "p90": 1,
+      "max": 1
+    },
+    "spawn delay ticks: WrathOfTheTigerAreaSlash": {
+      "n": 1,
+      "median": 0,
+      "p90": 0,
+      "max": 0
+    },
+    "spawn direction error (deg): SlicingWindsProjectile": {
+      "n": 14,
+      "median": 0,
+      "p90": 0.02,
+      "max": 2.891
+    },
+    "spawn position error (m): PerilousHeightArea": {
+      "n": 18,
+      "median": 0.007,
+      "p90": 0.012,
+      "max": 0.178
+    },
+    "spawn position error (m): SlicingWindsProjectile": {
+      "n": 14,
+      "median": 0.097,
+      "p90": 0.108,
+      "max": 0.11
+    },
+    "spawn position error (m): WrathOfTheTigerAreaSlash": {
+      "n": 1,
+      "median": 1.196,
+      "p90": 1.196,
+      "max": 1.196
+    }
+  },
+  "failures": {
+    "HeavenlyStrike|energy": [
+      "261124-053721 t1416 dEnergy 14 predicted 7"
+    ],
+    "recall:GradualSlow|explained": [
+      "261124-053721 t1416 GradualSlow on 11:1 ability HeavenlyStrikeAbility",
+      "261124-053721 t17506 GradualSlow on 465:5 ability HeavenlyStrikeAbility"
+    ],
+    "recall:SlicingWindsBuffSecond|explained": [
+      "261124-053721 t1628 SlicingWindsBuffSecond on 38:1 ability SlicingWindsAbility"
+    ],
+    "(none predicted)|energy": [
+      "261124-053721 t2707 dEnergy 8 predicted 0",
+      "261124-053721 t2724 dEnergy 8 predicted 0",
+      "261124-053721 t3438 dEnergy 25 predicted 0",
+      "261124-053721 t4159 dEnergy 25 predicted 0",
+      "261124-053721 t8067 dEnergy 10 predicted 0",
+      "261124-053721 t8260 dEnergy 25 predicted 0",
+      "261124-053721 t8333 dEnergy 10 predicted 0",
+      "261124-053721 t9881 dEnergy 19 predicted 0",
+      "261124-053721 t13227 dEnergy 8 predicted 0",
+      "261124-053721 t13244 dEnergy 8 predicted 0",
+      "261124-053721 t14039 dEnergy 6 predicted 0",
+      "261124-053721 t14633 dEnergy 8 predicted 0"
+    ],
+    "DragonPalm|knockback:targetWithin0.35": [
+      "261124-053721 t4171 err 1.22",
+      "261124-053721 t7523 err 1.22",
+      "261124-053721 t8184 err 1.23",
+      "261124-053721 t9399 err 1.31",
+      "261124-053721 t10412 err 1.19",
+      "261124-053721 t13186 err 1.07",
+      "261124-053721 t13842 err 1.24",
+      "261124-053721 t14452 err 1.21",
+      "261124-053721 t17647 err 1.19",
+      "261124-053721 t18701 err 1.19"
+    ],
+    "Rage(ledger)|rage": [
+      "261124-053721 t4467 recorded 1-\u003e1 ledger 1-\u003e0 causes [RetributionChannel] ms since last recorded rise 2964",
+      "261124-053721 t8100 recorded 1-\u003e1 ledger 1-\u003e0 causes [RetributionChannel] ms since last recorded rise 3360",
+      "261124-053721 t17805 recorded 1-\u003e1 ledger 1-\u003e2 causes [SwordSlashSecond] ms since last recorded rise 644"
+    ],
+    "RetributionChannel|damage": [
+      "261124-053721 t4467 dDamage 0 predicted 14 [RetributionChannel-\u003e32:1:14(rage 1 hit 0)]",
+      "261124-053721 t8100 dDamage 0 predicted 14 [RetributionChannel-\u003e386:2:14(rage 1 hit 0)]"
+    ],
+    "RetributionChannel|energy": [
+      "261124-053721 t4467 dEnergy 0 predicted 7",
+      "261124-053721 t8100 dEnergy 0 predicted 7"
+    ],
+    "RetributionChannel|heal(support)": [
+      "261124-053721 t4467 dSupport 0 predicted 9 [RetributionChannel-\u003e38:1:9(rage 1 hit 0)]"
+    ],
+    "RetributionChannel|knockback:Knockback": [
+      "261124-053721 t4467 predicted Knockback on 32:1(Astronomer); recorded owned spawns this tick: ",
+      "261124-053721 t8100 predicted Knockback on 386:2(Astronomer); recorded owned spawns this tick: ",
+      "261124-053721 t11988 predicted Knockback on 374:4(ArenaDummy); recorded owned spawns this tick: EffectEventSpell-\u003e374:4,EffectEventSpell-\u003e374:4"
+    ],
+    "RetributionChannel|buff:GradualSlow": [
+      "261124-053721 t4467 predicted GradualSlow on 32:1(Astronomer) (BindingLight); recorded owned spawns this tick: ",
+      "261124-053721 t8100 predicted GradualSlow on 386:2(Astronomer) (BindingLight); recorded owned spawns this tick: ",
+      "261124-053721 t11988 predicted GradualSlow on 374:4(ArenaDummy) (BindingLight); recorded owned spawns this tick: EffectEventSpell-\u003e374:4,EffectEventSpell-\u003e374:4"
+    ],
+    "recall:Knockback|explained": [
+      "261124-053721 t5138 Knockback on 123:2 ability RetributionAbility",
+      "261124-053721 t8067 Knockback on 386:2 ability GrandConjurationAbility",
+      "261124-053721 t8333 Knockback on 385:2 ability GrandConjurationAbility"
+    ],
+    "WrathOfTheTigerAreaSlash|buff:WrathOfTheTigerTargetDebuff": [
+      "261124-053721 t5346 predicted WrathOfTheTigerTargetDebuff on 313:2(MirrorImage) (slash pass); recorded owned spawns this tick: ",
+      "261124-053721 t5376 predicted WrathOfTheTigerTargetDebuff on 32:1(Astronomer) (slash pass); recorded owned spawns this tick: "
+    ],
+    "recall:WrathOfTheTigerTargetDebuff|explained": [
+      "261124-053721 t5347 WrathOfTheTigerTargetDebuff on 313:2 ability WrathOfTheTigerAbility"
+    ],
+    "PerilousHeightArea|damage": [
+      "261124-053721 t5518 dDamage 0 predicted 10 [PerilousHeightArea-\u003e32:1:10(landed target)]"
+    ],
+    "SwordSlash|melee:hits": [
+      "261124-053721 t6000 predicted [] recorded [405:2] candidates []"
+    ],
+    "recall:spawn|ParryCounterattack": [
+      "261124-053721 t8046 recorded ParryCounterattack not predicted"
+    ],
+    "(none predicted)|damage": [
+      "261124-053721 t8067 dDamage 28 predicted 0 []",
+      "261124-053721 t8333 dDamage 28 predicted 0 []",
+      "261124-053721 t17506 dDamage 28 predicted 0 []"
+    ],
+    "recall:ArcaneCatalyst|explained": [
+      "261124-053721 t8067 ArcaneCatalyst on 386:2 ability GrandConjurationAbility",
+      "261124-053721 t8333 ArcaneCatalyst on 385:2 ability GrandConjurationAbility"
+    ],
+    "ParryCounterattack|damage": [
+      "261124-053721 t8070 dDamage 16.1 predicted 14 [ParryCounterattack-\u003e386:2:14]"
+    ],
+    "SeismicShock|buff:SeismicShockDebuffPerilousHeight": [
+      "261124-053721 t11865 predicted SeismicShockDebuffPerilousHeight on 415:4(ArenaDummy); recorded owned spawns this tick: "
+    ],
+    "SeismicShock|knockback:Knockback": [
+      "261124-053721 t11865 predicted Knockback on 415:4(ArenaDummy); recorded owned spawns this tick: "
+    ],
+    "HeavenlyStrike|buff:GradualSlow": [
+      "261124-053721 t12097 predicted GradualSlow on 406:4(ArenaDummy) (RoyalDescent); recorded owned spawns this tick: SlicingWindsBuff-\u003e32:3,EffectEventSpell-\u003e406:4"
+    ],
+    "Parry|heal(support)": [
+      "261124-053721 t13629 dSupport 0 predicted 1 [Parry-\u003e32:3:1(Invigorate)]"
+    ],
+    "recall:HeartsBuff|explained": [
+      "261124-053721 t14038 HeartsBuff on 32:3 ability TrickShotAbility"
+    ],
+    "(none predicted)|heal(support)": [
+      "261124-053721 t14039 dSupport 14",
+      "261124-053721 t14085 dSupport 1.8",
+      "261124-053721 t14110 dSupport 0.9",
+      "261124-053721 t14114 dSupport 1.8",
+      "261124-053721 t14117 dSupport 1.2",
+      "261124-053721 t14135 dSupport 1.8"
+    ],
+    "Parry|spawn:ParryCounterattack": [
+      "261124-053721 t14038 predicted spawn of ParryCounterattack not recorded by t14039",
+      "261124-053721 t14038 predicted spawn of ParryCounterattack not recorded by t14039"
+    ],
+    "SlicingWinds|heal(support)": [
+      "261124-053721 t14100 dSupport 11.4 predicted 10.2 [SlicingWinds-\u003e32:3:10.2(wind melee)]"
+    ],
+    "recall:SlicingWindsBuff|explained": [
+      "261124-053721 t14657 SlicingWindsBuff on 32:3 ability HeavenlyStrikeAbility",
+      "261124-053721 t17506 SlicingWindsBuff on 430:5 ability HeavenlyStrikeAbility"
+    ],
+    "DragonPalm|damage": [
+      "261124-053721 t16999 dDamage 0 predicted 10 [DragonPalm-\u003e432:5:10]"
+    ],
+    "DragonPalm|knockback:DragonPalmKnockbackWall": [
+      "261124-053721 t16999 predicted DragonPalmKnockbackWall on 432:5(Astronomer); recorded owned spawns this tick: "
+    ],
+    "DragonPalm|buff:GradualSlow": [
+      "261124-053721 t16999 predicted GradualSlow on 432:5(Astronomer); recorded owned spawns this tick: "
+    ],
+    "SlicingWinds|buff:SlicingWindsBuffSecond": [
+      "261124-053721 t17300 predicted SlicingWindsBuffSecond on 430:5(Swordmaster) (next charge); recorded owned spawns this tick: "
+    ],
+    "SwordSlashSecond|damage": [
+      "261124-053721 t17805 dDamage 0 predicted 10 [SwordSlashSecond-\u003e432:5:10]"
+    ],
+    "SwordSlashSecond|energy": [
+      "261124-053721 t17805 dEnergy 0 predicted 6"
+    ],
+    "SwordSlash|damage": [
+      "261124-053721 t18490 dDamage 0 predicted 10 [SwordSlash-\u003e432:5:10]"
+    ],
+    "SwordSlash|energy": [
+      "261124-053721 t18490 dEnergy 0 predicted 6"
+    ]
+  },
+  "scripts": [
+    {
+      "script": "SwordSlashScript",
+      "types": [
+        "SwordSlash",
+        "SwordSlashSecond"
+      ],
+      "mechanism": "Melee component hit; Damage+EnergyGain, Rage +1 (MaxRage 3), Retribution cooldown -CooldownReduction"
+    },
+    {
+      "script": "SlicingWindsScript",
+      "types": [
+        "SlicingWinds",
+        "SlicingWindsSecond"
+      ],
+      "mechanism": "Melee component hit; release: stance buff swap (charges-1), CastProjectile; hit: Damage+EnergyGain+Healing(owner), Rage, Retribution cooldown"
+    },
+    {
+      "script": "SlicingWindsProjectileScript",
+      "types": [
+        "SlicingWindsProjectile",
+        "SlicingWindsSecondProjectile"
+      ],
+      "mechanism": "Piercing projectile (component); per target k: Damage 10*0.65^k, owner heal 14*0.65^k; Targets seeded with the melee target"
+    },
+    {
+      "script": "SlicingWindsBuffScript",
+      "types": [
+        "SlicingWindsBuff",
+        "SlicingWindsBuffSecond"
+      ],
+      "mechanism": "stance buff; PrimaryAttack override (Cast); charges in RaigonLedger (MaxCharges 3); spawn/removal by the wind scripts"
+    },
+    {
+      "script": "SlicingWindsActivateScript",
+      "types": [
+        "SlicingWindsActivate",
+        "DuelistSlicingWindsActivate"
+      ],
+      "mechanism": "BaseObject; spawn: +Charges Slicing Winds charges (stance buff on 0 -\u003e n)"
+    },
+    {
+      "script": "HeavenlyStrikeScript",
+      "types": [
+        "HeavenlyStrike",
+        "HeavenlyStrikeExtended"
+      ],
+      "mechanism": "TravelBuff (Movement); landing at Duration: capsule Range x Radius+body ahead of the landing point; Damage 20 (+8 RoyalDescent), slow, EnergyGain 7, OverflowingPower charges"
+    },
+    {
+      "script": "RetributionScript",
+      "types": [
+        "Retribution"
+      ],
+      "mechanism": "Dash = Movement (HoldUntilDuration rule); SpellType RetributionChannel chained by the host; HeadlongRush range = Rites"
+    },
+    {
+      "script": "RetributionChannelScript",
+      "types": [
+        "RetributionChannel"
+      ],
+      "mechanism": "Channel; strike at ImpactDelay: cone 2.4/120 nearest first, (11+3*Rage)*0.65^k dmg, (7+2*Rage)*0.65^k heal, EnergyGain, push 0.5/0.15, BindingLight slow; Rage -\u003e 0"
+    },
+    {
+      "script": "ParryScript",
+      "types": [
+        "Parry"
+      ],
+      "mechanism": "Trance; on incoming direct hit: ParryCounterattack (aim; lockout ParryAnimationTime), Riposte recast / Duelist hooks; end: Invigorate ally heal 8 in 2.5"
+    },
+    {
+      "script": "ParryCounterattackScript",
+      "types": [
+        "ParryCounterattack"
+      ],
+      "mechanism": "Melee component (AimDirection rule); hit: Damage 14 + Stun 0.5"
+    },
+    {
+      "script": "RiposteScript",
+      "types": [
+        "Riposte"
+      ],
+      "mechanism": "Ticks spin: Damage/TickCount + Stun to enemies within Radius (unverified)"
+    },
+    {
+      "script": "SeismicShockScript",
+      "types": [
+        "SeismicShock",
+        "TectonicShock"
+      ],
+      "mechanism": "Projectile component; hit: Damage+EnergyGain, knock-up debuff (PerilousHeight variant) StunDuration + Knockback 2/1.6 along Direction"
+    },
+    {
+      "script": "ShockDebuffScript",
+      "types": [
+        "SeismicShockDebuff",
+        "SeismicShockDebuffPerilousHeight",
+        "TectonicShockDebuff",
+        "TectonicShockDebuffPerilousHeight"
+      ],
+      "mechanism": "knock-up debuff (Effects); PerilousHeight variants: expiry spawns PerilousHeightArea at the target"
+    },
+    {
+      "script": "PerilousHeightAreaScript",
+      "types": [
+        "PerilousHeightArea"
+      ],
+      "mechanism": "BaseObject; spawn: landed target TargetDamage 10, other enemies in Radius 2 AreaDamage 16, FadingSnare 1.2"
+    },
+    {
+      "script": "DragonPalmScript",
+      "types": [
+        "DragonPalm",
+        "DragonPalmRecast"
+      ],
+      "mechanism": "Dash (Movement); contact: Damage 10, DragonPalmKnockbackWall 5/0.3 along the dash, FadingSnare 1"
+    },
+    {
+      "script": "DragonPalmWallScript",
+      "types": [
+        "DragonPalmKnockbackWall"
+      ],
+      "mechanism": "Knockback (Movement); wall collision removal: Damage 10 to the target"
+    },
+    {
+      "script": "AerialStrikeScript",
+      "types": [
+        "AerialStrike",
+        "AerialStrikeDebuff"
+      ],
+      "mechanism": "TravelBuff to a knocked-up enemy; landing Damage 6 + AerialSlashDebuff + knockback (unverified)"
+    },
+    {
+      "script": "WrathDashScript",
+      "types": [
+        "WrathOfTheTigerDash"
+      ],
+      "mechanism": "Dash (Movement); contact: Damage 20, spawns WrathOfTheTigerAreaSlash"
+    },
+    {
+      "script": "WrathAreaSlashScript",
+      "types": [
+        "WrathOfTheTigerAreaSlash"
+      ],
+      "mechanism": "Ticks (k+1)*3/15: next enemy within Radius 5 gets WrathOfTheTigerTargetDebuff (alternating, least recent first)"
+    },
+    {
+      "script": "WrathTargetDebuffScript",
+      "types": [
+        "WrathOfTheTigerTargetDebuff"
+      ],
+      "mechanism": "debuff; expiry (Duration 0.1): Damage 6 to the target"
+    },
+    {
+      "script": "WrathGenericScript",
+      "types": [
+        "WrathOfTheTigerDashAimChannel",
+        "WrathOfTheTigerDashOut",
+        "WrathOfTheTigerRecast"
+      ],
+      "mechanism": "channel / dash / recast chain (Cast + Movement); no script residue"
+    }
+  ],
+  "findings": [
+    "Only 261124-053721 has a Swordmaster in v410 (champion entities 38/1, 380/2, 32/3, 430/5); one rite set: OverflowingPower, PerilousHeight, BindingLight, RoyalDescent, Invigorate.",
+    "ArenaDummy behaves like a champion for Raigon\u0027s hits (debuffs, knockbacks, energy); Living objects (pets, totems) take damage and give Rage but no energy.",
+    "Rage (Swordmaster MaxRage 3): +1 per primary hit (SwordSlash, SlicingWinds); RetributionChannel reads it at the strike ((11+3R)*0.65^k damage, (7+2R)*0.65^k heal, BindingLight 0.5+0.3R s) and the channel end clears it, hit or miss; a round start (MountBuff) clears it. Ledger vs recorded Rage 56/59.",
+    "Slicing Winds charges: OverflowingPower grants 1 charge per champion hit by the Heavenly Strike landing (SlicingWindsBuff appears on 0 -\u003e n); each SlicingWinds release removes the live stance buff and adds SlicingWindsBuffSecond when charges remain; the projectile spawns on the next tick at the owner (0.1 m) along the aim (0 deg) with its Targets list seeded with the melee target, falloff 0.65^k for damage and heal.",
+    "Heavenly Strike lands on the first tick with age \u003e= Duration 0.55 (no look-ahead); the landing capsule (Range 2.25 ahead of the landing pose, Radius 0.5 + body) beats a circle; EnergyGain 7 per champion hit (14 for two dummies).",
+    "Retribution channel strikes at ImpactDelay 0.07 without look-ahead from the pre-move pose; the 0.5 m knockback goes along the channel Direction (5 deg median) rather than radially (28 deg).",
+    "Parry: every enemy direct hit (melee TargetsHit or projectile contact) on the parrying Raigon spawns ParryCounterattack on the same tick, no lockout (17-tick repeat observed); allied projectiles do not trigger it. Invigorate heals 8 at the Parry end; Weaken on the recipient halves it (as every heal: Sirius Weaken 0.5).",
+    "SeismicShock: knock-up debuff (PerilousHeight variant with the rite) for StunDuration 1.4 and Knockback 2 m / 1.6 s along the flight Direction (TargetPosition error 0.26 m without input influence; KnockbackRules.Plan input influence makes it 0.87 m). The PerilousHeight debuff\u0027s expiry spawns PerilousHeightArea at the target on the same tick: landed (still IsUnHitable) target takes TargetDamage 10 without FadingSnare, other enemies within 2 m AreaDamage 16 + FadingSnare 1.2.",
+    "DragonPalm: contact on this tick\u0027s step within 0.8*FakeRadius + body (11/11 recorded contacts, 1 extra); hit: Damage 10, DragonPalmKnockbackWall (5 m / 0.3 s, along the dash direction, TargetPosition rule open: 1.2 m error, |TP-P0| 4.6 m median), FadingSnare 1; a wall-collision removal (payload -659385717) deals the wall Damage 10.",
+    "Wrath of the Tiger: dash contact Damage 20 and AreaSlash spawn; passes every 0.2 s ((k+1)*3/15 with look-ahead) alternate between enemies starting with the one the dash did not hit; WrathOfTheTigerTargetDebuff deals Damage 6 when it expires (spawn + 3 ticks)."
+  ],
+  "libraryRequests": [
+    "KitApi: a resource effect (KitEffectKind.Rage or a generic Resource kind with a field name) and IKitContext.ResourceOf(champion, name); the Raigon kit keeps the Swordmaster Rage in its own ledger (RaigonKit.Data.RageOf) and the host must copy it to the Rage field.",
+    "KitApi: an incoming-hit hook for buffs on the receiver (Trance / DirectHitCounter): today the Parry script receives OnHit(attacker) and the host must call it when the parrying champion is hit by an enemy melee or projectile.",
+    "KitApi: Spawn effects should name the spawn tick offset (SlicingWinds CastProjectile appears on the next tick, AreaSpell on the same tick); the gate accepts this tick or the next.",
+    "KitApi: an object query (live objects by owner/type) would let SlicingWindsProjectile read the melee\u0027s TargetsHit instead of the kit ledger.",
+    "Build: DataHost.Kits.Raigon.dll compiles its own copy of Kits/KitApi.cs, as the other kits do; a host loading several kits needs KitApi in one shared assembly.",
+    "Cast: the stance buff\u0027s PrimaryAttack (SlicingWindsBuff/Second) overrides slot 1 while live; cast gate 0/14 for SlicingWindsAbility is that override plus the chained-primary clock.",
+    "Movement/KnockbackRules: SeismicShock\u0027s knockback (debuff KnockbackMoveFactor 0.1) is worse with Plan\u0027s input influence (0.87 m) than without (0.26 m); DragonPalmKnockbackWall TargetPosition is ~1.2 m off the dash-direction 5 m push (wall/force-curve rule).",
+    "Movement/Displacement: dashes without a Radius constant (DragonPalm, Retribution: FakeRadius) get contact radius 0 in DisplacementDef; DragonPalm contacts fit 0.8*FakeRadius + body on this tick\u0027s step.",
+    "Effects: healing received on a Weakened target is cut by the buff\u0027s WeakenFactor (gate applies it for heal checks); the Weaken buff\u0027s factor is not on the wire.",
+    "Vitals/Sim: round start must clear kit resources (Rage); the gate resets the kit ledger when MountBuff lands on a Swordmaster."
+  ],
+  "notScored": "Rows \u0027(not visible to the recorder)\u0027 are predictions whose owner or target was out of the recording client\u0027s sight; \u0027(none predicted)\u0027 / \u0027(mixed)\u0027 rows are stat rises with no or several predicted causes (counted in the totals). recall:* rows count recorded Raigon-owned spawns/removals explained by a prediction. ReduceCooldown and SwapAbility effects are not scored (cooldowns are not on the wire)."
+}

@@ -1,0 +1,6 @@
+Private copy of MergedUnity.dll for the RetailServer probe. Do not copy into the game install.
+source  D:\Steam\steamapps\common\Battlerite\Battlerite_Data\Managed\MergedUnity.dll  sha256 d71653f7f51426447d1906cdf860acac1a9558b96e57a2aa76732c2b48e35a29
+patched C:\Users\joshm\Documents\battlerite-private-arena\work\arena-native\dataserver\RetailServer\patched\MergedUnity.dll  sha256 3a4f51403014d76049db8773b468f39d3dbe739c79a670825a3638a2489a67ef
+change  Gameplay.GameClient::#hTb (IsServer getter): 'IL_0000: ldc.i4.0 ; IL_0001: ret' -> 'ldsfld bool Gameplay.GameClient::RetailServerIsServer ; ret'
+change  Gameplay.GameClient::#CUb (id allocator): prepended 'ldsfld RetailServerIsServer ; brtrue <local id path>' so network spawns get an id when the toggle is on
+added   public static bool Gameplay.GameClient::RetailServerIsServer (default false)

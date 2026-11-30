@@ -1,0 +1,23 @@
+== 1. Casting movement fraction #fe.#9d(prev, t, frac, in, dur, out)
+  FireballAbility: CanMoveWhileCasting True MoveSpeedFractionCasting 0.35 In 0.1 Dur 0.35 Out 0.1 CastTime 0.4; fraction at t= 0:1 0.05:0.675 0.1:0.35 0.2:0.35 0.3:0.35 0.4:0.35 0.5:0.675 0.6:1(off) 0.8:1(off)
+  EvilClutchAbility: CanMoveWhileCasting True MoveSpeedFractionCasting 0.4 In 0.2 Dur 0.2 Out 0.2 CastTime 0.3; fraction at t= 0:1 0.05:0.85 0.1:0.7 0.2:0.4 0.3:0.4 0.4:0.4 0.5:0.7 0.6:1 0.8:1(off)
+  AstralBeamAbility: CanMoveWhileCasting False MoveSpeedFractionCasting 0 In 0.2 Dur 0.2 Out 0.2 CastTime 0.4; fraction at t= 0:1 0.05:0.75 0.1:0.5 0.2:0 0.3:0 0.4:0 0.5:0.5 0.6:1 0.8:1(off)
+== 2. Channel turning: Direction = MathHelper.RotateTowards(Direction, owner AimDirectionOffset, dt*ChannelRotationSpeed, 0.025)
+  AstralBeamBuff ChannelRotationSpeed 1.35 rad/s, aim 90 deg away, dt 1/30: deg per frame 2.578; reaches aim after 36 frames; trace 1:2.58 2:5.16 3:7.73 10:25.78 20:51.57 30:77.35
+  snap: aim 0.02 rad away with step 0.001 -> angle 0.0200 rad (0.025 is the snap threshold)
+== 3. Knockback input influence #dc.#ac(game, knockback, factor, distance)
+  diag: kb Target state { Id: 895 Gen: 1}, handle Target id { Id: 895 Gen: 1}, has InputDirection True, has MovementSpeed True
+  input (0,1) MovementSpeed 3.75 Duration 0.3 factor 1 distance 2.4: TargetPosition (2.400,0) -> (2.4000,0.8100); formula offset min(0.8100, cap 1.20)
+  input (0,1) MovementSpeed 3.75 Duration 0.55 factor 1 distance 5: TargetPosition (5.000,0) -> (5.0000,1.5750); formula offset min(1.5750, cap 2.50)
+  input (1,0) MovementSpeed 5.2 Duration 1.6 factor 1 distance 2: TargetPosition (2.000,0) -> (3.0000,0.0000); formula offset min(3.6280, cap 1.00)
+  input (0,1) MovementSpeed 3.75 Duration 0.3 factor 0 distance 2.4: TargetPosition (2.400,0) -> (2.4000,0.0000); formula offset min(0.0000, cap 1.20)
+== 4. Query filter (#pp): team mask #6o and candidate filter #Dp.#xp
+  team mask for owner team 1, filter 0x20: 0xfffffffffffffffd
+  team mask for owner team 1, filter 0x40: 0x0000000000000002
+  team mask for owner team 1, filter 0x60: 0xffffffffffffffff
+  team mask for owner team 1, filter 0x0: 0xffffffffffffffff
+  Character (DefaultCategoryFilter 5) querying: self False, self with CanBeOwner(8) True, ally True, enemy True
+  enemy IsUnHitable: default False, IncludeUnHitable(0x2000) True
+  enemy IsImmaterial: default True, IgnoreImmaterial(0x20000) False
+  first type with SpellCollisionCategory Forcefield(16): none
+  DivineShieldProjectile (DefaultCategoryFilter 5) vs Character (category 1): True

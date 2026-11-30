@@ -1,0 +1,1166 @@
+{
+  "scope": "Lucie kit scripts (dataserver/Kits/Lucie) replay-seeded against every v410 recording with an Alchemist. Effects predicted by the scripts are compared with the recorded server on the same tick. Flights use the Projectile component on the recorded spawn seed; throws land on the recorded removal tick (Strikes landing is gated 100% for ClarityPotion/CripplingGooThrow).",
+  "replays": [
+    {
+      "recording": "261124-055058.clientreplay",
+      "alchemists": [
+        "26:1",
+        "54:2",
+        "623:2",
+        "643:3"
+      ],
+      "ticks": 19195,
+      "scriptedObjects": 378,
+      "rites": {
+        "26:1": [
+          "PotencyUpgrade",
+          "StimulantUpgrade",
+          "AlacrityUpgrade",
+          "CompanionPotionUpgrade",
+          "WeakeningToxicUpgrade"
+        ],
+        "54:2": [
+          "PotencyUpgrade",
+          "StimulantUpgrade",
+          "AlacrityUpgrade",
+          "CompanionPotionUpgrade",
+          "WeakeningToxicUpgrade"
+        ],
+        "623:2": [
+          "PotencyUpgrade",
+          "StimulantUpgrade",
+          "AlacrityUpgrade",
+          "CompanionPotionUpgrade",
+          "WeakeningToxicUpgrade"
+        ],
+        "643:3": [
+          "PotencyUpgrade",
+          "StimulantUpgrade",
+          "AlacrityUpgrade",
+          "CompanionPotionUpgrade",
+          "WeakeningToxicUpgrade"
+        ]
+      }
+    }
+  ],
+  "measuredSwitches": {
+    "PotionMinFlight": 0.1,
+    "PotionExactLifeTime": true,
+    "TicksLookAheadPreviousFrame": false,
+    "PotionEnergyScalesWithHeal": true,
+    "BuffHealingIsTotal": true,
+    "ScriptAppliesOutgoingModifiers": true,
+    "GooUsesInnerRadius": false,
+    "GooAddsBodyRadius": false,
+    "GooSkipsSpawnTick": true,
+    "GooDebuffUsesLastSeen": true,
+    "PotionTargetRule": 0
+  },
+  "totals": {
+    "checks": 1327,
+    "pass": 1292,
+    "rate": 97.36
+  },
+  "kitTable": [
+    {
+      "object": "ToxicBolt",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "generic flight; hit Damage 12 + EnergyGain 6 + ToxicBoltDebuff (Stimulant factor)",
+      "status": "scripted, gated",
+      "checks": 210,
+      "pass": 207,
+      "rate": 98.57,
+      "byCheck": {
+        "buff:ToxicBoltDebuff": "34/34",
+        "damage": "39/39",
+        "energy": "33/34",
+        "flight:hit": "38/39",
+        "flight:other(consistent)": "3/3",
+        "flight:rangeEnd": "60/61"
+      }
+    },
+    {
+      "object": "ToxicBoltDebuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "Ticks (k+1)*6/3: Damage 3 per tick; LastTick; VampiricToxic heal; Weakening = damage factor",
+      "status": "scripted, gated",
+      "checks": 110,
+      "pass": 108,
+      "rate": 98.18,
+      "byCheck": {
+        "damage": "68/70",
+        "endTickRecall": "20/20",
+        "removeSelf:LastTick": "20/20"
+      }
+    },
+    {
+      "object": "HealingPotion",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "AOE landing at max(|Target-Start|/Speed, 0.1 s) (replaces the ProjectileRules exception); nearest ally: 14 (+4 Companion), energy floor(6*healed/amount), HealingPotionBuff",
+      "status": "scripted, gated",
+      "checks": 318,
+      "pass": 312,
+      "rate": 98.11,
+      "byCheck": {
+        "buff:HealingPotionBuff": "61/62",
+        "endTickRecall": "71/71",
+        "energy": "52/56",
+        "heal(support)": "53/54",
+        "heal(support, barrier live)": "4/4",
+        "removeSelf:Landed": "71/71"
+      }
+    },
+    {
+      "object": "HealingPotionBuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "Ticks (k+1)*4/3: Healing 6 total = 2 per tick; LastTick; Stimulant x1.12 outgoing damage",
+      "status": "scripted, gated",
+      "checks": 230,
+      "pass": 219,
+      "rate": 95.22,
+      "byCheck": {
+        "endTickRecall": "40/43",
+        "heal(support)": "116/121",
+        "heal(support, barrier live)": "23/23",
+        "removeSelf:LastTick": "40/43"
+      }
+    },
+    {
+      "object": "PanicFlask",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "generic flight; hit Damage 12 + EnergyGain 12 + Panic (PanicDuration 2); DeadlyBrew/Chaos/Hysteria unverified",
+      "status": "scripted, gated",
+      "checks": 94,
+      "pass": 91,
+      "rate": 96.81,
+      "byCheck": {
+        "buff:Panic": "15/17",
+        "damage": "16/16",
+        "duration:Panic": "15/15",
+        "energy": "17/17",
+        "flight:hit": "16/17",
+        "flight:other(consistent)": "1/1",
+        "flight:rangeEnd": "11/11"
+      }
+    },
+    {
+      "object": "ClarityPotion",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "throw landing: enemies dispelled (buffs) + Knockback 3/0.35 from centre; allies dispelled (debuffs); Potency 10 dmg/heal",
+      "status": "scripted, gated",
+      "checks": 65,
+      "pass": 65,
+      "rate": 100,
+      "byCheck": {
+        "damage": "2/2",
+        "dispel:Barbs": "5/5",
+        "dispel:BlazeNewBuff": "2/2",
+        "dispel:EntanglingRootsBuff": "2/2",
+        "dispel:Ignite": "1/1",
+        "dispel:Slow": "1/1",
+        "duration:Knockback": "15/15",
+        "heal(support)": "5/5",
+        "heal(support, barrier live)": "2/2",
+        "knockback:Knockback": "15/15",
+        "knockback:targetWithin0.35": "15/15"
+      }
+    },
+    {
+      "object": "CripplingGooThrow",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "throw landing: ImpactDamage 18 + GradualSlow 0.7 in Radius 3; CripplingGoo spawn = Strikes T9",
+      "status": "scripted, gated",
+      "checks": 9,
+      "pass": 9,
+      "rate": 100,
+      "byCheck": {
+        "buff:GradualSlow": "3/3",
+        "damage": "3/3",
+        "duration:GradualSlow": "3/3"
+      }
+    },
+    {
+      "object": "CripplingGoo",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "area: from spawn+1 champions inside Radius 3.5 get CripplingGooDebuff + CripplingGooSlow; removal Strikes A3",
+      "status": "scripted, gated",
+      "checks": 6,
+      "pass": 6,
+      "rate": 100,
+      "byCheck": {
+        "buff:CripplingGooDebuff": "3/3",
+        "buff:CripplingGooSlow": "3/3"
+      }
+    },
+    {
+      "object": "CripplingGooDebuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "checks at NextTick (previous check + 0.5 s, first on spawn): seen inside since the last check -\u003e 80*0.5/6 = 6.67 damage, else removed",
+      "status": "scripted, partial",
+      "checks": 22,
+      "pass": 20,
+      "rate": 90.91,
+      "byCheck": {
+        "damage": "14/15",
+        "endTickRecall": "3/4",
+        "removeSelf:LeftGoo": "3/3"
+      }
+    },
+    {
+      "object": "CripplingGooSlow",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "same checks as the Debuff, removed with it (SlowFactor 0.35 / StickyGoo 0.6 = Effects fold)",
+      "status": "scripted, partial",
+      "checks": 7,
+      "pass": 6,
+      "rate": 85.71,
+      "byCheck": {
+        "endTickRecall": "3/4",
+        "removeSelf:LeftGoo": "3/3"
+      }
+    },
+    {
+      "object": "Barrier",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "Shield 50 (+Siege 8) on spawn; BlastShield unverified; break/duration = BuffSystem",
+      "status": "scripted, gated",
+      "checks": 26,
+      "pass": 25,
+      "rate": 96.15,
+      "byCheck": {
+        "shield": "25/26"
+      }
+    },
+    {
+      "object": "Roll",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "dash = Movement; SwiftRoll buff hook (unverified)",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "DeadlyInjectionProjectile",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "EX: hit -\u003e DeadlyInjectionBuff (no v410 evidence)",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "DeadlyInjectionBuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "EX debuff: expiry damage in Radius (no v410 evidence)",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "PetrifyDart",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "EX: hit -\u003e BuffType in HitRadius (no v410 evidence)",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "SwiftRollBuff",
+      "family": "Effects",
+      "decision": "generic",
+      "mechanism": "haste Modification (Effects fold)",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    }
+  ],
+  "otherObjects": [
+    {
+      "object": "HealingPotionAbility",
+      "family": "Cast",
+      "decision": "generic, gated",
+      "evidence": "cast gate 69/71 (the \u0027exception (named)\u0027 was the AOE projectile; the ability is generic AbilityWithCharges + CooldownBooster)"
+    },
+    {
+      "object": "HealingPotionCooldownBooster",
+      "family": "Cast",
+      "decision": "generic",
+      "evidence": "Cast/AbilitySystem CooldownBooster (0.8 s per hit, cast spec R9); family \u0027(none)\u0027 in the coverage map = the CooldownBooster component"
+    },
+    {
+      "object": "ToxicBoltAbility",
+      "family": "Cast",
+      "decision": "generic, gated",
+      "evidence": "cast gate 126/131"
+    },
+    {
+      "object": "PanicFlaskAbility",
+      "family": "Cast",
+      "decision": "generic, gated",
+      "evidence": "cast gate 28/29"
+    },
+    {
+      "object": "CripplingGooAbility",
+      "family": "Cast",
+      "decision": "generic, gated",
+      "evidence": "cast gate 6/7"
+    },
+    {
+      "object": "RollAbility",
+      "family": "Cast",
+      "decision": "generic, gated",
+      "evidence": "cast gate 3/3"
+    },
+    {
+      "object": "DeadlyInjectionAbility",
+      "family": "Cast",
+      "decision": "generic, gated",
+      "evidence": "cast gate 1/1"
+    },
+    {
+      "object": "ClarityPotionAbility",
+      "family": "Cast",
+      "decision": "generic (Cast open item)",
+      "evidence": "cast gate 0/27 (AbilityWithCharges timing, Cast stream); the landing itself is gated 100% by Strikes"
+    },
+    {
+      "object": "BarrierAbility",
+      "family": "Cast",
+      "decision": "generic (Cast open item)",
+      "evidence": "cast gate 0/1; 26 Barrier applications (shield 25/26)"
+    },
+    {
+      "object": "BarrierSingleTarget",
+      "family": "Cast",
+      "decision": "generic",
+      "evidence": "SingleTarget cast object: ApplyBuffType Barrier on the chosen ally (MaxRange 15); family \u0027(none)\u0027 = SingleTarget template; evidence = the 26 Barrier spawns"
+    },
+    {
+      "object": "PetrifyDartAbility",
+      "family": "Cast",
+      "decision": "generic, no evidence",
+      "evidence": ""
+    },
+    {
+      "object": "ClarityPotionFullyStockedAbility",
+      "family": "Cast",
+      "decision": "generic, no evidence",
+      "evidence": "slot swap by FullyStockedUpgrade (Rites)"
+    },
+    {
+      "object": "ClarityPotionDynamicSolutionAbility",
+      "family": "Cast",
+      "decision": "generic, no evidence",
+      "evidence": "slot swap by DynamicSolutionUpgrade (Rites)"
+    },
+    {
+      "object": "ClarityPotionDynamicFullyStockedAbility",
+      "family": "Cast",
+      "decision": "generic, no evidence",
+      "evidence": ""
+    },
+    {
+      "object": "ClarityPotionFullyStocked",
+      "family": "Strikes",
+      "decision": "script (variant), no evidence",
+      "evidence": "ClarityPotionScript; radius x(1-RadiusModifier)"
+    },
+    {
+      "object": "ClarityPotionDynamicSolution",
+      "family": "Strikes",
+      "decision": "script (variant), no evidence",
+      "evidence": "ClarityPotionScript; radius x(1+DynamicSolutionRadiusBonus)"
+    },
+    {
+      "object": "ClarityPotionDynamicFullyStocked",
+      "family": "Strikes",
+      "decision": "script (variant), no evidence",
+      "evidence": "ClarityPotionScript"
+    },
+    {
+      "object": "StimulantUpgrade",
+      "family": "Rites",
+      "decision": "script, gated (indirect)",
+      "evidence": "LucieData.DamageFactor x1.12 while the owner carries a Stimulant HealingPotionBuff: every Lucie damage check with a buffed owner (ToxicBolt 39/39, goo ticks, impact 20.16)"
+    },
+    {
+      "object": "CompanionPotionUpgrade",
+      "family": "Rites",
+      "decision": "script, gated (indirect)",
+      "evidence": "HealingPotion +4 for allies other than the owner: heal(support) checks"
+    },
+    {
+      "object": "PotencyUpgrade",
+      "family": "Rites",
+      "decision": "script, gated (indirect)",
+      "evidence": "Clarity: PotencyDamage on dispelled enemies (damage 2/2), PotencyHealing on dispelled allies (heal 7/7)"
+    },
+    {
+      "object": "WeakeningToxicUpgrade",
+      "family": "Rites",
+      "decision": "script, partial",
+      "evidence": "debuffed enemy damage x0.9 (Effects fold) + healing-cut credit to Lucie\u0027s Damage stat (gate rows \u0027WeakeningToxic(heal cut)\u0027); small unexplained Damage rises remain"
+    },
+    {
+      "object": "AlacrityUpgrade",
+      "family": "Rites",
+      "decision": "generic (Effects fold)",
+      "evidence": "haste AlacrityHasteFactor on the Barrier recipient; speed not scored here"
+    },
+    {
+      "object": "VampiricToxicUpgrade",
+      "family": "Rites",
+      "decision": "script, no evidence",
+      "evidence": "ToxicBoltDebuffScript heals the owner VampiricToxicHealing per tick"
+    },
+    {
+      "object": "BlastShieldUpgrade",
+      "family": "Rites",
+      "decision": "script, no evidence",
+      "evidence": "BarrierScript: BlastShieldDamage + knockback within BlastShieldRadius"
+    },
+    {
+      "object": "SiegeBarrier",
+      "family": "Rites",
+      "decision": "script, no evidence",
+      "evidence": "BarrierScript: +ShieldValue (its Duration +0.5 belongs to the cast object)"
+    },
+    {
+      "object": "AdhesiveComponentUpgrade",
+      "family": "Rites",
+      "decision": "script, no evidence",
+      "evidence": "ClarityPotionScript: Slow on enemies"
+    },
+    {
+      "object": "ToxicReaction",
+      "family": "Rites",
+      "decision": "script, no evidence",
+      "evidence": "ClarityPotionScript: ToxicBoltDebuff + Damage on enemies"
+    },
+    {
+      "object": "ChaosUpgrade",
+      "family": "Rites",
+      "decision": "script, no evidence",
+      "evidence": "PanicFlaskScript: area damage + Panic"
+    },
+    {
+      "object": "HysteriaUpgrade",
+      "family": "Rites",
+      "decision": "script, no evidence",
+      "evidence": "PanicFlask/PetrifyDart: ReduceCooldown on hit"
+    },
+    {
+      "object": "DeadlyBrewUpgrade",
+      "family": "Rites",
+      "decision": "script, no evidence",
+      "evidence": "PanicFlaskScript: +Damage"
+    },
+    {
+      "object": "StickyGooUpgrade",
+      "family": "Rites",
+      "decision": "script, no evidence",
+      "evidence": "CripplingGooScript: slow factor 0.6"
+    },
+    {
+      "object": "SwiftRollUpgrade",
+      "family": "Rites",
+      "decision": "script, no evidence",
+      "evidence": "RollScript: SwiftRollBuff; CooldownReduction = Rites library"
+    },
+    {
+      "object": "DynamicSolutionUpgrade",
+      "family": "Rites",
+      "decision": "generic (Rites slot swap), no evidence",
+      "evidence": "slot 3 -\u003e DynamicSolutionAbility; radius bonus in ClarityPotionScript"
+    },
+    {
+      "object": "FullyStockedUpgrade",
+      "family": "Rites",
+      "decision": "generic (Rites slot swap), no evidence",
+      "evidence": "slot 3 -\u003e FullyStockedAbility (+1 charge); radius modifier in ClarityPotionScript"
+    }
+  ],
+  "checks": {
+    "(mixed)|damage": {
+      "n": 2,
+      "pass": 0,
+      "rate": 0
+    },
+    "(mixed)|heal(support)": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "(none predicted)|damage": {
+      "n": 28,
+      "pass": 0,
+      "rate": 0
+    },
+    "(none predicted)|energy": {
+      "n": 39,
+      "pass": 0,
+      "rate": 0
+    },
+    "Barrier (end kind)|duration": {
+      "n": 25,
+      "pass": 25,
+      "rate": 100
+    },
+    "Barrier (end kind)|shieldBroken": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "Barrier|shield": {
+      "n": 26,
+      "pass": 25,
+      "rate": 96.15
+    },
+    "ClarityPotion|damage": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "ClarityPotion|dispel:Barbs": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "ClarityPotion|dispel:BlazeNewBuff": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "ClarityPotion|dispel:EntanglingRootsBuff": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "ClarityPotion|dispel:Ignite": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "ClarityPotion|dispel:Slow": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "ClarityPotion|duration:Knockback": {
+      "n": 15,
+      "pass": 15,
+      "rate": 100
+    },
+    "ClarityPotion|heal(support)": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "ClarityPotion|heal(support, barrier live)": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "ClarityPotion|knockback:Knockback": {
+      "n": 15,
+      "pass": 15,
+      "rate": 100
+    },
+    "ClarityPotion|knockback:targetWithin0.35": {
+      "n": 15,
+      "pass": 15,
+      "rate": 100
+    },
+    "CripplingGooDebuff|damage": {
+      "n": 15,
+      "pass": 14,
+      "rate": 93.33
+    },
+    "CripplingGooDebuff|endTickRecall": {
+      "n": 4,
+      "pass": 3,
+      "rate": 75
+    },
+    "CripplingGooDebuff|removeSelf:LeftGoo": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "CripplingGooSlow|endTickRecall": {
+      "n": 4,
+      "pass": 3,
+      "rate": 75
+    },
+    "CripplingGooSlow|removeSelf:LeftGoo": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "CripplingGooThrow|buff:GradualSlow": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "CripplingGooThrow|damage": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "CripplingGooThrow|duration:GradualSlow": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "CripplingGoo|buff:CripplingGooDebuff": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "CripplingGoo|buff:CripplingGooSlow": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "HealingPotionBuff|endTickRecall": {
+      "n": 43,
+      "pass": 40,
+      "rate": 93.02
+    },
+    "HealingPotionBuff|heal(support)": {
+      "n": 121,
+      "pass": 116,
+      "rate": 95.87
+    },
+    "HealingPotionBuff|heal(support, barrier live)": {
+      "n": 23,
+      "pass": 23,
+      "rate": 100
+    },
+    "HealingPotionBuff|removeSelf:LastTick": {
+      "n": 43,
+      "pass": 40,
+      "rate": 93.02
+    },
+    "HealingPotion|buff:HealingPotionBuff": {
+      "n": 62,
+      "pass": 61,
+      "rate": 98.39
+    },
+    "HealingPotion|endTickRecall": {
+      "n": 71,
+      "pass": 71,
+      "rate": 100
+    },
+    "HealingPotion|energy": {
+      "n": 56,
+      "pass": 52,
+      "rate": 92.86
+    },
+    "HealingPotion|heal(support)": {
+      "n": 54,
+      "pass": 53,
+      "rate": 98.15
+    },
+    "HealingPotion|heal(support, barrier live)": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "HealingPotion|removeSelf:Landed": {
+      "n": 71,
+      "pass": 71,
+      "rate": 100
+    },
+    "PanicFlask|buff:Panic": {
+      "n": 17,
+      "pass": 15,
+      "rate": 88.24
+    },
+    "PanicFlask|damage": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "PanicFlask|duration:Panic": {
+      "n": 15,
+      "pass": 15,
+      "rate": 100
+    },
+    "PanicFlask|energy": {
+      "n": 17,
+      "pass": 17,
+      "rate": 100
+    },
+    "PanicFlask|flight:hit": {
+      "n": 17,
+      "pass": 16,
+      "rate": 94.12
+    },
+    "PanicFlask|flight:other(consistent)": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "PanicFlask|flight:rangeEnd": {
+      "n": 11,
+      "pass": 11,
+      "rate": 100
+    },
+    "ToxicBoltDebuff|damage": {
+      "n": 70,
+      "pass": 68,
+      "rate": 97.14
+    },
+    "ToxicBoltDebuff|endTickRecall": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "ToxicBoltDebuff|removeSelf:LastTick": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "ToxicBolt|buff:ToxicBoltDebuff": {
+      "n": 34,
+      "pass": 34,
+      "rate": 100
+    },
+    "ToxicBolt|damage": {
+      "n": 39,
+      "pass": 39,
+      "rate": 100
+    },
+    "ToxicBolt|energy": {
+      "n": 34,
+      "pass": 33,
+      "rate": 97.06
+    },
+    "ToxicBolt|flight:hit": {
+      "n": 39,
+      "pass": 38,
+      "rate": 97.44
+    },
+    "ToxicBolt|flight:other(consistent)": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "ToxicBolt|flight:rangeEnd": {
+      "n": 61,
+      "pass": 60,
+      "rate": 98.36
+    },
+    "WeakeningToxic(heal cut)|damage": {
+      "n": 79,
+      "pass": 79,
+      "rate": 100
+    },
+    "recall:CripplingGooDebuff|explained": {
+      "n": 4,
+      "pass": 3,
+      "rate": 75
+    },
+    "recall:CripplingGooSlow|explained": {
+      "n": 4,
+      "pass": 3,
+      "rate": 75
+    },
+    "recall:GradualSlow|explained": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "recall:HealingPotionBuff|explained": {
+      "n": 63,
+      "pass": 61,
+      "rate": 96.83
+    },
+    "recall:Knockback|explained": {
+      "n": 15,
+      "pass": 15,
+      "rate": 100
+    },
+    "recall:Panic|explained": {
+      "n": 15,
+      "pass": 15,
+      "rate": 100
+    },
+    "recall:Slow|explained": {
+      "n": 2,
+      "pass": 0,
+      "rate": 0
+    },
+    "recall:ToxicBoltDebuff|explained": {
+      "n": 34,
+      "pass": 34,
+      "rate": 100
+    },
+    "recall:dispel|Barbs": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "recall:dispel|BlazeNewBuff": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "recall:dispel|EntanglingRootsBuff": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "recall:dispel|Ignite": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "recall:dispel|Slow": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    }
+  },
+  "distributions": {
+    "Barrier: recipient Shield rise on the spawn tick": {
+      "n": 26,
+      "median": 50,
+      "p90": 50,
+      "max": 50
+    },
+    "ClarityPotion knockback TargetPosition error (m)": {
+      "n": 15,
+      "median": 0.039,
+      "p90": 0.103,
+      "max": 0.115
+    },
+    "ClarityPotion knockback TargetPosition error without input influence (m)": {
+      "n": 15,
+      "median": 0.97,
+      "p90": 1.023,
+      "max": 1.03
+    },
+    "ClarityPotion knockback angle push vs script dir (deg)": {
+      "n": 15,
+      "median": 9.038,
+      "p90": 19.197,
+      "max": 19.9
+    },
+    "ClarityPotion knockback |TargetPosition - P0post| (m)": {
+      "n": 15,
+      "median": 3.439,
+      "p90": 3.968,
+      "max": 3.997
+    },
+    "CripplingGoo: debuff target distance to centre at application, post-move (m)": {
+      "n": 4,
+      "median": 1.692,
+      "p90": 2.648,
+      "max": 2.648
+    },
+    "CripplingGoo: debuff target distance to centre at application, pre-move (m)": {
+      "n": 4,
+      "median": 1.745,
+      "p90": 2.484,
+      "max": 2.484
+    },
+    "CripplingGoo: debuff target distance to centre at removal, pre-move (m)": {
+      "n": 4,
+      "median": 4.949,
+      "p90": 9.401,
+      "max": 9.401
+    },
+    "HealingPotion: removal age - max(LifeTime, 0.1) (s)": {
+      "n": 71,
+      "median": 0.002,
+      "p90": 0.024,
+      "max": 0.039
+    },
+    "Panic Direction vs flask Direction (deg)": {
+      "n": 15,
+      "median": 7.504,
+      "p90": 24.886,
+      "max": 28.843
+    }
+  },
+  "failures": {
+    "HealingPotionBuff|removeSelf:LastTick": [
+      "261124-055058 t2850 predicted LastTick removal of 196:1 not recorded this tick",
+      "261124-055058 t4378 predicted LastTick removal of 627:1 not recorded this tick",
+      "261124-055058 t18546 predicted LastTick removal of 487:4 not recorded this tick"
+    ],
+    "HealingPotionBuff|endTickRecall": [
+      "261124-055058 t2851 age  payload LastTick",
+      "261124-055058 t4379 age  payload LastTick",
+      "261124-055058 t18547 age  payload LastTick"
+    ],
+    "(none predicted)|damage": [
+      "261124-055058 t3120 dDamage 1.1 predicted 0 []",
+      "261124-055058 t3583 dDamage 1.2 predicted 0 []",
+      "261124-055058 t3654 dDamage 1.9 predicted 0 []",
+      "261124-055058 t5964 dDamage 1.5 predicted 0 []",
+      "261124-055058 t8449 dDamage 1.5 predicted 0 []",
+      "261124-055058 t8466 dDamage 1.4 predicted 0 []",
+      "261124-055058 t8499 dDamage 1.2 predicted 0 []",
+      "261124-055058 t8557 dDamage 1.9 predicted 0 []",
+      "261124-055058 t11360 dDamage 1.9 predicted 0 []",
+      "261124-055058 t11375 dDamage 1.2 predicted 0 []",
+      "261124-055058 t11391 dDamage 1.7 predicted 0 []",
+      "261124-055058 t11445 dDamage 2.4 predicted 0 []"
+    ],
+    "(mixed)|damage": [
+      "261124-055058 t3386 dDamage 13.2 predicted 12.05 [PanicFlask:12, WeakeningToxic(heal cut):0.05(heal cut)]",
+      "261124-055058 t15973 dDamage 3.9 predicted 3.15 [ToxicBoltDebuff:3(tick), WeakeningToxic(heal cut):0.15(heal cut)]"
+    ],
+    "(none predicted)|energy": [
+      "261124-055058 t3448 dEnergy 25 predicted 0",
+      "261124-055058 t6508 dEnergy 6 predicted 0",
+      "261124-055058 t6536 dEnergy 6 predicted 0",
+      "261124-055058 t6564 dEnergy 6 predicted 0",
+      "261124-055058 t8151 dEnergy 8 predicted 0",
+      "261124-055058 t8168 dEnergy 8 predicted 0",
+      "261124-055058 t9336 dEnergy 25 predicted 0",
+      "261124-055058 t10098 dEnergy 6 predicted 0",
+      "261124-055058 t10127 dEnergy 6 predicted 0",
+      "261124-055058 t10159 dEnergy 6 predicted 0",
+      "261124-055058 t10189 dEnergy 6 predicted 0",
+      "261124-055058 t10218 dEnergy 6 predicted 0"
+    ],
+    "HealingPotion|energy": [
+      "261124-055058 t4306 dEnergy 3 predicted 6",
+      "261124-055058 t8092 dEnergy 6 predicted 5",
+      "261124-055058 t11402 dEnergy 6 predicted 5",
+      "261124-055058 t17229 dEnergy 6 predicted 5"
+    ],
+    "HealingPotion|heal(support)": [
+      "261124-055058 t4306 dSupport 8 predicted 18 [HealingPotion-\u003e32:1:18(potion)]"
+    ],
+    "HealingPotion|buff:HealingPotionBuff": [
+      "261124-055058 t4306 predicted HealingPotionBuff on 32:1(Ravener); recorded owned spawns this tick: HealingPotionBuff-\u003e26:1"
+    ],
+    "recall:HealingPotionBuff|explained": [
+      "261124-055058 t4306 HealingPotionBuff on 26:1 ability HealingPotionAbility",
+      "261124-055058 t13430 HealingPotionBuff on 624:2 ability HealingPotionAbility"
+    ],
+    "HealingPotionBuff|heal(support)": [
+      "261124-055058 t4378 dSupport 0 predicted 2 [HealingPotionBuff-\u003e32:1:2(tick)]",
+      "261124-055058 t12021 dSupport 2.8 predicted 2 [HealingPotionBuff-\u003e624:2:2(tick)]",
+      "261124-055058 t13430 dSupport 20 predicted 2 [HealingPotionBuff-\u003e624:2:2(tick)]",
+      "261124-055058 t15886 dSupport 1.1 predicted 0 [HealingPotionBuff-\u003e669:3:0(tick)]",
+      "261124-055058 t17268 dSupport 2 predicted 1.5 [HealingPotionBuff-\u003e669:3:1.5(tick)]"
+    ],
+    "ToxicBolt|energy": [
+      "261124-055058 t5038 dEnergy 7 predicted 6"
+    ],
+    "CripplingGooDebuff|damage": [
+      "261124-055058 t5589 dDamage 0 predicted 6.667 [CripplingGooDebuff:6.667(goo tick)]"
+    ],
+    "CripplingGooDebuff|endTickRecall": [
+      "261124-055058 t5589 age  payload "
+    ],
+    "CripplingGooSlow|endTickRecall": [
+      "261124-055058 t5589 age  payload "
+    ],
+    "PanicFlask|buff:Panic": [
+      "261124-055058 t5977 predicted Panic on 20:1(Thorn); recorded owned spawns this tick: ",
+      "261124-055058 t9607 predicted Panic on 35:2(Igniter); recorded owned spawns this tick: "
+    ],
+    "Barrier|shield": [
+      "261124-055058 t8319 dShield 0 shield 0 predicted +50"
+    ],
+    "recall:Slow|explained": [
+      "261124-055058 t10994 Slow on 604:2 ability 0",
+      "261124-055058 t15550 Slow on 650:3 ability 0"
+    ],
+    "ToxicBolt|flight:rangeEnd": [
+      "261124-055058 t11928 recorded rangeEnd predicted Hit@401159 604:2"
+    ],
+    "ToxicBoltDebuff|damage": [
+      "261124-055058 t12804 dDamage 0 predicted 3.36 [ToxicBoltDebuff:3.36(tick)]",
+      "261124-055058 t15915 dDamage 3.5 predicted 3 [ToxicBoltDebuff:3(tick)]"
+    ],
+    "ToxicBolt|flight:hit": [
+      "261124-055058 t13772 recorded hit 604:2 predicted none"
+    ],
+    "recall:CripplingGooDebuff|explained": [
+      "261124-055058 t17858 CripplingGooDebuff on 650:3 ability CripplingGooAbility"
+    ],
+    "recall:CripplingGooSlow|explained": [
+      "261124-055058 t17858 CripplingGooSlow on 650:3 ability CripplingGooAbility"
+    ],
+    "PanicFlask|flight:hit": [
+      "261124-055058 t18889 recorded hit 650:3 predicted Hit@634845 650:3"
+    ]
+  },
+  "scripts": [
+    {
+      "script": "ToxicBoltScript",
+      "types": [
+        "ToxicBolt"
+      ],
+      "mechanism": "Projectile component flight; hit: Damage+EnergyGain, ToxicVialDebuffType on the enemy (outgoing Stimulant factor)"
+    },
+    {
+      "script": "ToxicBoltDebuffScript",
+      "types": [
+        "ToxicBoltDebuff"
+      ],
+      "mechanism": "Ticks DoT ((k+1)*D/n): Damage per tick; VampiricToxic owner heal per tick; LastTick removal"
+    },
+    {
+      "script": "HealingPotionScript",
+      "types": [
+        "HealingPotion"
+      ],
+      "mechanism": "AOEProjectile; lands at max(LifeTime,0.1 s); nearest ally in Radius: HealAmount (+Companion), energy scaled by effective heal, HealingPotionBuff"
+    },
+    {
+      "script": "HealingPotionBuffScript",
+      "types": [
+        "HealingPotionBuff"
+      ],
+      "mechanism": "Ticks HoT ((k+1)*D/n): Healing/TickCount per tick; LastTick removal; Stimulant outgoing damage factor while live"
+    },
+    {
+      "script": "PanicFlaskScript",
+      "types": [
+        "PanicFlask"
+      ],
+      "mechanism": "Projectile component flight; hit: Damage+EnergyGain, Panic (PanicDuration); DeadlyBrew/Chaos/Hysteria hooks (unverified)"
+    },
+    {
+      "script": "PetrifyDartScript",
+      "types": [
+        "PetrifyDart"
+      ],
+      "mechanism": "Projectile component flight; hit: BuffType (DebuffDuration) on enemies within HitRadius of the hit (unverified)"
+    },
+    {
+      "script": "DeadlyInjectionScript",
+      "types": [
+        "DeadlyInjectionProjectile"
+      ],
+      "mechanism": "Projectile component flight; hit: HitBuffType for Duration (unverified)"
+    },
+    {
+      "script": "DeadlyInjectionBuffScript",
+      "types": [
+        "DeadlyInjectionBuff"
+      ],
+      "mechanism": "Debuff; expiry: Damage within Radius of the target (unverified)"
+    },
+    {
+      "script": "ClarityPotionScript",
+      "types": [
+        "ClarityPotion",
+        "ClarityPotionFullyStocked",
+        "ClarityPotionDynamicSolution",
+        "ClarityPotionDynamicFullyStocked"
+      ],
+      "mechanism": "Throw landing; Radius: enemies dispelled (buffs) + Knockback from centre, allies dispelled (debuffs); Potency damage/heal when something was removed"
+    },
+    {
+      "script": "CripplingGooThrowScript",
+      "types": [
+        "CripplingGooThrow"
+      ],
+      "mechanism": "Throw landing; Radius: ImpactDamage + GradualSlow (ImpactSlowDuration); area spawn is Strikes T9"
+    },
+    {
+      "script": "CripplingGooScript",
+      "types": [
+        "CripplingGoo"
+      ],
+      "mechanism": "AreaObject; each tick from spawn+1: enemies inside InnerRadius without its debuff get CripplingGooDebuff + CripplingGooSlow"
+    },
+    {
+      "script": "CripplingGooDebuffScript",
+      "types": [
+        "CripplingGooDebuff",
+        "CripplingGooSlow"
+      ],
+      "mechanism": "Goo debuffs: every TickDuration from spawn: inside a live goo -\u003e Damage*TickDuration/goo Duration (Debuff), else removed (both)"
+    },
+    {
+      "script": "BarrierScript",
+      "types": [
+        "Barrier"
+      ],
+      "mechanism": "Buff Modification = Shield ShieldAmount (+SiegeBarrier) on spawn; BlastShield area damage + knockback (unverified)"
+    },
+    {
+      "script": "RollScript",
+      "types": [
+        "Roll"
+      ],
+      "mechanism": "Dash (Movement, piercing); SwiftRoll rite: SwiftRollBuff on the owner at start (unverified)"
+    },
+    {
+      "script": "SwiftRollBuffScript",
+      "types": [
+        "SwiftRollBuff"
+      ],
+      "mechanism": "Haste Modification (Effects fold); no script residue"
+    }
+  ],
+  "findings": [
+    "Only 261124-055058 has an Alchemist in v410 (four champion entities across rounds: 26/1, 54/2, 623/2, 643/3); one rite set: Potency, Stimulant, Alacrity, CompanionPotion, WeakeningToxic.",
+    "Stimulant: Lucie\u0027s own damage is multiplied by 1 + StimulantDamageFactor (1.12) while she carries a HealingPotionBuff from a Stimulant owner (Goo tick 7.47 = 6.67*1.12, ToxicBolt 13.44 = 12*1.12).",
+    "HealingPotion (AOEProjectile) lands on the first tick with age \u003e= max(|TargetPosition - StartPosition| / Speed, 0.1 s): the projectile spec\u0027s \u00270-2 ticks after LifeTime\u0027 is the 0.1 s floor plus the 0.01 s rounding of the synced LifeTime (71/71 landing ticks; 67/71 with the synced value).",
+    "ToxicBolt / PanicFlask hits on Living objects (RiteOfBonesObject) deal damage (credited to Lucie\u0027s Damage) but apply no debuff and give no energy (5/5).",
+    "Clarity knockback: P0 = target pose on the landing tick, direction centre -\u003e target, KnockbackRange 3 plus the Movement library\u0027s input influence (KnockbackRules.Plan): TargetPosition error 0.04 m median (15/15 within 0.35 m) vs 0.97 m without input influence.",
+    "Damage and Support stats are synced at 0.1 precision; checks use a 0.105 tolerance.",
+    "HealingPotion heal: nearest ally within Radius 1.3 + body of TargetPosition, 14 + CompanionPotionBonusHeal 4 for allies other than the owner; Lucie\u0027s Support stat rises by the effective heal (capped by MaxRecoveryHealth - Health); EnergyGain floor(6*healed/amount).",
+    "HealingPotionBuff heals Healing/TickCount = 2 per tick at (k+1)*D/3 with the one-frame look-ahead; ToxicBoltDebuff deals Damage 3 per tick on the same schedule; both removed with LastTick on the third tick.",
+    "CripplingGoo: the area applies CripplingGooDebuff + CripplingGooSlow on spawn+1 to champions within Radius 3.5 (not InnerRadius 3; objects excluded); the debuffs check at NextTick = previous check + TickDuration 0.5 s (first on the spawn tick, no look-ahead, so the cadence drifts to 15 ticks) and deal Damage*TickDuration/CripplingGoo.Duration = 80*0.5/6 = 6.67 when the area saw the target inside since the previous check, otherwise both are removed (no damage that tick). Only 4 episodes in v410.",
+    "Clarity Potion: dispels on the landing tick are named by the removal payload field -1133438167 (= the potion entity); enemies get Knockback 39 (3 m, 0.35 s) from the landing centre.",
+    "Barrier: removal payload -194620140 = shield broken (vs Duration); Lucie\u0027s Support rises by the absorbed amount at the break.",
+    "Weakening Toxic: damage taken by Lucie from a weakened enemy credits Support with the prevented 10% (11.7 taken -\u003e +1.3 Support), so Support rises without a Lucie heal; heal checks score only ticks with a predicted heal."
+  ],
+  "libraryRequests": [
+    "KitApi: expose recipient vitals to scripts (IKitContext.TryVitals(id, out health, out maxRecoveryHealth) or CharacterView.Health/MaxRecoveryHealth) so HealingPotion can compute floor(EnergyGain*healed/amount) itself; today the script emits Energy with Note \u0027ScaleByHealed\u0027 and Duration = heal amount, and the host scales it.",
+    "KitApi: an object query (IKitContext.ObjectsOwnedBy(owner, typeId) or KitObject lookup by id) so the CripplingGoo debuffs can find their goo (server-only Goo state); today the kit keeps a static registry of live goo areas.",
+    "Effects/DamageResolver (MatchSim): apply outgoing damage modifications from buffs (HealingPotionBuff + Stimulant x1.12, ToxicBoltDebuff + WeakeningToxic x0.9) and healing-received modifications (Weakening -20%); then set LucieKit.Measured.ScriptAppliesOutgoingModifiers = false.",
+    "Components/ProjectileRules + Projectile.SpawnAOE: replace the HealingPotion exception (\u0027AOE removal 0-2 ticks after LifeTime\u0027) with removal on the first tick with age \u003e= max(|Target-Start|/Speed, 0.1 s), unrounded (71/71).",
+    "Build: DataHost.Kits.Lucie.dll compiles its own copy of Kits/KitApi.cs (namespace DataHost.Kits), as DataHost.Kits.dll does for Ashka; a host loading both kits needs KitApi in one shared assembly (e.g. DataHost.KitApi.dll) referenced by every kit build.",
+    "Movement: Knockback KitEffects should be executed with KnockbackRules.Plan (input influence); the gate does this for the TargetPosition check.",
+    "Effects/BuffSystem: CripplingGooDebuff/Slow have DestroyAfterDuration False and no Duration; their lifetime is the kit script (removed by RemoveSelf \u0027LeftGoo\u0027).",
+    "Vitals: Support stat = effective heals + absorbed shield + Weakening-prevented damage credited to the source (useful for any healer gate)."
+  ],
+  "notScored": "Rows \u0027(not visible to the recorder)\u0027 are predictions whose owner or target was out of the recording client\u0027s sight; \u0027(none predicted)\u0027 / \u0027(mixed)\u0027 rows are stat rises with no or several predicted causes. recall:* rows count recorded Lucie-owned spawns/dispels explained by a prediction on the same tick. \u0027Barrier (end kind)\u0027 rows are counts, not checks."
+}

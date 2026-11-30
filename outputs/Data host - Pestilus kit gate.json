@@ -1,0 +1,2201 @@
+{
+  "scope": "Pestilus kit scripts (dataserver/Kits/Pestilus; retail folder Characters\\BloodPriest) replay-seeded against the 8 installed v409 recordings with a BloodPriest (decoded with dataserver/data/v409; no v410 recording has Pestilus). Effects predicted by the scripts are compared with the recorded server on the same tick. Flights use the Projectile component on the recorded spawn seed; projectile hits use the recorded removal Target.",
+  "summary": {
+    "kitTableChecks": 14705,
+    "kitTablePass": 14217,
+    "kitTableRate": 96.68,
+    "allAttributedChecks": 14824,
+    "allAttributedPass": 14335,
+    "allAttributedRate": 96.7
+  },
+  "replays": [
+    {
+      "recording": "240325-063225.clientreplay",
+      "gameplayVersion": 409,
+      "bloodPriest": [
+        "32:1",
+        "647:2",
+        "429:4",
+        "291:6",
+        "359:8"
+      ],
+      "ticks": 24039,
+      "scriptedObjects": 981,
+      "rites": {
+        "32:1": [
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade",
+          "HeartOfTheSwarmUpgrade",
+          "BroodmotherNewUpgrade",
+          "SwarmQueenUpgrade"
+        ],
+        "647:2": [
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade",
+          "HeartOfTheSwarmUpgrade",
+          "BroodmotherNewUpgrade",
+          "SwarmQueenUpgrade"
+        ],
+        "429:4": [
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade",
+          "HeartOfTheSwarmUpgrade",
+          "BroodmotherNewUpgrade",
+          "SwarmQueenUpgrade"
+        ],
+        "291:6": [
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade",
+          "HeartOfTheSwarmUpgrade",
+          "BroodmotherNewUpgrade",
+          "SwarmQueenUpgrade"
+        ],
+        "359:8": [
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade",
+          "HeartOfTheSwarmUpgrade",
+          "BroodmotherNewUpgrade",
+          "SwarmQueenUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "240402-045454.clientreplay",
+      "gameplayVersion": 409,
+      "bloodPriest": [
+        "32:1",
+        "174:2",
+        "38:2"
+      ],
+      "ticks": 10875,
+      "scriptedObjects": 275,
+      "rites": {
+        "32:1": [
+          "DefilerNewUpgrade",
+          "SwarmQueenUpgrade",
+          "BroodmotherNewUpgrade",
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade"
+        ],
+        "174:2": [
+          "DefilerNewUpgrade",
+          "SwarmQueenUpgrade",
+          "BroodmotherNewUpgrade",
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade"
+        ],
+        "38:2": [
+          "DefilerNewUpgrade",
+          "SwarmQueenUpgrade",
+          "BroodmotherNewUpgrade",
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "240402-050117.clientreplay",
+      "gameplayVersion": 409,
+      "bloodPriest": [
+        "38:2",
+        "527:4"
+      ],
+      "ticks": 4093,
+      "scriptedObjects": 237,
+      "rites": {
+        "38:2": [
+          "DefilerNewUpgrade",
+          "SwarmQueenUpgrade",
+          "BroodmotherNewUpgrade",
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade"
+        ],
+        "527:4": [
+          "DefilerNewUpgrade",
+          "SwarmQueenUpgrade",
+          "BroodmotherNewUpgrade",
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "240724-045057.clientreplay",
+      "gameplayVersion": 409,
+      "bloodPriest": [
+        "38:1",
+        "344:2",
+        "558:3"
+      ],
+      "ticks": 16302,
+      "scriptedObjects": 742,
+      "rites": {
+        "38:1": [
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade",
+          "HeartOfTheSwarmUpgrade",
+          "BroodmotherNewUpgrade",
+          "SwarmQueenUpgrade"
+        ],
+        "344:2": [
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade",
+          "HeartOfTheSwarmUpgrade",
+          "BroodmotherNewUpgrade",
+          "SwarmQueenUpgrade"
+        ],
+        "558:3": [
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade",
+          "HeartOfTheSwarmUpgrade",
+          "BroodmotherNewUpgrade",
+          "SwarmQueenUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "240725-044814.clientreplay",
+      "gameplayVersion": 409,
+      "bloodPriest": [
+        "38:1",
+        "731:2",
+        "478:4"
+      ],
+      "ticks": 17651,
+      "scriptedObjects": 982,
+      "rites": {
+        "38:1": [
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade",
+          "HeartOfTheSwarmUpgrade",
+          "BroodmotherNewUpgrade",
+          "SwarmQueenUpgrade"
+        ],
+        "731:2": [
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade",
+          "HeartOfTheSwarmUpgrade",
+          "BroodmotherNewUpgrade",
+          "SwarmQueenUpgrade"
+        ],
+        "478:4": [
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade",
+          "HeartOfTheSwarmUpgrade",
+          "BroodmotherNewUpgrade",
+          "SwarmQueenUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "250728-055002.clientreplay",
+      "gameplayVersion": 409,
+      "bloodPriest": [
+        "34:1",
+        "676:2",
+        "547:4"
+      ],
+      "ticks": 12377,
+      "scriptedObjects": 416,
+      "rites": {
+        "34:1": [
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade",
+          "SwarmQueenUpgrade",
+          "HiveMindUpgrade",
+          "HeartOfTheSwarmUpgrade"
+        ],
+        "676:2": [
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade",
+          "SwarmQueenUpgrade",
+          "HiveMindUpgrade",
+          "HeartOfTheSwarmUpgrade"
+        ],
+        "547:4": [
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade",
+          "SwarmQueenUpgrade",
+          "HiveMindUpgrade",
+          "HeartOfTheSwarmUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "250728-065223.clientreplay",
+      "gameplayVersion": 409,
+      "bloodPriest": [
+        "46:1",
+        "414:3",
+        "422:5",
+        "216:7",
+        "578:8"
+      ],
+      "ticks": 21393,
+      "scriptedObjects": 1089,
+      "rites": {
+        "46:1": [
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade",
+          "HeartOfTheSwarmUpgrade",
+          "BroodmotherNewUpgrade",
+          "SwarmQueenUpgrade"
+        ],
+        "414:3": [
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade",
+          "HeartOfTheSwarmUpgrade",
+          "BroodmotherNewUpgrade",
+          "SwarmQueenUpgrade"
+        ],
+        "422:5": [
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade",
+          "HeartOfTheSwarmUpgrade",
+          "BroodmotherNewUpgrade",
+          "SwarmQueenUpgrade"
+        ],
+        "216:7": [
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade",
+          "HeartOfTheSwarmUpgrade",
+          "BroodmotherNewUpgrade",
+          "SwarmQueenUpgrade"
+        ],
+        "578:8": [
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade",
+          "HeartOfTheSwarmUpgrade",
+          "BroodmotherNewUpgrade",
+          "SwarmQueenUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "251029-045443.clientreplay",
+      "gameplayVersion": 409,
+      "bloodPriest": [
+        "28:1",
+        "184:2",
+        "550:4",
+        "170:6",
+        "102:8"
+      ],
+      "ticks": 20254,
+      "scriptedObjects": 958,
+      "rites": {
+        "28:1": [
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade",
+          "HeartOfTheSwarmUpgrade",
+          "BroodmotherNewUpgrade",
+          "SwarmQueenUpgrade"
+        ],
+        "184:2": [
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade",
+          "HeartOfTheSwarmUpgrade",
+          "BroodmotherNewUpgrade",
+          "SwarmQueenUpgrade"
+        ],
+        "550:4": [
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade",
+          "HeartOfTheSwarmUpgrade",
+          "BroodmotherNewUpgrade",
+          "SwarmQueenUpgrade"
+        ],
+        "170:6": [
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade",
+          "HeartOfTheSwarmUpgrade",
+          "BroodmotherNewUpgrade",
+          "SwarmQueenUpgrade"
+        ],
+        "102:8": [
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade",
+          "HeartOfTheSwarmUpgrade",
+          "BroodmotherNewUpgrade",
+          "SwarmQueenUpgrade"
+        ]
+      }
+    }
+  ],
+  "measuredSwitches": {
+    "MothTickAmountPerTick": false,
+    "MothTickHealsOwner": true,
+    "ScarabTickAmountPerTick": false,
+    "QueenAreaPerTick": false,
+    "ThrowRadiusAddsCollision": true,
+    "MothIgnoresOwnQueen": false,
+    "InfestContactSlack": 0.6,
+    "QueenPulses": true,
+    "SwarmScatters": true,
+    "BloodsuckerSelfDamage": false,
+    "BloodsuckerAllyEnergy": true,
+    "QueenEndBurst": true,
+    "QueenBurstOnlyOnExpiry": true,
+    "MothAllyEnergy": true,
+    "MothAllyEnergyScaled": true,
+    "QueenEndDamage": true,
+    "QueenEndHeal": true,
+    "QueenPanicVenomBonus": false,
+    "SwarmScatterOnlyWhenBroken": true,
+    "SwarmScatterNeedsRite": true,
+    "NoBuffsOnRiteObjects": true,
+    "DefilerLongerTicks": false
+  },
+  "kitTable": [
+    {
+      "object": "MothProjectile",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "flight = Projectile; enemy: Damage 10 + EnergyGain 5 + MothDebuff (replaces the live one); ally (own Queen included): Healing 7 + MothBuff + EnergyGain scaled by the healing done (room = min(MaxHealth, MaxRecoveryHealth) - Health); owner SelfHealing 3; rite objects take damage but no debuff; ArenaDummy: energy yes, Damage stat no",
+      "status": "scripted, gated",
+      "checks": 6269,
+      "pass": 6056,
+      "rate": 96.6,
+      "byCheck": {
+        "MothProjectile|buff:MothBuff": "989/990",
+        "MothProjectile|buff:MothDebuff": "364/380",
+        "MothProjectile|damage": "399/400",
+        "MothProjectile|energy": "864/876",
+        "MothProjectile|flight:hit": "1363/1479",
+        "MothProjectile|flight:other(consistent)": "138/144",
+        "MothProjectile|flight:rangeEnd": "761/810",
+        "MothProjectile|heal": "1078/1090",
+        "MothProjectile|heal(other changes this tick)": "100/100"
+      }
+    },
+    {
+      "object": "LesserMothProjectile",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "HeartOfTheSwarm scatter moth (spawned when a Swarm shield breaks): same script, Damage 5 / Healing 3 / SelfHealing 1, EnergyGain 0",
+      "status": "scripted, partial",
+      "checks": 503,
+      "pass": 446,
+      "rate": 88.67,
+      "byCheck": {
+        "LesserMothProjectile|buff:MothBuff": "23/27",
+        "LesserMothProjectile|buff:MothDebuff": "62/71",
+        "LesserMothProjectile|damage": "62/62",
+        "LesserMothProjectile|flight:hit": "89/107",
+        "LesserMothProjectile|flight:other(consistent)": "9/13",
+        "LesserMothProjectile|flight:rangeEnd": "11/18",
+        "LesserMothProjectile|heal": "41/46",
+        "LesserMothProjectile|heal(other changes this tick)": "21/21",
+        "recall:LesserMothProjectile|explained": "128/138"
+      }
+    },
+    {
+      "object": "MothDebuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "Ticks 3 over 6 s (not on impact): Drain 6 is the total, 2 per tick (Pestilus Damage stat); amplified by the target\u0027s AmplifyFactor buffs",
+      "status": "scripted, gated",
+      "checks": 1404,
+      "pass": 1357,
+      "rate": 96.65,
+      "byCheck": {
+        "MothDebuff|damage": "564/602",
+        "MothDebuff|heal": "324/325",
+        "MothDebuff|heal(other changes this tick)": "43/43",
+        "recall:MothDebuff|explained": "426/434"
+      }
+    },
+    {
+      "object": "MothBuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "Ticks 3 over 6 s: Healing 6 total, 2 per tick",
+      "status": "scripted, gated",
+      "checks": 1918,
+      "pass": 1896,
+      "rate": 98.85,
+      "byCheck": {
+        "MothBuff|heal": "776/787",
+        "MothBuff|heal(other changes this tick)": "108/108",
+        "recall:MothBuff|explained": "1012/1023"
+      }
+    },
+    {
+      "object": "Arachnophobia",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "Throw arc (TimeUntilHit 0.9); landing on the removal tick (post-move poses): Radius 1.725 + target radius, enemies Panic DebuffDuration 1.5 (+0.5 SpiderlingVenom), venom Damage 8, EnergyGain 5 each; EggCarrier spawns ArachnophobiaLesser to TP + 0.75 x (TP - SP)",
+      "status": "scripted, gated",
+      "checks": 724,
+      "pass": 689,
+      "rate": 95.17,
+      "byCheck": {
+        "Arachnophobia|buff:Panic": "55/61",
+        "Arachnophobia|damage": "54/60",
+        "Arachnophobia|duration:Panic": "55/55",
+        "Arachnophobia|energy": "51/55",
+        "Arachnophobia|spawn:ArachnophobiaLesser": "246/247",
+        "Arachnophobia|spawn:ArachnophobiaLesser target within 0.1": "228/246"
+      }
+    },
+    {
+      "object": "ArachnophobiaLesser",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "EggCarrier egg (TimeUntilHit 1, Radius 1.8): same landing script",
+      "status": "scripted, gated",
+      "checks": 440,
+      "pass": 438,
+      "rate": 99.55,
+      "byCheck": {
+        "ArachnophobiaLesser|buff:Panic": "49/50",
+        "ArachnophobiaLesser|damage": "50/50",
+        "ArachnophobiaLesser|duration:Panic": "49/49",
+        "ArachnophobiaLesser|energy": "44/44",
+        "recall:ArachnophobiaLesser|explained": "246/247"
+      }
+    },
+    {
+      "object": "Panic",
+      "family": "Effects",
+      "decision": "exception",
+      "mechanism": "engine fear (DebuffType 401866666; HasteFactor/DamageBreak/ApplicationForce from the applier\u0027s constants); applied by the Arachnophobia and Queen scripts",
+      "status": "exception, partial",
+      "checks": 134,
+      "pass": 123,
+      "rate": 91.79,
+      "byCheck": {
+        "recall:Panic|explained": "123/134"
+      }
+    },
+    {
+      "object": "QueenThrow",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "instant throw (TimeUntilHit 0); removal tick: spawn Queen (CreateObject) at TargetPosition",
+      "status": "scripted, gated",
+      "checks": 434,
+      "pass": 432,
+      "rate": 99.54,
+      "byCheck": {
+        "QueenThrow|spawn:Queen": "216/218",
+        "QueenThrow|spawn:Queen position within 0.35": "216/216"
+      }
+    },
+    {
+      "object": "Queen",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "Living summon (MaxHealth 30, Duration 5, Ticks 8): SwarmQueen Swarm 1.2 s on spawn; every tick heals allies within Radius 2.5 by Healing/TickCount = 2 (enemies take nothing); natural expiry (LastTick, not when killed): enemies in Radius take AreaDamage 16 and Panic PanicDuration 0.6 (+0.6 BroodmotherNew)",
+      "status": "scripted, gated",
+      "checks": 1216,
+      "pass": 1203,
+      "rate": 98.93,
+      "byCheck": {
+        "Queen|buff:Panic": "19/25",
+        "Queen|buff:Swarm": "216/216",
+        "Queen|damage": "26/28",
+        "Queen|duration:Panic": "18/19",
+        "Queen|duration:Swarm": "216/216",
+        "Queen|heal": "385/387",
+        "Queen|heal(other changes this tick)": "107/107",
+        "recall:Queen|explained": "216/218"
+      }
+    },
+    {
+      "object": "Swarm",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "shield ShieldAmount 28 on the holder (SwarmSingleTarget 2.5 s; SwarmQueen 1.2 s on the Queen); only when the shield breaks (payload -194620140) and with HeartOfTheSwarm: one LesserMothProjectile per character within ScatterRadius 7, from holder + dir x 1 (SpawnOffset)",
+      "status": "scripted, partial",
+      "checks": 612,
+      "pass": 571,
+      "rate": 93.3,
+      "byCheck": {
+        "Swarm|shield": "116/117",
+        "Swarm|spawn:LesserMothProjectile": "128/150",
+        "Swarm|spawn:LesserMothProjectile position within 0.35": "111/128",
+        "recall:Swarm|explained": "216/217"
+      }
+    },
+    {
+      "object": "Infest",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "TravelBuff dash (Movement); contact = early end: InfestingBuff + RecastBuff on Pestilus, ally InfestAllyBuff + Healing 8, enemy InfestEnemyDebuff; all four Duration 2 (+0.5 DefilerNew)",
+      "status": "scripted, gated",
+      "checks": 389,
+      "pass": 383,
+      "rate": 98.46,
+      "byCheck": {
+        "Infest|buff:InfestAllyBuff": "22/23",
+        "Infest|buff:InfestEnemyDebuff": "34/37",
+        "Infest|buff:InfestingBuff": "63/64",
+        "Infest|buff:RecastBuff": "63/64",
+        "Infest|duration:InfestAllyBuff": "22/22",
+        "Infest|duration:InfestEnemyDebuff": "34/34",
+        "Infest|duration:InfestingBuff": "63/63",
+        "Infest|duration:RecastBuff": "63/63",
+        "Infest|heal": "14/14",
+        "Infest|heal(other changes this tick)": "5/5"
+      }
+    },
+    {
+      "object": "InfestingBuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "Pestilus inside the host; end (recast or Duration): InfestSecond exit dash",
+      "status": "scripted, gated",
+      "checks": 216,
+      "pass": 207,
+      "rate": 95.83,
+      "byCheck": {
+        "InfestingBuff|spawn:InfestSecond": "72/72",
+        "recall:InfestSecond|explained": "72/72",
+        "recall:InfestingBuff|explained": "63/72"
+      }
+    },
+    {
+      "object": "InfestEnemyDebuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "AmplifyFactor 0.25 (damage taken x1.25, host Effects fold); DefilerNew: Damage 10 over 5 ticks on the type Duration 2 (TickOnImpact, first at spawn+1); its own ticks are not amplified",
+      "status": "scripted, gated",
+      "checks": 51,
+      "pass": 50,
+      "rate": 98.04,
+      "byCheck": {
+        "InfestEnemyDebuff|damage": "16/17",
+        "recall:InfestEnemyDebuff|explained": "34/34"
+      }
+    },
+    {
+      "object": "InfestAllyBuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "FortifyFactor 0.75; DefilerNew: Healing 10 over 5 ticks",
+      "status": "scripted, partial",
+      "checks": 35,
+      "pass": 23,
+      "rate": 65.71,
+      "byCheck": {
+        "InfestAllyBuff|heal": "1/1",
+        "recall:InfestAllyBuff|explained": "22/34"
+      }
+    },
+    {
+      "object": "RecastBuff",
+      "family": "Cast",
+      "decision": "exception",
+      "mechanism": "InfestRecast slot (RecastBuff 2103673506): applied by the Infest script; the recast itself is the cast pipeline",
+      "status": "exception, partial",
+      "checks": 72,
+      "pass": 63,
+      "rate": 87.5,
+      "byCheck": {
+        "recall:RecastBuff|explained": "63/72"
+      }
+    },
+    {
+      "object": "Bloodsucker",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "flight = Projectile; enemy: Damage 30 + EnergyGain 10 + knockback 0.8/0.2 (KnockbackRules); ally: Healing 30",
+      "status": "scripted, gated",
+      "checks": 61,
+      "pass": 60,
+      "rate": 98.36,
+      "byCheck": {
+        "Bloodsucker|damage": "7/7",
+        "Bloodsucker|duration:Knockback": "8/8",
+        "Bloodsucker|energy": "9/9",
+        "Bloodsucker|flight:hit": "11/11",
+        "Bloodsucker|flight:other(consistent)": "6/6",
+        "Bloodsucker|flight:rangeEnd": "2/3",
+        "Bloodsucker|heal": "1/1",
+        "Bloodsucker|knockback:Knockback": "8/8",
+        "Bloodsucker|knockback:targetWithin0.35": "8/8"
+      }
+    },
+    {
+      "object": "ScarabProjectile",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "flight = Projectile; enemy: Damage 26 + knockback 0.8/0.2 + ScarabDebuff; ally: Healing 26 + ScarabBuff",
+      "status": "scripted, partial",
+      "checks": 126,
+      "pass": 119,
+      "rate": 94.44,
+      "byCheck": {
+        "ScarabProjectile|buff:ScarabBuff": "3/4",
+        "ScarabProjectile|buff:ScarabDebuff": "17/17",
+        "ScarabProjectile|damage": "17/17",
+        "ScarabProjectile|duration:Knockback": "17/17",
+        "ScarabProjectile|flight:hit": "16/21",
+        "ScarabProjectile|flight:other(consistent)": "4/5",
+        "ScarabProjectile|flight:rangeEnd": "7/7",
+        "ScarabProjectile|heal": "3/3",
+        "ScarabProjectile|heal(other changes this tick)": "1/1",
+        "ScarabProjectile|knockback:Knockback": "17/17",
+        "ScarabProjectile|knockback:targetWithin0.35": "17/17"
+      }
+    },
+    {
+      "object": "ScarabDebuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "Ticks 4 / 4 s: Damage 24 total (6 per tick)",
+      "status": "scripted, gated",
+      "checks": 68,
+      "pass": 68,
+      "rate": 100,
+      "byCheck": {
+        "ScarabDebuff|damage": "51/51",
+        "recall:ScarabDebuff|explained": "17/17"
+      }
+    },
+    {
+      "object": "ScarabBuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "Ticks 4 / 4 s: Healing 24 total",
+      "status": "scripted, gated",
+      "checks": 8,
+      "pass": 8,
+      "rate": 100,
+      "byCheck": {
+        "ScarabBuff|heal": "5/5",
+        "recall:ScarabBuff|explained": "3/3"
+      }
+    },
+    {
+      "object": "Knockback",
+      "family": "Movement",
+      "decision": "generic",
+      "mechanism": "KnockbackRules (type 39) from Bloodsucker / ScarabProjectile constants",
+      "status": "generic, gated",
+      "checks": 25,
+      "pass": 25,
+      "rate": 100,
+      "byCheck": {
+        "recall:Knockback|explained": "25/25"
+      }
+    }
+  ],
+  "riteTable": [
+    {
+      "rite": "SpiderlingVenomUpgrade",
+      "decision": "script",
+      "mechanism": "ArachnophobiaScript: +BonusPanicDuration 0.5 and Damage 8 per enemy",
+      "evidence": "equipped (29 character entities)"
+    },
+    {
+      "rite": "EggCarrierUpgrade",
+      "decision": "script",
+      "mechanism": "ArachnophobiaScript: main egg spawns ArachnophobiaLesser (EggCarrierDistance 0.75); the ability swap to ArachnophobiaEggCarrierAbility is the Rites engine",
+      "evidence": "equipped (29)"
+    },
+    {
+      "rite": "SwarmQueenUpgrade",
+      "decision": "script",
+      "mechanism": "QueenScript: Swarm (ShieldDuration 1.2) + 28 shield on the Queen at spawn",
+      "evidence": "equipped (29)"
+    },
+    {
+      "rite": "BroodmotherNewUpgrade",
+      "decision": "script",
+      "mechanism": "QueenScript: Queen expiry Panic +BonusDuration 0.6 (CooldownReduction: cast pipeline)",
+      "evidence": "equipped (26)"
+    },
+    {
+      "rite": "HeartOfTheSwarmUpgrade",
+      "decision": "script",
+      "mechanism": "SwarmScript: a broken Swarm scatters LesserMothProjectile (CooldownReduction 3 on Swarm: Rites engine)",
+      "evidence": "equipped (24)"
+    },
+    {
+      "rite": "DefilerNewUpgrade",
+      "decision": "script",
+      "mechanism": "InfestScript: +BonusDuration 0.5 on InfestingBuff/RecastBuff/ally/enemy buffs; InfestTicksScript Damage/Healing 10 over 5 ticks",
+      "evidence": "equipped (5)"
+    },
+    {
+      "rite": "HiveMindUpgrade",
+      "decision": "exception",
+      "mechanism": "BonusMovementSpeed 0.4 for the commanded Queen (QueenCommand motion is not a kit script)",
+      "evidence": "equipped (3), not scored"
+    },
+    {
+      "rite": "OverlordUpgrade",
+      "decision": "exception",
+      "mechanism": "Moth: OverlordBuff haste stacks (HarvestFactor 0.06, MaxStacks 3); not scripted",
+      "evidence": "no v409 evidence"
+    },
+    {
+      "rite": "BloodLeecherUpgrade",
+      "decision": "exception",
+      "mechanism": "Bloodsucker variant (no own constants)",
+      "evidence": "no v409 evidence"
+    },
+    {
+      "rite": "ColonyUpgrade",
+      "decision": "exception",
+      "mechanism": "Bloodsucker scatter (ScatterProjectile at characters within 7 m); not scripted",
+      "evidence": "no v409 evidence"
+    },
+    {
+      "rite": "InsectivoreUpgrade",
+      "decision": "exception",
+      "mechanism": "Bloodsucker +InsectivoreDamage/Healing vs Moth buff holders; not scripted",
+      "evidence": "no v409 evidence"
+    },
+    {
+      "rite": "SporesUpgrade",
+      "decision": "exception",
+      "mechanism": "Infest empower/weaken factors (Effects fold); not scripted",
+      "evidence": "no v409 evidence"
+    },
+    {
+      "rite": "ScourgeUpgrade",
+      "decision": "exception",
+      "mechanism": "Infest SwarmingMaxHits 2; not scripted",
+      "evidence": "no v409 evidence"
+    },
+    {
+      "rite": "SacrificeUpgrade",
+      "decision": "exception",
+      "mechanism": "Queen sacrifice pulse slow + BonusDamage; not scripted",
+      "evidence": "no v409 evidence"
+    },
+    {
+      "rite": "LordOfTheFliesNewUpgrade",
+      "decision": "script",
+      "mechanism": "ScarabScript: +BonusDamage/BonusHealing 4 (blind curve not scripted)",
+      "evidence": "no v409 evidence"
+    },
+    {
+      "rite": "DisperseUpgrade",
+      "decision": "exception",
+      "mechanism": "Infest exit knockback 3.75/0.5 + snare; not scripted",
+      "evidence": "no v409 evidence"
+    },
+    {
+      "rite": "ProliferateUpgrade",
+      "decision": "exception",
+      "mechanism": "Bloodsucker BonusRange 0.1 (Rites engine constant)",
+      "evidence": "no v409 evidence"
+    }
+  ],
+  "otherObjects": [
+    {
+      "object": "ArachnophobiaAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "ArachnophobiaEggCarrierAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "BloodPriest",
+      "decision": "champion"
+    },
+    {
+      "object": "BloodsuckerAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "BloodsuckerLinkEffectEventSpell",
+      "decision": "unclassified"
+    },
+    {
+      "object": "BrainBugAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "BrainBugCommand",
+      "decision": "unclassified"
+    },
+    {
+      "object": "BrainBugCommandAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "BrainBugDebuff",
+      "decision": "unclassified"
+    },
+    {
+      "object": "BrainBugProjectile",
+      "decision": "unclassified"
+    },
+    {
+      "object": "BrainBugRecastBuff",
+      "decision": "unclassified"
+    },
+    {
+      "object": "InfestAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "InfestRecast",
+      "decision": "unclassified"
+    },
+    {
+      "object": "InfestRecastAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "InfestSecond",
+      "decision": "unclassified"
+    },
+    {
+      "object": "MothAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "OverlordBuff",
+      "decision": "unclassified"
+    },
+    {
+      "object": "QueenAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "QueenCommand",
+      "decision": "unclassified"
+    },
+    {
+      "object": "QueenCommandAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "QueenRecastBuff",
+      "decision": "unclassified"
+    },
+    {
+      "object": "ScarabAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "ScarabPackAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "ScarabPackBuff",
+      "decision": "unclassified"
+    },
+    {
+      "object": "ScarabSecondAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "ScarabThirdAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "ScatterProjectile",
+      "decision": "unclassified"
+    },
+    {
+      "object": "ShieldScatterProjectile",
+      "decision": "unclassified"
+    },
+    {
+      "object": "SwarmAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "SwarmSingleTarget",
+      "decision": "unclassified"
+    },
+    {
+      "object": "Vomit",
+      "decision": "unclassified"
+    },
+    {
+      "object": "VomitAbility",
+      "decision": "generic (Cast pipeline)"
+    }
+  ],
+  "checks": {
+    "(dummy target: Damage stat unchanged)|Arachnophobia": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(dummy target: Damage stat unchanged)|ArachnophobiaLesser": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(dummy target: Damage stat unchanged)|Bloodsucker": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "(dummy target: Damage stat unchanged)|MothDebuff": {
+      "n": 24,
+      "pass": 24,
+      "rate": 100
+    },
+    "(dummy target: Damage stat unchanged)|MothProjectile": {
+      "n": 42,
+      "pass": 42,
+      "rate": 100
+    },
+    "(equipment buff, no AbilityType)|ArenaEquipmentAegisOfSymphonyBuff": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "(equipment buff, no AbilityType)|ArenaEquipmentAegisOfSymphonyLastStand": {
+      "n": 14,
+      "pass": 14,
+      "rate": 100
+    },
+    "(equipment buff, no AbilityType)|ArenaEquipmentHeartOfBoulderPassBuff": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "(equipment buff, no AbilityType)|ArenaEquipmentHeartOfBoulderPassInvulnerableBuff": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "(equipment buff, no AbilityType)|ArenaEquipmentQuickbladeBuff": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "(equipment buff, no AbilityType)|Haste": {
+      "n": 12,
+      "pass": 12,
+      "rate": 100
+    },
+    "(equipment buff, no AbilityType)|Slow": {
+      "n": 11,
+      "pass": 11,
+      "rate": 100
+    },
+    "(mixed)|damage": {
+      "n": 14,
+      "pass": 14,
+      "rate": 100
+    },
+    "(mixed)|energy": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "(mixed)|heal": {
+      "n": 38,
+      "pass": 37,
+      "rate": 97.37
+    },
+    "(mixed)|heal(other changes this tick)": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "(none predicted)|damage": {
+      "n": 57,
+      "pass": 0,
+      "rate": 0
+    },
+    "(none predicted)|energy": {
+      "n": 126,
+      "pass": 0,
+      "rate": 0
+    },
+    "(not visible to the recorder)|Arachnophobia buff": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "(not visible to the recorder)|ArachnophobiaLesser buff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(not visible to the recorder)|Infest Heal": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "(not visible to the recorder)|Infest buff": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "(not visible to the recorder)|LesserMothProjectile Heal": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "(not visible to the recorder)|LesserMothProjectile buff": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "(not visible to the recorder)|MothBuff Heal": {
+      "n": 94,
+      "pass": 94,
+      "rate": 100
+    },
+    "(not visible to the recorder)|MothDebuff Heal": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "(not visible to the recorder)|MothProjectile Heal": {
+      "n": 33,
+      "pass": 33,
+      "rate": 100
+    },
+    "(not visible to the recorder)|MothProjectile buff": {
+      "n": 31,
+      "pass": 31,
+      "rate": 100
+    },
+    "(not visible to the recorder)|Queen Heal": {
+      "n": 14,
+      "pass": 14,
+      "rate": 100
+    },
+    "(not visible to the recorder)|Queen buff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(not visible to the recorder)|Swarm Shield": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(target at full health)|(mixed) heal": {
+      "n": 32,
+      "pass": 32,
+      "rate": 100
+    },
+    "(target at full health)|Bloodsucker heal": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(target at full health)|Infest heal": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "(target at full health)|InfestAllyBuff heal": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "(target at full health)|LesserMothProjectile heal": {
+      "n": 36,
+      "pass": 36,
+      "rate": 100
+    },
+    "(target at full health)|MothBuff heal": {
+      "n": 727,
+      "pass": 727,
+      "rate": 100
+    },
+    "(target at full health)|MothDebuff heal": {
+      "n": 243,
+      "pass": 243,
+      "rate": 100
+    },
+    "(target at full health)|MothProjectile heal": {
+      "n": 1207,
+      "pass": 1207,
+      "rate": 100
+    },
+    "(target at full health)|Queen heal": {
+      "n": 329,
+      "pass": 329,
+      "rate": 100
+    },
+    "(target at full health)|ScarabBuff heal": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "(target killed by the hit)|Arachnophobia buff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(target killed by the hit)|Bloodsucker buff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(target killed by the hit)|MothProjectile buff": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "(target killed by the hit)|Queen buff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "ArachnophobiaLesser|buff:Panic": {
+      "n": 50,
+      "pass": 49,
+      "rate": 98
+    },
+    "ArachnophobiaLesser|damage": {
+      "n": 50,
+      "pass": 50,
+      "rate": 100
+    },
+    "ArachnophobiaLesser|duration:Panic": {
+      "n": 49,
+      "pass": 49,
+      "rate": 100
+    },
+    "ArachnophobiaLesser|energy": {
+      "n": 44,
+      "pass": 44,
+      "rate": 100
+    },
+    "Arachnophobia|buff:Panic": {
+      "n": 61,
+      "pass": 55,
+      "rate": 90.16
+    },
+    "Arachnophobia|damage": {
+      "n": 60,
+      "pass": 54,
+      "rate": 90
+    },
+    "Arachnophobia|duration:Panic": {
+      "n": 55,
+      "pass": 55,
+      "rate": 100
+    },
+    "Arachnophobia|energy": {
+      "n": 55,
+      "pass": 51,
+      "rate": 92.73
+    },
+    "Arachnophobia|spawn:ArachnophobiaLesser": {
+      "n": 247,
+      "pass": 246,
+      "rate": 99.6
+    },
+    "Arachnophobia|spawn:ArachnophobiaLesser target within 0.1": {
+      "n": 246,
+      "pass": 228,
+      "rate": 92.68
+    },
+    "Bloodsucker|damage": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "Bloodsucker|duration:Knockback": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "Bloodsucker|energy": {
+      "n": 9,
+      "pass": 9,
+      "rate": 100
+    },
+    "Bloodsucker|flight:hit": {
+      "n": 11,
+      "pass": 11,
+      "rate": 100
+    },
+    "Bloodsucker|flight:other(consistent)": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "Bloodsucker|flight:rangeEnd": {
+      "n": 3,
+      "pass": 2,
+      "rate": 66.67
+    },
+    "Bloodsucker|heal": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "Bloodsucker|knockback:Knockback": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "Bloodsucker|knockback:targetWithin0.35": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "InfestAllyBuff|heal": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "InfestEnemyDebuff|damage": {
+      "n": 17,
+      "pass": 16,
+      "rate": 94.12
+    },
+    "InfestingBuff|spawn:InfestSecond": {
+      "n": 72,
+      "pass": 72,
+      "rate": 100
+    },
+    "Infest|buff:InfestAllyBuff": {
+      "n": 23,
+      "pass": 22,
+      "rate": 95.65
+    },
+    "Infest|buff:InfestEnemyDebuff": {
+      "n": 37,
+      "pass": 34,
+      "rate": 91.89
+    },
+    "Infest|buff:InfestingBuff": {
+      "n": 64,
+      "pass": 63,
+      "rate": 98.44
+    },
+    "Infest|buff:RecastBuff": {
+      "n": 64,
+      "pass": 63,
+      "rate": 98.44
+    },
+    "Infest|duration:InfestAllyBuff": {
+      "n": 22,
+      "pass": 22,
+      "rate": 100
+    },
+    "Infest|duration:InfestEnemyDebuff": {
+      "n": 34,
+      "pass": 34,
+      "rate": 100
+    },
+    "Infest|duration:InfestingBuff": {
+      "n": 63,
+      "pass": 63,
+      "rate": 100
+    },
+    "Infest|duration:RecastBuff": {
+      "n": 63,
+      "pass": 63,
+      "rate": 100
+    },
+    "Infest|heal": {
+      "n": 14,
+      "pass": 14,
+      "rate": 100
+    },
+    "Infest|heal(other changes this tick)": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "LesserMothProjectile|buff:MothBuff": {
+      "n": 27,
+      "pass": 23,
+      "rate": 85.19
+    },
+    "LesserMothProjectile|buff:MothDebuff": {
+      "n": 71,
+      "pass": 62,
+      "rate": 87.32
+    },
+    "LesserMothProjectile|damage": {
+      "n": 62,
+      "pass": 62,
+      "rate": 100
+    },
+    "LesserMothProjectile|flight:hit": {
+      "n": 107,
+      "pass": 89,
+      "rate": 83.18
+    },
+    "LesserMothProjectile|flight:other(consistent)": {
+      "n": 13,
+      "pass": 9,
+      "rate": 69.23
+    },
+    "LesserMothProjectile|flight:rangeEnd": {
+      "n": 18,
+      "pass": 11,
+      "rate": 61.11
+    },
+    "LesserMothProjectile|heal": {
+      "n": 46,
+      "pass": 41,
+      "rate": 89.13
+    },
+    "LesserMothProjectile|heal(other changes this tick)": {
+      "n": 21,
+      "pass": 21,
+      "rate": 100
+    },
+    "MothBuff|heal": {
+      "n": 787,
+      "pass": 776,
+      "rate": 98.6
+    },
+    "MothBuff|heal(other changes this tick)": {
+      "n": 108,
+      "pass": 108,
+      "rate": 100
+    },
+    "MothDebuff|damage": {
+      "n": 602,
+      "pass": 564,
+      "rate": 93.69
+    },
+    "MothDebuff|heal": {
+      "n": 325,
+      "pass": 324,
+      "rate": 99.69
+    },
+    "MothDebuff|heal(other changes this tick)": {
+      "n": 43,
+      "pass": 43,
+      "rate": 100
+    },
+    "MothProjectile|buff:MothBuff": {
+      "n": 990,
+      "pass": 989,
+      "rate": 99.9
+    },
+    "MothProjectile|buff:MothDebuff": {
+      "n": 380,
+      "pass": 364,
+      "rate": 95.79
+    },
+    "MothProjectile|damage": {
+      "n": 400,
+      "pass": 399,
+      "rate": 99.75
+    },
+    "MothProjectile|energy": {
+      "n": 876,
+      "pass": 864,
+      "rate": 98.63
+    },
+    "MothProjectile|flight:hit": {
+      "n": 1479,
+      "pass": 1363,
+      "rate": 92.16
+    },
+    "MothProjectile|flight:other(consistent)": {
+      "n": 144,
+      "pass": 138,
+      "rate": 95.83
+    },
+    "MothProjectile|flight:rangeEnd": {
+      "n": 810,
+      "pass": 761,
+      "rate": 93.95
+    },
+    "MothProjectile|heal": {
+      "n": 1090,
+      "pass": 1078,
+      "rate": 98.9
+    },
+    "MothProjectile|heal(other changes this tick)": {
+      "n": 100,
+      "pass": 100,
+      "rate": 100
+    },
+    "QueenThrow|spawn:Queen": {
+      "n": 218,
+      "pass": 216,
+      "rate": 99.08
+    },
+    "QueenThrow|spawn:Queen position within 0.35": {
+      "n": 216,
+      "pass": 216,
+      "rate": 100
+    },
+    "Queen|buff:Panic": {
+      "n": 25,
+      "pass": 19,
+      "rate": 76
+    },
+    "Queen|buff:Swarm": {
+      "n": 216,
+      "pass": 216,
+      "rate": 100
+    },
+    "Queen|damage": {
+      "n": 28,
+      "pass": 26,
+      "rate": 92.86
+    },
+    "Queen|duration:Panic": {
+      "n": 19,
+      "pass": 18,
+      "rate": 94.74
+    },
+    "Queen|duration:Swarm": {
+      "n": 216,
+      "pass": 216,
+      "rate": 100
+    },
+    "Queen|heal": {
+      "n": 387,
+      "pass": 385,
+      "rate": 99.48
+    },
+    "Queen|heal(other changes this tick)": {
+      "n": 107,
+      "pass": 107,
+      "rate": 100
+    },
+    "ScarabBuff|heal": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "ScarabDebuff|damage": {
+      "n": 51,
+      "pass": 51,
+      "rate": 100
+    },
+    "ScarabProjectile|buff:ScarabBuff": {
+      "n": 4,
+      "pass": 3,
+      "rate": 75
+    },
+    "ScarabProjectile|buff:ScarabDebuff": {
+      "n": 17,
+      "pass": 17,
+      "rate": 100
+    },
+    "ScarabProjectile|damage": {
+      "n": 17,
+      "pass": 17,
+      "rate": 100
+    },
+    "ScarabProjectile|duration:Knockback": {
+      "n": 17,
+      "pass": 17,
+      "rate": 100
+    },
+    "ScarabProjectile|flight:hit": {
+      "n": 21,
+      "pass": 16,
+      "rate": 76.19
+    },
+    "ScarabProjectile|flight:other(consistent)": {
+      "n": 5,
+      "pass": 4,
+      "rate": 80
+    },
+    "ScarabProjectile|flight:rangeEnd": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "ScarabProjectile|heal": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "ScarabProjectile|heal(other changes this tick)": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "ScarabProjectile|knockback:Knockback": {
+      "n": 17,
+      "pass": 17,
+      "rate": 100
+    },
+    "ScarabProjectile|knockback:targetWithin0.35": {
+      "n": 17,
+      "pass": 17,
+      "rate": 100
+    },
+    "Swarm|shield": {
+      "n": 117,
+      "pass": 116,
+      "rate": 99.15
+    },
+    "Swarm|spawn:LesserMothProjectile": {
+      "n": 150,
+      "pass": 128,
+      "rate": 85.33
+    },
+    "Swarm|spawn:LesserMothProjectile position within 0.35": {
+      "n": 128,
+      "pass": 111,
+      "rate": 86.72
+    },
+    "recall:ArachnophobiaLesser|explained": {
+      "n": 247,
+      "pass": 246,
+      "rate": 99.6
+    },
+    "recall:InfestAllyBuff|explained": {
+      "n": 34,
+      "pass": 22,
+      "rate": 64.71
+    },
+    "recall:InfestEnemyDebuff|explained": {
+      "n": 34,
+      "pass": 34,
+      "rate": 100
+    },
+    "recall:InfestSecond|explained": {
+      "n": 72,
+      "pass": 72,
+      "rate": 100
+    },
+    "recall:InfestingBuff|explained": {
+      "n": 72,
+      "pass": 63,
+      "rate": 87.5
+    },
+    "recall:Knockback|explained": {
+      "n": 25,
+      "pass": 25,
+      "rate": 100
+    },
+    "recall:LesserMothProjectile|explained": {
+      "n": 138,
+      "pass": 128,
+      "rate": 92.75
+    },
+    "recall:MothBuff|explained": {
+      "n": 1023,
+      "pass": 1012,
+      "rate": 98.92
+    },
+    "recall:MothDebuff|explained": {
+      "n": 434,
+      "pass": 426,
+      "rate": 98.16
+    },
+    "recall:Panic|explained": {
+      "n": 134,
+      "pass": 123,
+      "rate": 91.79
+    },
+    "recall:Queen|explained": {
+      "n": 218,
+      "pass": 216,
+      "rate": 99.08
+    },
+    "recall:RecastBuff|explained": {
+      "n": 72,
+      "pass": 63,
+      "rate": 87.5
+    },
+    "recall:ScarabBuff|explained": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "recall:ScarabDebuff|explained": {
+      "n": 17,
+      "pass": 17,
+      "rate": 100
+    },
+    "recall:Slow|explained": {
+      "n": 1,
+      "pass": 0,
+      "rate": 0
+    },
+    "recall:Swarm(cast: SwarmSingleTarget is not networked)|explained": {
+      "n": 118,
+      "pass": 118,
+      "rate": 100
+    },
+    "recall:Swarm|explained": {
+      "n": 217,
+      "pass": 216,
+      "rate": 99.54
+    }
+  },
+  "distributions": {
+    "ArachnophobiaLesser TargetPosition error (m)": {
+      "n": 246,
+      "median": 0.012,
+      "p90": 0.023,
+      "max": 4.562
+    },
+    "Bloodsucker Knockback TargetPosition error (m)": {
+      "n": 8,
+      "median": 0.088,
+      "p90": 0.303,
+      "max": 0.303
+    },
+    "QueenThrow Queen position error (m)": {
+      "n": 216,
+      "median": 0,
+      "p90": 0,
+      "max": 0
+    },
+    "ScarabProjectile Knockback TargetPosition error (m)": {
+      "n": 17,
+      "median": 0.051,
+      "p90": 0.122,
+      "max": 0.131
+    },
+    "Swarm LesserMothProjectile position error (m)": {
+      "n": 128,
+      "median": 0.01,
+      "p90": 0.615,
+      "max": 2.378
+    }
+  },
+  "failures": {
+    "MothProjectile|energy": [
+      "240325-063225 t2196 dEnergy 3 predicted 5 hits: MothProjectile-\u003e38:1(Psychopomp/t2) hp 191/200 rec 200 now 200",
+      "240725-044814 t2853 dEnergy 1 predicted 3.57142877578735 hits: MothProjectile-\u003e26:1(Vanguard/t2) hp 255/260 rec 260 now 256.5",
+      "240725-044814 t2871 dEnergy 2 predicted 5 hits: MothProjectile-\u003e26:1(Vanguard/t2) hp 251.5/260 rec 260 now 224",
+      "240725-044814 t3346 dEnergy 2 predicted 5 hits: MothProjectile-\u003e26:1(Vanguard/t2) hp 208/260 rec 239 now 211.5",
+      "240725-044814 t7709 dEnergy 1 predicted 4.2857141494751 hits: MothProjectile-\u003e728:2(Vanguard/t2) hp 247.5/260 rec 253.5 now 250",
+      "240725-044814 t7729 dEnergy 3 predicted 5 hits: MothProjectile-\u003e728:2(Vanguard/t2) hp 246/260 rec 253.5 now 249.5",
+      "240725-044814 t8457 dEnergy 3 predicted 5 hits: MothProjectile-\u003e728:2(Vanguard/t2) hp 209/260 rec 248 now 212.5",
+      "240725-044814 t14149 dEnergy 3 predicted 5 hits: MothProjectile-\u003e465:4(Vanguard/t2) hp 135/260 rec 175 now 138.5",
+      "240725-044814 t14220 dEnergy 2 predicted 5 hits: MothProjectile-\u003e465:4(Vanguard/t2) hp 112/260 rec 138.5 now 115.5",
+      "240725-044814 t15107 dEnergy 2 predicted 5 hits: MothProjectile-\u003e465:4(Vanguard/t2) hp 102/260 rec 118 now 105.5",
+      "240725-044814 t15688 dEnergy 3 predicted 5 hits: MothProjectile-\u003e465:4(Vanguard/t2) hp 68.8000030517578/260 rec 108.800003051758 now 72.3000030517578",
+      "240725-044814 t16773 dEnergy 2 predicted 5 hits: MothProjectile-\u003e465:4(Vanguard/t2) hp 35.7999992370605/260 rec 48.2999992370605 now 39.2999992370605"
+    ],
+    "MothProjectile|heal": [
+      "240325-063225 t2196 health rise 9 predicted +7 on 38:1",
+      "240325-063225 t2196 health rise 6 predicted +3 on 32:1",
+      "240325-063225 t11245 health rise 13.4 predicted +7 on 424:4",
+      "240325-063225 t11245 health rise 11 predicted +3 on 429:4",
+      "240325-063225 t14316 health rise 26 predicted +7 on 424:4",
+      "240725-044814 t5077 health rise 9 predicted +7 on 26:1",
+      "240725-044814 t10363 health rise 5 predicted +3 on 731:2",
+      "240725-044814 t16353 health rise 9 predicted +7 on 465:4",
+      "240725-044814 t16353 health rise 5 predicted +3 on 478:4",
+      "250728-055002 t2683 health rise 5 predicted +3 on 34:1",
+      "251029-045443 t2917 health rise 11.7 predicted +7 on 52:1",
+      "251029-045443 t6316 health rise 19 predicted +7 on 320:2"
+    ],
+    "LesserMothProjectile|flight:other(consistent)": [
+      "240325-063225 t2396 predicted Hit@81223 522:1",
+      "240725-044814 t10933 predicted Hit@368514 728:2",
+      "240725-044814 t15951 predicted Hit@537225 465:4",
+      "250728-065223 t16608 predicted Wall@553589"
+    ],
+    "LesserMothProjectile|flight:hit": [
+      "240325-063225 t2397 recorded hit 38:1 predicted Hit@81223 522:1",
+      "240325-063225 t18668 recorded hit 255:6 predicted none",
+      "240325-063225 t22483 recorded hit 350:8 predicted none",
+      "240725-044814 t3657 recorded hit 32:1 predicted Hit@123967 26:1",
+      "240725-044814 t3658 recorded hit 20:1 predicted Hit@123967 26:1",
+      "240725-044814 t4122 recorded hit 20:1 predicted Hit@139799 26:1",
+      "240725-044814 t4127 recorded hit 32:1 predicted Hit@139799 26:1",
+      "240725-044814 t10802 recorded hit 710:2 predicted Hit@364583 728:2",
+      "240725-044814 t10804 recorded hit 609:2 predicted Hit@364583 728:2",
+      "240725-044814 t14199 recorded hit 427:4 predicted Hit@478096 427:4",
+      "240725-044814 t15942 recorded hit 491:5 predicted Hit@537225 465:4",
+      "240725-044814 t15942 recorded hit 491:5 predicted Hit@537225 465:4"
+    ],
+    "LesserMothProjectile|buff:MothDebuff": [
+      "240325-063225 t2397 predicted MothDebuff on 26:1(Gunner/t1) live:ArenaInventoryManagerBuff/ArenaEquipmentQuickbladeBuff (MothDebuff); recorded owned spawns this tick: MothBuff-\u003e38:1",
+      "240325-063225 t12448 predicted MothDebuff on 421:4(Gunner/t1) live:ArenaInventoryManagerBuff/ArenaEquipmentQuickbladeBuff/ArenaEquipmentCircletOfPowerBuff/SoulBind (MothDebuff); recorded owned spawns this tick: MothBuff-\u003e424:4,MothDebuff-\u003e421:4",
+      "240724-045057 t3838 predicted MothDebuff on 32:1(Vanguard/t2) live:ArenaInventoryManagerBuff/SpiritLink/AdrenalineRushBuff (MothDebuff); recorded owned spawns this tick: MothDebuff-\u003e32:1",
+      "240725-044814 t4122 predicted MothDebuff on 20:1(Seeker/t1) live:ArenaInventoryManagerBuff/MothDebuff/NourishBuff/RecastBuff (MothDebuff); recorded owned spawns this tick: ",
+      "240725-044814 t13272 predicted MothDebuff on 415:4(Seeker/t1) live:ArenaInventoryManagerBuff/GradualSlow/RecastBuff (MothDebuff); recorded owned spawns this tick: MothDebuff-\u003e415:4",
+      "250728-065223 t16600 predicted MothDebuff on 162:7(Ravener/t1) live:ArenaInventoryManagerBuff/MothDebuff/ElectricShieldSecondary (MothDebuff); recorded owned spawns this tick: MothDebuff-\u003e162:7",
+      "251029-045443 t5521 predicted MothDebuff on 314:2(Vanguard/t2) live:ArenaInventoryManagerBuff/MothDebuff (MothDebuff); recorded owned spawns this tick: MothDebuff-\u003e314:2",
+      "251029-045443 t11381 predicted MothDebuff on 527:4(Vanguard/t2) live:ArenaInventoryManagerBuff/Toxin/MothDebuff/SpiritLink (MothDebuff); recorded owned spawns this tick: MothDebuff-\u003e527:4",
+      "251029-045443 t15149 predicted MothDebuff on 208:6(Psychopomp/t2) live:ArenaInventoryManagerBuff/Pixie/SpiritLink (MothDebuff); recorded owned spawns this tick: MothDebuff-\u003e208:6"
+    ],
+    "LesserMothProjectile|heal": [
+      "240325-063225 t2400 health rise 5 predicted +1 on 32:1",
+      "240725-044814 t4122 health rise 5 predicted +2 on 38:1",
+      "251029-045443 t5515 health rise 3 predicted +1 on 184:2",
+      "251029-045443 t11385 health rise 2 predicted +1 on 550:4",
+      "251029-045443 t15152 health rise 2 predicted +1 on 170:6"
+    ],
+    "recall:MothDebuff|explained": [
+      "240325-063225 t2400 MothDebuff on 26:1 ability QueenAbility",
+      "240325-063225 t8523 MothDebuff on 640:2 ability MothAbility",
+      "240725-044814 t4123 MothDebuff on 20:1 ability SwarmAbility",
+      "250728-065223 t13260 MothDebuff on 458:5 ability MothAbility",
+      "250728-065223 t16009 MothDebuff on 162:7 ability MothAbility",
+      "251029-045443 t12099 MothDebuff on 599:4 ability SwarmAbility",
+      "251029-045443 t12099 MothDebuff on 598:4 ability SwarmAbility",
+      "251029-045443 t12261 MothDebuff on 599:4 ability QueenAbility"
+    ],
+    "(none predicted)|damage": [
+      "240325-063225 t2455 dDamage 2 predicted 0 []",
+      "240325-063225 t2514 dDamage 2 predicted 0 []",
+      "240325-063225 t2573 dDamage 2 predicted 0 []",
+      "240325-063225 t22741 dDamage 2 predicted 0 []",
+      "240325-063225 t23264 dDamage 0.7 predicted 0 []",
+      "240325-063225 t23268 dDamage 0.5 predicted 0 []",
+      "240402-045454 t6028 dDamage 4.5 predicted 0 []",
+      "240402-045454 t6029 dDamage 0.5 predicted 0 []",
+      "240402-045454 t6066 dDamage 2 predicted 0 []",
+      "240402-045454 t6072 dDamage 0.5 predicted 0 []",
+      "240402-045454 t6321 dDamage 2 predicted 0 []",
+      "240402-045454 t6471 dDamage 2 predicted 0 []"
+    ],
+    "MothDebuff|damage": [
+      "240325-063225 t2458 dDamage 2 predicted 4 [MothDebuff:2-\u003e20:1(Gunner/t1)(tick), MothDebuff:2-\u003e26:1(Gunner/t1)(tick)]",
+      "240325-063225 t2517 dDamage 2 predicted 4 [MothDebuff:2-\u003e20:1(Gunner/t1)(tick), MothDebuff:2-\u003e26:1(Gunner/t1)(tick)]",
+      "240325-063225 t22740 dDamage 0 predicted 2 [MothDebuff:2-\u003e350:8(Gunner/t1)(tick)]",
+      "240402-045454 t6320 dDamage 0 predicted 2 [MothDebuff:2-\u003e139:2(Swordmaster/t1)(tick)]",
+      "240402-045454 t6470 dDamage 0 predicted 2 [MothDebuff:2-\u003e150:2(DragonLord/t1)(tick)]",
+      "240402-045454 t6837 dDamage 0 predicted 2 [MothDebuff:2-\u003e139:2(Swordmaster/t1)(tick)]",
+      "240402-045454 t6896 dDamage 0 predicted 2 [MothDebuff:2-\u003e139:2(Swordmaster/t1)(tick)]",
+      "240402-045454 t6955 dDamage 0 predicted 2 [MothDebuff:2-\u003e139:2(Swordmaster/t1)(tick)]",
+      "240725-044814 t3774 dDamage 0 predicted 2 [MothDebuff:2-\u003e32:1(Druid/t1)(tick)]",
+      "240725-044814 t3788 dDamage 0 predicted 2 [MothDebuff:2-\u003e20:1(Seeker/t1)(tick)]",
+      "240725-044814 t3833 dDamage 0 predicted 2 [MothDebuff:2-\u003e32:1(Druid/t1)(tick)]",
+      "240725-044814 t4181 dDamage 0 predicted 2 [MothDebuff:2-\u003e20:1(Seeker/t1)(tick)]"
+    ],
+    "MothBuff|heal": [
+      "240325-063225 t2643 health rise 14 predicted +2 on 38:1",
+      "240325-063225 t13386 health rise 7.5 predicted +2 on 424:4",
+      "240325-063225 t13386 health rise 15.5 predicted +2 on 429:4",
+      "240325-063225 t14077 health rise 7.5 predicted +2 on 424:4",
+      "240325-063225 t14077 health rise 7.5 predicted +2 on 429:4",
+      "240325-063225 t19379 health rise 5 predicted +2 on 291:6",
+      "240725-044814 t4330 health rise 18 predicted +2 on 26:1",
+      "250728-055002 t12011 health rise 8 predicted +2 on 547:4",
+      "250728-065223 t8217 health rise 10 predicted +2 on 290:3",
+      "250728-065223 t16126 health rise 10 predicted +2 on 210:7",
+      "251029-045443 t19860 health rise 6 predicted +2 on 893:7"
+    ],
+    "MothProjectile|flight:hit": [
+      "240325-063225 t6149 recorded hit 661:2 predicted Hit@206158 661:2",
+      "240325-063225 t7860 recorded hit 639:2 predicted none",
+      "240325-063225 t7877 recorded hit 639:2 predicted none",
+      "240325-063225 t7897 recorded hit 639:2 predicted none",
+      "240325-063225 t9017 recorded hit 640:2 predicted Hit@302666 563:2",
+      "240325-063225 t11700 recorded hit 424:4 predicted none",
+      "240325-063225 t12263 recorded hit 416:4 predicted Hit@412167 416:4",
+      "240325-063225 t12751 recorded hit 424:4 predicted Hit@428771 424:4",
+      "240325-063225 t13303 recorded hit 424:4 predicted none",
+      "240325-063225 t14001 recorded hit 166:6 predicted Hit@470378 166:6",
+      "240325-063225 t16638 recorded hit 255:6 predicted none",
+      "240325-063225 t16670 recorded hit 255:6 predicted none"
+    ],
+    "MothDebuff|heal": [
+      "240325-063225 t7092 health rise 8 predicted +2 on 647:2"
+    ],
+    "Infest|buff:InfestingBuff": [
+      "240325-063225 t7630 predicted InfestingBuff on 647:2(BloodPriest/t2) live:ArenaInventoryManagerBuff/ArenaEquipmentHeartOfBoulderPassBuff/ArenaEquipmentQuickbladeBuff/QueenRecastBuff/Haste/Infest (Infesting); recorded owned spawns this tick: InfestAllyBuff-\u003e639:2"
+    ],
+    "Infest|buff:RecastBuff": [
+      "240325-063225 t7630 predicted RecastBuff on 647:2(BloodPriest/t2) live:ArenaInventoryManagerBuff/ArenaEquipmentHeartOfBoulderPassBuff/ArenaEquipmentQuickbladeBuff/QueenRecastBuff/Haste/Infest (InfestRecast); recorded owned spawns this tick: InfestAllyBuff-\u003e639:2"
+    ],
+    "recall:RecastBuff|explained": [
+      "240325-063225 t7631 RecastBuff on 647:2 ability InfestAbility",
+      "240325-063225 t8603 RecastBuff on 647:2 ability InfestAbility",
+      "240725-044814 t4754 RecastBuff on 38:1 ability InfestAbility",
+      "240725-044814 t7383 RecastBuff on 731:2 ability InfestAbility",
+      "240725-044814 t9044 RecastBuff on 731:2 ability InfestAbility",
+      "240725-044814 t9364 RecastBuff on 731:2 ability InfestAbility",
+      "240725-044814 t13756 RecastBuff on 478:4 ability InfestAbility",
+      "250728-055002 t8176 RecastBuff on 676:2 ability InfestAbility",
+      "250728-065223 t9031 RecastBuff on 414:3 ability InfestAbility"
+    ],
+    "recall:InfestingBuff|explained": [
+      "240325-063225 t7631 InfestingBuff on 647:2 ability InfestAbility",
+      "240325-063225 t8603 InfestingBuff on 647:2 ability InfestAbility",
+      "240725-044814 t4754 InfestingBuff on 38:1 ability InfestAbility",
+      "240725-044814 t7383 InfestingBuff on 731:2 ability InfestAbility",
+      "240725-044814 t9044 InfestingBuff on 731:2 ability InfestAbility",
+      "240725-044814 t9364 InfestingBuff on 731:2 ability InfestAbility",
+      "240725-044814 t13756 InfestingBuff on 478:4 ability InfestAbility",
+      "250728-055002 t8176 InfestingBuff on 676:2 ability InfestAbility",
+      "250728-065223 t9031 InfestingBuff on 414:3 ability InfestAbility"
+    ],
+    "MothProjectile|flight:rangeEnd": [
+      "240325-063225 t7785 recorded rangeEnd predicted Hit@261526 640:2",
+      "240325-063225 t7806 recorded rangeEnd predicted Hit@262375 640:2",
+      "240325-063225 t7827 recorded rangeEnd predicted Hit@263088 640:2",
+      "240325-063225 t13554 recorded rangeEnd predicted Hit@455826 421:4",
+      "240325-063225 t14260 recorded rangeEnd predicted RangeEnd@479185",
+      "240325-063225 t17775 recorded rangeEnd predicted Hit@597726 260:6",
+      "240325-063225 t19491 recorded rangeEnd predicted Hit@654473 260:6",
+      "240325-063225 t19670 recorded rangeEnd predicted Hit@660438 260:6",
+      "240402-045454 t6676 recorded rangeEnd predicted Hit@224427 139:2",
+      "240402-050117 t14346 recorded rangeEnd predicted Hit@454502 318:4",
+      "240724-045057 t3531 recorded rangeEnd predicted Hit@119809 20:1",
+      "240724-045057 t4196 recorded rangeEnd predicted Hit@142341 856:1"
+    ],
+    "MothProjectile|buff:MothDebuff": [
+      "240325-063225 t8522 predicted MothDebuff on 640:2(Gunner/t1) live:ArenaInventoryManagerBuff/ArenaEquipmentWindWalkersBuff/ArenaEquipmentQuickbladeBuff/SoulBind/Haste/MothDebuff/Panic (MothDebuff); recorded owned spawns this tick: ",
+      "240325-063225 t13616 predicted MothDebuff on 416:4(Gunner/t1) live:ArenaInventoryManagerBuff/ArenaEquipmentAegisOfSymphonyBuff/ArenaEquipmentQuickbladeBuff/ExplosiveShellsChannel/MothDebuff (MothDebuff); recorded owned spawns this tick: ",
+      "240325-063225 t19376 predicted MothDebuff on 263:6(Gunner/t1) live:ArenaInventoryManagerBuff/ArenaEquipmentQuickbladeBuff/ArenaEquipmentWindWalkersBuff/SoulBind/MothDebuff/ExplosiveShellsChannel/ArenaEquipmentWindWalkersHasteBuff (MothDebuff); recorded owned spawns this tick: ",
+      "240725-044814 t3466 predicted MothDebuff on 763:1(MrStumpy/t1) live:NourishBuff (MothDebuff); recorded owned spawns this tick: ",
+      "240725-044814 t3486 predicted MothDebuff on 763:1(MrStumpy/t1) live:NourishBuff (MothDebuff); recorded owned spawns this tick: ",
+      "240725-044814 t13427 predicted MothDebuff on 720:4(MrStumpy/t1) live: (MothDebuff); recorded owned spawns this tick: ",
+      "240725-044814 t13822 predicted MothDebuff on 892:4(MrStumpy/t1) live: (MothDebuff); recorded owned spawns this tick: ",
+      "240725-044814 t13866 predicted MothDebuff on 892:4(MrStumpy/t1) live: (MothDebuff); recorded owned spawns this tick: ",
+      "240725-044814 t16803 predicted MothDebuff on 220:6(MrStumpy/t1) live: (MothDebuff); recorded owned spawns this tick: ",
+      "250728-055002 t3340 predicted MothDebuff on 513:1(HealthfulBarkMrStumpy/t2) live: (MothDebuff); recorded owned spawns this tick: ",
+      "250728-055002 t6731 predicted MothDebuff on 89:3(HealthfulBarkMrStumpy/t2) live: (MothDebuff); recorded owned spawns this tick: ",
+      "250728-055002 t6745 predicted MothDebuff on 89:3(HealthfulBarkMrStumpy/t2) live: (MothDebuff); recorded owned spawns this tick: "
+    ],
+    "recall:InfestAllyBuff|explained": [
+      "240325-063225 t8603 InfestAllyBuff on 208:4 ability InfestAbility",
+      "240325-063225 t22836 InfestAllyBuff on 71:9 ability InfestAbility",
+      "240402-045454 t4123 InfestAllyBuff on 858:1 ability InfestAbility",
+      "240402-045454 t7316 InfestAllyBuff on 758:2 ability InfestAbility",
+      "240724-045057 t3088 InfestAllyBuff on 503:1 ability InfestAbility",
+      "240725-044814 t4754 InfestAllyBuff on 361:2 ability InfestAbility",
+      "240725-044814 t7383 InfestAllyBuff on 879:2 ability InfestAbility",
+      "240725-044814 t9044 InfestAllyBuff on 550:3 ability InfestAbility",
+      "240725-044814 t9364 InfestAllyBuff on 599:3 ability InfestAbility",
+      "240725-044814 t13756 InfestAllyBuff on 868:4 ability InfestAbility",
+      "250728-055002 t8176 InfestAllyBuff on 102:4 ability InfestAbility",
+      "250728-065223 t9031 InfestAllyBuff on 673:4 ability InfestAbility"
+    ],
+    "Arachnophobia|damage": [
+      "240325-063225 t8950 dDamage 0 predicted 8 [Arachnophobia:8-\u003e563:2(Gunner/t1)(venom)]",
+      "240724-045057 t8601 dDamage 16 predicted 8 [Arachnophobia:8-\u003e261:2(Psychopomp/t2)(venom)]",
+      "240725-044814 t13340 dDamage 24 predicted 16 [Arachnophobia:8-\u003e720:4(MrStumpy/t1)(venom), Arachnophobia:8-\u003e692:4(RiteOfMap9Object/t0)(venom)]",
+      "240725-044814 t16272 dDamage 0 predicted 8 [Arachnophobia:8-\u003e415:4(Seeker/t1)(venom)]",
+      "250728-055002 t6929 dDamage 0 predicted 8 [Arachnophobia:8-\u003e711:2(Druid/t2)(venom)]",
+      "250728-065223 t7148 dDamage 0 predicted 8 [Arachnophobia:8-\u003e381:3(Psychopomp/t1)(venom)]"
+    ],
+    "Arachnophobia|energy": [
+      "240325-063225 t8950 dEnergy 0 predicted 5 hits: ",
+      "240724-045057 t8601 dEnergy 10 predicted 5 hits: ",
+      "250728-055002 t6929 dEnergy 0 predicted 5 hits: ",
+      "250728-065223 t7148 dEnergy 0 predicted 5 hits: "
+    ],
+    "recall:LesserMothProjectile|explained": [
+      "240325-063225 t9063 LesserMothProjectile ability SwarmAbility",
+      "240325-063225 t13467 LesserMothProjectile ability SwarmAbility",
+      "240325-063225 t13467 LesserMothProjectile ability SwarmAbility",
+      "240325-063225 t23047 LesserMothProjectile ability SwarmAbility",
+      "240725-044814 t9930 LesserMothProjectile ability SwarmAbility",
+      "240725-044814 t14195 LesserMothProjectile ability QueenAbility",
+      "250728-065223 t19300 LesserMothProjectile ability SwarmAbility",
+      "251029-045443 t7001 LesserMothProjectile ability QueenAbility",
+      "251029-045443 t11703 LesserMothProjectile ability SwarmAbility",
+      "251029-045443 t15149 LesserMothProjectile ability QueenAbility"
+    ],
+    "Queen|damage": [
+      "240325-063225 t11446 dDamage 0 predicted 16 [Queen:16-\u003e416:4(Gunner/t1)(end)]",
+      "240724-045057 t8035 dDamage 0 predicted 16 [Queen:16-\u003e336:2(Vanguard/t2)(end)]"
+    ],
+    "Queen|buff:Panic": [
+      "240325-063225 t11446 predicted Panic on 416:4(Gunner/t1) live:ArenaInventoryManagerBuff/ArenaEquipmentAegisOfSymphonyBuff/ArenaEquipmentQuickbladeBuff/RevolverShotRecharge (QueenPanic); recorded owned spawns this tick: ",
+      "240724-045057 t8035 predicted Panic on 336:2(Vanguard/t2) live:ArenaInventoryManagerBuff/MothDebuff/Panic (QueenPanic); recorded owned spawns this tick: ",
+      "240725-044814 t4836 predicted Panic on 419:2(MrStumpy/t1) live: (QueenPanic); recorded owned spawns this tick: ",
+      "240725-044814 t16146 predicted Panic on 800:5(MrStumpy/t1) live: (QueenPanic); recorded owned spawns this tick: ",
+      "240725-044814 t17357 predicted Panic on 11:6(MrStumpy/t1) live: (QueenPanic); recorded owned spawns this tick: ",
+      "250728-055002 t8222 predicted Panic on 155:4(MirrorImage/t2) live:MirrorImageTextBuff (QueenPanic); recorded owned spawns this tick: Panic-\u003e701:2"
+    ],
+    "ScarabProjectile|flight:other(consistent)": [
+      "240325-063225 t12838 predicted Hit@431724 421:4"
+    ],
+    "MothProjectile|flight:other(consistent)": [
+      "240325-063225 t13166 predicted Hit@442758 421:4",
+      "240325-063225 t13509 predicted Hit@454400 421:4",
+      "240325-063225 t13530 predicted Hit@455079 421:4",
+      "240402-050117 t14249 predicted Hit@451351 249:4",
+      "240725-044814 t4088 predicted Hit@138409 180:2",
+      "250728-065223 t4062 predicted Hit@137649 425:2"
+    ],
+    "(none predicted)|energy": [
+      "240325-063225 t13386 dEnergy 25 predicted 0 hits: ",
+      "240325-063225 t14077 dEnergy 25 predicted 0 hits: ",
+      "240325-063225 t17193 dEnergy 8 predicted 0 hits: ",
+      "240325-063225 t19557 dEnergy 60 predicted 0 hits: ",
+      "240325-063225 t22658 dEnergy 25 predicted 0 hits: ",
+      "240325-063225 t22765 dEnergy 8 predicted 0 hits: ",
+      "240325-063225 t22780 dEnergy 8 predicted 0 hits: ",
+      "240402-045454 t3184 dEnergy 25 predicted 0 hits: ",
+      "240402-045454 t3777 dEnergy 8 predicted 0 hits: ",
+      "240402-045454 t6744 dEnergy 25 predicted 0 hits: ",
+      "240402-045454 t8018 dEnergy 8 predicted 0 hits: ",
+      "240402-045454 t10044 dEnergy 25 predicted 0 hits: "
+    ],
+    "Arachnophobia|spawn:ArachnophobiaLesser target within 0.1": [
+      "240325-063225 t13594 err 2.15",
+      "240325-063225 t13941 err 1.09",
+      "240325-063225 t16776 err 0.40",
+      "240325-063225 t17458 err 0.47",
+      "240325-063225 t22390 err 1.64",
+      "240402-045454 t2628 err 0.65",
+      "240402-045454 t3581 err 1.91",
+      "240402-045454 t4140 err 0.96",
+      "240724-045057 t8310 err 0.42",
+      "240724-045057 t14379 err 0.97",
+      "240725-044814 t4164 err 1.04",
+      "250728-065223 t9933 err 2.23"
+    ],
+    "Swarm|spawn:LesserMothProjectile position within 0.35": [
+      "240325-063225 t16890 err 1.20",
+      "240325-063225 t18126 err 0.59",
+      "240724-045057 t3837 err 0.76",
+      "240724-045057 t14356 err 1.73",
+      "240725-044814 t10915 err 1.96",
+      "240725-044814 t14195 err 0.42",
+      "240725-044814 t15454 err 0.64",
+      "240725-044814 t15454 err 0.81",
+      "240725-044814 t17260 err 0.51",
+      "250728-055002 t8635 err 1.27",
+      "250728-055002 t8635 err 1.99",
+      "251029-045443 t7306 err 0.62"
+    ],
+    "Swarm|spawn:LesserMothProjectile": [
+      "240325-063225 t18126 predicted LesserMothProjectile at {X:-1.465927 Y:-3.489697} (scatter); owned spawns this tick: LesserMothProjectile,LesserMothProjectile",
+      "240325-063225 t18665 predicted LesserMothProjectile at {X:1.98846 Y:-0.7650959} (scatter); owned spawns this tick: LesserMothProjectile,LesserMothProjectile,LesserMothProjectile",
+      "240724-045057 t14356 predicted LesserMothProjectile at {X:-9.584982 Y:-14.77086} (scatter); owned spawns this tick: LesserMothProjectile",
+      "240725-044814 t3724 predicted LesserMothProjectile at {X:-7.252571 Y:-8.980435} (scatter); owned spawns this tick: MothBuff,LesserMothProjectile,LesserMothProjectile,LesserMothProjectile",
+      "240725-044814 t4121 predicted LesserMothProjectile at {X:0.5559151 Y:-6.753109} (scatter); owned spawns this tick: LesserMothProjectile,MothBuff,LesserMothProjectile,LesserMothProjectile",
+      "240725-044814 t10915 predicted LesserMothProjectile at {X:-2.809374 Y:4.660889} (scatter); owned spawns this tick: LesserMothProjectile,LesserMothProjectile,LesserMothProjectile",
+      "240725-044814 t10915 predicted LesserMothProjectile at {X:-1.83516 Y:2.914799} (scatter); owned spawns this tick: LesserMothProjectile,LesserMothProjectile,LesserMothProjectile",
+      "240725-044814 t13271 predicted LesserMothProjectile at {X:0.03205512 Y:1.666669} (scatter); owned spawns this tick: LesserMothProjectile,LesserMothProjectile,LesserMothProjectile",
+      "240725-044814 t15941 predicted LesserMothProjectile at {X:-0.2598647 Y:-0.5333087} (scatter); owned spawns this tick: LesserMothProjectile,LesserMothProjectile,LesserMothProjectile",
+      "240725-044814 t17260 predicted LesserMothProjectile at {X:-0.08649147 Y:1.326093} (scatter); owned spawns this tick: LesserMothProjectile",
+      "240725-044814 t17260 predicted LesserMothProjectile at {X:-1.160948 Y:0.8038074} (scatter); owned spawns this tick: LesserMothProjectile",
+      "250728-055002 t8635 predicted LesserMothProjectile at {X:4.477674 Y:1.610292} (scatter); owned spawns this tick: LesserMothProjectile,LesserMothProjectile,LesserMothProjectile"
+    ],
+    "LesserMothProjectile|buff:MothBuff": [
+      "240325-063225 t22477 predicted MothBuff on 189:7(Psychopomp/t2) live:ArenaInventoryManagerBuff/ArenaEquipmentAegisOfSymphonyBuff/ArenaEquipmentTrinketOfEnergyBuff/MothBuff (MothBuff); recorded owned spawns this tick: MothBuff-\u003e189:7",
+      "240725-044814 t4122 predicted MothBuff on 180:2(Queen/t2) live:WarShoutShield/MothBuff (MothBuff); recorded owned spawns this tick: ",
+      "240725-044814 t7697 predicted MothBuff on 728:2(Vanguard/t2) live:ArenaInventoryManagerBuff/DisablingTrapDebuff/Immobilize/MothBuff/SeekersMarkBuff/Slow (MothBuff); recorded owned spawns this tick: MothBuff-\u003e728:2",
+      "251029-045443 t11380 predicted MothBuff on 584:4(Astronomer/t1) live:ArenaInventoryManagerBuff/MothBuff/Stun/SoulBind (MothBuff); recorded owned spawns this tick: MothBuff-\u003e584:4"
+    ],
+    "Infest|buff:InfestAllyBuff": [
+      "240325-063225 t22836 predicted InfestAllyBuff on 189:7(Psychopomp/t2) live:ArenaInventoryManagerBuff/ArenaEquipmentAegisOfSymphonyBuff/ArenaEquipmentTrinketOfEnergyBuff/MothBuff/Immobilize/DriveDebuff/SpiritLink (InfestAlly); recorded owned spawns this tick: InfestingBuff-\u003e359:8,RecastBuff-\u003e359:8,InfestAllyBuff-\u003e71:9"
+    ],
+    "Bloodsucker|flight:rangeEnd": [
+      "240402-045454 t3310 recorded rangeEnd predicted Hit@112027 627:1"
+    ],
+    "Infest|buff:InfestEnemyDebuff": [
+      "240402-045454 t4123 predicted InfestEnemyDebuff on 38:1(Swordmaster/t1) live:ArenaInventoryManagerBuff (InfestEnemy); recorded owned spawns this tick: InfestingBuff-\u003e32:1,RecastBuff-\u003e32:1,InfestAllyBuff-\u003e858:1",
+      "240402-045454 t7316 predicted InfestEnemyDebuff on 150:2(DragonLord/t1) live:ArenaInventoryManagerBuff/FlamingPearlsBuff/AscensionBuff (InfestEnemy); recorded owned spawns this tick: InfestingBuff-\u003e174:2,RecastBuff-\u003e174:2,InfestAllyBuff-\u003e758:2",
+      "240724-045057 t3088 predicted InfestEnemyDebuff on 32:1(Vanguard/t2) live:ArenaInventoryManagerBuff/MothDebuff/ValiantLeap (InfestEnemy); recorded owned spawns this tick: InfestingBuff-\u003e38:1,RecastBuff-\u003e38:1,InfestAllyBuff-\u003e503:1"
+    ],
+    "Queen|duration:Panic": [
+      "240402-045454 t4140 recorded 2 predicted 1.2"
+    ],
+    "Arachnophobia|buff:Panic": [
+      "240402-045454 t4140 predicted Panic on 38:1(Swordmaster/t1) live:ArenaInventoryManagerBuff (Panic); recorded owned spawns this tick: Panic-\u003e38:1",
+      "240725-044814 t13340 predicted Panic on 720:4(MrStumpy/t1) live: (Panic); recorded owned spawns this tick: Panic-\u003e427:4",
+      "240725-044814 t16272 predicted Panic on 415:4(Seeker/t1) live:ArenaInventoryManagerBuff/NourishBuff/RecastBuff/Haste (Panic); recorded owned spawns this tick: ",
+      "250728-055002 t6929 predicted Panic on 711:2(Druid/t2) live:ArenaInventoryManagerBuff/MothDebuff/HeartsBuff/NourishBuff (Panic); recorded owned spawns this tick: ",
+      "250728-065223 t7148 predicted Panic on 381:3(Psychopomp/t1) live:ArenaInventoryManagerBuff (Panic); recorded owned spawns this tick: ",
+      "251029-045443 t19962 predicted Panic on 865:7(Vanguard/t2) live:ArenaInventoryManagerBuff/MothDebuff (Panic); recorded owned spawns this tick: "
+    ],
+    "InfestEnemyDebuff|damage": [
+      "240402-045454 t6065 dDamage 0 predicted 2 [InfestEnemyDebuff:2-\u003e139:2(Swordmaster/t1)(Defiler)]"
+    ],
+    "Queen|heal": [
+      "240402-050117 t14399 health rise 18 predicted +2 on 38:2",
+      "250728-055002 t7106 health rise 4.5 predicted +2 on 577:2"
+    ],
+    "QueenThrow|spawn:Queen": [
+      "240724-045057 t1189 predicted Queen at {X:-14.32 Y:-21.91} (Queen); owned spawns this tick: QueenRecastBuff",
+      "250728-065223 t1993 predicted Queen at {X:15.52 Y:0.2} (Queen); owned spawns this tick: QueenRecastBuff"
+    ],
+    "recall:MothBuff|explained": [
+      "240724-045057 t6756 MothBuff on 306:2 ability MothAbility",
+      "240724-045057 t6801 MothBuff on 306:2 ability MothAbility",
+      "240725-044814 t4123 MothBuff on 180:2 ability SwarmAbility",
+      "240725-044814 t9095 MothBuff on 728:2 ability MothAbility",
+      "250728-065223 t7039 MothBuff on 290:3 ability MothAbility",
+      "250728-065223 t7977 MothBuff on 411:3 ability MothAbility",
+      "250728-065223 t9958 MothBuff on 252:5 ability MothAbility",
+      "250728-065223 t15149 MothBuff on 210:7 ability MothAbility",
+      "250728-065223 t16666 MothBuff on 167:7 ability MothAbility",
+      "251029-045443 t12806 MothBuff on 547:4 ability MothAbility",
+      "251029-045443 t12895 MothBuff on 547:4 ability MothAbility"
+    ],
+    "recall:Panic|explained": [
+      "240724-045057 t7684 Panic on 261:2 ability QueenAbility",
+      "240724-045057 t8601 Panic on 336:2 ability ArachnophobiaEggCarrierAbility",
+      "240724-045057 t13767 Panic on 555:3 ability ArachnophobiaEggCarrierAbility",
+      "240724-045057 t15361 Panic on 569:3 ability QueenAbility",
+      "240725-044814 t13340 Panic on 427:4 ability ArachnophobiaEggCarrierAbility",
+      "240725-044814 t13992 Panic on 415:4 ability ArachnophobiaEggCarrierAbility",
+      "250728-065223 t3438 Panic on 52:1 ability ArachnophobiaEggCarrierAbility",
+      "251029-045443 t7940 Panic on 314:2 ability ArachnophobiaEggCarrierAbility",
+      "251029-045443 t15596 Panic on 258:6 ability QueenAbility",
+      "251029-045443 t16564 Panic on 258:6 ability ArachnophobiaEggCarrierAbility",
+      "251029-045443 t19963 Panic on 865:7 ability ArachnophobiaEggCarrierAbility"
+    ],
+    "LesserMothProjectile|flight:rangeEnd": [
+      "240724-045057 t14368 recorded rangeEnd predicted Hit@461236 549:3",
+      "240725-044814 t3666 recorded rangeEnd predicted Hit@123967 26:1",
+      "240725-044814 t9942 recorded rangeEnd predicted Hit@335120 728:2",
+      "240725-044814 t10811 recorded rangeEnd predicted Hit@364583 728:2",
+      "240725-044814 t10952 recorded rangeEnd predicted Hit@368514 728:2",
+      "240725-044814 t13283 recorded rangeEnd predicted Hit@446707 465:4",
+      "240725-044814 t16355 recorded rangeEnd predicted Hit@550849 465:4"
+    ],
+    "ScarabProjectile|flight:hit": [
+      "240724-045057 t16209 recorded hit 549:3 predicted none",
+      "250728-055002 t7554 recorded hit 518:3 predicted Hit@248072 518:3",
+      "250728-055002 t7587 recorded hit 577:2 predicted none",
+      "250728-055002 t11326 recorded hit 530:4 predicted none",
+      "251029-045443 t7143 recorded hit 184:2 predicted Hit@239921 314:2"
+    ],
+    "recall:Queen|explained": [
+      "250728-055002 t708 Queen ability 0",
+      "250728-055002 t11573 Queen ability 0"
+    ],
+    "MothProjectile|damage": [
+      "250728-055002 t10780 dDamage 12 predicted 10 [MothProjectile:10-\u003e159:5(RiteOfBonesObject/t0)]"
+    ],
+    "ArachnophobiaLesser|buff:Panic": [
+      "250728-055002 t12242 predicted Panic on 174:6(HealthfulBarkMrStumpy/t2) live: (Panic); recorded owned spawns this tick: Panic-\u003e494:4"
+    ],
+    "MothProjectile|buff:MothBuff": [
+      "250728-065223 t7974 predicted MothBuff on 411:3(Gunner/t2) live:ArenaInventoryManagerBuff/Slow/Silence (MothBuff); recorded owned spawns this tick: "
+    ],
+    "recall:Slow|explained": [
+      "250728-065223 t10044 Slow on 383:3 ability MountAbility"
+    ],
+    "Swarm|shield": [
+      "251029-045443 t5740 shield rise 0 predicted +28 on 326:2"
+    ],
+    "ScarabProjectile|buff:ScarabBuff": [
+      "251029-045443 t7143 predicted ScarabBuff on 184:2(BloodPriest/t1) live:ArenaInventoryManagerBuff/ScarabPackBuff (ScarabBuff); recorded owned spawns this tick: "
+    ],
+    "(mixed)|heal": [
+      "251029-045443 t11381 health rise 6 predicted +4 on 550:4"
+    ],
+    "recall:Swarm|explained": [
+      "251029-045443 t12224 Swarm on 844:5 ability QueenAbility"
+    ],
+    "Arachnophobia|spawn:ArachnophobiaLesser": [
+      "251029-045443 t19962 predicted ArachnophobiaLesser at {X:2.98 Y:-2.04} (EggCarrier); owned spawns this tick: "
+    ],
+    "recall:ArachnophobiaLesser|explained": [
+      "251029-045443 t19965 ArachnophobiaLesser ability ArachnophobiaEggCarrierAbility"
+    ]
+  },
+  "scripts": [
+    {
+      "script": "MothScript",
+      "types": [
+        "MothProjectile",
+        "LesserMothProjectile",
+        "ShieldScatterProjectile",
+        "ScatterProjectile"
+      ],
+      "mechanism": "Projectile flight; enemy: Damage+EnergyGain+MothDebuff; ally: Healing+MothBuff; owner SelfHealing"
+    },
+    {
+      "script": "MothTicksScript",
+      "types": [
+        "MothDebuff",
+        "MothBuff"
+      ],
+      "mechanism": "Ticks (TickCount over Duration): MothDebuff Drain damage, MothBuff Healing per tick"
+    },
+    {
+      "script": "ArachnophobiaScript",
+      "types": [
+        "Arachnophobia",
+        "ArachnophobiaLesser"
+      ],
+      "mechanism": "Throw arc; landing: Radius enemies Panic DebuffDuration(+SpiderlingVenom), venom Damage, EnergyGain; EggCarrier lesser egg"
+    },
+    {
+      "script": "QueenThrowScript",
+      "types": [
+        "QueenThrow"
+      ],
+      "mechanism": "Throw (instant); removal: spawn Queen at TargetPosition"
+    },
+    {
+      "script": "QueenScript",
+      "types": [
+        "Queen"
+      ],
+      "mechanism": "summon; SwarmQueen Swarm shield on spawn; Ticks pulse Radius AreaDamage / AreaHealing"
+    },
+    {
+      "script": "SwarmScript",
+      "types": [
+        "Swarm"
+      ],
+      "mechanism": "shield ShieldAmount on the holder; end: scatter moths at characters within ScatterRadius (HeartOfTheSwarm: LesserMothProjectile)"
+    },
+    {
+      "script": "InfestScript",
+      "types": [
+        "Infest"
+      ],
+      "mechanism": "TravelBuff dash; contact: InfestingBuff + RecastBuff on Pestilus; ally InfestAllyBuff + Healing; enemy InfestEnemyDebuff"
+    },
+    {
+      "script": "InfestingBuffScript",
+      "types": [
+        "InfestingBuff"
+      ],
+      "mechanism": "end (recast or Duration): spawn SecondDash InfestSecond"
+    },
+    {
+      "script": "InfestTicksScript",
+      "types": [
+        "InfestEnemyDebuff",
+        "InfestAllyBuff"
+      ],
+      "mechanism": "Ticks; DefilerNew Damage/Healing split over TickCount"
+    },
+    {
+      "script": "BloodsuckerScript",
+      "types": [
+        "Bloodsucker"
+      ],
+      "mechanism": "Projectile flight; enemy Damage+EnergyGain+knockback; ally Healing, owner SelfDamage"
+    },
+    {
+      "script": "ScarabScript",
+      "types": [
+        "ScarabProjectile"
+      ],
+      "mechanism": "Projectile flight; enemy Damage+knockback+ScarabDebuff; ally Healing+ScarabBuff"
+    },
+    {
+      "script": "ScarabTicksScript",
+      "types": [
+        "ScarabDebuff",
+        "ScarabBuff"
+      ],
+      "mechanism": "Ticks: ScarabDebuff Damage, ScarabBuff Healing (measured split)"
+    }
+  ],
+  "findings": [
+    "Pestilus\u0027s retail folder is Characters\\BloodPriest (champion type BloodPriest 1649551456). No v410 recording has one; the 8 installed v409 recordings do (29 BloodPriest entities over the rounds; 3,501 releases: Moth Command 2,527, Arachnophobia 244, Queen 217, Infest 182, Hive Mind (QueenCommand) 147, Swarm 118, Scarab 33, Bloodsucker 20, Scarab Pack 12). Decoded with dataserver/data/v409 (NetworkSchema.LoadClient(data/v409, GameplayVersion 409)); constants from the v410 catalog (no BloodPriest constant changed 409-\u003e410). Old\\409\\ClientReplays has no BloodPriest.",
+    "Networked objects owned by a BloodPriest: MothProjectile 2,433, MothBuff 1,068, MothDebuff 438, Swarm 335, Arachnophobia 249, ArachnophobiaLesser 247, Queen 218, QueenThrow 218, QueenRecastBuff 220, LesserMothProjectile 138, Panic 136, Infest 119, InfestSecond 72, InfestingBuff 72, RecastBuff 72, InfestAllyBuff 37, InfestEnemyDebuff 35, ScarabProjectile 33, Knockback 25, Bloodsucker 20, ScarabDebuff 17, ScarabPackBuff 12. Never on the wire: QueenCommand, BrainBugCommand, InfestRecast, SwarmSingleTarget, ShieldScatterProjectile, ScatterProjectile, Vomit, BrainBugProjectile (no EX Bloodsucker / EX Arachnophobia releases in v409).",
+    "Moth Command: enemy hit Damage 10 + EnergyGain 5 + MothDebuff (a new one replaces the live one, payload 236468642); ally hit Healing 7 + MothBuff and EnergyGain 5 scaled by the healing actually done (heal room = min(MaxHealth, MaxRecoveryHealth) - Health; overheal gives no energy; unscaled 94.27%); the owner heals SelfHealing 3 on every hit. Moths heal and buff Pestilus\u0027s own Queen (ignoring the Queen: 95.1%). Rite objects (RiteOfEarthObject, team 0) take the damage but get no debuff. Hits on an ArenaDummy grant energy but do not raise Pestilus\u0027s Damage stat. Energy is synced as whole numbers (fractional predictions within 1 pass).",
+    "MothDebuff Drain 6 / MothBuff Healing 6 are totals over TickCount 3 (2 per tick every 2 s, not on impact; 6 per tick: 92.45%). Damage taken is amplified by the target\u0027s live AmplifyFactor buffs (InfestEnemyDebuff 0.25: 2.5 per tick), except the amplifying debuff\u0027s own ticks.",
+    "Arachnophobia lands on its removal tick (TimeUntilHit 0.9; lesser egg 1.0): enemies within Radius + their SpellCollisionRadius get Panic (DebuffDuration 1.5 + SpiderlingVenom 0.5 = 2.0 recorded) and venom Damage 8, EnergyGain 5 each. EggCarrier: ArachnophobiaLesser spawns on the same tick from the landing point to TP + 0.75 x (TP - SP) (246/247; target error median 0.012 m; 18 larger errors look like clamped arcs).",
+    "Queen: QueenThrow (TimeUntilHit 0) is removed one tick after its spawn and the Queen appears on that tick at TargetPosition (216/218, position error 0). SwarmQueen puts a 1.2 s Swarm (28 shield) on it. Each of its 8 ticks (Duration 5) heals allies within Radius 2.5 by Healing / TickCount = 2; enemies take no pulse damage. On natural expiry (removal payload LastTick, not when killed: KillerId) enemies within Radius take AreaDamage 16 and Panic 0.6 s + BroodmotherNew 0.6 = 1.2 s.",
+    "Swarm (SwarmSingleTarget is not networked; the Swarm buff is the cast result): ShieldAmount 28 for Duration 2.5. Only when the shield is broken (removal payload -194620140) and the owner has HeartOfTheSwarm, one LesserMothProjectile is spawned per character within ScatterRadius 7, starting 1 m (SpawnOffset) from the holder toward it (expiry gives no moths; scatter on expiry too: 91.69%). Without the rite no ShieldScatterProjectile appears on the wire.",
+    "Infest: the dash ends early on contact; InfestingBuff + RecastBuff (InfestRecast) on Pestilus, InfestAllyBuff + Healing 8 on an ally or InfestEnemyDebuff on an enemy, on the removal tick (occasionally InfestingBuff one tick after the ally buff). DefilerNew adds BonusDuration 0.5 to all four and Damage/Healing 10 over 5 ticks that run on the type Duration 2 (first tick at spawn+1). InfestingBuff\u0027s end (recast or Duration) spawns InfestSecond on the same tick (72/72).",
+    "Bloodsucker: Damage 30 + EnergyGain 10 + Knockback 0.8 m / 0.2 s along the projectile direction (TargetPosition error median 0.088 m with KnockbackRules input influence). Scarab: Damage 26 + knockback 0.8/0.2 + ScarabDebuff (24 over 4 ticks = 6 per tick, 51/51); ally Healing 26 + ScarabBuff.",
+    "Owned buffs without AbilityType (Haste 2 s on Pestilus + Slow 0.2 on the hit enemy, ArenaEquipment*) are Arena equipment effects, not kit objects; counted under \u0027(equipment buff, no AbilityType)\u0027.",
+    "Residuals: Projectile component flights (MothProjectile hit 1363/1479, rangeEnd 761/810: misses against moving/dashing targets; the component belongs to the projectile gate); Swarm scatter count (128/150: some characters in range get no moth); Queen expiry Panic 19/25; Infest contact detection (63/64 predicted, 12 InfestAllyBuff spawns not explained: contact geometry, slack 0.6 m); 38 MothDebuff tick damage mismatches on targets that died, left sight or had other damage modifiers.",
+    "Measured switches (kit table rate with the alternative): MothTickAmountPerTick=1 92.45, MothAllyEnergyScaled=0 94.27, MothIgnoresOwnQueen=1 95.1, SwarmScatterOnlyWhenBroken=0 91.69, QueenBurstOnlyOnExpiry=0 96.05, NoBuffsOnRiteObjects=0 95.99; defaults 96.47."
+  ],
+  "libraryRequests": [
+    "Effects/DamageResolver: damage taken x (1 + sum AmplifyFactor of the target\u0027s live buffs), excluding the amplifying buff\u0027s own ticks (InfestEnemyDebuff 0.25; Bloodsucker BuffType2 Amplify). The gate emulates it host-side; kits do not multiply.",
+    "Effects/energy: EnergyGain on ally heals scales with the healing actually done (room = min(MaxHealth, MaxRecoveryHealth) - Health). The Pestilus kit computes it via ctx.TryCharacter; a shared helper (KitApi or Effects) would serve every healer kit.",
+    "Score/Vitals: hits on ArenaDummy grant energy but do not raise the attacker\u0027s Damage stat; rite objects (RiteOf*) take damage but receive no buffs. Worth a shared rule in Vitals/Effects instead of per-kit checks.",
+    "Host (HOST-CONTRACT.md): map the retail removal payload -194620140 (shield depleted) to KitRemoveReason.Broken; Swarm scatters only on Broken.",
+    "Strikes/Throw: QueenThrow (TimeUntilHit 0) creates its CreateObject on the throw\u0027s removal tick at TargetPosition; the Throw component could create it so no kit script is needed.",
+    "Movement/TravelBuff: Infest contact (MaxHits 1, Radius 0.6, CollisionFrontOffset 0.1) ends the travel early; a Displacement contact event for TravelBuffs with MaxHits would replace the kit\u0027s nearest-character test at removal.",
+    "Net/replay tooling: kit gates on v409 evidence need NetworkSchema.LoadClient(dataserver/data/v409, GameplayVersion 409) for both ReplayReader and ReplayWorld; a shared replay-set helper (v409 + v410 files by champion) would avoid each gate re-implementing it."
+  ],
+  "notScored": "\u0027(not visible to the recorder)\u0027 rows are predictions whose owner or target was out of the recording client\u0027s sight; \u0027(none predicted)\u0027 / \u0027(mixed)\u0027 rows are stat rises with no or several predicted causes; \u0027(target at full health)\u0027 heals had no room. recall:* rows count recorded Pestilus-owned spawns explained by a prediction on the same tick."
+}

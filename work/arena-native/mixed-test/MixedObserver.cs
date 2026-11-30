@@ -64,6 +64,117 @@ public static partial class TrainingWireProfile
     static readonly bool iceLanceDrill=Array.IndexOf(mixedArgs,"-mixedIceLance")>=0;
     static readonly bool flashFreezeDrill=Array.IndexOf(mixedArgs,"-mixedFlashFreeze")>=0;
     static readonly bool prismDrill=Array.IndexOf(mixedArgs,"-mixedPrism")>=0;
+    static readonly bool kitCycleDrill=Array.IndexOf(mixedArgs,"-mixedKitCycle")>=0;
+    // Live isolated drills (-mixedDrillPlan <schedule.txt>, from mixed-test/drill_schedule.py). The host stages each drill
+    // (positions, loadout, preconditions) at the same schedule ages; this seat only sends the drill's timed inputs.
+    sealed class DrillInput{public int K,Seat,Age,Hold;public InputFlags Flags;public Vector2 Aim;public float Length;}
+    sealed class DrillWindow{public int K,Start,Window;public Vector2[] Face=new Vector2[6];}
+    static readonly List<DrillWindow> drillWindows=new List<DrillWindow>();
+    static readonly List<DrillInput> drillInputs=new List<DrillInput>();
+    static readonly string drillPlan=LoadDrillPlan();
+    const int DrillSettle=30;
+    static string LoadDrillPlan()
+    {
+        int at=Array.IndexOf(mixedArgs,"-mixedDrillPlan");
+        if(at<0 || at+1>=mixedArgs.Length)return null;
+        var ic=CultureInfo.InvariantCulture;
+        foreach(var line in File.ReadAllLines(mixedArgs[at+1])){
+            var f=line.Split(new[]{' '},StringSplitOptions.RemoveEmptyEntries);if(f.Length<2)continue;
+            int k=int.Parse(f[1]);
+            if(f[0]=="drill"){var w=new DrillWindow{K=k,Start=int.Parse(f[3]),Window=int.Parse(f[4])};for(int i=0;i<6;i++)w.Face[i]=new Vector2(1,0);drillWindows.Add(w);}
+            else if(f[0]=="seat"){int seat=int.Parse(f[2]);if(seat<6)drillWindows[k].Face[seat]=new Vector2(float.Parse(f[6],ic),float.Parse(f[7],ic));}
+            else if(f[0]=="input"){
+                var flag=(InputFlags)Enum.Parse(typeof(InputFlags),f[5]);
+                // EX = the EX modifier with that slot's key (EXAbility1/2 are the champion's first/second EX slot, not M2/Space)
+                if(f[6]=="1")flag=flag|InputFlags.EX;
+                drillInputs.Add(new DrillInput{K=k,Seat=int.Parse(f[2]),Age=int.Parse(f[3]),Hold=int.Parse(f[4]),Flags=flag,
+                    Aim=new Vector2(float.Parse(f[7],ic),float.Parse(f[8],ic)),Length=float.Parse(f[9],ic)});
+            }
+        }
+        return mixedArgs[at+1];
+    }
+    // Client cast check (retail #f.#mY.#WX, the check the client runs before predicting a cast and incrementing its cast counter)
+    // for every slot-bound ability row of the local hero, logged when this seat presses in a drill (mixed-castcheck.csv).
+    // Values (#f.#KY): 0 ok, 2 energy, 3 cooldown/charges, 6 gcd, 7 interrupted, 10 casting, 12 channel, 13 spellBlocked,
+    // 15 forceReleaseInput, 16 timeScale, 17 blessings.
+    static int lastCheck=-1;static StreamWriter castCheck;
+    static readonly BindingFlags CcAll=BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance|BindingFlags.Static;
+    static void CastCheckLog(int k,int local,InputFlags flags)
+    {
+        string res;
+        try{
+            var asm=typeof(GameClient).Assembly;
+            var coreT=asm.GetType("#vNb.#b");var tccT=asm.GetType("#pcc.#Tcc");var cmT=asm.GetType("#f.#cm");var ofT=asm.GetType("#vNb.#of");var mY=asm.GetType("#f.#mY");
+            object core=mixedWorld;
+            var id=new GameObjectId((uint)(300+3*mixedSeat),1);
+            MethodInfo getType=null,h0b=null,wx=null;
+            foreach(var m in coreT.GetMethods(CcAll)){var ps=m.GetParameters();
+                if(m.Name=="GetTypeId" && ps.Length==1 && ps[0].ParameterType==typeof(GameObjectId))getType=m;
+                if(m.Name=="#H0b" && ps.Length==2 && ps[0].ParameterType==typeof(GameObjectId) && ps[1].ParameterType==typeof(int))h0b=m;}
+            foreach(var m in mY.GetMethods(CcAll))if(m.Name=="#WX" && m.GetParameters().Length==4)wx=m;
+            ConstructorInfo tccCtor=null;foreach(var c in tccT.GetConstructors(CcAll))if(c.GetParameters().Length==5)tccCtor=c;
+            var typeId=getType.Invoke(core,new object[]{id});
+            var self=tccCtor.Invoke(new object[]{core,id,typeId,new GameObjectId(),false});
+            ConstructorInfo ofCtor=null;foreach(var c in ofT.GetConstructors(CcAll)){var ps=c.GetParameters();if(ps.Length==2 && ps[1].ParameterType.Name=="StateTableId")ofCtor=c;}
+            MethodInfo ofGet=null;foreach(var m in ofT.GetMethods(CcAll)){var ps=m.GetParameters();if(m.Name=="Get" && !m.IsGenericMethod && ps.Length==1 && ps[0].ParameterType==typeof(int) && m.ReturnType==typeof(GameValue))ofGet=m;}
+            var rows=CcList(h0b,core,id,"Abilities");var slots=CcList(h0b,core,id,"AbilitySlots");
+            ConstructorInfo cmCtor=cmT.GetConstructors(CcAll)[0];
+            var sb=new System.Text.StringBuilder();
+            int slotHash=StunShared.MurMurHash3.Hash("SlotId");
+            for(int si=0;si<slots.Count;si++){
+                var st=CcTable(ofCtor,core,slots[si]);
+                int row=(int)(GameValue)ofGet.Invoke(st,new object[]{slotHash});
+                if(row<0 || row>=rows.Count)continue;
+                var table=CcTable(ofCtor,core,rows[row]);
+                var cm=cmCtor.Invoke(new object[]{table,self});
+                var args=new object[]{core,self,cm,null};
+                int ky=Convert.ToInt32(wx.Invoke(null,args));
+                sb.Append(" s"+si+"r"+row+"="+ky);
+            }
+            res=sb.ToString();
+        }catch(Exception e){var x=e.InnerException??e;res=" err "+x.GetType().Name+": "+x.Message;}
+        if(castCheck==null)castCheck=LogFile("mixed-castcheck.csv","tick,drill,local,flags,checks");
+        castCheck.WriteLine(mixedTick+","+k+","+local+","+(int)flags+","+res);
+    }
+    static List<object> CcList(MethodInfo h0b,object core,GameObjectId id,string name)
+    {
+        var l=h0b.Invoke(core,new object[]{id,StunShared.MurMurHash3.Hash(name)});var res=new List<object>();
+        var en=l.GetType().GetMethod("GetEnumerator").Invoke(l,null);
+        var mn=en.GetType().GetMethod("MoveNext");var cur=en.GetType().GetProperty("Current");
+        while((bool)mn.Invoke(en,null))res.Add(cur.GetValue(en,null));
+        return res;
+    }
+    static object CcTable(ConstructorInfo ofCtor,object core,object stid)
+    {
+        var want=ofCtor.GetParameters()[1].ParameterType;
+        if(stid.GetType()!=want){
+            MethodInfo conv=null;
+            foreach(var m in stid.GetType().GetMethods(CcAll))if((m.Name=="op_Implicit" || m.Name=="op_Explicit") && m.ReturnType==want)conv=m;
+            if(conv==null)foreach(var m in want.GetMethods(CcAll))if((m.Name=="op_Implicit" || m.Name=="op_Explicit") && m.ReturnType==want && m.GetParameters()[0].ParameterType==stid.GetType())conv=m;
+            stid=conv.Invoke(null,new[]{stid});
+        }
+        return ofCtor.Invoke(new[]{core,stid});
+    }
+    static void DrillPlanInput(ref ClientInputData input,Vector2 own)
+    {
+        int age=mixedTick-mixedFightStart-DrillSettle;
+        DrillWindow w=null;foreach(var x in drillWindows)if(age>=x.Start && age<x.Start+x.Window){w=x;break;}
+        if(w==null)return;
+        int local=age-w.Start;
+        var face=w.Face[mixedSeat<6?mixedSeat:0];
+        input.AimDirection=face.LengthSquared()>.001f?face.Normalized:new Vector2(1,0);input.AimLength=5;
+        foreach(var i in drillInputs){
+            if(i.K!=w.K || i.Seat!=mixedSeat || local<i.Age || local>=i.Age+Math.Max(2,i.Hold))continue;
+            input.InputFlags|=i.Flags;
+            if(i.Aim.LengthSquared()>.001f)input.AimDirection=i.Aim.Normalized;
+            input.AimLength=i.Length;
+        }
+        if(input.InputFlags!=InputFlags.None && lastCheck!=mixedTick){lastCheck=mixedTick;CastCheckLog(w.K,local,input.InputFlags);}
+        if(intents!=null && lastIntent!=mixedTick){
+            lastIntent=mixedTick;
+            intents.WriteLine(string.Format(CultureInfo.InvariantCulture,"{0},{1},{2},{3},{4:R},{5:R},{6}",mixedTick,mixedIds[mixedSeat],mixedRound,w.K,local,age,(int)input.InputFlags));
+        }
+    }
     static int pixieFunded=-1;
     static int prestigeFunded=-1;
     static int prestigeImageSeen=-1,lastPrestigeScan=-1;
@@ -368,7 +479,24 @@ public static partial class TrainingWireProfile
         input.HoveredGameObject=new GameObjectId((uint)mixedIds[foe],1);
         Vector2 goal;
         bool holdStormPosition=false;
-        if(deadDrill){
+        if(drillPlan!=null){DrillPlanInput(ref input,own);return;}
+        if(kitCycleDrill){
+            // Kit cycle (sim-mode bring-up): walk to about 4 units from the nearest living enemy and press every binding
+            // in turn (M1, M2, Space, Q, E, R, F, EX1, EX2), holding each for 4 frames once per 36 ticks; Q/E alternate
+            // their aim between the enemy and the nearest living ally (supports' ally-targeted abilities).
+            int nearest=-1;float best=float.MaxValue;
+            for(int i=0;i<mixedCount;i++){if(i%2==mixedSeat%2 || mixedHealth[i]<=0)continue;float d=(mixedPositions[i]-own).Length();if(d<best){best=d;nearest=i;}}
+            if(nearest>=0){foe=nearest;other=mixedPositions[foe];aimed=other-own;range=aimed.Length();
+                input.AimDirection=range>.01f?aimed.Normalized:new Vector2(blue?1:-1,0);input.AimLength=range;input.HoveredGameObject=new GameObjectId((uint)mixedIds[foe],1);}
+            goal=range>4.5f?other:own;
+            int phase=(age+mixedSeat*9)%36,step=((age+mixedSeat*9)/36)%9;
+            var keys=new[]{InputFlags.Ability1,InputFlags.Ability2,InputFlags.Ability3,InputFlags.Ability4,InputFlags.Ability5,InputFlags.Ability6,InputFlags.Ability7,InputFlags.EXAbility1,InputFlags.EXAbility2};
+            if((step==3 || step==4) && ((age+mixedSeat*9)/324)%2==1){
+                int ally=-1;for(int i=mixedSeat%2;i<mixedCount;i+=2)if(i!=mixedSeat && mixedHealth[i]>0)ally=i;
+                if(ally>=0){var toAlly=mixedPositions[ally]-own;if(toAlly.LengthSquared()>.001f){input.AimDirection=toAlly.Normalized;input.AimLength=toAlly.Length();input.HoveredGameObject=new GameObjectId((uint)mixedIds[ally],1);}}
+            }
+            if(range<8f && phase<4)input.InputFlags|=keys[step];
+        }else if(deadDrill){
             var spots=new[]{new Vector2(-4,0),new Vector2(2,1),new Vector2(-4,-3),new Vector2(0,-.5f)};
             goal=spots[mixedSeat];
             if(mixedSeat==0){

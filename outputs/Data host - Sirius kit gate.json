@@ -1,0 +1,1495 @@
+{
+  "scope": "Sirius kit scripts (dataserver/Kits/Sirius; retail folder Characters\\Astronomer) replay-seeded against every v410 recording with an Astronomer. Effects predicted by the scripts are compared with the recorded server on the same tick. Melee hit lists use the recorded TargetsHit (scored separately against the Strikes Melee component); throws land on the recorded removal tick (Strikes landing gated for Sunlight/LunarStrike); flights use the Projectile component on the recorded spawn seed.",
+  "replays": [
+    {
+      "recording": "261124-053721.clientreplay",
+      "astronomers": [
+        "32:1",
+        "386:2",
+        "408:4",
+        "432:5"
+      ],
+      "ticks": 19556,
+      "scriptedObjects": 396,
+      "releases": 426,
+      "rites": {
+        "32:1": [
+          "GravityUpgrade",
+          "CosmicReachUpgrade",
+          "CelestialCycleUpgrade",
+          "SunwellUpgrade",
+          "LunaticUpgrade"
+        ],
+        "386:2": [
+          "GravityUpgrade",
+          "CosmicReachUpgrade",
+          "CelestialCycleUpgrade",
+          "SunwellUpgrade",
+          "LunaticUpgrade"
+        ],
+        "408:4": [
+          "GravityUpgrade",
+          "CosmicReachUpgrade",
+          "CelestialCycleUpgrade",
+          "SunwellUpgrade",
+          "LunaticUpgrade"
+        ],
+        "432:5": [
+          "GravityUpgrade",
+          "CosmicReachUpgrade",
+          "CelestialCycleUpgrade",
+          "SunwellUpgrade",
+          "LunaticUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "astronomers": [
+        "32:1",
+        "204:2",
+        "788:2",
+        "726:3",
+        "649:4"
+      ],
+      "ticks": 24867,
+      "scriptedObjects": 482,
+      "releases": 513,
+      "rites": {
+        "32:1": [
+          "GravityUpgrade",
+          "CosmicReachUpgrade",
+          "CelestialCycleUpgrade",
+          "SunwellUpgrade",
+          "LunaticUpgrade"
+        ],
+        "204:2": [
+          "GravityUpgrade",
+          "CosmicReachUpgrade",
+          "CelestialCycleUpgrade",
+          "SunwellUpgrade",
+          "LunaticUpgrade"
+        ],
+        "788:2": [
+          "GravityUpgrade",
+          "CosmicReachUpgrade",
+          "CelestialCycleUpgrade",
+          "SunwellUpgrade",
+          "LunaticUpgrade"
+        ],
+        "726:3": [
+          "GravityUpgrade",
+          "CosmicReachUpgrade",
+          "CelestialCycleUpgrade",
+          "SunwellUpgrade",
+          "LunaticUpgrade"
+        ],
+        "649:4": [
+          "GravityUpgrade",
+          "CosmicReachUpgrade",
+          "CelestialCycleUpgrade",
+          "SunwellUpgrade",
+          "LunaticUpgrade"
+        ]
+      }
+    }
+  ],
+  "measuredSwitches": {
+    "EnergyOnlyChampions": true,
+    "SunlightEnergyOnce": true,
+    "SunlightEnergyNeedsAlly": false,
+    "LunarEnergyOnce": false,
+    "SplitAtOwner": false,
+    "SplitKnockback": false,
+    "SunlightSingleTarget": true,
+    "SunlightEnergyScalesWithHeal": true,
+    "SplitHealsOthersOnly": true,
+    "SplitEnergyPerHit": true,
+    "PrismaticLookAhead": false,
+    "AstralTickOnImpact": true,
+    "AstralFinalTick": true,
+    "AstralFinalTickPrevFrame": true,
+    "SelfHealNeedsTarget": true,
+    "BeamTestPostMove": false,
+    "BeamOwnerPostMove": false,
+    "BeamRotateAhead": false,
+    "BeamSkipsSpawnTick": true,
+    "BeamBodyScale": 1,
+    "BeamExitBodyScale": 1,
+    "BeamExitRadiusScale": 1,
+    "SunlightEnergyRounding": 0,
+    "BeamDrainPerFrame": true,
+    "SunriseRageOnSpawn": true
+  },
+  "totals": {
+    "checks": 4163,
+    "pass": 4030,
+    "rate": 96.81
+  },
+  "kitTable": [
+    {
+      "object": "CrescentStrike",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "melee hit list (Strikes); hit Damage 8 + EnergyGain 5 (vocabulary)",
+      "status": "scripted, gated",
+      "checks": 310,
+      "pass": 298,
+      "rate": 96.13,
+      "byCheck": {
+        "damage": "81/87",
+        "energy": "59/65",
+        "melee:targetsHit": "158/158"
+      }
+    },
+    {
+      "object": "CrescentStrikeSecond",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "as CrescentStrike (inherits every constant)",
+      "status": "scripted, partial",
+      "checks": 143,
+      "pass": 134,
+      "rate": 93.71,
+      "byCheck": {
+        "damage": "37/41",
+        "energy": "21/25",
+        "melee:targetsHit": "76/77"
+      }
+    },
+    {
+      "object": "CrescentStrikeCharged",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "melee hit list; hit Damage 24 + EnergyGain 5 + Weaken (WeakenDuration 3, WeakenFactor 0.5); Lethal/Saros/Debilitating/Crippling/SunBath rite hooks",
+      "status": "scripted, gated",
+      "checks": 306,
+      "pass": 294,
+      "rate": 96.08,
+      "byCheck": {
+        "buff:Weaken": "52/57",
+        "damage": "62/65",
+        "duration:Weaken": "52/52",
+        "energy": "47/50",
+        "melee:targetsHit": "81/82"
+      }
+    },
+    {
+      "object": "SolarEnergy",
+      "family": "Cast",
+      "decision": "script",
+      "mechanism": "Cast ChargedAbilitySpec (Rage=1 -\u003e CrescentStrikeCharged, RageTickTime 8); kit progress: CelestialCycle 0.5*8 s per PrismaticStrike champion hit, SunriseFly Rage 3, LunarCharge/OrbitNew hooks",
+      "status": "scripted, gated",
+      "checks": 111,
+      "pass": 111,
+      "rate": 100,
+      "byCheck": {
+        "rageGainRecall": "96/96",
+        "timerJumpRecall": "15/15"
+      }
+    },
+    {
+      "object": "CrescentGale",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "EX: generic flight; hit Damage 24 + Slow 0.3/2.2 s (vocabulary)",
+      "status": "scripted, partial",
+      "checks": 8,
+      "pass": 7,
+      "rate": 87.5,
+      "byCheck": {
+        "buff:Slow": "1/2",
+        "damage": "2/2",
+        "duration:Slow": "1/1",
+        "flight:hit": "2/2",
+        "slowFactor:Slow": "1/1"
+      }
+    },
+    {
+      "object": "Sunlight",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "throw landing (Strikes T8/T10): self+allies within Radius 1.4 + body heal 14; owner EnergyGain 6 once; Radiance/SunBath hooks",
+      "status": "scripted, gated",
+      "checks": 332,
+      "pass": 322,
+      "rate": 96.99,
+      "byCheck": {
+        "energy": "143/150",
+        "heal(support)": "179/182"
+      }
+    },
+    {
+      "object": "LunarStrike",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "throw landing: enemies within Radius 1.9 + body: LunarStrikePetrify 3 s + Shield 20; EnergyGain 5 per champion; Lunatic RecastBuff 1.8 s on the cast",
+      "status": "scripted, gated",
+      "checks": 232,
+      "pass": 229,
+      "rate": 98.71,
+      "byCheck": {
+        "buff:LunarStrikePetrify": "26/27",
+        "buff:RecastBuff": "64/64",
+        "duration:LunarStrikePetrify": "26/26",
+        "duration:RecastBuff": "64/64",
+        "energy": "23/24",
+        "shield": "26/27"
+      }
+    },
+    {
+      "object": "LesserLunarStrike",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "Lunatic recast: LunarStrikeScript with DebuffDuration 2.2, Radius 1.5",
+      "status": "scripted, partial",
+      "checks": 35,
+      "pass": 32,
+      "rate": 91.43,
+      "byCheck": {
+        "buff:LunarStrikePetrify": "8/9",
+        "duration:LunarStrikePetrify": "8/8",
+        "energy": "8/9",
+        "shield": "8/9"
+      }
+    },
+    {
+      "object": "LunarStrikePetrify",
+      "family": "Effects",
+      "decision": "generic",
+      "mechanism": "Petrify CC fold; Shield granted by LunarStrikeScript; removal on shield break (-194620140) or Duration = BuffSystem",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "ExtendedCelestialSplit",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "CosmicReach variant: travel buff (Movement curve); arrival: enemies Radius 2.2 Damage 10+6 + Knockback 0.7/0.2, allies HealAmount 10 (+Sunwell 8), EnergyGain 5; Sunwell CD -4",
+      "status": "scripted, gated",
+      "checks": 97,
+      "pass": 93,
+      "rate": 95.88,
+      "byCheck": {
+        "damage": "49/51",
+        "energy": "44/46"
+      }
+    },
+    {
+      "object": "CelestialSplit",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "as ExtendedCelestialSplit without the CosmicReach bonus (not cast in v410: CosmicReach equipped throughout)",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "CelestialRift",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "EX: CelestialSplitScript (Damage 14, HealAmount 14) - no v410 evidence",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "AstralBeamBuff",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "beam channel: energy InitialEnergyCost 25 + EnergyCost 75 over Duration; AstralSelfBuff on owner; line Length 10 x Radius 0.4: AstralBuff on enter, removed on exit",
+      "status": "scripted, gated",
+      "checks": 1224,
+      "pass": 1201,
+      "rate": 98.12,
+      "byCheck": {
+        "buff:AstralBuff": "37/40",
+        "buff:AstralSelfBuff": "17/17",
+        "energyCost": "1129/1138",
+        "removeBuff:AstralBuff": "18/29"
+      }
+    },
+    {
+      "object": "AstralBuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "period Duration/TickCount 0.25 s: enemy Damage 40/20 + Gravity Slow 0.35/0.5 s, ally Healing 40/20",
+      "status": "scripted, gated",
+      "checks": 656,
+      "pass": 628,
+      "rate": 95.73,
+      "byCheck": {
+        "buff:Slow": "150/154",
+        "damage": "128/140",
+        "duration:Slow": "150/150",
+        "heal(support)": "32/33",
+        "removalRecall(beam exit)": "18/29",
+        "slowFactor:Slow": "150/150"
+      }
+    },
+    {
+      "object": "AstralSelfBuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "period 0.25 s: owner heal SelfHealing 20/20 while the beam touches someone",
+      "status": "scripted, gated",
+      "checks": 102,
+      "pass": 97,
+      "rate": 95.1,
+      "byCheck": {
+        "selfHeal(health)": "97/102"
+      }
+    },
+    {
+      "object": "PrismaticStrikeChannel",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "at ImpactDelay 0.2 s: cone 2.4 m / 90 deg: Damage 18 + GradualSlow 1 s + Knockback 0.5/0.15; CelestialCycle +4 s Solar Energy per champion hit",
+      "status": "scripted, partial",
+      "checks": 141,
+      "pass": 125,
+      "rate": 88.65,
+      "byCheck": {
+        "buff:GradualSlow": "19/23",
+        "damage": "19/21",
+        "duration:GradualSlow": "19/19",
+        "duration:Knockback": "19/19",
+        "knockback:Knockback": "19/23",
+        "knockback:targetWithin0.35": "16/19",
+        "rage:CelestialCycle": "14/17"
+      }
+    },
+    {
+      "object": "SunriseTrance",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "Trance counter (Effects); trigger: EnergyGain 5",
+      "status": "scripted, gated",
+      "checks": 24,
+      "pass": 24,
+      "rate": 100,
+      "byCheck": {
+        "energy": "24/24"
+      }
+    },
+    {
+      "object": "SunriseFly",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "TravelBuff (Movement exception); Rage 3 fills Solar Energy; arrival: allies within Radius 2.4 HealAmount 12; SunScreen/Illumination hooks",
+      "status": "scripted, gated",
+      "checks": 42,
+      "pass": 42,
+      "rate": 100,
+      "byCheck": {
+        "heal(support)": "26/26",
+        "rage:SunriseFly Rage": "16/16"
+      }
+    },
+    {
+      "object": "SunlightAreaSpell",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "SunBath area: spawns SunlightSunbath1/2 (no v410 evidence)",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "SunScreenBuff",
+      "family": "Effects",
+      "decision": "generic",
+      "mechanism": "shield Modification (Effects fold)",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "IlluminationBuff",
+      "family": "Effects",
+      "decision": "generic",
+      "mechanism": "HealingFactor/DamageFactor Modification (Effects fold)",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    }
+  ],
+  "otherObjects": [
+    {
+      "object": "CrescentStrikeAbility",
+      "family": "Cast",
+      "decision": "generic, gated",
+      "evidence": "cast gate 124/219 (chain timing open item, Cast stream)"
+    },
+    {
+      "object": "CrescentStrikeSecondAbility",
+      "family": "Cast",
+      "decision": "generic, gated",
+      "evidence": "cast gate 44/136 (chain reset window, Cast stream)"
+    },
+    {
+      "object": "CrescentStrikeChargedAbility",
+      "family": "Cast",
+      "decision": "generic, gated",
+      "evidence": "cast gate 85/98; charged selection 146/146 (ChargedAbilitySpec)"
+    },
+    {
+      "object": "CrescentGaleAbility",
+      "family": "Cast",
+      "decision": "generic, gated",
+      "evidence": "cast gate 1/2"
+    },
+    {
+      "object": "SunlightAbility",
+      "family": "Cast",
+      "decision": "exception (Cast R9)",
+      "evidence": "AbilityWithCharges parallel timers + SunlightCooldownBooster 0.8 s per hit (CooldownBoosterSpec); cast gate 153/190"
+    },
+    {
+      "object": "SunlightCooldownBooster",
+      "family": "Cast",
+      "decision": "generic",
+      "evidence": "Cast CooldownBoosterSpec (CooldownBoost 0.8 s); family \u0027(none)\u0027 = CooldownBooster component"
+    },
+    {
+      "object": "LunarStrikeAbility",
+      "family": "Cast",
+      "decision": "generic, gated",
+      "evidence": "cast gate 55/66"
+    },
+    {
+      "object": "LesserLunarStrikeAbility",
+      "family": "Cast",
+      "decision": "generic, gated",
+      "evidence": "Lunatic recast (Cast RecastSpec) 57/58"
+    },
+    {
+      "object": "CelestialSplitAbility",
+      "family": "Cast",
+      "decision": "generic, no evidence",
+      "evidence": "replaced by ExtendedCelestialSplitAbility (CosmicReach) in every v410 round"
+    },
+    {
+      "object": "ExtendedCelestialSplitAbility",
+      "family": "Cast",
+      "decision": "exception (Sunwell)",
+      "evidence": "cast gate 66/67; cooldown below the bound = Sunwell SunwellCooldownReduction 4 per hit (CelestialSplitScript emits ReduceCooldown)"
+    },
+    {
+      "object": "CelestialRiftAbility",
+      "family": "Cast",
+      "decision": "generic, no evidence",
+      "evidence": ""
+    },
+    {
+      "object": "AstralBeamAbility",
+      "family": "Cast",
+      "decision": "exception (energy)",
+      "evidence": "SubtractEnergy False: the channel charges 25 + 75 (AstralBeamScript); cast gate 14/17"
+    },
+    {
+      "object": "PrismaticStrikeAbility",
+      "family": "Cast",
+      "decision": "generic, gated",
+      "evidence": "cast gate 18/27"
+    },
+    {
+      "object": "PrismaticStrike",
+      "family": "Movement",
+      "decision": "exception (Movement)",
+      "evidence": "Dash, curve starts slightly negative (movement gate registry); no script residue"
+    },
+    {
+      "object": "SunriseAbility",
+      "family": "Cast",
+      "decision": "generic, gated",
+      "evidence": "cast gate 47/53"
+    },
+    {
+      "object": "SunriseDaybreakAbility",
+      "family": "Cast",
+      "decision": "generic, no evidence",
+      "evidence": "Daybreak recast (Cast RecastSpec)"
+    },
+    {
+      "object": "SunriseDaybreakFly",
+      "family": "Movement",
+      "decision": "script (variant), no evidence",
+      "evidence": "SunriseFlyScript"
+    },
+    {
+      "object": "DaybreakRecastBuff",
+      "family": "Cast",
+      "decision": "generic (RecastBuff), no evidence",
+      "evidence": "Cast RecastSpec window from DaybreakUpgrade"
+    },
+    {
+      "object": "SunlightSunbath1",
+      "family": "Strikes",
+      "decision": "script (variant), no evidence",
+      "evidence": "SunlightScript (Healing 14, no energy)"
+    },
+    {
+      "object": "SunlightSunbath2",
+      "family": "Strikes",
+      "decision": "script (variant), no evidence",
+      "evidence": "SunlightScript (Healing 6, no energy)"
+    },
+    {
+      "object": "SunbathBuff",
+      "family": "Effects",
+      "decision": "script hook, no evidence",
+      "evidence": "granted by CrescentStrikeChargedScript (SunBath), consumed by SunlightScript"
+    },
+    {
+      "object": "MoonlightBuff",
+      "family": "Cast",
+      "decision": "generic (charges), no evidence",
+      "evidence": "Moonlight rite: Sunlight MaxCharges/ChargesRestored (Cast AbilityWithCharges)"
+    },
+    {
+      "object": "GravityUpgrade",
+      "family": "Rites",
+      "decision": "script, gated",
+      "evidence": "AstralBuffScript: Slow 0.35 / 0.5 s per damage period (rows AstralBuff buff:Slow)"
+    },
+    {
+      "object": "CosmicReachUpgrade",
+      "family": "Rites",
+      "decision": "script, gated",
+      "evidence": "slot swap to ExtendedCelestialSplitAbility (Rites) + BonusDamage 6 in CelestialSplitScript (rows ExtendedCelestialSplit damage)"
+    },
+    {
+      "object": "LunaticUpgrade",
+      "family": "Rites",
+      "decision": "script, gated",
+      "evidence": "RecastBuff 1.8 s on the LunarStrike cast (rows LunarStrike buff:RecastBuff); recast ability = Cast RecastSpec"
+    },
+    {
+      "object": "CelestialCycleUpgrade",
+      "family": "Rites",
+      "decision": "script, gated",
+      "evidence": "+ChargeUp*RageTickTime = 4 s Solar Energy per PrismaticStrike champion hit (rows PrismaticStrikeChannel rage:CelestialCycle)"
+    },
+    {
+      "object": "SunwellUpgrade",
+      "family": "Rites",
+      "decision": "script, partial",
+      "evidence": "SunwellHealing +8 on split heals (heal rows); SunwellCooldownReduction 4 = ReduceCooldown (not scored: cooldowns are not synced)"
+    },
+    {
+      "object": "LunarChargeUpgrade",
+      "family": "Rites",
+      "decision": "script, no evidence",
+      "evidence": "LunarStrikeScript ChargeProgress 0.25*8 s per hit"
+    },
+    {
+      "object": "MoonStoneUpgrade",
+      "family": "Rites",
+      "decision": "script, no evidence",
+      "evidence": "LunarStrikeScript petrify +BonusDuration 0.5; CooldownReduction 2.5 = Rites library"
+    },
+    {
+      "object": "MoonlightUpgrade",
+      "family": "Rites",
+      "decision": "generic, no evidence",
+      "evidence": "Cast charges (MaxCharges 5 / ChargesRestored 2)"
+    },
+    {
+      "object": "OrbitNewUpgrade",
+      "family": "Rites",
+      "decision": "script, no evidence",
+      "evidence": "CelestialSplitScript Rage 3 on hit"
+    },
+    {
+      "object": "SarosSlashUpgrade",
+      "family": "Rites",
+      "decision": "script, no evidence",
+      "evidence": "CrescentStrikeChargedScript +BonusDamage 2; SarosSlashFactor recharge share unmodelled"
+    },
+    {
+      "object": "SarosCycleUpgrade",
+      "family": "Rites",
+      "decision": "open, no evidence",
+      "evidence": "SarosCycleFactor 0.3 (Solar Energy recharge factor): no evidence, not modelled"
+    },
+    {
+      "object": "LethalSlashUpgrade",
+      "family": "Rites",
+      "decision": "script, no evidence",
+      "evidence": "CrescentStrikeChargedScript +DamageBonus 6"
+    },
+    {
+      "object": "CripplingSlashUpgrade",
+      "family": "Rites",
+      "decision": "script, no evidence",
+      "evidence": "CrescentStrikeChargedScript BuffType 1 s"
+    },
+    {
+      "object": "DebilitatingSlashUpgrade",
+      "family": "Rites",
+      "decision": "script, no evidence",
+      "evidence": "CrescentStrikeChargedScript Weaken +0.5 s, +0.1 factor (private run evidence: outputs/Sirius - Saros and Debilitating Slash native encounter.json)"
+    },
+    {
+      "object": "SunBathUpgrade",
+      "family": "Rites",
+      "decision": "script, no evidence",
+      "evidence": "SunbathBuff on the charged swing; next Sunlight becomes SunlightAreaSpell"
+    },
+    {
+      "object": "RadianceUpgrade",
+      "family": "Rites",
+      "decision": "script, no evidence",
+      "evidence": "SunlightScript SelfHealing 8 when an ally is healed"
+    },
+    {
+      "object": "IlluminationUpgrade",
+      "family": "Rites",
+      "decision": "script, no evidence",
+      "evidence": "SunriseFlyScript IlluminationBuff on healed allies"
+    },
+    {
+      "object": "SunScreenUpgrade",
+      "family": "Rites",
+      "decision": "script, no evidence",
+      "evidence": "SunriseFlyScript shield 16 + SunScreenBuff on healed allies"
+    },
+    {
+      "object": "DaybreakUpgrade",
+      "family": "Rites",
+      "decision": "generic (Cast recast), no evidence",
+      "evidence": "Cast RecastSpec (SunriseDaybreakAbility, 1.5 s)"
+    }
+  ],
+  "checks": {
+    "(Solar Energy already charged)|CelestialCycle": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "(Solar Energy already charged)|SunriseFly Rage": {
+      "n": 10,
+      "pass": 10,
+      "rate": 100
+    },
+    "(none predicted)|damage": {
+      "n": 14,
+      "pass": 0,
+      "rate": 0
+    },
+    "(none predicted)|energy": {
+      "n": 119,
+      "pass": 0,
+      "rate": 0
+    },
+    "(none predicted)|heal(support)": {
+      "n": 203,
+      "pass": 0,
+      "rate": 0
+    },
+    "(not visible to the recorder)|LunarStrike buff": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "AstralBeamBuff|buff:AstralBuff": {
+      "n": 40,
+      "pass": 37,
+      "rate": 92.5
+    },
+    "AstralBeamBuff|buff:AstralSelfBuff": {
+      "n": 17,
+      "pass": 17,
+      "rate": 100
+    },
+    "AstralBeamBuff|energyCost": {
+      "n": 1138,
+      "pass": 1129,
+      "rate": 99.21
+    },
+    "AstralBeamBuff|removeBuff:AstralBuff": {
+      "n": 29,
+      "pass": 18,
+      "rate": 62.07
+    },
+    "AstralBuff (end kind)|beam ended": {
+      "n": 11,
+      "pass": 11,
+      "rate": 100
+    },
+    "AstralBuff|buff:Slow": {
+      "n": 154,
+      "pass": 150,
+      "rate": 97.4
+    },
+    "AstralBuff|damage": {
+      "n": 140,
+      "pass": 128,
+      "rate": 91.43
+    },
+    "AstralBuff|duration:Slow": {
+      "n": 150,
+      "pass": 150,
+      "rate": 100
+    },
+    "AstralBuff|heal(support)": {
+      "n": 33,
+      "pass": 32,
+      "rate": 96.97
+    },
+    "AstralBuff|removalRecall(beam exit)": {
+      "n": 29,
+      "pass": 18,
+      "rate": 62.07
+    },
+    "AstralBuff|slowFactor:Slow": {
+      "n": 150,
+      "pass": 150,
+      "rate": 100
+    },
+    "AstralSelfBuff|selfHeal(health)": {
+      "n": 102,
+      "pass": 97,
+      "rate": 95.1
+    },
+    "CrescentGale|buff:Slow": {
+      "n": 2,
+      "pass": 1,
+      "rate": 50
+    },
+    "CrescentGale|damage": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "CrescentGale|duration:Slow": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "CrescentGale|flight:hit": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "CrescentGale|slowFactor:Slow": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "CrescentStrikeCharged|buff:Weaken": {
+      "n": 57,
+      "pass": 52,
+      "rate": 91.23
+    },
+    "CrescentStrikeCharged|damage": {
+      "n": 65,
+      "pass": 62,
+      "rate": 95.38
+    },
+    "CrescentStrikeCharged|duration:Weaken": {
+      "n": 52,
+      "pass": 52,
+      "rate": 100
+    },
+    "CrescentStrikeCharged|energy": {
+      "n": 50,
+      "pass": 47,
+      "rate": 94
+    },
+    "CrescentStrikeCharged|melee:targetsHit": {
+      "n": 82,
+      "pass": 81,
+      "rate": 98.78
+    },
+    "CrescentStrikeSecond|damage": {
+      "n": 41,
+      "pass": 37,
+      "rate": 90.24
+    },
+    "CrescentStrikeSecond|energy": {
+      "n": 25,
+      "pass": 21,
+      "rate": 84
+    },
+    "CrescentStrikeSecond|melee:targetsHit": {
+      "n": 77,
+      "pass": 76,
+      "rate": 98.7
+    },
+    "CrescentStrike|damage": {
+      "n": 87,
+      "pass": 81,
+      "rate": 93.1
+    },
+    "CrescentStrike|energy": {
+      "n": 65,
+      "pass": 59,
+      "rate": 90.77
+    },
+    "CrescentStrike|melee:targetsHit": {
+      "n": 158,
+      "pass": 158,
+      "rate": 100
+    },
+    "ExtendedCelestialSplit|damage": {
+      "n": 51,
+      "pass": 49,
+      "rate": 96.08
+    },
+    "ExtendedCelestialSplit|energy": {
+      "n": 46,
+      "pass": 44,
+      "rate": 95.65
+    },
+    "LesserLunarStrike|buff:LunarStrikePetrify": {
+      "n": 9,
+      "pass": 8,
+      "rate": 88.89
+    },
+    "LesserLunarStrike|duration:LunarStrikePetrify": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "LesserLunarStrike|energy": {
+      "n": 9,
+      "pass": 8,
+      "rate": 88.89
+    },
+    "LesserLunarStrike|shield": {
+      "n": 9,
+      "pass": 8,
+      "rate": 88.89
+    },
+    "LunarStrikePetrify (end kind)|duration": {
+      "n": 15,
+      "pass": 15,
+      "rate": 100
+    },
+    "LunarStrikePetrify (end kind)|shieldBroken": {
+      "n": 19,
+      "pass": 19,
+      "rate": 100
+    },
+    "LunarStrike|buff:LunarStrikePetrify": {
+      "n": 27,
+      "pass": 26,
+      "rate": 96.3
+    },
+    "LunarStrike|buff:RecastBuff": {
+      "n": 64,
+      "pass": 64,
+      "rate": 100
+    },
+    "LunarStrike|duration:LunarStrikePetrify": {
+      "n": 26,
+      "pass": 26,
+      "rate": 100
+    },
+    "LunarStrike|duration:RecastBuff": {
+      "n": 64,
+      "pass": 64,
+      "rate": 100
+    },
+    "LunarStrike|energy": {
+      "n": 24,
+      "pass": 23,
+      "rate": 95.83
+    },
+    "LunarStrike|shield": {
+      "n": 27,
+      "pass": 26,
+      "rate": 96.3
+    },
+    "PrismaticStrikeChannel|buff:GradualSlow": {
+      "n": 23,
+      "pass": 19,
+      "rate": 82.61
+    },
+    "PrismaticStrikeChannel|damage": {
+      "n": 21,
+      "pass": 19,
+      "rate": 90.48
+    },
+    "PrismaticStrikeChannel|duration:GradualSlow": {
+      "n": 19,
+      "pass": 19,
+      "rate": 100
+    },
+    "PrismaticStrikeChannel|duration:Knockback": {
+      "n": 19,
+      "pass": 19,
+      "rate": 100
+    },
+    "PrismaticStrikeChannel|knockback:Knockback": {
+      "n": 23,
+      "pass": 19,
+      "rate": 82.61
+    },
+    "PrismaticStrikeChannel|knockback:targetWithin0.35": {
+      "n": 19,
+      "pass": 16,
+      "rate": 84.21
+    },
+    "PrismaticStrikeChannel|rage:CelestialCycle": {
+      "n": 17,
+      "pass": 14,
+      "rate": 82.35
+    },
+    "SolarEnergy (gain source)|RageTickTimer": {
+      "n": 80,
+      "pass": 80,
+      "rate": 100
+    },
+    "SolarEnergy (gain source)|kit progress": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "SolarEnergy (gain source)|round start (host SetChargedReady)": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "SolarEnergy|rageGainRecall": {
+      "n": 96,
+      "pass": 96,
+      "rate": 100
+    },
+    "SolarEnergy|timerJumpRecall": {
+      "n": 15,
+      "pass": 15,
+      "rate": 100
+    },
+    "Sunlight|energy": {
+      "n": 150,
+      "pass": 143,
+      "rate": 95.33
+    },
+    "Sunlight|heal(support)": {
+      "n": 182,
+      "pass": 179,
+      "rate": 98.35
+    },
+    "SunriseFly|heal(support)": {
+      "n": 26,
+      "pass": 26,
+      "rate": 100
+    },
+    "SunriseFly|rage:SunriseFly Rage": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "SunriseTrance (end kind)|Other": {
+      "n": 26,
+      "pass": 26,
+      "rate": 100
+    },
+    "SunriseTrance (end kind)|Triggered": {
+      "n": 26,
+      "pass": 26,
+      "rate": 100
+    },
+    "SunriseTrance|energy": {
+      "n": 24,
+      "pass": 24,
+      "rate": 100
+    },
+    "recall:AstralBuff|explained": {
+      "n": 40,
+      "pass": 37,
+      "rate": 92.5
+    },
+    "recall:AstralSelfBuff|explained": {
+      "n": 17,
+      "pass": 17,
+      "rate": 100
+    },
+    "recall:GradualSlow|explained": {
+      "n": 19,
+      "pass": 19,
+      "rate": 100
+    },
+    "recall:Knockback|explained": {
+      "n": 19,
+      "pass": 19,
+      "rate": 100
+    },
+    "recall:LunarStrikePetrify|explained": {
+      "n": 34,
+      "pass": 34,
+      "rate": 100
+    },
+    "recall:RecastBuff|explained": {
+      "n": 64,
+      "pass": 64,
+      "rate": 100
+    },
+    "recall:Slow|explained": {
+      "n": 155,
+      "pass": 151,
+      "rate": 97.42
+    },
+    "recall:Weaken|explained": {
+      "n": 52,
+      "pass": 52,
+      "rate": 100
+    }
+  },
+  "distributions": {
+    "AstralBeam: Gravity Slow interval on one target (ms)": {
+      "n": 123,
+      "median": 238,
+      "p90": 272,
+      "max": 272
+    },
+    "AstralBeam: Gravity Slow spawn - beam spawn (ms) mod 250": {
+      "n": 144,
+      "median": 73,
+      "p90": 180,
+      "max": 247
+    },
+    "AstralBeam: recorded Energy delta - predicted (cost + gain)": {
+      "n": 1138,
+      "median": 0.02,
+      "p90": 0.02,
+      "max": 1.05
+    },
+    "CelestialSplit: owner post-move pose - TargetPosition at removal (m)": {
+      "n": 67,
+      "median": 0.007,
+      "p90": 0.119,
+      "max": 6.437
+    },
+    "LesserLunarStrike: recipient Shield rise on the landing tick": {
+      "n": 9,
+      "median": 20,
+      "p90": 20,
+      "max": 20
+    },
+    "LunarStrike: recipient Shield rise on the landing tick": {
+      "n": 27,
+      "median": 20,
+      "p90": 20,
+      "max": 20
+    },
+    "PrismaticStrikeChannel knockback TargetPosition error (m)": {
+      "n": 19,
+      "median": 0.198,
+      "p90": 0.478,
+      "max": 0.619
+    },
+    "PrismaticStrikeChannel knockback angle push vs script dir (deg)": {
+      "n": 19,
+      "median": 22.071,
+      "p90": 58.945,
+      "max": 81.237
+    }
+  },
+  "failures": {
+    "(none predicted)|energy": [
+      "261124-053721 t702 dEnergy 5 removed [] spawned owned []",
+      "261124-053721 t721 dEnergy 5 removed [SeismicShockDebuff] spawned owned []",
+      "261124-053721 t738 dEnergy 5 removed [] spawned owned []",
+      "261124-053721 t1472 dEnergy 5 removed [] spawned owned []",
+      "261124-053721 t1507 dEnergy 5 removed [] spawned owned []",
+      "261124-053721 t1524 dEnergy 5 removed [] spawned owned []",
+      "261124-053721 t1541 dEnergy 5 removed [] spawned owned []",
+      "261124-053721 t1558 dEnergy 5 removed [] spawned owned []",
+      "261124-053721 t1575 dEnergy 5 removed [] spawned owned []",
+      "261124-053721 t1592 dEnergy 5 removed [] spawned owned []",
+      "261124-053721 t1609 dEnergy 5 removed [] spawned owned []",
+      "261124-053721 t2639 dEnergy 25 removed [RiteOfBonesObject] spawned owned []"
+    ],
+    "CrescentStrike|damage": [
+      "261124-053721 t2816 dDamage 0 predicted 8 [CrescentStrike:8]",
+      "261124-053721 t5245 dDamage 0 predicted 8 [CrescentStrike:8]",
+      "261124-053721 t8070 dDamage 4 predicted 8 [CrescentStrike:8]",
+      "261124-053721 t9689 dDamage 0 predicted 8 [CrescentStrike:8]",
+      "261124-053721 t14297 dDamage 0 predicted 8 [CrescentStrike:8]",
+      "261124-060238 t18780 dDamage 6 predicted 8 [CrescentStrike:8]"
+    ],
+    "CrescentStrike|energy": [
+      "261124-053721 t2816 dEnergy 0 predicted 5 [CrescentStrike:5]",
+      "261124-053721 t5245 dEnergy 0 predicted 2 [CrescentStrike:5]",
+      "261124-053721 t8070 dEnergy 0 predicted 5 [CrescentStrike:5]",
+      "261124-053721 t9689 dEnergy 0 predicted 5 [CrescentStrike:5]",
+      "261124-053721 t14297 dEnergy 0 predicted 5 [CrescentStrike:5]",
+      "261124-060238 t18780 dEnergy 0 predicted 5 [CrescentStrike:5]"
+    ],
+    "(none predicted)|heal(support)": [
+      "261124-053721 t3414 dSupport 4 predicted 0 []",
+      "261124-053721 t3456 dSupport 5.5 predicted 0 []",
+      "261124-053721 t3788 dSupport 5 predicted 0 []",
+      "261124-053721 t3805 dSupport 5 predicted 0 []",
+      "261124-053721 t3807 dSupport 3.5 predicted 0 []",
+      "261124-053721 t4171 dSupport 5 predicted 0 []",
+      "261124-053721 t4173 dSupport 5 predicted 0 []",
+      "261124-053721 t4345 dSupport 5.4 predicted 0 []",
+      "261124-053721 t4353 dSupport 5.5 predicted 0 []",
+      "261124-053721 t4360 dSupport 4.7 predicted 0 []",
+      "261124-053721 t4389 dSupport 3.1 predicted 0 []",
+      "261124-053721 t4677 dSupport 5 predicted 0 []"
+    ],
+    "(none predicted)|damage": [
+      "261124-053721 t3456 dDamage 3.5 predicted 0 []",
+      "261124-053721 t4691 dDamage 4.5 predicted 0 []",
+      "261124-053721 t4821 dDamage 4 predicted 0 []",
+      "261124-053721 t13518 dDamage 6 predicted 0 []",
+      "261124-053721 t13943 dDamage 1.4 predicted 0 []",
+      "261124-053721 t17310 dDamage 5 predicted 0 []",
+      "261124-053721 t17385 dDamage 12.5 predicted 0 []",
+      "261124-053721 t18096 dDamage 5 predicted 0 []",
+      "261124-053721 t18750 dDamage 12.5 predicted 0 []",
+      "261124-060238 t5285 dDamage 3.5 predicted 0 []",
+      "261124-060238 t7933 dDamage 6 predicted 0 []",
+      "261124-060238 t8327 dDamage 16 predicted 0 []"
+    ],
+    "AstralBuff|damage": [
+      "261124-053721 t4361 dDamage 19 predicted 9.48 [AstralBuff:9.48(astral)]",
+      "261124-053721 t10901 dDamage 11 predicted 10.88 [AstralBuff:10.88(astral)]",
+      "261124-053721 t13949 dDamage 8.1 predicted 9.48 [AstralBuff:9.48(astral)]",
+      "261124-053721 t17772 dDamage 8.1 predicted 9.52 [AstralBuff:1.36(astral), AstralBuff:8.16(astral)]",
+      "261124-053721 t19151 dDamage 16.3 predicted 14.88 [AstralBuff:8.12(astral), AstralBuff:6.76(astral)]",
+      "261124-060238 t13968 dDamage 1.3 predicted 1.44 [AstralBuff:1.44(astral)]",
+      "261124-060238 t14005 dDamage 9.5 predicted 10.88 [AstralBuff:10.88(astral)]",
+      "261124-060238 t14815 dDamage 1.4 predicted 1.28 [AstralBuff:1.28(astral)]",
+      "261124-060238 t17494 dDamage 0 predicted 1.36 [AstralBuff:1.36(astral)]",
+      "261124-060238 t18950 dDamage 0 predicted 9.48 [AstralBuff:9.48(astral)]",
+      "261124-060238 t18959 dDamage 9.5 predicted 10.88 [AstralBuff:10.88(astral)]",
+      "261124-060238 t23933 dDamage 16.2 predicted 16.32 [AstralBuff:8.16(astral), AstralBuff:8.16(astral)]"
+    ],
+    "AstralBuff|removalRecall(beam exit)": [
+      "261124-053721 t4361 recorded AstralBuff removal on 20:1 payload 621683456,1571808440,-391347891,1117904551,-1133438167",
+      "261124-053721 t9106 recorded AstralBuff removal on 380:2 payload ",
+      "261124-053721 t10904 recorded AstralBuff removal on 372:2 payload ",
+      "261124-053721 t13986 recorded AstralBuff removal on 27:3 payload ",
+      "261124-060238 t4295 recorded AstralBuff removal on 26:1 payload ",
+      "261124-060238 t13968 recorded AstralBuff removal on 806:2 payload ",
+      "261124-060238 t17494 recorded AstralBuff removal on 716:3 payload ",
+      "261124-060238 t18958 recorded AstralBuff removal on 716:3 payload 621683456,1571808440,-391347891,1117904551,-1133438167",
+      "261124-060238 t21520 recorded AstralBuff removal on 658:4 payload ",
+      "261124-060238 t23059 recorded AstralBuff removal on 653:4 payload ",
+      "261124-060238 t23979 recorded AstralBuff removal on 651:4 payload "
+    ],
+    "AstralBeamBuff|removeBuff:AstralBuff": [
+      "261124-053721 t4362 predicted removal of AstralBuff on 20:1 (beam exit)",
+      "261124-053721 t9107 predicted removal of AstralBuff on 380:2 (beam exit)",
+      "261124-053721 t10905 predicted removal of AstralBuff on 372:2 (beam exit)",
+      "261124-053721 t13987 predicted removal of AstralBuff on 27:3 (beam exit)",
+      "261124-060238 t4296 predicted removal of AstralBuff on 26:1 (beam exit)",
+      "261124-060238 t13969 predicted removal of AstralBuff on 806:2 (beam exit)",
+      "261124-060238 t17495 predicted removal of AstralBuff on 716:3 (beam exit)",
+      "261124-060238 t18959 predicted removal of AstralBuff on 716:3 (beam exit)",
+      "261124-060238 t21521 predicted removal of AstralBuff on 658:4 (beam exit)",
+      "261124-060238 t23060 predicted removal of AstralBuff on 653:4 (beam exit)",
+      "261124-060238 t23980 predicted removal of AstralBuff on 651:4 (beam exit)"
+    ],
+    "ExtendedCelestialSplit|damage": [
+      "261124-053721 t5168 dDamage 16 predicted 32 [ExtendedCelestialSplit:16, ExtendedCelestialSplit:16]",
+      "261124-060238 t23142 dDamage 0 predicted 16 [ExtendedCelestialSplit:16]"
+    ],
+    "ExtendedCelestialSplit|energy": [
+      "261124-053721 t5168 dEnergy 0 predicted 5 [ExtendedCelestialSplit:5]",
+      "261124-060238 t23142 dEnergy 0 predicted 5 [ExtendedCelestialSplit:5]"
+    ],
+    "CrescentStrikeSecond|damage": [
+      "261124-053721 t5262 dDamage 0 predicted 8 [CrescentStrikeSecond:8]",
+      "261124-053721 t9712 dDamage 0 predicted 8 [CrescentStrikeSecond:8]",
+      "261124-053721 t14280 dDamage 0 predicted 8 [CrescentStrikeSecond:8]",
+      "261124-060238 t18797 dDamage 3 predicted 8 [CrescentStrikeSecond:8]"
+    ],
+    "CrescentStrikeSecond|energy": [
+      "261124-053721 t5262 dEnergy 0 predicted 2 [CrescentStrikeSecond:5]",
+      "261124-053721 t9712 dEnergy 0 predicted 5 [CrescentStrikeSecond:5]",
+      "261124-053721 t14280 dEnergy 0 predicted 5 [CrescentStrikeSecond:5]",
+      "261124-060238 t18797 dEnergy 0 predicted 5 [CrescentStrikeSecond:5]"
+    ],
+    "AstralSelfBuff|selfHeal(health)": [
+      "261124-053721 t5429 dHealth 0 predicted 4.76",
+      "261124-053721 t17759 dHealth 0 predicted 3.4",
+      "261124-060238 t13980 dHealth 4.1 predicted 5.44",
+      "261124-060238 t13996 dHealth 4 predicted 5.42",
+      "261124-060238 t14003 dHealth 3.6 predicted 4.76"
+    ],
+    "AstralBeamBuff|energyCost": [
+      "261124-053721 t5441 dEnergy 0 predicted -1.02",
+      "261124-053721 t9149 dEnergy 0 predicted -1.02",
+      "261124-053721 t17771 dEnergy 0 predicted -1.02",
+      "261124-060238 t4316 dEnergy 0 predicted -1.02",
+      "261124-060238 t9279 dEnergy 0 predicted -1.02",
+      "261124-060238 t13991 dEnergy -2 predicted -0.99",
+      "261124-060238 t14007 dEnergy 0 predicted -1.02",
+      "261124-060238 t14815 dEnergy 0 predicted -1.05",
+      "261124-060238 t23103 dEnergy 0 predicted -1.02"
+    ],
+    "PrismaticStrikeChannel|rage:CelestialCycle": [
+      "261124-053721 t8046 Rage 0-\u003e0 timer 1.221-\u003e1.255 predicted +4",
+      "261124-060238 t13737 Rage 0-\u003e0 timer 2.715-\u003e2.749 predicted +4",
+      "261124-060238 t14248 Rage 0-\u003e0 timer 0.61-\u003e8.644 predicted +4"
+    ],
+    "PrismaticStrikeChannel|damage": [
+      "261124-053721 t8046 dDamage 0 predicted 18 [PrismaticStrikeChannel:18]",
+      "261124-060238 t13737 dDamage 6 predicted 18 [PrismaticStrikeChannel:18]"
+    ],
+    "PrismaticStrikeChannel|buff:GradualSlow": [
+      "261124-053721 t8046 predicted GradualSlow on 380:2(Swordmaster); recorded owned spawns this tick: EffectEventSpell-\u003e386:2",
+      "261124-053721 t14835 predicted GradualSlow on 32:3(Swordmaster); recorded owned spawns this tick: EffectEventSpell-\u003e408:4,EffectEventSpell-\u003e32:3,EffectEventSpell-\u003e32:3",
+      "261124-060238 t13737 predicted GradualSlow on 806:2(Paladin); recorded owned spawns this tick: EffectEventSpell-\u003e788:2",
+      "261124-060238 t14248 predicted GradualSlow on 541:3(RiteOfBonesObject); recorded owned spawns this tick: GradualSlow-\u003e806:2,Knockback-\u003e806:2,EffectEventSpell-\u003e788:2,EffectEventSpell-\u003e806:2,EffectEventSpell-\u003e806:2,EffectEventSpell-\u003e541:3,EffectEventSpell-\u003e541:3"
+    ],
+    "PrismaticStrikeChannel|knockback:Knockback": [
+      "261124-053721 t8046 predicted Knockback on 380:2(Swordmaster); recorded owned spawns this tick: EffectEventSpell-\u003e386:2",
+      "261124-053721 t14835 predicted Knockback on 32:3(Swordmaster); recorded owned spawns this tick: EffectEventSpell-\u003e408:4,EffectEventSpell-\u003e32:3,EffectEventSpell-\u003e32:3",
+      "261124-060238 t13737 predicted Knockback on 806:2(Paladin); recorded owned spawns this tick: EffectEventSpell-\u003e788:2",
+      "261124-060238 t14248 predicted Knockback on 541:3(RiteOfBonesObject); recorded owned spawns this tick: GradualSlow-\u003e806:2,Knockback-\u003e806:2,EffectEventSpell-\u003e788:2,EffectEventSpell-\u003e806:2,EffectEventSpell-\u003e806:2,EffectEventSpell-\u003e541:3,EffectEventSpell-\u003e541:3"
+    ],
+    "CrescentStrikeCharged|damage": [
+      "261124-053721 t8736 dDamage 0 predicted 24 [CrescentStrikeCharged:24]",
+      "261124-053721 t14321 dDamage 0 predicted 24 [CrescentStrikeCharged:24]",
+      "261124-060238 t21961 dDamage 0 predicted 24 [CrescentStrikeCharged:24]"
+    ],
+    "CrescentStrikeCharged|energy": [
+      "261124-053721 t8736 dEnergy 0 predicted 5 [CrescentStrikeCharged:5]",
+      "261124-053721 t14321 dEnergy 0 predicted 5 [CrescentStrikeCharged:5]",
+      "261124-060238 t21961 dEnergy 0 predicted 5 [CrescentStrikeCharged:5]"
+    ],
+    "CrescentStrikeCharged|buff:Weaken": [
+      "261124-053721 t8736 predicted Weaken on 380:2(Swordmaster) (Weaken); recorded owned spawns this tick: ",
+      "261124-053721 t14321 predicted Weaken on 32:3(Swordmaster) (Weaken); recorded owned spawns this tick: ",
+      "261124-053721 t19403 predicted Weaken on 434:5(Psychopomp) (Weaken); recorded owned spawns this tick: ",
+      "261124-060238 t21961 predicted Weaken on 651:4(Paladin) (Weaken); recorded owned spawns this tick: ",
+      "261124-060238 t24064 predicted Weaken on 651:4(Paladin) (Weaken); recorded owned spawns this tick: "
+    ],
+    "PrismaticStrikeChannel|knockback:targetWithin0.35": [
+      "261124-053721 t13173 err 0.44",
+      "261124-053721 t18122 err 0.62",
+      "261124-060238 t11889 err 0.48"
+    ],
+    "recall:AstralBuff|explained": [
+      "261124-053721 t13942 AstralBuff on 27:3(Psychopomp) ability AstralBeamAbility",
+      "261124-053721 t17750 AstralBuff on 434:5(Psychopomp) ability AstralBeamAbility",
+      "261124-060238 t17509 AstralBuff on 734:3(FrostMage) ability AstralBeamAbility"
+    ],
+    "AstralBeamBuff|buff:AstralBuff": [
+      "261124-053721 t13943 predicted AstralBuff on 27:3(Psychopomp) (beam enter); recorded owned spawns this tick: Slow-\u003e27:3",
+      "261124-053721 t17749 predicted AstralBuff on 434:5(Psychopomp) (beam enter); recorded owned spawns this tick: ",
+      "261124-060238 t17510 predicted AstralBuff on 734:3(FrostMage) (beam enter); recorded owned spawns this tick: Slow-\u003e734:3"
+    ],
+    "recall:Slow|explained": [
+      "261124-053721 t13943 Slow on 27:3(Psychopomp) ability AstralBeamAbility",
+      "261124-060238 t7897 Slow on 219:2(Paladin) ability 0",
+      "261124-060238 t17554 Slow on 734:3(FrostMage) ability AstralBeamAbility",
+      "261124-060238 t18951 Slow on 716:3(Paladin) ability AstralBeamAbility"
+    ],
+    "LesserLunarStrike|energy": [
+      "261124-053721 t16951 dEnergy 0 predicted 5 [LesserLunarStrike:5]"
+    ],
+    "LesserLunarStrike|shield": [
+      "261124-053721 t16951 dShield 0 shield 0 predicted +20"
+    ],
+    "LesserLunarStrike|buff:LunarStrikePetrify": [
+      "261124-053721 t16951 predicted LunarStrikePetrify on 434:5(Psychopomp); recorded owned spawns this tick: "
+    ],
+    "Sunlight|energy": [
+      "261124-053721 t17099 dEnergy 4 predicted 3 [Sunlight:3(ScaleByHealed)]",
+      "261124-060238 t9597 dEnergy 4 predicted 6 [Sunlight:6(ScaleByHealed)]",
+      "261124-060238 t11785 dEnergy 3 predicted 2 [Sunlight:2(ScaleByHealed)]",
+      "261124-060238 t16821 dEnergy 4 predicted 6 [Sunlight:6(ScaleByHealed)]",
+      "261124-060238 t18411 dEnergy 6 predicted 5 [Sunlight:5(ScaleByHealed)]",
+      "261124-060238 t21124 dEnergy 4 predicted 6 [Sunlight:6(ScaleByHealed)]",
+      "261124-060238 t21763 dEnergy 6 predicted 5 [Sunlight:5(ScaleByHealed)]"
+    ],
+    "CrescentStrikeCharged|melee:targetsHit": [
+      "261124-060238 t5980 recorded [26:1] predicted [20:1]"
+    ],
+    "LunarStrike|energy": [
+      "261124-060238 t7860 dEnergy 0 predicted 5 [LunarStrike:5]"
+    ],
+    "LunarStrike|shield": [
+      "261124-060238 t7860 dShield 0 shield 0 predicted +20"
+    ],
+    "LunarStrike|buff:LunarStrikePetrify": [
+      "261124-060238 t7860 predicted LunarStrikePetrify on 223:2(FrostMage); recorded owned spawns this tick: "
+    ],
+    "Sunlight|heal(support)": [
+      "261124-060238 t9597 dSupport 10.5 predicted 14 [Sunlight-\u003e212:2:14(Sunlight)]",
+      "261124-060238 t16821 dSupport 10.5 predicted 14 [Sunlight-\u003e726:3:14(Sunlight)]",
+      "261124-060238 t21124 dSupport 10.5 predicted 14 [Sunlight-\u003e649:4:14(Sunlight)]"
+    ],
+    "CrescentStrikeSecond|melee:targetsHit": [
+      "261124-060238 t12908 recorded [349:3] predicted []"
+    ],
+    "AstralBuff|buff:Slow": [
+      "261124-060238 t13991 predicted Slow on 541:3(RiteOfBonesObject) (Slow); recorded owned spawns this tick: ",
+      "261124-060238 t13997 predicted Slow on 541:3(RiteOfBonesObject) (Slow); recorded owned spawns this tick: ",
+      "261124-060238 t14005 predicted Slow on 541:3(RiteOfBonesObject) (Slow); recorded owned spawns this tick: ",
+      "261124-060238 t18950 predicted Slow on 716:3(Paladin) (Slow); recorded owned spawns this tick: "
+    ],
+    "CrescentGale|buff:Slow": [
+      "261124-060238 t14293 predicted Slow on 806:2(Paladin) (Slow); recorded owned spawns this tick: "
+    ],
+    "AstralBuff|heal(support)": [
+      "261124-060238 t21539 dSupport 2.1 predicted 1.36 [AstralBuff-\u003e653:4:1.36(astral)]"
+    ]
+  },
+  "scripts": [
+    {
+      "script": "CrescentStrikeScript",
+      "types": [
+        "CrescentStrike",
+        "CrescentStrikeSecond"
+      ],
+      "mechanism": "Melee component hit list; hit: Damage + EnergyGain (vocabulary)"
+    },
+    {
+      "script": "CrescentStrikeChargedScript",
+      "types": [
+        "CrescentStrikeCharged"
+      ],
+      "mechanism": "Melee component hit list; hit: Damage 24 (+Lethal/Saros), EnergyGain, Weaken 3 s x0.5 (+Debilitating), CripplingSlash; SunBath buff (rites unverified)"
+    },
+    {
+      "script": "CrescentGaleScript",
+      "types": [
+        "CrescentGale"
+      ],
+      "mechanism": "Projectile component flight; hit: Damage 24 + Slow 0.3/2.2 s (vocabulary)"
+    },
+    {
+      "script": "SunlightScript",
+      "types": [
+        "Sunlight",
+        "SunlightSunbath1",
+        "SunlightSunbath2"
+      ],
+      "mechanism": "Throw landing; self+allies within Radius+body: Healing 14 (Sunbath 14/6), owner EnergyGain 6 once; Radiance/SunBath hooks (unverified)"
+    },
+    {
+      "script": "SunlightAreaSpellScript",
+      "types": [
+        "SunlightAreaSpell"
+      ],
+      "mechanism": "Ticks area: SpellType1/SpellType2 Sunbath heal throws at its centre (unverified)"
+    },
+    {
+      "script": "LunarStrikeScript",
+      "types": [
+        "LunarStrike",
+        "LesserLunarStrike"
+      ],
+      "mechanism": "Throw landing; enemies in Radius+body: Petrify DebuffDuration + Shield 20, EnergyGain; Lunatic RecastBuff on cast; MoonStone/LunarCharge hooks"
+    },
+    {
+      "script": "CelestialSplitScript",
+      "types": [
+        "CelestialSplit",
+        "ExtendedCelestialSplit",
+        "CelestialRift"
+      ],
+      "mechanism": "Travel buff (Movement curve); arrival: enemies Radius 2.2: Damage 10 (+CosmicReach 6) + Knockback 0.7, allies HealAmount 10 (+Sunwell 8), EnergyGain; Sunwell CD -4 per hit"
+    },
+    {
+      "script": "AstralBeamScript",
+      "types": [
+        "AstralBeamBuff"
+      ],
+      "mechanism": "Beam channel: energy 25 + 75 over 2.5 s; AstralSelfBuff on owner; line Length 10 x Radius 0.4: AstralBuff on touched characters, removed on exit"
+    },
+    {
+      "script": "AstralBuffScript",
+      "types": [
+        "AstralBuff"
+      ],
+      "mechanism": "Ticks k*5/19 s (look-ahead, first on spawn+1) + final tick on exit: enemy Damage 40/s x elapsed + Gravity Slow 0.35/0.5 s, ally Healing 40/s x elapsed"
+    },
+    {
+      "script": "AstralSelfBuffScript",
+      "types": [
+        "AstralSelfBuff"
+      ],
+      "mechanism": "Ticks k*5/19 s while the beam touches a character: owner heal SelfHealing 20/s x elapsed"
+    },
+    {
+      "script": "PrismaticStrikeChannelScript",
+      "types": [
+        "PrismaticStrikeChannel"
+      ],
+      "mechanism": "Channel: at ImpactDelay 0.2 s cone 2.4/90 deg: Damage 18 + GradualSlow 1 s + Knockback 0.5/0.15; CelestialCycle +4 s Solar Energy per champion hit"
+    },
+    {
+      "script": "SunriseTranceScript",
+      "types": [
+        "SunriseTrance"
+      ],
+      "mechanism": "Trance counter (Effects); trigger: owner EnergyGain 5"
+    },
+    {
+      "script": "SunriseFlyScript",
+      "types": [
+        "SunriseFly",
+        "SunriseDaybreakFly"
+      ],
+      "mechanism": "TravelBuff (Movement); Rage 3 -\u003e Solar Energy charged; arrival: allies Radius 2.4 HealAmount 12; SunScreen/Illumination hooks (unverified)"
+    },
+    {
+      "script": "SunScreenBuffScript",
+      "types": [
+        "SunScreenBuff",
+        "IlluminationBuff"
+      ],
+      "mechanism": "Modification buffs (shield / HealingFactor+DamageFactor); Effects fold, no script residue"
+    }
+  ],
+  "findings": [
+    "v410 Astronomer recordings: 261124-053721 (4 champion entities) and 261124-060238 (5); 796 indexed v410 ability releases (the gate sees 939 Sirius-folder object spawns carrying an AbilityType); one rite set throughout: Gravity, CosmicReach, Lunatic, CelestialCycle, Sunwell.",
+    "Solar Energy: every Rage 0-\u003e1 is explained by RageTickTimer reaching RageTickTime 8 (81), a kit progress event (16: SunriseFly Rage, CelestialCycle) or the round start (6, host SetChargedReady on PreRoundPhase/ElevatorPhase removal). Every RageTickTimer jump \u003e 0.5 s is a predicted kit progress (CelestialCycle +4 s = ChargeUp 0.5 x 8 per PrismaticStrike champion hit; SunriseFly Rage 3 fills it).",
+    "Sunlight heals ONE primary target: the nearest self/ally (centre distance to TargetPosition) within Radius 1.4 + body (Support rises by one heal when two allies are inside). Owner energy = floor(EnergyGain 6 x effective heal / Healing 14), the HealingPotion rule; remaining misses are heals cut by a healing-received modifier (10.5 = 14 x 0.75).",
+    "LunarStrike / LesserLunarStrike: enemy champions within Radius + body get LunarStrikePetrify (DebuffDuration 3 / 2.2) and a ShieldAmount 20 shield; the petrify ends on shield break (-194620140, 19) or Duration (15). Living objects (RiteOfBonesObject) and targets already petrified by the same owner (MaxPerOwnerOnTarget 1) get nothing, not even energy. Lunatic RecastBuff (1.8 s) spawns on every LunarStrike cast (64/64).",
+    "Celestial Split (Extended, CosmicReach): arrival damage Damage 10 + CosmicReach BonusDamage 6 = 16 and EnergyGain 5 per enemy within Radius 2.2 + body of TargetPosition; no Knockback spawns despite BuffType 39 (0 of 60 predicted). The owner ends within 0.12 m (p90) of TargetPosition.",
+    "Astral Beam: InitialEnergyCost 25 on the spawn tick, then EnergyCost 75 x frame / Duration 2.5 per tick (1129/1138 ticks within 1 energy). Hit test from beam spawn + 1 on pre-move poses: thick line owner -\u003e owner + Direction x Length 10, half width Radius 0.4 + target SpellCollisionRadius; entries 37/40, exits one tick late in 11/29 (open).",
+    "AstralBuff ticks with TickOnImpact spacing k x Duration/(TickCount-1) = 0.263 s (look-ahead, k=0 on spawn+1) and once more on its removal; each tick deals Damage 40 per second x elapsed since LastDamageTime (heals allies Healing 40/s) and Gravity spawns a Slow 0.35 / 0.5 s (150/154). The exit tick measures elapsed time up to the previous world tick.",
+    "AstralSelfBuff heals Sirius SelfHealing 20/s x elapsed on the same schedule while the beam touches someone; this self heal is not credited to his Support stat (scored on Health rises).",
+    "PrismaticStrikeChannel hits at age \u003e= ImpactDelay 0.2 s without look-ahead (6 ticks): cone Radius 2.4 / Angle 90 from the owner: Damage 18, GradualSlow (BuffDuration 1), Knockback 0.5 m / 0.15 s.",
+    "SunriseTrance trigger (TriggerBuff SunriseFly spawn on the removal tick) gives EnergyGain 5 (24/24); SunriseFly heals allies within Radius 2.4 of the owner at arrival HealAmount 12 (26/26) and its Rage 3 refills Solar Energy at the spawn.",
+    "Unpredicted Energy rises of 5 every 17 ticks before the fight starts (pre-round phases) and +25 orb pickups are not kit effects (rows \u0027(none predicted)|energy\u0027)."
+  ],
+  "libraryRequests": [
+    "KitApi: a KitEffectKind for Solar Energy / Rage progress (e.g. ChargeProgress with Amount = seconds or Rage points); today the kit emits ReduceCooldown on the charged ability type with Note \u0027ChargeProgress:\u003csource\u003e\u0027 and the host must map it to AbilitySystem.AddChargedProgress.",
+    "KitApi: a KitEffectKind.EnergyCost (or allow negative Energy explicitly) for channel drains (AstralBeam InitialEnergyCost + EnergyCost over Duration); today the kit emits Energy with a negative Amount.",
+    "KitApi: an object query (IKitContext.ObjectsOwnedBy / KitObject lookup) so AstralSelfBuff can read its beam\u0027s live targets; today the kit keeps a static per-owner registry (AstralBeamScript.InBeam).",
+    "Build: DataHost.Kits.Sirius.dll compiles its own copy of Kits/KitApi.cs (as every kit build does); a host loading several kits needs KitApi in one shared assembly.",
+    "Cast: ChargedAbilitySpec should accept host progress events from kits (CelestialCycle / LunarCharge ChargeUp x RageTickTime, SunriseFly / OrbitNew Rage) and SarosCycle\u0027s SarosCycleFactor once evidence exists.",
+    "Movement: SunriseFly\u0027s IsReturnTrip second leg and PrismaticStrike\u0027s curve remain Movement exceptions; CelestialSplit\u0027s travel (PositionCurve, Start-\u003eTarget over the synced Duration) needs a TravelBuff-like path in Movement (the kit only scores the arrival).",
+    "Effects/Trance: the host must report the counter trigger to SunriseTranceScript.OnRemoved with reason \u0027Triggered\u0027 (the gate infers it from the SunriseFly spawn)."
+  ],
+  "notScored": "Rows starting \u0027(\u0027 are not scored: \u0027(not visible to the recorder)\u0027 predictions, \u0027(none predicted)\u0027 / \u0027(mixed)\u0027 stat rises, \u0027(Solar Energy already charged)\u0027 progress while Rage was 1. \u0027(end kind)\u0027 and \u0027(gain source)\u0027 rows are counts. recall:* rows count recorded Sirius-owned buff spawns explained by a prediction on the same tick."
+}

@@ -1,0 +1,7 @@
+Barbs Duration 4 TickCount 4 dt 0.0333: tick frames 29 (TriggerValue 0.2500 >= 0.2500), 59 (TriggerValue 0.5000 >= 0.5000), 89 (TriggerValue 0.7500 >= 0.7500), 119 (TriggerValue 1.0000 >= 1.0000)
+Ignite Duration 4.5 TickCount 4 dt 0.0333: tick frames 0 (TriggerValue 0.0074 >= 0.0000), 45 (TriggerValue 0.3407 >= 0.3333), 89 (TriggerValue 0.6667 >= 0.6667), 134 (TriggerValue 1.0000 >= 1.0000)
+Barbs   dt 0.0333: retail frames [29,59,89,119]
+Barbs   dt 0.0341: retail frames [29,58,87,117]
+Ignite  dt 0.0333: retail frames [0,45,89,134]
+Ignite  dt 0.0341: retail frames [0,43,87,131]
+measured (effects spec B7): Barbs 29,58,88,117; Ignite 0-1,44,88,132

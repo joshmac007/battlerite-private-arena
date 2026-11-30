@@ -1,0 +1,229 @@
+sets: retail v410 (files 3, envelopes 63618, frames 185338), retail v409 (files 14, envelopes 190855, frames 330549), private legacy (files 51, envelopes 174110, frames 693813), private sim (files 24, envelopes 176991, frames 248422)
+
+## cadence
+- envelopeDeltaTick
+    retail v410      1:63560(100%)
+    retail v409      1:190588(100%) 2:123(0%) 3:3(0%)
+    private legacy   1:162788(100%)
+    private sim      1:171663(100%)
+- envelopeDeltaMsPerTick
+    retail v410      n=63560 p5=33 p25=34 p50=34 p75=34 p95=34 mean=33.5428
+    retail v409      n=190588 p5=33 p25=34 p50=34 p75=34 p95=34 mean=33.3498
+    private legacy   n=162788 p5=33 p25=33 p50=33 p75=34 p95=34 mean=33.3333
+    private sim      n=171663 p5=33 p25=33 p50=33 p75=34 p95=34 mean=33.3333
+- envelopeDeltaMsHist
+    retail v410      34:56270(89%) 33:5685(9%) 35:730(1%) 2:267(0%) 3:267(0%) 4:119(0%) 5:43(0%) 6:23(0%) 9:23(0%)
+    retail v409      34:168705(89%) 33:17426(9%) 2:916(0%) 3:912(0%) 0:737(0%) 35:638(0%) 4:417(0%) 5:143(0%) 9:84(0%)
+    private legacy   33:108535(67%) 34:54253(33%)
+    private sim      33:114449(67%) 34:57214(33%)
+- msMinusTickClock_driftMs
+    retail v410      n=63560 p5=-814.3085 p25=-376.0396 p50=-18.1006 p75=366.7236 p95=866.2447 mean=0.0446
+    retail v409      n=190714 p5=-817.6438 p25=-352.5803 p50=10.5909 p75=355.4997 p95=815.7819 mean=0.0106
+    private legacy   n=162788 p5=-0.3335 p25=-0.3334 p50=0 p75=0.3333 p95=0.3333 mean=-0.0001
+    private sim      n=171663 p5=-0.3334 p25=-0.3333 p50=0 p75=0.3333 p95=0.3334 mean=0
+- arrivalSpacingMs
+    retail v410      n=63560 p5=23.6816 p25=30.9448 p50=33.7601 p75=36.9339 p95=43.2739 mean=33.9246
+    retail v409      n=190714 p5=16.6473 p25=32.9056 p50=33.1421 p75=33.5083 p95=49.7742 mean=33.9423
+    private legacy   n=162788 p5=6.878 p25=28.0762 p50=33.4015 p75=37.0789 p95=50.8881 mean=33.5455
+    private sim      n=171663 p5=0 p25=0 p50=0 p75=33.0963 p95=84.8358 mean=33.3896
+- arrivalSpacingMs(client frames <12 ms around both)
+    retail v410      n=41525 p5=26.5808 p25=30.7617 p50=33.2184 p75=37.1094 p95=42.5629 mean=33.7539
+    retail v409      n=0
+    private legacy   n=112059 p5=19.0811 p25=28.511 p50=33.5236 p75=35.8734 p95=46.7453 mean=32.7216
+    private sim      n=25129 p5=5.9769 p25=27.42 p50=32.1827 p75=36.1481 p95=49.025 mean=31.0928
+- arrivalSpacingHist2ms(client frames <12 ms)
+    retail v410      32:8431(20%) 34:6850(16%) 30:6055(15%) 36:4343(10%) 38:3635(9%) 40:3285(8%) 28:2891(7%) 42:1851(4%) 0:1297(3%)
+    retail v409      
+    private legacy   34:28130(25%) 28:14628(13%) 30:10456(9%) 36:9270(8%) 32:8461(8%) 40:6811(6%) 38:5009(4%) 22:3780(3%) 24:3653(3%)
+    private sim      34:4034(16%) 30:2665(11%) 32:2507(10%) 28:2421(10%) 36:1848(7%) 38:1210(5%) 40:1185(5%) 0:1072(4%) 24:949(4%)
+- arrivalSpacingHist2ms
+    retail v410      34:12275(19%) 32:10846(17%) 36:8665(14%) 30:7205(11%) 38:5628(9%) 40:4299(7%) 28:3637(6%) 42:2412(4%) 0:1921(3%)
+    retail v409      34:113490(60%) 32:44144(23%) 50:13486(7%) 16:5524(3%) 0:5455(3%) 66:3954(2%) 18:1125(1%) 36:953(0%) 48:739(0%)
+    private legacy   34:32835(20%) 28:17896(11%) 30:13838(9%) 36:12240(8%) 32:11937(7%) 40:9432(6%) 38:7625(5%) 0:7484(5%) 24:5355(3%)
+    private sim      0:97683(60%) 34:6269(4%) 30:4815(3%) 32:4732(3%) 28:4260(3%) 36:3881(2%) 38:3046(2%) 40:2981(2%) 26:2557(2%)
+- arrivalJitterMs(oneWay, vs best)
+    retail v410      n=63560 p5=2.3224 p25=6.0488 p50=9.2985 p75=13.4258 p95=65.9047 mean=35.6988
+    retail v409      n=190714 p5=1.7316 p25=6.2811 p50=11.4268 p75=16.4553 p95=280.4615 mean=55.3832
+    private legacy   n=162788 p5=4.5048 p25=11.7111 p50=19.1667 p75=32.744 p95=800 mean=109.7511
+    private sim      n=171663 p5=11.7972 p25=43.2474 p50=190.4253 p75=445.2924 p95=1966 mean=459.5744
+- burstSizes(envelopes within 3 ms)
+    retail v410      1:59729(97%) 2:1907(3%) 3:5(0%) 5:1(0%)
+    retail v409      1:180492(97%) 2:4553(2%) 3:124(0%) 4:79(0%) 5:5(0%) 22:2(0%) 6:1(0%) 7:1(0%) 8:1(0%)
+    private legacy   1:152701(98%) 2:1992(1%) 3:222(0%) 4:133(0%) 5:45(0%) 7:33(0%) 6:31(0%) 8:31(0%) 9:17(0%)
+    private sim      1:61170(83%) 2:4663(6%) 11:997(1%) 10:984(1%) 9:822(1%) 12:694(1%) 8:679(1%) 3:648(1%) 7:498(1%)
+- clientFrameDtMs
+    retail v410      n=185338 p5=7.9041 p25=9.1171 p50=10.0708 p75=10.9558 p95=12.3901 mean=10.1256
+    retail v409      n=330549 p5=15.8691 p25=16.3612 p50=16.571 p75=16.7847 p95=17.3035 mean=16.6285
+    private legacy   n=693813 p5=4.7779 p25=5.6152 p50=6.0272 p75=7.5378 p95=11.8713 mean=7.146
+    private sim      n=248422 p5=4.9744 p25=5.7068 p50=6.8054 p75=10.4065 p95=34.8969 mean=17.1902
+- inputFramesPerTick
+    retail v410      3:30996(57%) 4:17954(33%) 2:2347(4%) 5:1303(2%) 7:566(1%) 6:416(1%) 8:252(0%) 1:147(0%) 9:76(0%)
+    retail v409      2:136728(86%) 3:12384(8%) 1:5887(4%) 4:2775(2%) 5:329(0%) 8:61(0%) 6:43(0%) 7:37(0%) 9:29(0%)
+    private legacy   6:36366(25%) 5:32247(22%) 4:27351(19%) 3:19880(14%) 7:9078(6%) 2:9045(6%) 8:3878(3%) 1:3517(2%) 9:1895(1%)
+    private sim      1:15438(22%) 3:11655(16%) 4:11204(16%) 5:10697(15%) 2:9725(14%) 6:7386(10%) 7:2467(3%) 8:1204(2%) 9:624(1%)
+
+## clock
+- dLastCommandTimePerTickMs
+    retail v410      n=17875 p5=23.703 p25=30.7159 p50=33.3557 p75=36.5448 p95=59.8343 mean=44.8147
+    retail v409      n=64986 p5=17.8146 p25=32.9285 p50=33.1421 p75=33.4549 p95=65.8798 mean=50.0858
+    private legacy   n=57611 p5=0 p25=30.4718 p50=33.7696 p75=35.6216 p95=65.567 mean=33.3126
+    private sim      n=0
+- dLctHist2ms
+    retail v410      34:3535(20%) 32:3303(18%) 30:2290(13%) 36:2082(12%) 38:1410(8%) 28:1187(7%) 40:959(5%) 0:746(4%) 42:516(3%)
+    retail v409      34:40712(63%) 32:15714(24%) 66:3318(5%) 0:3047(5%) 50:792(1%) 36:294(0%) 68:214(0%) 48:160(0%) 18:122(0%)
+    private legacy   34:18169(32%) 36:7219(13%) 32:6169(11%) 30:5684(10%) 0:5585(10%) 28:3266(6%) 38:2780(5%) 68:1142(2%) 40:1097(2%)
+    private sim      
+- lctZeroTicks
+    retail v410      746
+    retail v409      3047
+    private legacy   5585
+    private sim      0
+- lctTicks
+    retail v410      17875
+    retail v409      64986
+    private legacy   57611
+    private sim      0
+- lctMinusNearestFrameEndMs
+    retail v410      n=17129 p5=0 p25=0 p50=0 p75=0 p95=0 mean=-0.5896
+    retail v409      n=61937 p5=0 p25=0 p50=0 p75=0 p95=0 mean=-0.8017
+    private legacy   n=52026 p5=-0.0229 p25=0 p50=0 p75=0 p95=0 mean=-66.0006
+    private sim      n=0
+- loopLagMs(receiveStamp - LastCommandTime)
+    retail v410      n=17129 p5=33.3557 p25=42.0113 p50=50.6096 p75=59.0744 p95=73.4192 mean=62.9002
+    retail v409      n=61937 p5=32.9645 p25=49.2096 p50=49.7818 p75=66.124 p95=82.1884 mean=80.1737
+    private legacy   n=52026 p5=0 p25=12.1689 p50=22.7509 p75=31.4484 p95=25498.1136 mean=2066.4659
+    private sim      n=0
+- latencyFieldMs
+    retail v410      n=17875 p5=66 p25=67 p50=67 p75=67 p95=67 mean=66.7795
+    retail v409      n=64986 p5=66 p25=66 p50=67 p75=67 p95=74 mean=67.7009
+    private legacy   n=0
+    private sim      n=0
+- ackAgeMs(frameStart - stamp of acked tick)
+    retail v410      n=185164 p5=8.9417 p25=11.6882 p50=21.8506 p75=31.4331 p95=40.2222 mean=23.1349
+    retail v409      n=330297 p5=16.0828 p25=16.571 p50=32.4402 p75=33.1421 p95=49.4385 mean=26.662
+    private legacy   n=693813 p5=5.6152 p25=11.5089 p50=21.0571 p75=29.1138 p95=42.038 mean=22.5466
+    private sim      n=248422 p5=5.7373 p25=12.3138 p50=23.5443 p75=34.9503 p95=71.9299 mean=42.6602
+- ticksBehind(newestReceived - ack at frame)
+    retail v410      0:131152(71%) 1:52769(28%) 2:1238(1%) 3:4(0%) 5:1(0%)
+    retail v409      0:172133(52%) 1:154833(47%) 2:3119(1%) 3:115(0%) 4:76(0%) 5:3(0%) 6:2(0%) 22:2(0%) 7:1(0%)
+    private legacy   0:549513(79%) 1:141918(20%) 2:1797(0%) 3:209(0%) 4:130(0%) 5:45(0%) 7:33(0%) 6:31(0%) 8:30(0%)
+    private sim      0:177779(72%) 1:58707(24%) 2:4509(2%) 11:959(0%) 10:913(0%) 9:732(0%) 12:671(0%) 3:630(0%) 8:554(0%)
+
+## movement
+- stepResidualVsVelocityTimesdLct_m
+    retail v410      n=4390 p5=0 p25=0 p50=0.0002 p75=0.0007 p95=0.1131 mean=0.012
+    retail v409      n=13798 p5=0 p25=0 p50=0.0003 p75=0.008 p95=0.1716 mean=0.0248
+    private legacy   n=0
+    private sim      n=0
+- stepResidualVsVelocityTimesdMs_m
+    retail v410      n=4390 p5=0.0009 p25=0.0049 p50=0.0114 p75=0.0324 p95=0.1723 mean=0.0341
+    retail v409      n=13798 p5=0.0003 p25=0.002 p50=0.0048 p75=0.0663 p95=0.1765 mean=0.0411
+    private legacy   n=0
+    private sim      n=0
+- clientRepredictionError_m(all non-cast walking ticks)
+    retail v410      n=11100 p5=0 p25=0 p50=0 p75=0.0056 p95=0.107 mean=0.0214
+    retail v409      n=39593 p5=0 p25=0 p50=0 p75=0.0082 p95=0.1605 mean=0.0288
+    private legacy   n=50121 p5=0 p25=0 p50=0 p75=0 p95=0.0154 mean=0.0044
+    private sim      n=0
+- clientRepredictionError_m(steady moving)
+    retail v410      n=4298 p5=0 p25=0 p50=0.0002 p75=0.004 p95=0.1633 mean=0.0204
+    retail v409      n=16123 p5=0 p25=0.0001 p50=0.0005 p75=0.0087 p95=0.1723 mean=0.0308
+    private legacy   n=6681 p5=0.001 p25=0.0037 p50=0.009 p75=0.0183 p95=0.1319 mean=0.0246
+    private sim      n=0
+- clientRepredictionError_m(start ticks)
+    retail v410      n=517 p5=0 p25=0.0696 p50=0.0812 p75=0.0988 p95=0.1912 mean=0.146
+    retail v409      n=1891 p5=0 p25=0.0621 p50=0.0951 p75=0.0985 p95=0.1898 mean=0.245
+    private legacy   n=169 p5=0.0125 p25=0.0549 p50=0.0761 p75=0.1036 p95=0.2073 mean=0.2358
+    private sim      n=0
+- clientRepredictionError_m(stop ticks)
+    retail v410      n=138 p5=0.0001 p25=0.0002 p50=0.0003 p75=0.0255 p95=0.1145 mean=0.0222
+    retail v409      n=625 p5=0 p25=0.0002 p50=0.0435 p75=0.0992 p95=0.1458 mean=0.0541
+    private legacy   n=266 p5=0.0025 p25=0.0159 p50=0.0242 p75=0.0407 p95=0.1114 mean=0.0359
+    private sim      n=0
+- stepLengthOverSpeedTimesDtTick
+    retail v410      n=2874 p5=0 p25=0.5689 p50=0.902 p75=1.0304 p95=1.2569 mean=0.7791
+    retail v409      n=10308 p5=0 p25=0.2981 p50=0.9659 p75=0.9952 p95=1.1993 mean=0.7457
+    private legacy   n=0
+    private sim      n=0
+- releaseDecel_ms2
+    retail v410      n=817 p5=4.2898 p25=7.5895 p50=9.9518 p75=18.7314 p95=30.1083 mean=14.1369
+    retail v409      n=3057 p5=6.127 p25=10.0582 p50=14.9281 p75=15.3786 p95=30.1054 mean=16.0842
+    private legacy   n=0
+    private sim      n=0
+- pressMoveToVisibleMotionMs
+    retail v410      n=58 p5=47.6822 p25=62.5343 p50=82.2182 p75=108.5491 p95=267.079 mean=111.2385
+    retail v409      n=363 p5=49.6902 p25=82.2487 p50=83.2825 p75=149.498 p95=499.3614 mean=142.0505
+    private legacy   n=0
+    private sim      n=0
+
+## casts
+- pressToClientCounterMs(all)
+    retail v410      n=775 p5=9.1095 p25=10.0479 p50=10.8795 p75=12.1765 p95=178.5217 mean=40.9503
+    retail v409      n=2700 p5=15.8997 p25=16.5405 p50=16.7236 p75=62.1738 p95=297.7674 mean=63.795
+    private legacy   n=70 p5=5.703 p25=9.305 p50=279.1414 p75=321.5318 p95=370.6863 mean=194.2973
+    private sim      n=164 p5=5.925 p25=10.5629 p50=68.3746 p75=296.5736 p95=509.1026 mean=169.6566
+- pressToClientCounterMs(idle)
+    retail v410      n=744 p5=9.1095 p25=10.0098 p50=10.8643 p75=11.9324 p95=164.4852 mean=37.4477
+    retail v409      n=2480 p5=15.8997 p25=16.51 p50=16.6769 p75=33.6456 p95=281.5903 mean=60.3968
+    private legacy   n=68 p5=5.703 p25=9.223 p50=274.1423 p75=311.451 p95=367.9962 mean=188.3387
+    private sim      n=98 p5=5.8865 p25=9.0237 p50=21.1868 p75=239.502 p95=511.5837 mean=136.9997
+- pressToClientCounterMs(busy: server hero casting at press)
+    retail v410      n=31 p5=10.2844 p25=11.4288 p50=79.9561 p75=168.0756 p95=443.9774 mean=125.013
+    retail v409      n=220 p5=16.14 p25=16.8381 p50=66.4692 p75=133.0242 p95=347.5643 mean=102.1028
+    private legacy   n=2 p5=369.0315 p25=381.4125 p50=396.8887 p75=412.365 p95=424.7459 mean=396.8887
+    private sim      n=66 p5=6.2714 p25=22.583 p50=148.4528 p75=416.3418 p95=508.3046 mean=218.1472
+- pressToServerStartVisibleMs(all)
+    retail v410      n=228 p5=60.1337 p25=75.2754 p50=87.0743 p75=98.6061 p95=288.6093 mean=115.4092
+    retail v409      n=1056 p5=66.2956 p25=83.252 p50=99.762 p75=149.3835 p95=463.5487 mean=155.4627
+    private legacy   n=88 p5=16.0219 p25=28.3766 p50=47.452 p75=59.2155 p95=66.1654 mean=44.3573
+    private sim      n=863 p5=30.1086 p25=76.1738 p50=299.9878 p75=299.9878 p95=443.7706 mean=235.0058
+- pressToServerStartVisibleMs(idle)
+    retail v410      n=197 p5=60.3088 p25=75.2411 p50=84.6558 p75=95.2606 p95=135.3088 mean=102.278
+    retail v409      n=852 p5=66.2651 p25=82.943 p50=99.4263 p75=117.5117 p95=469.4423 mean=146.8133
+    private legacy   n=88 p5=16.0219 p25=28.3766 p50=47.452 p75=59.2155 p95=66.1654 mean=44.3573
+    private sim      n=825 p5=29.6783 p25=72.9218 p50=299.9878 p75=299.9878 p95=384.5947 mean=226.5166
+- clientCounterToServerStartVisibleMs
+    retail v410      n=377 p5=51.355 p25=65.4221 p50=78.4149 p75=97.7478 p95=135.7239 mean=83.9347
+    retail v409      n=1334 p5=49.7004 p25=66.2804 p50=82.7332 p75=83.5867 p95=115.8306 mean=80.3547
+    private legacy   n=28 p5=8.2069 p25=21.4663 p50=38.2938 p75=48.3713 p95=57.0021 mean=34.7553
+    private sim      n=72 p5=8.577 p25=95.068 p50=266.1514 p75=300.0031 p95=382.9292 mean=216.095
+- serverStartTickMinusClientAckTick
+    retail v410      3:208(55%) 4:76(20%) 2:68(18%) 5:24(6%) 8:1(0%)
+    retail v409      3:917(69%) 4:200(15%) 2:179(13%) 5:25(2%) 1:4(0%) 7:4(0%) 6:2(0%) 8:2(0%) 9:1(0%)
+    private legacy   2:17(61%) 1:11(39%)
+    private sim      3:11(15%) 1:8(11%) 12:8(11%) 5:4(6%) 6:4(6%) 7:4(6%) 8:4(6%) 2:3(4%) 24:3(4%)
+- serverEchoOfClientCounterMs(LastClientCastCounter)
+    retail v410      n=229 p5=50.7706 p25=63.2935 p50=73.5016 p75=81.7871 p95=99.2554 mean=74.438
+    retail v409      n=1030 p5=49.7034 p25=66.2689 p50=82.6797 p75=83.4484 p95=109.4009 mean=80.478
+    private legacy   n=0
+    private sim      n=0
+- windupCompTicks(ceil30CT - T)
+    retail v410      2:293(93%) 1:17(5%) -1:2(1%) 0:2(1%) -19:1(0%)
+    retail v409      2:787(85%) 1:89(10%) 3:8(1%) 0:5(1%) 6:5(1%) -23:4(0%) 4:4(0%) 17:3(0%) -22:2(0%)
+    private legacy   1:90(88%) 2:12(12%)
+    private sim      2:753(94%) 0:45(6%) -1:2(0%)
+- windupCompTicks(idle>=3)
+    retail v410      2:288(97%) 1:7(2%) -1:2(1%) -19:1(0%)
+    retail v409      2:759(90%) 1:41(5%) 3:8(1%) 6:5(1%) -23:4(0%) 4:4(0%) -22:2(0%) 7:2(0%) 14:2(0%)
+    private legacy   1:90(88%) 2:12(12%)
+    private sim      2:750(100%)
+- windupCompByLoopLagTicks(idle>=3)
+    retail v410      loopLag 1-2 ticks: comp 2:285(96%) loopLag 1-2 ticks: comp 1:7(2%) loopLag 2-3 ticks: comp 2:3(1%) loopLag 1-2 ticks: comp -1:2(1%) loopLag 1-2 ticks: comp -19:1(0%)
+    retail v409      loopLag 1-2 ticks: comp 2:722(86%) loopLag 1-2 ticks: comp 1:39(5%) loopLag 0-1 ticks: comp 2:27(3%) loopLag 2-3 ticks: comp 2:9(1%) loopLag 1-2 ticks: comp 6:5(1%) loopLag 1-2 ticks: comp -23:4(0%) loopLag 1-2 ticks: comp 3:4(0%) loopLag 1-2 ticks: comp 4:4(0%) loopLag 2-3 ticks: comp 3:4(0%)
+    private legacy   loopLag 0-1 ticks: comp 1:73(72%) loopLag 0-1 ticks: comp 2:12(12%) loopLag 765-766 ticks: comp 1:7(7%) loopLag -28--27 ticks: comp 1:4(4%) loopLag -27--26 ticks: comp 1:3(3%) loopLag 1-2 ticks: comp 1:2(2%) loopLag 764-765 ticks: comp 1:1(1%)
+    private sim      
+- postEndToNextServerStartTicks
+    retail v410      6:117(39%) 4:36(12%) 7:18(6%) 3:15(5%) 11:11(4%) 14:10(3%) 1:9(3%) 2:7(2%) 9:7(2%)
+    retail v409      3:169(18%) 6:159(17%) 4:79(8%) 2:69(7%) 5:58(6%) 7:36(4%) 14:34(4%) 1:23(2%) 12:23(2%)
+    private legacy   14:6(19%) 16:6(19%) 15:4(12%) 27:4(12%) 12:3(9%) 11:2(6%) 17:2(6%) 26:2(6%) 8:1(3%)
+    private sim      18:75(14%) 3:67(12%) 0:49(9%) 27:36(7%) 24:30(6%) 26:26(5%) 13:21(4%) 29:21(4%) 15:20(4%)
+- pressesWithoutCounter
+    retail v410      87
+    retail v409      612
+    private legacy   14
+    private sim      1231
+- countersWithoutServerStart
+    retail v410      546
+    retail v409      1694
+    private legacy   42
+    private sim      99

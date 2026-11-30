@@ -1,0 +1,7 @@
+SunlightAbility: Cooldown 5.5, MaxCharges 3, Charges 3
+plain: t0:cast->2  t27:cast->1  t54:cast->0  t165:+charge->1  t330:+charge->2  t495:+charge->3
+booster #Ak 0.8 s per hit: t0:cast->2  t10:hit left=4.37  t27:cast->1  t37:hit left=2.67  t54:cast->0  t64:hit left=0.97  t93:+charge->1  t258:+charge->2  t423:+charge->3
+booster #yk 0.8 fraction: t0:cast->2  t10:hit left=1.03  t27:cast->1  t37:hit left=0.00  t37:+charge->2  t54:cast->1  t64:hit left=0.00  t64:+charge->2  t229:+charge->3
+model check: parallel timers would return charges at ticks 165,192,219 (plain); the retail rule returns them one Cooldown apart (single timer restarted on each return).
+GlobalCooldownLeft 0.2 reaches 0 after 7 AbilityStateSystem updates of 1/30 s (#mY.#VX: left -= dt, floor 0)
+#Ak on a charge timer with 0.5 s left and 0.8 s boost -> left 0.100 (clamped to keep 0.1 s; no carry-over)

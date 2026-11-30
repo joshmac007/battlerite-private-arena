@@ -51,6 +51,12 @@
 !/work/arena-native/rules/tests/*.ps1
 !/work/arena-native/rules/tests/*.cmd
 !/work/arena-native/rules/tests/*.md
+!/work/arena-native/templates/
+!/work/arena-native/dataserver/
+/work/arena-native/dataserver/bin/
+/work/arena-native/dataserver/data/
+/work/arena-native/dataserver/**/*.tsv.gz
+/work/arena-native/dataserver/**/*.json.gz
 !/work/arena-native/tests/
 /work/arena-native/tests/*
 !/work/arena-native/tests/*.cs

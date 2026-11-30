@@ -1,0 +1,3224 @@
+{
+  "scope": "Blossom kit scripts (dataserver/Kits/Blossom; retail folder Characters\\Druid) replay-seeded against every v409 recording with a Druid (no v410 recording has one; v409 gameplay = v410, only SharedSeason* types differ). Replays decoded with dataserver/data/v409 (NetworkStructure.bin + Gameplay.go.bin); constants from the v410 retail catalog. Effects predicted by the scripts are compared with the recorded server on the same tick. Flights use the Projectile component on the recorded spawn seed (pierce hits from the component); hits use the recorded removal Target.",
+  "summary": {
+    "kitTableChecks": 15329,
+    "kitTablePass": 14847,
+    "kitTableRate": 96.86,
+    "allAttributedChecks": 16496,
+    "allAttributedPass": 15785,
+    "allAttributedRate": 95.69
+  },
+  "releases": {
+    "?": 9,
+    "BoomBloomAbility": 405,
+    "ChargedThwackAbility": 588,
+    "ForceOfNatureAbility": 62,
+    "ForestSanctuaryAbility": 8,
+    "GaloppAbility": 26,
+    "GustAbility": 26,
+    "InstinctAbility": 404,
+    "InstinctRecastAbility": 34,
+    "MountAbility": 7,
+    "MrStumpyAbility": 354,
+    "NourishAbility": 1035,
+    "SurpriseAbility": 2,
+    "ThwackAbility": 1714
+  },
+  "castObjectSpawns": {
+    "BoomBloomProjectile (scripted)": 389,
+    "ForceOfNatureChannel": 62,
+    "ForestSanctuaryThrow": 8,
+    "GustBuff": 25,
+    "Instinct (scripted)": 422,
+    "InstinctRecast (scripted)": 34,
+    "MrStumpyThrow": 355,
+    "Nourish (scripted)": 1016,
+    "Surprise (scripted)": 2,
+    "Thwack (scripted)": 1458,
+    "ThwackHeavy (scripted)": 550
+  },
+  "replays": [
+    {
+      "recording": "240402-044801.clientreplay",
+      "folder": "Battlerite\\ClientReplays",
+      "gameplayVersion": 409,
+      "matchType": "PRIVATE",
+      "druid": [
+        "32:1",
+        "93:2",
+        "801:2"
+      ],
+      "ticks": 9414,
+      "releases": 291,
+      "scriptedObjects": 262,
+      "rites": {
+        "20:1": [
+          "ElectricConductionUpgrade",
+          "LightningRodUpgrade",
+          "ThunderBoltUpgrade",
+          "RollingThunderUpgrade",
+          "PositiveChargeUpgrade"
+        ],
+        "26:1": [
+          "RookSmashUpgrade",
+          "FrenzyUpgrade",
+          "RookBounceUpgrade",
+          "MadnessUpgrade",
+          "GiantUpgrade"
+        ],
+        "32:1": [
+          "FarewellGiftUpgrade",
+          "HopAndSkipUpgrade",
+          "HealthfulBarkUpgrade",
+          "RefreshingSeedUpgrade",
+          "PollenUpgrade"
+        ],
+        "38:1": [
+          "RookSmashUpgrade",
+          "CragUpgrade",
+          "FrenzyUpgrade",
+          "GiantUpgrade",
+          "PummelRushUpgrade"
+        ],
+        "50:2": [
+          "RookSmashUpgrade",
+          "FrenzyUpgrade",
+          "RookBounceUpgrade",
+          "MadnessUpgrade",
+          "GiantUpgrade"
+        ],
+        "72:2": [
+          "RookSmashUpgrade",
+          "CragUpgrade",
+          "FrenzyUpgrade",
+          "GiantUpgrade",
+          "PummelRushUpgrade"
+        ],
+        "93:2": [
+          "FarewellGiftUpgrade",
+          "HopAndSkipUpgrade",
+          "HealthfulBarkUpgrade",
+          "RefreshingSeedUpgrade",
+          "PollenUpgrade"
+        ],
+        "86:2": [
+          "ElectricConductionUpgrade",
+          "LightningRodUpgrade",
+          "ThunderBoltUpgrade",
+          "RollingThunderUpgrade",
+          "PositiveChargeUpgrade"
+        ],
+        "794:2": [
+          "RookSmashUpgrade",
+          "FrenzyUpgrade",
+          "RookBounceUpgrade",
+          "MadnessUpgrade",
+          "GiantUpgrade"
+        ],
+        "810:2": [
+          "RookSmashUpgrade",
+          "CragUpgrade",
+          "FrenzyUpgrade",
+          "GiantUpgrade",
+          "PummelRushUpgrade"
+        ],
+        "800:2": [
+          "ElectricConductionUpgrade",
+          "LightningRodUpgrade",
+          "ThunderBoltUpgrade",
+          "RollingThunderUpgrade",
+          "PositiveChargeUpgrade"
+        ],
+        "801:2": [
+          "FarewellGiftUpgrade",
+          "HopAndSkipUpgrade",
+          "HealthfulBarkUpgrade",
+          "RefreshingSeedUpgrade",
+          "PollenUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "240403-052448.clientreplay",
+      "folder": "Battlerite\\ClientReplays",
+      "gameplayVersion": 409,
+      "matchType": "PRIVATE",
+      "druid": [
+        "26:1",
+        "695:2",
+        "86:4",
+        "798:5"
+      ],
+      "ticks": 20403,
+      "releases": 571,
+      "scriptedObjects": 662,
+      "rites": {
+        "26:1": [
+          "NaturesCycleUpgrade",
+          "NaturesPresenceNewUpgrade",
+          "CautiousUpgrade",
+          "SharingUpgrade",
+          "PollenUpgrade"
+        ],
+        "20:1": [
+          "CeremonialSpearUpgrade",
+          "FerociousStanceUpgrade",
+          "DirtyTricksUpgrade",
+          "ReadiedOffenseUpgrade",
+          "ThrustUpgrade"
+        ],
+        "38:1": [
+          "ReversalUpgrade",
+          "RenewUpgrade",
+          "RewindUpgrade",
+          "ChronoShiftUpgrade",
+          "DehydrationNewUpgrade"
+        ],
+        "32:1": [
+          "HeadlongRushUpgrade",
+          "OverflowingPowerUpgrade",
+          "InvigorateUpgrade",
+          "DuelistUpgrade",
+          "AerialStrikeUpgrade"
+        ],
+        "695:2": [
+          "NaturesCycleUpgrade",
+          "NaturesPresenceNewUpgrade",
+          "CautiousUpgrade",
+          "SharingUpgrade",
+          "PollenUpgrade"
+        ],
+        "624:2": [
+          "CeremonialSpearUpgrade",
+          "FerociousStanceUpgrade",
+          "DirtyTricksUpgrade",
+          "ReadiedOffenseUpgrade",
+          "ThrustUpgrade"
+        ],
+        "688:2": [
+          "ReversalUpgrade",
+          "RenewUpgrade",
+          "RewindUpgrade",
+          "ChronoShiftUpgrade",
+          "DehydrationNewUpgrade"
+        ],
+        "687:2": [
+          "HeadlongRushUpgrade",
+          "OverflowingPowerUpgrade",
+          "InvigorateUpgrade",
+          "DuelistUpgrade",
+          "AerialStrikeUpgrade"
+        ],
+        "86:4": [
+          "NaturesCycleUpgrade",
+          "NaturesPresenceNewUpgrade",
+          "CautiousUpgrade",
+          "SharingUpgrade",
+          "PollenUpgrade"
+        ],
+        "70:4": [
+          "CeremonialSpearUpgrade",
+          "FerociousStanceUpgrade",
+          "DirtyTricksUpgrade",
+          "ReadiedOffenseUpgrade",
+          "ThrustUpgrade"
+        ],
+        "64:4": [
+          "HeadlongRushUpgrade",
+          "OverflowingPowerUpgrade",
+          "InvigorateUpgrade",
+          "DuelistUpgrade",
+          "AerialStrikeUpgrade"
+        ],
+        "35:4": [
+          "ReversalUpgrade",
+          "RenewUpgrade",
+          "RewindUpgrade",
+          "ChronoShiftUpgrade",
+          "DehydrationNewUpgrade"
+        ],
+        "798:5": [
+          "NaturesCycleUpgrade",
+          "NaturesPresenceNewUpgrade",
+          "CautiousUpgrade",
+          "SharingUpgrade",
+          "PollenUpgrade"
+        ],
+        "784:5": [
+          "CeremonialSpearUpgrade",
+          "FerociousStanceUpgrade",
+          "DirtyTricksUpgrade",
+          "ReadiedOffenseUpgrade",
+          "ThrustUpgrade"
+        ],
+        "763:5": [
+          "HeadlongRushUpgrade",
+          "OverflowingPowerUpgrade",
+          "InvigorateUpgrade",
+          "DuelistUpgrade",
+          "AerialStrikeUpgrade"
+        ],
+        "704:5": [
+          "ReversalUpgrade",
+          "RenewUpgrade",
+          "RewindUpgrade",
+          "ChronoShiftUpgrade",
+          "DehydrationNewUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "240403-053732.clientreplay",
+      "folder": "Battlerite\\ClientReplays",
+      "gameplayVersion": 409,
+      "matchType": "PRIVATE",
+      "druid": [
+        "26:1",
+        "430:2",
+        "661:4",
+        "346:8"
+      ],
+      "ticks": 20041,
+      "releases": 723,
+      "scriptedObjects": 786,
+      "rites": {
+        "26:1": [
+          "NaturesCycleUpgrade",
+          "NaturesPresenceNewUpgrade",
+          "CautiousUpgrade",
+          "HealthfulBarkUpgrade",
+          "BloomBurstUpgrade"
+        ],
+        "38:1": [
+          "ArcaneShenanigansUpgrade",
+          "PoofUpgrade",
+          "StackedDeckUpgrade",
+          "ShowdownUpgrade",
+          "LateToTheShowUpgrade"
+        ],
+        "20:1": [
+          "WickedStrikeUpgrade",
+          "ReaperUpgrade",
+          "NetherChainsUpgrade",
+          "DeathGripUpgrade",
+          "TenaciousDemonUpgrade"
+        ],
+        "32:1": [
+          "HeadlongRushUpgrade",
+          "OverflowingPowerUpgrade",
+          "DuelistUpgrade",
+          "AerialStrikeUpgrade",
+          "TheTigerAndTheDragonUpgrade"
+        ],
+        "430:2": [
+          "NaturesCycleUpgrade",
+          "NaturesPresenceNewUpgrade",
+          "CautiousUpgrade",
+          "HealthfulBarkUpgrade",
+          "BloomBurstUpgrade"
+        ],
+        "405:2": [
+          "HeadlongRushUpgrade",
+          "OverflowingPowerUpgrade",
+          "DuelistUpgrade",
+          "AerialStrikeUpgrade",
+          "TheTigerAndTheDragonUpgrade"
+        ],
+        "425:2": [
+          "ArcaneShenanigansUpgrade",
+          "PoofUpgrade",
+          "StackedDeckUpgrade",
+          "ShowdownUpgrade",
+          "LateToTheShowUpgrade"
+        ],
+        "424:2": [
+          "WickedStrikeUpgrade",
+          "ReaperUpgrade",
+          "NetherChainsUpgrade",
+          "DeathGripUpgrade",
+          "TenaciousDemonUpgrade"
+        ],
+        "661:4": [
+          "NaturesCycleUpgrade",
+          "NaturesPresenceNewUpgrade",
+          "CautiousUpgrade",
+          "HealthfulBarkUpgrade",
+          "BloomBurstUpgrade"
+        ],
+        "806:4": [
+          "HeadlongRushUpgrade",
+          "OverflowingPowerUpgrade",
+          "DuelistUpgrade",
+          "AerialStrikeUpgrade",
+          "TheTigerAndTheDragonUpgrade"
+        ],
+        "746:4": [
+          "ArcaneShenanigansUpgrade",
+          "PoofUpgrade",
+          "StackedDeckUpgrade",
+          "ShowdownUpgrade",
+          "LateToTheShowUpgrade"
+        ],
+        "787:4": [
+          "WickedStrikeUpgrade",
+          "ReaperUpgrade",
+          "NetherChainsUpgrade",
+          "DeathGripUpgrade",
+          "TenaciousDemonUpgrade"
+        ],
+        "346:8": [
+          "NaturesCycleUpgrade",
+          "NaturesPresenceNewUpgrade",
+          "CautiousUpgrade",
+          "HealthfulBarkUpgrade",
+          "BloomBurstUpgrade"
+        ],
+        "24:7": [
+          "HeadlongRushUpgrade",
+          "OverflowingPowerUpgrade",
+          "DuelistUpgrade",
+          "AerialStrikeUpgrade",
+          "TheTigerAndTheDragonUpgrade"
+        ],
+        "395:8": [
+          "ArcaneShenanigansUpgrade",
+          "PoofUpgrade",
+          "StackedDeckUpgrade",
+          "ShowdownUpgrade",
+          "LateToTheShowUpgrade"
+        ],
+        "22:7": [
+          "WickedStrikeUpgrade",
+          "ReaperUpgrade",
+          "NetherChainsUpgrade",
+          "DeathGripUpgrade",
+          "TenaciousDemonUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "240725-044814.clientreplay",
+      "folder": "Battlerite\\ClientReplays",
+      "gameplayVersion": 409,
+      "matchType": "PRIVATE",
+      "druid": [
+        "32:1",
+        "710:2",
+        "427:4"
+      ],
+      "ticks": 17651,
+      "releases": 327,
+      "scriptedObjects": 407,
+      "rites": {
+        "26:1": [
+          "TheRedAxeUpgrade",
+          "HamstringUpgrade",
+          "AdrenalineRushUpgrade",
+          "RagingRamUpgrade",
+          "MammothStompUpgrade"
+        ],
+        "32:1": [
+          "NaturesCycleUpgrade",
+          "HopAndSkipUpgrade",
+          "RefreshingSeedUpgrade",
+          "SharingUpgrade",
+          "GrowingPowerUpgrade"
+        ],
+        "20:1": [
+          "HailUpgrade",
+          "DisablingTrapUpgrade",
+          "TrapperUpgrade",
+          "PerfectShotUpgrade",
+          "DeathMarkUpgrade"
+        ],
+        "38:1": [
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade",
+          "HeartOfTheSwarmUpgrade",
+          "BroodmotherNewUpgrade",
+          "SwarmQueenUpgrade"
+        ],
+        "710:2": [
+          "NaturesCycleUpgrade",
+          "HopAndSkipUpgrade",
+          "RefreshingSeedUpgrade",
+          "SharingUpgrade",
+          "GrowingPowerUpgrade"
+        ],
+        "609:2": [
+          "HailUpgrade",
+          "DisablingTrapUpgrade",
+          "TrapperUpgrade",
+          "PerfectShotUpgrade",
+          "DeathMarkUpgrade"
+        ],
+        "728:2": [
+          "TheRedAxeUpgrade",
+          "HamstringUpgrade",
+          "AdrenalineRushUpgrade",
+          "RagingRamUpgrade",
+          "MammothStompUpgrade"
+        ],
+        "731:2": [
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade",
+          "HeartOfTheSwarmUpgrade",
+          "BroodmotherNewUpgrade",
+          "SwarmQueenUpgrade"
+        ],
+        "427:4": [
+          "NaturesCycleUpgrade",
+          "HopAndSkipUpgrade",
+          "RefreshingSeedUpgrade",
+          "SharingUpgrade",
+          "GrowingPowerUpgrade"
+        ],
+        "415:4": [
+          "HailUpgrade",
+          "DisablingTrapUpgrade",
+          "TrapperUpgrade",
+          "PerfectShotUpgrade",
+          "DeathMarkUpgrade"
+        ],
+        "478:4": [
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade",
+          "HeartOfTheSwarmUpgrade",
+          "BroodmotherNewUpgrade",
+          "SwarmQueenUpgrade"
+        ],
+        "465:4": [
+          "TheRedAxeUpgrade",
+          "HamstringUpgrade",
+          "AdrenalineRushUpgrade",
+          "RagingRamUpgrade",
+          "MammothStompUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "240725-050045.clientreplay",
+      "folder": "Battlerite\\ClientReplays",
+      "gameplayVersion": 409,
+      "matchType": "PRIVATE",
+      "druid": [
+        "32:1",
+        "273:3",
+        "572:5",
+        "468:7",
+        "21:7"
+      ],
+      "ticks": 31000,
+      "releases": 548,
+      "scriptedObjects": 806,
+      "rites": {
+        "32:1": [
+          "NaturesCycleUpgrade",
+          "KindheartedUpgrade",
+          "HopAndSkipUpgrade",
+          "HealthfulBarkUpgrade",
+          "SharingUpgrade"
+        ],
+        "38:1": [
+          "WeakeningToxicUpgrade",
+          "CompanionPotionUpgrade",
+          "AlacrityUpgrade",
+          "PotencyUpgrade",
+          "HysteriaUpgrade"
+        ],
+        "26:1": [
+          "DriveUpgrade",
+          "ShadowShotUpgrade",
+          "ExplosiveJumpUpgrade",
+          "DesperadoUpgrade",
+          "BlackPowderUpgrade"
+        ],
+        "20:1": [
+          "DragonForceUpgrade",
+          "EyewallUpgrade",
+          "SubdueUpgrade",
+          "MagnitudeUpgrade",
+          "HeavenlyGraceUpgrade"
+        ],
+        "273:3": [
+          "NaturesCycleUpgrade",
+          "KindheartedUpgrade",
+          "HopAndSkipUpgrade",
+          "HealthfulBarkUpgrade",
+          "SharingUpgrade"
+        ],
+        "270:3": [
+          "DriveUpgrade",
+          "ShadowShotUpgrade",
+          "ExplosiveJumpUpgrade",
+          "DesperadoUpgrade",
+          "BlackPowderUpgrade"
+        ],
+        "10:3": [
+          "WeakeningToxicUpgrade",
+          "CompanionPotionUpgrade",
+          "AlacrityUpgrade",
+          "PotencyUpgrade",
+          "HysteriaUpgrade"
+        ],
+        "259:3": [
+          "DragonForceUpgrade",
+          "EyewallUpgrade",
+          "SubdueUpgrade",
+          "MagnitudeUpgrade",
+          "HeavenlyGraceUpgrade"
+        ],
+        "572:5": [
+          "NaturesCycleUpgrade",
+          "KindheartedUpgrade",
+          "HopAndSkipUpgrade",
+          "HealthfulBarkUpgrade",
+          "SharingUpgrade"
+        ],
+        "578:5": [
+          "DriveUpgrade",
+          "ShadowShotUpgrade",
+          "ExplosiveJumpUpgrade",
+          "DesperadoUpgrade",
+          "BlackPowderUpgrade"
+        ],
+        "611:5": [
+          "WeakeningToxicUpgrade",
+          "CompanionPotionUpgrade",
+          "AlacrityUpgrade",
+          "PotencyUpgrade",
+          "HysteriaUpgrade"
+        ],
+        "587:5": [
+          "DragonForceUpgrade",
+          "EyewallUpgrade",
+          "SubdueUpgrade",
+          "MagnitudeUpgrade",
+          "HeavenlyGraceUpgrade"
+        ],
+        "468:7": [
+          "NaturesCycleUpgrade",
+          "KindheartedUpgrade",
+          "HopAndSkipUpgrade",
+          "HealthfulBarkUpgrade",
+          "SharingUpgrade"
+        ],
+        "520:7": [
+          "DriveUpgrade",
+          "ShadowShotUpgrade",
+          "ExplosiveJumpUpgrade",
+          "DesperadoUpgrade",
+          "BlackPowderUpgrade"
+        ],
+        "467:7": [
+          "WeakeningToxicUpgrade",
+          "CompanionPotionUpgrade",
+          "AlacrityUpgrade",
+          "PotencyUpgrade",
+          "HysteriaUpgrade"
+        ],
+        "497:7": [
+          "DragonForceUpgrade",
+          "EyewallUpgrade",
+          "SubdueUpgrade",
+          "MagnitudeUpgrade",
+          "HeavenlyGraceUpgrade"
+        ],
+        "21:7": [
+          "NaturesCycleUpgrade",
+          "KindheartedUpgrade",
+          "HopAndSkipUpgrade",
+          "HealthfulBarkUpgrade",
+          "SharingUpgrade"
+        ],
+        "247:9": [
+          "DriveUpgrade",
+          "ShadowShotUpgrade",
+          "ExplosiveJumpUpgrade",
+          "DesperadoUpgrade",
+          "BlackPowderUpgrade"
+        ],
+        "181:9": [
+          "WeakeningToxicUpgrade",
+          "CompanionPotionUpgrade",
+          "AlacrityUpgrade",
+          "PotencyUpgrade",
+          "HysteriaUpgrade"
+        ],
+        "206:9": [
+          "DragonForceUpgrade",
+          "EyewallUpgrade",
+          "SubdueUpgrade",
+          "MagnitudeUpgrade",
+          "HeavenlyGraceUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "250714-051224.clientreplay",
+      "folder": "Battlerite\\ClientReplays",
+      "gameplayVersion": 409,
+      "matchType": "PRIVATE",
+      "druid": [
+        "32:1",
+        "594:2",
+        "407:3"
+      ],
+      "ticks": 12707,
+      "releases": 196,
+      "scriptedObjects": 255,
+      "rites": {
+        "32:1": [
+          "NaturesCycleUpgrade",
+          "PollenUpgrade",
+          "CrescendoUpgrade",
+          "RefreshingSeedUpgrade",
+          "GrowingPowerUpgrade"
+        ],
+        "20:1": [
+          "CeremonialSpearUpgrade",
+          "FerociousStanceUpgrade",
+          "DirtyTricksUpgrade",
+          "ReadiedOffenseUpgrade",
+          "ThrustUpgrade"
+        ],
+        "26:1": [
+          "PotencyUpgrade",
+          "StimulantUpgrade",
+          "AlacrityUpgrade",
+          "CompanionPotionUpgrade",
+          "WeakeningToxicUpgrade"
+        ],
+        "38:1": [
+          "SoakingWetUpgrade",
+          "FountainUpgrade",
+          "SpringWaterUpgrade",
+          "TsunamiUpgrade",
+          "TastyFishUpgrade"
+        ],
+        "594:2": [
+          "NaturesCycleUpgrade",
+          "PollenUpgrade",
+          "CrescendoUpgrade",
+          "RefreshingSeedUpgrade",
+          "GrowingPowerUpgrade"
+        ],
+        "587:2": [
+          "PotencyUpgrade",
+          "StimulantUpgrade",
+          "AlacrityUpgrade",
+          "CompanionPotionUpgrade",
+          "WeakeningToxicUpgrade"
+        ],
+        "592:2": [
+          "SoakingWetUpgrade",
+          "FountainUpgrade",
+          "SpringWaterUpgrade",
+          "TsunamiUpgrade",
+          "TastyFishUpgrade"
+        ],
+        "567:2": [
+          "CeremonialSpearUpgrade",
+          "FerociousStanceUpgrade",
+          "DirtyTricksUpgrade",
+          "ReadiedOffenseUpgrade",
+          "ThrustUpgrade"
+        ],
+        "407:3": [
+          "NaturesCycleUpgrade",
+          "PollenUpgrade",
+          "CrescendoUpgrade",
+          "RefreshingSeedUpgrade",
+          "GrowingPowerUpgrade"
+        ],
+        "391:3": [
+          "PotencyUpgrade",
+          "StimulantUpgrade",
+          "AlacrityUpgrade",
+          "CompanionPotionUpgrade",
+          "WeakeningToxicUpgrade"
+        ],
+        "434:3": [
+          "SoakingWetUpgrade",
+          "FountainUpgrade",
+          "SpringWaterUpgrade",
+          "TsunamiUpgrade",
+          "TastyFishUpgrade"
+        ],
+        "419:3": [
+          "CeremonialSpearUpgrade",
+          "FerociousStanceUpgrade",
+          "DirtyTricksUpgrade",
+          "ReadiedOffenseUpgrade",
+          "ThrustUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "250728-055002.clientreplay",
+      "folder": "Battlerite\\ClientReplays",
+      "gameplayVersion": 409,
+      "matchType": "PRIVATE",
+      "druid": [
+        "52:1",
+        "711:2",
+        "494:4"
+      ],
+      "ticks": 12377,
+      "releases": 217,
+      "scriptedObjects": 278,
+      "rites": {
+        "22:1": [
+          "StranglingGraspUpgrade",
+          "LurkerUpgrade",
+          "WhiplashUpgrade",
+          "NoEscapeUpgrade",
+          "SinisterSapUpgrade"
+        ],
+        "46:1": [
+          "AwestruckUpgrade",
+          "ArcaneShenanigansUpgrade",
+          "PoofUpgrade",
+          "StackedDeckUpgrade",
+          "ShowdownUpgrade"
+        ],
+        "28:1": [
+          "SubterraneanUpgrade",
+          "ParasiticStemsUpgrade",
+          "FearsomeUprootalUpgrade",
+          "RegrowthUpgrade",
+          "StranglingGraspUpgrade"
+        ],
+        "34:1": [
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade",
+          "SwarmQueenUpgrade",
+          "HiveMindUpgrade",
+          "HeartOfTheSwarmUpgrade"
+        ],
+        "40:1": [
+          "DriveUpgrade",
+          "ShadowShotUpgrade",
+          "ExplosiveJumpUpgrade",
+          "DesperadoUpgrade",
+          "BlackPowderUpgrade"
+        ],
+        "52:1": [
+          "NaturesCycleUpgrade",
+          "CautiousUpgrade",
+          "KindheartedUpgrade",
+          "PollenUpgrade",
+          "HealthfulBarkUpgrade"
+        ],
+        "577:2": [
+          "StranglingGraspUpgrade",
+          "LurkerUpgrade",
+          "WhiplashUpgrade",
+          "NoEscapeUpgrade",
+          "SinisterSapUpgrade"
+        ],
+        "685:2": [
+          "DriveUpgrade",
+          "ShadowShotUpgrade",
+          "ExplosiveJumpUpgrade",
+          "DesperadoUpgrade",
+          "BlackPowderUpgrade"
+        ],
+        "676:2": [
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade",
+          "SwarmQueenUpgrade",
+          "HiveMindUpgrade",
+          "HeartOfTheSwarmUpgrade"
+        ],
+        "686:2": [
+          "SubterraneanUpgrade",
+          "ParasiticStemsUpgrade",
+          "FearsomeUprootalUpgrade",
+          "RegrowthUpgrade",
+          "StranglingGraspUpgrade"
+        ],
+        "701:2": [
+          "AwestruckUpgrade",
+          "ArcaneShenanigansUpgrade",
+          "PoofUpgrade",
+          "StackedDeckUpgrade",
+          "ShowdownUpgrade"
+        ],
+        "711:2": [
+          "NaturesCycleUpgrade",
+          "CautiousUpgrade",
+          "KindheartedUpgrade",
+          "PollenUpgrade",
+          "HealthfulBarkUpgrade"
+        ],
+        "530:4": [
+          "StranglingGraspUpgrade",
+          "LurkerUpgrade",
+          "WhiplashUpgrade",
+          "NoEscapeUpgrade",
+          "SinisterSapUpgrade"
+        ],
+        "374:4": [
+          "DriveUpgrade",
+          "ShadowShotUpgrade",
+          "ExplosiveJumpUpgrade",
+          "DesperadoUpgrade",
+          "BlackPowderUpgrade"
+        ],
+        "547:4": [
+          "SpiderlingVenomUpgrade",
+          "EggCarrierUpgrade",
+          "SwarmQueenUpgrade",
+          "HiveMindUpgrade",
+          "HeartOfTheSwarmUpgrade"
+        ],
+        "570:4": [
+          "SubterraneanUpgrade",
+          "ParasiticStemsUpgrade",
+          "FearsomeUprootalUpgrade",
+          "RegrowthUpgrade",
+          "StranglingGraspUpgrade"
+        ],
+        "528:4": [
+          "AwestruckUpgrade",
+          "ArcaneShenanigansUpgrade",
+          "PoofUpgrade",
+          "StackedDeckUpgrade",
+          "ShowdownUpgrade"
+        ],
+        "494:4": [
+          "NaturesCycleUpgrade",
+          "CautiousUpgrade",
+          "KindheartedUpgrade",
+          "PollenUpgrade",
+          "HealthfulBarkUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "250728-060024.clientreplay",
+      "folder": "Battlerite\\ClientReplays",
+      "gameplayVersion": 409,
+      "matchType": "PRIVATE",
+      "druid": [
+        "52:1",
+        "894:2",
+        "236:4",
+        "557:5",
+        "105:7"
+      ],
+      "ticks": 21300,
+      "releases": 361,
+      "scriptedObjects": 427,
+      "rites": {
+        "28:1": [
+          "GungeUpgrade",
+          "UTurnUpgrade",
+          "OilBlasterUpgrade",
+          "IgnitingSparkUpgrade",
+          "ConductorUpgrade"
+        ],
+        "46:1": [
+          "PotencyUpgrade",
+          "StimulantUpgrade",
+          "AlacrityUpgrade",
+          "CompanionPotionUpgrade",
+          "WeakeningToxicUpgrade"
+        ],
+        "34:1": [
+          "ElectricConductionUpgrade",
+          "LightningRodUpgrade",
+          "ThunderstruckUpgrade",
+          "PositiveChargeUpgrade",
+          "HammerTimeUpgrade"
+        ],
+        "22:1": [
+          "IceBreakerUpgrade",
+          "CryogenicLanceUpgrade",
+          "LastMinuteAdjustmentUpgrade",
+          "BlizzardUpgrade",
+          "SnowstormUpgrade"
+        ],
+        "52:1": [
+          "NaturesCycleUpgrade",
+          "CautiousUpgrade",
+          "KindheartedUpgrade",
+          "PollenUpgrade",
+          "HealthfulBarkUpgrade"
+        ],
+        "40:1": [
+          "TheRedAxeUpgrade",
+          "HamstringUpgrade",
+          "AdrenalineRushUpgrade",
+          "RagingRamUpgrade",
+          "MammothStompUpgrade"
+        ],
+        "872:2": [
+          "IceBreakerUpgrade",
+          "CryogenicLanceUpgrade",
+          "LastMinuteAdjustmentUpgrade",
+          "BlizzardUpgrade",
+          "SnowstormUpgrade"
+        ],
+        "881:2": [
+          "PotencyUpgrade",
+          "StimulantUpgrade",
+          "AlacrityUpgrade",
+          "CompanionPotionUpgrade",
+          "WeakeningToxicUpgrade"
+        ],
+        "876:2": [
+          "TheRedAxeUpgrade",
+          "HamstringUpgrade",
+          "AdrenalineRushUpgrade",
+          "RagingRamUpgrade",
+          "MammothStompUpgrade"
+        ],
+        "869:2": [
+          "GungeUpgrade",
+          "UTurnUpgrade",
+          "OilBlasterUpgrade",
+          "IgnitingSparkUpgrade",
+          "ConductorUpgrade"
+        ],
+        "894:2": [
+          "NaturesCycleUpgrade",
+          "CautiousUpgrade",
+          "KindheartedUpgrade",
+          "PollenUpgrade",
+          "HealthfulBarkUpgrade"
+        ],
+        "893:2": [
+          "ElectricConductionUpgrade",
+          "LightningRodUpgrade",
+          "ThunderstruckUpgrade",
+          "PositiveChargeUpgrade",
+          "HammerTimeUpgrade"
+        ],
+        "359:4": [
+          "IceBreakerUpgrade",
+          "CryogenicLanceUpgrade",
+          "LastMinuteAdjustmentUpgrade",
+          "BlizzardUpgrade",
+          "SnowstormUpgrade"
+        ],
+        "381:4": [
+          "PotencyUpgrade",
+          "StimulantUpgrade",
+          "AlacrityUpgrade",
+          "CompanionPotionUpgrade",
+          "WeakeningToxicUpgrade"
+        ],
+        "378:4": [
+          "TheRedAxeUpgrade",
+          "HamstringUpgrade",
+          "AdrenalineRushUpgrade",
+          "RagingRamUpgrade",
+          "MammothStompUpgrade"
+        ],
+        "393:4": [
+          "GungeUpgrade",
+          "UTurnUpgrade",
+          "OilBlasterUpgrade",
+          "IgnitingSparkUpgrade",
+          "ConductorUpgrade"
+        ],
+        "236:4": [
+          "NaturesCycleUpgrade",
+          "CautiousUpgrade",
+          "KindheartedUpgrade",
+          "PollenUpgrade",
+          "HealthfulBarkUpgrade"
+        ],
+        "400:4": [
+          "ElectricConductionUpgrade",
+          "LightningRodUpgrade",
+          "ThunderstruckUpgrade",
+          "PositiveChargeUpgrade",
+          "HammerTimeUpgrade"
+        ],
+        "517:5": [
+          "IceBreakerUpgrade",
+          "CryogenicLanceUpgrade",
+          "LastMinuteAdjustmentUpgrade",
+          "BlizzardUpgrade",
+          "SnowstormUpgrade"
+        ],
+        "452:5": [
+          "PotencyUpgrade",
+          "StimulantUpgrade",
+          "AlacrityUpgrade",
+          "CompanionPotionUpgrade",
+          "WeakeningToxicUpgrade"
+        ],
+        "323:5": [
+          "TheRedAxeUpgrade",
+          "HamstringUpgrade",
+          "AdrenalineRushUpgrade",
+          "RagingRamUpgrade",
+          "MammothStompUpgrade"
+        ],
+        "479:5": [
+          "GungeUpgrade",
+          "UTurnUpgrade",
+          "OilBlasterUpgrade",
+          "IgnitingSparkUpgrade",
+          "ConductorUpgrade"
+        ],
+        "557:5": [
+          "NaturesCycleUpgrade",
+          "CautiousUpgrade",
+          "KindheartedUpgrade",
+          "PollenUpgrade",
+          "HealthfulBarkUpgrade"
+        ],
+        "548:5": [
+          "ElectricConductionUpgrade",
+          "LightningRodUpgrade",
+          "ThunderstruckUpgrade",
+          "PositiveChargeUpgrade",
+          "HammerTimeUpgrade"
+        ],
+        "311:7": [
+          "IceBreakerUpgrade",
+          "CryogenicLanceUpgrade",
+          "LastMinuteAdjustmentUpgrade",
+          "BlizzardUpgrade",
+          "SnowstormUpgrade"
+        ],
+        "375:7": [
+          "PotencyUpgrade",
+          "StimulantUpgrade",
+          "AlacrityUpgrade",
+          "CompanionPotionUpgrade",
+          "WeakeningToxicUpgrade"
+        ],
+        "334:7": [
+          "TheRedAxeUpgrade",
+          "HamstringUpgrade",
+          "AdrenalineRushUpgrade",
+          "RagingRamUpgrade",
+          "MammothStompUpgrade"
+        ],
+        "319:7": [
+          "GungeUpgrade",
+          "UTurnUpgrade",
+          "OilBlasterUpgrade",
+          "IgnitingSparkUpgrade",
+          "ConductorUpgrade"
+        ],
+        "105:7": [
+          "NaturesCycleUpgrade",
+          "CautiousUpgrade",
+          "KindheartedUpgrade",
+          "PollenUpgrade",
+          "HealthfulBarkUpgrade"
+        ],
+        "363:7": [
+          "ElectricConductionUpgrade",
+          "LightningRodUpgrade",
+          "ThunderstruckUpgrade",
+          "PositiveChargeUpgrade",
+          "HammerTimeUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "250728-063437.clientreplay",
+      "folder": "Battlerite\\ClientReplays",
+      "gameplayVersion": 409,
+      "matchType": "PRIVATE",
+      "druid": [
+        "52:1",
+        "198:2",
+        "462:3"
+      ],
+      "ticks": 11119,
+      "releases": 157,
+      "scriptedObjects": 229,
+      "rites": {
+        "22:1": [
+          "PowerAttachmentUpgrade",
+          "DispatchUpgrade",
+          "ReboundUpgrade",
+          "HealingPlasmaUpgrade",
+          "SizzleUpgrade"
+        ],
+        "46:1": [
+          "AwestruckUpgrade",
+          "ArcaneShenanigansUpgrade",
+          "PoofUpgrade",
+          "ShowdownUpgrade",
+          "ThreeOfAKindUpgrade"
+        ],
+        "40:1": [
+          "TheRedAxeUpgrade",
+          "HamstringUpgrade",
+          "AdrenalineRushUpgrade",
+          "DizzyingDashUpgrade",
+          "MammothStompUpgrade"
+        ],
+        "34:1": [
+          "WildfireUpgrade",
+          "HeatUpgrade",
+          "FireWardUpgrade",
+          "EmberFireNewUpgrade",
+          "MagmaNewUpgrade"
+        ],
+        "52:1": [
+          "NaturesCycleUpgrade",
+          "CautiousUpgrade",
+          "KindheartedUpgrade",
+          "PollenUpgrade",
+          "HealthfulBarkUpgrade"
+        ],
+        "28:1": [
+          "DehydrationNewUpgrade",
+          "RecreateUpgrade",
+          "RenewUpgrade",
+          "SharedFateUpgrade",
+          "TimeWalkerNewUpgrade"
+        ],
+        "187:2": [
+          "PowerAttachmentUpgrade",
+          "DispatchUpgrade",
+          "ReboundUpgrade",
+          "HealingPlasmaUpgrade",
+          "SizzleUpgrade"
+        ],
+        "198:2": [
+          "NaturesCycleUpgrade",
+          "CautiousUpgrade",
+          "KindheartedUpgrade",
+          "PollenUpgrade",
+          "HealthfulBarkUpgrade"
+        ],
+        "191:2": [
+          "AwestruckUpgrade",
+          "ArcaneShenanigansUpgrade",
+          "PoofUpgrade",
+          "ShowdownUpgrade",
+          "ThreeOfAKindUpgrade"
+        ],
+        "170:2": [
+          "DehydrationNewUpgrade",
+          "RecreateUpgrade",
+          "RenewUpgrade",
+          "SharedFateUpgrade",
+          "TimeWalkerNewUpgrade"
+        ],
+        "180:2": [
+          "TheRedAxeUpgrade",
+          "HamstringUpgrade",
+          "AdrenalineRushUpgrade",
+          "DizzyingDashUpgrade",
+          "MammothStompUpgrade"
+        ],
+        "18:2": [
+          "WildfireUpgrade",
+          "HeatUpgrade",
+          "FireWardUpgrade",
+          "EmberFireNewUpgrade",
+          "MagmaNewUpgrade"
+        ],
+        "444:3": [
+          "PowerAttachmentUpgrade",
+          "DispatchUpgrade",
+          "ReboundUpgrade",
+          "HealingPlasmaUpgrade",
+          "SizzleUpgrade"
+        ],
+        "462:3": [
+          "NaturesCycleUpgrade",
+          "CautiousUpgrade",
+          "KindheartedUpgrade",
+          "PollenUpgrade",
+          "HealthfulBarkUpgrade"
+        ],
+        "411:3": [
+          "AwestruckUpgrade",
+          "ArcaneShenanigansUpgrade",
+          "PoofUpgrade",
+          "ShowdownUpgrade",
+          "ThreeOfAKindUpgrade"
+        ],
+        "394:3": [
+          "DehydrationNewUpgrade",
+          "RecreateUpgrade",
+          "RenewUpgrade",
+          "SharedFateUpgrade",
+          "TimeWalkerNewUpgrade"
+        ],
+        "267:3": [
+          "WildfireUpgrade",
+          "HeatUpgrade",
+          "FireWardUpgrade",
+          "EmberFireNewUpgrade",
+          "MagmaNewUpgrade"
+        ],
+        "425:3": [
+          "TheRedAxeUpgrade",
+          "HamstringUpgrade",
+          "AdrenalineRushUpgrade",
+          "DizzyingDashUpgrade",
+          "MammothStompUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "250728-064341.clientreplay",
+      "folder": "Battlerite\\ClientReplays",
+      "gameplayVersion": 409,
+      "matchType": "PRIVATE",
+      "druid": [
+        "52:1",
+        "489:2",
+        "578:3"
+      ],
+      "ticks": 11092,
+      "releases": 145,
+      "scriptedObjects": 185,
+      "rites": {
+        "46:1": [
+          "IceBreakerUpgrade",
+          "CrystallineLatticeUpgrade",
+          "FigureSkatingUpgrade",
+          "ArcticCloakUpgrade",
+          "SnowstormUpgrade"
+        ],
+        "28:1": [
+          "ExhaustUpgrade",
+          "WhizzUpgrade",
+          "WreakHavocUpgrade",
+          "ImpRushNewUpgrade",
+          "DisruptionUpgrade"
+        ],
+        "22:1": [
+          "IceBreakerUpgrade",
+          "CryogenicLanceUpgrade",
+          "LastMinuteAdjustmentUpgrade",
+          "BlizzardUpgrade",
+          "SnowstormUpgrade"
+        ],
+        "52:1": [
+          "NaturesCycleUpgrade",
+          "CautiousUpgrade",
+          "KindheartedUpgrade",
+          "PollenUpgrade",
+          "HealthfulBarkUpgrade"
+        ],
+        "34:1": [
+          "WildfireUpgrade",
+          "HeatUpgrade",
+          "FireWardUpgrade",
+          "EmberFireNewUpgrade",
+          "MagmaNewUpgrade"
+        ],
+        "40:1": [
+          "TheRedAxeUpgrade",
+          "HamstringUpgrade",
+          "AdrenalineRushUpgrade",
+          "RagingRamUpgrade",
+          "MammothStompUpgrade"
+        ],
+        "487:2": [
+          "IceBreakerUpgrade",
+          "CryogenicLanceUpgrade",
+          "LastMinuteAdjustmentUpgrade",
+          "BlizzardUpgrade",
+          "SnowstormUpgrade"
+        ],
+        "516:2": [
+          "IceBreakerUpgrade",
+          "CrystallineLatticeUpgrade",
+          "FigureSkatingUpgrade",
+          "ArcticCloakUpgrade",
+          "SnowstormUpgrade"
+        ],
+        "499:2": [
+          "ExhaustUpgrade",
+          "WhizzUpgrade",
+          "WreakHavocUpgrade",
+          "ImpRushNewUpgrade",
+          "DisruptionUpgrade"
+        ],
+        "479:2": [
+          "WildfireUpgrade",
+          "HeatUpgrade",
+          "FireWardUpgrade",
+          "EmberFireNewUpgrade",
+          "MagmaNewUpgrade"
+        ],
+        "485:2": [
+          "TheRedAxeUpgrade",
+          "HamstringUpgrade",
+          "AdrenalineRushUpgrade",
+          "RagingRamUpgrade",
+          "MammothStompUpgrade"
+        ],
+        "489:2": [
+          "NaturesCycleUpgrade",
+          "CautiousUpgrade",
+          "KindheartedUpgrade",
+          "PollenUpgrade",
+          "HealthfulBarkUpgrade"
+        ],
+        "587:3": [
+          "IceBreakerUpgrade",
+          "CryogenicLanceUpgrade",
+          "LastMinuteAdjustmentUpgrade",
+          "BlizzardUpgrade",
+          "SnowstormUpgrade"
+        ],
+        "584:3": [
+          "IceBreakerUpgrade",
+          "CrystallineLatticeUpgrade",
+          "FigureSkatingUpgrade",
+          "ArcticCloakUpgrade",
+          "SnowstormUpgrade"
+        ],
+        "585:3": [
+          "ExhaustUpgrade",
+          "WhizzUpgrade",
+          "WreakHavocUpgrade",
+          "ImpRushNewUpgrade",
+          "DisruptionUpgrade"
+        ],
+        "578:3": [
+          "NaturesCycleUpgrade",
+          "CautiousUpgrade",
+          "KindheartedUpgrade",
+          "PollenUpgrade",
+          "HealthfulBarkUpgrade"
+        ],
+        "562:3": [
+          "WildfireUpgrade",
+          "HeatUpgrade",
+          "FireWardUpgrade",
+          "EmberFireNewUpgrade",
+          "MagmaNewUpgrade"
+        ],
+        "571:3": [
+          "TheRedAxeUpgrade",
+          "HamstringUpgrade",
+          "AdrenalineRushUpgrade",
+          "RagingRamUpgrade",
+          "MammothStompUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "250729-183454.clientreplay",
+      "folder": "Battlerite\\ClientReplays",
+      "gameplayVersion": 409,
+      "matchType": "PRIVATE",
+      "druid": [
+        "26:1",
+        "101:2",
+        "662:2",
+        "407:3"
+      ],
+      "ticks": 13198,
+      "releases": 216,
+      "scriptedObjects": 179,
+      "rites": {
+        "20:1": [
+          "TasteOfBloodUpgrade",
+          "PushOffUpgrade",
+          "QuickStrikeUpgrade",
+          "DrawingBloodUpgrade",
+          "FiringMechanismUpgrade"
+        ],
+        "32:1": [
+          "IceBreakerUpgrade",
+          "CrystallineLatticeUpgrade",
+          "FigureSkatingUpgrade",
+          "ArcticCloakUpgrade",
+          "SnowstormUpgrade"
+        ],
+        "26:1": [
+          "NaturesCycleUpgrade",
+          "CautiousUpgrade",
+          "KindheartedUpgrade",
+          "PollenUpgrade",
+          "HealthfulBarkUpgrade"
+        ],
+        "38:1": [
+          "TheRedAxeUpgrade",
+          "HamstringUpgrade",
+          "AdrenalineRushUpgrade",
+          "RagingRamUpgrade",
+          "MammothStompUpgrade"
+        ],
+        "87:2": [
+          "TasteOfBloodUpgrade",
+          "PushOffUpgrade",
+          "QuickStrikeUpgrade",
+          "DrawingBloodUpgrade",
+          "FiringMechanismUpgrade"
+        ],
+        "97:2": [
+          "TheRedAxeUpgrade",
+          "HamstringUpgrade",
+          "AdrenalineRushUpgrade",
+          "RagingRamUpgrade",
+          "MammothStompUpgrade"
+        ],
+        "104:2": [
+          "IceBreakerUpgrade",
+          "CrystallineLatticeUpgrade",
+          "FigureSkatingUpgrade",
+          "ArcticCloakUpgrade",
+          "SnowstormUpgrade"
+        ],
+        "101:2": [
+          "NaturesCycleUpgrade",
+          "CautiousUpgrade",
+          "KindheartedUpgrade",
+          "PollenUpgrade",
+          "HealthfulBarkUpgrade"
+        ],
+        "679:2": [
+          "TasteOfBloodUpgrade",
+          "PushOffUpgrade",
+          "QuickStrikeUpgrade",
+          "DrawingBloodUpgrade",
+          "FiringMechanismUpgrade"
+        ],
+        "685:2": [
+          "TheRedAxeUpgrade",
+          "HamstringUpgrade",
+          "AdrenalineRushUpgrade",
+          "RagingRamUpgrade",
+          "MammothStompUpgrade"
+        ],
+        "695:2": [
+          "IceBreakerUpgrade",
+          "CrystallineLatticeUpgrade",
+          "FigureSkatingUpgrade",
+          "ArcticCloakUpgrade",
+          "SnowstormUpgrade"
+        ],
+        "662:2": [
+          "NaturesCycleUpgrade",
+          "CautiousUpgrade",
+          "KindheartedUpgrade",
+          "PollenUpgrade",
+          "HealthfulBarkUpgrade"
+        ],
+        "400:3": [
+          "TasteOfBloodUpgrade",
+          "PushOffUpgrade",
+          "QuickStrikeUpgrade",
+          "DrawingBloodUpgrade",
+          "FiringMechanismUpgrade"
+        ],
+        "398:3": [
+          "TheRedAxeUpgrade",
+          "HamstringUpgrade",
+          "AdrenalineRushUpgrade",
+          "RagingRamUpgrade",
+          "MammothStompUpgrade"
+        ],
+        "407:3": [
+          "NaturesCycleUpgrade",
+          "CautiousUpgrade",
+          "KindheartedUpgrade",
+          "PollenUpgrade",
+          "HealthfulBarkUpgrade"
+        ],
+        "399:3": [
+          "IceBreakerUpgrade",
+          "CrystallineLatticeUpgrade",
+          "FigureSkatingUpgrade",
+          "ArcticCloakUpgrade",
+          "SnowstormUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "251029-043923.clientreplay",
+      "folder": "Battlerite\\ClientReplays",
+      "gameplayVersion": 409,
+      "matchType": "PRIVATE",
+      "druid": [
+        "39:1",
+        "21:1",
+        "42:3",
+        "78:3",
+        "166:5",
+        "179:5",
+        "397:7",
+        "311:7"
+      ],
+      "ticks": 19782,
+      "releases": 780,
+      "scriptedObjects": 1038,
+      "rites": {
+        "21:1": [
+          "HopAndSkipUpgrade",
+          "KindheartedUpgrade",
+          "NaturesCycleUpgrade",
+          "RefreshingSeedUpgrade",
+          "WeakeningPitchUpgrade"
+        ],
+        "27:1": [
+          "ArcaneShenanigansUpgrade",
+          "LeadAstrayUpgrade",
+          "ShowdownUpgrade",
+          "StackedDeckUpgrade",
+          "PoofUpgrade"
+        ],
+        "33:1": [
+          "DriveUpgrade",
+          "ShadowShotUpgrade",
+          "ExplosiveJumpUpgrade",
+          "DesperadoUpgrade",
+          "BlackPowderUpgrade"
+        ],
+        "39:1": [
+          "NaturesCycleUpgrade",
+          "CautiousUpgrade",
+          "KindheartedUpgrade",
+          "PollenUpgrade",
+          "HealthfulBarkUpgrade"
+        ],
+        "57:3": [
+          "ArcaneShenanigansUpgrade",
+          "LeadAstrayUpgrade",
+          "ShowdownUpgrade",
+          "StackedDeckUpgrade",
+          "PoofUpgrade"
+        ],
+        "42:3": [
+          "HopAndSkipUpgrade",
+          "KindheartedUpgrade",
+          "NaturesCycleUpgrade",
+          "RefreshingSeedUpgrade",
+          "WeakeningPitchUpgrade"
+        ],
+        "78:3": [
+          "NaturesCycleUpgrade",
+          "CautiousUpgrade",
+          "KindheartedUpgrade",
+          "PollenUpgrade",
+          "HealthfulBarkUpgrade"
+        ],
+        "71:3": [
+          "DriveUpgrade",
+          "ShadowShotUpgrade",
+          "ExplosiveJumpUpgrade",
+          "DesperadoUpgrade",
+          "BlackPowderUpgrade"
+        ],
+        "170:5": [
+          "ArcaneShenanigansUpgrade",
+          "LeadAstrayUpgrade",
+          "ShowdownUpgrade",
+          "StackedDeckUpgrade",
+          "PoofUpgrade"
+        ],
+        "166:5": [
+          "HopAndSkipUpgrade",
+          "KindheartedUpgrade",
+          "NaturesCycleUpgrade",
+          "RefreshingSeedUpgrade",
+          "WeakeningPitchUpgrade"
+        ],
+        "179:5": [
+          "NaturesCycleUpgrade",
+          "CautiousUpgrade",
+          "KindheartedUpgrade",
+          "PollenUpgrade",
+          "HealthfulBarkUpgrade"
+        ],
+        "163:5": [
+          "DriveUpgrade",
+          "ShadowShotUpgrade",
+          "ExplosiveJumpUpgrade",
+          "DesperadoUpgrade",
+          "BlackPowderUpgrade"
+        ],
+        "375:7": [
+          "ArcaneShenanigansUpgrade",
+          "LeadAstrayUpgrade",
+          "ShowdownUpgrade",
+          "StackedDeckUpgrade",
+          "PoofUpgrade"
+        ],
+        "397:7": [
+          "HopAndSkipUpgrade",
+          "KindheartedUpgrade",
+          "NaturesCycleUpgrade",
+          "RefreshingSeedUpgrade",
+          "WeakeningPitchUpgrade"
+        ],
+        "268:7": [
+          "DriveUpgrade",
+          "ShadowShotUpgrade",
+          "ExplosiveJumpUpgrade",
+          "DesperadoUpgrade",
+          "BlackPowderUpgrade"
+        ],
+        "311:7": [
+          "NaturesCycleUpgrade",
+          "CautiousUpgrade",
+          "KindheartedUpgrade",
+          "PollenUpgrade",
+          "HealthfulBarkUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "251029-045047.clientreplay",
+      "folder": "Battlerite\\ClientReplays",
+      "gameplayVersion": 409,
+      "matchType": "PRIVATE",
+      "druid": [
+        "397:7",
+        "311:7"
+      ],
+      "ticks": 386,
+      "releases": 0,
+      "scriptedObjects": 0,
+      "rites": {
+        "397:7": [
+          "HopAndSkipUpgrade",
+          "KindheartedUpgrade",
+          "NaturesCycleUpgrade",
+          "RefreshingSeedUpgrade",
+          "WeakeningPitchUpgrade"
+        ],
+        "268:7": [
+          "DriveUpgrade",
+          "ShadowShotUpgrade",
+          "ExplosiveJumpUpgrade",
+          "DesperadoUpgrade",
+          "BlackPowderUpgrade"
+        ],
+        "375:7": [
+          "ArcaneShenanigansUpgrade",
+          "LeadAstrayUpgrade",
+          "ShowdownUpgrade",
+          "StackedDeckUpgrade",
+          "PoofUpgrade"
+        ],
+        "311:7": [
+          "NaturesCycleUpgrade",
+          "CautiousUpgrade",
+          "KindheartedUpgrade",
+          "PollenUpgrade",
+          "HealthfulBarkUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "260428-175134.clientreplay",
+      "folder": "409\\ClientReplays",
+      "gameplayVersion": 409,
+      "matchType": "PRIVATE",
+      "druid": [
+        "32:1"
+      ],
+      "ticks": 5055,
+      "releases": 94,
+      "scriptedObjects": 57,
+      "rites": {
+        "26:1": [
+          "LeechBladeUpgrade",
+          "AgonyUpgrade",
+          "NetherChainsUpgrade",
+          "GorgeUpgrade",
+          "ColdEmbraceUpgrade"
+        ],
+        "32:1": [
+          "NaturesCycleUpgrade",
+          "CautiousUpgrade",
+          "KindheartedUpgrade",
+          "PollenUpgrade",
+          "HealthfulBarkUpgrade"
+        ],
+        "38:1": [
+          "WildfireUpgrade",
+          "FireWardUpgrade",
+          "EruptionNewUpgrade",
+          "MoltenCoreUpgrade",
+          "MagmaNewUpgrade"
+        ],
+        "20:1": [
+          "BreathOfAirUpgrade",
+          "CycloneUpgrade",
+          "HeavyBoomerangsUpgrade",
+          "VortexUpgrade",
+          "TrackingUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "260520-153700.clientreplay",
+      "folder": "409\\ClientReplays",
+      "gameplayVersion": 409,
+      "matchType": "PRIVATE",
+      "druid": [
+        "24:1"
+      ],
+      "ticks": 2222,
+      "releases": 48,
+      "scriptedObjects": 29,
+      "rites": {
+        "24:1": [
+          "NaturesCycleUpgrade",
+          "CautiousUpgrade",
+          "KindheartedUpgrade",
+          "PollenUpgrade",
+          "HealthfulBarkUpgrade"
+        ],
+        "18:1": [
+          "KnockoutNewUpgrade",
+          "CombustionUpgrade",
+          "FireWardUpgrade",
+          "MagmaNewUpgrade",
+          "BurningFeetUpgrade"
+        ]
+      }
+    }
+  ],
+  "measuredSwitches": {
+    "HoTHealingIsTotal": true,
+    "NourishEnergyOncePerLanding": true,
+    "NourishLandsOnLifeTime": false,
+    "BloomPostMove": true,
+    "OnlyHeavySlows": true,
+    "EnergyOnCharactersOnly": true,
+    "EmpowerHeals": true,
+    "HealsLivingObjects": true,
+    "NoDummyKnockback": false,
+    "LightThwackKnockback": false,
+    "NourishSingleTarget": true,
+    "NourishEnergyScales": true,
+    "EmpowerCharactersOnly": true,
+    "SupportCreditsEmpowerBonus": true,
+    "CreditChampionsOnly": true,
+    "PresenceOnLivingObjects": true,
+    "DehydrationReduces": true,
+    "SharingNourish": true,
+    "HealthfulBarkTickBonus": false,
+    "KindheartedOthersOnly": true,
+    "NourishEnergyRounding": 0,
+    "BloomAtTarget": true,
+    "DryadsKnockbackByTravel": true,
+    "KnockbackOnObjects": true,
+    "RefreshingSeedOnSpawn": false
+  },
+  "kitTable": [
+    {
+      "object": "Thwack",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "flight = Projectile; enemy hit Damage 10 + EnergyGain 7 (characters), knockback 0.5/0.25 along Direction",
+      "status": "script, gated",
+      "checks": 2517,
+      "pass": 2464,
+      "rate": 97.89,
+      "byCheck": {
+        "Thwack|damage": "495/499",
+        "Thwack|energy": "560/560",
+        "Thwack|flight:hit": "804/837",
+        "Thwack|flight:other(consistent)": "93/97",
+        "Thwack|flight:rangeEnd": "512/524"
+      }
+    },
+    {
+      "object": "ThwackHeavy",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "charged Thwack (NatureEnergy): Damage 20 + EnergyGain 7, knockback, Slow 0.4 / 1.5 s; WeakeningPitch Weaken 0.3",
+      "status": "script, gated",
+      "checks": 2355,
+      "pass": 2319,
+      "rate": 98.47,
+      "byCheck": {
+        "ThwackHeavy|buff:Slow": "209/213",
+        "ThwackHeavy|buff:Weaken": "27/31",
+        "ThwackHeavy|damage": "195/196",
+        "ThwackHeavy|duration:Knockback": "240/240",
+        "ThwackHeavy|duration:Slow": "209/209",
+        "ThwackHeavy|duration:Weaken": "27/27",
+        "ThwackHeavy|energy": "192/192",
+        "ThwackHeavy|flight:hit": "271/284",
+        "ThwackHeavy|flight:other(consistent)": "31/31",
+        "ThwackHeavy|flight:rangeEnd": "229/235",
+        "ThwackHeavy|knockback:Knockback": "240/248",
+        "ThwackHeavy|knockback:targetWithin0.35": "240/240",
+        "ThwackHeavy|slowFactor:Slow": "209/209"
+      }
+    },
+    {
+      "object": "BoomBloomProjectile",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "flight = Projectile; hit Damage 15 + EnergyGain 10 + knockback 1/0.2; flight end spawns BoomBloom at the projectile",
+      "status": "script, gated",
+      "checks": 1966,
+      "pass": 1924,
+      "rate": 97.86,
+      "byCheck": {
+        "BoomBloomProjectile|damage": "182/183",
+        "BoomBloomProjectile|duration:Knockback": "198/198",
+        "BoomBloomProjectile|energy": "151/151",
+        "BoomBloomProjectile|flight:hit": "202/213",
+        "BoomBloomProjectile|flight:other(consistent)": "63/63",
+        "BoomBloomProjectile|flight:rangeEnd": "111/113",
+        "BoomBloomProjectile|knockback:Knockback": "198/202",
+        "BoomBloomProjectile|knockback:targetWithin0.35": "198/198",
+        "BoomBloomProjectile|spawn:BoomBloom": "319/326",
+        "BoomBloomProjectile|spawnPosition\u003c=0.15:BoomBloom": "302/319"
+      }
+    },
+    {
+      "object": "BoomBloom",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "inert 1.1 s; removal: Stun 0.8 s (+Pollen 0.5) on enemies within Radius 2.65",
+      "status": "script, gated",
+      "checks": 705,
+      "pass": 683,
+      "rate": 96.88,
+      "byCheck": {
+        "BoomBloom|buff:Stun": "182/187",
+        "BoomBloom|duration:Stun": "182/182",
+        "recall:spawn BoomBloom|explained": "319/336"
+      }
+    },
+    {
+      "object": "LesserBoomBloom",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "FarewellGift rite: spawned at the Hop start; removal: Stun 0.8 s within Radius 2",
+      "status": "script, gated",
+      "checks": 20,
+      "pass": 20,
+      "rate": 100,
+      "byCheck": {
+        "LesserBoomBloom|buff:Stun": "6/6",
+        "LesserBoomBloom|duration:Stun": "6/6",
+        "recall:spawn LesserBoomBloom|explained": "8/8"
+      }
+    },
+    {
+      "object": "Nourish",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "AOEProjectile; landing: allies in Radius 1.6: HealAmount 12 (+Kindhearted 2) + NourishBuff; EnergyGain 5",
+      "status": "script, partial",
+      "checks": 2157,
+      "pass": 2027,
+      "rate": 93.97,
+      "byCheck": {
+        "Nourish|buff:NourishBuff": "835/863",
+        "Nourish|energy": "507/573",
+        "Nourish|heal(support)": "685/721"
+      }
+    },
+    {
+      "object": "NourishBuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "HoT: Healing 8 (+Kindhearted 4) over 4 ticks / 6 s",
+      "status": "script, gated",
+      "checks": 2087,
+      "pass": 2035,
+      "rate": 97.51,
+      "byCheck": {
+        "NourishBuff|heal(support)": "1200/1234",
+        "recall:NourishBuff|explained": "835/853"
+      }
+    },
+    {
+      "object": "MrStumpy",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "Throw creates it; InitialHealing 12, then Healing 30 over 5 ticks to allies within Radius 3.3",
+      "status": "script, partial",
+      "checks": 289,
+      "pass": 255,
+      "rate": 88.24,
+      "byCheck": {
+        "MrStumpy|heal(support)": "255/289"
+      }
+    },
+    {
+      "object": "HealthfulBarkMrStumpy",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "HealthfulBark variant (MaxHealth 45); same script + BonusHealing",
+      "status": "script, partial",
+      "checks": 682,
+      "pass": 621,
+      "rate": 91.06,
+      "byCheck": {
+        "HealthfulBarkMrStumpy|heal(support)": "621/682"
+      }
+    },
+    {
+      "object": "ForceOfNatureProjectile",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "piercing flight; per enemy Damage 20 (+Crescendo 8), Weaken 0.5 / 2 s, knockback",
+      "status": "script, gated",
+      "checks": 947,
+      "pass": 904,
+      "rate": 95.46,
+      "byCheck": {
+        "ForceOfNatureProjectile|buff:Weaken": "102/112",
+        "ForceOfNatureProjectile|damage": "110/122",
+        "ForceOfNatureProjectile|duration:Knockback": "101/101",
+        "ForceOfNatureProjectile|duration:Weaken": "102/102",
+        "ForceOfNatureProjectile|flight:lastTarget(consistent)": "76/76",
+        "ForceOfNatureProjectile|flight:other(consistent)": "41/43",
+        "ForceOfNatureProjectile|flight:rangeEnd": "44/45",
+        "ForceOfNatureProjectile|knockback:Knockback": "101/112",
+        "ForceOfNatureProjectile|knockback:targetWithin0.35": "98/101",
+        "recall:Weaken|explained": "129/133"
+      }
+    },
+    {
+      "object": "Instinct",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "Dash; end: InstinctStealth (Cautious: InstinctStealthCautious); NaturesPresence HealthfulBarkBuff; FarewellGift LesserBoomBloom",
+      "status": "script, gated",
+      "checks": 1604,
+      "pass": 1595,
+      "rate": 99.44,
+      "byCheck": {
+        "Instinct|buff:HealthfulBarkBuff": "251/259",
+        "Instinct|buff:InstinctStealth": "93/93",
+        "Instinct|buff:InstinctStealthCautious": "319/319",
+        "Instinct|duration:HealthfulBarkBuff": "251/251",
+        "Instinct|spawn:LesserBoomBloom": "8/8",
+        "Instinct|spawnPosition\u003c=0.15:LesserBoomBloom": "8/8",
+        "recall:HealthfulBarkBuff|explained": "251/252",
+        "recall:InstinctStealthCautious|explained": "319/319",
+        "recall:InstinctStealth|explained": "95/95"
+      }
+    },
+    {
+      "object": "InstinctRecast",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "HopAndSkip recast dash (YieldStealth False)",
+      "status": "script, no v409 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    }
+  ],
+  "riteTable": [
+    {
+      "rite": "WeakeningPitchUpgrade",
+      "decision": "script",
+      "mechanism": "ThwackScript: heavy hit Weaken WeakeningPitchWeakenFactor"
+    },
+    {
+      "rite": "KindheartedUpgrade",
+      "decision": "script",
+      "mechanism": "NourishScript +KindheartedBonusHealing; NourishBuffScript +KindheartedBonusHealOverTime"
+    },
+    {
+      "rite": "PollenUpgrade",
+      "decision": "script",
+      "mechanism": "BoomBloomScript: Stun +Duration"
+    },
+    {
+      "rite": "CrescendoUpgrade",
+      "decision": "script",
+      "mechanism": "ForceOfNatureProjectileScript +CrescendoBonusDamage"
+    },
+    {
+      "rite": "FarewellGiftUpgrade",
+      "decision": "script",
+      "mechanism": "InstinctScript: LesserBoomBloom at the dash start"
+    },
+    {
+      "rite": "NaturesPresenceNewUpgrade",
+      "decision": "script",
+      "mechanism": "InstinctScript: HealthfulBarkBuff (Empower 0.3) BuffDuration 3 to allies within Radius 2"
+    },
+    {
+      "rite": "CautiousUpgrade",
+      "decision": "script",
+      "mechanism": "InstinctScript: InstinctStealthCautious instead of InstinctStealth"
+    },
+    {
+      "rite": "HealthfulBarkUpgrade",
+      "decision": "script",
+      "mechanism": "MrStumpyScript +BonusHealing per tick; HealthfulBarkMrStumpy / HealthfulBarkForestSanctuary types (cast object swap: Rites engine)"
+    },
+    {
+      "rite": "RefreshingSeedUpgrade",
+      "decision": "exception",
+      "mechanism": "MrStumpy haste (BuffType Haste, Duration 2, HasteFactor 0.35): trigger rule open"
+    },
+    {
+      "rite": "HopAndSkipUpgrade",
+      "decision": "generic",
+      "mechanism": "recast slot InstinctRecastAbility (cast pipeline / Rites engine)"
+    },
+    {
+      "rite": "NaturesCycleUpgrade",
+      "decision": "generic",
+      "mechanism": "NatureEnergy charge Factor (Rites engine / cast pipeline; Rage not scored here)"
+    },
+    {
+      "rite": "GrowingPowerUpgrade",
+      "decision": "generic",
+      "mechanism": "BoomBloom weapon charge factor (Rage; not scored)"
+    },
+    {
+      "rite": "FlutteringGraceUpgrade",
+      "decision": "generic",
+      "mechanism": "NourishBuff haste factor (Effects fold)"
+    },
+    {
+      "rite": "SharingUpgrade",
+      "decision": "exception",
+      "mechanism": "Tree of Life / Forest Sanctuary sharing (not scripted)"
+    },
+    {
+      "rite": "BloomBurstUpgrade",
+      "decision": "exception",
+      "mechanism": "BoomBloom on Stumpy/Sanctuary hits (not scripted)"
+    },
+    {
+      "rite": "PuffUpgrade",
+      "decision": "exception",
+      "mechanism": "Gust recast Puff projectile + self knockback (not scripted)"
+    }
+  ],
+  "otherObjects": [
+    {
+      "object": "Druid",
+      "family": "champion",
+      "note": "Blossom (ledger 543520739)"
+    },
+    {
+      "object": "ThwackAbility, ChargedThwackAbility, NourishAbility, InstinctAbility, InstinctRecastAbility, MrStumpyAbility, BoomBloomAbility, GustAbility, PuffAbility, ForceOfNatureAbility, SurpriseAbility, ForestSanctuaryAbility",
+      "family": "Cast",
+      "note": "ability rows: release timing / energy / cooldown by the Cast library; not kit scripts"
+    },
+    {
+      "object": "MrStumpyThrow, ForestSanctuaryThrow",
+      "family": "Strikes",
+      "note": "Throw component (landing creates MrStumpy / ForestSanctuary)"
+    },
+    {
+      "object": "ForceOfNatureChannel, ForceOfNatureLeap",
+      "family": "Effects/Movement",
+      "note": "channel + hop; projectile spawns per tick (TickCurve) not scripted"
+    },
+    {
+      "object": "GustBuff",
+      "family": "Effects",
+      "note": "exception: DirectionalShield reflect + push (KnockbackDistance 6, 0.35-0.8 s): not scripted"
+    },
+    {
+      "object": "ForestSanctuary, ForestSanctuaryBuff, HealthfulBarkForestSanctuary",
+      "family": "Effects",
+      "note": "exception: sanctuary buff (8 casts)"
+    },
+    {
+      "object": "Surprise",
+      "family": "Movement",
+      "note": "EX Hop (Tag) melee dash: 2 casts, not scripted"
+    },
+    {
+      "object": "ButterflySwarm, NatureEnergy",
+      "family": "(none)",
+      "note": "champion components (passive heal, charge): not kit objects"
+    }
+  ],
+  "checks": {
+    "(mixed)|heal(support)": {
+      "n": 29,
+      "pass": 26,
+      "rate": 89.66
+    },
+    "(none predicted)|damage": {
+      "n": 157,
+      "pass": 0,
+      "rate": 0
+    },
+    "(none predicted)|energy": {
+      "n": 311,
+      "pass": 0,
+      "rate": 0
+    },
+    "(none predicted)|heal(support)": {
+      "n": 280,
+      "pass": 0,
+      "rate": 0
+    },
+    "(not visible to the recorder)|BoomBloom buff": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "(not visible to the recorder)|ForceOfNatureProjectile buff": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "(not visible to the recorder)|Instinct buff": {
+      "n": 10,
+      "pass": 10,
+      "rate": 100
+    },
+    "(not visible to the recorder)|Instinct spawn": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "(not visible to the recorder)|Nourish buff": {
+      "n": 11,
+      "pass": 11,
+      "rate": 100
+    },
+    "(target killed by the hit)|BoomBloomProjectile buff": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "(target killed by the hit)|ForceOfNatureProjectile buff": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "(target killed by the hit)|ThwackHeavy buff": {
+      "n": 45,
+      "pass": 45,
+      "rate": 100
+    },
+    "BoomBloomProjectile|damage": {
+      "n": 183,
+      "pass": 182,
+      "rate": 99.45
+    },
+    "BoomBloomProjectile|duration:Knockback": {
+      "n": 198,
+      "pass": 198,
+      "rate": 100
+    },
+    "BoomBloomProjectile|energy": {
+      "n": 151,
+      "pass": 151,
+      "rate": 100
+    },
+    "BoomBloomProjectile|flight:hit": {
+      "n": 213,
+      "pass": 202,
+      "rate": 94.84
+    },
+    "BoomBloomProjectile|flight:other(consistent)": {
+      "n": 63,
+      "pass": 63,
+      "rate": 100
+    },
+    "BoomBloomProjectile|flight:rangeEnd": {
+      "n": 113,
+      "pass": 111,
+      "rate": 98.23
+    },
+    "BoomBloomProjectile|knockback:Knockback": {
+      "n": 202,
+      "pass": 198,
+      "rate": 98.02
+    },
+    "BoomBloomProjectile|knockback:targetWithin0.35": {
+      "n": 198,
+      "pass": 198,
+      "rate": 100
+    },
+    "BoomBloomProjectile|spawn:BoomBloom": {
+      "n": 326,
+      "pass": 319,
+      "rate": 97.85
+    },
+    "BoomBloomProjectile|spawnPosition\u003c=0.15:BoomBloom": {
+      "n": 319,
+      "pass": 302,
+      "rate": 94.67
+    },
+    "BoomBloom|buff:Stun": {
+      "n": 187,
+      "pass": 182,
+      "rate": 97.33
+    },
+    "BoomBloom|duration:Stun": {
+      "n": 182,
+      "pass": 182,
+      "rate": 100
+    },
+    "ForceOfNatureProjectile|buff:Weaken": {
+      "n": 112,
+      "pass": 102,
+      "rate": 91.07
+    },
+    "ForceOfNatureProjectile|damage": {
+      "n": 122,
+      "pass": 110,
+      "rate": 90.16
+    },
+    "ForceOfNatureProjectile|duration:Knockback": {
+      "n": 101,
+      "pass": 101,
+      "rate": 100
+    },
+    "ForceOfNatureProjectile|duration:Weaken": {
+      "n": 102,
+      "pass": 102,
+      "rate": 100
+    },
+    "ForceOfNatureProjectile|flight:lastTarget(consistent)": {
+      "n": 76,
+      "pass": 76,
+      "rate": 100
+    },
+    "ForceOfNatureProjectile|flight:other(consistent)": {
+      "n": 43,
+      "pass": 41,
+      "rate": 95.35
+    },
+    "ForceOfNatureProjectile|flight:rangeEnd": {
+      "n": 45,
+      "pass": 44,
+      "rate": 97.78
+    },
+    "ForceOfNatureProjectile|knockback:Knockback": {
+      "n": 112,
+      "pass": 101,
+      "rate": 90.18
+    },
+    "ForceOfNatureProjectile|knockback:targetWithin0.35": {
+      "n": 101,
+      "pass": 98,
+      "rate": 97.03
+    },
+    "HealthfulBarkMrStumpy|heal(support)": {
+      "n": 682,
+      "pass": 621,
+      "rate": 91.06
+    },
+    "Instinct|buff:HealthfulBarkBuff": {
+      "n": 259,
+      "pass": 251,
+      "rate": 96.91
+    },
+    "Instinct|buff:InstinctStealth": {
+      "n": 93,
+      "pass": 93,
+      "rate": 100
+    },
+    "Instinct|buff:InstinctStealthCautious": {
+      "n": 319,
+      "pass": 319,
+      "rate": 100
+    },
+    "Instinct|duration:HealthfulBarkBuff": {
+      "n": 251,
+      "pass": 251,
+      "rate": 100
+    },
+    "Instinct|spawn:LesserBoomBloom": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "Instinct|spawnPosition\u003c=0.15:LesserBoomBloom": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "LesserBoomBloom|buff:Stun": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "LesserBoomBloom|duration:Stun": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "MrStumpy|heal(support)": {
+      "n": 289,
+      "pass": 255,
+      "rate": 88.24
+    },
+    "NourishBuff|heal(support)": {
+      "n": 1234,
+      "pass": 1200,
+      "rate": 97.24
+    },
+    "Nourish|buff:NourishBuff": {
+      "n": 863,
+      "pass": 835,
+      "rate": 96.76
+    },
+    "Nourish|energy": {
+      "n": 573,
+      "pass": 507,
+      "rate": 88.48
+    },
+    "Nourish|heal(support)": {
+      "n": 721,
+      "pass": 685,
+      "rate": 95.01
+    },
+    "Surprise|buff:InstinctStealth": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "ThwackHeavy|buff:Slow": {
+      "n": 213,
+      "pass": 209,
+      "rate": 98.12
+    },
+    "ThwackHeavy|buff:Weaken": {
+      "n": 31,
+      "pass": 27,
+      "rate": 87.1
+    },
+    "ThwackHeavy|damage": {
+      "n": 196,
+      "pass": 195,
+      "rate": 99.49
+    },
+    "ThwackHeavy|duration:Knockback": {
+      "n": 240,
+      "pass": 240,
+      "rate": 100
+    },
+    "ThwackHeavy|duration:Slow": {
+      "n": 209,
+      "pass": 209,
+      "rate": 100
+    },
+    "ThwackHeavy|duration:Weaken": {
+      "n": 27,
+      "pass": 27,
+      "rate": 100
+    },
+    "ThwackHeavy|energy": {
+      "n": 192,
+      "pass": 192,
+      "rate": 100
+    },
+    "ThwackHeavy|flight:hit": {
+      "n": 284,
+      "pass": 271,
+      "rate": 95.42
+    },
+    "ThwackHeavy|flight:other(consistent)": {
+      "n": 31,
+      "pass": 31,
+      "rate": 100
+    },
+    "ThwackHeavy|flight:rangeEnd": {
+      "n": 235,
+      "pass": 229,
+      "rate": 97.45
+    },
+    "ThwackHeavy|knockback:Knockback": {
+      "n": 248,
+      "pass": 240,
+      "rate": 96.77
+    },
+    "ThwackHeavy|knockback:targetWithin0.35": {
+      "n": 240,
+      "pass": 240,
+      "rate": 100
+    },
+    "ThwackHeavy|slowFactor:Slow": {
+      "n": 209,
+      "pass": 209,
+      "rate": 100
+    },
+    "Thwack|damage": {
+      "n": 499,
+      "pass": 495,
+      "rate": 99.2
+    },
+    "Thwack|energy": {
+      "n": 560,
+      "pass": 560,
+      "rate": 100
+    },
+    "Thwack|flight:hit": {
+      "n": 837,
+      "pass": 804,
+      "rate": 96.06
+    },
+    "Thwack|flight:other(consistent)": {
+      "n": 97,
+      "pass": 93,
+      "rate": 95.88
+    },
+    "Thwack|flight:rangeEnd": {
+      "n": 524,
+      "pass": 512,
+      "rate": 97.71
+    },
+    "recall:ForestSanctuaryBuff|explained": {
+      "n": 13,
+      "pass": 0,
+      "rate": 0
+    },
+    "recall:GradualSlow|explained": {
+      "n": 1,
+      "pass": 0,
+      "rate": 0
+    },
+    "recall:Haste|explained": {
+      "n": 98,
+      "pass": 0,
+      "rate": 0
+    },
+    "recall:HealthfulBarkBuff|explained": {
+      "n": 252,
+      "pass": 251,
+      "rate": 99.6
+    },
+    "recall:Ignite|explained": {
+      "n": 2,
+      "pass": 0,
+      "rate": 0
+    },
+    "recall:InstinctStealthCautious|explained": {
+      "n": 319,
+      "pass": 319,
+      "rate": 100
+    },
+    "recall:InstinctStealth|explained": {
+      "n": 95,
+      "pass": 95,
+      "rate": 100
+    },
+    "recall:Knockback|explained": {
+      "n": 618,
+      "pass": 539,
+      "rate": 87.22
+    },
+    "recall:MothDebuff|explained": {
+      "n": 1,
+      "pass": 0,
+      "rate": 0
+    },
+    "recall:NourishBuff|explained": {
+      "n": 853,
+      "pass": 835,
+      "rate": 97.89
+    },
+    "recall:SandsOfTimeBuff|explained": {
+      "n": 1,
+      "pass": 0,
+      "rate": 0
+    },
+    "recall:Silence|explained": {
+      "n": 1,
+      "pass": 0,
+      "rate": 0
+    },
+    "recall:Slow|explained": {
+      "n": 211,
+      "pass": 209,
+      "rate": 99.05
+    },
+    "recall:StormStruckDebuff|explained": {
+      "n": 1,
+      "pass": 0,
+      "rate": 0
+    },
+    "recall:Stun|explained": {
+      "n": 218,
+      "pass": 188,
+      "rate": 86.24
+    },
+    "recall:Weaken|explained": {
+      "n": 133,
+      "pass": 129,
+      "rate": 96.99
+    },
+    "recall:spawn BoomBloom|explained": {
+      "n": 336,
+      "pass": 319,
+      "rate": 94.94
+    },
+    "recall:spawn LesserBoomBloom|explained": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    }
+  },
+  "distributions": {
+    "BoomBloomProjectile -\u003e BoomBloom spawn position error (m)": {
+      "n": 319,
+      "median": 0.02,
+      "p90": 0.116,
+      "max": 0.936
+    },
+    "BoomBloomProjectile knockback TargetPosition error (m)": {
+      "n": 198,
+      "median": 0.019,
+      "p90": 0.066,
+      "max": 0.254
+    },
+    "BoomBloomProjectile knockback TargetPosition error without input influence (m)": {
+      "n": 198,
+      "median": 0.447,
+      "p90": 0.482,
+      "max": 0.561
+    },
+    "BoomBloomProjectile knockback |TargetPosition - P0post| (m)": {
+      "n": 198,
+      "median": 0.999,
+      "p90": 1.368,
+      "max": 1.479
+    },
+    "ForceOfNatureProjectile knockback TargetPosition error (m)": {
+      "n": 101,
+      "median": 0.026,
+      "p90": 0.095,
+      "max": 0.725
+    },
+    "ForceOfNatureProjectile knockback TargetPosition error without input influence (m)": {
+      "n": 101,
+      "median": 0.416,
+      "p90": 0.601,
+      "max": 0.91
+    },
+    "ForceOfNatureProjectile knockback |TargetPosition - P0post| (m)": {
+      "n": 101,
+      "median": 0.912,
+      "p90": 1.543,
+      "max": 1.858
+    },
+    "Instinct -\u003e LesserBoomBloom spawn position error (m)": {
+      "n": 8,
+      "median": 0.119,
+      "p90": 0.132,
+      "max": 0.132
+    },
+    "ThwackHeavy knockback TargetPosition error (m)": {
+      "n": 240,
+      "median": 0.062,
+      "p90": 0.093,
+      "max": 0.242
+    },
+    "ThwackHeavy knockback TargetPosition error without input influence (m)": {
+      "n": 240,
+      "median": 0.24,
+      "p90": 0.256,
+      "max": 0.37
+    },
+    "ThwackHeavy knockback |TargetPosition - P0post| (m)": {
+      "n": 240,
+      "median": 0.5,
+      "p90": 0.734,
+      "max": 0.802
+    }
+  },
+  "failures": {
+    "(none predicted)|energy": [
+      "240402-044801 t1292 32:1 dEnergy 10 predicted 0 []",
+      "240402-044801 t1452 32:1 dEnergy 10 predicted 0 []",
+      "240402-044801 t1503 32:1 dEnergy 7 predicted 0 []",
+      "240402-044801 t1546 32:1 dEnergy 10 predicted 0 []",
+      "240402-044801 t4056 93:2 dEnergy 10 predicted 0 []",
+      "240402-044801 t4131 93:2 dEnergy 10 predicted 0 []",
+      "240402-044801 t4275 93:2 dEnergy 10 predicted 0 []",
+      "240402-044801 t6242 801:2 dEnergy 7 predicted 0 []",
+      "240402-044801 t6256 801:2 dEnergy 7 predicted 0 []",
+      "240402-044801 t6268 801:2 dEnergy 7 predicted 0 []",
+      "240402-044801 t6280 801:2 dEnergy 7 predicted 0 []",
+      "240402-044801 t6295 801:2 dEnergy 7 predicted 0 []",
+      "240402-044801 t6319 801:2 dEnergy 7 predicted 0 []",
+      "240402-044801 t6330 801:2 dEnergy 7 predicted 0 []",
+      "240402-044801 t6342 801:2 dEnergy 7 predicted 0 []"
+    ],
+    "(none predicted)|heal(support)": [
+      "240402-044801 t1338 32:1 dSupport 12 predicted 0 [] rises: ",
+      "240402-044801 t1367 32:1 dSupport 6 predicted 0 [] rises: ",
+      "240402-044801 t1416 32:1 dSupport 12 predicted 0 [] rises: ",
+      "240402-044801 t1445 32:1 dSupport 6 predicted 0 [] rises: ",
+      "240402-044801 t1474 32:1 dSupport 6 predicted 0 [] rises: ",
+      "240402-044801 t1511 32:1 dSupport 12 predicted 0 [] rises: ",
+      "240402-044801 t1540 32:1 dSupport 6 predicted 0 [] rises: ",
+      "240402-044801 t2139 32:1 dSupport 12 predicted 0 [HealthfulBarkMrStumpy-\u003e434:1(HealthfulBarkMrStumpy):0(initial)] rises: 434:1(HealthfulBarkMrStumpy)-33/room0",
+      "240402-044801 t2978 32:1 dSupport 6 predicted 0 [] rises: 32:1(Druid{ArenaInventoryManagerBuff,Haste,ArmorBreak,ArmorBreak,Stun})+6/room40",
+      "240402-044801 t4071 93:2 dSupport 12 predicted 0 [] rises: ",
+      "240402-044801 t4100 93:2 dSupport 6 predicted 0 [] rises: ",
+      "240402-044801 t4129 93:2 dSupport 6 predicted 0 [] rises: ",
+      "240402-044801 t4148 93:2 dSupport 12 predicted 0 [] rises: ",
+      "240402-044801 t4177 93:2 dSupport 6 predicted 0 [] rises: ",
+      "240402-044801 t4206 93:2 dSupport 6 predicted 0 [] rises: "
+    ],
+    "recall:Haste|explained": [
+      "240402-044801 t2182 Haste on 469:1(HealthfulBarkMrStumpy) ability MrStumpyAbility Duration 2",
+      "240402-044801 t2217 Haste on 32:1(Druid) ability MrStumpyAbility Duration 2",
+      "240402-044801 t2363 Haste on 20:1(Ravener) ability MrStumpyAbility Duration 2",
+      "240402-044801 t2589 Haste on 32:1(Druid) ability MrStumpyAbility Duration 2",
+      "240402-044801 t2923 Haste on 32:1(Druid) ability MrStumpyAbility Duration 2",
+      "240402-044801 t2923 Haste on 764:1(HealthfulBarkMrStumpy) ability MrStumpyAbility Duration 2",
+      "240402-044801 t2923 Haste on 20:1(Ravener) ability MrStumpyAbility Duration 2",
+      "240402-044801 t2999 Haste on 20:1(Ravener) ability MrStumpyAbility Duration 2",
+      "240402-044801 t2999 Haste on 32:1(Druid) ability MrStumpyAbility Duration 2",
+      "240402-044801 t4941 Haste on 86:2(Ravener) ability MrStumpyAbility Duration 2",
+      "240402-044801 t5087 Haste on 449:2(HealthfulBarkMrStumpy) ability MrStumpyAbility Duration 2",
+      "240402-044801 t5164 Haste on 476:2(HealthfulBarkMrStumpy) ability MrStumpyAbility Duration 2",
+      "240402-044801 t5210 Haste on 93:2(Druid) ability MrStumpyAbility Duration 2",
+      "240402-044801 t5262 Haste on 86:2(Ravener) ability MrStumpyAbility Duration 2",
+      "240402-044801 t5536 Haste on 638:2(HealthfulBarkMrStumpy) ability MrStumpyAbility Duration 2"
+    ],
+    "recall:Knockback|explained": [
+      "240402-044801 t2621 Knockback on 26:1(Glutton) ability GustAbility Duration 0.709999978542328",
+      "240402-044801 t2621 Knockback on 570:1(RiteOfMap9Object) ability GustAbility Duration 0.379999995231628",
+      "240402-044801 t2649 Knockback on 26:1(Glutton) ability GustAbility Duration 0.600000023841858",
+      "240402-044801 t3008 Knockback on 26:1(Glutton) ability GustAbility Duration 0.409999996423721",
+      "240402-044801 t3008 Knockback on 38:1(Glutton) ability GustAbility Duration 0.589999973773956",
+      "240402-044801 t3030 Knockback on 38:1(Glutton) ability GustAbility Duration 0.479999989271164",
+      "240402-044801 t7732 Knockback on 810:2(Glutton) ability GustAbility Duration 0.639999985694885",
+      "240402-044801 t9181 Knockback on 794:2(Glutton) ability ForceOfNatureAbility Duration 0.25",
+      "240403-052448 t7158 Knockback on 718:2(ArenaDummy) ability GustAbility Duration 0.479999989271164",
+      "240403-052448 t13056 Knockback on 64:4(Swordmaster) ability GustAbility Duration 0.660000026226044",
+      "240403-053732 t4521 Knockback on 229:2(ThePrestige) ability ForceOfNatureAbility Duration 0.25",
+      "240403-053732 t15416 Knockback on 578:7(ThePrestige) ability ForceOfNatureAbility Duration 0.25",
+      "240725-044814 t8869 Knockback on 728:2(Vanguard) ability GustAbility Duration 0.680000007152557",
+      "240725-044814 t8875 Knockback on 731:2(BloodPriest) ability GustAbility Duration 0.439999997615814",
+      "240725-044814 t8897 Knockback on 728:2(Vanguard) ability GustAbility Duration 0.5"
+    ],
+    "HealthfulBarkMrStumpy|heal(support)": [
+      "240402-044801 t2890 32:1 dSupport 24 predicted 18 [HealthfulBarkMrStumpy-\u003e32:1(Druid):12(initial), HealthfulBarkMrStumpy-\u003e716:1(HealthfulBarkMrStumpy):6(initial)] rises: 32:1(Druid{ArenaInventoryManagerBuff})+12/room29.7 716:1(HealthfulBarkMrStumpy)-27/room6",
+      "240402-044801 t2977 32:1 dSupport 0 predicted 6 [HealthfulBarkMrStumpy-\u003e20:1(Ravener):0(tick), HealthfulBarkMrStumpy-\u003e32:1(Druid):6(tick)] rises: ",
+      "240402-044801 t5112 93:2 dSupport 12 predicted 10 [HealthfulBarkMrStumpy-\u003e449:2(HealthfulBarkMrStumpy):10(initial)] rises: 449:2(HealthfulBarkMrStumpy{Haste})-23/room10",
+      "240402-044801 t5466 93:2 dSupport 13.2 predicted 1.2 [HealthfulBarkMrStumpy-\u003e606:2(HealthfulBarkMrStumpy):0(initial), HealthfulBarkMrStumpy-\u003e86:2(Ravener):1.2(initial)] rises: 606:2(HealthfulBarkMrStumpy)-33/room0 86:2(Ravener{ArenaInventoryManagerBuff,SpringBuff,LightningStrikeLeap})+1.2/room1.2",
+      "240403-053732 t3120 26:1 dSupport 11.4 predicted 9.6 [HealthfulBarkMrStumpy-\u003e26:1(Druid):7.8(tick), HealthfulBarkMrStumpy-\u003e32:1(Swordmaster):0(tick)] rises: 26:1(Druid*{ArenaInventoryManagerBuff,HealthfulBarkBuff,InstinctStealthCautious})+7.8/room8.8",
+      "240403-053732 t3340 26:1 dSupport 11.4 predicted 9.6 [HealthfulBarkMrStumpy-\u003e26:1(Druid):7.8(tick), HealthfulBarkMrStumpy-\u003e32:1(Swordmaster):0(tick)] rises: 26:1(Druid*{ArenaInventoryManagerBuff,HealthfulBarkBuff})+7.8/room24.4 32:1(Swordmaster{ArenaInventoryManagerBuff,SlicingWindsBuffSecond})-30/room0",
+      "240403-053732 t3369 26:1 dSupport 0 predicted 9.6 [HealthfulBarkMrStumpy-\u003e26:1(Druid):7.8(tick)] rises: ",
+      "240403-053732 t3428 26:1 dSupport 0 predicted 19.6 [HealthfulBarkMrStumpy-\u003e26:1(Druid):2.8(tick), HealthfulBarkMrStumpy-\u003e32:1(Swordmaster):9.6(tick)] rises: ",
+      "240403-053732 t3673 26:1 dSupport 0 predicted 6 [HealthfulBarkMrStumpy-\u003e26:1(Druid):6(tick)] rises: ",
+      "240403-053732 t4257 26:1 dSupport 11.4 predicted 9.6 [HealthfulBarkMrStumpy-\u003e26:1(Druid):7.8(tick), HealthfulBarkMrStumpy-\u003e32:1(Swordmaster):0(tick)] rises: 26:1(Druid*{ArenaInventoryManagerBuff,HealthfulBarkBuff,Curse})+7.8/room24.4",
+      "240403-053732 t4286 26:1 dSupport 0 predicted 6 [HealthfulBarkMrStumpy-\u003e26:1(Druid):6(tick), HealthfulBarkMrStumpy-\u003e32:1(Swordmaster):0(tick)] rises: ",
+      "240403-053732 t4881 26:1 dSupport 15.9 predicted 12.4 [HealthfulBarkMrStumpy-\u003e26:1(Druid):8.8(tick), HealthfulBarkMrStumpy-\u003e32:1(Swordmaster):0(tick)] rises: 26:1(Druid*{ArenaInventoryManagerBuff,NourishBuff,HealthfulBarkBuff,InstinctStealthCautious})+8.8/room8.8",
+      "240403-053732 t6872 430:2 dSupport 11.4 predicted 9.6 [HealthfulBarkMrStumpy-\u003e430:2(Druid):7.8(tick), HealthfulBarkMrStumpy-\u003e405:2(Swordmaster):0(tick)] rises: 430:2(Druid*{ArenaInventoryManagerBuff,HealthfulBarkBuff})+7.8/room15",
+      "240403-053732 t6902 430:2 dSupport 10.8 predicted 9 [HealthfulBarkMrStumpy-\u003e430:2(Druid):7.2(tick), HealthfulBarkMrStumpy-\u003e405:2(Swordmaster):0(tick)] rises: 430:2(Druid*{ArenaInventoryManagerBuff,HealthfulBarkBuff})+7.2/room7.2",
+      "240403-053732 t7698 430:2 dSupport 11.4 predicted 9.6 [HealthfulBarkMrStumpy-\u003e430:2(Druid):7.8(tick), HealthfulBarkMrStumpy-\u003e405:2(Swordmaster):0(tick)] rises: 430:2(Druid*{ArenaInventoryManagerBuff,HealthfulBarkBuff})+7.8/room24.4"
+    ],
+    "recall:spawn BoomBloom|explained": [
+      "240402-044801 t5598 recorded BoomBloom spawn at {X:-9.5 Y:-5.9} not predicted",
+      "240403-052448 t12388 recorded BoomBloom spawn at {X:-3.16 Y:7.83} not predicted",
+      "240403-052448 t17274 recorded BoomBloom spawn at {X:-3.04 Y:5.55} not predicted",
+      "240403-052448 t17822 recorded BoomBloom spawn at {X:2.5 Y:6.71} not predicted",
+      "240403-052448 t18943 recorded BoomBloom spawn at {X:-9.49 Y:0.26} not predicted",
+      "240403-053732 t11612 recorded BoomBloom spawn at {X:2.68 Y:-5.58} not predicted",
+      "240725-044814 t6729 recorded BoomBloom spawn at {X:-13.26 Y:-21.85} not predicted",
+      "240725-044814 t14409 recorded BoomBloom spawn at {X:9.36 Y:-0.37} not predicted",
+      "240725-050045 t27385 recorded BoomBloom spawn at {X:4.25 Y:-4.16} not predicted",
+      "240725-050045 t28532 recorded BoomBloom spawn at {X:4.36 Y:-4.05} not predicted",
+      "250728-060024 t11340 recorded BoomBloom spawn at {X:-6.86 Y:-2.89} not predicted",
+      "250728-060024 t14129 recorded BoomBloom spawn at {X:-7.04 Y:-2.58} not predicted",
+      "250728-063437 t4420 recorded BoomBloom spawn at {X:14.64 Y:2.21} not predicted",
+      "251029-043923 t8645 recorded BoomBloom spawn at {X:-8.6 Y:12.54} not predicted",
+      "251029-043923 t13008 recorded BoomBloom spawn at {X:7.49 Y:1.78} not predicted"
+    ],
+    "ThwackHeavy|flight:hit": [
+      "240402-044801 t5790 recorded hit 72:2 predicted none",
+      "240403-052448 t12044 recorded hit 286:4 predicted Hit@404779 64:4",
+      "240403-052448 t14422 recorded hit 86:4 predicted RangeEnd@485539",
+      "240725-044814 t7324 recorded hit 710:2 predicted Hit@246607 728:2",
+      "250728-055002 t4424 recorded hit 40:1 predicted none",
+      "250728-060024 t12269 recorded hit 378:4 predicted none",
+      "250728-063437 t3132 recorded hit 52:1 predicted Hit@106102 40:1",
+      "250728-063437 t6162 recorded hit 718:2 predicted Hit@206261 180:2",
+      "250729-183454 t9047 recorded hit 662:2 predicted none",
+      "251029-043923 t2040 recorded hit 8:1 predicted Hit@69248 8:1",
+      "251029-043923 t7365 recorded hit 71:3 predicted none",
+      "251029-043923 t14026 recorded hit 878:3 predicted Hit@473064 166:5",
+      "251029-043923 t15672 recorded hit 139:7 predicted none"
+    ],
+    "BoomBloom|buff:Stun": [
+      "240402-044801 t7469 predicted Stun on 810:2(Glutton) (bloom); recorded owned spawns this tick: Stun-\u003e794:2,EffectEventSpell-\u003e794:2",
+      "240402-044801 t7836 predicted Stun on 810:2(Glutton) (bloom); recorded owned spawns this tick: EffectEventSpell-\u003e223:3,EffectEventSpell-\u003e810:2",
+      "240403-053732 t14576 predicted Stun on 746:4(MirrorMage) (bloom); recorded owned spawns this tick: ",
+      "240725-044814 t9591 predicted Stun on 728:2(Vanguard) (bloom); recorded owned spawns this tick: EffectEventSpell-\u003e503:3",
+      "260520-153700 t1927 predicted Stun on 18:1(Igniter) (bloom); recorded owned spawns this tick: "
+    ],
+    "Thwack|flight:hit": [
+      "240402-044801 t8795 recorded hit 794:2 predicted none",
+      "240403-052448 t1960 recorded hit 164:1 predicted none",
+      "240403-052448 t4837 recorded hit 882:1 predicted Hit@163998 32:1",
+      "240403-052448 t5623 recorded hit 32:1 predicted Hit@190678 329:2",
+      "240403-052448 t9307 recorded hit 687:2 predicted none",
+      "240403-052448 t9367 recorded hit 687:2 predicted none",
+      "240403-052448 t19510 recorded hit 798:5 predicted RangeEnd@655052",
+      "240403-052448 t19522 recorded hit 798:5 predicted RangeEnd@655459",
+      "240403-052448 t20098 recorded hit 798:5 predicted RangeEnd@674985",
+      "240403-052448 t20109 recorded hit 798:5 predicted RangeEnd@675392",
+      "240403-052448 t20120 recorded hit 798:5 predicted RangeEnd@675799",
+      "240403-053732 t1933 recorded hit 230:1 predicted none",
+      "240403-053732 t2071 recorded hit 281:1 predicted none",
+      "240403-053732 t6787 recorded hit 424:2 predicted none",
+      "240403-053732 t7166 recorded hit 424:2 predicted RangeEnd@241267"
+    ],
+    "NourishBuff|heal(support)": [
+      "240402-044801 t8804 801:2 dSupport 0 predicted 2 [NourishBuff-\u003e801:2(Druid):2(hot)] rises: ",
+      "240403-053732 t8360 430:2 dSupport 0 predicted 3.2 [NourishBuff-\u003e430:2(Druid):2.6(hot)] rises: ",
+      "240403-053732 t12415 661:4 dSupport 0 predicted 3 [NourishBuff-\u003e806:4(Swordmaster):2.4(hot)] rises: ",
+      "240725-044814 t3835 32:1 dSupport 0 predicted 2 [NourishBuff-\u003e20:1(Seeker):2(hot)] rises: ",
+      "240725-044814 t10745 710:2 dSupport 0 predicted 2 [NourishBuff-\u003e609:2(Seeker):2(hot)] rises: ",
+      "240725-044814 t11182 710:2 dSupport 0 predicted 2 [NourishBuff-\u003e710:2(Druid):2(hot)] rises: ",
+      "240725-044814 t15847 427:4 dSupport 0 predicted 2 [NourishBuff-\u003e415:4(Seeker):2(hot)] rises: ",
+      "240725-050045 t4714 32:1 dSupport 0 predicted 3 [NourishBuff-\u003e32:1(Druid):3(hot)] rises: ",
+      "240725-050045 t10418 273:3 dSupport 15 predicted 3 [NourishBuff-\u003e270:3(Gunner):3(hot)] rises: 673:3(HealthfulBarkForestSanctuary)-12/room12 270:3(Gunner{ArenaInventoryManagerBuff,NourishBuff,RevolverShotRecharge,Haste,ForestSanctuaryBuff})+3/room11",
+      "250714-051224 t8046 594:2 dSupport 8 predicted 2 [NourishBuff-\u003e594:2(Druid):2(hot)] rises: 57:3(MrStumpy)-9.2/room28.7 594:2(Druid{ArenaInventoryManagerBuff,NourishBuff})-1.4/room34.7",
+      "250728-055002 t7637 711:2 dSupport 0 predicted 3 [NourishBuff-\u003e711:2(Druid):3(hot)] rises: ",
+      "250728-055002 t11475 494:4 dSupport 0 predicted 3 [NourishBuff-\u003e494:4(Druid):3(hot)] rises: ",
+      "250728-060024 t3781 52:1 dSupport 6.3 predicted 3 [NourishBuff-\u003e28:1(Engineer):3(hot)] rises: 52:1(Druid{ArenaInventoryManagerBuff,CripplingGooDebuff,CripplingGooSlow})-3.3/room32.7 28:1(Engineer{ArenaInventoryManagerBuff,NourishBuff})+3/room10.8",
+      "250728-060024 t7804 894:2 dSupport 16.4 predicted 2.4 [NourishBuff-\u003e894:2(Druid):2.4(hot)] rises: 894:2(Druid{ArenaInventoryManagerBuff,NourishBuff,ToxicBoltDebuff,ForceOfNatureChannel,CripplingGooDebuff,CripplingGooSlow})+2.4/room40 dmg+4 893:2(Ravener{ArenaInventoryManagerBuff,CripplingGooSlow,CripplingGooDebuff})-14/room1.3",
+      "250728-060024 t14375 557:5 dSupport 0 predicted 3 [NourishBuff-\u003e479:5(Engineer):3(hot)] rises: "
+    ],
+    "(none predicted)|damage": [
+      "240402-044801 t9181 801:2 dDamage 20 predicted 0 []",
+      "240403-052448 t5366 26:1 dDamage 4.5 predicted 0 []",
+      "240403-052448 t6288 26:1 dDamage 3.9 predicted 0 []",
+      "240403-052448 t6299 26:1 dDamage 3 predicted 0 []",
+      "240403-052448 t6325 26:1 dDamage 3.6 predicted 0 []",
+      "240403-052448 t10029 695:2 dDamage 3.9 predicted 0 []",
+      "240403-052448 t10049 695:2 dDamage 3.9 predicted 0 []",
+      "240403-052448 t10071 695:2 dDamage 3.9 predicted 0 []",
+      "240403-052448 t10293 695:2 dDamage 6 predicted 0 []",
+      "240403-052448 t13053 86:4 dDamage 10 predicted 0 []",
+      "240403-052448 t13128 86:4 dDamage 3.6 predicted 0 []",
+      "240403-052448 t13144 86:4 dDamage 2.8 predicted 0 []",
+      "240403-052448 t13157 86:4 dDamage 13 predicted 0 []",
+      "240403-052448 t18085 798:5 dDamage 3.9 predicted 0 []",
+      "240403-052448 t18107 798:5 dDamage 3.8 predicted 0 []"
+    ],
+    "recall:Weaken|explained": [
+      "240402-044801 t9181 Weaken on 794:2(Glutton) ability ForceOfNatureAbility Duration 2",
+      "240725-050045 t10959 Weaken on 10:3(Alchemist) ability ForceOfNatureAbility Duration 2",
+      "251029-043923 t19077 Weaken on 311:7(Druid) ability ForceOfNatureAbility Duration 2",
+      "260428-175134 t2957 Weaken on 20:1(Nomad) ability ForceOfNatureAbility Duration 2"
+    ],
+    "ForceOfNatureProjectile|damage": [
+      "240402-044801 t9182 801:2 dDamage 0 predicted 20 [ForceOfNatureProjectile-\u003e794:2(Glutton):20]",
+      "240403-052448 t18585 798:5 dDamage 2 predicted 20 [ForceOfNatureProjectile-\u003e763:5(Swordmaster):20]",
+      "240403-053732 t15374 661:4 dDamage 0 predicted 26 [ForceOfNatureProjectile-\u003e787:4(Harbinger):26]",
+      "240403-053732 t15396 661:4 dDamage 0 predicted 26 [ForceOfNatureProjectile-\u003e787:4(Harbinger):26]",
+      "240725-044814 t10139 710:2 dDamage 0 predicted 20 [ForceOfNatureProjectile-\u003e728:2(Vanguard):20]",
+      "240725-050045 t10960 273:3 dDamage 0 predicted 20 [ForceOfNatureProjectile-\u003e10:3(Alchemist):20]",
+      "250714-051224 t3301 32:1 dDamage 20 predicted 28 [ForceOfNatureProjectile-\u003e38:1(Inquisitor):28]",
+      "250714-051224 t4517 32:1 dDamage 20 predicted 28 [ForceOfNatureProjectile-\u003e20:1(Spearmaster):28]",
+      "251029-043923 t5222 39:1 dDamage 0 predicted 20 [ForceOfNatureProjectile-\u003e532:2(MrStumpy):20]",
+      "251029-043923 t5382 21:1 dDamage 0 predicted 20 [ForceOfNatureProjectile-\u003e618:2(MirrorImage):20]",
+      "251029-043923 t8372 42:3 dDamage 0 predicted 20 [ForceOfNatureProjectile-\u003e751:3(HealthfulBarkMrStumpy):20]",
+      "251029-043923 t19078 397:7 dDamage 0 predicted 20 [ForceOfNatureProjectile-\u003e311:7(Druid):20]"
+    ],
+    "ForceOfNatureProjectile|buff:Weaken": [
+      "240402-044801 t9182 predicted Weaken on 794:2(Glutton) (Weaken); recorded owned spawns this tick: ",
+      "240403-052448 t18585 predicted Weaken on 763:5(Swordmaster) (Weaken); recorded owned spawns this tick: ",
+      "240403-053732 t4534 predicted Weaken on 20:1(Harbinger) (Weaken); recorded owned spawns this tick: EffectEventSpell-\u003e20:1",
+      "240403-053732 t15374 predicted Weaken on 787:4(Harbinger) (Weaken); recorded owned spawns this tick: ",
+      "240403-053732 t15396 predicted Weaken on 787:4(Harbinger) (Weaken); recorded owned spawns this tick: ",
+      "240725-044814 t10139 predicted Weaken on 728:2(Vanguard) (Weaken); recorded owned spawns this tick: ",
+      "240725-050045 t10960 predicted Weaken on 10:3(Alchemist) (Weaken); recorded owned spawns this tick: ",
+      "250728-055002 t8662 predicted Weaken on 577:2(Thorn) (Weaken); recorded owned spawns this tick: EffectEventSpell-\u003e577:2",
+      "251029-043923 t19078 predicted Weaken on 311:7(Druid) (Weaken); recorded owned spawns this tick: ",
+      "260428-175134 t2958 predicted Weaken on 20:1(Nomad) (Weaken); recorded owned spawns this tick: "
+    ],
+    "ForceOfNatureProjectile|knockback:Knockback": [
+      "240402-044801 t9182 predicted Knockback on 794:2(Glutton); recorded owned spawns this tick: ",
+      "240403-052448 t18585 predicted Knockback on 763:5(Swordmaster); recorded owned spawns this tick: ",
+      "240403-053732 t4534 predicted Knockback on 20:1(Harbinger); recorded owned spawns this tick: EffectEventSpell-\u003e20:1",
+      "240403-053732 t15374 predicted Knockback on 787:4(Harbinger); recorded owned spawns this tick: ",
+      "240403-053732 t15396 predicted Knockback on 787:4(Harbinger); recorded owned spawns this tick: ",
+      "240725-044814 t10139 predicted Knockback on 728:2(Vanguard); recorded owned spawns this tick: ",
+      "240725-050045 t10960 predicted Knockback on 10:3(Alchemist); recorded owned spawns this tick: ",
+      "250728-055002 t8662 predicted Knockback on 577:2(Thorn); recorded owned spawns this tick: EffectEventSpell-\u003e577:2",
+      "250729-183454 t4428 predicted Knockback on 38:1(Vanguard); recorded owned spawns this tick: Weaken-\u003e38:1,EffectEventSpell-\u003e38:1",
+      "251029-043923 t19078 predicted Knockback on 311:7(Druid); recorded owned spawns this tick: ",
+      "260428-175134 t2958 predicted Knockback on 20:1(Nomad); recorded owned spawns this tick: "
+    ],
+    "MrStumpy|heal(support)": [
+      "240403-052448 t3142 26:1 dSupport 16.8 predicted 13.2 [MrStumpy-\u003e26:1(Druid):9.6(tick), MrStumpy-\u003e20:1(Spearmaster):0(tick)] rises: 26:1(Druid*{ArenaInventoryManagerBuff,HealthfulBarkBuff,InstinctStealthCautious})+9.6/room20",
+      "240403-052448 t5467 26:1 dSupport 11.4 predicted 19.2 [MrStumpy-\u003e26:1(Druid):15.6(initial)] rises: 26:1(Druid*{ArenaInventoryManagerBuff,Weaken,HealthfulBarkBuff})+7.8/room40",
+      "240403-052448 t5845 26:1 dSupport 0 predicted 6 [MrStumpy-\u003e26:1(Druid):6(tick)] rises: 20:1(Spearmaster{ArenaInventoryManagerBuff,WhirlwindBuff,WhirlwindShield,SandsOfTimeBuff})0/room9 dmg+9.3",
+      "240403-052448 t8748 695:2 dSupport 16.9 predicted 13.2 [MrStumpy-\u003e695:2(Druid):9.6(tick), MrStumpy-\u003e624:2(Spearmaster):0(tick)] rises: 695:2(Druid*{ArenaInventoryManagerBuff,HealthfulBarkBuff,InstinctStealthCautious})+9.6/room32.2",
+      "240403-052448 t8807 695:2 dSupport 16.8 predicted 13.2 [MrStumpy-\u003e695:2(Druid):9.6(tick), MrStumpy-\u003e624:2(Spearmaster):0(tick)] rises: 695:2(Druid*{ArenaInventoryManagerBuff,HealthfulBarkBuff,InstinctStealthCautious})+9.6/room22.6",
+      "240403-052448 t8886 695:2 dSupport 10.7 predicted 9 [MrStumpy-\u003e695:2(Druid):7.2(tick), MrStumpy-\u003e624:2(Spearmaster):0(tick)] rises: 695:2(Druid*{ArenaInventoryManagerBuff,HealthfulBarkBuff})+7.2/room7.2",
+      "240403-052448 t9782 695:2 dSupport 5.5 predicted 3.7 [MrStumpy-\u003e695:2(Druid):1.9(tick), MrStumpy-\u003e624:2(Spearmaster):0(tick)] rises: 695:2(Druid*{ArenaInventoryManagerBuff,NourishBuff,HealthfulBarkBuff})+1.9/room1.9",
+      "240403-052448 t10026 695:2 dSupport 11.4 predicted 9.6 [MrStumpy-\u003e695:2(Druid):7.8(tick), MrStumpy-\u003e624:2(Spearmaster):0(tick)] rises: 695:2(Druid*{ArenaInventoryManagerBuff,NourishBuff,HealthfulBarkBuff,InstinctStealthCautious})+7.8/room26.3",
+      "240403-052448 t12193 86:4 dSupport 16.9 predicted 13.2 [MrStumpy-\u003e86:4(Druid):9.6(tick), MrStumpy-\u003e70:4(Spearmaster):0(tick)] rises: 86:4(Druid*{ArenaInventoryManagerBuff,HealthfulBarkBuff,InstinctStealthCautious})+9.6/room32.2",
+      "240403-052448 t12222 86:4 dSupport 16.8 predicted 13.2 [MrStumpy-\u003e86:4(Druid):9.6(tick), MrStumpy-\u003e70:4(Spearmaster):0(tick)] rises: 86:4(Druid*{ArenaInventoryManagerBuff,HealthfulBarkBuff})+9.6/room40",
+      "240403-052448 t12252 86:4 dSupport 16.8 predicted 13.2 [MrStumpy-\u003e86:4(Druid):9.6(tick), MrStumpy-\u003e70:4(Spearmaster):0(tick)] rises: 86:4(Druid*{ArenaInventoryManagerBuff,HealthfulBarkBuff,InstinctStealthCautious})+9.6/room30.4",
+      "240403-052448 t12264 86:4 dSupport 22.8 predicted 19.2 [MrStumpy-\u003e86:4(Druid):15.6(initial), MrStumpy-\u003e70:4(Spearmaster):0(initial)] rises: 86:4(Druid*{ArenaInventoryManagerBuff,HealthfulBarkBuff})+15.6/room20.8",
+      "240403-052448 t12293 86:4 dSupport 11.4 predicted 9.6 [MrStumpy-\u003e86:4(Druid):7.8(tick), MrStumpy-\u003e70:4(Spearmaster):0(tick)] rises: 86:4(Druid*{ArenaInventoryManagerBuff,HealthfulBarkBuff})+7.8/room16.2",
+      "240403-052448 t12322 86:4 dSupport 11.4 predicted 9.6 [MrStumpy-\u003e86:4(Druid):7.8(tick), MrStumpy-\u003e70:4(Spearmaster):0(tick)] rises: 86:4(Druid*{ArenaInventoryManagerBuff,HealthfulBarkBuff,GradualSlow,Instinct})+7.8/room38.4",
+      "240403-052448 t12398 86:4 dSupport 22.8 predicted 19.2 [MrStumpy-\u003e86:4(Druid):15.6(initial), MrStumpy-\u003e70:4(Spearmaster):0(initial)] rises: 86:4(Druid*{ArenaInventoryManagerBuff,HealthfulBarkBuff})+15.6/room40"
+    ],
+    "Thwack|damage": [
+      "240403-052448 t3226 26:1 dDamage 10 predicted 13 [Thwack-\u003e38:1(Herald):13]",
+      "240403-052448 t4837 26:1 dDamage 0 predicted 10 [Thwack-\u003e882:1(RiteOfMap8Object):10]",
+      "240403-052448 t19375 798:5 dDamage 16.6 predicted 13 [Thwack-\u003e763:5(Swordmaster):13]",
+      "240403-053732 t19456 346:8 dDamage 10 predicted 13 [Thwack-\u003e395:8(MirrorMage):13]"
+    ],
+    "BoomBloomProjectile|flight:hit": [
+      "240403-052448 t4094 recorded hit 624:1 predicted Hit@138803 624:1",
+      "240403-052448 t11836 recorded hit 64:4 predicted none",
+      "240403-052448 t12146 recorded hit 86:4 predicted Hit@408475 64:4",
+      "240403-052448 t13437 recorded hit 707:3 predicted Hit@452108 64:4",
+      "240403-052448 t13581 recorded hit 86:4 predicted RangeEnd@456856",
+      "240403-053732 t18872 recorded hit 22:7 predicted none",
+      "240725-044814 t8798 recorded hit 710:2 predicted Hit@296490 728:2",
+      "250714-051224 t7773 recorded hit 567:2 predicted Hit@261780 567:2",
+      "250729-183454 t9361 recorded hit 662:2 predicted Hit@314267 685:2",
+      "251029-043923 t13334 recorded hit 163:5 predicted Hit@449656 713:5",
+      "260428-175134 t2187 recorded hit 20:1 predicted Hit@74680 20:1"
+    ],
+    "Thwack|flight:rangeEnd": [
+      "240403-052448 t5076 recorded rangeEnd predicted Hit@172135 32:1",
+      "240403-052448 t8044 recorded rangeEnd predicted Hit@270743 687:2",
+      "240403-052448 t8284 recorded rangeEnd predicted RangeEnd@278610",
+      "240403-052448 t17479 recorded rangeEnd predicted Hit@587283 763:5",
+      "240403-052448 t17911 recorded rangeEnd predicted Hit@602201 704:5",
+      "240403-052448 t20228 recorded rangeEnd predicted RangeEnd@679324",
+      "240403-052448 t20240 recorded rangeEnd predicted RangeEnd@679731",
+      "240403-053732 t3273 recorded rangeEnd predicted Hit@110694 20:1",
+      "240403-053732 t10428 recorded rangeEnd predicted Hit@350095 817:4",
+      "240725-044814 t12848 recorded rangeEnd predicted Hit@431995 465:4",
+      "240725-044814 t17296 recorded rangeEnd predicted Hit@582114 478:4",
+      "240725-050045 t22090 recorded rangeEnd predicted Hit@744061 467:7"
+    ],
+    "BoomBloomProjectile|knockback:Knockback": [
+      "240403-052448 t6056 predicted Knockback on 32:1(Swordmaster); recorded owned spawns this tick: ",
+      "251029-043923 t7732 predicted Knockback on 423:3(HealthfulBarkMrStumpy); recorded owned spawns this tick: ",
+      "251029-043923 t13938 predicted Knockback on 170:5(MirrorMage); recorded owned spawns this tick: ",
+      "251029-043923 t19128 predicted Knockback on 331:8(HealthfulBarkMrStumpy); recorded owned spawns this tick: "
+    ],
+    "Nourish|energy": [
+      "240403-052448 t6122 26:1 dEnergy 7 predicted 6 [Nourish:6]",
+      "240403-052448 t13651 86:4 dEnergy 3 predicted 2 [Nourish:2]",
+      "240403-053732 t4851 26:1 dEnergy 7 predicted 6 [Nourish:6]",
+      "240403-053732 t8532 430:2 dEnergy 7 predicted 6 [Nourish:6]",
+      "240403-053732 t14620 661:4 dEnergy 3 predicted 2 [Nourish:2]",
+      "240403-053732 t18351 346:8 dEnergy 7 predicted 6 [Nourish:6]",
+      "240725-044814 t5024 32:1 dEnergy 0 predicted 5 [Nourish:5]",
+      "240725-044814 t9502 710:2 dEnergy 4 predicted 3 [Nourish:3]",
+      "240725-044814 t16186 427:4 dEnergy 2 predicted 1 [Nourish:1]",
+      "240725-050045 t3939 32:1 dEnergy 0 predicted 5 [Nourish:5]",
+      "240725-050045 t5686 32:1 dEnergy 2 predicted 4 [Nourish:4]",
+      "240725-050045 t9763 273:3 dEnergy 2 predicted 1 [Nourish:1]",
+      "240725-050045 t16682 572:5 dEnergy 1 predicted 0 [Nourish:0]",
+      "250714-051224 t10832 407:3 dEnergy 5 predicted 0 [Nourish:0]",
+      "250728-055002 t3524 52:1 dEnergy 0 predicted 5 [Nourish:5]"
+    ],
+    "recall:ForestSanctuaryBuff|explained": [
+      "240403-052448 t7292 ForestSanctuaryBuff on 695:2(Druid) ability ForestSanctuaryAbility Duration 0",
+      "240403-052448 t7292 ForestSanctuaryBuff on 624:2(Spearmaster) ability ForestSanctuaryAbility Duration 0",
+      "240725-050045 t10404 ForestSanctuaryBuff on 273:3(Druid) ability ForestSanctuaryAbility Duration 0",
+      "240725-050045 t10413 ForestSanctuaryBuff on 270:3(Gunner) ability ForestSanctuaryAbility Duration 0",
+      "240725-050045 t17863 ForestSanctuaryBuff on 572:5(Druid) ability ForestSanctuaryAbility Duration 0",
+      "240725-050045 t21969 ForestSanctuaryBuff on 468:7(Druid) ability ForestSanctuaryAbility Duration 0",
+      "240725-050045 t22005 ForestSanctuaryBuff on 520:7(Gunner) ability ForestSanctuaryAbility Duration 0",
+      "250714-051224 t1618 ForestSanctuaryBuff on 32:1(Druid) ability ForestSanctuaryAbility Duration 0",
+      "250714-051224 t1618 ForestSanctuaryBuff on 26:1(Alchemist) ability ForestSanctuaryAbility Duration 0",
+      "250714-051224 t6626 ForestSanctuaryBuff on 594:2(Druid) ability ForestSanctuaryAbility Duration 0",
+      "250714-051224 t10219 ForestSanctuaryBuff on 407:3(Druid) ability ForestSanctuaryAbility Duration 0",
+      "251029-043923 t2083 ForestSanctuaryBuff on 21:1(Druid) ability ForestSanctuaryAbility Duration 0",
+      "251029-043923 t2083 ForestSanctuaryBuff on 33:1(Gunner) ability ForestSanctuaryAbility Duration 0"
+    ],
+    "BoomBloomProjectile|flight:rangeEnd": [
+      "240403-052448 t7959 recorded rangeEnd predicted RangeEnd@267657",
+      "240403-052448 t18458 recorded rangeEnd predicted Wall@620332"
+    ],
+    "BoomBloomProjectile|spawn:BoomBloom": [
+      "240403-052448 t7959 predicted BoomBloom at {X:-9.079576 Y:3.773834} (RangeEnd); recorded owned spawns: HealthfulBarkBuff,InstinctStealthCautious",
+      "240403-052448 t12146 predicted BoomBloom at {X:-5.032382 Y:10.59446} (Hit); recorded owned spawns: ",
+      "240403-052448 t13437 predicted BoomBloom at {X:-13.13618 Y:9.566065} (Hit); recorded owned spawns: ",
+      "240403-052448 t13581 predicted BoomBloom at {X:-11.03269 Y:3.333289} (Hit); recorded owned spawns: ",
+      "240403-052448 t18458 predicted BoomBloom at {X:-2.479664 Y:-5.554888} (RangeEnd); recorded owned spawns: ",
+      "240725-044814 t8798 predicted BoomBloom at {X:10.90301 Y:-6.028399} (Hit); recorded owned spawns: ",
+      "250729-183454 t9361 predicted BoomBloom at {X:3.562389 Y:2.608642} (Hit); recorded owned spawns: "
+    ],
+    "ThwackHeavy|flight:rangeEnd": [
+      "240403-052448 t8273 recorded rangeEnd predicted RangeEnd@278169",
+      "240403-053732 t3487 recorded rangeEnd predicted Hit@118184 20:1",
+      "240725-044814 t15801 recorded rangeEnd predicted Hit@532071 465:4",
+      "250714-051224 t3723 recorded rangeEnd predicted Hit@126004 20:1",
+      "250714-051224 t11631 recorded rangeEnd predicted Hit@389735 419:3",
+      "250728-060024 t3926 recorded rangeEnd predicted RangeEnd@132760"
+    ],
+    "Thwack|flight:other(consistent)": [
+      "240403-052448 t9339 predicted Hit@314824 688:2 payload -6723727,262886846,-1404948945,1211666477",
+      "240403-053732 t3772 predicted Hit@127687 20:1 payload -6723727,262886846,-1404948945,1211666477",
+      "240403-053732 t7344 predicted Hit@247264 424:2 payload 2083703273,Negated,-1242974177",
+      "251029-043923 t6569 predicted Hit@221435 63:3 payload -6723727,262886846,-1404948945,1211666477"
+    ],
+    "BoomBloomProjectile|spawnPosition\u003c=0.15:BoomBloom": [
+      "240403-052448 t9417 recorded {X:-0.76 Y:-2.76} predicted {X:-0.4925452 Y:-1.947561} (Hit)",
+      "240403-052448 t19124 recorded {X:-2.18 Y:0.4} predicted {X:-2.788947 Y:1.029671} (Hit)",
+      "240403-053732 t4179 recorded {X:2.1 Y:15.97} predicted {X:2.25268 Y:15.97915} (Hit)",
+      "240403-053732 t18872 recorded {X:5.99 Y:7.49} predicted {X:6.609442 Y:6.788522} (Hit)",
+      "240725-044814 t13630 recorded {X:3.51 Y:-4.01} predicted {X:3.453013 Y:-4.190152} (Hit)",
+      "240725-044814 t14034 recorded {X:5.71 Y:2.64} predicted {X:5.87653 Y:2.645631} (Hit)",
+      "240725-044814 t15769 recorded {X:2.01 Y:7.22} predicted {X:2.088918 Y:7.383074} (Hit)",
+      "240725-050045 t12318 recorded {X:-0.08 Y:-2.38} predicted {X:0.1341375 Y:-2.388297} (Hit)",
+      "240725-050045 t24099 recorded {X:2.8 Y:-3.81} predicted {X:2.743864 Y:-3.951502} (Hit)",
+      "250714-051224 t2553 recorded {X:4.39 Y:5.02} predicted {X:4.477742 Y:5.17629} (Hit)",
+      "250728-060024 t6665 recorded {X:-2.8 Y:3.54} predicted {X:-2.575747 Y:3.54452} (Hit)",
+      "250728-063437 t9054 recorded {X:5.64 Y:1.29} predicted {X:5.7994 Y:1.303387} (Hit)",
+      "250728-063437 t10507 recorded {X:-8.98 Y:12.17} predicted {X:-9.164771 Y:12.00927} (Hit)",
+      "250728-064341 t2575 recorded {X:5.49 Y:-5.76} predicted {X:5.489757 Y:-5.922192} (Hit)",
+      "251029-043923 t8509 recorded {X:-9.63 Y:3.37} predicted {X:-9.745741 Y:3.26289} (Hit)"
+    ],
+    "Instinct|buff:HealthfulBarkBuff": [
+      "240403-052448 t12461 predicted HealthfulBarkBuff on 70:4(Spearmaster) (NaturesPresence); recorded owned spawns this tick: HealthfulBarkBuff-\u003e86:4,InstinctStealthCautious-\u003e86:4",
+      "240403-052448 t13460 predicted HealthfulBarkBuff on 707:3(MrStumpy) (NaturesPresence); recorded owned spawns this tick: InstinctStealthCautious-\u003e86:4,HealthfulBarkBuff-\u003e86:4",
+      "240403-052448 t17485 predicted HealthfulBarkBuff on 784:5(Spearmaster) (NaturesPresence); recorded owned spawns this tick: HealthfulBarkBuff-\u003e798:5,InstinctStealthCautious-\u003e798:5",
+      "240403-052448 t17580 predicted HealthfulBarkBuff on 784:5(Spearmaster) (NaturesPresence); recorded owned spawns this tick: HealthfulBarkBuff-\u003e798:5,InstinctStealthCautious-\u003e798:5",
+      "240403-052448 t19442 predicted HealthfulBarkBuff on 784:5(Spearmaster) (NaturesPresence); recorded owned spawns this tick: HealthfulBarkBuff-\u003e798:5,InstinctStealthCautious-\u003e798:5",
+      "240403-053732 t3119 predicted HealthfulBarkBuff on 32:1(Swordmaster) (NaturesPresence); recorded owned spawns this tick: HealthfulBarkBuff-\u003e26:1,InstinctStealthCautious-\u003e26:1",
+      "240403-053732 t4194 predicted HealthfulBarkBuff on 32:1(Swordmaster) (NaturesPresence); recorded owned spawns this tick: HealthfulBarkBuff-\u003e26:1,InstinctStealthCautious-\u003e26:1",
+      "240403-053732 t18157 predicted HealthfulBarkBuff on 24:7(Swordmaster) (NaturesPresence); recorded owned spawns this tick: HealthfulBarkBuff-\u003e346:8,InstinctStealthCautious-\u003e346:8"
+    ],
+    "recall:NourishBuff|explained": [
+      "240403-052448 t12792 NourishBuff on 70:4(Spearmaster) ability NourishAbility Duration 6",
+      "240725-044814 t4410 NourishBuff on 20:1(Seeker) ability NourishAbility Duration 6",
+      "240725-044814 t4442 NourishBuff on 20:1(Seeker) ability NourishAbility Duration 6",
+      "240725-050045 t19123 NourishBuff on 572:5(Druid) ability NourishAbility Duration 6",
+      "240725-050045 t20883 NourishBuff on 520:7(Gunner) ability NourishAbility Duration 6",
+      "250714-051224 t10832 NourishBuff on 407:3(Druid) ability NourishAbility Duration 6",
+      "250728-055002 t3659 NourishBuff on 28:1(Thorn) ability NourishAbility Duration 6",
+      "250728-060024 t12335 NourishBuff on 400:4(Ravener) ability NourishAbility Duration 6",
+      "250728-063437 t5241 NourishBuff on 187:2(MetalWarden) ability NourishAbility Duration 6",
+      "250728-063437 t8961 NourishBuff on 444:3(MetalWarden) ability NourishAbility Duration 6",
+      "250728-063437 t10532 NourishBuff on 411:3(MirrorMage) ability NourishAbility Duration 6",
+      "250728-064341 t3135 NourishBuff on 34:1(Igniter) ability NourishAbility Duration 6",
+      "250728-064341 t3224 NourishBuff on 40:1(Vanguard) ability NourishAbility Duration 6",
+      "250728-064341 t6121 NourishBuff on 479:2(Igniter) ability NourishAbility Duration 6",
+      "250729-183454 t6675 NourishBuff on 104:2(FrostMage) ability NourishAbility Duration 6"
+    ],
+    "recall:SandsOfTimeBuff|explained": [
+      "240403-052448 t13053 SandsOfTimeBuff on 35:4(Herald) ability SandsOfTimeAbility Duration 3.5"
+    ],
+    "ForceOfNatureProjectile|flight:rangeEnd": [
+      "240403-052448 t18598 recorded rangeEnd predicted Pierce@624704 763:5"
+    ],
+    "recall:HealthfulBarkBuff|explained": [
+      "240403-052448 t19303 HealthfulBarkBuff on 784:5(Spearmaster) ability InstinctAbility Duration 3"
+    ],
+    "recall:Stun|explained": [
+      "240403-053732 t1701 Stun on 11:1(ArenaDummy) ability BoomBloomAbility Duration 0.800000011920929",
+      "240403-053732 t1701 Stun on 221:1(ArenaDummy) ability BoomBloomAbility Duration 0.800000011920929",
+      "240403-053732 t1701 Stun on 238:1(ArenaDummy) ability BoomBloomAbility Duration 0.800000011920929",
+      "240403-053732 t8886 Stun on 424:2(Harbinger) ability BoomBloomAbility Duration 0.800000011920929",
+      "240403-053732 t9650 Stun on 424:2(Harbinger) ability BoomBloomAbility Duration 0.800000011920929",
+      "240403-053732 t9850 Stun on 425:2(MirrorMage) ability BoomBloomAbility Duration 0.800000011920929",
+      "240403-053732 t10466 Stun on 795:4(ArenaDummy) ability BoomBloomAbility Duration 0.800000011920929",
+      "240403-053732 t10466 Stun on 813:4(ArenaDummy) ability BoomBloomAbility Duration 0.800000011920929",
+      "240403-053732 t10466 Stun on 817:4(ArenaDummy) ability BoomBloomAbility Duration 0.800000011920929",
+      "240403-053732 t10688 Stun on 29:5(ArenaDummy) ability BoomBloomAbility Duration 0.800000011920929",
+      "240403-053732 t10688 Stun on 53:5(ArenaDummy) ability BoomBloomAbility Duration 0.800000011920929",
+      "240403-053732 t11914 Stun on 787:4(Harbinger) ability BoomBloomAbility Duration 0.800000011920929",
+      "240403-053732 t12784 Stun on 787:4(Harbinger) ability BoomBloomAbility Duration 0.800000011920929",
+      "240403-053732 t13764 Stun on 787:4(Harbinger) ability BoomBloomAbility Duration 0.800000011920929",
+      "240403-053732 t14110 Stun on 787:4(Harbinger) ability BoomBloomAbility Duration 0.800000011920929"
+    ],
+    "ForceOfNatureProjectile|knockback:targetWithin0.35": [
+      "240403-053732 t4520 err 0.37 |TP-P0| 1.09",
+      "240725-044814 t15864 err 0.70 |TP-P0| 1.38",
+      "250728-060024 t7775 err 0.72 |TP-P0| 1.85"
+    ],
+    "BoomBloomProjectile|damage": [
+      "240403-053732 t9432 430:2 dDamage 15 predicted 19.5 [BoomBloomProjectile-\u003e424:2(Harbinger):19.5]"
+    ],
+    "Nourish|heal(support)": [
+      "240725-044814 t5024 32:1 dSupport 0 predicted 12 [Nourish-\u003e20:1(Seeker):12(nourish)] rises: ",
+      "240725-044814 t11006 710:2 dSupport 2 predicted 1 [Nourish-\u003e710:2(Druid):1(nourish)] rises: 609:2(Seeker{ArenaInventoryManagerBuff,RecastBuff,MothDebuff})-1/room0 710:2(Druid{ArenaInventoryManagerBuff})+1/room1 dmg+1",
+      "240725-050045 t3939 32:1 dSupport 0 predicted 14 [Nourish-\u003e26:1(Gunner):14(nourish)] rises: ",
+      "240725-050045 t5686 32:1 dSupport 6 predicted 12 [Nourish-\u003e26:1(Gunner):12(nourish)] rises: 26:1(Gunner{ArenaInventoryManagerBuff,NourishBuff})+18/room12",
+      "250728-055002 t3524 52:1 dSupport 0 predicted 14 [Nourish-\u003e28:1(Thorn):14(nourish)] rises: ",
+      "250728-055002 t4491 52:1 dSupport 0 predicted 14 [Nourish-\u003e28:1(Thorn):14(nourish)] rises: ",
+      "250728-055002 t7842 711:2 dSupport 9.2 predicted 12.5 [Nourish-\u003e686:2(Thorn):12.5(nourish)] rises: 686:2(Thorn{ArenaInventoryManagerBuff,MothDebuff,Barbs,NourishBuff,RegrowthBuff})+12.5/room12.5 dmg+2.5",
+      "250728-055002 t12368 494:4 dSupport 0 predicted 14 [Nourish-\u003e570:4(Thorn):14(nourish)] rises: ",
+      "250728-060024 t4078 52:1 dSupport 0 predicted 14 [Nourish-\u003e34:1(Ravener):14(nourish)] rises: ",
+      "250728-060024 t11207 236:4 dSupport 13.2 predicted 11.2 [Nourish-\u003e400:4(Ravener):11.2(nourish)] rises: 400:4(Ravener{ArenaInventoryManagerBuff,ToxicBoltDebuff,NourishBuff,ElectricShieldSecondary})+13.2/room13.2",
+      "250728-060024 t12364 236:4 dSupport 7 predicted 4 [Nourish-\u003e393:4(Engineer):4(nourish)] rises: 236:4(Druid{ArenaInventoryManagerBuff,NourishBuff})+3/room26 393:4(Engineer{ArenaInventoryManagerBuff,NourishBuff})+4/room4",
+      "250728-060024 t14583 557:5 dSupport 0 predicted 14 [Nourish-\u003e548:5(Ravener):14(nourish)] rises: ",
+      "250728-060024 t15294 557:5 dSupport 0 predicted 14 [Nourish-\u003e479:5(Engineer):14(nourish)] rises: ",
+      "250728-060024 t18693 105:7 dSupport 0 predicted 14 [Nourish-\u003e363:7(Ravener):14(nourish)] rises: ",
+      "250728-060024 t19591 105:7 dSupport 0 predicted 14 [Nourish-\u003e363:7(Ravener):14(nourish)] rises: "
+    ],
+    "Nourish|buff:NourishBuff": [
+      "240725-044814 t5024 predicted NourishBuff on 20:1(Seeker); recorded owned spawns this tick: ",
+      "240725-050045 t3939 predicted NourishBuff on 26:1(Gunner); recorded owned spawns this tick: ",
+      "240725-050045 t19123 predicted NourishBuff on 416:7(HealthfulBarkMrStumpy); recorded owned spawns this tick: NourishBuff-\u003e572:5",
+      "250714-051224 t10832 predicted NourishBuff on 391:3(Alchemist); recorded owned spawns this tick: NourishBuff-\u003e407:3",
+      "250728-055002 t3524 predicted NourishBuff on 28:1(Thorn); recorded owned spawns this tick: ",
+      "250728-055002 t12368 predicted NourishBuff on 570:4(Thorn); recorded owned spawns this tick: ",
+      "250728-060024 t4078 predicted NourishBuff on 34:1(Ravener); recorded owned spawns this tick: ",
+      "250728-060024 t14583 predicted NourishBuff on 548:5(Ravener); recorded owned spawns this tick: ",
+      "250728-060024 t15294 predicted NourishBuff on 479:5(Engineer); recorded owned spawns this tick: ",
+      "250728-060024 t18693 predicted NourishBuff on 363:7(Ravener); recorded owned spawns this tick: ",
+      "250728-060024 t19591 predicted NourishBuff on 363:7(Ravener); recorded owned spawns this tick: ",
+      "250728-060024 t20710 predicted NourishBuff on 319:7(Engineer); recorded owned spawns this tick: ",
+      "250728-063437 t3338 predicted NourishBuff on 46:1(MirrorMage); recorded owned spawns this tick: ",
+      "250728-063437 t5241 predicted NourishBuff on 198:2(Druid); recorded owned spawns this tick: NourishBuff-\u003e187:2",
+      "250728-063437 t5465 predicted NourishBuff on 198:2(Druid); recorded owned spawns this tick: "
+    ],
+    "ForceOfNatureProjectile|flight:other(consistent)": [
+      "240725-044814 t10149 predicted Pierce@342441 728:2 payload -6723727,262886846,-1404948945",
+      "250714-051224 t4621 predicted Wall@155022 payload -6723727,262886846,-1404948945"
+    ],
+    "recall:GradualSlow|explained": [
+      "240725-044814 t13834 GradualSlow on 465:4(Vanguard) ability BloodAxeAbility Duration 1.20000004768372"
+    ],
+    "recall:MothDebuff|explained": [
+      "240725-044814 t17426 MothDebuff on 478:4(BloodPriest) ability MothAbility Duration 6"
+    ],
+    "recall:Slow|explained": [
+      "240725-050045 t9198 Slow on 259:3(DragonLord) ability 0 Duration 3",
+      "250714-051224 t2553 Slow on 38:1(Inquisitor) ability 0 Duration 3"
+    ],
+    "recall:StormStruckDebuff|explained": [
+      "240725-050045 t22236 StormStruckDebuff on 497:7(DragonLord) ability StormBoltAbility Duration 1.5"
+    ],
+    "recall:Silence|explained": [
+      "250714-051224 t8221 Silence on 592:2(Inquisitor) ability VolatileWaterChargedAbility Duration 1.39999997615814"
+    ],
+    "(mixed)|heal(support)": [
+      "250728-060024 t7981 894:2 dSupport 9.6 predicted 12 [NourishBuff-\u003e894:2(Druid):2.4(hot), Nourish-\u003e894:2(Druid):9.6(nourish)] rises: 894:2(Druid{ArenaInventoryManagerBuff,NourishBuff,ToxicBoltDebuff})+9.6/room40",
+      "250728-064341 t9544 578:3 dSupport 6 predicted 9 [NourishBuff-\u003e772:3(?):3(hot), HealthfulBarkMrStumpy-\u003e571:3(Vanguard):6(tick), HealthfulBarkMrStumpy-\u003e578:3(Druid):0(tick)] rises: 571:3(Vanguard{ArenaInventoryManagerBuff,FrostDebuff,BulwarkBuff,NourishBuff})+6/room7",
+      "251029-043923 t8429 78:3 dSupport 12 predicted 24 [HealthfulBarkMrStumpy-\u003e57:3(MirrorMage):6(tick), HealthfulBarkMrStumpy-\u003e78:3(Druid):6(tick), Nourish-\u003e78:3(Druid):12(nourish)] rises: 57:3(MirrorMage{ArenaInventoryManagerBuff,NourishBuff,Weaken})+3/room38 78:3(Druid{ArenaInventoryManagerBuff,Weaken})+9/room38.5"
+    ],
+    "recall:Ignite|explained": [
+      "250728-063437 t6248 Ignite on 18:2(Igniter) ability FireStormHeatWildfireAbility Duration 4.5",
+      "250728-063437 t6264 Ignite on 18:2(Igniter) ability FireStormHeatWildfireAbility Duration 4.5"
+    ],
+    "ThwackHeavy|knockback:Knockback": [
+      "251029-043923 t3257 predicted Knockback on 560:1(MrStumpy); recorded owned spawns this tick: ",
+      "251029-043923 t5760 predicted Knockback on 27:1(MirrorMage); recorded owned spawns this tick: ",
+      "251029-043923 t5954 predicted Knockback on 39:1(Druid); recorded owned spawns this tick: ",
+      "251029-043923 t9174 predicted Knockback on 307:4(HealthfulBarkMrStumpy); recorded owned spawns this tick: ",
+      "251029-043923 t10636 predicted Knockback on 78:3(Druid); recorded owned spawns this tick: ",
+      "251029-043923 t10801 predicted Knockback on 57:3(MirrorMage); recorded owned spawns this tick: ",
+      "251029-043923 t13855 predicted Knockback on 34:4(MrStumpy); recorded owned spawns this tick: ",
+      "251029-043923 t14495 predicted Knockback on 371:6(MrStumpy); recorded owned spawns this tick: "
+    ],
+    "ThwackHeavy|buff:Slow": [
+      "251029-043923 t5760 predicted Slow on 27:1(MirrorMage) (Slow); recorded owned spawns this tick: ",
+      "251029-043923 t5954 predicted Slow on 39:1(Druid) (Slow); recorded owned spawns this tick: ",
+      "251029-043923 t10636 predicted Slow on 78:3(Druid) (Slow); recorded owned spawns this tick: ",
+      "251029-043923 t10801 predicted Slow on 57:3(MirrorMage) (Slow); recorded owned spawns this tick: "
+    ],
+    "ThwackHeavy|buff:Weaken": [
+      "251029-043923 t5760 predicted Weaken on 27:1(MirrorMage) (WeakeningPitch); recorded owned spawns this tick: ",
+      "251029-043923 t5954 predicted Weaken on 39:1(Druid) (WeakeningPitch); recorded owned spawns this tick: ",
+      "251029-043923 t10636 predicted Weaken on 78:3(Druid) (WeakeningPitch); recorded owned spawns this tick: ",
+      "251029-043923 t10801 predicted Weaken on 57:3(MirrorMage) (WeakeningPitch); recorded owned spawns this tick: "
+    ],
+    "ThwackHeavy|damage": [
+      "251029-043923 t19147 397:7 dDamage 21 predicted 20 [ThwackHeavy-\u003e311:7(Druid):20]"
+    ]
+  },
+  "scripts": [
+    {
+      "script": "ThwackScript",
+      "types": [
+        "Thwack",
+        "ThwackHeavy"
+      ],
+      "mechanism": "Projectile flight; hit Damage+EnergyGain, knockback along Direction; heavy: Slow DebuffFactor/DebuffDuration; WeakeningPitch Weaken"
+    },
+    {
+      "script": "BoomBloomProjectileScript",
+      "types": [
+        "BoomBloomProjectile"
+      ],
+      "mechanism": "Projectile flight; hit Damage+EnergyGain+knockback; flight end spawns BoomBloom at the projectile position"
+    },
+    {
+      "script": "BoomBloomScript",
+      "types": [
+        "BoomBloom",
+        "LesserBoomBloom"
+      ],
+      "mechanism": "inert for Duration; removal: Stun DebuffDuration (+Pollen) on enemies within Radius of Position"
+    },
+    {
+      "script": "NourishScript",
+      "types": [
+        "Nourish"
+      ],
+      "mechanism": "AOEProjectile; lands at LifeTime: allies in Radius of TargetPosition: HealAmount (+Kindhearted) + NourishBuff; owner EnergyGain"
+    },
+    {
+      "script": "NourishBuffScript",
+      "types": [
+        "NourishBuff"
+      ],
+      "mechanism": "Ticks HoT ((k+1)*D/n): (Healing + Kindhearted)/TickCount per tick"
+    },
+    {
+      "script": "MrStumpyScript",
+      "types": [
+        "MrStumpy",
+        "HealthfulBarkMrStumpy"
+      ],
+      "mechanism": "Ticks area: spawn InitialHealing, ticks Healing/TickCount to allies within Radius (+HealthfulBark); RefreshingSeed haste"
+    },
+    {
+      "script": "ForceOfNatureProjectileScript",
+      "types": [
+        "ForceOfNatureProjectile"
+      ],
+      "mechanism": "piercing Projectile; per enemy: Damage (+Crescendo), Weaken DebuffFactor/DebuffDuration, knockback along Direction"
+    },
+    {
+      "script": "InstinctScript",
+      "types": [
+        "Instinct",
+        "InstinctRecast",
+        "Surprise"
+      ],
+      "mechanism": "Dash; FarewellGift LesserBoomBloom at start; end: InstinctStealth (Cautious variant) when YieldStealth, NaturesPresence HealthfulBarkBuff to allies in Radius"
+    }
+  ],
+  "findings": [
+    "Blossom\u0027s retail folder is Characters\\Druid (champion type Druid 543520739 = ledger id). No v410 recording has a Druid; 15 v409 recordings do (13 installed + 2 in Old\\409\\ClientReplays; 251029-045047 is a 386-tick stub with no releases). They decode with dataserver/data/v409 (NetworkSchema.LoadClient(dir, GameplayVersion 409)); the v410 RetailCatalog supplies the constants (v409 -\u003e v410 changes only SharedSeason* types).",
+    "Releases (AbilityCastCount steps x CastingAbilityType): ThwackAbility 1714, NourishAbility 1035, ChargedThwackAbility 588, BoomBloomAbility 405, InstinctAbility 404, MrStumpyAbility 354, ForceOfNatureAbility 62, InstinctRecastAbility 34, GustAbility 26, ForestSanctuaryAbility 8, SurpriseAbility 2 (+ Galopp/Mount/? 42). Scripted cast objects: Thwack 1458, ThwackHeavy 550, Nourish 1016, Instinct 422, BoomBloomProjectile 389, InstinctRecast 34, Surprise 2; MrStumpyThrow 355 drives MrStumpy/HealthfulBarkMrStumpy (scripted); ForceOfNatureChannel 62 drives ForceOfNatureProjectile (scripted); GustBuff 25 and ForestSanctuaryThrow 8 are exceptions.",
+    "Thwack: Damage 10 + EnergyGain 7 (characters only; hits on RiteOfMap objects give no energy). Light Thwack never knocks back (its inherited KnockbackRange 0.5 is unused: 0/114 with it); ThwackHeavy (AppliesDebuff) knocks back 0.5/0.25 along Direction (0.08 m median with input influence), applies Slow DebuffFactor 0.4 for 1.5 s, and with WeakeningPitch Weaken 0.3. Knockbacks also land on ArenaDummy and RiteOfMap objects.",
+    "Empower (NaturesPresence HealthfulBarkBuff, EmpowerFactor 0.3; applied at the Hop end to Blossom, allies within Radius 2 and allied MrStumpy objects): the holder\u0027s damage on characters is x1.3 (Thwack 13; objects take plain damage) and its heals are raised additively by 0.3 per empowered source (Blossom and an empowered MrStumpy: Stumpy tick 6 -\u003e 9.6). Support stat = effective heal + base x factor once more (the bonus credited to the Empower provider), not capped by the receiver\u0027s room (Nourish 12 at room 6.6: Support 10.2 = 6.6 + 3.6); no credit for heals on a MrStumpy.",
+    "Receiver healing reductions combine additively with Empower: Oldur\u0027s SandsOfTimeBuff with Dehydration (IncomingHealingReduction 0.25: Nourish 12 x (1 + 0.3 - 0.25) = 12.6; HoT 2 x 0.75 = 1.5) and Lucie\u0027s ToxicBoltDebuff with WeakeningToxic (0.2: 14 x 0.8 = 11.2). Rites of every champion are tracked (BattleriteStateSystem) to resolve them.",
+    "Nourish (AOEProjectile): heals only the nearest ally (champion or allied Living object such as MrStumpy) within Radius 1.6 (+SpellCollisionRadius) of TargetPosition, on the host\u0027s removal tick: HealAmount 12 (+Kindhearted 2 only for allies other than Blossom) + NourishBuff; energy = floor(EnergyGain 5 x effective heal / HealAmount), champions only (floor 96.69 vs round 96.53 vs ceil 96.37). Sharing rite: a Nourish on a MrStumpy also heals allied champions within the tree\u0027s Radius 3.3 for the same amount (no buff).",
+    "NourishBuff: Healing 8 (+Kindhearted HealOverTime 4) split over TickCount 4 at (k+1) x 6/4 s (KitTicks.Due, skip spawn tick); replaced re-applications reset (Replaced payload). MrStumpy / HealthfulBarkMrStumpy: InitialHealing 12 on spawn and Healing 30 / 5 ticks to allies within Radius 3.3 (other trees included, not itself); HealthfulBark\u0027s BonusHealing is not added to ticks (6 observed); a killed tree stops.",
+    "Boom Bloom: projectile hit Damage 15 + EnergyGain 10 + knockback 1/0.2 (0.02 m median); the flight end spawns BoomBloom at the hit target\u0027s position (302/319 within 0.15 m; at the projectile position only 116/319) or at the range end; BoomBloom removal (Duration 1.1) stuns enemies within Radius 2.65 for 0.8 s (+Pollen 0.5 = 1.3). FarewellGift: LesserBoomBloom at the Hop start pose (8/8), Stun 0.8 s within Radius 2.",
+    "Dance of the Dryads: ForceOfNatureProjectile pierces (Projectile component PierceHits + the removal\u0027s Target/LastTargetHit): Damage 20 (+Crescendo 8), Weaken 0.5 / 2 s, knockback 0.25 s along Direction whose distance falls linearly with the distance travelled from KnockbackMaxRange 1.5 to KnockbackMinRange 0.3 at Range, floored at MinKnockbackRange 0.5 (98/101 within 0.35 m; constant 1.5: 23/101).",
+    "Hop (Instinct): the dash end applies InstinctStealth 1.5 s (Cautious: InstinctStealthCautious 3 s) when YieldStealth; InstinctRecast (HopAndSkip, YieldStealth False) gives none.",
+    "Open: RefreshingSeed Haste (98 spawns, Duration 2, on Blossom, allies and trees) is not on the MrStumpy spawn tick (0/102) - trigger rule unknown; GustBuff pushes (Knockback 0.35-0.8 s scaled, ~150 spawns) and reflects are not scripted; ForestSanctuaryBuff (13) not scripted; Support +3.6 beyond the model on Stumpy ticks while Blossom is in Cautious stealth; \u0027(none predicted)\u0027 Support/Damage/Energy rises are mostly warm-up dummy hits and heals whose objects or targets are not visible to the recorder, and Weaken on Blossom halving her Stumpy\u0027s heal (t5467)."
+  ],
+  "libraryRequests": [
+    "Effects/Vitals: a healing fold - source factors (Empower EmpowerFactor on the healer and on a healing object) and receiver reductions (Dehydration IncomingHealingReduction, WeakeningToxic, Weaken) combine additively: amount x (1 + sum source - sum receiver). BlossomData.Heal does it by hand; Oldur/Lucie/Ulric kits each copy part of it.",
+    "Vitals: the Support stat credits Empower\u0027s bonus (base x EmpowerFactor) once more to the Empower provider, uncapped by the receiver\u0027s room, champions only. Hosts need a \u0027support credit\u0027 channel (KitEffect Heal Payload EmpowerBonus here) or a Vitals rule.",
+    "KitApi: an \u0027OnHolderDealtDamage / OnHolderHealed\u0027 hook for buffs (Empower credit for allied damage/heals goes to the provider\u0027s Support); today \u0027(none predicted)\u0027 Support rises include them.",
+    "Components/ProjectileRules: hosts must report piercing hits (ForceOfNatureProjectile) as OnHit per target from Projectile.PierceHits; KitObject.Component should be the live Projectile (BoomBloom spawn, Dryads knockback travel).",
+    "Movement/KnockbackRules: ForceOfNatureProjectile distance = max(MinKnockbackRange, lerp(KnockbackMaxRange, KnockbackMinRange, travel/Range)) (VariableRange today returns MaxRange); light Thwack\u0027s inherited KnockbackType/Range must not knock back (NoKnockback entry, like MalevolentSpiritSecond).",
+    "Strikes/AOEProjectile: Nourish target selection is nearest ally incl. allied Living objects (MrStumpy) within Radius; same family as Lucie\u0027s HealingPotion - a shared AOEProjectile \u0027single nearest ally\u0027 rule would replace both kit copies.",
+    "Gate tooling: a shared v409 replay-world helper (schema = NetworkSchema.LoadClient(data/v409, GameplayVersion 409), replay search over ClientReplays + Old\\409\\ClientReplays) so the 18 v409-only champions\u0027 gates do not each re-implement it."
+  ],
+  "notScored": "\u0027(not visible to the recorder)\u0027 rows are predictions whose owner or target was out of the recording client\u0027s sight; \u0027(none predicted)\u0027 / \u0027(mixed)\u0027 rows are stat rises with no or several predicted causes (they count in allAttributed, not in the kit table). recall:* rows count recorded Blossom-owned spawns explained by a prediction on the same tick."
+}

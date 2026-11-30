@@ -1,0 +1,222 @@
+"""Score live isolated drills from what the caster's client received, against the offline drill expectations.
+
+Usage: score_live_drills.py <live-drills json (LiveDrillObserve)> [<more json> ...] [--out <report json>]
+
+Ticks: offline expectations count from the drill start with the press on its age tick; live presses travel through the
+client and arrive a few ticks later, so every expected tick is shifted by (live cast start - offline cast start). The
+shift itself is reported (client-path latency). Targets are real champions (offline: TutorialDummy), so health and
+energy are compared as deltas, as the plan's conventions say.
+"""
+import argparse
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+PLAN = ROOT / "outputs" / "Data host - live drill plan.json"
+OFFLINE = ROOT / "outputs" / "Data host - drills.json"
+SEAT_HERO = {"caster": 0, "enemy": 1, "ally": 2}
+F = {n: i for i, n in enumerate(["AbilityCastCount", "IsCasting", "IsPostCasting", "CastingAbilityType", "Energy", "Health", "Shield", "Rage", "X", "Y"])}
+
+
+def parse_expected(text):
+    text = text.strip()
+    m = re.fullmatch(r"t(-?\d+)(?:\+-(\d+(?:\.\d+)?))?", text)
+    if m:
+        return ("tick", int(m.group(1)), float(m.group(2)) if m.group(2) else 1.0)
+    m = re.fullmatch(r"(-?\d+(?:\.\d+)?)(?:\+-(\d+(?:\.\d+)?))?", text)
+    if m:
+        return ("num", float(m.group(1)), float(m.group(2)) if m.group(2) else 0.51)
+    return ("word", text, None)
+
+
+def series(d, hero, field):
+    out = []
+    for row in d["ticks"]:
+        h = row[2 + hero]
+        out.append((row[0], row[1], None if h is None else h[F[field]]))
+    return out
+
+
+def first_change(s, after=1):
+    prev = None
+    for rel, ms, v in s:
+        if rel < after or v is None:
+            prev = v if rel >= after - 1 else prev
+            continue
+        if prev is not None and v != prev:
+            return rel
+        prev = v
+    return None
+
+
+def value_at(s, rel):
+    best = None
+    for r, ms, v in s:
+        if r <= rel and v is not None:
+            best = v
+    return best
+
+
+def ms_at(d, rel):
+    for row in d["ticks"]:
+        if row[0] >= rel:
+            return row[1]
+    return d["ticks"][-1][1] if d["ticks"] else 0
+
+
+def observe(d, check, seat, offline_meta):
+    """Returns observed value for one check kind (None = not observable)."""
+    hero = SEAT_HERO.get(seat or "caster", 0)
+    cc = series(d, 0, "AbilityCastCount")
+    ic = series(d, 0, "IsCasting")
+    ab = offline_meta.get("ability")
+    co = offline_meta.get("castObject")
+    ct = series(d, 0, "CastingAbilityType")
+    # The tested ability: its casting-ability field (windup/post), else its cast object (instant casts), else the first cast
+    # of a single-input drill (prefix casts of chain drills are not the tested ability).
+    start = next((r for r, ms, v in ct if r >= 1 and v == ab), None)
+    if start is None and co:
+        sp = [r for r, i, t in d["spawns"] if t == co]
+        firsts = [x for x in (first_change(cc), next((r for r, ms, v in ic if r >= 1 and v == 1), None)) if x is not None]
+        if sp and (offline_meta.get("_inputs", 1) == 1 or not firsts):
+            start = sp[0]
+        elif sp:
+            start = sp[0]
+    if start is None and offline_meta.get("_inputs", 1) == 1:
+        cands = [x for x in (first_change(cc), next((r for r, ms, v in ic if r >= 1 and v == 1), None)) if x is not None]
+        start = min(cands) if cands else None
+    if check == "cast.started":
+        return ("word", "yes" if start is not None else "no", start)
+    if check == "cast.rejected":
+        return ("word", "rejected" if start is None else "cast", start)
+    post = next((r for (r, ms, v), (_, _, t) in zip(series(d, 0, "IsPostCasting"), ct) if start is not None and r >= start and v == 1 and (t == ab or not t)), None)
+    spawn = next((r for r, i, t in d["spawns"] if t == co and (start is None or r >= start)), None)
+    release = post if post is not None else spawn
+    if check == "cast.release":
+        return ("tick", release, start)
+    if check == "energy.release":
+        # offline energy.release = the energy change on the release tick (cost negative)
+        en = series(d, 0, "Energy")
+        return ("num", (value_at(en, release) - value_at(en, release - 1)) if release is not None and value_at(en, release - 1) is not None else None, start)
+    if check == "spawn.castObject":
+        return ("tick", spawn, start)
+    if check in ("hit", "hit.tick", "damage", "shield", "knockback", "knockback.distance"):
+        hp = series(d, hero, "Health")
+        sh = series(d, hero, "Shield")
+        xs, ys = series(d, hero, "X"), series(d, hero, "Y")
+        after = start if start is not None else 1
+        h0, s0 = value_at(hp, after), value_at(sh, after)
+        x0, y0 = value_at(xs, after), value_at(ys, after)
+        hit_tick = None
+        for (r, ms, h), (_, _, s), (_, _, x), (_, _, y) in zip(hp, sh, xs, ys):
+            if r <= after or h is None:
+                continue
+            moved = x is not None and x0 is not None and ((x - x0) ** 2 + (y - y0) ** 2) ** .5 > 0.3
+            if h != h0 or (s or 0) != (s0 or 0) or moved:
+                hit_tick = r
+                break
+        if check == "hit":
+            return ("word", "yes" if hit_tick is not None else "no", start)
+        if check == "hit.tick":
+            return ("tick", hit_tick, start)
+        if check == "damage":
+            lows = [h for r, ms, h in hp if r > after and h is not None]
+            return ("num", round(h0 - min(lows), 2) if lows and h0 is not None else None, start)
+        if check == "shield":
+            vals = [s for r, ms, s in sh if r > after and s is not None]
+            return ("num", max(vals) if vals else None, start)
+        dist = [((x - x0) ** 2 + (y - y0) ** 2) ** .5 for (r, ms, x), (_, _, y) in zip(xs, ys) if r > after and x is not None and x0 is not None]
+        if check == "knockback":
+            return ("word", "yes" if dist and max(dist) > 0.3 else "no", start)
+        return ("num", round(max(dist), 2) if dist else None, start)
+    if check == "caster.displacement":
+        xs, ys = series(d, 0, "X"), series(d, 0, "Y")
+        x0, y0 = value_at(xs, 1), value_at(ys, 1)
+        last = [(x, y) for (r, ms, x), (_, _, y) in zip(xs, ys) if x is not None]
+        return ("num", round(((last[-1][0] - x0) ** 2 + (last[-1][1] - y0) ** 2) ** .5, 2) if last and x0 is not None else None, start)
+    if check == "energy.final":
+        return ("num", value_at(series(d, hero, "Energy"), 10 ** 9), start)
+    if check.startswith("remove:"):
+        name = check.split(":", 1)[1]
+        return ("tick", next((r for r, i, t in d["removes"] if t == name and (start is None or r >= start)), None), start)
+    if check.startswith("buff:"):
+        name = check.split(":", 1)[1]
+        return ("word", "yes" if any(t == name for r, i, t in d["spawns"]) else "no", start)
+    if check.startswith("duration:"):
+        name = check.split(":", 1)[1]
+        sp = next(((r, i) for r, i, t in d["spawns"] if t == name), None)
+        if sp is None:
+            return ("num", None, start)
+        rm = next((r for r, i, t in d["removes"] if i == sp[1] and r >= sp[0]), None)
+        return ("num", None if rm is None else round((ms_at(d, rm) - ms_at(d, sp[0])) / 1000.0, 3), start)
+    return (None, None, start)
+
+
+def score(live_files, out=None):
+    plan = {d["id"]: d for d in json.loads(PLAN.read_text(encoding="utf-8"))["drills"]}
+    offline = {s["id"]: s for s in json.loads(OFFLINE.read_text(encoding="utf-8"))["scenarios"]}
+    results = []
+    for f in live_files:
+        live = json.loads(Path(f).read_text(encoding="utf-8"))
+        for d in live["drills"]:
+            p, o = plan.get(d["id"]), offline.get(d["id"], {})
+            if not p:
+                continue
+            own = [i for i in p["inputs"] if i["seat"] == 0]
+            tested = [i for i in own if (i.get("note") or "").startswith("cast ")]
+            press = (tested[-1] if tested else own[-1])["ageTicks"] if own else 0
+            o = dict(o); o["_inputs"] = len(own)
+            checks, shift = [], None
+            for e in p["expect"]:
+                lhs, rhs = e.split(" = ", 1)
+                check, _, seat = lhs.partition("@")
+                kind, exp, tol = parse_expected(rhs)
+                okind, obs, start = observe(d, check, seat, o)
+                if start is not None:
+                    shift = start - press
+                status = "unscored"
+                if okind is not None and obs is not None:
+                    if kind == "tick":
+                        status = "pass" if abs(obs - (exp + (shift or 0))) <= tol else "fail"
+                    elif kind == "num":
+                        status = "pass" if abs(float(obs) - exp) <= tol else "fail"
+                    else:
+                        status = "pass" if (str(obs) == exp or (check == "cast.rejected" and obs == "rejected")) else "fail"
+                elif okind is not None:
+                    status = "fail" if not (kind == "word" and exp == "no") else "pass"
+                off = next((c["status"] for c in o.get("checks", []) if c["check"] == check and (c.get("seat") or "") == (seat or "")), None)
+                checks.append({"check": lhs, "expected": rhs, "observed": obs, "live": status, "offline": off})
+            scored = [c for c in checks if c["live"] != "unscored"]
+            live_status = "pass" if scored and all(c["live"] == "pass" for c in scored) else "fail" if scored else "unscored"
+            results.append({"id": d["id"], "run": live["run"], "clientShiftTicks": shift, "live": live_status, "offline": o.get("status"), "checks": checks})
+    summary = {
+        "drills": len(results),
+        "livePass": sum(r["live"] == "pass" for r in results),
+        "offlinePass": sum(r["offline"] == "pass" for r in results),
+        "bothPass": sum(r["live"] == "pass" and r["offline"] == "pass" for r in results),
+        "offlinePassLiveFail": [r["id"] for r in results if r["offline"] == "pass" and r["live"] != "pass"],
+        "offlineFailLivePass": [r["id"] for r in results if r["offline"] != "pass" and r["live"] == "pass"],
+    }
+    diff = {}
+    for r in results:
+        for c in r["checks"]:
+            if c["offline"] == "pass" and c["live"] == "fail":
+                k = re.sub(r"[:@].*", "", c["check"])
+                diff[k] = diff.get(k, 0) + 1
+    summary["checksOfflinePassLiveFailByKind"] = dict(sorted(diff.items(), key=lambda kv: -kv[1]))
+    shifts = [r["clientShiftTicks"] for r in results if r["clientShiftTicks"] is not None]
+    summary["clientShiftTicks"] = {s: shifts.count(s) for s in sorted(set(shifts))}
+    report = {"summary": summary, "drills": results}
+    if out:
+        Path(out).write_text(json.dumps(report, indent=1), encoding="utf-8")
+    return report
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("live", nargs="+", type=Path)
+    ap.add_argument("--out", type=Path)
+    a = ap.parse_args()
+    r = score(a.live, a.out)
+    print(json.dumps(r["summary"], indent=1)[:4000])

@@ -1,0 +1,17 @@
+curves decoded=537 of 717 entries, failures=0
+ForceCurve 103403fe848544d58c2fa7b1a9fe9922 t=0,.25,.5,.75,1: 0, 0.50781, 0.8125, 0.96094, 1
+replay fraction vs Sample(k*dt/0.35) with dt=1/30 (first 11 ticks):
+  k=0 observed=0 sample=0
+  k=1 observed=0.22482 sample=0.22039
+  k=2 observed=0.41443 sample=0.40708
+  k=3 observed=0.57192 sample=0.56268
+  k=4 observed=0.69977 sample=0.68977
+  k=5 observed=0.80071 sample=0.79095
+  k=6 observed=0.87791 sample=0.8688
+  k=7 observed=0.93382 sample=0.92593
+  k=8 observed=0.97119 sample=0.96491
+  k=9 observed=0.99276 sample=0.98834
+  k=10 observed=1.00132 sample=0.99881
+best-fit tick dt=0.0341 rmsErr=0.00074 (30 Hz would be 0.03333)
+Projectile PositionCurve t=0,.5,1: 0, 0.5, 1
+FootstepRateCurve (linear 0..3.3, slope 1.9->0) t=-1,0,1.65,3.3,5: 0, 0, 2.43375, 3.3, 3.3

@@ -1,0 +1,1149 @@
+{
+  "scope": "Alysia kit scripts (dataserver/Kits/Alysia) replay-seeded against every v410 recording with a FrostMage (261124-060238 only: 411 attributed releases). Effects predicted by the scripts are compared with the recorded server on the same tick. Flights use the Projectile component on the recorded spawn seed; throws, travels and the Avalanche end on the recorded removal tick (their own landing/timing is the Strikes/Movement gates\u0027).",
+  "replays": [
+    {
+      "recording": "261124-060238.clientreplay",
+      "frostMages": [
+        "26:1",
+        "223:2",
+        "807:2",
+        "734:3",
+        "658:4"
+      ],
+      "ticks": 24867,
+      "scriptedObjects": 616,
+      "rites": {
+        "26:1": [
+          "IceBreakerUpgrade",
+          "CrystallineLatticeUpgrade",
+          "FigureSkatingUpgrade",
+          "ArcticCloakUpgrade",
+          "SnowstormUpgrade"
+        ],
+        "223:2": [
+          "IceBreakerUpgrade",
+          "CrystallineLatticeUpgrade",
+          "FigureSkatingUpgrade",
+          "ArcticCloakUpgrade",
+          "SnowstormUpgrade"
+        ],
+        "807:2": [
+          "IceBreakerUpgrade",
+          "CrystallineLatticeUpgrade",
+          "FigureSkatingUpgrade",
+          "ArcticCloakUpgrade",
+          "SnowstormUpgrade"
+        ],
+        "734:3": [
+          "IceBreakerUpgrade",
+          "CrystallineLatticeUpgrade",
+          "FigureSkatingUpgrade",
+          "ArcticCloakUpgrade",
+          "SnowstormUpgrade"
+        ],
+        "658:4": [
+          "IceBreakerUpgrade",
+          "CrystallineLatticeUpgrade",
+          "FigureSkatingUpgrade",
+          "ArcticCloakUpgrade",
+          "SnowstormUpgrade"
+        ]
+      }
+    }
+  ],
+  "measuredSwitches": {
+    "MeterEndsTickAfterFreeze": true,
+    "DecayAtDelay": true,
+    "LanceFreezesFullMeter": false,
+    "IceBreakerShatters": true,
+    "ConeSkipsSpawnTick": true,
+    "ConeAngleIsHalf": true,
+    "AvalancheFromStatue": true,
+    "AvalancheAddsBody": true,
+    "SnowboardChillSpawnPlusOne": true,
+    "WallSpeedFromRange": true,
+    "WallChills": false
+  },
+  "totals": {
+    "checks": 6624,
+    "pass": 6076,
+    "rate": 91.73
+  },
+  "kitTable": [
+    {
+      "object": "FrostDebuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "Chill meter: FrostFactor += Frost on the hit tick (unclamped). The buff update runs before the tick\u0027s hits: a changed value (LastFrostFactor differs) is clamped to MaxFrost 1 and restarts the delay; otherwise decay FrostDecay 0.25/s * frame once FrostDecayDelay 0.5 s passed since the restart; ends at 0 (empty payload) or the tick after a freeze. Slow = MaxSlow 0.3 * SlowCurve(FrostFactor) (Effects fold)",
+      "status": "scripted, partial",
+      "checks": 5338,
+      "pass": 4818,
+      "rate": 90.26,
+      "byCheck": {
+        "endTickRecall": "70/78",
+        "meter:add(spawn/rise)": "178/187",
+        "meter:decay/clamp": "4500/5000",
+        "removeSelf:Frozen": "3/3",
+        "removeSelf:Thawed": "67/70"
+      }
+    },
+    {
+      "object": "Frozen",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "shared Buffs/Frozen: Duration + 20 shell from the applier; blocks chill; periodic/area damage bypasses the shell; ends on Duration, shell break, IceBreaker",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "Splinter",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "Frost Bolt chain: generic flight; hit Damage 15 (+2 chilled) + EnergyGain 7; Frost 0.2 only on a chilled target",
+      "status": "scripted, gated",
+      "checks": 484,
+      "pass": 479,
+      "rate": 98.97,
+      "byCheck": {
+        "damage": "81/82",
+        "damage(dummy health+shield)": "42/42",
+        "energy": "95/95",
+        "flight:hit": "124/125",
+        "flight:other(consistent)": "16/16",
+        "flight:rangeEnd": "121/124"
+      }
+    },
+    {
+      "object": "IceLance",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "flight via ProjectileRules exception (consumed by first hit); hit Damage 22 (+6 chilled) + EnergyGain 8 + Frost 0.375; IceBreaker shatters Frozen",
+      "status": "scripted, gated",
+      "checks": 203,
+      "pass": 197,
+      "rate": 97.04,
+      "byCheck": {
+        "buff:FrostDebuff": "27/27",
+        "damage": "38/38",
+        "damage(dummy health+shield)": "4/4",
+        "duration:FrostDebuff": "27/27",
+        "energy": "39/40",
+        "flight:hit": "37/42",
+        "flight:other(consistent)": "1/1",
+        "flight:rangeEnd": "20/20",
+        "removeBuff:Frozen(IceBreaker)": "4/4"
+      }
+    },
+    {
+      "object": "ColdSnapThrow",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "Flash Freeze landing: Damage 18 + EnergyGain 5 per enemy in Radius 2.1; chilled -\u003e Frozen 3 s / 20 shell (meter ends), else Frost 0.625; ArcticCloak prism (16) on allies",
+      "status": "scripted, gated",
+      "checks": 135,
+      "pass": 135,
+      "rate": 100,
+      "byCheck": {
+        "buff:FrostDebuff": "26/26",
+        "buff:Frozen": "3/3",
+        "buff:GlacialPrism": "19/19",
+        "damage": "22/22",
+        "damage(dummy health+shield)": "8/8",
+        "duration:FrostDebuff": "26/26",
+        "duration:Frozen": "3/3",
+        "energy": "25/25",
+        "shield:Frozen shell": "3/3"
+      }
+    },
+    {
+      "object": "ColdSnapArea",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "Snowstorm field: Ticks (k+1)*2.5/5 with look-ahead (the TeamArena pulse was one tick late): Damage 2 + chill 0.125 per enemy; LastTick on the 5th",
+      "status": "scripted, gated",
+      "checks": 196,
+      "pass": 196,
+      "rate": 100,
+      "byCheck": {
+        "buff:FrostDebuff": "9/9",
+        "damage": "50/50",
+        "damage(dummy health+shield)": "32/32",
+        "duration:FrostDebuff": "9/9",
+        "endTickRecall": "48/48",
+        "removeSelf:LastTick": "48/48"
+      }
+    },
+    {
+      "object": "GlacialPrism",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "shield on spawn: SingleTarget 24 / ArcticCloak 16 (+CrystallineLattice 14); burst on expiry or break: Frost 0.375 in Radius 2.5 (ArcticBlast 3 m + 14 dmg); FigureSkating haste is a modification on the prism (no GradualHaste spawn, 0/52)",
+      "status": "scripted, gated",
+      "checks": 64,
+      "pass": 61,
+      "rate": 95.31,
+      "byCheck": {
+        "buff:FrostDebuff": "6/6",
+        "duration:FrostDebuff": "6/6",
+        "shield:ArcticCloak": "19/19",
+        "shield:Prism": "30/33"
+      }
+    },
+    {
+      "object": "Snowboard",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "TravelBuff motion = Movement; spawn+1: FrostFactor 0.375 chill on enemies within Radius 2.2 of the owner; FrostNova root/knockback unverified",
+      "status": "scripted, gated",
+      "checks": 31,
+      "pass": 30,
+      "rate": 96.77,
+      "byCheck": {
+        "buff:FrostDebuff": "15/16",
+        "duration:FrostDebuff": "15/15"
+      }
+    },
+    {
+      "object": "SnowConeChannel",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "EX Flash Freeze channel: ticks k*1.2/6 from spawn+1; cone Range 6.2 half-angle 30: Damage 3 (bypasses the shell) + Frost 0.26 clamped to MaxFrost; a tick on a full meter freezes (StunDebuffType 3 s / 20 shell, meter removed the same tick)",
+      "status": "scripted, gated",
+      "checks": 12,
+      "pass": 12,
+      "rate": 100,
+      "byCheck": {
+        "buff:FrostDebuff": "1/1",
+        "buff:Frozen": "1/1",
+        "damage(dummy health+shield)": "7/7",
+        "duration:FrostDebuff": "1/1",
+        "duration:Frozen": "1/1",
+        "shield:Frozen shell": "1/1"
+      }
+    },
+    {
+      "object": "Avalanche",
+      "family": "(none)",
+      "decision": "script",
+      "mechanism": "ultimate: statue at Position + Direction*ForwardOffset; on the end tick (statue Duration 0.9) corridor Range 14 x Width 4: Damage 35 + Frozen 3 s / 20 shell",
+      "status": "scripted, gated",
+      "checks": 21,
+      "pass": 21,
+      "rate": 100,
+      "byCheck": {
+        "buff:Frozen": "5/5",
+        "damage": "4/4",
+        "damage(dummy health+shield)": "2/2",
+        "duration:Frozen": "5/5",
+        "shield:Frozen shell": "5/5"
+      }
+    },
+    {
+      "object": "PolarBarrierProjectileAlt",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "Arctic Wind wall (Living projectile): travels Range 7.5 over StopAge 0.5 s (not Speed 3.5; wall centre 0.95 m from knocked targets), first contact per enemy (SpellCollisionRadius 1 + body, from spawn+1, within CanHitDuration 0.9): Knockback 39 (0.3 s) along the wall direction; no chill recorded. Knockback distance (2.4 m observed vs MaxRange 3.5) and contact tick open",
+      "status": "scripted, partial",
+      "checks": 12,
+      "pass": 7,
+      "rate": 58.33,
+      "byCheck": {
+        "duration:Knockback": "3/3",
+        "knockback:Knockback": "3/6",
+        "knockback:targetWithin0.35": "1/3"
+      }
+    },
+    {
+      "object": "IceBlock",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "EX Glacial Prism: HealingPerTick 6 x5 over 2.8 s; expiry Frost 0.5 in Radius 2 (one sighting)",
+      "status": "scripted, gated",
+      "checks": 5,
+      "pass": 5,
+      "rate": 100,
+      "byCheck": {
+        "heal(support)": "5/5"
+      }
+    },
+    {
+      "object": "FractalSplinter",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "Fractal rite Frost Bolt: DamageList/EnergyList by split, splits at +-Angle (no v410 evidence)",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    }
+  ],
+  "otherObjects": [
+    {
+      "object": "SplinterAbility",
+      "family": "Cast",
+      "decision": "generic, gated",
+      "evidence": "cast gate (Frost Bolt chain via AbilityNext/AbilityResetTime 1.2); 265 Splinter releases"
+    },
+    {
+      "object": "SplinterSecondAbility",
+      "family": "Cast",
+      "decision": "generic, gated",
+      "evidence": "AbilityNext chain back to SplinterAbility"
+    },
+    {
+      "object": "IceLanceAbility",
+      "family": "Cast",
+      "decision": "generic, gated",
+      "evidence": "63 releases"
+    },
+    {
+      "object": "ColdSnapAbility",
+      "family": "Cast",
+      "decision": "generic, gated",
+      "evidence": "48 releases; HANDOFF: windup exact 37/48, +1 tick 10"
+    },
+    {
+      "object": "SnowboardAbility",
+      "family": "Cast",
+      "decision": "generic, gated",
+      "evidence": "26 releases"
+    },
+    {
+      "object": "GlacialPrismAbility",
+      "family": "Cast",
+      "decision": "generic",
+      "evidence": "SingleTarget cast; 30+ GlacialPrism applications from the ability (shield checks)"
+    },
+    {
+      "object": "GlacialPrismSingleTarget",
+      "family": "Cast",
+      "decision": "generic",
+      "evidence": "SingleTarget template: ApplyBuffType GlacialPrism on the chosen ally (CustomApplyCode: shield = ShieldAmount, applied by GlacialPrismScript)"
+    },
+    {
+      "object": "AvalancheAbility",
+      "family": "Cast",
+      "decision": "generic, gated",
+      "evidence": "7 releases"
+    },
+    {
+      "object": "SnowConeAbility",
+      "family": "Cast",
+      "decision": "generic, gated",
+      "evidence": "2 releases (EX of ColdSnap)"
+    },
+    {
+      "object": "IceBlockAbility",
+      "family": "Cast",
+      "decision": "generic",
+      "evidence": "1 sighting"
+    },
+    {
+      "object": "IceBlockSingleTarget",
+      "family": "Cast",
+      "decision": "generic",
+      "evidence": "SingleTarget: ApplyBuffType IceBlock"
+    },
+    {
+      "object": "PolarBarrierAbilityAlt",
+      "family": "Cast",
+      "decision": "generic",
+      "evidence": "7 casts (PolarBarrierHelper -\u003e PolarBarrierProjectileAlt)"
+    },
+    {
+      "object": "PolarBarrierHelper",
+      "family": "(none)",
+      "decision": "generic",
+      "evidence": "server-only fan of Count CastObject at Angle (IceEncompassing: Count 3, CastObjectShort); not on the wire; its spawns are the recorded walls"
+    },
+    {
+      "object": "AvalancheStatue",
+      "family": "(none)",
+      "decision": "script (via Avalanche)",
+      "evidence": "presentation + timing (Duration 0.9); removed with the Avalanche on the hit tick"
+    },
+    {
+      "object": "SnowboardLauncher",
+      "family": "(none)",
+      "decision": "no evidence",
+      "evidence": "FrostNova/Permafrost destructible; never spawned in v410"
+    },
+    {
+      "object": "PolarBarrier",
+      "family": "Projectile",
+      "decision": "no evidence",
+      "evidence": "PolarBarrierAbility base wall (Ability6 uses the Alt); not cast in v410"
+    },
+    {
+      "object": "PolarBarrierProjectile",
+      "family": "Projectile",
+      "decision": "script (variant), no evidence",
+      "evidence": "PolarBarrierScript"
+    },
+    {
+      "object": "PolarBarrierProjectileAltShorter",
+      "family": "Projectile",
+      "decision": "script (variant), no evidence",
+      "evidence": "PolarBarrierScript (IceEncompassing short walls)"
+    },
+    {
+      "object": "CrystalGardenBlizzardThrow",
+      "family": "Strikes",
+      "decision": "script (variant), no evidence",
+      "evidence": "ColdSnapThrowScript (Blizzard slot swap, Radius 2.3)"
+    },
+    {
+      "object": "CrystalGardenBlizzardArea",
+      "family": "Strikes",
+      "decision": "script (variant), no evidence",
+      "evidence": "ColdSnapAreaScript"
+    },
+    {
+      "object": "LastMinute",
+      "family": "Movement",
+      "decision": "script (variant), no evidence",
+      "evidence": "SnowboardScript (LastMinuteAdjustment recast)"
+    },
+    {
+      "object": "FractalSplinterSecond",
+      "family": "Projectile",
+      "decision": "script (variant), no evidence",
+      "evidence": "FractalSplinterScript"
+    },
+    {
+      "object": "FractalBuff",
+      "family": "Effects",
+      "decision": "generic, no evidence",
+      "evidence": "Fractal empower buff"
+    },
+    {
+      "object": "FrozenMuseBuff",
+      "family": "Effects",
+      "decision": "generic, no evidence",
+      "evidence": "NumFrozenTargets counter"
+    }
+  ],
+  "checks": {
+    "(mixed)|damage": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(none predicted)|damage": {
+      "n": 5,
+      "pass": 0,
+      "rate": 0
+    },
+    "(none predicted)|energy": {
+      "n": 23,
+      "pass": 0,
+      "rate": 0
+    },
+    "(target died this tick)|Avalanche buff": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "(target died this tick)|ColdSnapThrow buff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(target died this tick)|shield": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "Avalanche|buff:Frozen": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "Avalanche|damage": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "Avalanche|damage(dummy health+shield)": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "Avalanche|duration:Frozen": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "Avalanche|shield:Frozen shell": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "ColdSnapArea|buff:FrostDebuff": {
+      "n": 9,
+      "pass": 9,
+      "rate": 100
+    },
+    "ColdSnapArea|damage": {
+      "n": 50,
+      "pass": 50,
+      "rate": 100
+    },
+    "ColdSnapArea|damage(dummy health+shield)": {
+      "n": 32,
+      "pass": 32,
+      "rate": 100
+    },
+    "ColdSnapArea|duration:FrostDebuff": {
+      "n": 9,
+      "pass": 9,
+      "rate": 100
+    },
+    "ColdSnapArea|endTickRecall": {
+      "n": 48,
+      "pass": 48,
+      "rate": 100
+    },
+    "ColdSnapArea|removeSelf:LastTick": {
+      "n": 48,
+      "pass": 48,
+      "rate": 100
+    },
+    "ColdSnapThrow|buff:FrostDebuff": {
+      "n": 26,
+      "pass": 26,
+      "rate": 100
+    },
+    "ColdSnapThrow|buff:Frozen": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "ColdSnapThrow|buff:GlacialPrism": {
+      "n": 19,
+      "pass": 19,
+      "rate": 100
+    },
+    "ColdSnapThrow|damage": {
+      "n": 22,
+      "pass": 22,
+      "rate": 100
+    },
+    "ColdSnapThrow|damage(dummy health+shield)": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "ColdSnapThrow|duration:FrostDebuff": {
+      "n": 26,
+      "pass": 26,
+      "rate": 100
+    },
+    "ColdSnapThrow|duration:Frozen": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "ColdSnapThrow|energy": {
+      "n": 25,
+      "pass": 25,
+      "rate": 100
+    },
+    "ColdSnapThrow|shield:Frozen shell": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "FrostDebuff (end kind)|target died / removed by target": {
+      "n": 9,
+      "pass": 9,
+      "rate": 100
+    },
+    "FrostDebuff|endTickRecall": {
+      "n": 78,
+      "pass": 70,
+      "rate": 89.74
+    },
+    "FrostDebuff|meter:add(spawn/rise)": {
+      "n": 187,
+      "pass": 178,
+      "rate": 95.19
+    },
+    "FrostDebuff|meter:decay/clamp": {
+      "n": 5000,
+      "pass": 4500,
+      "rate": 90
+    },
+    "FrostDebuff|removeSelf:Frozen": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "FrostDebuff|removeSelf:Thawed": {
+      "n": 70,
+      "pass": 67,
+      "rate": 95.71
+    },
+    "GlacialPrism|buff:FrostDebuff": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "GlacialPrism|duration:FrostDebuff": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "GlacialPrism|shield:ArcticCloak": {
+      "n": 19,
+      "pass": 19,
+      "rate": 100
+    },
+    "GlacialPrism|shield:Prism": {
+      "n": 33,
+      "pass": 30,
+      "rate": 90.91
+    },
+    "IceBlock|heal(support)": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "IceLance|buff:FrostDebuff": {
+      "n": 27,
+      "pass": 27,
+      "rate": 100
+    },
+    "IceLance|damage": {
+      "n": 38,
+      "pass": 38,
+      "rate": 100
+    },
+    "IceLance|damage(dummy health+shield)": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "IceLance|duration:FrostDebuff": {
+      "n": 27,
+      "pass": 27,
+      "rate": 100
+    },
+    "IceLance|energy": {
+      "n": 40,
+      "pass": 39,
+      "rate": 97.5
+    },
+    "IceLance|flight:hit": {
+      "n": 42,
+      "pass": 37,
+      "rate": 88.1
+    },
+    "IceLance|flight:other(consistent)": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "IceLance|flight:rangeEnd": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "IceLance|removeBuff:Frozen(IceBreaker)": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "PolarBarrierProjectileAlt|duration:Knockback": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "PolarBarrierProjectileAlt|knockback:Knockback": {
+      "n": 6,
+      "pass": 3,
+      "rate": 50
+    },
+    "PolarBarrierProjectileAlt|knockback:targetWithin0.35": {
+      "n": 3,
+      "pass": 1,
+      "rate": 33.33
+    },
+    "SnowConeChannel|buff:FrostDebuff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "SnowConeChannel|buff:Frozen": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "SnowConeChannel|damage(dummy health+shield)": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "SnowConeChannel|duration:FrostDebuff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "SnowConeChannel|duration:Frozen": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "SnowConeChannel|shield:Frozen shell": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "Snowboard|buff:FrostDebuff": {
+      "n": 16,
+      "pass": 15,
+      "rate": 93.75
+    },
+    "Snowboard|duration:FrostDebuff": {
+      "n": 15,
+      "pass": 15,
+      "rate": 100
+    },
+    "Splinter|damage": {
+      "n": 82,
+      "pass": 81,
+      "rate": 98.78
+    },
+    "Splinter|damage(dummy health+shield)": {
+      "n": 42,
+      "pass": 42,
+      "rate": 100
+    },
+    "Splinter|energy": {
+      "n": 95,
+      "pass": 95,
+      "rate": 100
+    },
+    "Splinter|flight:hit": {
+      "n": 125,
+      "pass": 124,
+      "rate": 99.2
+    },
+    "Splinter|flight:other(consistent)": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "Splinter|flight:rangeEnd": {
+      "n": 124,
+      "pass": 121,
+      "rate": 97.58
+    },
+    "recall:FrostDebuff|explained": {
+      "n": 87,
+      "pass": 84,
+      "rate": 96.55
+    },
+    "recall:Frozen|explained": {
+      "n": 9,
+      "pass": 9,
+      "rate": 100
+    },
+    "recall:GlacialPrism|explained": {
+      "n": 19,
+      "pass": 19,
+      "rate": 100
+    },
+    "recall:Knockback|explained": {
+      "n": 7,
+      "pass": 3,
+      "rate": 42.86
+    },
+    "recall:Slow|explained": {
+      "n": 1,
+      "pass": 0,
+      "rate": 0
+    }
+  },
+  "research": {
+    "FrostDebuff meter (every synced tick, +-0.005)": {
+      "n": 7568,
+      "pass": 6985,
+      "rate": 92.3
+    },
+    "Frozen end kind: Expired ()": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "Frozen end kind: Other (Duration)": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "Frozen end kind: ShieldBroken (-194620140)": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "GlacialPrism end kind: Expired (1985281927)": {
+      "n": 48,
+      "pass": 48,
+      "rate": 100
+    },
+    "GlacialPrism end kind: ShieldBroken (-194620140)": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "IceLance hit: meter frozen -\u003e recorded Frozen spawn False": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "IceLance hit: meter full -\u003e recorded Frozen spawn False": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "IceLance hit: meter none -\u003e recorded Frozen spawn False": {
+      "n": 23,
+      "pass": 23,
+      "rate": 100
+    },
+    "IceLance hit: meter partial -\u003e recorded Frozen spawn False": {
+      "n": 12,
+      "pass": 12,
+      "rate": 100
+    }
+  },
+  "distributions": {
+    "Avalanche: recipient Shield rise on the application tick - predicted": {
+      "n": 5,
+      "median": 0,
+      "p90": 0,
+      "max": 0
+    },
+    "ColdSnapThrow: recipient Shield rise on the application tick - predicted": {
+      "n": 3,
+      "median": 0,
+      "p90": 0,
+      "max": 0
+    },
+    "FrostDebuff meter error |recorded - predicted| on mismatching ticks": {
+      "n": 583,
+      "median": 0.125,
+      "p90": 0.244,
+      "max": 0.625
+    },
+    "GlacialPrism: recipient Shield rise on the application tick - predicted": {
+      "n": 52,
+      "median": 0,
+      "p90": 0,
+      "max": 0
+    },
+    "PolarBarrier: knockback angle vs wall direction (deg)": {
+      "n": 6,
+      "median": 9.316,
+      "p90": 26.146,
+      "max": 26.146
+    },
+    "PolarBarrier: knockback target distance to wall centre, post-move (m)": {
+      "n": 6,
+      "median": 0.955,
+      "p90": 1.529,
+      "max": 1.529
+    },
+    "PolarBarrier: knockback target distance to wall centre, pre-move (m)": {
+      "n": 6,
+      "median": 0.955,
+      "p90": 1.487,
+      "max": 1.487
+    },
+    "PolarBarrier: wall age at knockback (s)": {
+      "n": 6,
+      "median": 0.406,
+      "p90": 0.543,
+      "max": 0.543
+    },
+    "PolarBarrier: |TargetPosition - target| (m)": {
+      "n": 6,
+      "median": 1.758,
+      "p90": 2.474,
+      "max": 2.474
+    },
+    "PolarBarrierProjectileAlt knockback TargetPosition error (m)": {
+      "n": 3,
+      "median": 1.822,
+      "p90": 1.862,
+      "max": 1.862
+    },
+    "PolarBarrierProjectileAlt knockback angle push vs script dir (deg)": {
+      "n": 3,
+      "median": 9.316,
+      "p90": 9.455,
+      "max": 9.455
+    },
+    "PolarBarrierProjectileAlt knockback |TargetPosition - P0post| (m)": {
+      "n": 3,
+      "median": 2.438,
+      "p90": 2.474,
+      "max": 2.474
+    },
+    "SnowConeChannel: recipient Shield rise on the application tick - predicted": {
+      "n": 1,
+      "median": 0,
+      "p90": 0,
+      "max": 0
+    }
+  },
+  "failures": {
+    "FrostDebuff|endTickRecall": [
+      "261124-060238 t1263 payload  target ArenaDummy",
+      "261124-060238 t4151 payload  target Astronomer",
+      "261124-060238 t8884 payload  target Astronomer",
+      "261124-060238 t9658 payload  target Igniter",
+      "261124-060238 t12820 payload  target Astronomer",
+      "261124-060238 t13506 payload  target Igniter",
+      "261124-060238 t14471 payload  target Astronomer",
+      "261124-060238 t24258 payload  target Astronomer"
+    ],
+    "(none predicted)|energy": [
+      "261124-060238 t3421 dEnergy 25 predicted 0",
+      "261124-060238 t3910 dEnergy 8 predicted 0",
+      "261124-060238 t4187 dEnergy 25 predicted 0",
+      "261124-060238 t5022 dEnergy 25 predicted 0",
+      "261124-060238 t5678 dEnergy 25 predicted 0",
+      "261124-060238 t8346 dEnergy 25 predicted 0",
+      "261124-060238 t8863 dEnergy 8 predicted 0",
+      "261124-060238 t11581 dEnergy 25 predicted 0",
+      "261124-060238 t12252 dEnergy 25 predicted 0",
+      "261124-060238 t13912 dEnergy 8 predicted 0",
+      "261124-060238 t13929 dEnergy 8 predicted 0",
+      "261124-060238 t14635 dEnergy 39 predicted 0"
+    ],
+    "IceLance|energy": [
+      "261124-060238 t3500 dEnergy 16 predicted 8"
+    ],
+    "GlacialPrism|shield:Prism": [
+      "261124-060238 t3675 Paladin dShield 14 shield 34 predicted +38",
+      "261124-060238 t5980 FrostMage dShield 14 shield 14 predicted +38",
+      "261124-060238 t12850 FrostMage dShield 0 shield 0 predicted +38"
+    ],
+    "(none predicted)|damage": [
+      "261124-060238 t4062 dDamage 2 predicted 0 []",
+      "261124-060238 t8440 dDamage 20 predicted 0 []",
+      "261124-060238 t9530 dDamage 2 predicted 0 []",
+      "261124-060238 t12279 dDamage 20 predicted 0 []",
+      "261124-060238 t13402 dDamage 2 predicted 0 []"
+    ],
+    "FrostDebuff|meter:add(spawn/rise)": [
+      "261124-060238 t4062 target Astronomer recorded 0.375 predicted 0.25 prev 0.25",
+      "261124-060238 t4077 target Astronomer recorded 0.5 predicted 0.2565 prev 0.375",
+      "261124-060238 t8440 target Astronomer recorded 0.625 predicted 0 prev NaN",
+      "261124-060238 t9530 target Igniter recorded 0.75 predicted 0.625 prev 0.625",
+      "261124-060238 t12279 target Igniter recorded 0.625 predicted 0 prev NaN",
+      "261124-060238 t13402 target Igniter recorded 0.75 predicted 0.625 prev 0.625",
+      "261124-060238 t24198 target Astronomer recorded 0.375 predicted 0.575 prev NaN",
+      "261124-060238 t24566 target Astronomer recorded 0.4195 predicted 0.4283 prev 0.2281",
+      "261124-060238 t24588 target Astronomer recorded 0.5603 predicted 0.569 prev 0.3687"
+    ],
+    "FrostDebuff|meter:decay/clamp": [
+      "261124-060238 t4064 target Astronomer recorded 0.375 predicted 0.2415 prev 0.375",
+      "261124-060238 t4065 target Astronomer recorded 0.375 predicted 0.233 prev 0.375",
+      "261124-060238 t4066 target Astronomer recorded 0.375 predicted 0.2245 prev 0.375",
+      "261124-060238 t4067 target Astronomer recorded 0.375 predicted 0.216 prev 0.375",
+      "261124-060238 t4068 target Astronomer recorded 0.375 predicted 0.2078 prev 0.375",
+      "261124-060238 t4069 target Astronomer recorded 0.375 predicted 0.1993 prev 0.375",
+      "261124-060238 t4070 target Astronomer recorded 0.375 predicted 0.1908 prev 0.375",
+      "261124-060238 t4071 target Astronomer recorded 0.375 predicted 0.1823 prev 0.375",
+      "261124-060238 t4072 target Astronomer recorded 0.375 predicted 0.1738 prev 0.375",
+      "261124-060238 t4073 target Astronomer recorded 0.375 predicted 0.1653 prev 0.375",
+      "261124-060238 t4074 target Astronomer recorded 0.375 predicted 0.1568 prev 0.375",
+      "261124-060238 t4075 target Astronomer recorded 0.375 predicted 0.1485 prev 0.375"
+    ],
+    "FrostDebuff|removeSelf:Thawed": [
+      "261124-060238 t4123 predicted Thawed removal of 534:1 not recorded this tick",
+      "261124-060238 t9637 predicted Thawed removal of 728:2 not recorded this tick",
+      "261124-060238 t13477 predicted Thawed removal of 446:3 not recorded this tick"
+    ],
+    "IceLance|flight:hit": [
+      "261124-060238 t5126 recorded hit 32:1 predicted Hit@173772 32:1",
+      "261124-060238 t9032 recorded hit 212:2 predicted Hit@304603 212:2",
+      "261124-060238 t11388 recorded hit 788:2 predicted RangeEnd@382873",
+      "261124-060238 t11808 recorded hit 788:2 predicted none",
+      "261124-060238 t23053 recorded hit 653:4 predicted none"
+    ],
+    "Splinter|flight:rangeEnd": [
+      "261124-060238 t5223 recorded rangeEnd predicted Hit@177031 32:1",
+      "261124-060238 t14366 recorded rangeEnd predicted Hit@482037 788:2",
+      "261124-060238 t19942 recorded rangeEnd predicted Wall@668815"
+    ],
+    "recall:Slow|explained": [
+      "261124-060238 t7809 Slow on 204:2(Astronomer) ability 0"
+    ],
+    "PolarBarrierProjectileAlt|knockback:Knockback": [
+      "261124-060238 t8425 predicted Knockback on 204:2(Astronomer); recorded owned spawns this tick: ",
+      "261124-060238 t9569 predicted Knockback on 212:2(Igniter); recorded owned spawns this tick: ",
+      "261124-060238 t16820 predicted Knockback on 558:3(Igniter); recorded owned spawns this tick: "
+    ],
+    "recall:Knockback|explained": [
+      "261124-060238 t8426 Knockback on 204:2(Astronomer) ability PolarBarrierAbilityAlt",
+      "261124-060238 t9570 Knockback on 212:2(Igniter) ability PolarBarrierAbilityAlt",
+      "261124-060238 t14656 Knockback on 807:2(FrostMage) ability IceBlockAbility",
+      "261124-060238 t16823 Knockback on 558:3(Igniter) ability PolarBarrierAbilityAlt"
+    ],
+    "recall:FrostDebuff|explained": [
+      "261124-060238 t8440 FrostDebuff on 204:2(Astronomer) ability PolarBarrierAbilityAlt",
+      "261124-060238 t12279 FrostDebuff on 794:2(Igniter) ability PolarBarrierAbilityAlt",
+      "261124-060238 t14412 FrostDebuff on 788:2(Astronomer) ability SnowboardAbility"
+    ],
+    "PolarBarrierProjectileAlt|knockback:targetWithin0.35": [
+      "261124-060238 t12246 err 1.86",
+      "261124-060238 t21514 err 1.82"
+    ],
+    "Snowboard|buff:FrostDebuff": [
+      "261124-060238 t14411 predicted FrostDebuff on 788:2(Astronomer) (Snowboard); recorded owned spawns this tick: "
+    ],
+    "Splinter|damage": [
+      "261124-060238 t24198 dDamage 15 predicted 17 [Splinter-\u003eAstronomer:17]"
+    ],
+    "Splinter|flight:hit": [
+      "261124-060238 t24407 recorded hit 649:4 predicted none"
+    ]
+  },
+  "scripts": [
+    {
+      "script": "FrostDebuffScript",
+      "types": [
+        "FrostDebuff"
+      ],
+      "mechanism": "Chill meter: FrostFactor += hit Frost (unclamped on the hit tick); later ticks clamp to MaxFrost 1, decay 0.25/s after 0.5 s; ends at 0 or when Frozen"
+    },
+    {
+      "script": "FrozenScript",
+      "types": [
+        "Frozen"
+      ],
+      "mechanism": "Frozen: hard CC + 20 shell (applier ShieldAmount); blocks chill while live; ends on Duration/shell break/IceBreaker"
+    },
+    {
+      "script": "SplinterScript",
+      "types": [
+        "Splinter"
+      ],
+      "mechanism": "Projectile flight; hit: Damage 15 (+2 chilled), EnergyGain 7, Frost 0.2 only when already chilled"
+    },
+    {
+      "script": "IceLanceScript",
+      "types": [
+        "IceLance"
+      ],
+      "mechanism": "Projectile flight (consumed by first hit); hit: Damage 22 (+6 chilled), EnergyGain 8, Frost 0.375; IceBreaker shatters Frozen"
+    },
+    {
+      "script": "ColdSnapThrowScript",
+      "types": [
+        "ColdSnapThrow",
+        "CrystalGardenBlizzardThrow"
+      ],
+      "mechanism": "Throw landing; Radius: Damage 18 + EnergyGain 5 per enemy; chilled -\u003e Frozen 3 s / 20 shell, else Frost 0.625; ArcticCloak prism shield 16 on allies"
+    },
+    {
+      "script": "ColdSnapAreaScript",
+      "types": [
+        "ColdSnapArea",
+        "CrystalGardenBlizzardArea"
+      ],
+      "mechanism": "Area Ticks (k+1)*2.5/5 with look-ahead: enemies inside Radius take Damage 2 + chill 0.125; LastTick on the 5th"
+    },
+    {
+      "script": "GlacialPrismScript",
+      "types": [
+        "GlacialPrism"
+      ],
+      "mechanism": "Shield on spawn (SingleTarget 24 / ArcticCloak 16, +Lattice 14); burst on expiry or break: Frost 0.375 in Radius 2.5 (ArcticBlast 3 m + 14 dmg); FigureSkating haste"
+    },
+    {
+      "script": "SnowboardScript",
+      "types": [
+        "Snowboard",
+        "LastMinute"
+      ],
+      "mechanism": "TravelBuff (Movement); spawn+1: chill FrostFactor 0.375 on enemies within Radius 2.2 of the owner; FrostNova root (unverified)"
+    },
+    {
+      "script": "SnowConeScript",
+      "types": [
+        "SnowConeChannel"
+      ],
+      "mechanism": "Channel ticks k*1.2/6 from spawn+1: cone (Range 6.2, half-angle 30): Damage 3 + Frost 0.26; meter \u003e= 1 -\u003e Frozen 3 s / 20 shell"
+    },
+    {
+      "script": "AvalancheScript",
+      "types": [
+        "Avalanche"
+      ],
+      "mechanism": "Ultimate: corridor (Range 14 x Width 4 from the statue start) on the statue end tick: Damage 35 + Frozen 3 s / 20 shell"
+    },
+    {
+      "script": "PolarBarrierScript",
+      "types": [
+        "PolarBarrierProjectileAlt",
+        "PolarBarrierProjectileAltShorter",
+        "PolarBarrierProjectile"
+      ],
+      "mechanism": "Living wall: first contact per enemy within 0.9 s: Knockback 3.5 m / 0.3 s along Direction + Frost 0.625"
+    },
+    {
+      "script": "IceBlockScript",
+      "types": [
+        "IceBlock"
+      ],
+      "mechanism": "Ticks heal HealingPerTick 6 x5 over 2.8 s; expiry: Frost 0.5 + small knockback in Radius 2 (one sighting)"
+    },
+    {
+      "script": "FractalSplinterScript",
+      "types": [
+        "FractalSplinter",
+        "FractalSplinterSecond"
+      ],
+      "mechanism": "Projectile flight; hit: DamageList/EnergyList[Splits], Frost on chilled; spawns FractionCount splits at +-Angle (unverified)"
+    }
+  ],
+  "findings": [
+    "Only 261124-060238 has a FrostMage in v410 (five champion entities over the rounds; Alysia + Paladin vs Astronomer + Igniter, plus a dummy warm-up).",
+    "Chill meter = FrostDebuff.FrostFactor (synced, full float): +Frost on the hit tick without clamping (1.25 and 1.2 are synced), clamp to MaxFrost 1 on the next tick, linear decay FrostDecay 0.25/s * frame starting on the first tick at least FrostDecayDelay 0.5 s after the last add, removed (empty payload) when it reaches 0.",
+    "Frost Bolt (Splinter) adds Frost 0.2 and BonusDamage 2 only to an already chilled target; Ice Lance always chills (0.375) and adds FrostDamageBonus 6 when chilled; Flash Freeze chills 0.625 or freezes a chilled target; Snowstorm pulses add DebuffFactor 0.125 and start a meter.",
+    "Frozen is the shared Buffs/Frozen (Duration 3, shell 20 from DebuffShield/StunDebuffShield); it is applied by ColdSnapThrow on chilled targets, SnowCone when a tick fills the meter and Avalanche on every target in its corridor; Ice Lance never froze (A4 escalation census in \u0027research\u0027).",
+    "Frozen shell absorbs hit damage (Frost Bolt 15 -\u003e shell 20-\u003e5) but SnowCone ticks and Snowstorm pulses lower Health under a full shell.",
+    "IceBreaker: an Ice Lance hit on a Frozen target removes the Frozen with an empty payload and deals its full damage to Health.",
+    "Snowstorm pulses follow the Ticks component exactly ((k+1)*0.5 s with the one-frame look-ahead, LastTick on the 5th): the old host\u0027s one-tick-late pulse is a host artefact.",
+    "Snowboard chills enemies within Radius 2.2 of Alysia on the tick after the travel spawn (FrostFactor 0.375); no knockback was ever recorded in v410.",
+    "Glacial Prism bursts on expiry (payload 1985281927, 42 ticks = 1.4 s) as well as on shell break (-194620140).",
+    "Arctic Wind (PolarBarrierProjectileAlt) travels its synced Range 7.5 over StopAge 0.5 s (wall centre 0.95 m median from knocked targets; Speed 3.5 puts it 5.4 m short); knockback 39 0.3 s, TargetPosition 2.4 m from the target (not KnockbackMaxRange 3.5). ConeDamage 20 + Frost 0.625 land 12-14 ticks after the knockback (2 cases: the unexplained 20-damage rows and the FrostDebuff spawns with AbilityType PolarBarrierAbilityAlt), not on contact.",
+    "Unexplained: 23 Energy rises (mostly +25, no Alysia hit that tick; likely an energy share or rite outside the kit), 3 Snowstorm pulses (2 damage + 0.125 chill) on targets just outside Radius 2.09 + body by the pre-move pose, one Slow (0.5, 3 s, no AbilityType) on Astronomer.",
+    "Kill tick: Avalanche/ColdSnap Frozen is not applied to a target the same hit kills (3 cases, not scored); scripts cannot see vitals (change request)."
+  ],
+  "libraryRequests": [
+    "KitApi: cross-object state. The Chill meter is FrostDebuff.FrostFactor, but every Alysia hit object must read it (chilled bonus, freeze escalation) and add to it; KitApi has no way to read or write another object\u0027s state, so the kit keeps a static Frost.Meters registry keyed by target. Request: IKitContext.ObjectsOn(target, typeId) returning KitObject (or a typed StateBag handle) so scripts can read/modify a live buff\u0027s state.",
+    "KitApi: KitEffectKind.ModifyState (Target = object id, Note = state name, Amount = delta) so a hit can add FrostFactor to an existing FrostDebuff without a static registry; MatchSim applies and syncs it.",
+    "KitApi: ApplyBuff carries one Amount; Frozen needs both its ShieldAmount (20) and the Duration, which works, but FrostDebuff needs the initial FrostFactor (Amount) and Duration = MaxFrost: document that ApplyBuff.Amount seeds the buff\u0027s primary magnitude state (SlowFactor, ShieldAmount, FrostFactor).",
+    "Effects/BuffSystem: FrostDebuff slow = MaxSlow * SlowCurve(FrostFactor) read every tick (curve SlowCurve on the buff row); EffectsGate lists FrostDebuff as UnknownSpeed. The kit exposes the meter; the speed fold needs a curve-driven slow modification.",
+    "Effects/Damage: Frozen shell absorbs hit damage but buff/area periodic damage bypasses it (SnowCone ticks, ColdSnapArea pulses lower Health under a full 20 shell); DamageResolver needs a \u0027bypass shield\u0027 flag per source (Area/Buff ticks).",
+    "Components/ProjectileRules: keep the IceLance exception (consumed by the first champion hit). PolarBarrierProjectileAlt is a Living projectile (Health, StopAge 0.5, CanHitDuration 0.9); its motion (StartPosition + Direction * Speed * min(age, StopAge)) and contacts are in the kit; a Living-projectile family rule would remove that.",
+    "Strikes/Area: ColdSnapArea pulses follow the Ticks component ((k+1)*D/n with one-frame look-ahead, first pulse 14 ticks after the area spawn); the existing TeamArena host fires one tick late (it starts the clock at the previous step).",
+    "KitApi: target vitals (Health) in CharacterView or IKitContext: a hit that kills its target applies no Frozen/debuff (Avalanche, ColdSnap kill ticks); scripts cannot tell today, the gate excludes those rows.",
+    "KitApi/hosts: same-tick ordering. Hosts that create recorded or newly applied buff objects before the tick\u0027s hits make OnSpawn of the buff run before the script that applies it; the kit guards this (meter placeholder, FrozenState.ByScript), but MatchSim should define the order: buff objects spawned from KitEffects appear after all scripts of the tick ran.",
+    "Build: DataHost.Kits.Alysia.dll compiles its own copy of Kits/KitApi.cs, as the Ashka/Lucie kits do; a host loading several kits needs KitApi in one shared assembly."
+  ],
+  "notScored": "Rows \u0027(not visible to the recorder)\u0027 are predictions whose owner or target was out of the recording client\u0027s sight; \u0027(none predicted)\u0027 / \u0027(mixed)\u0027 rows are stat rises with no or several predicted causes. recall:* rows count recorded FrostMage-owned buff spawns explained by a prediction on the same tick. \u0027research\u0027 rows (every-tick meter agreement, end kinds, Ice Lance escalation census) are not in the totals."
+}

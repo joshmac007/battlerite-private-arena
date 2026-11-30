@@ -1,0 +1,1624 @@
+{
+  "scope": "Thorn kit scripts (dataserver/Kits/Thorn) replay-seeded against every v410 recording with a Thorn. Effects predicted by the scripts are compared with the recorded server on the same tick. Flights use the Projectile component on the recorded spawn seed; melee hit lists use the Strikes Melee component; scripts receive OnHit for the recorded TargetsHit / projectile Target.",
+  "total": {
+    "checks": 2783,
+    "pass": 2706,
+    "rate": 97.23
+  },
+  "replays": [
+    {
+      "recording": "261124-055058.clientreplay",
+      "thorns": [
+        "20:1",
+        "18:2",
+        "604:2",
+        "650:3"
+      ],
+      "ticks": 19195,
+      "scriptedObjects": 415,
+      "rites": {
+        "20:1": [
+          "StranglingGraspUpgrade",
+          "LurkerUpgrade",
+          "WhiplashUpgrade",
+          "NoEscapeUpgrade",
+          "SinisterSapUpgrade"
+        ],
+        "18:2": [
+          "StranglingGraspUpgrade",
+          "LurkerUpgrade",
+          "WhiplashUpgrade",
+          "NoEscapeUpgrade",
+          "SinisterSapUpgrade"
+        ],
+        "604:2": [
+          "StranglingGraspUpgrade",
+          "LurkerUpgrade",
+          "WhiplashUpgrade",
+          "NoEscapeUpgrade",
+          "SinisterSapUpgrade"
+        ],
+        "650:3": [
+          "StranglingGraspUpgrade",
+          "LurkerUpgrade",
+          "WhiplashUpgrade",
+          "NoEscapeUpgrade",
+          "SinisterSapUpgrade"
+        ]
+      }
+    }
+  ],
+  "measuredSwitches": {
+    "ChannelSkipsSpawnTick": true,
+    "TickAmountIsTotal": true,
+    "TrailDamageIsPerTick": true,
+    "TrailSlowRefreshes": true,
+    "GripStopsAtRadii": true,
+    "ClutchPullToIntended": true,
+    "WhipHitsEveryPulse": true,
+    "EntangleShieldOnTarget": true,
+    "MeleeEnergyOnlyFromCharacters": true,
+    "GripHealOnlyFromCharacters": true,
+    "VolleyFiresPostMove": true,
+    "ClutchNoLookAhead": true,
+    "ClutchDespawnBeforeMove": false,
+    "ClutchPullPostMove": true,
+    "SkipImmaterial": true,
+    "ClutchPullAlongHand": true,
+    "GripOnlyCharacters": false,
+    "GripHealsOwner": false,
+    "TickEpsilonMs": 0.5,
+    "TickLookAheadPrevFrame": false,
+    "DeadRootsSkipSpawnTick": true
+  },
+  "kitTable": [
+    {
+      "object": "RootClaw",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "Melee component cone hit list (generic; MeleeLifeTime 0 = removal on spawn+1, Strikes exception registered); hit: DamageList[0] 13 + EnergyGain 6",
+      "status": "scripted, gated",
+      "checks": 74,
+      "pass": 73,
+      "rate": 98.65,
+      "byCheck": {
+        "damage": "15/15",
+        "energy": "12/12",
+        "melee:targetsHit": "46/47"
+      }
+    },
+    {
+      "object": "RootClawSecond",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "Melee component cone; hit: DamageList[1] 13 + EnergyGain 6",
+      "status": "scripted, gated",
+      "checks": 56,
+      "pass": 55,
+      "rate": 98.21,
+      "byCheck": {
+        "damage": "11/11",
+        "energy": "6/6",
+        "melee:targetsHit": "38/39"
+      }
+    },
+    {
+      "object": "RootClawThird",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "Melee component line (UseLineCollision, Strikes exception registered); hit: DamageList[2] 16 + EnergyGain 6; IsGrip: first hit gripped (control buff on Thorn + RootClawKnockback pull d = min(KnockbackRange, |owner-target| - radii), Duration = 0.2 + 0.05 d, LerpFactor = d / MaxLerpRange); no grip: control buff at claw end (MeleeLifeTime 0.25); Healing 6 goes to allies (0/7 owner rises)",
+      "status": "scripted, partial",
+      "checks": 121,
+      "pass": 111,
+      "rate": 91.74,
+      "byCheck": {
+        "buff:RootClawControlBuff": "22/29",
+        "damage": "9/9",
+        "duration:RootClawControlBuff": "22/22",
+        "duration:RootClawKnockback": "6/8",
+        "energy": "8/8",
+        "knockback:RootClawKnockback": "8/8",
+        "knockback:targetWithin0.35": "8/8",
+        "melee:targetsHit": "28/29"
+      }
+    },
+    {
+      "object": "RootClawExtended",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "Branch Out chain (RootClawExtended/Second/Third, Range x1.2, +BonusDamage on the grip): same script, not equipped in v410",
+      "status": "scripted, no v410 evidence",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "DireThornsChannel",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "channel Ticks (TickOnImpact, n=2, first on spawn+1) fire DireThornsProjectile from the owner\u0027s post-move pose + SpawnOffset 0.5 along the aim, Range 8.5; LastTick removal",
+      "status": "scripted, gated",
+      "checks": 260,
+      "pass": 257,
+      "rate": 98.85,
+      "byCheck": {
+        "endTickRecall": "31/31",
+        "removeSelf:LastTick": "31/31",
+        "spawn:DireThornsProjectile": "66/66",
+        "spawnRange:DireThornsProjectile": "66/66",
+        "spawnStart:DireThornsProjectile": "63/66"
+      }
+    },
+    {
+      "object": "ThornBarrageChannel",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "EX channel (n=4, ThornBarrageProjectile): same script, no v410 cast",
+      "status": "scripted, no v410 evidence",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "DireThornsProjectile",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "Projectile component flight (generic); hit: Damage 12 + EnergyGain 5 + Barbs",
+      "status": "scripted, gated",
+      "checks": 177,
+      "pass": 172,
+      "rate": 97.18,
+      "byCheck": {
+        "buff:Barbs": "34/35",
+        "damage": "37/37",
+        "energy": "35/37",
+        "flight:hit": "38/39",
+        "flight:other(consistent)": "2/2",
+        "flight:rangeEnd": "21/22",
+        "flight:untargetedRemovalIsComponentHit": "2/2",
+        "flight:wall": "3/3"
+      }
+    },
+    {
+      "object": "Barbs",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "Ticks DoT (TickOnImpact False, (k+1)D/n): Damage 6/4 = 1.5 per tick to the target, Healing 10/4 = 2.5 per tick to Thorn; DestroyAfterTicks",
+      "status": "scripted, partial",
+      "checks": 388,
+      "pass": 364,
+      "rate": 93.81,
+      "byCheck": {
+        "damage": "144/153",
+        "endTickRecall": "33/36",
+        "heal": "154/163",
+        "removeSelf:LastTick": "33/36"
+      }
+    },
+    {
+      "object": "EntanglingRootsProjectile",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "Projectile component flight (guideContact removal exception registered: payload has no Target; the component hit decides, 17/17 same tick); hit: Damage 8 + EnergyGain 8 + EntanglingRootsBuff",
+      "status": "scripted, gated",
+      "checks": 90,
+      "pass": 89,
+      "rate": 98.89,
+      "byCheck": {
+        "buff:EntanglingRootsBuff": "15/15",
+        "damage": "16/16",
+        "energy": "12/13",
+        "flight:other(consistent)": "17/17",
+        "flight:rangeEnd": "10/10",
+        "flight:untargetedRemovalIsComponentHit": "17/17",
+        "flight:wall": "2/2"
+      }
+    },
+    {
+      "object": "EntanglingRootsBuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "root buff: ShieldAmount 20 on the rooted target (the projectile\u0027s own damage lands on it the same tick); Ticks (TickOnImpact, n=4) heal Thorn 16/4 (+Sinister Sap 2/4); Sinister Sap deals 12/4 to the target",
+      "status": "scripted, gated",
+      "checks": 125,
+      "pass": 123,
+      "rate": 98.4,
+      "byCheck": {
+        "damage": "47/47",
+        "endTickRecall": "7/7",
+        "heal": "47/48",
+        "removeSelf:LastTick": "7/7",
+        "shield(other)": "15/16"
+      }
+    },
+    {
+      "object": "EvilClutch",
+      "family": "(none)",
+      "decision": "script",
+      "mechanism": "BaseObject hand: synced Position, PreWaitTime 0.9 s (plain age), returns at Speed 22 toward the owner; Strangling Grasp root at return start (Radius 2, 1.5 s); contact (Radius 0.9 + target radius, once): Damage 12 + EnergyGain 5 + Knockback 39 along the hand heading by |owner-target| - IntededDistance 1.25 (post-move poses), Duration 0.08 s/m wire-truncated; Whiplash RecastBuff on first hit; DespawnRange 0.5 removal",
+      "status": "scripted, gated",
+      "checks": 820,
+      "pass": 809,
+      "rate": 98.66,
+      "byCheck": {
+        "buff:Immobilize": "19/19",
+        "buff:RecastBuff": "17/18",
+        "damage": "22/22",
+        "duration:Immobilize": "19/19",
+        "duration:Knockback": "19/19",
+        "duration:RecastBuff": "17/17",
+        "endTickRecall": "28/32",
+        "energy": "19/22",
+        "hand:position\u003c=0.25": "581/582",
+        "knockback:Knockback": "20/20",
+        "knockback:targetWithin0.35": "20/20",
+        "removeSelf:Despawn": "28/30"
+      }
+    },
+    {
+      "object": "WhiplashAlternate",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "PBAoE pulse buff (TickOnImpact, n=3 over 0.3 s): enemies within Radius 2.2 + radius take Damage 14/3, Knockback 39 0.35 m/0.1 s owner-\u003etarget, Barbs",
+      "status": "scripted, gated",
+      "checks": 182,
+      "pass": 178,
+      "rate": 97.8,
+      "byCheck": {
+        "buff:Barbs": "30/31",
+        "damage": "28/30",
+        "duration:Knockback": "30/30",
+        "endTickRecall": "15/15",
+        "knockback:Knockback": "30/31",
+        "knockback:targetWithin0.35": "30/30",
+        "removeSelf:LastTick": "15/15"
+      }
+    },
+    {
+      "object": "BurrowAlternate",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "end of burrow (not interrupted): eruption Radius 1.45 + radius: Damage 14, EnergyGain 6 (+Subterranean 3) per enemy, FlyingStun DebuffDuration 0.25; descent/ascent haste = Effects fold",
+      "status": "scripted, gated",
+      "checks": 51,
+      "pass": 50,
+      "rate": 98.04,
+      "byCheck": {
+        "buff:FlyingStun": "14/14",
+        "damage": "11/11",
+        "duration:FlyingStun": "14/14",
+        "energy": "11/12"
+      }
+    },
+    {
+      "object": "DeadRoots",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "TravelBuff (Movement); trail AreaSpell at the start pose; path Radius 1.5 swept per tick from spawn+1, hit once: Damage 16; No Escape: BurrowAlternate on arrival (Duration 1.75 - 0.5 + Lurker 0.5)",
+      "status": "scripted, gated",
+      "checks": 32,
+      "pass": 31,
+      "rate": 96.88,
+      "byCheck": {
+        "buff:BurrowAlternate": "6/6",
+        "damage": "7/8",
+        "duration:BurrowAlternate": "6/6",
+        "spawn:DeadRootsLineArea": "6/6",
+        "spawnStart:DeadRootsLineArea": "6/6"
+      }
+    },
+    {
+      "object": "DeadRootsLineArea",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "trail line StartPosition-Position (synced, growing), Ticks (k+1)D/n n=8 over 3.5 s: Damage 8 per tick; Slow (0.4, 0.5 s) created only when the target carries no Slow from Thorn (refreshed Slows outlive their Duration)",
+      "status": "scripted, gated",
+      "checks": 78,
+      "pass": 75,
+      "rate": 96.15,
+      "byCheck": {
+        "buff:Slow": "12/15",
+        "damage": "27/27",
+        "duration:Slow": "12/12",
+        "endTickRecall": "6/6",
+        "removeSelf:LastTick": "6/6",
+        "slowFactor": "12/12"
+      }
+    },
+    {
+      "object": "RootNetworkSelfBuff",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "TravelBuff (Movement); allies within PullRadius 2.5 get RootNetworkAllyBuff; arrival DamageRadius 2: Damage 16 + FlyingStun 0.5 (2 casts in v410, no enemy or ally in range)",
+      "status": "scripted, no v410 evidence",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "BarbedHuskBuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "ShieldAmount 50 on spawn (gated); retaliation (holder hit: Damage 10 within Radius 4, MinimumTriggerTime 0.3) needs a KitApi holder-hit hook: registered exception",
+      "status": "scripted, gated",
+      "checks": 2,
+      "pass": 2,
+      "rate": 100,
+      "byCheck": {
+        "shield(self)": "2/2"
+      }
+    },
+    {
+      "object": "RootClawControlBuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "emitted by the RootClaw script (grip on hit, miss at claw end), Duration 0.25",
+      "status": "scripted, partial",
+      "checks": 80,
+      "pass": 66,
+      "rate": 82.5,
+      "byCheck": {
+        "RootClawThird|buff:RootClawControlBuff": "22/29",
+        "RootClawThird|duration:RootClawControlBuff": "22/22",
+        "recall:RootClawControlBuff|explained": "22/29"
+      }
+    },
+    {
+      "object": "RootClawKnockback",
+      "family": "Movement",
+      "decision": "exception",
+      "mechanism": "motion LerpBetweenCurves(ForceCurve, ForceCurve2, LerpFactor) stays a Movement exception; TargetPosition/Duration/LerpFactor from the RootClaw script",
+      "status": "exception, partial",
+      "checks": 32,
+      "pass": 30,
+      "rate": 93.75,
+      "byCheck": {
+        "RootClawThird|duration:RootClawKnockback": "6/8",
+        "RootClawThird|knockback:RootClawKnockback": "8/8",
+        "RootClawThird|knockback:targetWithin0.35": "8/8",
+        "recall:RootClawKnockback|explained": "8/8"
+      }
+    },
+    {
+      "object": "StranglingGraspUpgrade",
+      "family": "Rites",
+      "decision": "rite",
+      "mechanism": "EvilClutch script: Immobilize (DebuffType) RootDuration 1.5 within Radius 2 of the hand at return start",
+      "status": "rite, gated",
+      "checks": 57,
+      "pass": 57,
+      "rate": 100,
+      "byCheck": {
+        "EvilClutch|buff:Immobilize": "19/19",
+        "EvilClutch|duration:Immobilize": "19/19",
+        "recall:Immobilize|explained": "19/19"
+      }
+    },
+    {
+      "object": "WhiplashUpgrade",
+      "family": "Rites",
+      "decision": "rite",
+      "mechanism": "EvilClutch script: RecastBuff (RecastDuration 2) on the first hit; recast ability = Cast RecastSpec",
+      "status": "rite, gated",
+      "checks": 52,
+      "pass": 51,
+      "rate": 98.08,
+      "byCheck": {
+        "EvilClutch|buff:RecastBuff": "17/18",
+        "EvilClutch|duration:RecastBuff": "17/17",
+        "recall:RecastBuff|explained": "17/17"
+      }
+    },
+    {
+      "object": "NoEscapeUpgrade",
+      "family": "Rites",
+      "decision": "rite",
+      "mechanism": "DeadRoots script: BurrowAlternate on arrival, Duration + DurationModifier",
+      "status": "rite, gated",
+      "checks": 12,
+      "pass": 12,
+      "rate": 100,
+      "byCheck": {
+        "DeadRoots|buff:BurrowAlternate": "6/6",
+        "DeadRoots|duration:BurrowAlternate": "6/6"
+      }
+    },
+    {
+      "object": "LurkerUpgrade",
+      "family": "Rites",
+      "decision": "rite",
+      "mechanism": "BurrowAlternate Duration + BonusDuration 0.5 (constant change, Rites engine)",
+      "status": "rite, gated",
+      "checks": 18,
+      "pass": 18,
+      "rate": 100,
+      "byCheck": {
+        "duration(cast BurrowAlternate)": "18/18"
+      }
+    },
+    {
+      "object": "SinisterSapUpgrade",
+      "family": "Rites",
+      "decision": "rite",
+      "mechanism": "EntangleScript: Damage 12/4 per tick to the target, BonusHealing 2/4 to Thorn (CooldownReduction not scored)",
+      "status": "rite, gated",
+      "checks": 95,
+      "pass": 94,
+      "rate": 98.95,
+      "byCheck": {
+        "EntanglingRootsBuff|damage": "47/47",
+        "EntanglingRootsBuff|heal": "47/48"
+      }
+    },
+    {
+      "object": "recall:",
+      "family": "(all)",
+      "decision": "-",
+      "mechanism": "recorded Thorn-owned buff and spawn objects (cast objects excluded) explained by a same-tick prediction",
+      "status": "scripted, gated",
+      "checks": 309,
+      "pass": 299,
+      "rate": 96.76,
+      "byCheck": {
+        "recall:Barbs|explained": "64/64",
+        "recall:BurrowAlternate|explained": "6/6",
+        "recall:DeadRootsLineArea|spawnExplained": "6/6",
+        "recall:DireThornsProjectile|spawnExplained": "66/66",
+        "recall:EntanglingRootsBuff|explained": "15/16",
+        "recall:FlyingStun|explained": "14/14",
+        "recall:Immobilize|explained": "19/19",
+        "recall:Knockback|explained": "50/50",
+        "recall:RecastBuff|explained": "17/17",
+        "recall:RootClawControlBuff|explained": "22/29",
+        "recall:RootClawKnockback|explained": "8/8",
+        "recall:Slow|explained": "12/14"
+      }
+    }
+  ],
+  "checks": {
+    "(host: hit countered by the target)|DireThornsProjectile ApplyBuff": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "(host: hit countered by the target)|DireThornsProjectile Damage": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "(host: hit countered by the target)|DireThornsProjectile Energy": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "(host: hit countered by the target)|EntanglingRootsProjectile ApplyBuff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(host: hit countered by the target)|EntanglingRootsProjectile Damage": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(host: hit countered by the target)|EntanglingRootsProjectile Energy": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(host: hit countered by the target)|RootClaw Damage": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(host: hit countered by the target)|RootClaw Energy": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(host: hit countered by the target)|RootClawSecond Damage": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(host: hit countered by the target)|RootClawSecond Energy": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(host: hit countered by the target)|RootClawThird Damage": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(host: hit countered by the target)|RootClawThird Energy": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(host: hit countered by the target)|RootClawThird Knockback": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(host: hit countered by the target)|WhiplashAlternate ApplyBuff": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "(host: hit countered by the target)|WhiplashAlternate Damage": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "(host: hit countered by the target)|WhiplashAlternate Knockback": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "(mixed)|damage": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "(none predicted)|damage": {
+      "n": 14,
+      "pass": 0,
+      "rate": 0
+    },
+    "(none predicted)|energy": {
+      "n": 61,
+      "pass": 0,
+      "rate": 0
+    },
+    "(not visible to the recorder)|BurrowAlternate buff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(not visible to the recorder)|DeadRootsLineArea buff": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "(not visible to the recorder)|DireThornsProjectile buff": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "(not visible to the recorder)|EntanglingRootsProjectile buff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(not visible to the recorder)|EvilClutch buff": {
+      "n": 9,
+      "pass": 9,
+      "rate": 100
+    },
+    "(not visible to the recorder)|RootClawThird buff": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "(not visible to the recorder)|RootNetworkSelfBuff buff": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "(not visible to the recorder)|WhiplashAlternate buff": {
+      "n": 12,
+      "pass": 12,
+      "rate": 100
+    },
+    "BarbedHuskBuff|shield(self)": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "Barbs|damage": {
+      "n": 153,
+      "pass": 144,
+      "rate": 94.12
+    },
+    "Barbs|endTickRecall": {
+      "n": 36,
+      "pass": 33,
+      "rate": 91.67
+    },
+    "Barbs|heal": {
+      "n": 163,
+      "pass": 154,
+      "rate": 94.48
+    },
+    "Barbs|removeSelf:LastTick": {
+      "n": 36,
+      "pass": 33,
+      "rate": 91.67
+    },
+    "BurrowAlternate|buff:FlyingStun": {
+      "n": 14,
+      "pass": 14,
+      "rate": 100
+    },
+    "BurrowAlternate|damage": {
+      "n": 11,
+      "pass": 11,
+      "rate": 100
+    },
+    "BurrowAlternate|duration:FlyingStun": {
+      "n": 14,
+      "pass": 14,
+      "rate": 100
+    },
+    "BurrowAlternate|energy": {
+      "n": 12,
+      "pass": 11,
+      "rate": 91.67
+    },
+    "DeadRootsLineArea|buff:Slow": {
+      "n": 15,
+      "pass": 12,
+      "rate": 80
+    },
+    "DeadRootsLineArea|damage": {
+      "n": 27,
+      "pass": 27,
+      "rate": 100
+    },
+    "DeadRootsLineArea|duration:Slow": {
+      "n": 12,
+      "pass": 12,
+      "rate": 100
+    },
+    "DeadRootsLineArea|endTickRecall": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "DeadRootsLineArea|removeSelf:LastTick": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "DeadRootsLineArea|slowFactor": {
+      "n": 12,
+      "pass": 12,
+      "rate": 100
+    },
+    "DeadRoots|buff:BurrowAlternate": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "DeadRoots|damage": {
+      "n": 8,
+      "pass": 7,
+      "rate": 87.5
+    },
+    "DeadRoots|duration:BurrowAlternate": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "DeadRoots|spawn:DeadRootsLineArea": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "DeadRoots|spawnStart:DeadRootsLineArea": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "DireThornsChannel|endTickRecall": {
+      "n": 31,
+      "pass": 31,
+      "rate": 100
+    },
+    "DireThornsChannel|removeSelf:LastTick": {
+      "n": 31,
+      "pass": 31,
+      "rate": 100
+    },
+    "DireThornsChannel|spawn:DireThornsProjectile": {
+      "n": 66,
+      "pass": 66,
+      "rate": 100
+    },
+    "DireThornsChannel|spawnRange:DireThornsProjectile": {
+      "n": 66,
+      "pass": 66,
+      "rate": 100
+    },
+    "DireThornsChannel|spawnStart:DireThornsProjectile": {
+      "n": 66,
+      "pass": 63,
+      "rate": 95.45
+    },
+    "DireThornsProjectile|buff:Barbs": {
+      "n": 35,
+      "pass": 34,
+      "rate": 97.14
+    },
+    "DireThornsProjectile|damage": {
+      "n": 37,
+      "pass": 37,
+      "rate": 100
+    },
+    "DireThornsProjectile|energy": {
+      "n": 37,
+      "pass": 35,
+      "rate": 94.59
+    },
+    "DireThornsProjectile|flight:hit": {
+      "n": 39,
+      "pass": 38,
+      "rate": 97.44
+    },
+    "DireThornsProjectile|flight:other(consistent)": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "DireThornsProjectile|flight:rangeEnd": {
+      "n": 22,
+      "pass": 21,
+      "rate": 95.45
+    },
+    "DireThornsProjectile|flight:untargetedRemovalIsComponentHit": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "DireThornsProjectile|flight:wall": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "EntanglingRootsBuff|damage": {
+      "n": 47,
+      "pass": 47,
+      "rate": 100
+    },
+    "EntanglingRootsBuff|endTickRecall": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "EntanglingRootsBuff|heal": {
+      "n": 48,
+      "pass": 47,
+      "rate": 97.92
+    },
+    "EntanglingRootsBuff|removeSelf:LastTick": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "EntanglingRootsBuff|shield(other)": {
+      "n": 16,
+      "pass": 15,
+      "rate": 93.75
+    },
+    "EntanglingRootsProjectile|buff:EntanglingRootsBuff": {
+      "n": 15,
+      "pass": 15,
+      "rate": 100
+    },
+    "EntanglingRootsProjectile|damage": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "EntanglingRootsProjectile|energy": {
+      "n": 13,
+      "pass": 12,
+      "rate": 92.31
+    },
+    "EntanglingRootsProjectile|flight:other(consistent)": {
+      "n": 17,
+      "pass": 17,
+      "rate": 100
+    },
+    "EntanglingRootsProjectile|flight:rangeEnd": {
+      "n": 10,
+      "pass": 10,
+      "rate": 100
+    },
+    "EntanglingRootsProjectile|flight:untargetedRemovalIsComponentHit": {
+      "n": 17,
+      "pass": 17,
+      "rate": 100
+    },
+    "EntanglingRootsProjectile|flight:wall": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "EvilClutch|buff:Immobilize": {
+      "n": 19,
+      "pass": 19,
+      "rate": 100
+    },
+    "EvilClutch|buff:RecastBuff": {
+      "n": 18,
+      "pass": 17,
+      "rate": 94.44
+    },
+    "EvilClutch|damage": {
+      "n": 22,
+      "pass": 22,
+      "rate": 100
+    },
+    "EvilClutch|duration:Immobilize": {
+      "n": 19,
+      "pass": 19,
+      "rate": 100
+    },
+    "EvilClutch|duration:Knockback": {
+      "n": 19,
+      "pass": 19,
+      "rate": 100
+    },
+    "EvilClutch|duration:RecastBuff": {
+      "n": 17,
+      "pass": 17,
+      "rate": 100
+    },
+    "EvilClutch|endTickRecall": {
+      "n": 32,
+      "pass": 28,
+      "rate": 87.5
+    },
+    "EvilClutch|energy": {
+      "n": 22,
+      "pass": 19,
+      "rate": 86.36
+    },
+    "EvilClutch|hand:position\u003c=0.25": {
+      "n": 582,
+      "pass": 581,
+      "rate": 99.83
+    },
+    "EvilClutch|knockback:Knockback": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "EvilClutch|knockback:targetWithin0.35": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "EvilClutch|removeSelf:Despawn": {
+      "n": 30,
+      "pass": 28,
+      "rate": 93.33
+    },
+    "LurkerUpgrade|duration(cast BurrowAlternate)": {
+      "n": 18,
+      "pass": 18,
+      "rate": 100
+    },
+    "RootClawSecond|damage": {
+      "n": 11,
+      "pass": 11,
+      "rate": 100
+    },
+    "RootClawSecond|energy": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "RootClawSecond|melee:targetsHit": {
+      "n": 39,
+      "pass": 38,
+      "rate": 97.44
+    },
+    "RootClawThird|buff:RootClawControlBuff": {
+      "n": 29,
+      "pass": 22,
+      "rate": 75.86
+    },
+    "RootClawThird|damage": {
+      "n": 9,
+      "pass": 9,
+      "rate": 100
+    },
+    "RootClawThird|duration:RootClawControlBuff": {
+      "n": 22,
+      "pass": 22,
+      "rate": 100
+    },
+    "RootClawThird|duration:RootClawKnockback": {
+      "n": 8,
+      "pass": 6,
+      "rate": 75
+    },
+    "RootClawThird|energy": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "RootClawThird|knockback:RootClawKnockback": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "RootClawThird|knockback:targetWithin0.35": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "RootClawThird|melee:targetsHit": {
+      "n": 29,
+      "pass": 28,
+      "rate": 96.55
+    },
+    "RootClaw|damage": {
+      "n": 15,
+      "pass": 15,
+      "rate": 100
+    },
+    "RootClaw|energy": {
+      "n": 12,
+      "pass": 12,
+      "rate": 100
+    },
+    "RootClaw|melee:targetsHit": {
+      "n": 47,
+      "pass": 46,
+      "rate": 97.87
+    },
+    "WhiplashAlternate|buff:Barbs": {
+      "n": 31,
+      "pass": 30,
+      "rate": 96.77
+    },
+    "WhiplashAlternate|damage": {
+      "n": 30,
+      "pass": 28,
+      "rate": 93.33
+    },
+    "WhiplashAlternate|duration:Knockback": {
+      "n": 30,
+      "pass": 30,
+      "rate": 100
+    },
+    "WhiplashAlternate|endTickRecall": {
+      "n": 15,
+      "pass": 15,
+      "rate": 100
+    },
+    "WhiplashAlternate|knockback:Knockback": {
+      "n": 31,
+      "pass": 30,
+      "rate": 96.77
+    },
+    "WhiplashAlternate|knockback:targetWithin0.35": {
+      "n": 30,
+      "pass": 30,
+      "rate": 100
+    },
+    "WhiplashAlternate|removeSelf:LastTick": {
+      "n": 15,
+      "pass": 15,
+      "rate": 100
+    },
+    "recall:Barbs|explained": {
+      "n": 64,
+      "pass": 64,
+      "rate": 100
+    },
+    "recall:BurrowAlternate|explained": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "recall:DeadRootsLineArea|spawnExplained": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "recall:DireThornsProjectile|spawnExplained": {
+      "n": 66,
+      "pass": 66,
+      "rate": 100
+    },
+    "recall:EntanglingRootsBuff|explained": {
+      "n": 16,
+      "pass": 15,
+      "rate": 93.75
+    },
+    "recall:FlyingStun|explained": {
+      "n": 14,
+      "pass": 14,
+      "rate": 100
+    },
+    "recall:Immobilize|explained": {
+      "n": 19,
+      "pass": 19,
+      "rate": 100
+    },
+    "recall:Knockback|explained": {
+      "n": 50,
+      "pass": 50,
+      "rate": 100
+    },
+    "recall:RecastBuff|explained": {
+      "n": 17,
+      "pass": 17,
+      "rate": 100
+    },
+    "recall:RootClawControlBuff|explained": {
+      "n": 29,
+      "pass": 22,
+      "rate": 75.86
+    },
+    "recall:RootClawKnockback|explained": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "recall:Slow|explained": {
+      "n": 14,
+      "pass": 12,
+      "rate": 85.71
+    }
+  },
+  "distributions": {
+    "DeadRoots -\u003e DeadRootsLineArea start error (m)": {
+      "n": 6,
+      "median": 0.009,
+      "p90": 0.012,
+      "min": 0.004,
+      "max": 0.012
+    },
+    "DireThornsChannel -\u003e DireThornsProjectile start error (m)": {
+      "n": 66,
+      "median": 0.008,
+      "p90": 0.012,
+      "min": 0.001,
+      "max": 0.298
+    },
+    "DireThornsProjectile untargeted removal - component hit (ms)": {
+      "n": 2,
+      "median": 0,
+      "p90": 0,
+      "min": 0,
+      "max": 0
+    },
+    "EntanglingRootsProjectile untargeted removal - component hit (ms)": {
+      "n": 17,
+      "median": 0,
+      "p90": 0,
+      "min": 0,
+      "max": 0
+    },
+    "EvilClutch hand position error (m)": {
+      "n": 582,
+      "median": 0.015,
+      "p90": 0.069,
+      "min": 0,
+      "max": 0.257
+    },
+    "EvilClutch knockback TargetPosition error, P0 post-move (m)": {
+      "n": 20,
+      "median": 0.025,
+      "p90": 0.083,
+      "min": 0.002,
+      "max": 0.088
+    },
+    "EvilClutch knockback TargetPosition error, P0 pre-move (m)": {
+      "n": 20,
+      "median": 0.025,
+      "p90": 0.083,
+      "min": 0.002,
+      "max": 0.088
+    },
+    "EvilClutch knockback distance predicted (m)": {
+      "n": 20,
+      "median": 6.621,
+      "p90": 9.902,
+      "min": 0.022,
+      "max": 10.14
+    },
+    "EvilClutch knockback |TargetPosition - P0post| recorded (m)": {
+      "n": 20,
+      "median": 6.614,
+      "p90": 9.88,
+      "min": 0.009,
+      "max": 10.134
+    },
+    "EvilClutch knockback |owner - TargetPosition| recorded (m)": {
+      "n": 20,
+      "median": 1.285,
+      "p90": 1.669,
+      "min": 1.252,
+      "max": 1.832
+    },
+    "RootClawThird LerpFactor - |TP-P0|/MaxLerpRange": {
+      "n": 8,
+      "median": 0.002,
+      "p90": 0.006,
+      "min": -0.044,
+      "max": 0.006
+    },
+    "RootClawThird knockback TargetPosition error, P0 post-move (m)": {
+      "n": 8,
+      "median": 0.108,
+      "p90": 0.12,
+      "min": 0.003,
+      "max": 0.12
+    },
+    "RootClawThird knockback TargetPosition error, P0 pre-move (m)": {
+      "n": 8,
+      "median": 0.068,
+      "p90": 0.11,
+      "min": 0.012,
+      "max": 0.11
+    },
+    "RootClawThird knockback distance predicted (m)": {
+      "n": 8,
+      "median": 1.923,
+      "p90": 2.395,
+      "min": 0.007,
+      "max": 2.395
+    },
+    "RootClawThird knockback |TargetPosition - P0post| recorded (m)": {
+      "n": 8,
+      "median": 1.811,
+      "p90": 2.506,
+      "min": 0.004,
+      "max": 2.506
+    },
+    "RootClawThird knockback |owner - TargetPosition| recorded (m)": {
+      "n": 8,
+      "median": 1.304,
+      "p90": 1.313,
+      "min": 1.193,
+      "max": 1.313
+    },
+    "WhiplashAlternate knockback TargetPosition error, P0 post-move (m)": {
+      "n": 30,
+      "median": 0.175,
+      "p90": 0.191,
+      "min": 0.161,
+      "max": 0.307
+    },
+    "WhiplashAlternate knockback TargetPosition error, P0 pre-move (m)": {
+      "n": 30,
+      "median": 0.177,
+      "p90": 0.275,
+      "min": 0.047,
+      "max": 0.307
+    },
+    "WhiplashAlternate knockback distance predicted (m)": {
+      "n": 30,
+      "median": 0.35,
+      "p90": 0.35,
+      "min": 0.35,
+      "max": 0.35
+    },
+    "WhiplashAlternate knockback |TargetPosition - P0post| recorded (m)": {
+      "n": 30,
+      "median": 0.399,
+      "p90": 0.531,
+      "min": 0.188,
+      "max": 0.652
+    },
+    "WhiplashAlternate knockback |owner - TargetPosition| recorded (m)": {
+      "n": 30,
+      "median": 2.688,
+      "p90": 3.092,
+      "min": 1.465,
+      "max": 3.227
+    },
+    "grip diag: gripped Alchemist |owner-target| post-move (m)": {
+      "n": 1,
+      "median": 3.534,
+      "p90": 3.534,
+      "min": 3.534,
+      "max": 3.534
+    },
+    "grip diag: gripped Alchemist |owner-target| pre-move (m)": {
+      "n": 1,
+      "median": 3.595,
+      "p90": 3.595,
+      "min": 3.595,
+      "max": 3.595
+    },
+    "grip diag: gripped ArenaDummy |owner-target| post-move (m)": {
+      "n": 9,
+      "median": 1.802,
+      "p90": 2.32,
+      "min": 1.396,
+      "max": 2.32
+    },
+    "grip diag: gripped ArenaDummy |owner-target| pre-move (m)": {
+      "n": 9,
+      "median": 1.816,
+      "p90": 2.345,
+      "min": 1.396,
+      "max": 2.345
+    },
+    "grip diag: gripped Ravener |owner-target| post-move (m)": {
+      "n": 7,
+      "median": 2.574,
+      "p90": 3.804,
+      "min": 1.294,
+      "max": 3.804
+    },
+    "grip diag: gripped Ravener |owner-target| pre-move (m)": {
+      "n": 7,
+      "median": 2.672,
+      "p90": 3.686,
+      "min": 1.293,
+      "max": 3.686
+    },
+    "grip diag: gripped RiteOfBonesObject |owner-target| post-move (m)": {
+      "n": 1,
+      "median": 3.206,
+      "p90": 3.206,
+      "min": 3.206,
+      "max": 3.206
+    },
+    "grip diag: gripped RiteOfBonesObject |owner-target| pre-move (m)": {
+      "n": 1,
+      "median": 3.209,
+      "p90": 3.209,
+      "min": 3.209,
+      "max": 3.209
+    },
+    "grip diag: not gripped ArenaDummy |owner-target| post-move (m)": {
+      "n": 6,
+      "median": 2.188,
+      "p90": 2.642,
+      "min": 1.417,
+      "max": 2.642
+    },
+    "grip diag: not gripped ArenaDummy |owner-target| pre-move (m)": {
+      "n": 6,
+      "median": 2.171,
+      "p90": 2.629,
+      "min": 1.432,
+      "max": 2.629
+    },
+    "grip diag: not gripped Ravener |owner-target| post-move (m)": {
+      "n": 1,
+      "median": 1.291,
+      "p90": 1.291,
+      "min": 1.291,
+      "max": 1.291
+    },
+    "grip diag: not gripped Ravener |owner-target| pre-move (m)": {
+      "n": 1,
+      "median": 1.281,
+      "p90": 1.281,
+      "min": 1.281,
+      "max": 1.281
+    },
+    "heal ratio dHealth/predicted (Barbs)": {
+      "n": 141,
+      "median": 1,
+      "p90": 1,
+      "min": 0,
+      "max": 1
+    },
+    "heal ratio dHealth/predicted (EntanglingRootsBuff)": {
+      "n": 42,
+      "median": 1,
+      "p90": 1,
+      "min": 0.167,
+      "max": 1
+    }
+  },
+  "failures": {
+    "(none predicted)|energy": [
+      "261124-055058 t452 dEnergy 6 predicted 0",
+      "261124-055058 t473 dEnergy 6 predicted 0",
+      "261124-055058 t497 dEnergy 6 predicted 0",
+      "261124-055058 t521 dEnergy 6 predicted 0",
+      "261124-055058 t542 dEnergy 6 predicted 0",
+      "261124-055058 t566 dEnergy 6 predicted 0",
+      "261124-055058 t590 dEnergy 6 predicted 0",
+      "261124-055058 t611 dEnergy 6 predicted 0",
+      "261124-055058 t635 dEnergy 6 predicted 0",
+      "261124-055058 t659 dEnergy 6 predicted 0",
+      "261124-055058 t883 dEnergy 6 predicted 0",
+      "261124-055058 t904 dEnergy 6 predicted 0"
+    ],
+    "RootClawThird|buff:RootClawControlBuff": [
+      "261124-055058 t497 predicted RootClawControlBuff on 20:1 ownerDist 0.00 targetBuffs [ArenaInventoryManagerBuff] (grip); recorded owned spawns this tick: ",
+      "261124-055058 t635 predicted RootClawControlBuff on 20:1 ownerDist 0.00 targetBuffs [ArenaInventoryManagerBuff] (grip); recorded owned spawns this tick: ",
+      "261124-055058 t3517 predicted RootClawControlBuff on 20:1 ownerDist 0.00 targetBuffs [ArenaInventoryManagerBuff,ToxicBoltDebuff,GradualSlow,Static] (grip); recorded owned spawns this tick: ",
+      "261124-055058 t6686 predicted RootClawControlBuff on 18:2 ownerDist 0.00 targetBuffs [ArenaInventoryManagerBuff] (grip); recorded owned spawns this tick: ",
+      "261124-055058 t10210 predicted RootClawControlBuff on 604:2 ownerDist 0.00 targetBuffs [ArenaInventoryManagerBuff] (grip); recorded owned spawns this tick: ",
+      "261124-055058 t10348 predicted RootClawControlBuff on 604:2 ownerDist 0.00 targetBuffs [ArenaInventoryManagerBuff] (grip); recorded owned spawns this tick: ",
+      "261124-055058 t14788 predicted RootClawControlBuff on 650:3 ownerDist 0.00 targetBuffs [ArenaInventoryManagerBuff] (grip); recorded owned spawns this tick: "
+    ],
+    "recall:RootClawControlBuff|explained": [
+      "261124-055058 t505 RootClawControlBuff on 20:1 ownerDist 0.00 ability RootClawThirdAbility duration 0.25",
+      "261124-055058 t643 RootClawControlBuff on 20:1 ownerDist 0.00 ability RootClawThirdAbility duration 0.25",
+      "261124-055058 t3525 RootClawControlBuff on 20:1 ownerDist 0.00 ability RootClawThirdAbility duration 0.25",
+      "261124-055058 t6694 RootClawControlBuff on 18:2 ownerDist 0.00 ability RootClawThirdAbility duration 0.25",
+      "261124-055058 t10218 RootClawControlBuff on 604:2 ownerDist 0.00 ability RootClawThirdAbility duration 0.25",
+      "261124-055058 t10356 RootClawControlBuff on 604:2 ownerDist 0.00 ability RootClawThirdAbility duration 0.25",
+      "261124-055058 t14796 RootClawControlBuff on 650:3 ownerDist 0.00 ability RootClawThirdAbility duration 0.25"
+    ],
+    "RootClaw|melee:targetsHit": [
+      "261124-055058 t952 recorded [106:1] predicted [108:1]"
+    ],
+    "(none predicted)|damage": [
+      "261124-055058 t2919 dDamage 8 predicted 0 []",
+      "261124-055058 t3210 dDamage 1.5 predicted 0 []",
+      "261124-055058 t4504 dDamage 1.5 predicted 0 []",
+      "261124-055058 t4829 dDamage 1.5 predicted 0 []",
+      "261124-055058 t5358 dDamage 1.5 predicted 0 []",
+      "261124-055058 t12045 dDamage 20 predicted 0 []",
+      "261124-055058 t12057 dDamage 20 predicted 0 []",
+      "261124-055058 t12072 dDamage 10 predicted 0 []",
+      "261124-055058 t12757 dDamage 1.5 predicted 0 []",
+      "261124-055058 t12816 dDamage 1.5 predicted 0 []",
+      "261124-055058 t13519 dDamage 1.5 predicted 0 []",
+      "261124-055058 t18517 dDamage 1.5 predicted 0 []"
+    ],
+    "EntanglingRootsBuff|shield(other)": [
+      "261124-055058 t2919 Shield 18 -\u003e 30 predicted +20 (root shield)"
+    ],
+    "recall:EntanglingRootsBuff|explained": [
+      "261124-055058 t2919 EntanglingRootsBuff on 32:1 ownerDist 6.46 ability EntanglingRootsAbility duration 2.20000004768372"
+    ],
+    "Barbs|damage": [
+      "261124-055058 t3209 dDamage 0 predicted 1.5 [Barbs:1.5(tick)]",
+      "261124-055058 t4503 dDamage 0 predicted 1.5 [Barbs:1.5(tick)]",
+      "261124-055058 t4828 dDamage 0 predicted 1.5 [Barbs:1.5(tick)]",
+      "261124-055058 t4887 dDamage 0 predicted 1.5 [Barbs:1.5(tick)]",
+      "261124-055058 t5357 dDamage 0 predicted 1.5 [Barbs:1.5(tick)]",
+      "261124-055058 t12756 dDamage 0 predicted 1.5 [Barbs:1.5(tick)]",
+      "261124-055058 t12815 dDamage 0 predicted 1.5 [Barbs:1.5(tick)]",
+      "261124-055058 t13518 dDamage 0 predicted 1.5 [Barbs:1.5(tick)]",
+      "261124-055058 t18516 dDamage 0 predicted 1.5 [Barbs:1.5(tick)]"
+    ],
+    "Barbs|heal": [
+      "261124-055058 t3209 dHealth 0 predicted 1.5 buffs on Thorn [ArenaInventoryManagerBuff]",
+      "261124-055058 t4503 dHealth 0 predicted 2.5 buffs on Thorn [ArenaInventoryManagerBuff,Panic]",
+      "261124-055058 t4828 dHealth 0 predicted 2 buffs on Thorn [ArenaInventoryManagerBuff,ToxicBoltDebuff]",
+      "261124-055058 t4887 dHealth 0 predicted 2 buffs on Thorn [ArenaInventoryManagerBuff,ToxicBoltDebuff,RecastBuff,WhiplashAlternate,Knockback,GradualSlow,Static]",
+      "261124-055058 t5357 dHealth 0 predicted 2.5 buffs on Thorn [ArenaInventoryManagerBuff,Static]",
+      "261124-055058 t12756 dHealth 0 predicted 2.5 buffs on Thorn [ArenaInventoryManagerBuff]",
+      "261124-055058 t12815 dHealth 0 predicted 2.5 buffs on Thorn [ArenaInventoryManagerBuff,BurrowAlternate]",
+      "261124-055058 t13518 dHealth 0 predicted 2.5 buffs on Thorn [ArenaInventoryManagerBuff]",
+      "261124-055058 t18516 dHealth 0 predicted 2.5 buffs on Thorn [ArenaInventoryManagerBuff,Static]"
+    ],
+    "EvilClutch|endTickRecall": [
+      "261124-055058 t3986 payload ",
+      "261124-055058 t4528 payload ",
+      "261124-055058 t11194 payload ",
+      "261124-055058 t15611 payload "
+    ],
+    "DeadRootsLineArea|buff:Slow": [
+      "261124-055058 t4099 predicted Slow on 32:1 ownerDist 4.37 targetBuffs [ArenaInventoryManagerBuff,Ignite,Slow,ElectricShield] (Slow); recorded owned spawns this tick: EffectEventSpell-\u003e32:1,EffectEventSpell-\u003e494:1,Slow-\u003e26:1,EffectEventSpell-\u003e26:1",
+      "261124-055058 t4112 predicted Slow on 32:1 ownerDist 3.62 targetBuffs [ArenaInventoryManagerBuff,Ignite,Slow,ElectricShield] (Slow); recorded owned spawns this tick: EffectEventSpell-\u003e494:1,EffectEventSpell-\u003e32:1",
+      "261124-055058 t4125 predicted Slow on 32:1 ownerDist 3.69 targetBuffs [ArenaInventoryManagerBuff,Ignite,Slow,ElectricShield] (Slow); recorded owned spawns this tick: EffectEventSpell-\u003e494:1,EffectEventSpell-\u003e32:1"
+    ],
+    "EvilClutch|removeSelf:Despawn": [
+      "261124-055058 t4527 predicted Despawn removal of 648:1 not recorded this tick",
+      "261124-055058 t11193 predicted Despawn removal of 740:2 not recorded this tick"
+    ],
+    "Barbs|removeSelf:LastTick": [
+      "261124-055058 t4887 predicted LastTick removal of 688:1 not recorded this tick",
+      "261124-055058 t5357 predicted LastTick removal of 756:1 not recorded this tick",
+      "261124-055058 t12815 predicted LastTick removal of 301:3 not recorded this tick"
+    ],
+    "WhiplashAlternate|damage": [
+      "261124-055058 t4888 dDamage 6.2 predicted 4.67 [WhiplashAlternate:4.666667]",
+      "261124-055058 t17000 dDamage 0 predicted 4.67 [WhiplashAlternate:4.666667]"
+    ],
+    "Barbs|endTickRecall": [
+      "261124-055058 t4888 payload LastTick",
+      "261124-055058 t5358 payload LastTick",
+      "261124-055058 t12816 payload LastTick"
+    ],
+    "BurrowAlternate|energy": [
+      "261124-055058 t5912 dEnergy 12 predicted 18"
+    ],
+    "DireThornsChannel|spawnStart:DireThornsProjectile": [
+      "261124-055058 t5967 err 0.111 recorded {X:3.36 Y:-2.97} predicted {X:3.375331 Y:-3.080237}",
+      "261124-055058 t12421 err 0.298 recorded {X:14.05 Y:-1.76} predicted {X:14.04327 Y:-2.057704}",
+      "261124-055058 t12929 err 0.096 recorded {X:-3.22 Y:-0.59} predicted {X:-3.305527 Y:-0.5458125}"
+    ],
+    "RootClawSecond|melee:targetsHit": [
+      "261124-055058 t6593 recorded [71:2] predicted [67:2]"
+    ],
+    "EvilClutch|energy": [
+      "261124-055058 t8297 dEnergy 0 predicted 5",
+      "261124-055058 t12239 dEnergy 0 predicted 5",
+      "261124-055058 t13569 dEnergy 0 predicted 5"
+    ],
+    "EvilClutch|buff:RecastBuff": [
+      "261124-055058 t8622 predicted RecastBuff on 18:2 ownerDist 0.00 targetBuffs [] (Whiplash recast); recorded owned spawns this tick: Immobilize-\u003e54:2,Knockback-\u003e54:2,EffectEventSpell-\u003e54:2"
+    ],
+    "RootClawThird|melee:targetsHit": [
+      "261124-055058 t10210 recorded [632:2] predicted []"
+    ],
+    "recall:Slow|explained": [
+      "261124-055058 t11045 Slow on 624:2 ownerDist 6.91 ability 0 duration 3",
+      "261124-055058 t15886 Slow on 669:3 ownerDist 5.84 ability 0 duration 3"
+    ],
+    "EvilClutch|hand:position\u003c=0.25": [
+      "261124-055058 t12244 err 0.26 age 1121"
+    ],
+    "DireThornsProjectile|flight:rangeEnd": [
+      "261124-055058 t12450 recorded rangeEnd predicted Hit@418888 624:2"
+    ],
+    "DeadRoots|damage": [
+      "261124-055058 t12780 dDamage 0 predicted 16 [DeadRoots:16]"
+    ],
+    "DireThornsProjectile|buff:Barbs": [
+      "261124-055058 t14157 predicted Barbs on 624:2 ownerDist 8.87 targetBuffs [ArenaInventoryManagerBuff,Ignite]; recorded owned spawns this tick: "
+    ],
+    "EntanglingRootsBuff|heal": [
+      "261124-055058 t15973 dHealth 0.6 predicted 3.6 buffs on Thorn [ArenaInventoryManagerBuff,ToxicBoltDebuff,RecastBuff]"
+    ],
+    "RootClawThird|duration:RootClawKnockback": [
+      "261124-055058 t16370 recorded 0.319999992847443 predicted 0.31",
+      "261124-055058 t16440 recorded 0.189999997615814 predicted 0.2"
+    ],
+    "DireThornsProjectile|energy": [
+      "261124-055058 t16898 dEnergy 0 predicted 5",
+      "261124-055058 t18217 dEnergy 0 predicted 5"
+    ],
+    "WhiplashAlternate|knockback:Knockback": [
+      "261124-055058 t17000 predicted Knockback on 669:3 ownerDist 2.73 targetBuffs [ArenaInventoryManagerBuff,Knockback]; recorded owned spawns this tick: "
+    ],
+    "WhiplashAlternate|buff:Barbs": [
+      "261124-055058 t17000 predicted Barbs on 669:3 ownerDist 2.73 targetBuffs [ArenaInventoryManagerBuff,Knockback]; recorded owned spawns this tick: "
+    ],
+    "DireThornsProjectile|flight:hit": [
+      "261124-055058 t17129 recorded hit 669:3 predicted Hit@576018 669:3"
+    ],
+    "EntanglingRootsProjectile|energy": [
+      "261124-055058 t18276 dEnergy 0 predicted 8"
+    ]
+  },
+  "scripts": [
+    {
+      "script": "RootClawScript",
+      "types": [
+        "RootClaw",
+        "RootClawSecond",
+        "RootClawThird",
+        "RootClawExtended",
+        "RootClawExtendedSecond",
+        "RootClawExtendedThird"
+      ],
+      "mechanism": "Melee component hit list; hit: DamageList[chain index]+EnergyGain, Healing to allies hit; IsGrip: control buff on owner + RootClawKnockback pull (base+perDistance, LerpFactor); miss: control buff at claw end"
+    },
+    {
+      "script": "VolleyChannelScript",
+      "types": [
+        "DireThornsChannel",
+        "ThornBarrageChannel"
+      ],
+      "mechanism": "Channel buff; Ticks (TickOnImpact) each fire ProjectileType at owner+SpawnOffset along the aim; LastTick removal"
+    },
+    {
+      "script": "BarbProjectileScript",
+      "types": [
+        "DireThornsProjectile",
+        "ThornBarrageProjectile"
+      ],
+      "mechanism": "Projectile component flight; hit: Damage+EnergyGain, DebuffType Barbs"
+    },
+    {
+      "script": "RootProjectileScript",
+      "types": [
+        "EntanglingRootsProjectile",
+        "CreepingRootsProjectile"
+      ],
+      "mechanism": "Projectile component flight; hit: Damage+EnergyGain, DebuffType EntanglingRootsBuff"
+    },
+    {
+      "script": "BarbsScript",
+      "types": [
+        "Barbs"
+      ],
+      "mechanism": "Ticks DoT: Damage/TickCount per (k+1)*D/n tick, Healing/TickCount to the owner; Parasitic Stems bonus"
+    },
+    {
+      "script": "EntangleScript",
+      "types": [
+        "EntanglingRootsBuff",
+        "LesserEntanglingRoots"
+      ],
+      "mechanism": "Root buff; ShieldAmount on the target; Ticks heal owner Healing/n (+Sap), Sinister Sap Damage/n to target; LastTick removal"
+    },
+    {
+      "script": "EvilClutchScript",
+      "types": [
+        "EvilClutch"
+      ],
+      "mechanism": "Hand at Position, PreWaitTime, returns at Speed; Strangling Grasp root at return start; contact: Damage+EnergyGain+pull (|owner-target|-IntededDistance, 0.08 s/m); Whiplash RecastBuff; DespawnRange removal"
+    },
+    {
+      "script": "WhiplashScript",
+      "types": [
+        "WhiplashAlternate"
+      ],
+      "mechanism": "PBAoE pulse buff; Ticks: enemies within Radius take Damage/n, knockback owner-\u003etarget, Barbs; LastTick removal"
+    },
+    {
+      "script": "BurrowScript",
+      "types": [
+        "BurrowAlternate"
+      ],
+      "mechanism": "Buff (Effects haste curves); end: eruption Radius hit Damage+EnergyGain(+Subterranean), FlyingStun DebuffDuration"
+    },
+    {
+      "script": "DeadRootsScript",
+      "types": [
+        "DeadRoots"
+      ],
+      "mechanism": "TravelBuff; AreaSpell trail at start; path Radius hit once: Damage; No Escape BurrowAlternate on arrival"
+    },
+    {
+      "script": "DeadRootsLineScript",
+      "types": [
+        "DeadRootsLineArea"
+      ],
+      "mechanism": "AreaObject trail line; Ticks deal Damage + Slow (DebuffFactor/DebuffDuration) to enemies inside; LastTick removal"
+    },
+    {
+      "script": "RootNetworkScript",
+      "types": [
+        "RootNetworkSelfBuff"
+      ],
+      "mechanism": "TravelBuff; allies within PullRadius get RootNetworkAllyBuff; arrival DamageRadius hit: Damage + FlyingStun"
+    },
+    {
+      "script": "BarbedHuskScript",
+      "types": [
+        "BarbedHuskBuff"
+      ],
+      "mechanism": "Buff: Shield +ShieldAmount on spawn; retaliation on holder hit needs a KitApi hook (exception)"
+    }
+  ],
+  "findings": [
+    "Only one v410 recording (261124-055058) has a Thorn: 4 champion entities (one per round), 252 attributed releases; rites Strangling Grasp, Lurker, Whiplash, No Escape, Sinister Sap on 242 releases. Barrage, Root Network hits, Barbed Husk retaliation, Branch Out, Creeping Roots, Parasitic Stems, Neurotoxin, Hamstring Briars, Subterranean, Fearsome Uprootal, Treacherous Roots, Regrowth, Acupuncture and Bramble Scramble have no v410 evidence.",
+    "Evil Clutch (ported TeamArenaClutch, confirmed): the hand waits PreWaitTime on the plain age (with the one-frame look-ahead every position is one 22 m/s step = 0.75 m ahead); return at Speed 22 toward the owner: hand Position within 0.25 m on 581/582 updates (median 0.015 m). Pull along the hand\u0027s heading by |owner - target| - IntededDistance from post-move poses: TargetPosition 20/20 within 0.35 m (median 0.025 m; along target-\u003eowner median 0.23 m, 12/20), Duration 19/19 (pre-move poses 10/19).",
+    "Root grip pull (ported TeamArenaGrip, confirmed): d = min(KnockbackRange, |owner - target| - owner radius - target radius), Duration = trunc2(KnockbackBaseDuration + KnockbackDurationPerDistance d) (6/8, 2 off by 0.01 s), LerpFactor = d / MaxLerpRange (residual median 0.002), TargetPosition 8/8 within 0.35 m.",
+    "Root grip selection is open: ArenaDummies and even the RiteOfBones orb are gripped (10 cases), but 6 dummy hits and 1 champion hit at overlapping distances are not; the control buff then appears at the claw end (MeleeLifeTime). Gripping any first hit scores 22/29 control buffs (champions only: 18/29).",
+    "Dire Thorns: projectiles start from the owner\u0027s post-move pose + Direction * SpawnOffset.y (median 0.008 m, 63/66 within 0.05 m; pre-move pose median 0.08 m, 9/66), at TickOnImpact times with the first on spawn+1; synced Range = Range - SpawnOffset.y (66/66).",
+    "Ticks amounts: Barbs, Whiplash and Entangle split the constant over TickCount (Barbs 4 x 1.5 = Damage 6, Whiplash 3 x 4.67 = 14, Entangle heal 4 x 4.5 = 16 + Sap 2); the Dead Roots trail deals its Damage 8 every tick (27/27). Ticks rule as Ashka: age + next frame \u003e= time - 0.5 ms (sweep: 0.5 ms best; -2/-5/-10/+5 ms and a previous-frame look-ahead worse). About 9 Barbs ticks still land one world tick later than predicted.",
+    "Damage and Health stats are sent with 0.1 precision (Whiplash 4.67 arrives as 4.6/4.7): stat checks use 0.11 tolerance.",
+    "Healing received is cut to 80% while Thorn carries Lucie\u0027s ToxicBoltDebuff (Barbs 2.5 -\u003e 2.0, Entangle 4.5 -\u003e 3.6; no constant declares it, ResistanceTypeFlag 64 is shared with Ignite/Static which do not cut healing). With that host rule: Barbs heal 154/163, Entangle heal 47/48.",
+    "Entangling Roots: ShieldAmount 20 is granted to the rooted enemy and the projectile\u0027s own Damage 8 lands on it the same tick (Shield +12; 15/16). Its projectile removal carries payload -613507725 with no Target; the Projectile component\u0027s own hit is on the same tick in 17/17 cases.",
+    "Hits on a target holding a counter self-buff (a buff type declaring the Triggered state: Freya\u0027s ElectricShield) are negated for Melee, Projectile and IsMeleeAttack sources (Whiplash 30/37 -\u003e 30/31, Root Claw, Dire Thorns) but not for the Clutch hand, the Dead Roots trail or (once) Entangling Roots. Emulated in the gate as host hit resolution (rows \u0027(host: hit countered by the target)\u0027).",
+    "Dead Roots: no path hit on the TravelBuff spawn tick (7/8 vs 6/8); trail spawned at the start pose (0.009 m); the trail Slow is re-created only when the target carries none from Thorn: a refreshed Slow outlives its synced Duration (0.5 s Slow removed after 0.95 s), 12/15 (the 3 misses are on a target holding ElectricShield).",
+    "Burrow eruption: Radius 1.45 + radius, Damage 14, EnergyGain 6 per enemy, FlyingStun 0.25 s; No Escape BurrowAlternate Duration 1.75 = 1.75 - 0.5 + Lurker 0.5 (6/6), cast Burrow 2.25 = 1.75 + Lurker 0.5.",
+    "RootClawThird Healing 6 is never seen on Thorn (0/7 owner Health rises on grip hits): treated as an ally heal (unverified; no ally was hit in v410)."
+  ],
+  "libraryRequests": [
+    "KitApi: a holder-hit hook (e.g. OnHolderHit(ctx, buff, attacker, amount, isMelee, isProjectile)) so buff scripts can react to their target taking a direct hit: Barbed Husk retaliation (Damage 10, Radius 4, MinimumTriggerTime 0.3, Acupuncture Barbs) is unscripted without it.",
+    "KitApi: KitEffect has no field for extra synced spawn state (RootClawKnockback LerpFactor, No Escape burrow IsLesserBurrow/DescentDuration); add a small StateBag payload on Spawn/Knockback/ApplyBuff effects.",
+    "KitApi: OnTick sees pre-move poses only; Thorn needs post-move poses for channel projectile starts and Clutch pulls (emitted from OnMoved, which works): document that effects emitted in OnMoved are applied on the same tick.",
+    "KitApi/host: an IKitContext query IsCountering(target, sourceType) (or the host filtering effects) for counter buffs; scripts that search targets themselves (WhiplashAlternate) cannot see counters today.",
+    "Effects/Vitals: ToxicBoltDebuff\u0027s healing-received x0.8 is not in data or any library; add it to the heal fold (gate-side host rule for now).",
+    "Effects/Strikes: counter buffs (types declaring the Triggered state, e.g. ElectricShield) negate Melee/Projectile/IsMeleeAttack hits before kit OnHit (not AreaObject/BaseObject hits); needs a library rule.",
+    "Movement: RootClawKnockback LerpBetweenCurves(ForceCurve, ForceCurve2, LerpFactor) motion stays a registered exception; the kit provides TargetPosition, Duration and LerpFactor.",
+    "Projectile: DeadRootsLineArea projectile blocking (ProjectileBlockRadius 1.6, DestroyProjectileDistance 0.8, CustomCollisionCheck) and EntanglingRootsProjectile guideContact remain Projectile-library exceptions.",
+    "Shared Ticks helper: Ashka and Thorn kits each carry a copy; move it to a library (e.g. Effects) once the ~3% late TickOnImpact=False ticks (Barbs) are understood."
+  ],
+  "notScored": "Rows \u0027(not visible to the recorder)\u0027 are predictions whose owner or target was out of the recording client\u0027s sight. \u0027(none predicted)\u0027 / \u0027(mixed)\u0027 rows are stat rises with no or several predicted causes. recall:* rows count recorded Thorn-owned buff spawns (cast objects excluded) explained by a prediction on the same tick."
+}

@@ -1,0 +1,620 @@
+{
+ "output": "Data host - v410 melee throw area tracks.jsonl",
+ "recordings": [
+  {
+   "recording": "261124-053721.clientreplay",
+   "missingReleases": 0,
+   "decodeErrors": {
+    "object trailing:Index was outside the bounds of the array.": 785,
+    "actor trailing:Index was outside the bounds of the array.": 416,
+    "object trailing:Index was out of range. Must be non-negative and less than the size of the collection.\r\nParameter name: startIndex": 134,
+    "actor trailing:Index was out of range. Must be non-negative and less than the size of the collection.\r\nParameter name: startIndex": 1
+   },
+   "snapshots": 19556,
+   "objects": 624
+  },
+  {
+   "recording": "261124-055058.clientreplay",
+   "missingReleases": 0,
+   "decodeErrors": {
+    "object trailing:Index was outside the bounds of the array.": 316,
+    "actor trailing:Index was outside the bounds of the array.": 319,
+    "actor trailing:Index was out of range. Must be non-negative and less than the size of the collection.\r\nParameter name: startIndex": 10,
+    "object trailing:Index was out of range. Must be non-negative and less than the size of the collection.\r\nParameter name: startIndex": 101
+   },
+   "snapshots": 19195,
+   "objects": 414
+  },
+  {
+   "recording": "261124-060238.clientreplay",
+   "missingReleases": 0,
+   "decodeErrors": {
+    "object trailing:Index was outside the bounds of the array.": 837,
+    "actor trailing:Index was outside the bounds of the array.": 426,
+    "actor trailing:Index was out of range. Must be non-negative and less than the size of the collection.\r\nParameter name: startIndex": 21,
+    "object trailing:Index was out of range. Must be non-negative and less than the size of the collection.\r\nParameter name: startIndex": 125
+   },
+   "snapshots": 24867,
+   "objects": 721
+  },
+  {
+   "recording": "261126-032744.clientreplay",
+   "missingReleases": 0,
+   "decodeErrors": {
+    "actor trailing:Index was outside the bounds of the array.": 107,
+    "object trailing:Index was outside the bounds of the array.": 42,
+    "object trailing:Index was out of range. Must be non-negative and less than the size of the collection.\r\nParameter name: startIndex": 22,
+    "actor trailing:Index was out of range. Must be non-negative and less than the size of the collection.\r\nParameter name: startIndex": 2
+   },
+   "snapshots": 2122,
+   "objects": 43
+  },
+  {
+   "recording": "260623-093850.clientreplay",
+   "missingReleases": 0,
+   "decodeErrors": {
+    "actor trailing:Index was outside the bounds of the array.": 66
+   },
+   "snapshots": 499,
+   "objects": 0
+  }
+ ],
+ "byObjectType": [
+  {
+   "objectTypeId": 2025831158,
+   "objectName": "ColdSnapArea",
+   "template": "AreaObject",
+   "attributed": false,
+   "objects": 48,
+   "removalClasses": {
+    "other": 48
+   },
+   "removalKeys": {
+    "-1711836732": 48
+   }
+  },
+  {
+   "objectTypeId": 1488851268,
+   "objectName": "FireWallLine",
+   "template": "AreaObject",
+   "attributed": false,
+   "objects": 26,
+   "removalClasses": {
+    "noPayload": 26
+   },
+   "removalKeys": {
+    "-": 26
+   }
+  },
+  {
+   "objectTypeId": 682287537,
+   "objectName": "CripplingGoo",
+   "template": "AreaObject",
+   "attributed": false,
+   "objects": 7,
+   "removalClasses": {
+    "noPayload": 7
+   },
+   "removalKeys": {
+    "-": 7
+   }
+  },
+  {
+   "objectTypeId": 833934912,
+   "objectName": "DeadRootsLineArea",
+   "template": "AreaObject",
+   "attributed": false,
+   "objects": 6,
+   "removalClasses": {
+    "other": 6
+   },
+   "removalKeys": {
+    "-1711836732": 6
+   }
+  },
+  {
+   "objectTypeId": 1774524171,
+   "objectName": "InfernalDisplacementLineArea",
+   "template": "AreaObject",
+   "attributed": false,
+   "objects": 4,
+   "removalClasses": {
+    "other": 4
+   },
+   "removalKeys": {
+    "-1711836732": 4
+   }
+  },
+  {
+   "objectTypeId": 2091585795,
+   "objectName": "AncestralSpirit",
+   "template": "AreaObject",
+   "attributed": false,
+   "objects": 3,
+   "removalClasses": {
+    "noPayload": 3
+   },
+   "removalKeys": {
+    "-": 3
+   }
+  },
+  {
+   "objectTypeId": 1155532040,
+   "objectName": "AstralBeamBuff",
+   "template": "Beam",
+   "attributed": true,
+   "objects": 17,
+   "removalClasses": {
+    "other": 17
+   },
+   "removalKeys": {
+    "-1335249111,-436697301": 16,
+    "-1133438167,-391347891,1117904551,1571808440,621683456": 1
+   }
+  },
+  {
+   "objectTypeId": 1576996439,
+   "objectName": "CrescentStrike",
+   "template": "Melee",
+   "attributed": true,
+   "objects": 158,
+   "removalClasses": {
+    "noPayload": 158
+   },
+   "removalKeys": {
+    "-": 158
+   }
+  },
+  {
+   "objectTypeId": 149552258,
+   "objectName": "SwordSlash",
+   "template": "Melee",
+   "attributed": true,
+   "objects": 110,
+   "removalClasses": {
+    "noPayload": 110
+   },
+   "removalKeys": {
+    "-": 110
+   }
+  },
+  {
+   "objectTypeId": 2102786788,
+   "objectName": "SwordSlashSecond",
+   "template": "Melee",
+   "attributed": true,
+   "objects": 84,
+   "removalClasses": {
+    "noPayload": 84
+   },
+   "removalKeys": {
+    "-": 84
+   }
+  },
+  {
+   "objectTypeId": 818600880,
+   "objectName": "CrescentStrikeCharged",
+   "template": "Melee",
+   "attributed": true,
+   "objects": 82,
+   "removalClasses": {
+    "noPayload": 82
+   },
+   "removalKeys": {
+    "-": 82
+   }
+  },
+  {
+   "objectTypeId": 1287632814,
+   "objectName": "BashCombo",
+   "template": "Melee",
+   "attributed": true,
+   "objects": 82,
+   "removalClasses": {
+    "noPayload": 82
+   },
+   "removalKeys": {
+    "-": 82
+   }
+  },
+  {
+   "objectTypeId": 222924065,
+   "objectName": "CrescentStrikeSecond",
+   "template": "Melee",
+   "attributed": true,
+   "objects": 77,
+   "removalClasses": {
+    "noPayload": 77
+   },
+   "removalKeys": {
+    "-": 77
+   }
+  },
+  {
+   "objectTypeId": 1712573697,
+   "objectName": "HammerOfJustice",
+   "template": "Melee",
+   "attributed": true,
+   "objects": 66,
+   "removalClasses": {
+    "noPayload": 66
+   },
+   "removalKeys": {
+    "-": 66
+   }
+  },
+  {
+   "objectTypeId": 930103120,
+   "objectName": "BashComboSecond",
+   "template": "Melee",
+   "attributed": true,
+   "objects": 59,
+   "removalClasses": {
+    "noPayload": 59
+   },
+   "removalKeys": {
+    "-": 59
+   }
+  },
+  {
+   "objectTypeId": 1385003140,
+   "objectName": "RootClaw",
+   "template": "Melee",
+   "attributed": true,
+   "objects": 47,
+   "removalClasses": {
+    "noPayload": 47
+   },
+   "removalKeys": {
+    "-": 47
+   }
+  },
+  {
+   "objectTypeId": 1990146786,
+   "objectName": "BashComboThird",
+   "template": "Melee",
+   "attributed": true,
+   "objects": 46,
+   "removalClasses": {
+    "noPayload": 46
+   },
+   "removalKeys": {
+    "-": 46
+   }
+  },
+  {
+   "objectTypeId": 7318554,
+   "objectName": "HammerOfJusticeCharged",
+   "template": "Melee",
+   "attributed": true,
+   "objects": 41,
+   "removalClasses": {
+    "noPayload": 41
+   },
+   "removalKeys": {
+    "-": 41
+   }
+  },
+  {
+   "objectTypeId": 290039574,
+   "objectName": "HammerOfJusticeSecond",
+   "template": "Melee",
+   "attributed": true,
+   "objects": 41,
+   "removalClasses": {
+    "noPayload": 41
+   },
+   "removalKeys": {
+    "-": 41
+   }
+  },
+  {
+   "objectTypeId": 787831847,
+   "objectName": "RootClawSecond",
+   "template": "Melee",
+   "attributed": true,
+   "objects": 39,
+   "removalClasses": {
+    "noPayload": 39
+   },
+   "removalKeys": {
+    "-": 39
+   }
+  },
+  {
+   "objectTypeId": 899973599,
+   "objectName": "RootClawThird",
+   "template": "Melee",
+   "attributed": true,
+   "objects": 29,
+   "removalClasses": {
+    "noPayload": 29
+   },
+   "removalKeys": {
+    "-": 29
+   }
+  },
+  {
+   "objectTypeId": 1270733915,
+   "objectName": "SlicingWinds",
+   "template": "Melee",
+   "attributed": true,
+   "objects": 14,
+   "removalClasses": {
+    "noPayload": 14
+   },
+   "removalKeys": {
+    "-": 14
+   }
+  },
+  {
+   "objectTypeId": 441688232,
+   "objectName": "ParryCounterattack",
+   "template": "Melee",
+   "attributed": false,
+   "objects": 11,
+   "removalClasses": {
+    "noPayload": 11
+   },
+   "removalKeys": {
+    "-": 11
+   }
+  },
+  {
+   "objectTypeId": 1543069697,
+   "objectName": "ChargedStrike",
+   "template": "Melee",
+   "attributed": true,
+   "objects": 10,
+   "removalClasses": {
+    "noPayload": 10
+   },
+   "removalKeys": {
+    "-": 10
+   }
+  },
+  {
+   "objectTypeId": 2092495072,
+   "objectName": "SpiritRift",
+   "template": "PBAoE",
+   "attributed": true,
+   "objects": 25,
+   "removalClasses": {
+    "noPayload": 25
+   },
+   "removalKeys": {
+    "-": 25
+   }
+  },
+  {
+   "objectTypeId": 1437969368,
+   "objectName": "SoulDrain",
+   "template": "PBAoE",
+   "attributed": true,
+   "objects": 11,
+   "removalClasses": {
+    "noPayload": 11
+   },
+   "removalKeys": {
+    "-": 11
+   }
+  },
+  {
+   "objectTypeId": 1860053912,
+   "objectName": "Sanctuary",
+   "template": "PBAoE",
+   "attributed": true,
+   "objects": 1,
+   "removalClasses": {
+    "noPayload": 1
+   },
+   "removalKeys": {
+    "-": 1
+   }
+  },
+  {
+   "objectTypeId": 668413932,
+   "objectName": "Sunlight",
+   "template": "Throw",
+   "attributed": true,
+   "objects": 190,
+   "removalClasses": {
+    "noPayload": 190
+   },
+   "removalKeys": {
+    "-": 190
+   }
+  },
+  {
+   "objectTypeId": 1998753723,
+   "objectName": "VolcanoEruption",
+   "template": "Throw",
+   "attributed": true,
+   "objects": 80,
+   "removalClasses": {
+    "noPayload": 80
+   },
+   "removalKeys": {
+    "-": 80
+   }
+  },
+  {
+   "objectTypeId": 455841885,
+   "objectName": "HolyLight",
+   "template": "Throw",
+   "attributed": true,
+   "objects": 78,
+   "removalClasses": {
+    "noPayload": 78
+   },
+   "removalKeys": {
+    "-": 78
+   }
+  },
+  {
+   "objectTypeId": 310784994,
+   "objectName": "LunarStrike",
+   "template": "Throw",
+   "attributed": true,
+   "objects": 66,
+   "removalClasses": {
+    "noPayload": 66
+   },
+   "removalKeys": {
+    "-": 66
+   }
+  },
+  {
+   "objectTypeId": 1671598994,
+   "objectName": "LesserLunarStrike",
+   "template": "Throw",
+   "attributed": true,
+   "objects": 58,
+   "removalClasses": {
+    "noPayload": 58
+   },
+   "removalKeys": {
+    "-": 58
+   }
+  },
+  {
+   "objectTypeId": 716903160,
+   "objectName": "ColdSnapThrow",
+   "template": "Throw",
+   "attributed": true,
+   "objects": 48,
+   "removalClasses": {
+    "noPayload": 48
+   },
+   "removalKeys": {
+    "-": 48
+   }
+  },
+  {
+   "objectTypeId": 777188908,
+   "objectName": "FireWall",
+   "template": "Throw",
+   "attributed": true,
+   "objects": 29,
+   "removalClasses": {
+    "noPayload": 29
+   },
+   "removalKeys": {
+    "-": 29
+   }
+  },
+  {
+   "objectTypeId": 815068150,
+   "objectName": "ClarityPotion",
+   "template": "Throw",
+   "attributed": true,
+   "objects": 27,
+   "removalClasses": {
+    "noPayload": 27
+   },
+   "removalKeys": {
+    "-": 27
+   }
+  },
+  {
+   "objectTypeId": 1277317045,
+   "objectName": "SheepTrick",
+   "template": "Throw",
+   "attributed": true,
+   "objects": 23,
+   "removalClasses": {
+    "noPayload": 23
+   },
+   "removalKeys": {
+    "-": 23
+   }
+  },
+  {
+   "objectTypeId": 780270201,
+   "objectName": "MirrorImageThrow",
+   "template": "Throw",
+   "attributed": false,
+   "objects": 20,
+   "removalClasses": {
+    "noPayload": 20
+   },
+   "removalKeys": {
+    "-": 20
+   }
+  },
+  {
+   "objectTypeId": 54369833,
+   "objectName": "PortalThrow",
+   "template": "Throw",
+   "attributed": true,
+   "objects": 16,
+   "removalClasses": {
+    "noPayload": 16
+   },
+   "removalKeys": {
+    "-": 16
+   }
+  },
+  {
+   "objectTypeId": 1254354767,
+   "objectName": "ThePrestigeThrow",
+   "template": "Throw",
+   "attributed": true,
+   "objects": 8,
+   "removalClasses": {
+    "noPayload": 8
+   },
+   "removalKeys": {
+    "-": 8
+   }
+  },
+  {
+   "objectTypeId": 1254357273,
+   "objectName": "CripplingGooThrow",
+   "template": "Throw",
+   "attributed": true,
+   "objects": 7,
+   "removalClasses": {
+    "noPayload": 7
+   },
+   "removalKeys": {
+    "-": 7
+   }
+  },
+  {
+   "objectTypeId": 932087512,
+   "objectName": "AegisOfValorInAirSpell",
+   "template": "Throw",
+   "attributed": false,
+   "objects": 6,
+   "removalClasses": {
+    "noPayload": 6
+   },
+   "removalKeys": {
+    "-": 6
+   }
+  },
+  {
+   "objectTypeId": 555071340,
+   "objectName": "Volcano",
+   "template": "Throw",
+   "attributed": true,
+   "objects": 2,
+   "removalClasses": {
+    "noPayload": 2
+   },
+   "removalKeys": {
+    "-": 2
+   }
+  }
+ ],
+ "byTemplate": {
+  "Melee": 996,
+  "Throw": 658,
+  "PBAoE": 37,
+  "Beam": 17,
+  "AreaObject": 94
+ },
+ "totalAttributed": 1671,
+ "totalUnattributed": 131
+}

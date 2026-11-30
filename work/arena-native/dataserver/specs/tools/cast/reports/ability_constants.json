@@ -1,0 +1,2470 @@
+{
+ "abilityCount": 416,
+ "constants": [
+  {
+   "constant": "Cooldown",
+   "type": "Float",
+   "default": "10",
+   "declaredBy": "Ability",
+   "nonDefault": 392,
+   "rule": "R5 cooldown",
+   "note": "cooldown length",
+   "distinctValues": 28,
+   "topValues": [
+    [
+     "0",
+     75
+    ],
+    [
+     "8",
+     73
+    ],
+    [
+     "1",
+     39
+    ],
+    [
+     "9",
+     33
+    ],
+    [
+     "15",
+     33
+    ],
+    [
+     "6",
+     27
+    ]
+   ]
+  },
+  {
+   "constant": "CastTime",
+   "type": "Float",
+   "default": "1",
+   "declaredBy": "Ability",
+   "nonDefault": 410,
+   "rule": "R2 windup",
+   "note": "windup, release tick",
+   "distinctValues": 25,
+   "topValues": [
+    [
+     "0.1",
+     134
+    ],
+    [
+     "0.3",
+     48
+    ],
+    [
+     "0.2",
+     42
+    ],
+    [
+     "0.4",
+     38
+    ],
+    [
+     "0.35",
+     38
+    ],
+    [
+     "0.5",
+     23
+    ]
+   ]
+  },
+  {
+   "constant": "CastObject",
+   "type": "GameObjectTypeId",
+   "default": "0",
+   "declaredBy": "Ability",
+   "nonDefault": 416,
+   "rule": "R2 windup",
+   "note": "object spawned at release",
+   "distinctValues": 389,
+   "topValues": [
+    [
+     "838548292",
+     3
+    ],
+    [
+     "1287632814",
+     2
+    ],
+    [
+     "2123050976",
+     2
+    ],
+    [
+     "930103120",
+     2
+    ],
+    [
+     "1979935395",
+     2
+    ],
+    [
+     "1439786198",
+     2
+    ]
+   ]
+  },
+  {
+   "constant": "CastEffect",
+   "type": "EffectAsset",
+   "default": "00000000000000000000000000000000",
+   "declaredBy": "Ability",
+   "nonDefault": 237,
+   "rule": "presentation",
+   "note": "",
+   "distinctValues": 170,
+   "topValues": [
+    [
+     "65a74671bd5ba9d4d85f3d72e3405818",
+     5
+    ],
+    [
+     "4cf003a6e994d7f4cac08d60b95dbbe2",
+     5
+    ],
+    [
+     "a2e832d93cdf38645b44290ab3a6ffbd",
+     4
+    ],
+    [
+     "d5a78f21e85b4a64db8f38ba11d5a66b",
+     4
+    ],
+    [
+     "78c0898bfd2bd3d4994ebcb8eec2bc14",
+     4
+    ],
+    [
+     "be2cf56dd2b41f947bb5216b15c01ef0",
+     4
+    ]
+   ]
+  },
+  {
+   "constant": "GlobalCooldown",
+   "type": "Float",
+   "default": "0.2",
+   "declaredBy": "Ability",
+   "nonDefault": 107,
+   "rule": "R6 GCD",
+   "note": "lockout after any cast",
+   "distinctValues": 5,
+   "topValues": [
+    [
+     "0",
+     98
+    ],
+    [
+     "0.1",
+     5
+    ],
+    [
+     "0.3",
+     2
+    ],
+    [
+     "0.4",
+     1
+    ],
+    [
+     "0.25",
+     1
+    ]
+   ]
+  },
+  {
+   "constant": "CanInterruptOnMove",
+   "type": "Bool",
+   "default": "False",
+   "declaredBy": "Ability",
+   "nonDefault": 10,
+   "rule": "R14 interrupt",
+   "note": "cast cancels when moving",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "True",
+     10
+    ]
+   ]
+  },
+  {
+   "constant": "EnergyCost",
+   "type": "Float",
+   "default": "0",
+   "declaredBy": "Ability",
+   "nonDefault": 120,
+   "rule": "R10 energy",
+   "note": "EX / ultimate cost",
+   "distinctValues": 3,
+   "topValues": [
+    [
+     "25",
+     88
+    ],
+    [
+     "100",
+     29
+    ],
+    [
+     "50",
+     3
+    ]
+   ]
+  },
+  {
+   "constant": "CastAnimation",
+   "type": "AnimationAsset",
+   "default": "00000000000000000000000000000000",
+   "declaredBy": "Ability",
+   "nonDefault": 396,
+   "rule": "presentation",
+   "note": "",
+   "distinctValues": 278,
+   "topValues": [
+    [
+     "de87694bdf755174884cb484b1393469",
+     5
+    ],
+    [
+     "4dee7d2730bbb2f45a9465b41d07bf26",
+     4
+    ],
+    [
+     "5be6a5e5f57643b47b5205dd34e66291",
+     4
+    ],
+    [
+     "1fa573681a0c60548a558805103f4a19",
+     4
+    ],
+    [
+     "cdec9ce5efa24294d9bbebd1c60e583a",
+     4
+    ],
+    [
+     "af1f3c943f7df884ba725b05268b419b",
+     3
+    ]
+   ]
+  },
+  {
+   "constant": "Priority",
+   "type": "Int",
+   "default": "0",
+   "declaredBy": "Ability",
+   "nonDefault": 302,
+   "rule": "R14 interrupt",
+   "note": "cast priority",
+   "distinctValues": 6,
+   "topValues": [
+    [
+     "1",
+     97
+    ],
+    [
+     "4",
+     90
+    ],
+    [
+     "3",
+     66
+    ],
+    [
+     "2",
+     31
+    ],
+    [
+     "5",
+     16
+    ],
+    [
+     "6",
+     2
+    ]
+   ]
+  },
+  {
+   "constant": "PostCastTime",
+   "type": "Float",
+   "default": "0.2",
+   "declaredBy": "Ability",
+   "nonDefault": 261,
+   "rule": "R3 post-cast",
+   "note": "post-cast length",
+   "distinctValues": 15,
+   "topValues": [
+    [
+     "0.1",
+     86
+    ],
+    [
+     "0.3",
+     62
+    ],
+    [
+     "0.25",
+     25
+    ],
+    [
+     "0.4",
+     23
+    ],
+    [
+     "0",
+     16
+    ],
+    [
+     "0.15",
+     15
+    ]
+   ]
+  },
+  {
+   "constant": "HoverFlags",
+   "type": "EnumValue",
+   "default": "-1460607196 0",
+   "declaredBy": "Ability",
+   "nonDefault": 0,
+   "rule": "unmapped",
+   "note": "",
+   "distinctValues": 0,
+   "topValues": []
+  },
+  {
+   "constant": "CanMoveWhileCasting",
+   "type": "Bool",
+   "default": "False",
+   "declaredBy": "Ability",
+   "nonDefault": 274,
+   "rule": "R12 movement",
+   "note": "move during windup",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "True",
+     274
+    ]
+   ]
+  },
+  {
+   "constant": "Description",
+   "type": "LocalizationAsset",
+   "default": "00000000000000000000000000000000",
+   "declaredBy": "Ability",
+   "nonDefault": 416,
+   "rule": "presentation",
+   "note": "",
+   "distinctValues": 291,
+   "topValues": [
+    [
+     "023e5919087048258cac4456122e9912",
+     7
+    ],
+    [
+     "9ed4a931ee4b4488bcee585019a3b8bf",
+     6
+    ],
+    [
+     "3e65bc0efc58478bb0e6bcb2fdd4497c",
+     6
+    ],
+    [
+     "900f933b1869480b9582ce1cf33c04fa",
+     6
+    ],
+    [
+     "04e34ac4af404532b73784d38d64fddd",
+     5
+    ],
+    [
+     "b64a29d953994439bbdaf02a2015aef4",
+     5
+    ]
+   ]
+  },
+  {
+   "constant": "Icon",
+   "type": "SpriteAsset",
+   "default": "00000000000000000000000000000000",
+   "declaredBy": "Ability",
+   "nonDefault": 416,
+   "rule": "presentation",
+   "note": "",
+   "distinctValues": 268,
+   "topValues": [
+    [
+     "d0e5b0a748bf56342afc7055c97d2a01",
+     11
+    ],
+    [
+     "eeca038a5331f5a4b9182859b7ca6789",
+     8
+    ],
+    [
+     "e7b20d2d14f0e98488d8162339e8ea35",
+     6
+    ],
+    [
+     "1efe674495ba41a4f8e3c5f6ca74ff81",
+     5
+    ],
+    [
+     "33d17ecd5a5773746b93a06b5a7269f8",
+     5
+    ],
+    [
+     "84d2d80696d41f94384763208ae0965d",
+     5
+    ]
+   ]
+  },
+  {
+   "constant": "HideCastBar",
+   "type": "Bool",
+   "default": "False",
+   "declaredBy": "Ability",
+   "nonDefault": 108,
+   "rule": "presentation",
+   "note": "",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "True",
+     108
+    ]
+   ]
+  },
+  {
+   "constant": "IsUltimateAbility",
+   "type": "Bool",
+   "default": "False",
+   "declaredBy": "Ability",
+   "nonDefault": 30,
+   "rule": "R10 energy",
+   "note": "ultimate gating",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "True",
+     30
+    ]
+   ]
+  },
+  {
+   "constant": "StopCloseToEnemies",
+   "type": "Bool",
+   "default": "False",
+   "declaredBy": "Ability",
+   "nonDefault": 61,
+   "rule": "R13 aim",
+   "note": "auto-stop near enemies (client move)",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "True",
+     61
+    ]
+   ]
+  },
+  {
+   "constant": "StopDistance",
+   "type": "Float",
+   "default": "0.2",
+   "declaredBy": "Ability",
+   "nonDefault": 61,
+   "rule": "R13 aim",
+   "note": "",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "0.25",
+     61
+    ]
+   ]
+  },
+  {
+   "constant": "StopConeAngle",
+   "type": "Float",
+   "default": "120",
+   "declaredBy": "Ability",
+   "nonDefault": 61,
+   "rule": "R13 aim",
+   "note": "",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "45",
+     61
+    ]
+   ]
+  },
+  {
+   "constant": "StopDistanceIncludeOwnerRadius",
+   "type": "Bool",
+   "default": "True",
+   "declaredBy": "Ability",
+   "nonDefault": 0,
+   "rule": "R13 aim",
+   "note": "",
+   "distinctValues": 0,
+   "topValues": []
+  },
+  {
+   "constant": "MoveSpeedFractionCasting",
+   "type": "Float",
+   "default": "0",
+   "declaredBy": "Ability",
+   "nonDefault": 291,
+   "rule": "R12 movement",
+   "note": "speed fraction during windup",
+   "distinctValues": 21,
+   "topValues": [
+    [
+     "1",
+     68
+    ],
+    [
+     "0.5",
+     35
+    ],
+    [
+     "0.8",
+     34
+    ],
+    [
+     "0.6",
+     31
+    ],
+    [
+     "0.3",
+     16
+    ],
+    [
+     "0.4",
+     16
+    ]
+   ]
+  },
+  {
+   "constant": "MoveOptions",
+   "type": "EnumValue",
+   "default": "-1093729460 4",
+   "declaredBy": "Ability",
+   "nonDefault": 48,
+   "rule": "R12 movement",
+   "note": "movement mode flags",
+   "distinctValues": 3,
+   "topValues": [
+    [
+     "-1093729460 12",
+     33
+    ],
+    [
+     "-1093729460 2",
+     10
+    ],
+    [
+     "-1093729460 0",
+     5
+    ]
+   ]
+  },
+  {
+   "constant": "InterruptChanneling",
+   "type": "Bool",
+   "default": "False",
+   "declaredBy": "Ability",
+   "nonDefault": 171,
+   "rule": "R14 interrupt",
+   "note": "ability interrupts a channel",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "True",
+     171
+    ]
+   ]
+  },
+  {
+   "constant": "EXAbility",
+   "type": "GameObjectTypeId",
+   "default": "0",
+   "declaredBy": "Ability",
+   "nonDefault": 85,
+   "rule": "R10 energy",
+   "note": "EX variant ability id",
+   "distinctValues": 56,
+   "topValues": [
+    [
+     "1333545630",
+     4
+    ],
+    [
+     "1082960778",
+     4
+    ],
+    [
+     "1448095591",
+     4
+    ],
+    [
+     "1783636229",
+     3
+    ],
+    [
+     "1302435751",
+     3
+    ],
+    [
+     "422187493",
+     2
+    ]
+   ]
+  },
+  {
+   "constant": "AbilityNext",
+   "type": "GameObjectTypeId",
+   "default": "0",
+   "declaredBy": "Ability",
+   "nonDefault": 59,
+   "rule": "R7 chain",
+   "note": "next ability in combo",
+   "distinctValues": 56,
+   "topValues": [
+    [
+     "1183138650",
+     3
+    ],
+    [
+     "771796668",
+     2
+    ],
+    [
+     "900255186",
+     1
+    ],
+    [
+     "1414514524",
+     1
+    ],
+    [
+     "440263424",
+     1
+    ],
+    [
+     "760884262",
+     1
+    ]
+   ]
+  },
+  {
+   "constant": "AbilityResetTime",
+   "type": "Float",
+   "default": "0",
+   "declaredBy": "Ability",
+   "nonDefault": 75,
+   "rule": "R7 chain",
+   "note": "window before chain resets",
+   "distinctValues": 11,
+   "topValues": [
+    [
+     "2",
+     24
+    ],
+    [
+     "1.2",
+     13
+    ],
+    [
+     "0.7",
+     12
+    ],
+    [
+     "1",
+     11
+    ],
+    [
+     "0.5",
+     3
+    ],
+    [
+     "0.75",
+     3
+    ]
+   ]
+  },
+  {
+   "constant": "EXSharedCooldown",
+   "type": "Bool",
+   "default": "True",
+   "declaredBy": "Ability",
+   "nonDefault": 62,
+   "rule": "R10 energy",
+   "note": "EX shares base cooldown",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "False",
+     62
+    ]
+   ]
+  },
+  {
+   "constant": "IsOut",
+   "type": "Bool",
+   "default": "False",
+   "declaredBy": "Ability",
+   "nonDefault": 159,
+   "rule": "R11 side effects",
+   "note": "",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "True",
+     159
+    ]
+   ]
+  },
+  {
+   "constant": "DamageEffectType",
+   "type": "EnumValue",
+   "default": "1760208226 0",
+   "declaredBy": "Ability",
+   "nonDefault": 252,
+   "rule": "unmapped",
+   "note": "",
+   "distinctValues": 11,
+   "topValues": [
+    [
+     "1760208226 10",
+     61
+    ],
+    [
+     "1760208226 30",
+     42
+    ],
+    [
+     "1760208226 31",
+     40
+    ],
+    [
+     "1760208226 11",
+     31
+    ],
+    [
+     "1760208226 21",
+     28
+    ],
+    [
+     "1760208226 20",
+     16
+    ]
+   ]
+  },
+  {
+   "constant": "CanBeSpellBlocked",
+   "type": "Bool",
+   "default": "True",
+   "declaredBy": "Ability",
+   "nonDefault": 0,
+   "rule": "R11 side effects",
+   "note": "",
+   "distinctValues": 0,
+   "topValues": []
+  },
+  {
+   "constant": "InterruptLowerPrio",
+   "type": "Bool",
+   "default": "False",
+   "declaredBy": "Ability",
+   "nonDefault": 152,
+   "rule": "R14 interrupt",
+   "note": "interrupts lower priority cast",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "True",
+     152
+    ]
+   ]
+  },
+  {
+   "constant": "IgnorePostCasting",
+   "type": "Bool",
+   "default": "False",
+   "declaredBy": "Ability",
+   "nonDefault": 143,
+   "rule": "R3 post-cast",
+   "note": "can be cast during post-cast",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "True",
+     143
+    ]
+   ]
+  },
+  {
+   "constant": "IgnoreGlobalCooldown",
+   "type": "Bool",
+   "default": "False",
+   "declaredBy": "Ability",
+   "nonDefault": 136,
+   "rule": "R6 GCD",
+   "note": "skip GCD check",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "True",
+     136
+    ]
+   ]
+  },
+  {
+   "constant": "DamageEffectTypeSecondary",
+   "type": "EnumValue",
+   "default": "1760208226 0",
+   "declaredBy": "Ability",
+   "nonDefault": 34,
+   "rule": "unmapped",
+   "note": "",
+   "distinctValues": 6,
+   "topValues": [
+    [
+     "0 0",
+     12
+    ],
+    [
+     "1760208226 30",
+     11
+    ],
+    [
+     "1760208226 11",
+     5
+    ],
+    [
+     "1760208226 31",
+     4
+    ],
+    [
+     "1760208226 50",
+     1
+    ],
+    [
+     "1760208226 10",
+     1
+    ]
+   ]
+  },
+  {
+   "constant": "CastMode",
+   "type": "Int",
+   "default": "0",
+   "declaredBy": "Ability",
+   "nonDefault": 199,
+   "rule": "R4 input",
+   "note": "input mode",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "2",
+     199
+    ]
+   ]
+  },
+  {
+   "constant": "MoveSpeedFractionInDuration",
+   "type": "Float",
+   "default": "0.2",
+   "declaredBy": "Ability",
+   "nonDefault": 134,
+   "rule": "R12 movement",
+   "note": "ease-in time",
+   "distinctValues": 11,
+   "topValues": [
+    [
+     "0.3",
+     52
+    ],
+    [
+     "0.1",
+     44
+    ],
+    [
+     "0.15",
+     11
+    ],
+    [
+     "0",
+     9
+    ],
+    [
+     "0.5",
+     5
+    ],
+    [
+     "0.4",
+     4
+    ]
+   ]
+  },
+  {
+   "constant": "MoveSpeedFractionOutDuration",
+   "type": "Float",
+   "default": "0.2",
+   "declaredBy": "Ability",
+   "nonDefault": 118,
+   "rule": "R12 movement",
+   "note": "ease-out time",
+   "distinctValues": 10,
+   "topValues": [
+    [
+     "0.3",
+     47
+    ],
+    [
+     "0.1",
+     34
+    ],
+    [
+     "0",
+     14
+    ],
+    [
+     "0.4",
+     7
+    ],
+    [
+     "0.25",
+     5
+    ],
+    [
+     "0.15",
+     4
+    ]
+   ]
+  },
+  {
+   "constant": "MoveSpeedFractionDuration",
+   "type": "Float",
+   "default": "0",
+   "declaredBy": "Ability",
+   "nonDefault": 189,
+   "rule": "R12 movement",
+   "note": "fraction hold time",
+   "distinctValues": 15,
+   "topValues": [
+    [
+     "0.3",
+     45
+    ],
+    [
+     "0.2",
+     39
+    ],
+    [
+     "0.4",
+     38
+    ],
+    [
+     "0.35",
+     14
+    ],
+    [
+     "0.5",
+     11
+    ],
+    [
+     "0.1",
+     10
+    ]
+   ]
+  },
+  {
+   "constant": "CooldownSCTDelay",
+   "type": "Float",
+   "default": "0.5",
+   "declaredBy": "Ability",
+   "nonDefault": 50,
+   "rule": "unmapped",
+   "note": "",
+   "distinctValues": 5,
+   "topValues": [
+    [
+     "1.5",
+     21
+    ],
+    [
+     "1",
+     16
+    ],
+    [
+     "0.8",
+     6
+    ],
+    [
+     "2",
+     6
+    ],
+    [
+     "0.6",
+     1
+    ]
+   ]
+  },
+  {
+   "constant": "CooldownSCTFirstDelay",
+   "type": "Float",
+   "default": "1",
+   "declaredBy": "Ability",
+   "nonDefault": 24,
+   "rule": "unmapped",
+   "note": "",
+   "distinctValues": 2,
+   "topValues": [
+    [
+     "1.5",
+     21
+    ],
+    [
+     "2",
+     3
+    ]
+   ]
+  },
+  {
+   "constant": "PlayVoice",
+   "type": "Bool",
+   "default": "True",
+   "declaredBy": "Ability",
+   "nonDefault": 87,
+   "rule": "unmapped",
+   "note": "",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "False",
+     87
+    ]
+   ]
+  },
+  {
+   "constant": "IsHeavyAbility",
+   "type": "Bool",
+   "default": "False",
+   "declaredBy": "Ability",
+   "nonDefault": 57,
+   "rule": "R11 side effects",
+   "note": "",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "True",
+     57
+    ]
+   ]
+  },
+  {
+   "constant": "BreaksStealth",
+   "type": "Bool",
+   "default": "True",
+   "declaredBy": "Ability",
+   "nonDefault": 31,
+   "rule": "R11 side effects",
+   "note": "",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "False",
+     31
+    ]
+   ]
+  },
+  {
+   "constant": "IgnoreInterrupted",
+   "type": "Bool",
+   "default": "False",
+   "declaredBy": "Ability",
+   "nonDefault": 6,
+   "rule": "R14 interrupt",
+   "note": "",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "True",
+     6
+    ]
+   ]
+  },
+  {
+   "constant": "SwapCost",
+   "type": "Int",
+   "default": "0",
+   "declaredBy": "Ability",
+   "nonDefault": 0,
+   "rule": "R11 side effects",
+   "note": "",
+   "distinctValues": 0,
+   "topValues": []
+  },
+  {
+   "constant": "ChargeupAbility",
+   "type": "Bool",
+   "default": "False",
+   "declaredBy": "Ability",
+   "nonDefault": 7,
+   "rule": "R8 chargeup",
+   "note": "hold-to-charge",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "True",
+     7
+    ]
+   ]
+  },
+  {
+   "constant": "ChargeupMinTime",
+   "type": "Float",
+   "default": "0",
+   "declaredBy": "Ability",
+   "nonDefault": 7,
+   "rule": "R8 chargeup",
+   "note": "",
+   "distinctValues": 3,
+   "topValues": [
+    [
+     "0.4",
+     4
+    ],
+    [
+     "0.1",
+     2
+    ],
+    [
+     "0.8",
+     1
+    ]
+   ]
+  },
+  {
+   "constant": "MaxLatencyCompensation",
+   "type": "Float",
+   "default": "0.15",
+   "declaredBy": "Ability",
+   "nonDefault": 0,
+   "rule": "R4 input",
+   "note": "latency forgiveness for press time",
+   "distinctValues": 0,
+   "topValues": []
+  },
+  {
+   "constant": "ChargeupManualRelease",
+   "type": "Bool",
+   "default": "False",
+   "declaredBy": "Ability",
+   "nonDefault": 0,
+   "rule": "R8 chargeup",
+   "note": "",
+   "distinctValues": 0,
+   "topValues": []
+  },
+  {
+   "constant": "ForceReleaseInputBetweenCast",
+   "type": "Bool",
+   "default": "True",
+   "declaredBy": "Ability",
+   "nonDefault": 121,
+   "rule": "R4 input",
+   "note": "need key-up between casts",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "False",
+     121
+    ]
+   ]
+  },
+  {
+   "constant": "IsMountedAbility",
+   "type": "Bool",
+   "default": "False",
+   "declaredBy": "Ability",
+   "nonDefault": 2,
+   "rule": "R11 side effects",
+   "note": "",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "True",
+     2
+    ]
+   ]
+  },
+  {
+   "constant": "PostCastAnimation",
+   "type": "AnimationAsset",
+   "default": "00000000000000000000000000000000",
+   "declaredBy": "Ability",
+   "nonDefault": 5,
+   "rule": "presentation",
+   "note": "",
+   "distinctValues": 3,
+   "topValues": [
+    [
+     "2a3f77ef07db48343853d95da13df89f",
+     2
+    ],
+    [
+     "54c5ea9b9d2e8df48ae13e80fa10b2af",
+     2
+    ],
+    [
+     "fe7eb01fe4205f149997b29f1c567ff9",
+     1
+    ]
+   ]
+  },
+  {
+   "constant": "IsUpgradeAbility",
+   "type": "Bool",
+   "default": "False",
+   "declaredBy": "Ability",
+   "nonDefault": 1,
+   "rule": "R11 side effects",
+   "note": "",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "True",
+     1
+    ]
+   ]
+  },
+  {
+   "constant": "UpdateChargesWhileCast",
+   "type": "Bool",
+   "default": "False",
+   "declaredBy": "Ability",
+   "nonDefault": 6,
+   "rule": "R9 charges",
+   "note": "",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "True",
+     6
+    ]
+   ]
+  },
+  {
+   "constant": "InterruptCooldown",
+   "type": "Float",
+   "default": "1",
+   "declaredBy": "Ability",
+   "nonDefault": 4,
+   "rule": "R14 interrupt",
+   "note": "cooldown applied after interrupt",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "0",
+     4
+    ]
+   ]
+  },
+  {
+   "constant": "AimPreviewTypeId",
+   "type": "GameObjectTypeId",
+   "default": "0",
+   "declaredBy": "Ability",
+   "nonDefault": 248,
+   "rule": "unmapped",
+   "note": "",
+   "distinctValues": 36,
+   "topValues": [
+    [
+     "1542970669",
+     64
+    ],
+    [
+     "65234809",
+     45
+    ],
+    [
+     "1657645143",
+     38
+    ],
+    [
+     "1777979395",
+     15
+    ],
+    [
+     "1283936323",
+     12
+    ],
+    [
+     "1156354576",
+     12
+    ]
+   ]
+  },
+  {
+   "constant": "AimPreviewCastObjectOverride",
+   "type": "GameObjectTypeId",
+   "default": "0",
+   "declaredBy": "Ability",
+   "nonDefault": 44,
+   "rule": "unmapped",
+   "note": "",
+   "distinctValues": 38,
+   "topValues": [
+    [
+     "723695169",
+     2
+    ],
+    [
+     "1118501513",
+     2
+    ],
+    [
+     "1959257042",
+     2
+    ],
+    [
+     "2136337560",
+     2
+    ],
+    [
+     "1102504420",
+     2
+    ],
+    [
+     "1310238725",
+     2
+    ]
+   ]
+  },
+  {
+   "constant": "InterruptOnDamage",
+   "type": "Bool",
+   "default": "False",
+   "declaredBy": "Ability",
+   "nonDefault": 0,
+   "rule": "R14 interrupt",
+   "note": "cast cancels on damage",
+   "distinctValues": 0,
+   "topValues": []
+  },
+  {
+   "constant": "SubtractEnergy",
+   "type": "Bool",
+   "default": "True",
+   "declaredBy": "Ability",
+   "nonDefault": 9,
+   "rule": "R10 energy",
+   "note": "spend energy on cast",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "False",
+     9
+    ]
+   ]
+  },
+  {
+   "constant": "IgnoreInterruptType",
+   "type": "EnumValue",
+   "default": "-36889184 0",
+   "declaredBy": "Ability",
+   "nonDefault": 30,
+   "rule": "R14 interrupt",
+   "note": "",
+   "distinctValues": 3,
+   "topValues": [
+    [
+     "-36889184 8",
+     20
+    ],
+    [
+     "-36889184 9",
+     9
+    ],
+    [
+     "-36889184 1",
+     1
+    ]
+   ]
+  },
+  {
+   "constant": "DefaultInterrupt",
+   "type": "EnumValue",
+   "default": "-36889184 4",
+   "declaredBy": "Ability",
+   "nonDefault": 0,
+   "rule": "R14 interrupt",
+   "note": "DO NOT CHANGE",
+   "distinctValues": 0,
+   "topValues": []
+  },
+  {
+   "constant": "SelfInterrupt",
+   "type": "EnumValue",
+   "default": "-36889184 8",
+   "declaredBy": "Ability",
+   "nonDefault": 0,
+   "rule": "R14 interrupt",
+   "note": "DO NOT CHANGE",
+   "distinctValues": 0,
+   "topValues": []
+  },
+  {
+   "constant": "PlayVoiceInPostCast",
+   "type": "Bool",
+   "default": "True",
+   "declaredBy": "Ability",
+   "nonDefault": 27,
+   "rule": "unmapped",
+   "note": "",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "False",
+     27
+    ]
+   ]
+  },
+  {
+   "constant": "UseBlessings",
+   "type": "Bool",
+   "default": "False",
+   "declaredBy": "Ability",
+   "nonDefault": 9,
+   "rule": "R11 side effects",
+   "note": "",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "True",
+     9
+    ]
+   ]
+  },
+  {
+   "constant": "AlwaysInterruptOnMove",
+   "type": "Bool",
+   "default": "False",
+   "declaredBy": "Ability",
+   "nonDefault": 0,
+   "rule": "R14 interrupt",
+   "note": "cast cancels when moving",
+   "distinctValues": 0,
+   "topValues": []
+  },
+  {
+   "constant": "LockRotationDuringCast",
+   "type": "Bool",
+   "default": "False",
+   "declaredBy": "Ability",
+   "nonDefault": 0,
+   "rule": "R13 aim",
+   "note": "no turning during windup",
+   "distinctValues": 0,
+   "topValues": []
+  },
+  {
+   "constant": "InterruptedByAnything",
+   "type": "Bool",
+   "default": "False",
+   "declaredBy": "Ability",
+   "nonDefault": 0,
+   "rule": "R14 interrupt",
+   "note": "",
+   "distinctValues": 0,
+   "topValues": []
+  },
+  {
+   "constant": "ManualAbilityGroup",
+   "type": "Int",
+   "default": "0",
+   "declaredBy": "Ability",
+   "nonDefault": 6,
+   "rule": "R4 input",
+   "note": "slot grouping",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "1",
+     6
+    ]
+   ]
+  },
+  {
+   "constant": "Icon_128",
+   "type": "SpriteAsset",
+   "default": "00000000000000000000000000000000",
+   "declaredBy": "Ability",
+   "nonDefault": 394,
+   "rule": "presentation",
+   "note": "",
+   "distinctValues": 262,
+   "topValues": [
+    [
+     "2928cb95361378944bf3ecfa563d7af9",
+     9
+    ],
+    [
+     "8df5b9cfc6dd7cd469d9b211f42c1076",
+     8
+    ],
+    [
+     "c4c6d5c6e1b1aba488858c34a03b7d6b",
+     6
+    ],
+    [
+     "d33ad2a139ec3194e9ba84e1d2d6e3f4",
+     6
+    ],
+    [
+     "108c64d209669c64fa412ea9249fda7b",
+     5
+    ],
+    [
+     "0cfff8a481a64fd499bfaeb3da1cbca5",
+     5
+    ]
+   ]
+  },
+  {
+   "constant": "StopPostCastAnimationAfterServerCast",
+   "type": "Bool",
+   "default": "False",
+   "declaredBy": "Ability",
+   "nonDefault": 2,
+   "rule": "unmapped",
+   "note": "",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "True",
+     2
+    ]
+   ]
+  },
+  {
+   "constant": "AbilityTags",
+   "type": "EnumValue",
+   "default": "-740442811 0",
+   "declaredBy": "Ability",
+   "nonDefault": 13,
+   "rule": "unmapped",
+   "note": "",
+   "distinctValues": 2,
+   "topValues": [
+    [
+     "-740442811 1",
+     12
+    ],
+    [
+     "-740442811 8",
+     1
+    ]
+   ]
+  },
+  {
+   "constant": "ResistanceType",
+   "type": "EnumValue",
+   "default": "-1249214942 0",
+   "declaredBy": "Ability",
+   "nonDefault": 25,
+   "rule": "unmapped",
+   "note": "",
+   "distinctValues": 2,
+   "topValues": [
+    [
+     "-1249214942 1",
+     13
+    ],
+    [
+     "-1249214942 2",
+     12
+    ]
+   ]
+  },
+  {
+   "constant": "IsConsumableAbility",
+   "type": "Bool",
+   "default": "False",
+   "declaredBy": "Ability",
+   "nonDefault": 0,
+   "rule": "R11 side effects",
+   "note": "",
+   "distinctValues": 0,
+   "topValues": []
+  },
+  {
+   "constant": "ConsumablePickupType",
+   "type": "GameObjectTypeId",
+   "default": "0",
+   "declaredBy": "Ability",
+   "nonDefault": 0,
+   "rule": "unmapped",
+   "note": "",
+   "distinctValues": 0,
+   "topValues": []
+  },
+  {
+   "constant": "CastAnimationIsLooping",
+   "type": "Bool",
+   "default": "False",
+   "declaredBy": "Ability",
+   "nonDefault": 0,
+   "rule": "unmapped",
+   "note": "",
+   "distinctValues": 0,
+   "topValues": []
+  },
+  {
+   "constant": "Name",
+   "type": "LocalizationAsset",
+   "default": "00000000000000000000000000000000",
+   "declaredBy": "Ability",
+   "nonDefault": 416,
+   "rule": "presentation",
+   "note": "",
+   "distinctValues": 282,
+   "topValues": [
+    [
+     "2d8c1339c9d148979f1ac1153a937c06",
+     8
+    ],
+    [
+     "a6e4dc4b8ea04a1eaaed0bbb012b0f3e",
+     7
+    ],
+    [
+     "6a2b8c1cb76a413596ac36748cba8d5b",
+     5
+    ],
+    [
+     "9fd53039f98f48e6bcfb5ca76708695c",
+     5
+    ],
+    [
+     "5036d68cba1943ed9b48dd3d34639eee",
+     4
+    ],
+    [
+     "6ceef9839afa436985319232e2b540c8",
+     4
+    ]
+   ]
+  },
+  {
+   "constant": "WaitForServerCast",
+   "type": "Bool",
+   "default": "False",
+   "declaredBy": "Ability",
+   "nonDefault": 0,
+   "rule": "R4 input",
+   "note": "client waits server ack",
+   "distinctValues": 0,
+   "topValues": []
+  },
+  {
+   "constant": "VoiceOver",
+   "type": "EnumValue",
+   "default": "0 0",
+   "declaredBy": "Ability",
+   "nonDefault": 8,
+   "rule": "unmapped",
+   "note": "",
+   "distinctValues": 4,
+   "topValues": [
+    [
+     "1398816542 93",
+     5
+    ],
+    [
+     "1398816542 100",
+     1
+    ],
+    [
+     "1398816542 19",
+     1
+    ],
+    [
+     "1398816542 11",
+     1
+    ]
+   ]
+  },
+  {
+   "constant": "IsUltimateFamilyAbility",
+   "type": "Bool",
+   "default": "False",
+   "declaredBy": "Ability",
+   "nonDefault": 42,
+   "rule": "R10 energy",
+   "note": "ultimate gating",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "True",
+     42
+    ]
+   ]
+  },
+  {
+   "constant": "IsPrimaryChargedAbility",
+   "type": "Bool",
+   "default": "False",
+   "declaredBy": "Ability",
+   "nonDefault": 1,
+   "rule": "R8 chargeup",
+   "note": "",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "True",
+     1
+    ]
+   ]
+  },
+  {
+   "constant": "IsLimitBreakAbility",
+   "type": "Bool",
+   "default": "False",
+   "declaredBy": "Ability",
+   "nonDefault": 0,
+   "rule": "R11 side effects",
+   "note": "",
+   "distinctValues": 0,
+   "topValues": []
+  },
+  {
+   "constant": "Dismounts",
+   "type": "Bool",
+   "default": "True",
+   "declaredBy": "Ability",
+   "nonDefault": 0,
+   "rule": "R11 side effects",
+   "note": "mount interaction",
+   "distinctValues": 0,
+   "topValues": []
+  },
+  {
+   "constant": "MaxCharges",
+   "type": "Int",
+   "default": "0",
+   "declaredBy": "AbilityWithCharges",
+   "nonDefault": 11,
+   "rule": "R9 charges",
+   "note": "AbilityWithCharges",
+   "distinctValues": 2,
+   "topValues": [
+    [
+     "3",
+     6
+    ],
+    [
+     "2",
+     5
+    ]
+   ]
+  },
+  {
+   "constant": "ConsumableCharges",
+   "type": "Int",
+   "default": "3",
+   "declaredBy": "AbilityWithCharges",
+   "nonDefault": 0,
+   "rule": "R9 charges",
+   "note": "AbilityWithCharges",
+   "distinctValues": 0,
+   "topValues": []
+  },
+  {
+   "constant": "CCBarShowOnlyOwner",
+   "type": "Bool",
+   "default": null,
+   "declaredBy": "ability row only",
+   "nonDefault": 416,
+   "rule": "unmapped",
+   "note": "",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "False",
+     416
+    ]
+   ]
+  },
+  {
+   "constant": "CCBarInvertDirection",
+   "type": "Bool",
+   "default": null,
+   "declaredBy": "ability row only",
+   "nonDefault": 416,
+   "rule": "unmapped",
+   "note": "",
+   "distinctValues": 2,
+   "topValues": [
+    [
+     "False",
+     394
+    ],
+    [
+     "True",
+     22
+    ]
+   ]
+  },
+  {
+   "constant": "CCBarShowOwnerAndTarget",
+   "type": "Bool",
+   "default": null,
+   "declaredBy": "ability row only",
+   "nonDefault": 416,
+   "rule": "unmapped",
+   "note": "",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "False",
+     416
+    ]
+   ]
+  },
+  {
+   "constant": "CCBarType",
+   "type": "EnumValue",
+   "default": null,
+   "declaredBy": "ability row only",
+   "nonDefault": 416,
+   "rule": "unmapped",
+   "note": "",
+   "distinctValues": 3,
+   "topValues": [
+    [
+     "982423768 0",
+     389
+    ],
+    [
+     "982423768 10",
+     26
+    ],
+    [
+     "982423768 3",
+     1
+    ]
+   ]
+  },
+  {
+   "constant": "CCBarShowOnlyLocal",
+   "type": "Bool",
+   "default": null,
+   "declaredBy": "ability row only",
+   "nonDefault": 416,
+   "rule": "unmapped",
+   "note": "",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "False",
+     416
+    ]
+   ]
+  },
+  {
+   "constant": "CCBarPriority",
+   "type": "EnumValue",
+   "default": null,
+   "declaredBy": "ability row only",
+   "nonDefault": 416,
+   "rule": "unmapped",
+   "note": "",
+   "distinctValues": 4,
+   "topValues": [
+    [
+     "-736269534 1",
+     392
+    ],
+    [
+     "-736269534 4",
+     17
+    ],
+    [
+     "-736269534 7",
+     5
+    ],
+    [
+     "-736269534 5",
+     2
+    ]
+   ]
+  },
+  {
+   "constant": "CCBarName",
+   "type": "LocalizationAsset",
+   "default": null,
+   "declaredBy": "ability row only",
+   "nonDefault": 416,
+   "rule": "unmapped",
+   "note": "",
+   "distinctValues": 2,
+   "topValues": [
+    [
+     "00000000000000000000000000000000",
+     389
+    ],
+    [
+     "b590062c8484473a87510660628aa80b",
+     27
+    ]
+   ]
+  },
+  {
+   "constant": "CCBarPriorityLocal",
+   "type": "EnumValue",
+   "default": null,
+   "declaredBy": "ability row only",
+   "nonDefault": 416,
+   "rule": "unmapped",
+   "note": "",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "-736269534 0",
+     416
+    ]
+   ]
+  },
+  {
+   "constant": "ShowCCBar",
+   "type": "Bool",
+   "default": null,
+   "declaredBy": "ability row only",
+   "nonDefault": 416,
+   "rule": "unmapped",
+   "note": "",
+   "distinctValues": 2,
+   "topValues": [
+    [
+     "False",
+     387
+    ],
+    [
+     "True",
+     29
+    ]
+   ]
+  },
+  {
+   "constant": "FFAOverrideAbilityTypeLevel",
+   "type": "GameObjectTypeId",
+   "default": null,
+   "declaredBy": "ability row only",
+   "nonDefault": 42,
+   "rule": "unmapped",
+   "note": "",
+   "distinctValues": 31,
+   "topValues": [
+    [
+     "2031258179",
+     4
+    ],
+    [
+     "1973670146",
+     3
+    ],
+    [
+     "1007578494",
+     3
+    ],
+    [
+     "1643112648",
+     2
+    ],
+    [
+     "713928362",
+     2
+    ],
+    [
+     "340641571",
+     2
+    ]
+   ]
+  },
+  {
+   "constant": "RotationSpeed",
+   "type": "Float",
+   "default": null,
+   "declaredBy": "ability row only",
+   "nonDefault": 13,
+   "rule": "unmapped",
+   "note": "",
+   "distinctValues": 3,
+   "topValues": [
+    [
+     "30",
+     11
+    ],
+    [
+     "7",
+     1
+    ],
+    [
+     "10",
+     1
+    ]
+   ]
+  },
+  {
+   "constant": "MissCooldown",
+   "type": "Float",
+   "default": null,
+   "declaredBy": "ability row only",
+   "nonDefault": 11,
+   "rule": "R5 cooldown",
+   "note": "cooldown when the cast missed (own constant)",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "0.5",
+     11
+    ]
+   ]
+  },
+  {
+   "constant": "LevelBasedCooldown",
+   "type": "GameValueList",
+   "default": null,
+   "declaredBy": "ability row only",
+   "nonDefault": 9,
+   "rule": "R5 cooldown",
+   "note": "own constant",
+   "distinctValues": 6,
+   "topValues": [
+    [
+     "3|Float|4|Float|3.5|Float|3",
+     2
+    ],
+    [
+     "3|Float|9|Float|8|Float|7",
+     2
+    ],
+    [
+     "3|Float|14|Float|11|Float|8",
+     2
+    ],
+    [
+     "3|Float|8|Float|7|Float|6",
+     1
+    ],
+    [
+     "3|Float|24|Float|16|Float|8",
+     1
+    ],
+    [
+     "3|Float|15|Float|12|Float|9",
+     1
+    ]
+   ]
+  },
+  {
+   "constant": "CastEffectEnemy",
+   "type": "EffectAsset",
+   "default": null,
+   "declaredBy": "ability row only",
+   "nonDefault": 6,
+   "rule": "unmapped",
+   "note": "",
+   "distinctValues": 4,
+   "topValues": [
+    [
+     "b551555c9c24db242936b91521bf7717",
+     2
+    ],
+    [
+     "10a6e219f28c46040b361bb31898c467",
+     2
+    ],
+    [
+     "ee65cdf58c3abc94ca345116f54db0eb",
+     1
+    ],
+    [
+     "eca5f2e00fb6d274984a5c3842ea6a1a",
+     1
+    ]
+   ]
+  },
+  {
+   "constant": "CastEffectAlly",
+   "type": "EffectAsset",
+   "default": null,
+   "declaredBy": "ability row only",
+   "nonDefault": 6,
+   "rule": "unmapped",
+   "note": "",
+   "distinctValues": 4,
+   "topValues": [
+    [
+     "76bf8d69d4b8d3e4daf64b851f55485b",
+     2
+    ],
+    [
+     "10a6e219f28c46040b361bb31898c467",
+     2
+    ],
+    [
+     "ee65cdf58c3abc94ca345116f54db0eb",
+     1
+    ],
+    [
+     "eca5f2e00fb6d274984a5c3842ea6a1a",
+     1
+    ]
+   ]
+  },
+  {
+   "constant": "InterruptOnMove",
+   "type": "Bool",
+   "default": null,
+   "declaredBy": "ability row only",
+   "nonDefault": 2,
+   "rule": "R14 interrupt",
+   "note": "own constant",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "False",
+     2
+    ]
+   ]
+  },
+  {
+   "constant": "RealCooldown",
+   "type": "Float",
+   "default": null,
+   "declaredBy": "ability row only",
+   "nonDefault": 1,
+   "rule": "R5 cooldown",
+   "note": "own constant",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "9",
+     1
+    ]
+   ]
+  },
+  {
+   "constant": "MoveSpeedFractionPostCasting",
+   "type": "Float",
+   "default": null,
+   "declaredBy": "ability row only",
+   "nonDefault": 1,
+   "rule": "R12 movement",
+   "note": "own constant",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "0.5",
+     1
+    ]
+   ]
+  },
+  {
+   "constant": "CanMoveWhilePostCasting",
+   "type": "Bool",
+   "default": null,
+   "declaredBy": "ability row only",
+   "nonDefault": 1,
+   "rule": "R12 movement",
+   "note": "own constant",
+   "distinctValues": 1,
+   "topValues": [
+    [
+     "False",
+     1
+    ]
+   ]
+  }
+ ],
+ "states": [
+  {
+   "state": "CastModifications",
+   "type": "GameValueList",
+   "sync": "None",
+   "default": "0",
+   "from": "Ability"
+  },
+  {
+   "state": "HoverId",
+   "type": "GameObjectId",
+   "sync": "None",
+   "default": "0 0",
+   "from": "Ability"
+  },
+  {
+   "state": "IsComboAbility",
+   "type": "Bool",
+   "sync": "LocalUser",
+   "default": "False",
+   "from": "Ability"
+  },
+  {
+   "state": "IsSpellBlocked",
+   "type": "Bool",
+   "sync": "None",
+   "default": "False",
+   "from": "Ability"
+  },
+  {
+   "state": "ComboModification",
+   "type": "ModificationId",
+   "sync": "None",
+   "default": "0 0",
+   "from": "Ability"
+  },
+  {
+   "state": "RotationSpeedModification",
+   "type": "ModificationId",
+   "sync": "None",
+   "default": "0 0",
+   "from": "Ability"
+  },
+  {
+   "state": "Effect",
+   "type": "EffectState",
+   "sync": "None",
+   "default": "0 0",
+   "from": "Ability"
+  },
+  {
+   "state": "EffectVoiceAttack",
+   "type": "EffectState",
+   "sync": "None",
+   "default": "0 0",
+   "from": "Ability"
+  },
+  {
+   "state": "IsDisabled",
+   "type": "Bool",
+   "sync": "LocalUser",
+   "default": "False",
+   "from": "Ability"
+  },
+  {
+   "state": "EffectConditionBased",
+   "type": "EffectState",
+   "sync": "None",
+   "default": "0 0",
+   "from": "Ability"
+  },
+  {
+   "state": "StartCasting",
+   "type": "Bool",
+   "sync": "None",
+   "default": "False",
+   "from": "Ability"
+  },
+  {
+   "state": "AbilityGroupIndex",
+   "type": "Int",
+   "sync": "LocalUser",
+   "default": "-1",
+   "from": "Ability"
+  },
+  {
+   "state": "IsEXAbility",
+   "type": "Bool",
+   "sync": "LocalUser",
+   "default": "False",
+   "from": "Ability"
+  },
+  {
+   "state": "AbilityIndex",
+   "type": "Int",
+   "sync": "LocalUser",
+   "default": "0",
+   "from": "Ability"
+  },
+  {
+   "state": "Owner",
+   "type": "GameObjectId",
+   "sync": "None",
+   "default": "0 0",
+   "from": "Ability"
+  },
+  {
+   "state": "TimeUntilNextCooldownSCT",
+   "type": "Float",
+   "sync": "None",
+   "default": "0",
+   "from": "Ability"
+  },
+  {
+   "state": "ChargeupReleaseCounter",
+   "type": "Int",
+   "sync": "None",
+   "default": "0",
+   "from": "Ability"
+  },
+  {
+   "state": "InputPressedCounter",
+   "type": "Int",
+   "sync": "None",
+   "default": "0",
+   "from": "Ability"
+  },
+  {
+   "state": "InputReleasedCounter",
+   "type": "Int",
+   "sync": "None",
+   "default": "0",
+   "from": "Ability"
+  },
+  {
+   "state": "InputPressedCounterAtLastCast",
+   "type": "Int",
+   "sync": "None",
+   "default": "0",
+   "from": "Ability"
+  },
+  {
+   "state": "InputReleasedCounterAtLastCast",
+   "type": "Int",
+   "sync": "None",
+   "default": "0",
+   "from": "Ability"
+  },
+  {
+   "state": "LastAbilitySlotIndex",
+   "type": "Int",
+   "sync": "None",
+   "default": "-1",
+   "from": "Ability"
+  },
+  {
+   "state": "Cooldown",
+   "type": "Float",
+   "sync": "LocalUser",
+   "default": "0",
+   "from": "Ability"
+  },
+  {
+   "state": "IsHighlighted",
+   "type": "Bool",
+   "sync": "None",
+   "default": "False",
+   "from": "Ability"
+  },
+  {
+   "state": "AbilityCastCounter",
+   "type": "Int",
+   "sync": "None",
+   "default": "0",
+   "from": "Ability"
+  },
+  {
+   "state": "CommandMovementFraction",
+   "type": "Float",
+   "sync": "None",
+   "default": "1",
+   "from": "Ability"
+  },
+  {
+   "state": "CommandCurrentMovementTime",
+   "type": "Float",
+   "sync": "None",
+   "default": "0",
+   "from": "Ability"
+  },
+  {
+   "state": "CommandMovementFractionActive",
+   "type": "Bool",
+   "sync": "None",
+   "default": "False",
+   "from": "Ability"
+  },
+  {
+   "state": "IsHidden",
+   "type": "Bool",
+   "sync": "LocalUser",
+   "default": "False",
+   "from": "Ability"
+  },
+  {
+   "state": "CooldownEndTime",
+   "type": "Float",
+   "sync": "LocalUser",
+   "default": "0",
+   "from": "Ability"
+  },
+  {
+   "state": "RotationImpairedModification",
+   "type": "ModificationId",
+   "sync": "None",
+   "default": "0 0",
+   "from": "Ability"
+  },
+  {
+   "state": "CooldownExcludingPostCast",
+   "type": "Float",
+   "sync": "None",
+   "default": "0",
+   "from": "Ability"
+  },
+  {
+   "state": "CooldownBase",
+   "type": "Float",
+   "sync": "None",
+   "default": "0",
+   "from": "Ability"
+  },
+  {
+   "state": "Level",
+   "type": "Int",
+   "sync": "LocalUser",
+   "default": "0",
+   "from": "Ability"
+  },
+  {
+   "state": "IsDebugAbility",
+   "type": "Bool",
+   "sync": "None",
+   "default": "False",
+   "from": "Ability"
+  },
+  {
+   "state": "ChargeCooldownEndTime",
+   "type": "Float",
+   "sync": "LocalUser",
+   "default": "0",
+   "from": "AbilityWithCharges"
+  },
+  {
+   "state": "Charges",
+   "type": "Int",
+   "sync": "LocalUser",
+   "default": "0",
+   "from": "AbilityWithCharges"
+  },
+  {
+   "state": "MaxCharges",
+   "type": "Int",
+   "sync": "LocalUser",
+   "default": "0",
+   "from": "AbilityWithCharges"
+  }
+ ]
+}

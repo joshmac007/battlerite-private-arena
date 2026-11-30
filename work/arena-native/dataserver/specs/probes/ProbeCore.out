@@ -1,0 +1,12 @@
+DataIO.Load -> Gameplay.DataIO.GameplayData
+NetworkStructure loaded -> Gameplay.NetworkStructureData
+GameDataInner.SetData OK; IsDataSet=True
+TryGetTypeId("Projectile") -> True id={25}
+Projectile.PositionCurve constant = 9b7e69d7c4174ab3af4bbe9079daad18
+  GameDataInner.SampleCurve(Projectile, PositionCurve, 0) = 0
+  GameDataInner.SampleCurve(Projectile, PositionCurve, 0.25) = 0.25
+  GameDataInner.SampleCurve(Projectile, PositionCurve, 0.5) = 0.5
+  GameDataInner.SampleCurve(Projectile, PositionCurve, 1) = 1
+core ctor failed: MemberAccessException: Cannot create an instance of #vNb.#b because it is an abstract class. @    at System.Reflection.RuntimeConstructorInfo.CheckCanCreateInstance(Type declaringType, Boolean isVarArg)
+GameClient ctor: GameDataInner latestVersionGameData, ProtocolType enabledNetworkProtocols, Action`1 loadAssets, Boolean isBot, Double sendRate, DataTable startData
+Constructed Gameplay.GameClient headless: True

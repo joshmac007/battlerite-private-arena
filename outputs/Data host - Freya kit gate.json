@@ -1,0 +1,1600 @@
+{
+  "scope": "Freya kit scripts (dataserver/Kits/Freya; retail folder Characters\\Ravener) replay-seeded against every v410 recording with a Ravener. Effects predicted by the scripts are compared with the recorded server on the same tick. Flights use the Projectile component on the recorded spawn seed; melee hit lists use the recorded TargetsHit.",
+  "summary": {
+    "kitTableChecks": 1102,
+    "kitTablePass": 1093,
+    "kitTableRate": 99.18,
+    "allAttributedChecks": 1239,
+    "allAttributedPass": 1230,
+    "allAttributedRate": 99.27
+  },
+  "replays": [
+    {
+      "recording": "261124-055058.clientreplay",
+      "ravener": [
+        "32:1",
+        "59:2",
+        "624:2",
+        "669:3"
+      ],
+      "ticks": 19195,
+      "scriptedObjects": 405,
+      "rites": {
+        "32:1": [
+          "ElectricConductionUpgrade",
+          "LightningRodUpgrade",
+          "ThunderstruckUpgrade",
+          "PositiveChargeUpgrade",
+          "HammerTimeUpgrade"
+        ],
+        "59:2": [
+          "ElectricConductionUpgrade",
+          "LightningRodUpgrade",
+          "ThunderstruckUpgrade",
+          "PositiveChargeUpgrade",
+          "HammerTimeUpgrade"
+        ],
+        "624:2": [
+          "ElectricConductionUpgrade",
+          "LightningRodUpgrade",
+          "ThunderstruckUpgrade",
+          "PositiveChargeUpgrade",
+          "HammerTimeUpgrade"
+        ],
+        "669:3": [
+          "ElectricConductionUpgrade",
+          "LightningRodUpgrade",
+          "ThunderstruckUpgrade",
+          "PositiveChargeUpgrade",
+          "HammerTimeUpgrade"
+        ]
+      }
+    }
+  ],
+  "measuredSwitches": {
+    "EmpowerConsumedOnlyOnHit": true,
+    "BashStaticBonus": true,
+    "MeleePushAlongAim": true,
+    "PullFromPostMovePoses": true,
+    "ClapLookAhead": false,
+    "UltimateHitsOnRemoval": true,
+    "ShieldTriggerAppliesStatic": true,
+    "ChargedStrikeStaticShield": true,
+    "PullFraction": 0.7,
+    "PullBase": 0.045,
+    "PullPerMetre": 0.09
+  },
+  "kitTable": [
+    {
+      "object": "BashCombo",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "melee hit list (Strikes); Damage 10 (+2 vs Static)+EnergyGain 5 (characters only); push along AimDirection; Spring/ShockVault empowerment (+BonusDamage, buff knockback 0.6/0.2, ShockVault GradualSlow+Static, consume); ElectricConduction shield 12; PositiveCharge x1.15",
+      "status": "scripted, gated",
+      "checks": 142,
+      "pass": 142,
+      "rate": 100,
+      "byCheck": {
+        "BashCombo|buff:ElectricShieldSecondary": "9/9",
+        "BashCombo|consume:ShockVaultBuff": "1/1",
+        "BashCombo|consume:SpringBuff": "8/8",
+        "BashCombo|damage": "46/46",
+        "BashCombo|duration:ElectricShieldSecondary": "9/9",
+        "BashCombo|duration:Knockback": "8/8",
+        "BashCombo|energy": "36/36",
+        "BashCombo|knockback:Knockback": "8/8",
+        "BashCombo|knockback:targetWithin0.35": "8/8",
+        "BashCombo|shield": "9/9"
+      }
+    },
+    {
+      "object": "BashComboSecond",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "same script (Damage 10)",
+      "status": "scripted, gated",
+      "checks": 92,
+      "pass": 89,
+      "rate": 96.74,
+      "byCheck": {
+        "BashComboSecond|buff:ElectricShieldSecondary": "4/4",
+        "BashComboSecond|buff:GradualSlow": "0/1",
+        "BashComboSecond|buff:Static": "0/1",
+        "BashComboSecond|consume:ShockVaultBuff": "1/1",
+        "BashComboSecond|consume:SpringBuff": "3/3",
+        "BashComboSecond|damage": "38/38",
+        "BashComboSecond|duration:ElectricShieldSecondary": "4/4",
+        "BashComboSecond|duration:Knockback": "3/3",
+        "BashComboSecond|energy": "26/26",
+        "BashComboSecond|knockback:Knockback": "3/4",
+        "BashComboSecond|knockback:targetWithin0.35": "3/3",
+        "BashComboSecond|shield": "2/2",
+        "BashComboSecond|shield(under enemy damage)": "2/2"
+      }
+    },
+    {
+      "object": "BashComboThird",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "same script (Damage 14, IsFinalComboStrike knockback 0.8/0.15 from data; Discharge vs Static unverified)",
+      "status": "scripted, gated",
+      "checks": 83,
+      "pass": 81,
+      "rate": 97.59,
+      "byCheck": {
+        "BashComboThird|buff:ElectricShieldSecondary": "2/2",
+        "BashComboThird|buff:GradualSlow": "1/1",
+        "BashComboThird|buff:Static": "1/1",
+        "BashComboThird|consume:ShockVaultBuff": "1/1",
+        "BashComboThird|consume:SpringBuff": "1/1",
+        "BashComboThird|damage": "22/22",
+        "BashComboThird|duration:ElectricShieldSecondary": "2/2",
+        "BashComboThird|duration:GradualSlow": "1/1",
+        "BashComboThird|duration:Knockback": "11/11",
+        "BashComboThird|energy": "14/14",
+        "BashComboThird|knockback:Knockback": "11/13",
+        "BashComboThird|knockback:targetWithin0.35": "11/11",
+        "BashComboThird|shield": "2/2",
+        "BashComboThird|staticStacks": "1/1"
+      }
+    },
+    {
+      "object": "Bash",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "same script (Bash/BashSecond: no v410 casts; Arena uses BashCombo)",
+      "status": "scripted, no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "BashSecond",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "same script (no v410 casts)",
+      "status": "scripted, no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "ChargedStrike",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "AreaMelee hit list (Strikes); Damage 14; per enemy +ShieldAmount 14 (+ShieldAmountStatic 14 and Static consumed vs Static) in one ElectricShieldSecondary; Surge unverified",
+      "status": "scripted, gated",
+      "checks": 32,
+      "pass": 32,
+      "rate": 100,
+      "byCheck": {
+        "ChargedStrike|buff:ElectricShieldSecondary": "9/9",
+        "ChargedStrike|consume:Static": "5/5",
+        "ChargedStrike|damage": "9/9",
+        "ChargedStrike|shield": "7/7",
+        "ChargedStrike|shield(under enemy damage)": "2/2"
+      }
+    },
+    {
+      "object": "StormMace",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "flight = Projectile; Damage 12+EnergyGain 6; Static target: consume, StormMaceKnockback 4.8/0.4 (KnockbackRules variant); else knockback 0.5/0.15 + Static; ThunderBolt/Tempest unverified",
+      "status": "scripted, gated",
+      "checks": 187,
+      "pass": 187,
+      "rate": 100,
+      "byCheck": {
+        "StormMace|buff:Static": "19/19",
+        "StormMace|consume:Static": "3/3",
+        "StormMace|damage": "22/22",
+        "StormMace|duration:Knockback": "19/19",
+        "StormMace|duration:StormMaceKnockback": "3/3",
+        "StormMace|energy": "22/22",
+        "StormMace|flight:hit": "22/22",
+        "StormMace|flight:other(consistent)": "3/3",
+        "StormMace|flight:rangeEnd": "11/11",
+        "StormMace|knockback:Knockback": "19/19",
+        "StormMace|knockback:StormMaceKnockback": "3/3",
+        "StormMace|knockback:targetWithin0.35": "22/22",
+        "StormMace|staticStacks": "19/19"
+      }
+    },
+    {
+      "object": "StormMaceKnockback",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "KnockbackWallEffect motion = Movement; wall stop: Incapacitate WallCollisionBuffDuration 1.5 (+ThunderBolt)",
+      "status": "scripted, gated",
+      "checks": 2,
+      "pass": 2,
+      "rate": 100,
+      "byCheck": {
+        "StormMaceKnockback|buff:Incapacitate": "1/1",
+        "StormMaceKnockback|duration:Incapacitate": "1/1"
+      }
+    },
+    {
+      "object": "ThunderClap",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "TravelBuff hop in place (Movement exception MaxRange 0); landing at Duration: Radius 2.5 Damage 10 (+6 vs Static)+EnergyGain 5, knockback 0.6/0.2, Static stacks; LightningRod shield 8/7/6 per hit",
+      "status": "scripted, gated",
+      "checks": 169,
+      "pass": 169,
+      "rate": 100,
+      "byCheck": {
+        "ThunderClap|buff:ElectricShieldSecondary": "16/16",
+        "ThunderClap|buff:Static": "18/18",
+        "ThunderClap|damage": "16/16",
+        "ThunderClap|duration:ElectricShieldSecondary": "16/16",
+        "ThunderClap|duration:Knockback": "18/18",
+        "ThunderClap|energy": "15/15",
+        "ThunderClap|knockback:Knockback": "18/18",
+        "ThunderClap|knockback:targetWithin0.35": "18/18",
+        "ThunderClap|shield": "15/15",
+        "ThunderClap|shield(under enemy damage)": "1/1",
+        "ThunderClap|staticStacks": "18/18"
+      }
+    },
+    {
+      "object": "ThunderSlam",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "EX: landing Radius 1 + line SlamRange 6.5 / SlamRadius 1: Damage 12 (+8 vs Static), GradualSlow 1.5, Static, knockback (2 casts, no target inside)",
+      "status": "scripted, gated",
+      "checks": 11,
+      "pass": 11,
+      "rate": 100,
+      "byCheck": {
+        "ThunderSlam|buff:ElectricShieldSecondary": "1/1",
+        "ThunderSlam|buff:GradualSlow": "1/1",
+        "ThunderSlam|buff:Static": "1/1",
+        "ThunderSlam|damage": "1/1",
+        "ThunderSlam|duration:ElectricShieldSecondary": "1/1",
+        "ThunderSlam|duration:GradualSlow": "1/1",
+        "ThunderSlam|duration:Knockback": "1/1",
+        "ThunderSlam|knockback:Knockback": "1/1",
+        "ThunderSlam|knockback:targetWithin0.35": "1/1",
+        "ThunderSlam|shield": "1/1",
+        "ThunderSlam|staticStacks": "1/1"
+      }
+    },
+    {
+      "object": "RollingThunderClap",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "RollingThunder rite variant (MaxRange 1.75); ThunderClap script (no v410 evidence)",
+      "status": "scripted, no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "LightningStrikeLeap",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "ultimate TravelBuff (Movement); landing on removal tick: Radius 3 Damage 45 (+15 vs Static), knockback 1/0.2, Static stacks; Thunderstruck Stun 1 s",
+      "status": "scripted, gated",
+      "checks": 16,
+      "pass": 16,
+      "rate": 100,
+      "byCheck": {
+        "LightningStrikeLeap|buff:Static": "2/2",
+        "LightningStrikeLeap|buff:Stun": "2/2",
+        "LightningStrikeLeap|damage": "2/2",
+        "LightningStrikeLeap|duration:Knockback": "2/2",
+        "LightningStrikeLeap|duration:Stun": "2/2",
+        "LightningStrikeLeap|knockback:Knockback": "2/2",
+        "LightningStrikeLeap|knockback:targetWithin0.35": "2/2",
+        "LightningStrikeLeap|staticStacks": "2/2"
+      }
+    },
+    {
+      "object": "Spring",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "TravelBuff leap = Movement; landing: SpringBuff (HasteDuration 1.5) on the owner",
+      "status": "scripted, gated",
+      "checks": 64,
+      "pass": 64,
+      "rate": 100,
+      "byCheck": {
+        "Spring|buff:SpringBuff": "32/32",
+        "Spring|duration:SpringBuff": "32/32"
+      }
+    },
+    {
+      "object": "ShockVault",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "EX Spring: landing ShockVaultBuff (HasteDuration 2)",
+      "status": "scripted, gated",
+      "checks": 6,
+      "pass": 6,
+      "rate": 100,
+      "byCheck": {
+        "ShockVault|buff:ShockVaultBuff": "3/3",
+        "ShockVault|duration:ShockVaultBuff": "3/3"
+      }
+    },
+    {
+      "object": "SpringExtended",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "ThunderingSpring variant (MaxRange 5.625, +BonusDuration); Spring script (no v410 evidence)",
+      "status": "scripted, no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "SpringBuff",
+      "family": "Effects",
+      "decision": "exception",
+      "mechanism": "haste ramp MaxHaste 0.9 decaying over HasteDuration (Effects fold); consumed by the Bash script (consume checks are on BashCombo rows)",
+      "status": "exception, gated",
+      "checks": 12,
+      "pass": 12,
+      "rate": 100,
+      "byCheck": {
+        "recall:consume SpringBuff|explained": "12/12"
+      }
+    },
+    {
+      "object": "ShockVaultBuff",
+      "family": "Effects",
+      "decision": "exception",
+      "mechanism": "as SpringBuff (Duration 2); consumed by Bash with GradualSlow + Static on the target",
+      "status": "exception, partial",
+      "checks": 4,
+      "pass": 3,
+      "rate": 75,
+      "byCheck": {
+        "recall:consume ShockVaultBuff|explained": "3/4"
+      }
+    },
+    {
+      "object": "ElectricShield",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "Trance on the protected (Duration 1); first negated hit per attacker: ESS ShieldAmount[n-1] 18/15/12, EnergyGain 6, pull on the post-move gap (0.7 x gap, 0.045 + 0.09 x gap s), GradualSlow 2, Static stacks; HammerTime -5 s Thunderclap",
+      "status": "scripted, gated",
+      "checks": 160,
+      "pass": 157,
+      "rate": 98.12,
+      "byCheck": {
+        "ElectricShield|buff:ElectricShieldSecondary": "16/16",
+        "ElectricShield|buff:GradualSlow": "16/16",
+        "ElectricShield|buff:Static": "16/16",
+        "ElectricShield|duration:GradualSlow": "16/16",
+        "ElectricShield|duration:Knockback": "13/16",
+        "ElectricShield|energy": "16/16",
+        "ElectricShield|knockback:Knockback": "16/16",
+        "ElectricShield|knockback:targetWithin0.35": "16/16",
+        "ElectricShield|shield": "15/15",
+        "ElectricShield|shield(under enemy damage)": "1/1",
+        "ElectricShield|staticStacks": "16/16"
+      }
+    },
+    {
+      "object": "ElectricShieldSecondary",
+      "family": "Effects",
+      "decision": "exception",
+      "mechanism": "shield buff; amount comes with the applier\u0027s Shield effect (ElectricShield/LightningRod/ElectricConduction/ChargedStrike); PositiveCharge read by the damage helper",
+      "status": "exception, gated",
+      "checks": 57,
+      "pass": 57,
+      "rate": 100,
+      "byCheck": {
+        "recall:ElectricShieldSecondary|explained": "57/57"
+      }
+    },
+    {
+      "object": "Static",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "debuff read by the appliers; Stacks mirror (re-application = live Stacks + 1); consumed by StormMace",
+      "status": "scripted, gated",
+      "checks": 65,
+      "pass": 65,
+      "rate": 100,
+      "byCheck": {
+        "recall:Static|explained": "57/57",
+        "recall:consume Static|explained": "8/8"
+      }
+    },
+    {
+      "object": "ChainEffect",
+      "family": "Effects",
+      "decision": "exception",
+      "mechanism": "BuffLink visual (LinkEffectEventSpell on the wire); no gameplay; never spawned in v410",
+      "status": "exception, no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "LightningSpeedBuff",
+      "family": "Effects",
+      "decision": "exception",
+      "mechanism": "LightningSpeed rite: slot 1 -\u003e BashComboLightningSpeedAbility for MaxHits 3 (cast pipeline swap); no v410 evidence",
+      "status": "exception, no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "TempestBuff",
+      "family": "Effects",
+      "decision": "generic",
+      "mechanism": "Tempest rite haste (SpeedModifier 0.35, Effects fold); applied by the StormMace script; no v410 evidence",
+      "status": "generic, no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    }
+  ],
+  "riteTable": [
+    {
+      "rite": "ElectricConductionUpgrade",
+      "decision": "script",
+      "mechanism": "BashScript: consuming SpringBuff/ShockVaultBuff grants ESS + ElectricConductionShieldAmount 12 for 3 s",
+      "evidence": "equipped"
+    },
+    {
+      "rite": "LightningRodUpgrade",
+      "decision": "script",
+      "mechanism": "ThunderClapScript: ESS + sum LightningRodShieldAmount[i] (8/7/6) per enemy hit",
+      "evidence": "equipped"
+    },
+    {
+      "rite": "ThunderstruckUpgrade",
+      "decision": "script",
+      "mechanism": "LightningStrikeLeapScript: Stun (34) ThunderstruckDuration 1 s per hit",
+      "evidence": "equipped"
+    },
+    {
+      "rite": "PositiveChargeUpgrade",
+      "decision": "script",
+      "mechanism": "FreyaData.Dmg: damage x (1 + BonusDamageFactor 0.15) while ESS lives on Freya",
+      "evidence": "equipped"
+    },
+    {
+      "rite": "HammerTimeUpgrade",
+      "decision": "script",
+      "mechanism": "ElectricShieldScript: first trigger ReduceCooldown ThunderClapAbility by 5 s (not on the wire)",
+      "evidence": "equipped"
+    },
+    {
+      "rite": "ThunderBoltUpgrade",
+      "decision": "script",
+      "mechanism": "StormMace +12 vs Static, wall Incapacitate +0.5 s",
+      "evidence": "no v410 evidence"
+    },
+    {
+      "rite": "TempestUpgrade",
+      "decision": "script",
+      "mechanism": "StormMace hit grants TempestBuff",
+      "evidence": "no v410 evidence"
+    },
+    {
+      "rite": "TwinHammersUpgrade",
+      "decision": "exception",
+      "mechanism": "ability charges (TwinHammersCharges, CooldownIncrease): cast pipeline, not a kit script",
+      "evidence": "no v410 evidence"
+    },
+    {
+      "rite": "TorrentUpgrade",
+      "decision": "script",
+      "mechanism": "ThunderClap +TorrentBonusDamage 5",
+      "evidence": "no v410 evidence"
+    },
+    {
+      "rite": "RollingThunderUpgrade",
+      "decision": "generic",
+      "mechanism": "ability swap ThunderClap -\u003e RollingThunderClap (Rites engine NewAbilityType)",
+      "evidence": "no v410 evidence"
+    },
+    {
+      "rite": "SurgeUpgrade",
+      "decision": "script",
+      "mechanism": "ChargedStrike +BonusShield/+BonusShieldStatic, SurgeEnergyReturn 25",
+      "evidence": "no v410 evidence"
+    },
+    {
+      "rite": "DischargeUpgrade",
+      "decision": "script",
+      "mechanism": "BashComboThird +BonusDamage 6 vs Static",
+      "evidence": "no v410 evidence"
+    },
+    {
+      "rite": "StaticHammersUpgrade",
+      "decision": "exception",
+      "mechanism": "Static duration extension (BonusDuration 1, MaxDuration 6) on Bash hits: needs a buff-duration-extend KitEffect (change request)",
+      "evidence": "no v410 evidence"
+    },
+    {
+      "rite": "LightningSpeedUpgrade",
+      "decision": "script",
+      "mechanism": "SpringScript grants LightningSpeedBuff on landing",
+      "evidence": "no v410 evidence"
+    },
+    {
+      "rite": "ThunderingSpringUpgrade",
+      "decision": "generic",
+      "mechanism": "ability swap Spring -\u003e SpringExtended (Rites engine) + BonusDuration in SpringScript",
+      "evidence": "no v410 evidence"
+    },
+    {
+      "rite": "OverchargeUpgrade",
+      "decision": "exception",
+      "mechanism": "ElectricShield expiry: Static + ESS 16 to allies within OverchargeRadius 8 (trigger rule unknown, not scripted)",
+      "evidence": "no v410 evidence"
+    }
+  ],
+  "otherObjects": [
+    {
+      "object": "BashAbility",
+      "decision": "generic (Cast pipeline)",
+      "note": "ability row: release timing/energy/cooldown by the Cast library (cast gate)"
+    },
+    {
+      "object": "BashComboAbility",
+      "decision": "generic (Cast pipeline)",
+      "note": "ability row: release timing/energy/cooldown by the Cast library (cast gate)"
+    },
+    {
+      "object": "BashComboLightningSpeedAbility",
+      "decision": "generic (Cast pipeline)",
+      "note": "ability row: release timing/energy/cooldown by the Cast library (cast gate)"
+    },
+    {
+      "object": "BashComboLightningSpeedSecondAbility",
+      "decision": "generic (Cast pipeline)",
+      "note": "ability row: release timing/energy/cooldown by the Cast library (cast gate)"
+    },
+    {
+      "object": "BashComboLightningSpeedThirdAbility",
+      "decision": "generic (Cast pipeline)",
+      "note": "ability row: release timing/energy/cooldown by the Cast library (cast gate)"
+    },
+    {
+      "object": "BashComboSecondAbility",
+      "decision": "generic (Cast pipeline)",
+      "note": "ability row: release timing/energy/cooldown by the Cast library (cast gate)"
+    },
+    {
+      "object": "BashComboThirdAbility",
+      "decision": "generic (Cast pipeline)",
+      "note": "ability row: release timing/energy/cooldown by the Cast library (cast gate)"
+    },
+    {
+      "object": "BashSecondAbility",
+      "decision": "generic (Cast pipeline)",
+      "note": "ability row: release timing/energy/cooldown by the Cast library (cast gate)"
+    },
+    {
+      "object": "ChargedStrikeAbility",
+      "decision": "generic (Cast pipeline)",
+      "note": "ability row: release timing/energy/cooldown by the Cast library (cast gate)"
+    },
+    {
+      "object": "ElectricShieldAbility",
+      "decision": "generic (Cast pipeline)",
+      "note": "ability row: release timing/energy/cooldown by the Cast library (cast gate)"
+    },
+    {
+      "object": "LightningStrikeAbility",
+      "decision": "generic (Cast pipeline)",
+      "note": "ability row: release timing/energy/cooldown by the Cast library (cast gate)"
+    },
+    {
+      "object": "Ravener",
+      "decision": "champion",
+      "note": ""
+    },
+    {
+      "object": "RollingThunderClapAbility",
+      "decision": "generic (Cast pipeline)",
+      "note": "ability row: release timing/energy/cooldown by the Cast library (cast gate)"
+    },
+    {
+      "object": "ShockVaultAbility",
+      "decision": "generic (Cast pipeline)",
+      "note": "ability row: release timing/energy/cooldown by the Cast library (cast gate)"
+    },
+    {
+      "object": "SpringAbility",
+      "decision": "generic (Cast pipeline)",
+      "note": "ability row: release timing/energy/cooldown by the Cast library (cast gate)"
+    },
+    {
+      "object": "SpringExtendedAbility",
+      "decision": "generic (Cast pipeline)",
+      "note": "ability row: release timing/energy/cooldown by the Cast library (cast gate)"
+    },
+    {
+      "object": "StormMaceAbility",
+      "decision": "generic (Cast pipeline)",
+      "note": "ability row: release timing/energy/cooldown by the Cast library (cast gate)"
+    },
+    {
+      "object": "ThunderClapAbility",
+      "decision": "generic (Cast pipeline)",
+      "note": "cast gate exception (cooldown gap, cast-pipeline.md R5); not a kit script"
+    },
+    {
+      "object": "ThunderSlamAbility",
+      "decision": "generic (Cast pipeline)",
+      "note": "ability row: release timing/energy/cooldown by the Cast library (cast gate)"
+    }
+  ],
+  "checks": {
+    "(cooldown, not on the wire)|ElectricShield HammerTime": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "(none predicted)|energy": {
+      "n": 52,
+      "pass": 0,
+      "rate": 0
+    },
+    "(none predicted)|shield": {
+      "n": 2,
+      "pass": 0,
+      "rate": 0
+    },
+    "(not visible to the recorder)|BashComboThird buff": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "(not visible to the recorder)|ShockVault buff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(not visible to the recorder)|Spring buff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(not visible to the recorder)|ThunderClap buff": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "(target killed by the hit)|BashCombo buff": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "(target killed by the hit)|BashComboThird buff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "BashComboSecond|buff:ElectricShieldSecondary": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "BashComboSecond|buff:GradualSlow": {
+      "n": 1,
+      "pass": 0,
+      "rate": 0
+    },
+    "BashComboSecond|buff:Static": {
+      "n": 1,
+      "pass": 0,
+      "rate": 0
+    },
+    "BashComboSecond|consume:ShockVaultBuff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "BashComboSecond|consume:SpringBuff": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "BashComboSecond|damage": {
+      "n": 38,
+      "pass": 38,
+      "rate": 100
+    },
+    "BashComboSecond|duration:ElectricShieldSecondary": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "BashComboSecond|duration:Knockback": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "BashComboSecond|energy": {
+      "n": 26,
+      "pass": 26,
+      "rate": 100
+    },
+    "BashComboSecond|knockback:Knockback": {
+      "n": 4,
+      "pass": 3,
+      "rate": 75
+    },
+    "BashComboSecond|knockback:targetWithin0.35": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "BashComboSecond|shield": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "BashComboSecond|shield(under enemy damage)": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "BashComboThird|buff:ElectricShieldSecondary": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "BashComboThird|buff:GradualSlow": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "BashComboThird|buff:Static": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "BashComboThird|consume:ShockVaultBuff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "BashComboThird|consume:SpringBuff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "BashComboThird|damage": {
+      "n": 22,
+      "pass": 22,
+      "rate": 100
+    },
+    "BashComboThird|duration:ElectricShieldSecondary": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "BashComboThird|duration:GradualSlow": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "BashComboThird|duration:Knockback": {
+      "n": 11,
+      "pass": 11,
+      "rate": 100
+    },
+    "BashComboThird|energy": {
+      "n": 14,
+      "pass": 14,
+      "rate": 100
+    },
+    "BashComboThird|knockback:Knockback": {
+      "n": 13,
+      "pass": 11,
+      "rate": 84.62
+    },
+    "BashComboThird|knockback:targetWithin0.35": {
+      "n": 11,
+      "pass": 11,
+      "rate": 100
+    },
+    "BashComboThird|shield": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "BashComboThird|staticStacks": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "BashCombo|buff:ElectricShieldSecondary": {
+      "n": 9,
+      "pass": 9,
+      "rate": 100
+    },
+    "BashCombo|consume:ShockVaultBuff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "BashCombo|consume:SpringBuff": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "BashCombo|damage": {
+      "n": 46,
+      "pass": 46,
+      "rate": 100
+    },
+    "BashCombo|duration:ElectricShieldSecondary": {
+      "n": 9,
+      "pass": 9,
+      "rate": 100
+    },
+    "BashCombo|duration:Knockback": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "BashCombo|energy": {
+      "n": 36,
+      "pass": 36,
+      "rate": 100
+    },
+    "BashCombo|knockback:Knockback": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "BashCombo|knockback:targetWithin0.35": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "BashCombo|shield": {
+      "n": 9,
+      "pass": 9,
+      "rate": 100
+    },
+    "ChargedStrike|buff:ElectricShieldSecondary": {
+      "n": 9,
+      "pass": 9,
+      "rate": 100
+    },
+    "ChargedStrike|consume:Static": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "ChargedStrike|damage": {
+      "n": 9,
+      "pass": 9,
+      "rate": 100
+    },
+    "ChargedStrike|shield": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "ChargedStrike|shield(under enemy damage)": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "ElectricShield|buff:ElectricShieldSecondary": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "ElectricShield|buff:GradualSlow": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "ElectricShield|buff:Static": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "ElectricShield|duration:GradualSlow": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "ElectricShield|duration:Knockback": {
+      "n": 16,
+      "pass": 13,
+      "rate": 81.25
+    },
+    "ElectricShield|energy": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "ElectricShield|knockback:Knockback": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "ElectricShield|knockback:targetWithin0.35": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "ElectricShield|shield": {
+      "n": 15,
+      "pass": 15,
+      "rate": 100
+    },
+    "ElectricShield|shield(under enemy damage)": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "ElectricShield|staticStacks": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "LightningStrikeLeap|buff:Static": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "LightningStrikeLeap|buff:Stun": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "LightningStrikeLeap|damage": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "LightningStrikeLeap|duration:Knockback": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "LightningStrikeLeap|duration:Stun": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "LightningStrikeLeap|knockback:Knockback": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "LightningStrikeLeap|knockback:targetWithin0.35": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "LightningStrikeLeap|staticStacks": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "ShockVault|buff:ShockVaultBuff": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "ShockVault|duration:ShockVaultBuff": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "Spring|buff:SpringBuff": {
+      "n": 32,
+      "pass": 32,
+      "rate": 100
+    },
+    "Spring|duration:SpringBuff": {
+      "n": 32,
+      "pass": 32,
+      "rate": 100
+    },
+    "StormMaceKnockback|buff:Incapacitate": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "StormMaceKnockback|duration:Incapacitate": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "StormMace|buff:Static": {
+      "n": 19,
+      "pass": 19,
+      "rate": 100
+    },
+    "StormMace|consume:Static": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "StormMace|damage": {
+      "n": 22,
+      "pass": 22,
+      "rate": 100
+    },
+    "StormMace|duration:Knockback": {
+      "n": 19,
+      "pass": 19,
+      "rate": 100
+    },
+    "StormMace|duration:StormMaceKnockback": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "StormMace|energy": {
+      "n": 22,
+      "pass": 22,
+      "rate": 100
+    },
+    "StormMace|flight:hit": {
+      "n": 22,
+      "pass": 22,
+      "rate": 100
+    },
+    "StormMace|flight:other(consistent)": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "StormMace|flight:rangeEnd": {
+      "n": 11,
+      "pass": 11,
+      "rate": 100
+    },
+    "StormMace|knockback:Knockback": {
+      "n": 19,
+      "pass": 19,
+      "rate": 100
+    },
+    "StormMace|knockback:StormMaceKnockback": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "StormMace|knockback:targetWithin0.35": {
+      "n": 22,
+      "pass": 22,
+      "rate": 100
+    },
+    "StormMace|staticStacks": {
+      "n": 19,
+      "pass": 19,
+      "rate": 100
+    },
+    "ThunderClap|buff:ElectricShieldSecondary": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "ThunderClap|buff:Static": {
+      "n": 18,
+      "pass": 18,
+      "rate": 100
+    },
+    "ThunderClap|damage": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "ThunderClap|duration:ElectricShieldSecondary": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "ThunderClap|duration:Knockback": {
+      "n": 18,
+      "pass": 18,
+      "rate": 100
+    },
+    "ThunderClap|energy": {
+      "n": 15,
+      "pass": 15,
+      "rate": 100
+    },
+    "ThunderClap|knockback:Knockback": {
+      "n": 18,
+      "pass": 18,
+      "rate": 100
+    },
+    "ThunderClap|knockback:targetWithin0.35": {
+      "n": 18,
+      "pass": 18,
+      "rate": 100
+    },
+    "ThunderClap|shield": {
+      "n": 15,
+      "pass": 15,
+      "rate": 100
+    },
+    "ThunderClap|shield(under enemy damage)": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "ThunderClap|staticStacks": {
+      "n": 18,
+      "pass": 18,
+      "rate": 100
+    },
+    "ThunderSlam|buff:ElectricShieldSecondary": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "ThunderSlam|buff:GradualSlow": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "ThunderSlam|buff:Static": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "ThunderSlam|damage": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "ThunderSlam|duration:ElectricShieldSecondary": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "ThunderSlam|duration:GradualSlow": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "ThunderSlam|duration:Knockback": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "ThunderSlam|knockback:Knockback": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "ThunderSlam|knockback:targetWithin0.35": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "ThunderSlam|shield": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "ThunderSlam|staticStacks": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "recall:ElectricShieldSecondary|explained": {
+      "n": 57,
+      "pass": 57,
+      "rate": 100
+    },
+    "recall:GradualSlow|explained": {
+      "n": 18,
+      "pass": 18,
+      "rate": 100
+    },
+    "recall:Incapacitate|explained": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "recall:Knockback|explained": {
+      "n": 78,
+      "pass": 78,
+      "rate": 100
+    },
+    "recall:ShockVaultBuff|explained": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "recall:SpringBuff|explained": {
+      "n": 32,
+      "pass": 32,
+      "rate": 100
+    },
+    "recall:Static|explained": {
+      "n": 57,
+      "pass": 57,
+      "rate": 100
+    },
+    "recall:StormMaceKnockback|explained": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "recall:Stun|explained": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "recall:consume ShockVaultBuff|explained": {
+      "n": 4,
+      "pass": 3,
+      "rate": 75
+    },
+    "recall:consume SpringBuff|explained": {
+      "n": 12,
+      "pass": 12,
+      "rate": 100
+    },
+    "recall:consume Static|explained": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    }
+  },
+  "distributions": {
+    "BashCombo Knockback TargetPosition error with input influence (m)": {
+      "n": 8,
+      "median": 0.09,
+      "p90": 0.143,
+      "max": 0.143
+    },
+    "BashCombo Knockback |TargetPosition - P0post| (m)": {
+      "n": 8,
+      "median": 0.867,
+      "p90": 0.891,
+      "max": 0.891
+    },
+    "BashCombo Knockback(ownerBuff:SpringBuff) TargetPosition error (m)": {
+      "n": 8,
+      "median": 0.291,
+      "p90": 0.355,
+      "max": 0.355
+    },
+    "BashComboSecond Knockback TargetPosition error with input influence (m)": {
+      "n": 3,
+      "median": 0.023,
+      "p90": 0.105,
+      "max": 0.105
+    },
+    "BashComboSecond Knockback |TargetPosition - P0post| (m)": {
+      "n": 3,
+      "median": 0.694,
+      "p90": 0.746,
+      "max": 0.746
+    },
+    "BashComboSecond Knockback(ownerBuff:SpringBuff) TargetPosition error (m)": {
+      "n": 3,
+      "median": 0.283,
+      "p90": 0.292,
+      "max": 0.292
+    },
+    "BashComboThird Knockback TargetPosition error (m)": {
+      "n": 9,
+      "median": 0.337,
+      "p90": 0.43,
+      "max": 0.43
+    },
+    "BashComboThird Knockback TargetPosition error with input influence (m)": {
+      "n": 11,
+      "median": 0.061,
+      "p90": 0.167,
+      "max": 0.349
+    },
+    "BashComboThird Knockback |TargetPosition - P0post| (m)": {
+      "n": 11,
+      "median": 0.76,
+      "p90": 1.066,
+      "max": 1.08
+    },
+    "BashComboThird Knockback(ownerBuff:ShockVaultBuff) TargetPosition error (m)": {
+      "n": 1,
+      "median": 0.349,
+      "p90": 0.349,
+      "max": 0.349
+    },
+    "BashComboThird Knockback(ownerBuff:SpringBuff) TargetPosition error (m)": {
+      "n": 1,
+      "median": 0.34,
+      "p90": 0.34,
+      "max": 0.34
+    },
+    "ElectricShield Knockback |TargetPosition - P0post| (m)": {
+      "n": 16,
+      "median": 1.771,
+      "p90": 4.304,
+      "max": 4.433
+    },
+    "ElectricShield Knockback(pull) TargetPosition error (m)": {
+      "n": 16,
+      "median": 0.012,
+      "p90": 0.071,
+      "max": 0.071
+    },
+    "ElectricShield pull |TP-P0| / gap": {
+      "n": 16,
+      "median": 0.701,
+      "p90": 0.703,
+      "max": 0.707
+    },
+    "ElectricShield trigger: interrupted dash owner gap (m)": {
+      "n": 3,
+      "median": 0.898,
+      "p90": 1.016,
+      "max": 1.016
+    },
+    "LightningStrikeLeap Knockback TargetPosition error (m)": {
+      "n": 2,
+      "median": 0.466,
+      "p90": 0.466,
+      "max": 0.466
+    },
+    "LightningStrikeLeap Knockback TargetPosition error with input influence (m)": {
+      "n": 2,
+      "median": 0.046,
+      "p90": 0.046,
+      "max": 0.046
+    },
+    "LightningStrikeLeap Knockback |TargetPosition - P0post| (m)": {
+      "n": 2,
+      "median": 1.328,
+      "p90": 1.328,
+      "max": 1.328
+    },
+    "StormMace Knockback TargetPosition error (m)": {
+      "n": 19,
+      "median": 0.247,
+      "p90": 0.258,
+      "max": 0.26
+    },
+    "StormMace Knockback TargetPosition error with input influence (m)": {
+      "n": 19,
+      "median": 0.011,
+      "p90": 0.055,
+      "max": 0.071
+    },
+    "StormMace Knockback |TargetPosition - P0post| (m)": {
+      "n": 19,
+      "median": 0.658,
+      "p90": 0.741,
+      "max": 0.741
+    },
+    "StormMace StormMaceKnockback TargetPosition error with input influence (m)": {
+      "n": 3,
+      "median": 0.176,
+      "p90": 0.248,
+      "max": 0.248
+    },
+    "StormMace StormMaceKnockback |TargetPosition - P0post| (m)": {
+      "n": 3,
+      "median": 5.586,
+      "p90": 5.849,
+      "max": 5.849
+    },
+    "StormMace StormMaceKnockback(targetBuff:Static) TargetPosition error (m)": {
+      "n": 3,
+      "median": 1.325,
+      "p90": 1.352,
+      "max": 1.352
+    },
+    "ThunderClap Knockback TargetPosition error (m)": {
+      "n": 18,
+      "median": 0.304,
+      "p90": 0.349,
+      "max": 0.47
+    },
+    "ThunderClap Knockback TargetPosition error with input influence (m)": {
+      "n": 18,
+      "median": 0.033,
+      "p90": 0.095,
+      "max": 0.165
+    },
+    "ThunderClap Knockback |TargetPosition - P0post| (m)": {
+      "n": 18,
+      "median": 0.819,
+      "p90": 0.899,
+      "max": 0.904
+    },
+    "ThunderSlam Knockback TargetPosition error (m)": {
+      "n": 1,
+      "median": 0.098,
+      "p90": 0.098,
+      "max": 0.098
+    },
+    "ThunderSlam Knockback TargetPosition error with input influence (m)": {
+      "n": 1,
+      "median": 0.098,
+      "p90": 0.098,
+      "max": 0.098
+    },
+    "ThunderSlam Knockback |TargetPosition - P0post| (m)": {
+      "n": 1,
+      "median": 0.507,
+      "p90": 0.507,
+      "max": 0.507
+    }
+  },
+  "failures": {
+    "(none predicted)|energy": [
+      "261124-055058 t548 dEnergy 5 predicted 0",
+      "261124-055058 t563 dEnergy 5 predicted 0",
+      "261124-055058 t580 dEnergy 5 predicted 0",
+      "261124-055058 t631 dEnergy 5 predicted 0",
+      "261124-055058 t655 dEnergy 10 predicted 0",
+      "261124-055058 t861 dEnergy 5 predicted 0",
+      "261124-055058 t893 dEnergy 5 predicted 0",
+      "261124-055058 t953 dEnergy 6 predicted 0",
+      "261124-055058 t1045 dEnergy 5 predicted 0",
+      "261124-055058 t1996 dEnergy 5 predicted 0",
+      "261124-055058 t2012 dEnergy 5 predicted 0",
+      "261124-055058 t2028 dEnergy 5 predicted 0"
+    ],
+    "(none predicted)|shield": [
+      "261124-055058 t861 dShield 12",
+      "261124-055058 t2171 dShield 14"
+    ],
+    "recall:consume ShockVaultBuff|explained": [
+      "261124-055058 t861 recorded consumption of ShockVaultBuff on 32:1"
+    ],
+    "ElectricShield|duration:Knockback": [
+      "261124-055058 t7555 recorded 0.100000001490116 predicted 0.1258014",
+      "261124-055058 t12283 recorded 0.0799999982118607 predicted 0.1124257",
+      "261124-055058 t13927 recorded 0.119999997317791 predicted 0.1364182"
+    ],
+    "BashComboThird|knockback:Knockback": [
+      "261124-055058 t12045 predicted Knockback on 604:2; recorded owned spawns this tick: ",
+      "261124-055058 t18760 predicted Knockback on 650:3; recorded owned spawns this tick: "
+    ],
+    "BashComboSecond|knockback:Knockback": [
+      "261124-055058 t18743 predicted Knockback on 650:3 (ownerBuff:ShockVaultBuff); recorded owned spawns this tick: ElectricShieldSecondary-\u003e669:3,EffectEventSpell-\u003e650:3"
+    ],
+    "BashComboSecond|buff:GradualSlow": [
+      "261124-055058 t18743 predicted GradualSlow on 650:3 (ShockVault); recorded owned spawns this tick: ElectricShieldSecondary-\u003e669:3,EffectEventSpell-\u003e650:3"
+    ],
+    "BashComboSecond|buff:Static": [
+      "261124-055058 t18743 predicted Static on 650:3 (Static); recorded owned spawns this tick: ElectricShieldSecondary-\u003e669:3,EffectEventSpell-\u003e650:3"
+    ]
+  },
+  "scripts": [
+    {
+      "script": "BashScript",
+      "types": [
+        "Bash",
+        "BashSecond",
+        "BashCombo",
+        "BashComboSecond",
+        "BashComboThird"
+      ],
+      "mechanism": "Melee hit list (Strikes); hit Damage+EnergyGain; owner SpringBuff/ShockVaultBuff: +BonusDamage, buff knockback, ShockVault slow+Static, consumed; ElectricConduction shield"
+    },
+    {
+      "script": "ChargedStrikeScript",
+      "types": [
+        "ChargedStrike"
+      ],
+      "mechanism": "AreaMelee hit list (Strikes); per enemy: Damage, owner shield +ShieldAmount (+ShieldAmountStatic and Static consumed vs Static); one ElectricShieldSecondary"
+    },
+    {
+      "script": "StormMaceScript",
+      "types": [
+        "StormMace"
+      ],
+      "mechanism": "Projectile flight; hit Damage+EnergyGain; Static target: consume Static, StormMaceKnockback 4.8/0.4 (variant); else knockback 0.5/0.15 + apply Static"
+    },
+    {
+      "script": "StormMaceKnockbackScript",
+      "types": [
+        "StormMaceKnockback"
+      ],
+      "mechanism": "KnockbackWallEffect (Movement); removal by wall: Incapacitate WallCollisionBuffDuration (+ThunderBolt)"
+    },
+    {
+      "script": "ThunderClapScript",
+      "types": [
+        "ThunderClap",
+        "RollingThunderClap"
+      ],
+      "mechanism": "TravelBuff hop; landing at Duration: Radius hit Damage(+BonusDamage vs Static)+EnergyGain, knockback, Static stacks; LightningRod shield per hit"
+    },
+    {
+      "script": "ThunderSlamScript",
+      "types": [
+        "ThunderSlam"
+      ],
+      "mechanism": "TravelBuff hop; landing: Radius + forward line SlamRange/SlamRadius: Damage(+BonusDamage vs Static), slow, knockback, Static"
+    },
+    {
+      "script": "LightningStrikeLeapScript",
+      "types": [
+        "LightningStrikeLeap"
+      ],
+      "mechanism": "TravelBuff leap; landing (removal tick): Radius hit Damage(+BonusDamage vs Static), knockback, Static stacks; Thunderstruck stun"
+    },
+    {
+      "script": "SpringScript",
+      "types": [
+        "Spring",
+        "SpringExtended",
+        "ShockVault"
+      ],
+      "mechanism": "TravelBuff leap; landing: HasteType (SpringBuff/ShockVaultBuff) on the owner for HasteDuration; LightningSpeed rite buff"
+    },
+    {
+      "script": "ElectricShieldScript",
+      "types": [
+        "ElectricShield"
+      ],
+      "mechanism": "Trance shield; first negated hit per attacker: ESS ShieldAmount[n-1] on the protected, EnergyGain, pull + GradualSlow + Static on the attacker; HammerTime cooldown"
+    },
+    {
+      "script": "StaticScript",
+      "types": [
+        "Static"
+      ],
+      "mechanism": "Debuff read by the appliers; Stacks mirrored (re-application = live Stacks + 1)"
+    }
+  ],
+  "findings": [
+    "Freya\u0027s retail folder is Characters\\Ravener (champion type Ravener 1606711539); Characters\\Stormcaller is a different kit (ArcaneFire, ChaosGrip, Displace, ...). Only 261124-055058 has a Ravener (4 entities over the rounds; rites ElectricConduction, LightningRod, Thunderstruck, PositiveCharge, HammerTime).",
+    "PositiveCharge: Freya\u0027s damage on characters is x1.15 (BonusDamageFactor) while her ElectricShieldSecondary lives (BashComboSecond 11.5 = 10 x 1.15, LightningStrike 69 = (45+15) x 1.15). Hits on non-character objects with Health (RiteOfBonesObject) deal plain Damage and give no EnergyGain. Damage/Shield stats are synced at 0.1 precision (13.7 for 13.8), scored with 0.101 tolerance.",
+    "Static: Bash-family hits on a Static target deal Static.BonusDamage 2 more without consuming it (switch off: 96.55% vs 99.18%); ThunderClap (+6), LightningStrike (+15), ThunderSlam (+8) add their own BonusDamage. Re-application (ThunderClap, LightningStrike, ThunderSlam, Electric Shield) replaces the live Static (payload 236468642) with Stacks = live Stacks + 1 (staticStacks 54/54, up to 3 seen). Storm Mace and Charged Strike consume it (removal without payload).",
+    "Storm Mace on Static: StormMaceKnockback 4.8 m / 0.4 s (KnockbackRules targetBuff:Static variant, KnockbackCanCastAbilitiesStatic False =\u003e full input influence); otherwise Knockback 0.5 / 0.15 + Static. With the KnockbackRules input offset (target\u0027s synced InputDirection / MovementSpeed) TargetPosition errors are 0.011 m (base) and 0.18 m (Static) median. StormMaceKnockback stopped by a wall (payload -659385717) applies Incapacitate 1.5 s on the removal tick.",
+    "Charged Strike: per enemy hit +ShieldAmount 14, +ShieldAmountStatic 14 more for a Static target whose Static is consumed; one ElectricShieldSecondary carries the sum (2 targets both Static = 56; 2 targets one Static = 42).",
+    "Bash empowerment: the owner\u0027s SpringBuff / ShockVaultBuff is consumed only by a swing that hits (switch off: 94.37%); it adds the buff\u0027s BonusDamage (6 / 12) and the buff\u0027s knockback 0.6 / 0.2 (not the *Consume 3 / 0.5 constants); ShockVaultBuff also applies GradualSlow 2 s + Static. ElectricConduction grants ElectricShieldSecondary + 12 shield for 3 s on every consumption. Melee knockbacks push along the champion\u0027s synced AimDirection (0.06-0.09 m median error vs 0.25-0.37 for owner-\u003etarget).",
+    "Thunderclap lands exactly when age \u003e= Duration 0.4 s on the world clock (spawn+12 ticks; one-frame look-ahead: 85.9%); LightningRod adds 8/7/6 shield per enemy hit. The ultimate hits on its removal tick (PreWait 0.1 + Duration 0.3 + PostWait 0.6; at PreWait+Duration: 97.99%); Thunderstruck Stun 1 s.",
+    "Electric Shield triggers on the first negated hit per attacker, the spawn tick included: negated projectiles (removal payload Negated + a reference to the shield), enemy melee hit lists, interrupted enemy dashes ending within 2.5 m (MoltenFist, 0.9 m median), pulse buffs (WhiplashAlternate, first pulse at spawn+1). Effects: ESS ShieldAmount[n-1] (18 first attacker), EnergyGain 6, GradualSlow 2 s, Static, and a pull sized on the post-move gap: distance 0.70 x gap (median 0.701), Duration 0.045 + 0.09 x gap (13/16 exact; dash attackers 0.02-0.03 s shorter). The retaliation also lands on a dashing (IsUnHitable) attacker.",
+    "Release coverage: the 345 attributed v410 releases (261124-055058) are BashCombo 82, BashComboSecond 59, BashComboThird 46, ElectricShield 36, StormMace 36, ThunderClap 33, Spring 33, ChargedStrike 10, ShockVault 4, LightningStrikeLeap 4, ThunderSlam 2: every one is driven by a kit script in this gate (405 scripted objects incl. buffs). 260623-093850 is not on disk; the other v410 recordings have no Ravener.",
+    "Spring / ShockVault landing grants SpringBuff 1.5 s / ShockVaultBuff 2 s on the removal tick (35/35).",
+    "Hit inputs: melee hit lists are seeded from the recorded TargetsHit (Strikes gate: BashCombo 245/246, ChargedStrike 30/30), projectile hits from the recorded removal Target (flights scored by the Projectile component: 36/36). ArenaDummy has no synced position (area hits on dummies are not predicted). A killed target receives no knockback/debuff (host rule; \u0027target killed by the hit\u0027 rows).",
+    "Residuals: ShockVault-empowered BashComboSecond/BashCombo and two BashComboThird hits on Thorn 650:3 (t18743-18760, stationary, damage applied) and 604:2 (t12045) produced no knockback/slow/Static (immunity state not identified); t861 Bash on a dummy was never sent to the recorder; 52 \u0027(none predicted)\u0027 energy rises are warmup hits whose objects are not on the wire.",
+    "Measured switches (kit table rate with the alternative): ClapLookAhead 85.9, UltimateHitsOnRemoval=0 97.99, BashStaticBonus=0 96.55, EmpowerConsumedOnlyOnHit=0 94.37, ChargedStrikeStaticShield=0 98.45, ShieldTriggerAppliesStatic=0 97.66, MeleePushAlongAim=0 98.64, PullFromPostMovePoses=0 98.37; defaults 99.18."
+  ],
+  "libraryRequests": [
+    "KitApi: KitBuffView should carry Stacks (Static stacking) so scripts need not mirror it through a Static script ledger.",
+    "KitApi: a hook for negated hits on Trance buffs (ElectricShield), e.g. OnNegated(ctx, obj, attacker, sourceObject); the Freya kit uses OnHit(attacker) on the shield object.",
+    "KitApi: KitEffect for extending a live buff\u0027s Duration (StaticHammers: Static +BonusDuration up to MaxDuration) and a documented removal-reason vocabulary for OnRemoved (\"Wall\", \"Replaced\", \"Interrupted\", \"Expired\", \"LastTick\").",
+    "KitApi/ApplyBuff: Amount = Stacks for stacking buffs (host writes the synced Stacks state); Shield effects should name their buff (ESS) so the host removes the remaining shield with that buff.",
+    "Movement/KnockbackRules: ElectricShield pull rule measured here (distance PullFraction x gap capped at KnockbackRange, Duration PullBase + PullPerMetre x gap) could replace the \u0027bespoke\u0027 note.",
+    "Strikes/MatchSim: melee hit lists are host events; this gate seeds them from the recorded TargetsHit (Strikes gate verifies the lists separately). The host must report negated hits on Trance buffs from projectiles, melee, interrupted dashes and pulse buffs.",
+    "IKitContext: expose the target\u0027s TypeId/template on CharacterView consistently (hosts must fill CharacterView.TypeId) - EnergyGain/PositiveCharge skip non-character objects (RiteOfBonesObject).",
+    "Build: MatchSim loads every bin/DataHost.Kits.*.dll; a running MatchGate locks DataHost.Kits.Freya.dll and a rebuild during that window deletes it (csc CS2012). Builds should write to a temp name and move.",
+    "Effects: PositiveCharge style damage factors (rite-gated, while a buff lives) as a modification of the owner\u0027s outgoing damage instead of per-script multiplication."
+  ],
+  "notScored": "\u0027(not visible to the recorder)\u0027 rows are predictions whose owner or target was out of the recording client\u0027s sight; \u0027(none predicted)\u0027 / \u0027(mixed)\u0027 rows are stat rises with no or several predicted causes; \u0027(cooldown, not on the wire)\u0027 counts HammerTime reductions (cooldowns are not synced). recall:* rows count recorded Freya-owned spawns / consumptions explained by a prediction on the same tick."
+}

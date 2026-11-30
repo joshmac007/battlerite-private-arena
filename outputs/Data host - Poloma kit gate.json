@@ -1,0 +1,1522 @@
+{
+  "scope": "Poloma kit scripts (dataserver/Kits/Poloma; retail folder Characters\\Psychopomp) replay-seeded against every v410 recording with a Psychopomp. Effects predicted by the scripts are compared with the recorded server on the same tick. Flights use the Projectile component on the recorded spawn seed; PBAoE impacts use the Strikes PBAoE component; hits use the recorded removal Target (Spirit Guide: the anchor\u0027s RecastTarget).",
+  "summary": {
+    "kitTableChecks": 3590,
+    "kitTablePass": 3494,
+    "kitTableRate": 97.33,
+    "allAttributedChecks": 3648,
+    "allAttributedPass": 3552,
+    "allAttributedRate": 97.37
+  },
+  "replays": [
+    {
+      "recording": "261124-053721.clientreplay",
+      "psychopomp": [
+        "20:1",
+        "372:2",
+        "27:3",
+        "434:5"
+      ],
+      "ticks": 19556,
+      "scriptedObjects": 845,
+      "rites": {
+        "20:1": [
+          "VengefulSpiritUpgrade",
+          "SoulEssenceUpgrade",
+          "SpiritualWindUpgrade",
+          "GhostlyStrikeUpgrade",
+          "AffectionUpgrade"
+        ],
+        "372:2": [
+          "VengefulSpiritUpgrade",
+          "SoulEssenceUpgrade",
+          "SpiritualWindUpgrade",
+          "GhostlyStrikeUpgrade",
+          "AffectionUpgrade"
+        ],
+        "27:3": [
+          "VengefulSpiritUpgrade",
+          "SoulEssenceUpgrade",
+          "SpiritualWindUpgrade",
+          "GhostlyStrikeUpgrade",
+          "AffectionUpgrade"
+        ],
+        "434:5": [
+          "VengefulSpiritUpgrade",
+          "SoulEssenceUpgrade",
+          "SpiritualWindUpgrade",
+          "GhostlyStrikeUpgrade",
+          "AffectionUpgrade"
+        ]
+      }
+    }
+  ],
+  "measuredSwitches": {
+    "BindShareSkipsMarkingHit": true,
+    "BindShareSkipsMalevolentOnly": true,
+    "BindShareNextTick": true,
+    "BindSharePreMove": true,
+    "SoulDrainHealOnce": false,
+    "PixieFollowsPreMove": true,
+    "AffectionEnergy": true,
+    "RecastTargetPreMove": true,
+    "AncestralPreMove": true,
+    "NoBoltEnergyWithPixie": true,
+    "PBAoEChampionsOnly": true,
+    "SpiritualWindOnHitOnly": true
+  },
+  "kitTable": [
+    {
+      "object": "SoulBolt",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "flight = Projectile (PriorityCollision ally contact); enemy: Damage 10 + EnergyGain 6 + SoulBind (refresh in place); ally: Healing 8 + SelfHealing 4 + energy floor(6 x healed/8) + SpiritLink on ally and Poloma; live Pixie: SoulBoltPixie copy from the pixie\u0027s pre-step position",
+      "status": "script, gated",
+      "checks": 1143,
+      "pass": 1120,
+      "rate": 97.99,
+      "byCheck": {
+        "SoulBolt|buff:SoulBind": "31/31",
+        "SoulBolt|buff:SpiritLink": "186/186",
+        "SoulBolt|damage": "74/74",
+        "SoulBolt|duration:SoulBind": "31/31",
+        "SoulBolt|duration:SpiritLink": "186/186",
+        "SoulBolt|energy": "115/118",
+        "SoulBolt|flight:hit": "202/213",
+        "SoulBolt|flight:other(consistent)": "17/17",
+        "SoulBolt|flight:rangeEnd": "101/103",
+        "SoulBolt|heal(support)": "85/92",
+        "SoulBolt|spawn:SoulBoltPixie": "46/46",
+        "SoulBolt|spawnPosition\u003c=0.15:SoulBoltPixie": "46/46"
+      }
+    },
+    {
+      "object": "SoulBoltPixie",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "pixie copy: same ally/enemy rule with Damage 7 / Healing 6, no energy, no self heal; spawned by the SoulBolt release",
+      "status": "script, partial",
+      "checks": 119,
+      "pass": 110,
+      "rate": 92.44,
+      "byCheck": {
+        "SoulBoltPixie|buff:SoulBind": "0/1",
+        "SoulBoltPixie|buff:SpiritLink": "4/6",
+        "SoulBoltPixie|damage": "16/16",
+        "SoulBoltPixie|duration:SpiritLink": "4/4",
+        "SoulBoltPixie|flight:hit": "22/26",
+        "SoulBoltPixie|flight:other(consistent)": "4/4",
+        "SoulBoltPixie|flight:rangeEnd": "14/16",
+        "recall:spawn SoulBoltPixie|explained": "46/46"
+      }
+    },
+    {
+      "object": "SoulBind",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "enemy mark 6 s (refresh in place); host-reported health loss -\u003e 0.3 x loss to other same-owner binds within 5 m next tick; the marking hit is not shared",
+      "status": "script, partial",
+      "checks": 64,
+      "pass": 56,
+      "rate": 87.5,
+      "byCheck": {
+        "SoulBind|damage": "7/15",
+        "recall:SoulBind|explained": "49/49"
+      }
+    },
+    {
+      "object": "SpiritLink",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "ally mark 6 s on ally + Poloma (replaces); host-reported heal -\u003e 0.5 x heal to other same-owner links within 10 m, same tick, other direct recipient excluded",
+      "status": "script, gated",
+      "checks": 190,
+      "pass": 190,
+      "rate": 100,
+      "byCheck": {
+        "recall:SpiritLink|explained": "190/190"
+      }
+    },
+    {
+      "object": "Pixie",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "companion: pos += (owner - pos) x min(1, dt x MovementFraction 0.5) outside GuardianMinDistance 0.8; Soul Bolt copies spawn at the pre-step position",
+      "status": "script, gated",
+      "checks": 1075,
+      "pass": 1071,
+      "rate": 99.63,
+      "byCheck": {
+        "Pixie|position\u003c=0.05": "1071/1075"
+      }
+    },
+    {
+      "object": "MalevolentSpirit",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "bouncing flight; hit k: DamageList 20/15/10 + EnergyGain 5 + SoulBind; first flight knockback 0.5/0.2; bounce to the nearest other enemy within 6 m while hits \u003c 3; Affection: AffectionReturn at the last target",
+      "status": "script, gated",
+      "checks": 165,
+      "pass": 159,
+      "rate": 96.36,
+      "byCheck": {
+        "MalevolentSpirit|buff:SoulBind": "12/12",
+        "MalevolentSpirit|damage": "17/17",
+        "MalevolentSpirit|duration:Knockback": "16/16",
+        "MalevolentSpirit|duration:SoulBind": "12/12",
+        "MalevolentSpirit|energy": "13/13",
+        "MalevolentSpirit|flight:hit": "16/17",
+        "MalevolentSpirit|flight:other(consistent)": "4/4",
+        "MalevolentSpirit|flight:rangeEnd": "9/10",
+        "MalevolentSpirit|knockback:Knockback": "16/16",
+        "MalevolentSpirit|knockback:targetWithin0.35": "16/16",
+        "MalevolentSpirit|spawn:AffectionReturn": "9/11",
+        "MalevolentSpirit|spawn:MalevolentSpiritSecond": "6/6",
+        "MalevolentSpirit|spawnPosition\u003c=0.15:AffectionReturn": "7/9",
+        "MalevolentSpirit|spawnPosition\u003c=0.15:MalevolentSpiritSecond": "6/6"
+      }
+    },
+    {
+      "object": "MalevolentSpiritSecond",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "bounce flight (same script, no knockback: KnockbackRules NoKnockback); spawned by the previous hit",
+      "status": "script, partial",
+      "checks": 89,
+      "pass": 83,
+      "rate": 93.26,
+      "byCheck": {
+        "MalevolentSpiritSecond|buff:SoulBind": "6/6",
+        "MalevolentSpiritSecond|damage": "15/16",
+        "MalevolentSpiritSecond|duration:SoulBind": "6/6",
+        "MalevolentSpiritSecond|energy": "14/14",
+        "MalevolentSpiritSecond|spawn:AffectionReturn": "9/9",
+        "MalevolentSpiritSecond|spawn:MalevolentSpiritSecond": "7/7",
+        "MalevolentSpiritSecond|spawnPosition\u003c=0.15:AffectionReturn": "7/9",
+        "MalevolentSpiritSecond|spawnPosition\u003c=0.15:MalevolentSpiritSecond": "6/6",
+        "recall:spawn MalevolentSpiritSecond|explained": "13/16"
+      }
+    },
+    {
+      "object": "AffectionReturn",
+      "family": "(none)",
+      "decision": "script",
+      "mechanism": "Affection rite: PreWait 0.25 s, homes on Poloma at Speed 20, arrival within DespawnRange: Healing 12 + EnergyGain 5 + Malevolent cooldown -2 s",
+      "status": "script, partial",
+      "checks": 253,
+      "pass": 227,
+      "rate": 89.72,
+      "byCheck": {
+        "AffectionReturn|endTickRecall": "15/18",
+        "AffectionReturn|energy": "12/15",
+        "AffectionReturn|heal(support)": "10/13",
+        "AffectionReturn|position\u003c=0.05": "157/171",
+        "AffectionReturn|removeSelf:Arrived": "15/18",
+        "recall:spawn AffectionReturn|explained": "18/18"
+      }
+    },
+    {
+      "object": "SpiritGuide",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "flight; enemy: Damage 12 (+8 GhostlyStrike) + EnergyGain 7 + knockback 2.25 x 1.6 (GhostlyStrike) / 0.3 s; ally: Healing 16, energy x healed/16; recast anchor 3 s",
+      "status": "script, gated",
+      "checks": 123,
+      "pass": 121,
+      "rate": 98.37,
+      "byCheck": {
+        "SpiritGuide|damage": "20/20",
+        "SpiritGuide|duration:Knockback": "20/20",
+        "SpiritGuide|energy": "17/17",
+        "SpiritGuide|flight:hit": "19/21",
+        "SpiritGuide|flight:other(consistent)": "1/1",
+        "SpiritGuide|flight:rangeEnd": "3/3",
+        "SpiritGuide|heal(support)": "1/1",
+        "SpiritGuide|knockback:Knockback": "20/20",
+        "SpiritGuide|knockback:targetWithin0.35": "20/20"
+      }
+    },
+    {
+      "object": "SpiritGuideRecastBuff",
+      "family": "Cast",
+      "decision": "exception",
+      "mechanism": "recast window = Cast library (RecastOver at the recast\u0027s post-cast end); applied by the SpiritGuide script on hit; RecastTarget feeds the move buff",
+      "status": "exception, partial",
+      "checks": 67,
+      "pass": 63,
+      "rate": 94.03,
+      "byCheck": {
+        "SpiritGuide|buff:SpiritGuideRecastBuff": "21/21",
+        "SpiritGuide|duration:SpiritGuideRecastBuff": "21/21",
+        "recall:SpiritGuideRecastBuff|explained": "21/25"
+      }
+    },
+    {
+      "object": "SpiritGuideRecastMoveBuff",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "travel to a moving target: spawn = default path toward (0,0) (MaxRange 9, 15 m/s); next tick locks destination = target - 0.5 toward the start, Duration = distance / 15",
+      "status": "script, gated",
+      "checks": 44,
+      "pass": 44,
+      "rate": 100,
+      "byCheck": {
+        "SpiritGuideRecastMoveBuff|spawnDuration\u003c=0.02": "22/22",
+        "SpiritGuideRecastMoveBuff|spawnTarget\u003c=0.15": "22/22"
+      }
+    },
+    {
+      "object": "SoulTransfer",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "EX flight; end: SoulTransferRecastBuff on Poloma (1 v410 release)",
+      "status": "script, gated",
+      "checks": 3,
+      "pass": 3,
+      "rate": 100,
+      "byCheck": {
+        "SoulTransfer|buff:SoulTransferRecastBuff": "1/1",
+        "SoulTransfer|duration:SoulTransferRecastBuff": "1/1",
+        "SoulTransfer|flight:other(consistent)": "1/1"
+      }
+    },
+    {
+      "object": "SoulTransferRecastMoveBuff",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "same travel script to the anchor\u0027s fixed TargetPosition (1 v410 release)",
+      "status": "script, partial",
+      "checks": 2,
+      "pass": 0,
+      "rate": 0,
+      "byCheck": {
+        "SoulTransferRecastMoveBuff|spawnDuration\u003c=0.02": "0/1",
+        "SoulTransferRecastMoveBuff|spawnTarget\u003c=0.15": "0/1"
+      }
+    },
+    {
+      "object": "SpiritRift",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "PBAoE (Strikes) impact spawn+1: enemies within 2.3 m get SpellPanic / SoulEssenceSpellPanic 0.5 s; SpiritualWind buff on Poloma",
+      "status": "script, gated",
+      "checks": 84,
+      "pass": 84,
+      "rate": 100,
+      "byCheck": {
+        "SpiritRift|buff:SoulEssenceSpellPanic": "15/15",
+        "SpiritRift|buff:SoulEssenceSpellPanic(consumed on application: Panic)": "10/10",
+        "SpiritRift|buff:SpiritualWindBuff": "22/22",
+        "SpiritRift|duration:SoulEssenceSpellPanic": "15/15",
+        "SpiritRift|duration:SpiritualWindBuff": "22/22"
+      }
+    },
+    {
+      "object": "SoulDrain",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "EX PBAoE: + Damage 10 per enemy, Healing 20 on Poloma once",
+      "status": "script, gated",
+      "checks": 41,
+      "pass": 41,
+      "rate": 100,
+      "byCheck": {
+        "SoulDrain|buff:SoulEssenceSpellPanic": "6/6",
+        "SoulDrain|buff:SoulEssenceSpellPanic(consumed on application: Panic)": "5/5",
+        "SoulDrain|buff:SpiritualWindBuff": "7/7",
+        "SoulDrain|damage": "7/7",
+        "SoulDrain|duration:SoulEssenceSpellPanic": "6/6",
+        "SoulDrain|duration:SpiritualWindBuff": "7/7",
+        "SoulDrain|heal(support)": "3/3"
+      }
+    },
+    {
+      "object": "SoulEssenceSpellPanic",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "cast-triggered carrier: removal without payload -\u003e Panic 2 s on the carrier",
+      "status": "script, gated",
+      "checks": 63,
+      "pass": 63,
+      "rate": 100,
+      "byCheck": {
+        "SoulEssenceSpellPanic|buff:Panic": "16/16",
+        "SoulEssenceSpellPanic|duration:Panic": "16/16",
+        "recall:Panic|explained": "31/31"
+      }
+    },
+    {
+      "object": "OtherSideBuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "immaterial + haste = Effects fold; end (duration or cancel): AreaHeal 12 to allies within 2.5 m of the target",
+      "status": "script, partial",
+      "checks": 13,
+      "pass": 11,
+      "rate": 84.62,
+      "byCheck": {
+        "OtherSideBuff|heal(support)": "11/13"
+      }
+    },
+    {
+      "object": "AncestralSpiritTrigger",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "ultimate channel 0.7 s; Duration end: AncestralSpirit at TargetPosition",
+      "status": "script, gated",
+      "checks": 9,
+      "pass": 9,
+      "rate": 100,
+      "byCheck": {
+        "AncestralSpiritTrigger|spawn:AncestralSpirit": "3/3",
+        "AncestralSpiritTrigger|spawnPosition\u003c=0.15:AncestralSpirit": "3/3",
+        "recall:spawn AncestralSpirit|explained": "3/3"
+      }
+    },
+    {
+      "object": "AncestralSpirit",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "spawn: Damage 12 + GradualSlow 3 s to enemies within 2.75 m, Healing 16 to allies; DamageEnd 36 / HealingEnd 24 drain open",
+      "status": "script, partial",
+      "checks": 14,
+      "pass": 10,
+      "rate": 71.43,
+      "byCheck": {
+        "AncestralSpirit|buff:GradualSlow": "3/4",
+        "AncestralSpirit|damage": "1/3",
+        "AncestralSpirit|duration:GradualSlow": "3/3",
+        "AncestralSpirit|heal(support)": "0/1",
+        "recall:GradualSlow|explained": "3/3"
+      }
+    },
+    {
+      "object": "SpiritualWindBuff",
+      "family": "Effects",
+      "decision": "generic",
+      "mechanism": "SpiritualWind haste HasteFactor 0.4 (Effects fold); applied by the SpiritRift script",
+      "status": "generic, gated",
+      "checks": 29,
+      "pass": 29,
+      "rate": 100,
+      "byCheck": {
+        "recall:SpiritualWindBuff|explained": "29/29"
+      }
+    }
+  ],
+  "riteTable": [
+    {
+      "rite": "GhostlyStrikeUpgrade",
+      "decision": "script",
+      "mechanism": "SpiritGuideScript: +BonusDamage 8, knockback x (1 + KnockbackBonus 0.6) = 3.6 m",
+      "evidence": "equipped"
+    },
+    {
+      "rite": "SoulEssenceUpgrade",
+      "decision": "script",
+      "mechanism": "SpiritRiftScript: Debuff -\u003e SoulEssenceSpellPanic (cast-triggered Panic 2 s); CooldownReduction = Rites library",
+      "evidence": "equipped"
+    },
+    {
+      "rite": "SpiritualWindUpgrade",
+      "decision": "script",
+      "mechanism": "SpiritRiftScript: SpiritualWindBuff 3 s on Poloma at the impact",
+      "evidence": "equipped"
+    },
+    {
+      "rite": "AffectionUpgrade",
+      "decision": "script",
+      "mechanism": "MalevolentSpiritScript spawns AffectionReturn at chain end; AffectionReturnScript heals 12 + energy 5",
+      "evidence": "equipped"
+    },
+    {
+      "rite": "VengefulSpiritUpgrade",
+      "decision": "exception",
+      "mechanism": "VengefulSpiritAbilityType SpiritRiftAbility on Spirit Guide: no SpiritRift spawn follows a recast landing in v410 (22 landings); rule unknown, not scripted",
+      "evidence": "equipped"
+    },
+    {
+      "rite": "SpiritWalkerUpgrade",
+      "decision": "script",
+      "mechanism": "Other Side +BonusDuration 0.5 / HasteFactor 0.6 (cast object Duration + Effects fold)",
+      "evidence": "no v410 evidence"
+    },
+    {
+      "rite": "IntoTheRealmUpgrade",
+      "decision": "script",
+      "mechanism": "OtherSideScript +BonusHealing 6; CooldownReduction = Rites library",
+      "evidence": "no v410 evidence"
+    },
+    {
+      "rite": "SoulTheftNewUpgrade",
+      "decision": "exception",
+      "mechanism": "Other Side passing enemies: Damage/Healing 10 + FadingSnare (needs a path-contact hook)",
+      "evidence": "no v410 evidence"
+    },
+    {
+      "rite": "SpecterUpgrade",
+      "decision": "exception",
+      "mechanism": "Other Side invisibility 1.5 s (Effects fold on the cast object)",
+      "evidence": "no v410 evidence"
+    },
+    {
+      "rite": "PhantasmUpgrade",
+      "decision": "exception",
+      "mechanism": "Spirit Guide recast: damage reduction PhantasmReduceFactor while travelling (Effects fold on the anchor)",
+      "evidence": "no v410 evidence"
+    },
+    {
+      "rite": "DireWolfUpgrade",
+      "decision": "script",
+      "mechanism": "MalevolentSpiritScript: Immobilize DireWolfDuration 1.2 on the first hit",
+      "evidence": "no v410 evidence"
+    },
+    {
+      "rite": "PixieDustUpgrade",
+      "decision": "generic",
+      "mechanism": "cooldown reduction (Rites library); PixieSoulBoltMimic",
+      "evidence": "no v410 evidence"
+    },
+    {
+      "rite": "ShimmeringBondUpgrade",
+      "decision": "script",
+      "mechanism": "SpiritLinkScript: HealShareFactor -\u003e 0.8",
+      "evidence": "no v410 evidence"
+    },
+    {
+      "rite": "DarkSoulsUpgrade",
+      "decision": "script",
+      "mechanism": "SoulBindScript: radius x1.3, share factor 0.5",
+      "evidence": "no v410 evidence"
+    },
+    {
+      "rite": "EquilibriumUpgrade",
+      "decision": "exception",
+      "mechanism": "Ancestral Spirit applies SpiritLink / SoulBind (needs the area\u0027s occupancy rule)",
+      "evidence": "no v410 evidence"
+    },
+    {
+      "rite": "CondemnUpgrade",
+      "decision": "script",
+      "mechanism": "AncestralSpiritScript: Stun 1.2 s on enemies at spawn (unverified timing)",
+      "evidence": "no v410 evidence"
+    },
+    {
+      "rite": "SilverFangUpgrade",
+      "decision": "generic",
+      "mechanism": "ability swap MalevolentSpirit -\u003e SilverFang (Rites engine); MalevolentSpiritScript drives SilverFang",
+      "evidence": "no v410 evidence"
+    }
+  ],
+  "otherObjects": [
+    {
+      "object": "Psychopomp",
+      "family": "champion",
+      "note": "Poloma (ledger 1134478706)"
+    },
+    {
+      "object": "SoulBoltAbility, SpiritGuideAbility, SpiritRiftAbility, SoulDrainAbility, MalevolentSpiritAbility, OtherSideAbility, PixieAbility, SoulTransferAbility, AncestralSpiritAbility, SpiritGuideRecastAbility, SoulTransferRecastAbility, SilverFangAbility",
+      "family": "Cast",
+      "note": "ability rows: release timing / energy / cooldown by the Cast library (cast gate); not kit scripts"
+    },
+    {
+      "object": "OtherSideSingleTarget",
+      "family": "Cast",
+      "note": "SingleTarget cast object (not networked): ApplyBuffType OtherSideBuff on the chosen ally (MaxRange); GriefPreventerAlternate on blocked enemy picks"
+    },
+    {
+      "object": "SoulTransferBuff",
+      "family": "Movement",
+      "note": "EX recast TravelBuff (Damage 16 / Healing 20 on arrival): never spawned in v410"
+    }
+  ],
+  "checks": {
+    "(component exception: bounce target selection)|MalevolentSpiritSecond flight:hit": {
+      "n": 16,
+      "pass": 0,
+      "rate": 0
+    },
+    "(cooldown, not on the wire)|AffectionReturn Affection": {
+      "n": 18,
+      "pass": 18,
+      "rate": 100
+    },
+    "(mixed)|damage": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "(mixed)|energy": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(mixed)|heal(support)": {
+      "n": 14,
+      "pass": 9,
+      "rate": 64.29
+    },
+    "(none predicted)|damage": {
+      "n": 6,
+      "pass": 0,
+      "rate": 0
+    },
+    "(none predicted)|energy": {
+      "n": 16,
+      "pass": 0,
+      "rate": 0
+    },
+    "(none predicted)|heal(support)": {
+      "n": 3,
+      "pass": 0,
+      "rate": 0
+    },
+    "(target killed by the hit)|MalevolentSpirit buff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(target killed by the hit)|SoulBolt buff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "AffectionReturn|endTickRecall": {
+      "n": 18,
+      "pass": 15,
+      "rate": 83.33
+    },
+    "AffectionReturn|energy": {
+      "n": 15,
+      "pass": 12,
+      "rate": 80
+    },
+    "AffectionReturn|heal(support)": {
+      "n": 13,
+      "pass": 10,
+      "rate": 76.92
+    },
+    "AffectionReturn|position\u003c=0.05": {
+      "n": 171,
+      "pass": 157,
+      "rate": 91.81
+    },
+    "AffectionReturn|removeSelf:Arrived": {
+      "n": 18,
+      "pass": 15,
+      "rate": 83.33
+    },
+    "AncestralSpiritTrigger|spawn:AncestralSpirit": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "AncestralSpiritTrigger|spawnPosition\u003c=0.15:AncestralSpirit": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "AncestralSpirit|buff:GradualSlow": {
+      "n": 4,
+      "pass": 3,
+      "rate": 75
+    },
+    "AncestralSpirit|damage": {
+      "n": 3,
+      "pass": 1,
+      "rate": 33.33
+    },
+    "AncestralSpirit|duration:GradualSlow": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "AncestralSpirit|heal(support)": {
+      "n": 1,
+      "pass": 0,
+      "rate": 0
+    },
+    "MalevolentSpiritSecond|buff:SoulBind": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "MalevolentSpiritSecond|damage": {
+      "n": 16,
+      "pass": 15,
+      "rate": 93.75
+    },
+    "MalevolentSpiritSecond|duration:SoulBind": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "MalevolentSpiritSecond|energy": {
+      "n": 14,
+      "pass": 14,
+      "rate": 100
+    },
+    "MalevolentSpiritSecond|spawn:AffectionReturn": {
+      "n": 9,
+      "pass": 9,
+      "rate": 100
+    },
+    "MalevolentSpiritSecond|spawn:MalevolentSpiritSecond": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "MalevolentSpiritSecond|spawnPosition\u003c=0.15:AffectionReturn": {
+      "n": 9,
+      "pass": 7,
+      "rate": 77.78
+    },
+    "MalevolentSpiritSecond|spawnPosition\u003c=0.15:MalevolentSpiritSecond": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "MalevolentSpirit|buff:SoulBind": {
+      "n": 12,
+      "pass": 12,
+      "rate": 100
+    },
+    "MalevolentSpirit|damage": {
+      "n": 17,
+      "pass": 17,
+      "rate": 100
+    },
+    "MalevolentSpirit|duration:Knockback": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "MalevolentSpirit|duration:SoulBind": {
+      "n": 12,
+      "pass": 12,
+      "rate": 100
+    },
+    "MalevolentSpirit|energy": {
+      "n": 13,
+      "pass": 13,
+      "rate": 100
+    },
+    "MalevolentSpirit|flight:hit": {
+      "n": 17,
+      "pass": 16,
+      "rate": 94.12
+    },
+    "MalevolentSpirit|flight:other(consistent)": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "MalevolentSpirit|flight:rangeEnd": {
+      "n": 10,
+      "pass": 9,
+      "rate": 90
+    },
+    "MalevolentSpirit|knockback:Knockback": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "MalevolentSpirit|knockback:targetWithin0.35": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "MalevolentSpirit|spawn:AffectionReturn": {
+      "n": 11,
+      "pass": 9,
+      "rate": 81.82
+    },
+    "MalevolentSpirit|spawn:MalevolentSpiritSecond": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "MalevolentSpirit|spawnPosition\u003c=0.15:AffectionReturn": {
+      "n": 9,
+      "pass": 7,
+      "rate": 77.78
+    },
+    "MalevolentSpirit|spawnPosition\u003c=0.15:MalevolentSpiritSecond": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "OtherSideBuff|heal(support)": {
+      "n": 13,
+      "pass": 11,
+      "rate": 84.62
+    },
+    "Pixie|position\u003c=0.05": {
+      "n": 1075,
+      "pass": 1071,
+      "rate": 99.63
+    },
+    "SoulBind|damage": {
+      "n": 15,
+      "pass": 7,
+      "rate": 46.67
+    },
+    "SoulBoltPixie|buff:SoulBind": {
+      "n": 1,
+      "pass": 0,
+      "rate": 0
+    },
+    "SoulBoltPixie|buff:SpiritLink": {
+      "n": 6,
+      "pass": 4,
+      "rate": 66.67
+    },
+    "SoulBoltPixie|damage": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "SoulBoltPixie|duration:SpiritLink": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "SoulBoltPixie|flight:hit": {
+      "n": 26,
+      "pass": 22,
+      "rate": 84.62
+    },
+    "SoulBoltPixie|flight:other(consistent)": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "SoulBoltPixie|flight:rangeEnd": {
+      "n": 16,
+      "pass": 14,
+      "rate": 87.5
+    },
+    "SoulBolt|buff:SoulBind": {
+      "n": 31,
+      "pass": 31,
+      "rate": 100
+    },
+    "SoulBolt|buff:SpiritLink": {
+      "n": 186,
+      "pass": 186,
+      "rate": 100
+    },
+    "SoulBolt|damage": {
+      "n": 74,
+      "pass": 74,
+      "rate": 100
+    },
+    "SoulBolt|duration:SoulBind": {
+      "n": 31,
+      "pass": 31,
+      "rate": 100
+    },
+    "SoulBolt|duration:SpiritLink": {
+      "n": 186,
+      "pass": 186,
+      "rate": 100
+    },
+    "SoulBolt|energy": {
+      "n": 118,
+      "pass": 115,
+      "rate": 97.46
+    },
+    "SoulBolt|flight:hit": {
+      "n": 213,
+      "pass": 202,
+      "rate": 94.84
+    },
+    "SoulBolt|flight:other(consistent)": {
+      "n": 17,
+      "pass": 17,
+      "rate": 100
+    },
+    "SoulBolt|flight:rangeEnd": {
+      "n": 103,
+      "pass": 101,
+      "rate": 98.06
+    },
+    "SoulBolt|heal(support)": {
+      "n": 92,
+      "pass": 85,
+      "rate": 92.39
+    },
+    "SoulBolt|spawn:SoulBoltPixie": {
+      "n": 46,
+      "pass": 46,
+      "rate": 100
+    },
+    "SoulBolt|spawnPosition\u003c=0.15:SoulBoltPixie": {
+      "n": 46,
+      "pass": 46,
+      "rate": 100
+    },
+    "SoulDrain|buff:SoulEssenceSpellPanic": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "SoulDrain|buff:SoulEssenceSpellPanic(consumed on application: Panic)": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "SoulDrain|buff:SpiritualWindBuff": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "SoulDrain|damage": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "SoulDrain|duration:SoulEssenceSpellPanic": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "SoulDrain|duration:SpiritualWindBuff": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "SoulDrain|heal(support)": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "SoulEssenceSpellPanic|buff:Panic": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "SoulEssenceSpellPanic|duration:Panic": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "SoulTransferRecastMoveBuff|spawnDuration\u003c=0.02": {
+      "n": 1,
+      "pass": 0,
+      "rate": 0
+    },
+    "SoulTransferRecastMoveBuff|spawnTarget\u003c=0.15": {
+      "n": 1,
+      "pass": 0,
+      "rate": 0
+    },
+    "SoulTransfer|buff:SoulTransferRecastBuff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "SoulTransfer|duration:SoulTransferRecastBuff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "SoulTransfer|flight:other(consistent)": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "SpiritGuideRecastMoveBuff|spawnDuration\u003c=0.02": {
+      "n": 22,
+      "pass": 22,
+      "rate": 100
+    },
+    "SpiritGuideRecastMoveBuff|spawnTarget\u003c=0.15": {
+      "n": 22,
+      "pass": 22,
+      "rate": 100
+    },
+    "SpiritGuide|buff:SpiritGuideRecastBuff": {
+      "n": 21,
+      "pass": 21,
+      "rate": 100
+    },
+    "SpiritGuide|damage": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "SpiritGuide|duration:Knockback": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "SpiritGuide|duration:SpiritGuideRecastBuff": {
+      "n": 21,
+      "pass": 21,
+      "rate": 100
+    },
+    "SpiritGuide|energy": {
+      "n": 17,
+      "pass": 17,
+      "rate": 100
+    },
+    "SpiritGuide|flight:hit": {
+      "n": 21,
+      "pass": 19,
+      "rate": 90.48
+    },
+    "SpiritGuide|flight:other(consistent)": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "SpiritGuide|flight:rangeEnd": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "SpiritGuide|heal(support)": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "SpiritGuide|knockback:Knockback": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "SpiritGuide|knockback:targetWithin0.35": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "SpiritRift|buff:SoulEssenceSpellPanic": {
+      "n": 15,
+      "pass": 15,
+      "rate": 100
+    },
+    "SpiritRift|buff:SoulEssenceSpellPanic(consumed on application: Panic)": {
+      "n": 10,
+      "pass": 10,
+      "rate": 100
+    },
+    "SpiritRift|buff:SpiritualWindBuff": {
+      "n": 22,
+      "pass": 22,
+      "rate": 100
+    },
+    "SpiritRift|duration:SoulEssenceSpellPanic": {
+      "n": 15,
+      "pass": 15,
+      "rate": 100
+    },
+    "SpiritRift|duration:SpiritualWindBuff": {
+      "n": 22,
+      "pass": 22,
+      "rate": 100
+    },
+    "recall:GradualSlow|explained": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "recall:Knockback|explained": {
+      "n": 36,
+      "pass": 36,
+      "rate": 100
+    },
+    "recall:Panic|explained": {
+      "n": 31,
+      "pass": 31,
+      "rate": 100
+    },
+    "recall:SoulBind|explained": {
+      "n": 49,
+      "pass": 49,
+      "rate": 100
+    },
+    "recall:SoulEssenceSpellPanic|explained": {
+      "n": 21,
+      "pass": 21,
+      "rate": 100
+    },
+    "recall:SoulTransferRecastBuff|explained": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "recall:SpiritGuideRecastBuff|explained": {
+      "n": 25,
+      "pass": 21,
+      "rate": 84
+    },
+    "recall:SpiritLink|explained": {
+      "n": 190,
+      "pass": 190,
+      "rate": 100
+    },
+    "recall:SpiritualWindBuff|explained": {
+      "n": 29,
+      "pass": 29,
+      "rate": 100
+    },
+    "recall:spawn AffectionReturn|explained": {
+      "n": 18,
+      "pass": 18,
+      "rate": 100
+    },
+    "recall:spawn AncestralSpirit|explained": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "recall:spawn MalevolentSpiritSecond|explained": {
+      "n": 16,
+      "pass": 13,
+      "rate": 81.25
+    },
+    "recall:spawn SoulBoltPixie|explained": {
+      "n": 46,
+      "pass": 46,
+      "rate": 100
+    }
+  },
+  "distributions": {
+    "AffectionReturn position error (m)": {
+      "n": 171,
+      "median": 0.011,
+      "p90": 0.039,
+      "max": 0.683
+    },
+    "AncestralSpiritTrigger -\u003e AncestralSpirit spawn position error (m)": {
+      "n": 3,
+      "median": 0,
+      "p90": 0,
+      "max": 0
+    },
+    "Malevolent bounce direction vs predicted next target (deg)": {
+      "n": 13,
+      "median": 0.887,
+      "p90": 5.712,
+      "max": 138.222
+    },
+    "MalevolentSpirit -\u003e AffectionReturn spawn position error (m)": {
+      "n": 9,
+      "median": 0.1,
+      "p90": 0.16,
+      "max": 0.16
+    },
+    "MalevolentSpirit -\u003e MalevolentSpiritSecond spawn position error (m)": {
+      "n": 6,
+      "median": 0.012,
+      "p90": 0.126,
+      "max": 0.126
+    },
+    "MalevolentSpirit knockback TargetPosition error (m)": {
+      "n": 16,
+      "median": 0.01,
+      "p90": 0.023,
+      "max": 0.072
+    },
+    "MalevolentSpirit knockback TargetPosition error without input influence (m)": {
+      "n": 16,
+      "median": 0.247,
+      "p90": 0.258,
+      "max": 0.26
+    },
+    "MalevolentSpirit knockback |TargetPosition - P0post| (m)": {
+      "n": 16,
+      "median": 0.5,
+      "p90": 0.719,
+      "max": 0.744
+    },
+    "MalevolentSpiritSecond -\u003e AffectionReturn spawn position error (m)": {
+      "n": 9,
+      "median": 0.135,
+      "p90": 0.227,
+      "max": 0.227
+    },
+    "MalevolentSpiritSecond -\u003e MalevolentSpiritSecond spawn position error (m)": {
+      "n": 6,
+      "median": 0.007,
+      "p90": 0.104,
+      "max": 0.104
+    },
+    "Pixie position error (m)": {
+      "n": 1075,
+      "median": 0.005,
+      "p90": 0.01,
+      "max": 0.058
+    },
+    "SoulBind: shared loss (health)": {
+      "n": 178,
+      "median": 8.5,
+      "p90": 17,
+      "max": 28
+    },
+    "SoulBolt -\u003e SoulBoltPixie spawn position error (m)": {
+      "n": 46,
+      "median": 0.03,
+      "p90": 0.054,
+      "max": 0.067
+    },
+    "SoulTransferRecastMoveBuff spawn TargetPosition error (m)": {
+      "n": 1,
+      "median": 5.446,
+      "p90": 5.446,
+      "max": 5.446
+    },
+    "SpiritGuide knockback TargetPosition error (m)": {
+      "n": 20,
+      "median": 0.015,
+      "p90": 0.055,
+      "max": 0.077
+    },
+    "SpiritGuide knockback TargetPosition error without input influence (m)": {
+      "n": 20,
+      "median": 0.252,
+      "p90": 0.268,
+      "max": 0.33
+    },
+    "SpiritGuide knockback |TargetPosition - P0post| (m)": {
+      "n": 20,
+      "median": 3.598,
+      "p90": 3.844,
+      "max": 3.854
+    },
+    "SpiritGuideRecastMoveBuff spawn TargetPosition error (m)": {
+      "n": 22,
+      "median": 0,
+      "p90": 0.048,
+      "max": 0.138
+    }
+  },
+  "failures": {
+    "AffectionReturn|position\u003c=0.05": [
+      "261124-053721 t2390 recorded {X:-10.67 Y:-11.02} predicted {X:-10.69389 Y:-11.07199}",
+      "261124-053721 t2819 recorded {X:-2.71 Y:2.16} predicted {X:-2.656263 Y:2.19546}",
+      "261124-053721 t2820 recorded {X:-2.47 Y:1.53} predicted {X:-2.399468 Y:1.555046}",
+      "261124-053721 t2821 recorded {X:-2.34 Y:0.86} predicted {X:-2.22532 Y:0.8955462}",
+      "261124-053721 t4100 recorded {X:0.29 Y:-4.71} predicted {X:0.08 Y:-4.06}",
+      "261124-053721 t8267 recorded {X:4.4 Y:-1.72} predicted {X:4.320791 Y:-1.747612}",
+      "261124-053721 t9833 recorded {X:-3.14 Y:2.73} predicted {X:-3.014858 Y:2.72433}",
+      "261124-053721 t11015 recorded {X:-0.62 Y:-2.39} predicted {X:0.05 Y:-2.34}",
+      "261124-053721 t13517 recorded {X:-1.56 Y:-7.01} predicted {X:-1.650559 Y:-7.044173}",
+      "261124-053721 t16848 recorded {X:-4.66 Y:2.26} predicted {X:-4.592564 Y:2.081918}",
+      "261124-053721 t17062 recorded {X:3.46 Y:-3.24} predicted {X:3.426149 Y:-3.193568}",
+      "261124-053721 t17063 recorded {X:3.04 Y:-3.77} predicted {X:2.980668 Y:-3.722328}"
+    ],
+    "SoulBolt|flight:hit": [
+      "261124-053721 t2510 recorded hit 38:1 predicted none",
+      "261124-053721 t3410 recorded hit 503:1 predicted Hit@115659 503:1",
+      "261124-053721 t6907 recorded hit 380:2 predicted none",
+      "261124-053721 t8701 recorded hit 386:2 predicted none",
+      "261124-053721 t9030 recorded hit 380:2 predicted none",
+      "261124-053721 t9880 recorded hit 708:3 predicted Hit@333492 708:3",
+      "261124-053721 t10253 recorded hit 380:2 predicted none",
+      "261124-053721 t10269 recorded hit 380:2 predicted none",
+      "261124-053721 t10583 recorded hit 386:2 predicted Hit@356873 380:2",
+      "261124-053721 t10801 recorded hit 386:2 predicted Hit@363901 386:2",
+      "261124-053721 t18386 recorded hit 432:5 predicted Hit@617902 432:5"
+    ],
+    "MalevolentSpiritSecond|spawnPosition\u003c=0.15:AffectionReturn": [
+      "261124-053721 t3097 recorded {X:-3.66 Y:2.89} predicted {X:-3.851541 Y:2.767957}",
+      "261124-053721 t13509 recorded {X:-1.9 Y:-7.6} predicted {X:-1.886925 Y:-7.448357}"
+    ],
+    "SoulBind|damage": [
+      "261124-053721 t3216 dDamage 0 predicted 1.8 [SoulBind-\u003e26:1:1.8(SoulBind share)]",
+      "261124-053721 t3899 dDamage 0 predicted 5.1 [SoulBind-\u003e26:1:5.1(SoulBind share)]",
+      "261124-053721 t9890 dDamage 0 predicted 1.95 [SoulBind-\u003e385:2:1.5(SoulBind share), SoulBind-\u003e386:2:0.45(SoulBind share)]",
+      "261124-053721 t9902 dDamage 2.1 predicted 5.1 [SoulBind-\u003e386:2:5.1(SoulBind share)]",
+      "261124-053721 t10369 dDamage 0 predicted 0.54 [SoulBind-\u003e385:2:0.54(SoulBind share)]",
+      "261124-053721 t10823 dDamage 3.6 predicted 7.59 [SoulBind-\u003e385:2:3.06(SoulBind share), SoulBind-\u003e386:2:4.53(SoulBind share)]",
+      "261124-053721 t10903 dDamage 0 predicted 2.55 [SoulBind-\u003e385:2:2.55(SoulBind share)]",
+      "261124-053721 t17104 dDamage 0 predicted 3 [SoulBind-\u003e465:5:3(SoulBind share)]"
+    ],
+    "SoulBoltPixie|flight:hit": [
+      "261124-053721 t3226 recorded hit 490:1 predicted none",
+      "261124-053721 t3807 recorded hit 32:1 predicted none",
+      "261124-053721 t9880 recorded hit 385:2 predicted Hit@333526 708:3",
+      "261124-053721 t10367 recorded hit 385:2 predicted none"
+    ],
+    "SoulBolt|energy": [
+      "261124-053721 t3338 dEnergy 0 predicted 3 [SoulBolt:3]",
+      "261124-053721 t17310 dEnergy 3 predicted 6 [SoulBolt:6]",
+      "261124-053721 t18096 dEnergy 3 predicted 6 [SoulBolt:6]"
+    ],
+    "SoulBolt|heal(support)": [
+      "261124-053721 t3338 dSupport 0 predicted 4 [SoulBolt-\u003e38:1:4(ally), SoulBolt-\u003e20:1:0(self)]",
+      "261124-053721 t7834 dSupport 6.2 predicted 8.2 [SoulBolt-\u003e380:2:4.2(ally), SoulBolt-\u003e372:2:4(self)]",
+      "261124-053721 t7961 dSupport 9 predicted 10 [SoulBolt-\u003e380:2:6(ally), SoulBolt-\u003e372:2:4(self)]",
+      "261124-053721 t9208 dSupport 4.1 predicted 4.3 [SoulBolt-\u003e380:2:0.3(ally), SoulBolt-\u003e372:2:4(self)]",
+      "261124-053721 t17310 dSupport 5 predicted 12 [SoulBolt-\u003e430:5:8(ally), SoulBolt-\u003e434:5:4(self)]",
+      "261124-053721 t18096 dSupport 5 predicted 12 [SoulBolt-\u003e430:5:8(ally), SoulBolt-\u003e434:5:4(self)]",
+      "261124-053721 t18928 dSupport 4.7 predicted 5.5 [SoulBolt-\u003e430:5:1.5(ally), SoulBolt-\u003e434:5:4(self)]"
+    ],
+    "(none predicted)|energy": [
+      "261124-053721 t3438 dEnergy 19 predicted 0 []",
+      "261124-053721 t4018 dEnergy 8 predicted 0 []",
+      "261124-053721 t4028 dEnergy 8 predicted 0 []",
+      "261124-053721 t4101 dEnergy 5 predicted 0 []",
+      "261124-053721 t4159 dEnergy 16 predicted 0 []",
+      "261124-053721 t7999 dEnergy 8 predicted 0 []",
+      "261124-053721 t8024 dEnergy 8 predicted 0 []",
+      "261124-053721 t8260 dEnergy 25 predicted 0 []",
+      "261124-053721 t9526 dEnergy 4 predicted 0 []",
+      "261124-053721 t9881 dEnergy 15 predicted 0 []",
+      "261124-053721 t10679 dEnergy 63 predicted 0 []",
+      "261124-053721 t11016 dEnergy 5 predicted 0 []"
+    ],
+    "Pixie|position\u003c=0.05": [
+      "261124-053721 t3714 recorded {X:-18.91 Y:1.02} predicted {X:-18.94 Y:1.06}",
+      "261124-053721 t8315 recorded {X:3.37 Y:-1.84} predicted {X:3.32 Y:-1.83}",
+      "261124-053721 t9803 recorded {X:0.24 Y:1.25} predicted {X:0.25 Y:1.2}",
+      "261124-053721 t11143 recorded {X:2.69 Y:2.76} predicted {X:2.74 Y:2.79}"
+    ],
+    "SoulBoltPixie|flight:rangeEnd": [
+      "261124-053721 t3835 recorded rangeEnd predicted Hit@129740 32:1",
+      "261124-053721 t8364 recorded rangeEnd predicted Hit@281944 380:2"
+    ],
+    "(none predicted)|damage": [
+      "261124-053721 t3898 dDamage 5.1 predicted 0 []",
+      "261124-053721 t8910 dDamage 36 predicted 0 []",
+      "261124-053721 t9889 dDamage 1.5 predicted 0 []",
+      "261124-053721 t10368 dDamage 2.1 predicted 0 []",
+      "261124-053721 t10396 dDamage 3 predicted 0 []",
+      "261124-053721 t17041 dDamage 20 predicted 0 []"
+    ],
+    "AffectionReturn|energy": [
+      "261124-053721 t4100 dEnergy 0 predicted 5 [AffectionReturn:5]",
+      "261124-053721 t11015 dEnergy 0 predicted 5 [AffectionReturn:5]",
+      "261124-053721 t17466 dEnergy 0 predicted 5 [AffectionReturn:5]"
+    ],
+    "AffectionReturn|heal(support)": [
+      "261124-053721 t4100 dSupport 0 predicted 12 [AffectionReturn-\u003e20:1:12(Affection)]",
+      "261124-053721 t11015 dSupport 0 predicted 12 [AffectionReturn-\u003e372:2:12(Affection)]",
+      "261124-053721 t13518 dSupport 6 predicted 12 [AffectionReturn-\u003e27:3:12(Affection)]"
+    ],
+    "AffectionReturn|removeSelf:Arrived": [
+      "261124-053721 t4100 predicted Arrived removal of 809:1 not recorded this tick",
+      "261124-053721 t11015 predicted Arrived removal of 332:4 not recorded this tick",
+      "261124-053721 t17466 predicted Arrived removal of 876:5 not recorded this tick"
+    ],
+    "(none predicted)|heal(support)": [
+      "261124-053721 t4101 dSupport 12 predicted 0 []",
+      "261124-053721 t11016 dSupport 12 predicted 0 []",
+      "261124-053721 t17467 dSupport 15.3 predicted 0 []"
+    ],
+    "AffectionReturn|endTickRecall": [
+      "261124-053721 t4101 recorded removal not predicted",
+      "261124-053721 t11016 recorded removal not predicted",
+      "261124-053721 t17467 recorded removal not predicted"
+    ],
+    "MalevolentSpirit|flight:rangeEnd": [
+      "261124-053721 t4325 recorded rangeEnd predicted Hit@146638 32:1"
+    ],
+    "SoulTransferRecastMoveBuff|spawnTarget\u003c=0.15": [
+      "261124-053721 t6266 recorded {X:-15.04 Y:-0.53} predicted {X:-9.595474 Y:-0.4097736}"
+    ],
+    "SoulTransferRecastMoveBuff|spawnDuration\u003c=0.02": [
+      "261124-053721 t6266 recorded 0.230000004172325 predicted 0.6"
+    ],
+    "recall:SpiritGuideRecastBuff|explained": [
+      "261124-053721 t7535 SpiritGuideRecastBuff on 372:2 ability SpiritGuideAbility",
+      "261124-053721 t10069 SpiritGuideRecastBuff on 372:2 ability SpiritGuideAbility",
+      "261124-053721 t12860 SpiritGuideRecastBuff on 27:3 ability SpiritGuideAbility",
+      "261124-053721 t16630 SpiritGuideRecastBuff on 434:5 ability SpiritGuideAbility"
+    ],
+    "(mixed)|heal(support)": [
+      "261124-053721 t8340 dSupport 7 predicted 4 [SoulBolt-\u003e380:2:0(ally), SoulBolt-\u003e372:2:4(self), SoulBoltPixie-\u003e380:2:0(ally)]",
+      "261124-053721 t8585 dSupport 12 predicted 13 [OtherSideBuff-\u003e380:2:12(OtherSide end), SpiritLink-\u003e372:2:1(SpiritLink share)]",
+      "261124-053721 t17385 dSupport 12.5 predicted 30 [SoulDrain-\u003e434:5:20(drain), SpiritLink-\u003e430:5:10(SpiritLink share)]",
+      "261124-053721 t17466 dSupport 0 predicted 15.3 [AffectionReturn-\u003e434:5:12(Affection), SpiritLink-\u003e430:5:3.3(SpiritLink share)]",
+      "261124-053721 t18750 dSupport 12.5 predicted 30 [SoulDrain-\u003e434:5:20(drain), SpiritLink-\u003e430:5:10(SpiritLink share)]"
+    ],
+    "SoulBoltPixie|buff:SpiritLink": [
+      "261124-053721 t8340 predicted SpiritLink on 380:2(Swordmaster) (link ally); recorded owned spawns this tick: SpiritLink-\u003e372:2,SpiritLink-\u003e380:2",
+      "261124-053721 t8340 predicted SpiritLink on 372:2(Psychopomp) (link owner); recorded owned spawns this tick: SpiritLink-\u003e372:2,SpiritLink-\u003e380:2"
+    ],
+    "SoulBolt|flight:rangeEnd": [
+      "261124-053721 t8800 recorded rangeEnd predicted Hit@296875 380:2",
+      "261124-053721 t16282 recorded rangeEnd predicted Hit@546498 432:5"
+    ],
+    "AncestralSpirit|damage": [
+      "261124-053721 t8851 dDamage 0 predicted 12 [AncestralSpirit-\u003e385:2:12]",
+      "261124-053721 t10822 dDamage 27 predicted 24 [AncestralSpirit-\u003e385:2:12, AncestralSpirit-\u003e386:2:12]"
+    ],
+    "AncestralSpirit|buff:GradualSlow": [
+      "261124-053721 t8851 predicted GradualSlow on 385:2(MirrorMage) (slow); recorded owned spawns this tick: "
+    ],
+    "SpiritGuide|flight:hit": [
+      "261124-053721 t9247 recorded hit 380:2 predicted none",
+      "261124-053721 t18441 recorded hit 465:5 predicted none"
+    ],
+    "MalevolentSpirit|spawnPosition\u003c=0.15:AffectionReturn": [
+      "261124-053721 t9429 recorded {X:5.91 Y:-3.66} predicted {X:5.945448 Y:-3.503917}",
+      "261124-053721 t10992 recorded {X:10.17 Y:-1.49} predicted {X:10.02207 Y:-1.450816}"
+    ],
+    "MalevolentSpirit|spawn:AffectionReturn": [
+      "261124-053721 t9791 predicted AffectionReturn at {X:0.7787225 Y:2.41006} (Affection); recorded owned spawns: SoulBind,Knockback,MalevolentSpiritSecond",
+      "261124-053721 t13484 predicted AffectionReturn at {X:-1.666184 Y:-4.573126} (Affection); recorded owned spawns: SoulBind,Knockback,MalevolentSpiritSecond"
+    ],
+    "recall:spawn MalevolentSpiritSecond|explained": [
+      "261124-053721 t9791 recorded MalevolentSpiritSecond spawn not predicted",
+      "261124-053721 t13484 recorded MalevolentSpiritSecond spawn not predicted",
+      "261124-053721 t17041 recorded MalevolentSpiritSecond spawn not predicted"
+    ],
+    "OtherSideBuff|heal(support)": [
+      "261124-053721 t10282 dSupport 24 predicted 20 [OtherSideBuff-\u003e372:2:8(OtherSide end), OtherSideBuff-\u003e380:2:12(OtherSide end)]",
+      "261124-053721 t18180 dSupport 36 predicted 24 [OtherSideBuff-\u003e434:5:12(OtherSide end), OtherSideBuff-\u003e430:5:12(OtherSide end)]"
+    ],
+    "SoulBoltPixie|buff:SoulBind": [
+      "261124-053721 t10367 predicted SoulBind on 385:2(MirrorMage) (pixie); recorded owned spawns this tick: SoulBind-\u003e385:2"
+    ],
+    "AncestralSpirit|heal(support)": [
+      "261124-053721 t13942 dSupport 38 predicted 32 [AncestralSpirit-\u003e32:3:16(ancestral), AncestralSpirit-\u003e27:3:16(ancestral)]"
+    ],
+    "MalevolentSpiritSecond|damage": [
+      "261124-053721 t17049 dDamage 15 predicted 20 [MalevolentSpiritSecond-\u003e465:5:20(hit 1)]"
+    ],
+    "MalevolentSpirit|flight:hit": [
+      "261124-053721 t18521 recorded hit 465:5 predicted none"
+    ]
+  },
+  "scripts": [
+    {
+      "script": "SoulBoltScript",
+      "types": [
+        "SoulBolt",
+        "SoulBoltPixie"
+      ],
+      "mechanism": "Projectile flight; enemy: Damage+EnergyGain+SoulBind (refresh in place); ally: Healing, SelfHealing, energy x healed/Healing, SpiritLink on ally+owner; live Pixie: SoulBoltPixie copy from the pixie"
+    },
+    {
+      "script": "SoulBindScript",
+      "types": [
+        "SoulBind"
+      ],
+      "mechanism": "mark; host-reported health loss of the bound target -\u003e 0.3 x loss to other same-owner binds within Radius 5 next tick (not from the marking hit)"
+    },
+    {
+      "script": "SpiritLinkScript",
+      "types": [
+        "SpiritLink"
+      ],
+      "mechanism": "link; host-reported heal on a linked target -\u003e 0.5 x heal to the other same-owner links within Radius 10 (same tick, other direct recipient excluded)"
+    },
+    {
+      "script": "PixieScript",
+      "types": [
+        "Pixie"
+      ],
+      "mechanism": "companion follows the owner: pos += (owner-pos) x min(1, dt x MovementFraction) outside GuardianMinDistance; position read by Soul Bolt for the copy"
+    },
+    {
+      "script": "MalevolentSpiritScript",
+      "types": [
+        "MalevolentSpirit",
+        "MalevolentSpiritSecond",
+        "SilverFang"
+      ],
+      "mechanism": "bouncing flight; hit k: DamageList[k] 20/15/10 + EnergyGain 5 + SoulBind; first flight knockback 0.5/0.2; bounce to nearest other enemy within 6 while hits \u003c 3; Affection: AffectionReturn at the last target"
+    },
+    {
+      "script": "AffectionReturnScript",
+      "types": [
+        "AffectionReturn"
+      ],
+      "mechanism": "homing return: PreWait 0.25 s, Speed 20 to the owner, arrival within DespawnRange: Healing 12 + EnergyGain 5 + cooldown -2 s"
+    },
+    {
+      "script": "SpiritGuideScript",
+      "types": [
+        "SpiritGuide"
+      ],
+      "mechanism": "flight; enemy: Damage 12 (+8 GhostlyStrike) + EnergyGain 7 + knockback 2.25 x (1+0.6 GhostlyStrike)/0.3; ally: Healing 16, energy x healed/16; recast anchor RecastBuff 3 s"
+    },
+    {
+      "script": "SoulTransferScript",
+      "types": [
+        "SoulTransfer"
+      ],
+      "mechanism": "flight; end (hit/range): SoulTransferRecastBuff on the owner (RecastDuration 3)"
+    },
+    {
+      "script": "RecastAnchorScript",
+      "types": [
+        "SpiritGuideRecastBuff",
+        "SoulTransferRecastBuff"
+      ],
+      "mechanism": "recast window (Cast library); records RecastTarget/TargetPosition for the move buff"
+    },
+    {
+      "script": "RecastMoveScript",
+      "types": [
+        "SpiritGuideRecastMoveBuff",
+        "SoulTransferRecastMoveBuff"
+      ],
+      "mechanism": "travel to a moving target: spawn = default path toward (0,0); next tick locks destination = target - 0.5 toward the start, Duration = distance / 15 m/s"
+    },
+    {
+      "script": "SpiritRiftScript",
+      "types": [
+        "SpiritRift",
+        "SoulDrain"
+      ],
+      "mechanism": "PBAoE impact spawn+1: enemies in Radius 2.3: SpellPanic (SoulEssenceSpellPanic) 0.5 s; SoulDrain Damage 10 each + owner Healing 20; SpiritualWind buff on the owner"
+    },
+    {
+      "script": "SpellPanicScript",
+      "types": [
+        "SoulEssenceSpellPanic",
+        "SpellPanic"
+      ],
+      "mechanism": "cast-triggered carrier: removal without payload (carrier cast) -\u003e Panic PanicBlockDuration 2 on the carrier"
+    },
+    {
+      "script": "OtherSideScript",
+      "types": [
+        "OtherSideBuff"
+      ],
+      "mechanism": "end (duration or cancel): AreaHeal 12 (+IntoTheRealm 6) to allies within Radius 2.5 of the target, post-move poses"
+    },
+    {
+      "script": "AncestralSpiritTriggerScript",
+      "types": [
+        "AncestralSpiritTrigger"
+      ],
+      "mechanism": "channel 0.7 s; Duration end: spawn AncestralSpirit at TargetPosition"
+    },
+    {
+      "script": "AncestralSpiritScript",
+      "types": [
+        "AncestralSpirit"
+      ],
+      "mechanism": "spawn: enemies in Radius 2.75: Damage 12 + GradualSlow 3 s; allies Healing 16; end damage/heal (DamageEnd/HealingEnd) open"
+    }
+  ],
+  "findings": [
+    "Poloma\u0027s retail folder is Characters\\Psychopomp (champion Psychopomp 1134478706 = ledger id). Only 261124-053721 has a Psychopomp in v410 (entities 20/1, 372/2, 27/3, 434/5); rites VengefulSpirit, SoulEssence, SpiritualWind, GhostlyStrike, Affection.",
+    "461 attributed releases: SoulBolt 333, MalevolentSpirit 31, SpiritRift 25, SpiritGuide 25, SpiritGuideRecastMoveBuff 22, SoulDrain 11, Pixie 9, AncestralSpiritTrigger 3, SoulTransfer 1, SoulTransferRecastMoveBuff 1; every release type is driven by a kit script in this gate.",
+    "Soul Bolt: enemy hit Damage 10 + EnergyGain 6 + SoulBind (refreshed in place when live: no new entity); ally hit Healing 8 + SelfHealing 4 + floor(6 x healed/8) energy + SpiritLink on ally and Poloma (replacing the live links). While Poloma\u0027s Pixie lives Soul Bolt gives no energy (115/118 with the rule). Each SoulBolt release with a live Pixie spawns a SoulBoltPixie at the pixie\u0027s pre-step position (46/46, 0.03 m median).",
+    "Pixie follows the owner: pos += (owner - pos) x min(1, dt x MovementFraction 0.5) outside GuardianMinDistance 0.8 (1071/1075 within 5 cm).",
+    "Malevolent Spirit: DamageList 20/15/10 by chain hit, EnergyGain 5 each, SoulBind, knockback 0.5/0.2 only on the first flight (input influence: 0.01 m median). Bounce = nearest other enemy within 6 m (direction 0.9 deg median); chain end on a hit with Affection spawns AffectionReturn at the target, which waits 0.25 s, homes at 20 m/s, and is removed the tick after it reaches DespawnRange 0.5, healing Poloma 12 + 5 energy.",
+    "Spirit Guide knockback 3.6 m = KnockbackRange 2.25 x (1 + GhostlyStrike KnockbackBonus 0.6) (TargetPosition 0.015 m median with input influence); damage 12 + 8. Guide contact (payload -613507725) names no target: the anchor\u0027s RecastTarget does. Recast move: spawn publishes the default path toward (0,0) (22/22 exact); locked path not re-checked (no later Duration update seen).",
+    "Spirit Rift / Soul Drain: impact on spawn+1; SoulEssenceSpellPanic 0.5 s on enemies, or Panic directly when the target casts that tick (10+5 cases); carrier removed without payload -\u003e Panic 2 s (16/16). SpiritualWind only when an enemy is affected (29/29). Soul Drain: Damage 10 per champion and Healing 20 per champion hit (capped).",
+    "Soul Bind share (partial, 7/15): health lost by a bound enemy is shared x0.3 to other same-owner binds within 5 m, credited one tick later; Malevolent Spirit hits are not shared, Soul Bolt / pixie hits are. Residual: share timing of non-Poloma damage (t3898 credited same tick) and re-share of shares. Spirit Link share: only heals from Poloma\u0027s own sources are shared x0.5 (a Raigon self-heal is not).",
+    "Open: AncestralSpirit DamageEnd 36 at removal (t8910) missed by the end-area geometry; spawn hit skipped a dashing target (t8851); OtherSide end heals +4/+12 Support unexplained on 2 of 13; SoulTransferRecastMoveBuff (1 case) does not start toward (0,0)."
+  ],
+  "libraryRequests": [
+    "KitApi: vitals hooks OnDamaged(ctx, obj, amount, source) / OnHealed(ctx, obj, amount, source) for buffs on the affected character (Soul Bind damage share, Spirit Link heal share); the Poloma kit exposes SoulBindScript.Share / SpiritLinkScript.Share as public entry points the host calls.",
+    "KitApi: a KitEffect kind for refreshing a live buff in place (Duration reset, no new entity: SoulBind is in Effects InPlaceBuffs); the kit records the refresh in Scratch and emits nothing.",
+    "KitApi: removal reasons as a documented enum including \u0027Duration\u0027 (payload Duration=True) vs \u0027Expired\u0027 (no payload); SpellPanic triggers on the empty payload (carrier cast) and must not on Duration.",
+    "KitApi: a Spawn effect needs a target / aim length for copies (SoulBoltPixie aims at owner + heading x AimLength from the pixie; the cursor is not in the replay); and an object query (ObjectsOwnedBy) so Soul Bolt can find the live Pixie without the kit ledger.",
+    "Movement/KnockbackRules: the SpiritGuide \u0027x1.6, cause unknown\u0027 bespoke entry is the GhostlyStrike rite (KnockbackBonus 0.6): 2.25 x 1.6 = 3.6 m; KnockbackRules.For should take rite-effective constants (its get callback) instead of a bespoke note.",
+    "Movement/DisplacementRules: SpiritGuideRecastMoveBuff / SoulTransferRecastMoveBuff moving-target travel is modeled by RecastMoveScript (default path toward (0,0) on the spawn tick, locked path to target - TargetOffsetDistance on the next tick).",
+    "Components/ProjectileRules: SpiritGuide guide-contact removal (payload -613507725) names no Target; the host must take the hit target from the SpiritGuideRecastBuff RecastTarget it creates (gate does this).",
+    "Vitals: Support stat includes Spirit Link shared heals and Affection/OtherSide heals credited to Poloma; Damage stat includes Soul Bind shared damage.",
+    "Build: compile kit DLLs to a temp name and move into place (MatchGate may hold the old DLL); build_kit_poloma.ps1 does this."
+  ],
+  "notScored": "\u0027(not visible to the recorder)\u0027 rows are predictions whose owner or target was out of the recording client\u0027s sight; \u0027(none predicted)\u0027 / \u0027(mixed)\u0027 rows are stat rises with no or several predicted causes (they count in allAttributed, not in the kit table); \u0027(cooldown, not on the wire)\u0027 counts Affection cooldown reductions. recall:* rows count recorded Poloma-owned spawns explained by a prediction on the same tick."
+}

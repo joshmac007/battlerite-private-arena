@@ -21,8 +21,10 @@ def verify(run):
     roster = roster_file.read_text().strip().split(",") if roster_file.is_file() else ["Illaoi", *(["Bakko"]*(len(ids)-1))]
     roster=[name.split("+")[0] for name in roster]
     champion_types={"Ashka":1,"Illaoi":1937802518,"Bakko":1422481252,"Thorn":1463164578,
-                    "Sirius":259914044,"Ulric":1455985392,"Zander":1496688063}
-    maximum_health={"Ashka":210,"Illaoi":190,"Bakko":260,"Thorn":260,"Sirius":210,"Ulric":240,"Zander":200}
+                    "Sirius":259914044,"Ulric":1455985392,"Zander":1496688063,
+                    "Alysia":613085868,"Lucie":467463015,"Freya":1606711539}
+    maximum_health={"Ashka":210,"Illaoi":190,"Bakko":260,"Thorn":260,"Sirius":210,"Ulric":240,"Zander":200,
+                    "Alysia":210,"Lucie":190,"Freya":240}
     schedule = run / "expected-winners.txt"
     winners = [int(v) for v in schedule.read_text().strip().split(",")] if schedule.exists() else [1,1,1]
     rounds = list(range(1, len(winners) + 1))
@@ -121,8 +123,11 @@ def verify(run):
         start = next(t for t, ph, rr, _, _ in phases if rr == r and ph == "Fighting")
         end = next(t for t, ph, rr, _, _ in phases if rr == r and ph == "RoundEnding")
         require({s for t, s in moves if start <= t <= end} == set(range(len(ids))), f"Round {r} omitted per-client attack input")
-        require(any(start <= int(t) <= end for t in re.findall(r"Hit tick=(\d+)", text)), "Missing Bakko attack damage")
-        require(any(start <= int(t) <= end for t in re.findall(r"Illaoi tick=(\d+) event=", text)), "Missing Illaoi attack")
+        # Champion-specific host evidence applies only when that champion is in the roster.
+        if "Bakko" in roster:
+            require(any(start <= int(t) <= end for t in re.findall(r"Hit tick=(\d+)", text)), "Missing Bakko attack damage")
+        if "Illaoi" in roster:
+            require(any(start <= int(t) <= end for t in re.findall(r"Illaoi tick=(\d+) event=", text)), "Missing Illaoi attack")
     return summary
 
 

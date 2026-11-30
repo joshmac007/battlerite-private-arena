@@ -1,0 +1,1691 @@
+{
+  "scope": "Shen Rao kit scripts (dataserver/Kits/ShenRao; retail folder Characters\\DragonLord, champion type DragonLord 2139904082) replay-seeded against the v409 recordings with a DragonLord (no v410 evidence exists), decoded with the v409 schema (dataserver/data/v409). Effects predicted by the scripts are compared with the recorded server on the same tick. Flights use the Projectile component on the recorded spawn seed; pierce hits use the synced Targets list; throws use the Strikes Throw component on the recorded seed.",
+  "summary": {
+    "recordings": 2,
+    "kitTableChecks": 3793,
+    "kitTablePass": 3689,
+    "kitTableRate": 97.26,
+    "allAttributedChecks": 3794,
+    "allAttributedPass": 3689,
+    "allAttributedRate": 97.23
+  },
+  "coverage": {
+    "AscensionBuff": {
+      "spawned": 91,
+      "scripted": 0
+    },
+    "AscensionTravelBuff": {
+      "spawned": 91,
+      "scripted": 91
+    },
+    "DismissalArea": {
+      "spawned": 28,
+      "scripted": 28
+    },
+    "DismissalDirectional": {
+      "spawned": 28,
+      "scripted": 0
+    },
+    "Dominion": {
+      "spawned": 6,
+      "scripted": 6
+    },
+    "DominionFortify": {
+      "spawned": 11,
+      "scripted": 0
+    },
+    "DragonRoar": {
+      "spawned": 92,
+      "scripted": 92
+    },
+    "DragonRoarMagnitude": {
+      "spawned": 92,
+      "scripted": 92
+    },
+    "DragonStormBarrage": {
+      "spawned": 40,
+      "scripted": 40
+    },
+    "DragonStormBarrageChannel": {
+      "spawned": 13,
+      "scripted": 0
+    },
+    "DragonStormBarragePreFire": {
+      "spawned": 45,
+      "scripted": 0
+    },
+    "DragonStormBuff": {
+      "spawned": 16,
+      "scripted": 0
+    },
+    "DragonStormResistanceBuff": {
+      "spawned": 12,
+      "scripted": 0
+    },
+    "EyewallDebuff": {
+      "spawned": 1,
+      "scripted": 0
+    },
+    "FlamingPearlsBuff": {
+      "spawned": 142,
+      "scripted": 0
+    },
+    "LightningBolt": {
+      "spawned": 89,
+      "scripted": 89
+    },
+    "LightningBoltSecond": {
+      "spawned": 88,
+      "scripted": 88
+    },
+    "ShockBlast": {
+      "spawned": 308,
+      "scripted": 308
+    },
+    "StormBolt": {
+      "spawned": 82,
+      "scripted": 82
+    },
+    "StormStruckDebuff": {
+      "spawned": 30,
+      "scripted": 0
+    }
+  },
+  "replays": [
+    {
+      "recording": "240402-045454.clientreplay",
+      "set": "installed",
+      "map": "73e57d417d93e3749bf40eb6cf82670b",
+      "matchType": "PRIVATE",
+      "dragonLord": [
+        "20:1",
+        "150:2",
+        "148:3"
+      ],
+      "ticks": 10875,
+      "scriptedObjects": 198,
+      "rites": {
+        "20:1": [
+          "DragonForceUpgrade",
+          "EyewallUpgrade",
+          "SubdueUpgrade",
+          "MagnitudeUpgrade",
+          "HeavenlyGraceUpgrade"
+        ],
+        "150:2": [
+          "DragonForceUpgrade",
+          "EyewallUpgrade",
+          "SubdueUpgrade",
+          "MagnitudeUpgrade",
+          "HeavenlyGraceUpgrade"
+        ],
+        "148:3": [
+          "DragonForceUpgrade",
+          "EyewallUpgrade",
+          "SubdueUpgrade",
+          "MagnitudeUpgrade",
+          "HeavenlyGraceUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "240725-050045.clientreplay",
+      "set": "installed",
+      "map": "73e57d417d93e3749bf40eb6cf82670b",
+      "matchType": "PRIVATE",
+      "dragonLord": [
+        "20:1",
+        "259:3",
+        "587:5",
+        "497:7",
+        "206:9"
+      ],
+      "ticks": 31000,
+      "scriptedObjects": 718,
+      "rites": {
+        "20:1": [
+          "DragonForceUpgrade",
+          "EyewallUpgrade",
+          "SubdueUpgrade",
+          "MagnitudeUpgrade",
+          "HeavenlyGraceUpgrade"
+        ],
+        "259:3": [
+          "DragonForceUpgrade",
+          "EyewallUpgrade",
+          "SubdueUpgrade",
+          "MagnitudeUpgrade",
+          "HeavenlyGraceUpgrade"
+        ],
+        "587:5": [
+          "DragonForceUpgrade",
+          "EyewallUpgrade",
+          "SubdueUpgrade",
+          "MagnitudeUpgrade",
+          "HeavenlyGraceUpgrade"
+        ],
+        "497:7": [
+          "DragonForceUpgrade",
+          "EyewallUpgrade",
+          "SubdueUpgrade",
+          "MagnitudeUpgrade",
+          "HeavenlyGraceUpgrade"
+        ],
+        "206:9": [
+          "DragonForceUpgrade",
+          "EyewallUpgrade",
+          "SubdueUpgrade",
+          "MagnitudeUpgrade",
+          "HeavenlyGraceUpgrade"
+        ]
+      }
+    }
+  ],
+  "measuredSwitches": {
+    "ShockBlastGrantsPearl": false,
+    "DragonForcePearls": true,
+    "PearlFromObjectHits": true,
+    "ShockBlastFiresPearl": true,
+    "PearlEnergy": false,
+    "PearlMode": 1,
+    "PearlBurstRadius": 1,
+    "PearlBurstSkipsDirect": true,
+    "PearlSlow": false,
+    "MajestyBonus": true,
+    "OuterRingSkipsInner": false,
+    "MagnitudePull": true,
+    "BoltPushFromCentre": false,
+    "DismissalRadius": 1,
+    "DismissalPushAlongDirection": true,
+    "DominionHealSplit": true,
+    "FortifyRemaining": true,
+    "AscensionBuffOnLanding": true,
+    "StormBoltEnergy": true,
+    "BarrageEnergy": false,
+    "MagnitudeStopAtRadius": true,
+    "DismissalEnergy": true,
+    "FortifyQuantize": true
+  },
+  "kitTable": [
+    {
+      "object": "ShockBlast",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "M1 flight = Projectile (consumed by the first hit); Damage 16 + EnergyGain 8; Majesty +BonusDamage 10 under DominionFortify",
+      "status": "scripted, gated",
+      "spawnsSeen": 308,
+      "checks": 673,
+      "pass": 655,
+      "rate": 97.33,
+      "byCheck": {
+        "ShockBlast|consume:FlamingPearlsBuff": "86/86",
+        "ShockBlast|damage": "171/182",
+        "ShockBlast|energy": "97/97",
+        "ShockBlast|flight:hit": "174/181",
+        "ShockBlast|flight:other(consistent)": "2/2",
+        "ShockBlast|flight:rangeEnd": "114/114",
+        "ShockBlast|flight:wall": "11/11"
+      }
+    },
+    {
+      "object": "StormBolt",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "M2 flight = Projectile (consumed); Damage 10 + EnergyGain 8 + StormStruckDebuff BuffDuration 1.5; Entertainment heal 16",
+      "status": "scripted, gated",
+      "spawnsSeen": 82,
+      "checks": 253,
+      "pass": 250,
+      "rate": 98.81,
+      "byCheck": {
+        "StormBolt|buff:FlamingPearlsBuff": "20/20",
+        "StormBolt|buff:StormStruckDebuff": "30/31",
+        "StormBolt|damage": "45/45",
+        "StormBolt|duration:FlamingPearlsBuff": "20/20",
+        "StormBolt|duration:StormStruckDebuff": "30/30",
+        "StormBolt|energy": "25/25",
+        "StormBolt|flight:hit": "44/46",
+        "StormBolt|flight:rangeEnd": "34/34",
+        "StormBolt|flight:wall": "2/2"
+      }
+    },
+    {
+      "object": "LightningBolt",
+      "family": "Throw",
+      "decision": "script",
+      "mechanism": "Ascension recast: throw landing (Radius 0.8, 0.45 s); Damage 18 + EnergyGain 4, Knockback 0.5 / 0.2 s from the centre; Subdue Slow 0.35 / 2.5 s",
+      "status": "scripted, gated",
+      "spawnsSeen": 89,
+      "checks": 474,
+      "pass": 474,
+      "rate": 100,
+      "byCheck": {
+        "LightningBolt|buff:FlamingPearlsBuff": "33/33",
+        "LightningBolt|buff:Slow": "41/41",
+        "LightningBolt|damage": "40/40",
+        "LightningBolt|duration:FlamingPearlsBuff": "33/33",
+        "LightningBolt|duration:Knockback": "41/41",
+        "LightningBolt|duration:Slow": "41/41",
+        "LightningBolt|energy": "33/33",
+        "LightningBolt|knockback:Knockback": "41/41",
+        "LightningBolt|knockback:targetWithin0.35": "41/41",
+        "LightningBolt|slowFactor:Slow": "41/41",
+        "LightningBolt|throw:landingTick": "89/89"
+      }
+    },
+    {
+      "object": "LightningBoltSecond",
+      "family": "Throw",
+      "decision": "script",
+      "mechanism": "second Lightning Bolt (same script)",
+      "status": "scripted, gated",
+      "spawnsSeen": 88,
+      "checks": 450,
+      "pass": 448,
+      "rate": 99.56,
+      "byCheck": {
+        "LightningBoltSecond|buff:FlamingPearlsBuff": "14/14",
+        "LightningBoltSecond|buff:Slow": "42/44",
+        "LightningBoltSecond|damage": "42/42",
+        "LightningBoltSecond|duration:FlamingPearlsBuff": "14/14",
+        "LightningBoltSecond|duration:Knockback": "44/44",
+        "LightningBoltSecond|duration:Slow": "42/42",
+        "LightningBoltSecond|energy": "32/32",
+        "LightningBoltSecond|knockback:Knockback": "44/44",
+        "LightningBoltSecond|knockback:targetWithin0.35": "44/44",
+        "LightningBoltSecond|slowFactor:Slow": "42/42",
+        "LightningBoltSecond|throw:landingTick": "88/88"
+      }
+    },
+    {
+      "object": "AscensionTravelBuff",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "TravelBuff leap = Movement; landing applies AscensionBuff (BuffType) 2.5 s",
+      "status": "scripted, gated",
+      "spawnsSeen": 91,
+      "checks": 156,
+      "pass": 156,
+      "rate": 100,
+      "byCheck": {
+        "AscensionTravelBuff|buff:AscensionBuff": "78/78",
+        "AscensionTravelBuff|duration:AscensionBuff": "78/78"
+      }
+    },
+    {
+      "object": "DragonRoar",
+      "family": "Throw",
+      "decision": "script",
+      "mechanism": "inner ring: throw landing (Radius 0.9, 0.6 s); Damage 12 + EnergyGain 5 + Immobilize (DebuffType) 1 s",
+      "status": "scripted, gated",
+      "spawnsSeen": 92,
+      "checks": 300,
+      "pass": 295,
+      "rate": 98.33,
+      "byCheck": {
+        "DragonRoar|buff:FlamingPearlsBuff": "29/29",
+        "DragonRoar|buff:Immobilize": "36/39",
+        "DragonRoar|damage": "39/40",
+        "DragonRoar|duration:FlamingPearlsBuff": "29/29",
+        "DragonRoar|duration:Immobilize": "36/36",
+        "DragonRoar|energy": "34/35",
+        "DragonRoar|throw:landingTick": "92/92"
+      }
+    },
+    {
+      "object": "DragonRoarMagnitude",
+      "family": "Throw",
+      "decision": "script",
+      "mechanism": "outer ring (DragonRoarSecond, Radius 2.2 Magnitude variant, 1.0 s): Damage 12 + EnergyGain 5 + Silence 1 s; Magnitude pull to the centre (CenterOffset 0.3, 0.2 s)",
+      "status": "scripted, partial",
+      "spawnsSeen": 92,
+      "checks": 425,
+      "pass": 403,
+      "rate": 94.82,
+      "byCheck": {
+        "DragonRoarMagnitude|buff:FlamingPearlsBuff": "19/19",
+        "DragonRoarMagnitude|buff:Silence": "43/47",
+        "DragonRoarMagnitude|damage": "50/50",
+        "DragonRoarMagnitude|duration:FlamingPearlsBuff": "19/19",
+        "DragonRoarMagnitude|duration:Knockback": "39/39",
+        "DragonRoarMagnitude|duration:Silence": "43/43",
+        "DragonRoarMagnitude|energy": "37/37",
+        "DragonRoarMagnitude|knockback:Knockback": "39/40",
+        "DragonRoarMagnitude|knockback:targetWithin0.35": "22/39",
+        "DragonRoarMagnitude|throw:landingTick": "92/92"
+      }
+    },
+    {
+      "object": "DismissalArea",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "spawned when DismissalDirectional (DirectionalShield, host) ends: owner self knockback 0.7 / 0.3 s backwards; enemies in the cone knocked back 6.5 / 0.4 s + EnergyGain 5",
+      "status": "scripted, partial",
+      "spawnsSeen": 28,
+      "checks": 114,
+      "pass": 90,
+      "rate": 78.95,
+      "byCheck": {
+        "DismissalArea|duration:FFAPuffSelfKnockback": "28/28",
+        "DismissalArea|duration:Knockback": "5/5",
+        "DismissalArea|energy": "5/9",
+        "DismissalArea|knockback:FFAPuffSelfKnockback": "28/28",
+        "DismissalArea|knockback:Knockback": "5/11",
+        "DismissalArea|knockback:targetWithin0.35": "19/33"
+      }
+    },
+    {
+      "object": "Dominion",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "EX Ticks area (3 s, 4 ticks on impact, Radius 2.7): heal allies Healing/TickCount; DominionFortify on allies inside (remaining Duration)",
+      "status": "scripted, gated",
+      "spawnsSeen": 6,
+      "checks": 18,
+      "pass": 18,
+      "rate": 100,
+      "byCheck": {
+        "Dominion|buff:DominionFortify": "9/9",
+        "Dominion|duration:DominionFortify": "9/9"
+      }
+    },
+    {
+      "object": "DragonStormBarrage",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "ultimate barrage: piercing flight = Projectile; Damage 15 + Slow 0.15 / 1 s per enemy, no energy",
+      "status": "scripted, gated",
+      "spawnsSeen": 40,
+      "checks": 234,
+      "pass": 232,
+      "rate": 99.15,
+      "byCheck": {
+        "DragonStormBarrage|buff:FlamingPearlsBuff": "7/7",
+        "DragonStormBarrage|buff:Slow": "26/27",
+        "DragonStormBarrage|damage": "29/30",
+        "DragonStormBarrage|duration:FlamingPearlsBuff": "7/7",
+        "DragonStormBarrage|duration:Slow": "26/26",
+        "DragonStormBarrage|flight:rangeEnd": "32/32",
+        "DragonStormBarrage|flight:wall": "8/8",
+        "DragonStormBarrage|pierce:componentListHas": "31/31",
+        "DragonStormBarrage|pierce:list": "40/40",
+        "DragonStormBarrage|slowFactor:Slow": "26/26"
+      }
+    },
+    {
+      "object": "JetStream",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "EX Ascension: piercing flight; Knockback 1.5 / 0.2 s along the flight; owner self knockback 2.5 / 0.35 s (not seen in v409)",
+      "status": "scripted, no v409 checks",
+      "spawnsSeen": 0,
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "SoaringThunder",
+      "family": "Throw",
+      "decision": "script",
+      "mechanism": "EX Dragon Roar: throw landings Damage 15, then SoaringThunderSecond Damage 25 + Stun 1.2 s (not seen in v409)",
+      "status": "scripted, no v409 checks",
+      "spawnsSeen": 0,
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "Retort",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "Retort rite piercing projectile: Damage 6 + Slow 0.25 / 2.5 s (not seen in v409)",
+      "status": "scripted, no v409 checks",
+      "spawnsSeen": 0,
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "StormStruckDebuff",
+      "family": "Effects",
+      "decision": "exception",
+      "mechanism": "debuff applied by StormBolt (rows on StormBolt); its forced movement (Speed 3.4, SpinSpeed) is Movement/Effects",
+      "status": "exception, gated",
+      "spawnsSeen": 30,
+      "checks": 30,
+      "pass": 30,
+      "rate": 100,
+      "byCheck": {
+        "recall:StormStruckDebuff|explained": "30/30"
+      }
+    },
+    {
+      "object": "FlamingPearlsBuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "DragonForce rite: granted (Duration 4.5) by an enemy character hit of any non-ShockBlast ability when none is live (ForceCharges 1, one per tick); consumed (removal without payload) by the next ShockBlast spawn (ShockBlast script)",
+      "status": "scripted, gated",
+      "spawnsSeen": 142,
+      "checks": 212,
+      "pass": 206,
+      "rate": 97.17,
+      "byCheck": {
+        "recall:FlamingPearlsBuff|explained": "122/128",
+        "recall:consume FlamingPearlsBuff|explained": "84/84"
+      }
+    },
+    {
+      "object": "FlamingPearlsProjectile",
+      "family": "Projectile",
+      "decision": "alternative",
+      "mechanism": "measured-out alternative (Measured.PearlMode 0): hidden pearl projectile Speed 30 / Range 13 after FlamingPearlsPreFire 0.25 s (pearl damage 1/57); the chosen rule is the pearl burst at the ShockBlast end (rows under ShockBlast)",
+      "status": "alternative, no v409 checks",
+      "spawnsSeen": 0,
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "DragonStormBuff",
+      "family": "Effects",
+      "decision": "exception",
+      "mechanism": "ultimate pearl orbit (PearlCount 4, SpinRadius 3.6, PearlTriggerRadius 1.75): pearl contact Damage 20 + Slow + DragonStormResistanceBuff not scripted; PreFire / Barrage channel spawns = Cast pipeline",
+      "status": "exception, partial",
+      "spawnsSeen": 16,
+      "checks": 120,
+      "pass": 109,
+      "rate": 90.83,
+      "byCheck": {
+        "recall:DragonStormResistanceBuff|explained": "0/5",
+        "recall:Slow|explained": "109/115"
+      }
+    },
+    {
+      "object": "DominionFortify",
+      "family": "Effects",
+      "decision": "exception",
+      "mechanism": "buff applied by Dominion (rows on Dominion); ability swap ShockBlast -\u003e DominionShockBlastAbility = Rites/Cast",
+      "status": "exception, partial",
+      "spawnsSeen": 11,
+      "checks": 11,
+      "pass": 9,
+      "rate": 81.82,
+      "byCheck": {
+        "recall:DominionFortify|explained": "9/11"
+      }
+    },
+    {
+      "object": "AscensionBuff",
+      "family": "Effects",
+      "decision": "exception",
+      "mechanism": "airborne buff (rows on AscensionTravelBuff); LightningBolt ability swap (AbilityType / AbilityType2, MaxAttacks 2) = Cast pipeline",
+      "status": "exception, gated",
+      "spawnsSeen": 91,
+      "checks": 78,
+      "pass": 78,
+      "rate": 100,
+      "byCheck": {
+        "recall:AscensionBuff|explained": "78/78"
+      }
+    },
+    {
+      "object": "Knockback",
+      "family": "Movement",
+      "decision": "exception",
+      "mechanism": "generic Knockback 39 / FFAPuffSelfKnockback spawned by the scripts above (rows under their objects)",
+      "status": "exception, partial",
+      "spawnsSeen": 0,
+      "checks": 166,
+      "pass": 157,
+      "rate": 94.58,
+      "byCheck": {
+        "recall:FFAPuffSelfKnockback|explained": "28/28",
+        "recall:Knockback|explained": "129/138"
+      }
+    },
+    {
+      "object": "Silence/Immobilize",
+      "family": "Effects",
+      "decision": "exception",
+      "mechanism": "generic debuffs spawned by Dragon Roar (rows under DragonRoar / DragonRoarMagnitude)",
+      "status": "exception, gated",
+      "spawnsSeen": 0,
+      "checks": 79,
+      "pass": 79,
+      "rate": 100,
+      "byCheck": {
+        "recall:Immobilize|explained": "36/36",
+        "recall:Silence|explained": "43/43"
+      }
+    }
+  ],
+  "riteTable": [
+    {
+      "rite": "SubdueUpgrade",
+      "decision": "script",
+      "mechanism": "LightningBolt hit: Slow DebuffFactor 0.35 for DebuffDuration 2.5"
+    },
+    {
+      "rite": "EntertainmentUpgrade",
+      "decision": "script",
+      "mechanism": "StormBolt hit heals Shen Rao Healing 16"
+    },
+    {
+      "rite": "MajestyUpgrade",
+      "decision": "script",
+      "mechanism": "ShockBlast +BonusDamage 10 while DominionFortify is live (RadiusBonusFactor = projectile radius, Projectile component)"
+    },
+    {
+      "rite": "MagnitudeUpgrade",
+      "decision": "script",
+      "mechanism": "Dragon Roar outer ring = DragonRoarMagnitude (Radius 2.2) and pulls targets to the centre (CenterOffset 0.3, KnockbackDuration 0.2)"
+    },
+    {
+      "rite": "EyewallUpgrade",
+      "decision": "exception",
+      "mechanism": "StormBolt applies EyewallDebuff / spreads a lesser debuff within Radius 1.5 (DurationMinimum 0.25): not scripted (1 spawn seen)"
+    },
+    {
+      "rite": "HeavenlyGraceUpgrade",
+      "decision": "exception",
+      "mechanism": "Ascension heal Healing 14 within Radius 2.5: trigger not identified"
+    },
+    {
+      "rite": "UntouchableUpgrade",
+      "decision": "exception",
+      "mechanism": "Dominion UntouchableBuff BuffDuration 1: not scripted"
+    },
+    {
+      "rite": "SphereOfInfluenceUpgrade",
+      "decision": "exception",
+      "mechanism": "Dominion pearls (Pearls 3) / radius +30%: not scripted"
+    },
+    {
+      "rite": "AbsorbtionUpgrade",
+      "decision": "exception",
+      "mechanism": "Dismissal grants Pearls 2 (FlamingPearlsBuff): not scripted"
+    },
+    {
+      "rite": "SacredPearlsUpgrade",
+      "decision": "generic",
+      "mechanism": "Dragon Storm +BonusPearls 1 (AttackCount on the barrage channel = Cast pipeline)"
+    },
+    {
+      "rite": "DragonForceUpgrade",
+      "decision": "exception",
+      "mechanism": "ForceBuffType FlamingPearlsBuff / ForceCharges 1 on ShockBlast: not scripted"
+    },
+    {
+      "rite": "OverruleUpgrade",
+      "decision": "exception",
+      "mechanism": "Dismissal Damage 5 + dispel: not scripted"
+    },
+    {
+      "rite": "EffortlessDefenseUpgrade",
+      "decision": "generic",
+      "mechanism": "Dismissal CooldownReduction 2 (Cast pipeline, not on the wire)"
+    },
+    {
+      "rite": "BoomingVoiceUpgrade",
+      "decision": "generic",
+      "mechanism": "StormBolt BonusRange (synced Range from the replay seed)"
+    },
+    {
+      "rite": "DauntUpgrade",
+      "decision": "exception",
+      "mechanism": "StormBolt Duration 0.5 / Factor 0.2 effect: not scripted"
+    },
+    {
+      "rite": "GrandArrivalUpgrade",
+      "decision": "exception",
+      "mechanism": "Ascension recast GrandArrival leap (Damage 10, Radius 1.7): not scripted"
+    },
+    {
+      "rite": "JudgementUpgrade",
+      "decision": "generic",
+      "mechanism": "Dragon Roar ability swap JudgementDragonsAbility (Rites engine)"
+    },
+    {
+      "rite": "PuppeteerUpgrade",
+      "decision": "exception",
+      "mechanism": "StormBolt recast Puppeteer: not scripted"
+    },
+    {
+      "rite": "RegalAuraUpgrade",
+      "decision": "exception",
+      "mechanism": "Dragon Roar RegalAura area (projectile slow area): not scripted"
+    },
+    {
+      "rite": "RelocateUpgrade",
+      "decision": "script",
+      "mechanism": "StormBolt recast RelocateTravelBuff (AscensionTravel script: landing applies its BuffType)"
+    },
+    {
+      "rite": "RetortUpgrade",
+      "decision": "script",
+      "mechanism": "Dismissal Retort projectile (Retort script)"
+    }
+  ],
+  "otherObjects": [
+    {
+      "object": "AscensionAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "DismissalAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "DismissalDirectional",
+      "decision": "unclassified"
+    },
+    {
+      "object": "DismissalPoof",
+      "decision": "unclassified"
+    },
+    {
+      "object": "DominionAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "DominionShockBlastAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "DragonForce",
+      "decision": "unclassified"
+    },
+    {
+      "object": "DragonLord",
+      "decision": "champion"
+    },
+    {
+      "object": "DragonRoarAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "DragonRoarSecond",
+      "decision": "unclassified"
+    },
+    {
+      "object": "DragonStormAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "DragonStormBarrageChannel",
+      "decision": "unclassified"
+    },
+    {
+      "object": "DragonStormBarragePreFire",
+      "decision": "unclassified"
+    },
+    {
+      "object": "DragonStormBarrageRecastAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "DragonStormResistanceBuff",
+      "decision": "unclassified"
+    },
+    {
+      "object": "EyewallDebuff",
+      "decision": "unclassified"
+    },
+    {
+      "object": "FlamingPearlAttackAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "FlamingPearlsPreFire",
+      "decision": "unclassified"
+    },
+    {
+      "object": "GrandArrival",
+      "decision": "unclassified"
+    },
+    {
+      "object": "GrandArrivalAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "JetStreamAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "JetStreamLine",
+      "decision": "unclassified"
+    },
+    {
+      "object": "JetStreamSelfKnockback",
+      "decision": "unclassified"
+    },
+    {
+      "object": "JudgementDragonsAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "LightningBoltAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "LightningBoltSecondAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "Puppeteer",
+      "decision": "unclassified"
+    },
+    {
+      "object": "PuppeteerAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "PuppeteerRecastBuff",
+      "decision": "unclassified"
+    },
+    {
+      "object": "RegalAura",
+      "decision": "unclassified"
+    },
+    {
+      "object": "RelocateAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "RelocateTravelBuff",
+      "decision": "unclassified"
+    },
+    {
+      "object": "ShockBlastAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "SoaringThunderAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "SoaringThunderSecond",
+      "decision": "unclassified"
+    },
+    {
+      "object": "StormBoltAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "UltFlamingPearlsProjectile",
+      "decision": "unclassified"
+    },
+    {
+      "object": "UntouchableBuff",
+      "decision": "unclassified"
+    }
+  ],
+  "checks": {
+    "(none predicted)|damage": {
+      "n": 27,
+      "pass": 0,
+      "rate": 0
+    },
+    "(none predicted)|energy": {
+      "n": 51,
+      "pass": 0,
+      "rate": 0
+    },
+    "(not visible to the recorder)|AscensionTravelBuff buff": {
+      "n": 13,
+      "pass": 13,
+      "rate": 100
+    },
+    "(not visible to the recorder)|DismissalArea buff": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "(not visible to the recorder)|DragonRoar buff": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "(not visible to the recorder)|DragonRoarMagnitude buff": {
+      "n": 29,
+      "pass": 29,
+      "rate": 100
+    },
+    "(not visible to the recorder)|DragonStormBarrage buff": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "(not visible to the recorder)|LightningBoltSecond buff": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "(not visible to the recorder)|StormBolt buff": {
+      "n": 13,
+      "pass": 13,
+      "rate": 100
+    },
+    "(target killed by the hit)|DragonRoar buff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(target killed by the hit)|LightningBoltSecond buff": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "(target killed by the hit)|StormBolt buff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "AscensionTravelBuff|buff:AscensionBuff": {
+      "n": 78,
+      "pass": 78,
+      "rate": 100
+    },
+    "AscensionTravelBuff|duration:AscensionBuff": {
+      "n": 78,
+      "pass": 78,
+      "rate": 100
+    },
+    "DismissalArea|duration:FFAPuffSelfKnockback": {
+      "n": 28,
+      "pass": 28,
+      "rate": 100
+    },
+    "DismissalArea|duration:Knockback": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "DismissalArea|energy": {
+      "n": 9,
+      "pass": 5,
+      "rate": 55.56
+    },
+    "DismissalArea|knockback:FFAPuffSelfKnockback": {
+      "n": 28,
+      "pass": 28,
+      "rate": 100
+    },
+    "DismissalArea|knockback:Knockback": {
+      "n": 11,
+      "pass": 5,
+      "rate": 45.45
+    },
+    "DismissalArea|knockback:targetWithin0.35": {
+      "n": 33,
+      "pass": 19,
+      "rate": 57.58
+    },
+    "Dominion|buff:DominionFortify": {
+      "n": 9,
+      "pass": 9,
+      "rate": 100
+    },
+    "Dominion|duration:DominionFortify": {
+      "n": 9,
+      "pass": 9,
+      "rate": 100
+    },
+    "DragonRoarMagnitude|buff:FlamingPearlsBuff": {
+      "n": 19,
+      "pass": 19,
+      "rate": 100
+    },
+    "DragonRoarMagnitude|buff:Silence": {
+      "n": 47,
+      "pass": 43,
+      "rate": 91.49
+    },
+    "DragonRoarMagnitude|damage": {
+      "n": 50,
+      "pass": 50,
+      "rate": 100
+    },
+    "DragonRoarMagnitude|duration:FlamingPearlsBuff": {
+      "n": 19,
+      "pass": 19,
+      "rate": 100
+    },
+    "DragonRoarMagnitude|duration:Knockback": {
+      "n": 39,
+      "pass": 39,
+      "rate": 100
+    },
+    "DragonRoarMagnitude|duration:Silence": {
+      "n": 43,
+      "pass": 43,
+      "rate": 100
+    },
+    "DragonRoarMagnitude|energy": {
+      "n": 37,
+      "pass": 37,
+      "rate": 100
+    },
+    "DragonRoarMagnitude|knockback:Knockback": {
+      "n": 40,
+      "pass": 39,
+      "rate": 97.5
+    },
+    "DragonRoarMagnitude|knockback:targetWithin0.35": {
+      "n": 39,
+      "pass": 22,
+      "rate": 56.41
+    },
+    "DragonRoarMagnitude|throw:landingTick": {
+      "n": 92,
+      "pass": 92,
+      "rate": 100
+    },
+    "DragonRoar|buff:FlamingPearlsBuff": {
+      "n": 29,
+      "pass": 29,
+      "rate": 100
+    },
+    "DragonRoar|buff:Immobilize": {
+      "n": 39,
+      "pass": 36,
+      "rate": 92.31
+    },
+    "DragonRoar|damage": {
+      "n": 40,
+      "pass": 39,
+      "rate": 97.5
+    },
+    "DragonRoar|duration:FlamingPearlsBuff": {
+      "n": 29,
+      "pass": 29,
+      "rate": 100
+    },
+    "DragonRoar|duration:Immobilize": {
+      "n": 36,
+      "pass": 36,
+      "rate": 100
+    },
+    "DragonRoar|energy": {
+      "n": 35,
+      "pass": 34,
+      "rate": 97.14
+    },
+    "DragonRoar|throw:landingTick": {
+      "n": 92,
+      "pass": 92,
+      "rate": 100
+    },
+    "DragonStormBarrage|buff:FlamingPearlsBuff": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "DragonStormBarrage|buff:Slow": {
+      "n": 27,
+      "pass": 26,
+      "rate": 96.3
+    },
+    "DragonStormBarrage|damage": {
+      "n": 30,
+      "pass": 29,
+      "rate": 96.67
+    },
+    "DragonStormBarrage|duration:FlamingPearlsBuff": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "DragonStormBarrage|duration:Slow": {
+      "n": 26,
+      "pass": 26,
+      "rate": 100
+    },
+    "DragonStormBarrage|flight:rangeEnd": {
+      "n": 32,
+      "pass": 32,
+      "rate": 100
+    },
+    "DragonStormBarrage|flight:wall": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "DragonStormBarrage|pierce:componentListHas": {
+      "n": 31,
+      "pass": 31,
+      "rate": 100
+    },
+    "DragonStormBarrage|pierce:list": {
+      "n": 40,
+      "pass": 40,
+      "rate": 100
+    },
+    "DragonStormBarrage|slowFactor:Slow": {
+      "n": 26,
+      "pass": 26,
+      "rate": 100
+    },
+    "LightningBoltSecond|buff:FlamingPearlsBuff": {
+      "n": 14,
+      "pass": 14,
+      "rate": 100
+    },
+    "LightningBoltSecond|buff:Slow": {
+      "n": 44,
+      "pass": 42,
+      "rate": 95.45
+    },
+    "LightningBoltSecond|damage": {
+      "n": 42,
+      "pass": 42,
+      "rate": 100
+    },
+    "LightningBoltSecond|duration:FlamingPearlsBuff": {
+      "n": 14,
+      "pass": 14,
+      "rate": 100
+    },
+    "LightningBoltSecond|duration:Knockback": {
+      "n": 44,
+      "pass": 44,
+      "rate": 100
+    },
+    "LightningBoltSecond|duration:Slow": {
+      "n": 42,
+      "pass": 42,
+      "rate": 100
+    },
+    "LightningBoltSecond|energy": {
+      "n": 32,
+      "pass": 32,
+      "rate": 100
+    },
+    "LightningBoltSecond|knockback:Knockback": {
+      "n": 44,
+      "pass": 44,
+      "rate": 100
+    },
+    "LightningBoltSecond|knockback:targetWithin0.35": {
+      "n": 44,
+      "pass": 44,
+      "rate": 100
+    },
+    "LightningBoltSecond|slowFactor:Slow": {
+      "n": 42,
+      "pass": 42,
+      "rate": 100
+    },
+    "LightningBoltSecond|throw:landingTick": {
+      "n": 88,
+      "pass": 88,
+      "rate": 100
+    },
+    "LightningBolt|buff:FlamingPearlsBuff": {
+      "n": 33,
+      "pass": 33,
+      "rate": 100
+    },
+    "LightningBolt|buff:Slow": {
+      "n": 41,
+      "pass": 41,
+      "rate": 100
+    },
+    "LightningBolt|damage": {
+      "n": 40,
+      "pass": 40,
+      "rate": 100
+    },
+    "LightningBolt|duration:FlamingPearlsBuff": {
+      "n": 33,
+      "pass": 33,
+      "rate": 100
+    },
+    "LightningBolt|duration:Knockback": {
+      "n": 41,
+      "pass": 41,
+      "rate": 100
+    },
+    "LightningBolt|duration:Slow": {
+      "n": 41,
+      "pass": 41,
+      "rate": 100
+    },
+    "LightningBolt|energy": {
+      "n": 33,
+      "pass": 33,
+      "rate": 100
+    },
+    "LightningBolt|knockback:Knockback": {
+      "n": 41,
+      "pass": 41,
+      "rate": 100
+    },
+    "LightningBolt|knockback:targetWithin0.35": {
+      "n": 41,
+      "pass": 41,
+      "rate": 100
+    },
+    "LightningBolt|slowFactor:Slow": {
+      "n": 41,
+      "pass": 41,
+      "rate": 100
+    },
+    "LightningBolt|throw:landingTick": {
+      "n": 89,
+      "pass": 89,
+      "rate": 100
+    },
+    "ShockBlast|consume:FlamingPearlsBuff": {
+      "n": 86,
+      "pass": 86,
+      "rate": 100
+    },
+    "ShockBlast|damage": {
+      "n": 182,
+      "pass": 171,
+      "rate": 93.96
+    },
+    "ShockBlast|energy": {
+      "n": 97,
+      "pass": 97,
+      "rate": 100
+    },
+    "ShockBlast|flight:hit": {
+      "n": 181,
+      "pass": 174,
+      "rate": 96.13
+    },
+    "ShockBlast|flight:other(consistent)": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "ShockBlast|flight:rangeEnd": {
+      "n": 114,
+      "pass": 114,
+      "rate": 100
+    },
+    "ShockBlast|flight:wall": {
+      "n": 11,
+      "pass": 11,
+      "rate": 100
+    },
+    "StormBolt|buff:FlamingPearlsBuff": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "StormBolt|buff:StormStruckDebuff": {
+      "n": 31,
+      "pass": 30,
+      "rate": 96.77
+    },
+    "StormBolt|damage": {
+      "n": 45,
+      "pass": 45,
+      "rate": 100
+    },
+    "StormBolt|duration:FlamingPearlsBuff": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "StormBolt|duration:StormStruckDebuff": {
+      "n": 30,
+      "pass": 30,
+      "rate": 100
+    },
+    "StormBolt|energy": {
+      "n": 25,
+      "pass": 25,
+      "rate": 100
+    },
+    "StormBolt|flight:hit": {
+      "n": 46,
+      "pass": 44,
+      "rate": 95.65
+    },
+    "StormBolt|flight:rangeEnd": {
+      "n": 34,
+      "pass": 34,
+      "rate": 100
+    },
+    "StormBolt|flight:wall": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "recall:AscensionBuff|explained": {
+      "n": 78,
+      "pass": 78,
+      "rate": 100
+    },
+    "recall:DominionFortify|explained": {
+      "n": 11,
+      "pass": 9,
+      "rate": 81.82
+    },
+    "recall:DragonStormResistanceBuff|explained": {
+      "n": 5,
+      "pass": 0,
+      "rate": 0
+    },
+    "recall:EyewallDebuff|explained": {
+      "n": 1,
+      "pass": 0,
+      "rate": 0
+    },
+    "recall:FFAPuffSelfKnockback|explained": {
+      "n": 28,
+      "pass": 28,
+      "rate": 100
+    },
+    "recall:FlamingPearlsBuff|explained": {
+      "n": 128,
+      "pass": 122,
+      "rate": 95.31
+    },
+    "recall:Immobilize|explained": {
+      "n": 36,
+      "pass": 36,
+      "rate": 100
+    },
+    "recall:Knockback|explained": {
+      "n": 138,
+      "pass": 129,
+      "rate": 93.48
+    },
+    "recall:Silence|explained": {
+      "n": 43,
+      "pass": 43,
+      "rate": 100
+    },
+    "recall:Slow|explained": {
+      "n": 115,
+      "pass": 109,
+      "rate": 94.78
+    },
+    "recall:StormStruckDebuff|explained": {
+      "n": 30,
+      "pass": 30,
+      "rate": 100
+    },
+    "recall:consume FlamingPearlsBuff|explained": {
+      "n": 84,
+      "pass": 84,
+      "rate": 100
+    }
+  },
+  "distributions": {
+    "DismissalArea FFAPuffSelfKnockback TargetPosition error (m)": {
+      "n": 28,
+      "median": 0.347,
+      "p90": 0.357,
+      "max": 0.358
+    },
+    "DismissalArea FFAPuffSelfKnockback |TP-P0| - predicted (m)": {
+      "n": 28,
+      "median": 0.033,
+      "p90": 0.305,
+      "max": 0.336
+    },
+    "DismissalArea Knockback TargetPosition error (m)": {
+      "n": 5,
+      "median": 2.024,
+      "p90": 2.783,
+      "max": 2.783
+    },
+    "DismissalArea Knockback |TP-P0| - predicted (m)": {
+      "n": 5,
+      "median": -2.013,
+      "p90": -1.239,
+      "max": -1.239
+    },
+    "DragonRoarMagnitude Knockback TargetPosition error (m)": {
+      "n": 39,
+      "median": 0.312,
+      "p90": 0.836,
+      "max": 0.921
+    },
+    "DragonRoarMagnitude Knockback |TP-P0| - predicted (m)": {
+      "n": 39,
+      "median": 0.195,
+      "p90": 0.799,
+      "max": 0.854
+    },
+    "LightningBolt Knockback TargetPosition error (m)": {
+      "n": 41,
+      "median": 0.247,
+      "p90": 0.254,
+      "max": 0.256
+    },
+    "LightningBolt Knockback |TP-P0| - predicted (m)": {
+      "n": 41,
+      "median": 0.085,
+      "p90": 0.242,
+      "max": 0.253
+    },
+    "LightningBoltSecond Knockback TargetPosition error (m)": {
+      "n": 44,
+      "median": 0.249,
+      "p90": 0.26,
+      "max": 0.335
+    },
+    "LightningBoltSecond Knockback |TP-P0| - predicted (m)": {
+      "n": 44,
+      "median": 0.099,
+      "p90": 0.23,
+      "max": 0.334
+    }
+  },
+  "failures": {
+    "(none predicted)|energy": [
+      "240402-045454 t448 dEnergy 8 predicted 0",
+      "240402-045454 t479 dEnergy 8 predicted 0",
+      "240402-045454 t619 dEnergy 8 predicted 0",
+      "240402-045454 t672 dEnergy 8 predicted 0",
+      "240402-045454 t718 dEnergy 8 predicted 0",
+      "240402-045454 t768 dEnergy 5 predicted 0",
+      "240402-045454 t780 dEnergy 15 predicted 0",
+      "240402-045454 t831 dEnergy 5 predicted 0",
+      "240402-045454 t843 dEnergy 5 predicted 0",
+      "240402-045454 t911 dEnergy 12 predicted 0",
+      "240402-045454 t934 dEnergy 12 predicted 0",
+      "240402-045454 t1000 dEnergy 4 predicted 0"
+    ],
+    "DragonRoar|buff:Immobilize": [
+      "240402-045454 t2607 predicted Immobilize on 449:1 (inner); recorded owned spawns this tick: FlamingPearlsBuff-\u003e20:1",
+      "240402-045454 t3491 predicted Immobilize on 26:1 (inner); recorded owned spawns this tick: ",
+      "240402-045454 t6312 predicted Immobilize on 459:2 (inner); recorded owned spawns this tick: FlamingPearlsBuff-\u003e150:2,Immobilize-\u003e174:2"
+    ],
+    "DragonRoarMagnitude|buff:Silence": [
+      "240402-045454 t2619 predicted Silence on 449:1 (outer); recorded owned spawns this tick: Knockback-\u003e449:1",
+      "240402-045454 t4126 predicted Silence on 858:1 (outer); recorded owned spawns this tick: Knockback-\u003e858:1",
+      "240402-045454 t7006 predicted Silence on 697:2 (outer); recorded owned spawns this tick: Knockback-\u003e697:2",
+      "240725-050045 t30671 predicted Silence on 247:9 (outer); recorded owned spawns this tick: FlamingPearlsBuff-\u003e206:9"
+    ],
+    "DragonRoarMagnitude|knockback:targetWithin0.35": [
+      "240402-045454 t2619 Knockback err 0.59 |TP-P0| 1.11 predicted 0.52",
+      "240402-045454 t4126 Knockback err 0.60 |TP-P0| 2.06 predicted 1.47",
+      "240725-050045 t4657 Knockback err 0.35 |TP-P0| 1.57 predicted 1.39",
+      "240725-050045 t4984 Knockback err 0.85 |TP-P0| 0.90 predicted 0.06",
+      "240725-050045 t11654 Knockback err 0.37 |TP-P0| 1.03 predicted 0.79",
+      "240725-050045 t12827 Knockback err 0.84 |TP-P0| 1.19 predicted 0.38",
+      "240725-050045 t16288 Knockback err 0.36 |TP-P0| 0.81 predicted 0.58",
+      "240725-050045 t18827 Knockback err 0.50 |TP-P0| 2.13 predicted 1.84",
+      "240725-050045 t23263 Knockback err 0.77 |TP-P0| 0.87 predicted 0.10",
+      "240725-050045 t23263 Knockback err 0.76 |TP-P0| 1.55 predicted 0.93",
+      "240725-050045 t23968 Knockback err 0.82 |TP-P0| 1.14 predicted 0.34",
+      "240725-050045 t27143 Knockback err 0.82 |TP-P0| 1.25 predicted 0.48"
+    ],
+    "recall:Knockback|explained": [
+      "240402-045454 t3385 Knockback on 26:1 ability DragonRoarAbility dur 0.200000002980232",
+      "240402-045454 t6865 Knockback on 174:2 ability DragonRoarAbility dur 0.200000002980232",
+      "240402-045454 t7006 Knockback on 697:2 ability DragonRoarAbility dur 0.200000002980232",
+      "240725-050045 t5523 Knockback on 26:1 ability DragonRoarAbility dur 0.200000002980232",
+      "240725-050045 t7196 Knockback on 32:1 ability DismissalAbility dur 0.400000005960464",
+      "240725-050045 t7587 Knockback on 26:1 ability DismissalAbility dur 0.400000005960464",
+      "240725-050045 t12476 Knockback on 270:3 ability DragonRoarAbility dur 0.200000002980232",
+      "240725-050045 t18598 Knockback on 572:5 ability DragonRoarAbility dur 0.200000002980232",
+      "240725-050045 t20765 Knockback on 520:7 ability DragonRoarAbility dur 0.200000002980232"
+    ],
+    "DragonRoar|damage": [
+      "240402-045454 t3491 dDamage 0 predicted 12 [DragonRoar:12]"
+    ],
+    "DragonRoar|energy": [
+      "240402-045454 t3491 dEnergy 0 predicted 5"
+    ],
+    "StormBolt|buff:StormStruckDebuff": [
+      "240402-045454 t4136 predicted StormStruckDebuff on 858:1 (StormStruck); recorded owned spawns this tick: "
+    ],
+    "LightningBoltSecond|buff:Slow": [
+      "240402-045454 t4224 predicted Slow on 17:2 (Slow); recorded owned spawns this tick: Knockback-\u003e32:1,Slow-\u003e32:1,Knockback-\u003e17:2",
+      "240402-045454 t7204 predicted Slow on 758:2 (Slow); recorded owned spawns this tick: FlamingPearlsBuff-\u003e150:2,Knockback-\u003e174:2,Slow-\u003e174:2,Knockback-\u003e758:2"
+    ],
+    "ShockBlast|damage": [
+      "240725-050045 t3020 dDamage 32 predicted 16 [ShockBlast:16]",
+      "240725-050045 t3066 dDamage 32 predicted 16 [ShockBlast:16]",
+      "240725-050045 t10664 dDamage 32 predicted 16 [ShockBlast:16(pearl burst)]",
+      "240725-050045 t11289 dDamage 32 predicted 16 [ShockBlast:16]",
+      "240725-050045 t15491 dDamage 32 predicted 16 [ShockBlast:16]",
+      "240725-050045 t17599 dDamage 32 predicted 16 [ShockBlast:16]",
+      "240725-050045 t18709 dDamage 32 predicted 16 [ShockBlast:16]",
+      "240725-050045 t21031 dDamage 32 predicted 16 [ShockBlast:16]",
+      "240725-050045 t23299 dDamage 32 predicted 16 [ShockBlast:16]",
+      "240725-050045 t23887 dDamage 32 predicted 16 [ShockBlast:16]",
+      "240725-050045 t24556 dDamage 32 predicted 16 [ShockBlast:16]"
+    ],
+    "ShockBlast|flight:hit": [
+      "240725-050045 t3460 recorded hit 26:1 predicted Hit@117282 26:1",
+      "240725-050045 t6808 recorded hit 32:1 predicted Hit@230839 32:1",
+      "240725-050045 t7044 recorded hit 32:1 predicted Hit@238773 26:1",
+      "240725-050045 t12675 recorded hit 270:3 predicted Hit@428164 270:3",
+      "240725-050045 t23171 recorded hit 467:7 predicted Hit@780442 468:7",
+      "240725-050045 t27236 recorded hit 657:9 predicted Hit@916912 657:9",
+      "240725-050045 t27828 recorded hit 855:9 predicted RangeEnd@937010"
+    ],
+    "(none predicted)|damage": [
+      "240725-050045 t3552 dDamage 16 predicted 0 []",
+      "240725-050045 t4211 dDamage 20 predicted 0 []",
+      "240725-050045 t4529 dDamage 16 predicted 0 []",
+      "240725-050045 t4683 dDamage 16 predicted 0 []",
+      "240725-050045 t5844 dDamage 20 predicted 0 []",
+      "240725-050045 t5880 dDamage 20 predicted 0 []",
+      "240725-050045 t5905 dDamage 20 predicted 0 []",
+      "240725-050045 t7004 dDamage 16 predicted 0 []",
+      "240725-050045 t7253 dDamage 20 predicted 0 []",
+      "240725-050045 t11093 dDamage 16 predicted 0 []",
+      "240725-050045 t11663 dDamage 16 predicted 0 []",
+      "240725-050045 t13750 dDamage 20 predicted 0 []"
+    ],
+    "DismissalArea|knockback:targetWithin0.35": [
+      "240725-050045 t4101 FFAPuffSelfKnockback err 0.35 |TP-P0| 0.58 predicted 0.70",
+      "240725-050045 t4101 Knockback err 1.31 |TP-P0| 5.26 predicted 6.50",
+      "240725-050045 t4995 FFAPuffSelfKnockback err 0.35 |TP-P0| 1.01 predicted 0.70",
+      "240725-050045 t6426 FFAPuffSelfKnockback err 0.35 |TP-P0| 1.02 predicted 0.70",
+      "240725-050045 t6426 Knockback err 2.41 |TP-P0| 4.21 predicted 6.50",
+      "240725-050045 t9797 FFAPuffSelfKnockback err 0.35 |TP-P0| 0.57 predicted 0.70",
+      "240725-050045 t11106 FFAPuffSelfKnockback err 0.35 |TP-P0| 0.40 predicted 0.70",
+      "240725-050045 t12936 FFAPuffSelfKnockback err 0.36 |TP-P0| 0.43 predicted 0.70",
+      "240725-050045 t13160 FFAPuffSelfKnockback err 0.36 |TP-P0| 0.68 predicted 0.70",
+      "240725-050045 t13536 FFAPuffSelfKnockback err 0.36 |TP-P0| 0.35 predicted 0.70",
+      "240725-050045 t19116 Knockback err 2.78 |TP-P0| 3.79 predicted 6.50",
+      "240725-050045 t21372 FFAPuffSelfKnockback err 0.35 |TP-P0| 0.73 predicted 0.70"
+    ],
+    "recall:DragonStormResistanceBuff|explained": [
+      "240725-050045 t4211 DragonStormResistanceBuff on 32:1 ability DragonStormAbility dur 0.449999988079071",
+      "240725-050045 t5844 DragonStormResistanceBuff on 26:1 ability DragonStormAbility dur 0.449999988079071",
+      "240725-050045 t7253 DragonStormResistanceBuff on 26:1 ability DragonStormAbility dur 0.449999988079071",
+      "240725-050045 t16175 DragonStormResistanceBuff on 578:5 ability DragonStormAbility dur 0.449999988079071",
+      "240725-050045 t24541 DragonStormResistanceBuff on 520:7 ability DragonStormAbility dur 0.449999988079071"
+    ],
+    "recall:Slow|explained": [
+      "240725-050045 t4211 Slow on 32:1 ability DragonStormAbility dur 1",
+      "240725-050045 t5844 Slow on 26:1 ability DragonStormAbility dur 1",
+      "240725-050045 t7253 Slow on 26:1 ability DragonStormAbility dur 1",
+      "240725-050045 t16175 Slow on 578:5 ability DragonStormAbility dur 1",
+      "240725-050045 t18695 Slow on 572:5 ability DragonStormBarrageRecastAbility dur 1",
+      "240725-050045 t24541 Slow on 520:7 ability DragonStormAbility dur 1"
+    ],
+    "recall:FlamingPearlsBuff|explained": [
+      "240725-050045 t4211 FlamingPearlsBuff on 20:1 ability 0 dur 4.5",
+      "240725-050045 t5844 FlamingPearlsBuff on 20:1 ability 0 dur 4.5",
+      "240725-050045 t13750 FlamingPearlsBuff on 259:3 ability 0 dur 4.5",
+      "240725-050045 t24541 FlamingPearlsBuff on 497:7 ability 0 dur 4.5",
+      "240725-050045 t24571 FlamingPearlsBuff on 497:7 ability 0 dur 4.5",
+      "240725-050045 t30073 FlamingPearlsBuff on 206:9 ability 0 dur 4.5"
+    ],
+    "DismissalArea|energy": [
+      "240725-050045 t6074 dEnergy 0 predicted 5",
+      "240725-050045 t10766 dEnergy 0 predicted 5",
+      "240725-050045 t12459 dEnergy 0 predicted 5",
+      "240725-050045 t18445 dEnergy 0 predicted 5"
+    ],
+    "DismissalArea|knockback:Knockback": [
+      "240725-050045 t6074 predicted Knockback on 32:1 (Dismissal); recorded owned spawns this tick: FFAPuffSelfKnockback-\u003e20:1",
+      "240725-050045 t7196 predicted Knockback on 26:1 (Dismissal); recorded owned spawns this tick: Knockback-\u003e32:1,FFAPuffSelfKnockback-\u003e20:1,EffectEventSpell-\u003e32:1",
+      "240725-050045 t7587 predicted Knockback on 32:1 (Dismissal); recorded owned spawns this tick: FFAPuffSelfKnockback-\u003e20:1,Knockback-\u003e26:1,EffectEventSpell-\u003e26:1,EffectEventSpell-\u003e207:3",
+      "240725-050045 t10766 predicted Knockback on 270:3 (Dismissal); recorded owned spawns this tick: FFAPuffSelfKnockback-\u003e259:3",
+      "240725-050045 t12459 predicted Knockback on 270:3 (Dismissal); recorded owned spawns this tick: FFAPuffSelfKnockback-\u003e259:3",
+      "240725-050045 t18445 predicted Knockback on 578:5 (Dismissal); recorded owned spawns this tick: FFAPuffSelfKnockback-\u003e587:5"
+    ],
+    "recall:DominionFortify|explained": [
+      "240725-050045 t13119 DominionFortify on 10:3 ability DominionAbility dur 0.00999999977648258",
+      "240725-050045 t30566 DominionFortify on 206:9 ability DominionAbility dur 0.00999999977648258"
+    ],
+    "DragonStormBarrage|damage": [
+      "240725-050045 t18696 dDamage 0 predicted 15 [DragonStormBarrage:15]"
+    ],
+    "DragonStormBarrage|buff:Slow": [
+      "240725-050045 t18696 predicted Slow on 572:5 (Slow); recorded owned spawns this tick: "
+    ],
+    "StormBolt|flight:hit": [
+      "240725-050045 t22236 recorded hit 497:7 predicted Hit@748876 468:7",
+      "240725-050045 t28725 recorded hit 11:10 predicted Hit@967383 11:10"
+    ],
+    "recall:EyewallDebuff|explained": [
+      "240725-050045 t23275 EyewallDebuff on 520:7 ability StormBoltAbility dur 1.46000003814697"
+    ],
+    "DragonRoarMagnitude|knockback:Knockback": [
+      "240725-050045 t30671 predicted Knockback on 247:9 (Magnitude pull); recorded owned spawns this tick: FlamingPearlsBuff-\u003e206:9"
+    ]
+  },
+  "scripts": [
+    {
+      "script": "ShockBlastScript",
+      "types": [
+        "ShockBlast"
+      ],
+      "mechanism": "Projectile flight; hit Damage+EnergyGain; Majesty +BonusDamage under DominionFortify"
+    },
+    {
+      "script": "StormBoltScript",
+      "types": [
+        "StormBolt"
+      ],
+      "mechanism": "Projectile flight; hit Damage+EnergyGain, StormStruckDebuff BuffDuration; Entertainment heal"
+    },
+    {
+      "script": "LightningBoltScript",
+      "types": [
+        "LightningBolt",
+        "LightningBoltSecond"
+      ],
+      "mechanism": "Throw landing; per enemy Damage+EnergyGain, Knockback from the centre; Subdue Slow"
+    },
+    {
+      "script": "AscensionTravelScript",
+      "types": [
+        "AscensionTravelBuff",
+        "RelocateTravelBuff"
+      ],
+      "mechanism": "TravelBuff leap (Movement); landing applies AscensionBuff (BuffType) Duration"
+    },
+    {
+      "script": "DragonRoarScript",
+      "types": [
+        "DragonRoar"
+      ],
+      "mechanism": "Throw landing; per enemy Damage+EnergyGain, DebuffType (Silence) DebuffDuration"
+    },
+    {
+      "script": "DragonRoarOuterScript",
+      "types": [
+        "DragonRoarSecond",
+        "DragonRoarMagnitude"
+      ],
+      "mechanism": "Throw landing; per enemy Damage+EnergyGain, DebuffType (Immobilize); Magnitude pull to the centre"
+    },
+    {
+      "script": "DismissalAreaScript",
+      "types": [
+        "DismissalArea"
+      ],
+      "mechanism": "area spawn: self knockback backwards; enemies in the cone knocked back KnockbackRange + EnergyGain"
+    },
+    {
+      "script": "DominionScript",
+      "types": [
+        "Dominion"
+      ],
+      "mechanism": "Ticks heal allies in Radius (Healing/TickCount); DominionFortify on allies inside (remaining Duration)"
+    },
+    {
+      "script": "DragonStormBarrageScript",
+      "types": [
+        "DragonStormBarrage"
+      ],
+      "mechanism": "piercing Projectile; per enemy Damage + Slow DebuffFactor/DebuffDuration"
+    },
+    {
+      "script": "FlamingPearlScript",
+      "types": [
+        "FlamingPearlsProjectile"
+      ],
+      "mechanism": "hidden Projectile (fired by ShockBlast with a pearl); hit Damage (FlamingPearlsBuff.Damage)"
+    },
+    {
+      "script": "JetStreamScript",
+      "types": [
+        "JetStream"
+      ],
+      "mechanism": "piercing Projectile; per enemy Knockback along the flight; owner self knockback backwards on spawn"
+    },
+    {
+      "script": "SoaringThunderScript",
+      "types": [
+        "SoaringThunder",
+        "SoaringThunderSecond"
+      ],
+      "mechanism": "Throw landings; Damage (+ DebuffType Stun on the second)"
+    },
+    {
+      "script": "RetortScript",
+      "types": [
+        "Retort"
+      ],
+      "mechanism": "piercing Projectile; per enemy Damage + Slow DebuffFactor/DebuffDuration"
+    }
+  ],
+  "findings": [
+    "Shen Rao\u0027s retail folder is Characters\\DragonLord (champion type DragonLord 2139904082 = roster ledger Shen Rao id). No v410 recording has a DragonLord; evidence = the v409 recordings (installed ClientReplays + Old\\409\\ClientReplays extras) decoded with dataserver/data/v409; constants come from the v410 catalog.",
+    "Synced projectile Range = constant Range - SpawnOffset.y (ShockBlast 8.75-0.7 ~ 8, StormBolt 8.5-0.7 = 7.8; DragonStormBarrage 13 with no offset).",
+    "Dragon Roar always spawns DragonRoar (Duration 0.6) and DragonRoarMagnitude (Duration 1) together in the recordings (92/92): every recorded Shen Rao ran the same rites (DragonForce, Eyewall, Subdue, Magnitude, HeavenlyGrace). Inner ring DebuffType = Immobilize 1 s, outer ring DebuffType = Silence 1 s.",
+    "DragonForce pearls (measured): an enemy hit by any non-ShockBlast ability (StormBolt, LightningBolt(Second), both Dragon Roar rings, DragonStormBarrage; also hits on non-character objects with Health) grants FlamingPearlsBuff 4.5 s when none is live (ForceCharges 1, one per tick); the next ShockBlast spawn consumes it (removal without payload on the spawn tick, 86/86) and the pearl rides the ShockBlast: where the ShockBlast ends (hit point, wall, range end) every other enemy within ShockBlast.Radius 0.65 takes FlamingPearlsBuff.Damage 16, no energy. Alternatives (ShockBlast damage rows): burst radius PearlTriggerRadius 1.75 incl. the direct target 139/198; radius 0.65 incl. direct 139/182; radius 0.65 skipping direct 171/182 (chosen); hidden FlamingPearlsProjectile (Speed 30, Range 13) after the 0.25 s PreFire delay: pearl damage 1/57. Pearl grants from object hits: 122/128 recall vs 110/128 characters-only; the 6 left are DragonStorm orbit-pearl contacts (not scripted).",
+    "Lightning Bolt knockback (0.5 m / 0.2 s) is pushed along the throw direction StartPosition -\u003e TargetPosition, not away from the landing centre: TargetPosition within 0.35 m 85/85 vs 17/85 from the centre.",
+    "Magnitude pull: TargetPosition = target pulled toward the ring centre, stopping CenterOffset 0.3 + the target\u0027s SpellCollisionRadius short (22/39 within 0.35 m; 13/46 with CenterOffset only). Recorded pulls are never shorter than predicted and are exact for about half the cases; the rest are 0.1-0.8 m longer and 7 pulls happen where the rule predicts none (target already inside the stop radius): the stop distance rule is still partial.",
+    "Dominion: DominionFortify on allies inside Radius 2.7 on the tick after the area spawns, Duration = 3 - one frame floored to 0.01 s = 2.96 (9/9; 0/9 unfloored). Healing is not on the v409 wire for DragonLord (no Healing stat), so the Dominion / Entertainment heals are unscored.",
+    "Ascension: the TravelBuff end (removal tick) applies AscensionBuff 2.5 s on Shen Rao (78/78).",
+    "Dismissal: DismissalDirectional (Duration 0.1) ends into DismissalArea (Position/Direction synced) and an FFAPuffSelfKnockback 0.3 s on Shen Rao (28/28 type+duration; TargetPosition within 0.35 m 19/33 together with the enemy pushes: self push direction dirDot 0.86-0.98 and distance 0.58-1.0 m vs SelfKnockbackRange 0.7, movement influence suspected). Enemy pushes (Knockback 6.5 / 0.4 s, AbilityType Dismissal) are rare (7 recorded in 28 casts) and only 5/11 predicted cone hits matched: the trigger is probably a blocked hit (counter), not a cone sweep."
+  ],
+  "remaining": [
+    "DragonStormBuff orbit pearls: contact Damage 20 + Slow 0.15 / 1 s + DragonStormResistanceBuff 0.45 s and the DragonForce pearl they grant (about 5-6 contacts per recording set) are not predicted (orbit geometry from InitialDirection / SpinSpeed / SpinRadius 3.6 / PearlTriggerRadius 1.75 not modelled).",
+    "Magnitude pull stop distance: partial (22/39 TargetPosition within 0.35 m; 7 recorded pulls not predicted).",
+    "Dismissal enemy knockback trigger (probably blocked hits on the DirectionalShield) and the self-push TargetPosition (19/33 within 0.35 m overall).",
+    "Unseen in v409 (scripted from data, ungated): JetStream, SoaringThunder(Second), Retort, Relocate, GrandArrival, Puppeteer, RegalAura, Untouchable, HeavenlyGrace heal, Eyewall spread (1 EyewallDebuff seen, unexplained).",
+    "Heals (Dominion, Entertainment) cannot be scored: the v409 DragonLord entity carries no Healing stat.",
+    "ShockBlast: 7/181 recorded hits differ from the Projectile component (target or tick), 11/182 damage rows (pearl burst neighbours / timing)."
+  ],
+  "libraryRequests": [
+    "Effects/Projectile: orbiting pearl buffs (FlamingPearlsBuff, DragonStormBuff: PearlCount, SpinRadius, SpinSpeed, PearlTriggerRadius, PearlLife list) deal contact damage without spawning projectiles; a shared orbit-contact component (positions from InitialDirection + SpinSpeed x age) would let the kit predict that damage.",
+    "Host/MatchSim: DirectionalShield end -\u003e ObjectType spawn (DismissalDirectional -\u003e DismissalArea at Position + SpawnOffset along the facing) is a generic Effects rule the host should own.",
+    "Cast: DragonStormBarrageChannel AttackCount (remaining pearls) decides how many DragonStormBarrage projectiles are fired; the channel is Cast-pipeline owned.",
+    "KitApi: OnRemoved carries no end position; the ShockBlast pearl burst reconstructs it (Start + Direction x min(Range, Speed x age), or the OnHit point). An optional end position (KitHitInfo-like struct or a host-filled State field \u0027EndPosition\u0027) on OnRemoved for projectile-family objects would remove the estimate.",
+    "Movement/KnockbackRules: pull-to-point knockbacks (Magnitude: destination = centre + unit x (CenterOffset + target radius)) are a generic \u0027pull\u0027 shape; a KnockbackRules entry with a destination point instead of a range would let kits emit it directly.",
+    "Gate tooling: concurrent gate processes (Start-Process x6) produced corrupt runs (character poses missing, flight:hit 55/181) while sequential runs were stable; something in RetailBoot / RetailRuntime / map loading is not safe across simultaneous processes."
+  ],
+  "notScored": "\u0027(not visible to the recorder)\u0027 rows are predictions whose owner or target was out of the recording client\u0027s sight; \u0027(none predicted)\u0027 / \u0027(mixed)\u0027 rows are stat rises with no or several predicted causes; recall:* rows count recorded DragonLord-owned kit spawns explained by a prediction on the same tick."
+}

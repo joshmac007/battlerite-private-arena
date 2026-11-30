@@ -1,0 +1,134 @@
+== setup
+patched MergedUnity: C:\Users\joshm\Documents\battlerite-private-arena\work\arena-native\dataserver\RetailServer\patched\MergedUnity.dll
+IsServer before flip: False; after flip: True
+world object: core GameObjectId fields [#a] -> #a = LiveHostData { Id: 895 Gen: 1} (TimeScale 1)
+Igniter: retail server setup (#mY.#HX/#LX/#NX/#UX) built 60 ability tables, 17 slots, 6 groups; charge slots [RabbitAttackAbility 3/3]
+  slots: 0:FireballAbility | 1:FireStormAbility | 2:SearingDisplacementAbility | 3:VolcanoAbility | 4:MoltenFistAbility | 5:FireWallAbility | 6:InfernalDisplacementAbility | 7:- | 8:MountAbility | 9:- | 10:- | 11:- | 12:- | 13:- | 14:WeakLimitBreakAbility | 15:SearingFireAbility | 16:MoltenChainsAbility
+Swordmaster: retail server setup (#mY.#HX/#LX/#NX/#UX) built 56 ability tables, 17 slots, 5 groups; charge slots [RabbitAttackAbility 3/3]
+  slots: 0:SwordSlashAbility | 1:RetributionAbility | 2:HeavenlyStrikeAbility | 3:ParryAbility | 4:SeismicShockAbility | 5:DragonPalmAbility | 6:WrathOfTheTigerAbility | 7:- | 8:MountAbility | 9:- | 10:- | 11:- | 12:- | 13:- | 14:LimitBreakAbility | 15:SlicingWindsActivateAbility | 16:TectonicShockAbility
+Igniter #Edc.IsLocalCharacter = True (true makes #JY.Update also run the client-local input/queue step #AY and the local interrupt check #yY)
+
+== B. Igniter, IsServer=true: casts through the retail ability state machine (30 Hz frames, Latency 0)
+  f3 t=0.1 start FireballAbility slot 0
+  f3 idle->CAST FireballAbility
+  f6 t=0.2 rejected FireballAbility (#WX #k)
+  f14 CAST->POST FireballAbility | release after 11 updates; GCD 0.2; CooldownEndTime-now 0.4; Charges 0/0; Energy 40; AbilityCastCount 1; new objects: Fireball
+      retail log:  Failed to convert game value from None to System.Int32 for state table' { Id: 7 Gen: 1 Type: {2031258179}}' type = {2031258179} 
+      retail log:  State 'MaxCharges' does not exist in state table of type {2031258179}. 
+      retail log:  Failed to convert game value from None to System.Int32 for state table' { Id: 7 Gen: 1 Type: {2031258179}}' type = {2031258179} 
+  f17 POST->idle -
+  f30 t=1 start FireStormAbility slot 1
+  f30 idle->CAST FireStormAbility
+  f59 CAST->POST FireStormAbility | release after 29 updates; GCD 0.2; CooldownEndTime-now 7.2; Charges 0/0; Energy 40; AbilityCastCount 2; new objects: FireStormChannel
+      retail log:  Failed to convert game value from None to System.Int32 for state table' { Id: 9 Gen: 1 Type: {5}}' type = {5} 
+      retail log:  State 'MaxCharges' does not exist in state table of type {5}. 
+      retail log:  Failed to convert game value from None to System.Int32 for state table' { Id: 9 Gen: 1 Type: {5}}' type = {5} 
+  f65 POST->idle -
+  f100 t=3.3333 rejected FireStormAbility (#WX #d)
+  f140 t=4.6666 start RabbitAttackAbility slot -1
+  f140 idle->CAST RabbitAttackAbility
+  f141 RabbitAttack charges 3 (ChargeCooldownEndTime-now -104.6999)
+  f142 CAST->POST RabbitAttackAbility | release after 2 updates; GCD 0.2; CooldownEndTime-now -104.7333; Charges 2/3 ChargeCooldownEndTime-now 6; Energy 40; AbilityCastCount 3; new objects: RabbitAttack
+      retail log:  Trying to get state 'MasterSetting' on a game object that does not exist '{ Id: 0 Gen: 0}'.  
+      retail log:  StateTable { Id: 0 Gen: 0 Type: {None}} is not an active StateTable. 
+      retail log:  Invalid GameValue Cast! Tried to cast to 'GameObjectId', but value was of Type 'GameObjectTypeId'. The value was: {1733162751} 
+  f142 RabbitAttack charges 2 (ChargeCooldownEndTime-now 6)
+  f148 POST->idle -
+  f160 t=5.3333 start RabbitAttackAbility slot -1
+  f160 idle->CAST RabbitAttackAbility
+  f162 CAST->POST RabbitAttackAbility | release after 2 updates; GCD 0.2; CooldownEndTime-now -105.3999; Charges 1/3 ChargeCooldownEndTime-now 5.3333; Energy 40; AbilityCastCount 4; new objects: RabbitAttack
+      retail log:  Trying to get state 'MasterSetting' on a game object that does not exist '{ Id: 0 Gen: 0}'.  
+      retail log:  StateTable { Id: 0 Gen: 0 Type: {None}} is not an active StateTable. 
+      retail log:  Invalid GameValue Cast! Tried to cast to 'GameObjectId', but value was of Type 'GameObjectTypeId'. The value was: {1733162751} 
+  f162 RabbitAttack charges 1 (ChargeCooldownEndTime-now 5.3333)
+  f168 POST->idle -
+  f180 t=5.9999 start RabbitAttackAbility slot -1
+  f180 idle->CAST RabbitAttackAbility
+  f182 CAST->POST RabbitAttackAbility | release after 2 updates; GCD 0.2; CooldownEndTime-now -106.0666; Charges 0/3 ChargeCooldownEndTime-now 4.6667; Energy 40; AbilityCastCount 5; new objects: RabbitAttack
+      retail log:  Trying to get state 'MasterSetting' on a game object that does not exist '{ Id: 0 Gen: 0}'.  
+      retail log:  StateTable { Id: 0 Gen: 0 Type: {None}} is not an active StateTable. 
+      retail log:  Invalid GameValue Cast! Tried to cast to 'GameObjectId', but value was of Type 'GameObjectTypeId'. The value was: {1733162751} 
+  f182 RabbitAttack charges 0 (ChargeCooldownEndTime-now 4.6667)
+  f188 POST->idle -
+  f200 t=6.6666 rejected RabbitAttackAbility (#WX #d)
+  f323 RabbitAttack charges 1 (ChargeCooldownEndTime-now 6)
+  timing: 0.0723 ms per champion server frame (movement command + intake + ability update) in this uncached reflection harness
+  |v| while walking +X, f0..f26 (Fireball pressed f3; MoveSpeedFractionCasting 0.35, in 0.1, dur 0.35, out 0.1): 3.75 3.75 3.75 3.75 2.75 1.75 2.125 2.125 1.125 1.3125 1.3125 1.3125 1.3125 1.3125 1.3125 1.3125 1.3125 1.3125 1.3125 1.7188 2.5313 3.3438 3.75 3.75 3.75 3.75 2.75
+  objects tracked after the casts: LiveHostData, Igniter, AbilityStateSystemx2, Swordmaster, Fireball, FireStormChannel, RabbitAttackx3
+  Fireball spawned by #aY (owner at {X:-1.30521 Y:0}): Position {X:0 Y:0} Direction {X:0 Y:0} Owner { Id: 0 Gen: 0} Team 0 AbilityType {None} Age 0
+  after 5 registered Updates (core #ZRb): Position {X:0 Y:0} Direction {X:0 Y:0} Owner { Id: 0 Gen: 0} Team 0 AbilityType {None} Age 23.6663
+  (#aY sets only AbilityType/Owner/Team/ChargeupFraction; Position, Direction, Speed, range and hit handling come from the cast object's server Spawn script, which is not shipped)
+
+== C. Swordmaster walking through the retail server command path (#E7b::#Ot, w7b=true -> #C7b speed from state) vs DataHost.Movement.Locomotion
+  Swordmaster states: MovementSpeed 4.1 Acceleration 150 Friction 30
+  cmd 0 in(1,0) dt 0.0333: retail v(4.000,0.000) | ours AccelerateThenFriction (4.000,0.000) | ours MoveTowards (4.100,0.000)
+  cmd 1 in(1,0) dt 0.0341: retail v(4.100,0.000) | ours AccelerateThenFriction (4.100,0.000) | ours MoveTowards (4.100,0.000)
+  cmd 2 in(1,0) dt 0.0333: retail v(4.100,0.000) | ours AccelerateThenFriction (4.100,0.000) | ours MoveTowards (4.100,0.000)
+  cmd 8 in(0,1) dt 0.0333: retail v(2.600,3.170) | ours AccelerateThenFriction (2.600,3.170) | ours MoveTowards (0.564,3.536)
+  cmd 9 in(0,1) dt 0.0341: retail v(1.227,3.912) | ours AccelerateThenFriction (1.227,3.912) | ours MoveTowards (0.000,4.100)
+  cmd10 in(0,1) dt 0.0333: retail v(0.559,4.062) | ours AccelerateThenFriction (0.559,4.062) | ours MoveTowards (0.000,4.100)
+  cmd15 in(0,0) dt 0.0341: retail v(0.017,3.077) | ours AccelerateThenFriction (0.017,3.077) | ours MoveTowards (0.000,3.077)
+  cmd16 in(0,0) dt 0.0333: retail v(0.011,2.077) | ours AccelerateThenFriction (0.011,2.077) | ours MoveTowards (0.000,2.077)
+  cmd23 in(0,0) dt 0.0341: retail v(0.000,0.000) | ours AccelerateThenFriction (0.000,0.000) | ours MoveTowards (0.000,0.000)
+  max |retail - ours| velocity L1: AccelerateThenFriction 0, MoveTowards 2.4004
+  overspeed |v| 5.2, cap 4.1, input along v: retail 4.2 | ours 4.1
+  command says MovementSpeed 9, state says 2: IsServer=true settles at |v| 2 (state), IsServer=false at 9 (command)
+
+== D. Ticks: registered Ticks Update dispatched on a server-side Ignite (world clock 34.1 ms) vs DataHost.Effects BuffInstance schedule
+  Ignite: dispatch via core #ZRb (registered Update functions of the type)
+    n0 Age 0->0 TicksDone 1; n1 Age 0->0.0341 TicksDone 1
+  Ignite (Duration 4.5, TickCount 4, TickOnImpact, dt 0.0341): retail dispatch tick frames [0,43,87,131] | ours [0,43,87,131] EQUAL; target Health 220 -> 220 (tick event fired, no shipped handler applies damage)
+  Barbs: dispatch via core #ZRb (registered Update functions of the type)
+    n0 Age 0->0 TicksDone 0; n1 Age 0->0.0341 TicksDone 0
+  Barbs (Duration 4, TickCount 4, dt 0.0341): retail dispatch tick frames [29,58,87,117] | ours [29,58,87,117] EQUAL; target Health 220 -> 220 (tick event fired, no shipped handler applies damage)
+
+== E. Same Fireball cast with IsServer=false (what the client ran: prediction only)
+  f3 #WX #a -> #ZX FireballAbility
+  f3 CastingAbilityIsCasting True IsPostCasting False CastTime 0.0333 SimulatedCastTime 0.0333 GCD 0 CooldownEnd-now -155.6089 AbilityCastCount 0
+  f3 idle->CAST
+  f4 CastingAbilityIsCasting True IsPostCasting False CastTime 0.0667 SimulatedCastTime 0.0667 GCD 0 CooldownEnd-now -155.6422 AbilityCastCount 0
+  f5 CastingAbilityIsCasting True IsPostCasting False CastTime 0.1 SimulatedCastTime 0.1 GCD 0 CooldownEnd-now -155.6756 AbilityCastCount 0
+  f6 CastingAbilityIsCasting True IsPostCasting False CastTime 0.1333 SimulatedCastTime 0.1333 GCD 0 CooldownEnd-now -155.7089 AbilityCastCount 0
+  f7 CastingAbilityIsCasting True IsPostCasting False CastTime 0.1667 SimulatedCastTime 0.1667 GCD 0 CooldownEnd-now -155.7422 AbilityCastCount 0
+  f8 CastingAbilityIsCasting True IsPostCasting False CastTime 0.2 SimulatedCastTime 0.2 GCD 0 CooldownEnd-now -155.7756 AbilityCastCount 0
+  f9 CastingAbilityIsCasting True IsPostCasting False CastTime 0.2333 SimulatedCastTime 0.2333 GCD 0 CooldownEnd-now -155.8089 AbilityCastCount 0
+  f10 CastingAbilityIsCasting True IsPostCasting False CastTime 0.2667 SimulatedCastTime 0.2667 GCD 0 CooldownEnd-now -155.8423 AbilityCastCount 0
+  f11 CastingAbilityIsCasting True IsPostCasting False CastTime 0.3 SimulatedCastTime 0.3 GCD 0 CooldownEnd-now -155.8756 AbilityCastCount 0
+  f12 CastingAbilityIsCasting True IsPostCasting False CastTime 0.3333 SimulatedCastTime 0.3333 GCD 0 CooldownEnd-now -155.9089 AbilityCastCount 0
+  f13 CastingAbilityIsCasting True IsPostCasting False CastTime 0.3667 SimulatedCastTime 0.3667 GCD 0 CooldownEnd-now -155.9423 AbilityCastCount 0
+  f14 CastingAbilityIsCasting False IsPostCasting True CastTime 0 SimulatedCastTime 0 GCD 0 CooldownEnd-now -155.9756 AbilityCastCount 0
+  f14 CAST->POST after 11 updates; GCD 0; CooldownEndTime-now -155.9756; AbilityCastCount 0
+  f15 CastingAbilityIsCasting False IsPostCasting True CastTime 0 SimulatedCastTime 0 GCD 0 CooldownEnd-now -156.009 AbilityCastCount 0
+  f16 CastingAbilityIsCasting False IsPostCasting True CastTime 0 SimulatedCastTime 0 GCD 0 CooldownEnd-now -156.0423 AbilityCastCount 0
+  f17 CastingAbilityIsCasting False IsPostCasting False CastTime 0 SimulatedCastTime 0 GCD 0 CooldownEnd-now -156.0756 AbilityCastCount 0
+  f17 POST->idle
+  f18 CastingAbilityIsCasting False IsPostCasting False CastTime 0 SimulatedCastTime 0 GCD 0 CooldownEnd-now -156.109 AbilityCastCount 0
+  (client path: #WX check order, windup and post-cast run; the release block of #aY returns at 'if (!IsServer) return': no cooldown, charges, GCD, energy, cast count or CastObject spawn)
+
+== F. Fireball windup: retail server code (dt, Latency) vs v410 replays vs DataHost.Cast.AbilitySystem
+  retail #ZX..#aY (frames from the cast-start frame to the release frame; first-frame CastingAbilityCastTime; post-cast frames):
+    dt 0.0333 Latency 0.00: release after 11 frames, first CastTime 0.0333, post 3 frames
+    dt 0.0333 Latency 0.03: release after 11 frames, first CastTime 0.0360, post 3 frames
+    dt 0.0333 Latency 0.05: release after 10 frames, first CastTime 0.0381, post 3 frames
+    dt 0.0333 Latency 0.06: release after 10 frames, first CastTime 0.0392, post 3 frames
+    dt 0.0333 Latency 0.07: release after 9 frames, first CastTime 0.0404, post 3 frames
+    dt 0.0333 Latency 0.08: release after 9 frames, first CastTime 0.0417, post 3 frames
+    dt 0.0333 Latency 0.10: release after 8 frames, first CastTime 0.0444, post 3 frames
+    dt 0.0333 Latency 0.15: release after 7 frames, first CastTime 0.0533, post 3 frames
+    dt 0.0341 Latency 0.00: release after 11 frames, first CastTime 0.0341, post 3 frames
+    dt 0.0341 Latency 0.03: release after 10 frames, first CastTime 0.0369, post 3 frames
+    dt 0.0341 Latency 0.05: release after 10 frames, first CastTime 0.0390, post 3 frames
+    dt 0.0341 Latency 0.06: release after 9 frames, first CastTime 0.0401, post 3 frames
+    dt 0.0341 Latency 0.07: release after 9 frames, first CastTime 0.0413, post 3 frames
+    dt 0.0341 Latency 0.08: release after 9 frames, first CastTime 0.0426, post 3 frames
+    dt 0.0341 Latency 0.10: release after 8 frames, first CastTime 0.0455, post 3 frames
+    dt 0.0341 Latency 0.15: release after 7 frames, first CastTime 0.0546, post 3 frames
+  v410 replays, 179 Fireball releases (ticks with CastingAbilityIsCasting before the release tick): 9t:177 10t:1 28t:1; mean ms/tick over the windup 33.7912
+    first observed CastingAbilityCastTime: 0.040:177 0.010:1 0.030:1
+    post-cast ticks (CastingAbilityIsPostCasting from the release tick): 1t:1 3t:178
+  DataHost.Cast.AbilitySystem (default CastModel, LatencyCompTicks 2): Started@10, Released@19, PostEnded@22
+retail log (last):  StateTable { Id: 0 Gen: 0 Type: {None}} is not an active StateTable. 
+retail log (last):  Invalid GameValue Cast! Tried to cast to 'GameObjectId', but value was of Type 'GameObjectTypeId'. The value was: {1733162751} 
+retail log (last):  GetGameValueList - Could not get List. Perhaps State VoiceOverMuteList is not a list for { Id: 895 Gen: 1} {774814908}? 
+retail log (last):  GetGameValueList - Could not get List. Perhaps State VoiceOverMuteList is not a list for { Id: 895 Gen: 1} {774814908}? 
+retail log (last):  GetGameValueList - Could not get List. Perhaps State VoiceOverMuteList is not a list for { Id: 895 Gen: 1} {774814908}? 

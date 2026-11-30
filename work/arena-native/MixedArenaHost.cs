@@ -135,6 +135,10 @@ internal sealed partial class MixedArenaHost
         opening=generatedOpening?NativeTrainingFrames.GenerateArenaOpening(registry,Map,wire,types):PrivateArenaOpening.Read(args[2]);
         NativeTrainingFrames.TryReadTick(opening[opening.Length-1].Data,out tick,out initialMs);
     }
+    // Data-driven World hook (dataserver/Host/DataHostHook.cs, built only by dataserver/build_data_host.ps1).
+    partial void DataEnvelope(int recipient,bool init,ref byte[] data);
+    partial void DataInput(int seat,NetIncomingMessage message);
+    partial void DataClock(int tick,ref int ms);
     NetOutgoingMessage Wrap(byte[] bytes,int bits)
     {
         var m=net.CreateMessage(4+bytes.Length);m.Write(bits);m.Write(bytes);return m;
@@ -167,6 +171,7 @@ internal sealed partial class MixedArenaHost
                 throw new IOException("A private player disconnected: seat "+(seat+1));
             if(msg.MessageType!=NetIncomingMessageType.Data || seat<0) continue;
             var sample=input[seat];
+            DataInput(seat,msg);
             try {
                 bool controls=sample.Read(msg);
                 if(generatedOpening && seat==0 && room!=null && !owned[seat] && tick%90==0)
@@ -795,6 +800,7 @@ internal sealed partial class MixedArenaHost
         }
         for(int i=0;i<n;i++) {
             var data=NativeTrainingFrames.BattleFrame(tick,millis,heroes,types,vitals,schemas,wire,phases,swings,removed,launched,stopped,i,init,OwnerAbilities(i,millis,init),statusReplacements,generatedOpening,fistContacts,naturalExpiries,destroyedOrbs,dispels);
+            DataEnvelope(i,init,ref data);
             net.SendMessage(Wrap(data,data.Length*8),peers[i],NetDeliveryMethod.ReliableOrdered);
         }
         foreach(var id in removed)naturalExpiries.Remove(id);
@@ -950,7 +956,7 @@ internal sealed partial class MixedArenaHost
                         // Bound catch-up bursts so a slow frame can still receive player inputs.
                         int steps=0;
                         while(due<=clock.Elapsed.TotalSeconds && steps++<4) {
-                            due+=1.0/30;tick++;int ms=initialMs+(tick-300)*1000/30;
+                            due+=1.0/30;tick++;int ms=initialMs+(tick-300)*1000/30;DataClock(tick,ref ms);
                             if(roundFirst<0 && ready.All(r=>r)) roundFirst=tick+30;
                             if(roundFirst>=0 && tick>=roundFirst) Step(ms);
                             else {var world=NativeTrainingFrames.World(tick,ms,0,null);Broadcast(world,world.Length*8);}

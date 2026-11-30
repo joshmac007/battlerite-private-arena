@@ -1,0 +1,4061 @@
+{
+  "scope": "RetailCastAuthority (retail #f.#mY / #f.#JY AbilityStateSystem, IsServer branches, patched private MergedUnity) vs DataHost.Cast.AbilitySystem on the cast gate\u0027s v410 casts (261124-053721.clientreplay, 261124-055058.clientreplay, 261124-060238.clientreplay, 261126-032744.clientreplay); RetailWalkAuthority (#vNb.#E7b::#Ot server path) vs DataHost.Movement.Locomotion on recorded walking commands.",
+  "generated": "2026-11-29T20:00:00",
+  "castsTotal": 4803,
+  "released": 4679,
+  "attributedReleases": 3969,
+  "instantSeeded": 293,
+  "recordedInterruptedWindups": 124,
+  "retailFeed": "per owner tick: game clock = world ms/1000, dt = world ms delta, Character.Latency per owner = 33.35 ms x the windup compensation ticks the library gate fits per owner (2 ticks -\u003e 0.0667 s, the value every recorder shows: 66-67 ms; the field is owner-only so other heroes\u0027 Latency is not recorded), Energy = recorded value entering the tick, IsDead; press = recorded ability forced at the first IsCasting tick (seeded; instants at the release tick). Client input frames are not used here: the timelines carry no #Xd cast counter/aim and the recorder\u0027s frames cover one hero per recording.",
+  "headline": {
+    "releaseExactPct_retail": 87,
+    "releaseExactPct_library": 88.21,
+    "postEndExactPct_retail": 86.96,
+    "postEndExactPct_library": 88.07,
+    "energyExactPct_retail": 99.48,
+    "energyExactPct_library": 99.48,
+    "seededChargeViolations_retail": 77,
+    "seededChargeViolations_library": 20,
+    "seededGcdViolations_retail": 0,
+    "seededGcdViolations_library": 0,
+    "seededCooldownViolations_retail": 55,
+    "seededCooldownViolations_library": 98,
+    "passPct_retail": 79.12,
+    "passPct_library": 69.01,
+    "timingAndFieldsPassPct_retail": 86.83,
+    "timingAndFieldsPassPct_library": 87.69
+  },
+  "retail": {
+    "castsReleased": 4679,
+    "passPct": 79.12,
+    "timingAndFieldsPassPct": 86.83,
+    "windupCasts": 4386,
+    "releaseExactPct": 87,
+    "postEndExactPct": 86.96,
+    "energyCasts": 192,
+    "energyExactPct": 99.48,
+    "castCountPlusOnePct": 99.81,
+    "componentInterruptedReleasedCasts": 0,
+    "recordedInterrupts": 124,
+    "recordedInterruptsReproducedWithin1Tick": 56,
+    "seededRuleViolations": {
+      "cooldown": 55,
+      "noRetailAbility": 139,
+      "charges": 77,
+      "casting": 4
+    },
+    "classes": {
+      "pass": 3702,
+      "windup-1": 408,
+      "clock": 361,
+      "windup:none": 139,
+      "instant:release+1": 21,
+      "windup+1": 17,
+      "postEnd-1": 7,
+      "windup-2": 5,
+      "fields": 5,
+      "postEnd-190": 2,
+      "postEnd+6": 2,
+      "postEnd-172": 1,
+      "energy": 1,
+      "postEnd+3": 1,
+      "postEnd-2": 1,
+      "postEnd-183": 1,
+      "windup+2": 1,
+      "postEnd-187": 1,
+      "instant:release+2": 1,
+      "postEnd-189": 1,
+      "postEnd-178": 1
+    },
+    "releaseResidualTicks": {
+      "-2": 5,
+      "-1": 408,
+      "0": 3816,
+      "1": 17,
+      "2": 1,
+      "9": 139
+    },
+    "postEndResidualTicksWhenReleaseExact": {
+      "-9": 7,
+      "-2": 1,
+      "-1": 7,
+      "0": 4069,
+      "3": 1,
+      "6": 2
+    },
+    "clockResidualCentis": {
+      "-6": 1,
+      "-4": 2,
+      "-3": 238,
+      "-2": 50,
+      "-1": 64,
+      "0": 31551,
+      "1": 28134,
+      "2": 2129,
+      "3": 856,
+      "4": 1983,
+      "5": 11,
+      "6": 2,
+      "7": 10,
+      "8": 1
+    }
+  },
+  "library": {
+    "castsReleased": 4679,
+    "passPct": 69.01,
+    "timingAndFieldsPassPct": 87.69,
+    "windupCasts": 4386,
+    "releaseExactPct": 88.21,
+    "postEndExactPct": 88.07,
+    "energyCasts": 192,
+    "energyExactPct": 99.48,
+    "castCountPlusOnePct": 99.81,
+    "componentInterruptedReleasedCasts": 0,
+    "recordedInterrupts": 124,
+    "recordedInterruptsReproducedWithin1Tick": 49,
+    "seededRuleViolations": {
+      "cooldown": 98,
+      "charges": 20,
+      "casting": 12,
+      "energy": 21,
+      "channeling": 1,
+      "postcast": 1
+    },
+    "classes": {
+      "pass": 3229,
+      "clock": 874,
+      "windup-1": 328,
+      "windup+1": 156,
+      "fields": 17,
+      "postEnd-25": 8,
+      "postEnd-1": 7,
+      "windup+2": 6,
+      "windup-2": 5,
+      "instant:release+2": 5,
+      "windup-25": 5,
+      "windup-24": 3,
+      "postEnd+1": 3,
+      "windup-3": 3,
+      "windup-21": 3,
+      "windup-11": 2,
+      "instant:release+1": 2,
+      "postEnd+6": 2,
+      "postEnd-24": 2,
+      "energy": 1,
+      "postEnd-188": 1,
+      "postEnd-12": 1,
+      "windup-14": 1,
+      "postEnd+3": 1,
+      "postEnd-2": 1,
+      "windup-19": 1,
+      "postEnd-180": 1,
+      "postEnd-189": 1,
+      "windup-20": 1,
+      "postEnd-13": 1,
+      "postEnd-21": 1,
+      "postEnd-185": 1,
+      "postEnd-184": 1,
+      "windup-6": 1,
+      "postEnd-6": 1,
+      "windup-12": 1,
+      "windup-13": 1,
+      "postEnd-176": 1
+    },
+    "releaseResidualTicks": {
+      "-9": 18,
+      "-6": 1,
+      "-3": 3,
+      "-2": 5,
+      "-1": 328,
+      "0": 3869,
+      "1": 156,
+      "2": 6
+    },
+    "postEndResidualTicksWhenReleaseExact": {
+      "-9": 19,
+      "-6": 1,
+      "-2": 1,
+      "-1": 7,
+      "0": 4121,
+      "1": 3,
+      "3": 1,
+      "6": 2
+    },
+    "clockResidualCentis": {
+      "-8": 1,
+      "-7": 22,
+      "-6": 34,
+      "-5": 20,
+      "-4": 149,
+      "-3": 980,
+      "-2": 3060,
+      "-1": 6963,
+      "0": 44890,
+      "1": 7913,
+      "2": 310,
+      "3": 994,
+      "4": 1230,
+      "5": 1,
+      "6": 1,
+      "7": 27,
+      "9": 56
+    }
+  },
+  "retailAttributedReleasesOnly": {
+    "castsReleased": 3969,
+    "passPct": 84.25,
+    "timingAndFieldsPassPct": 88.79,
+    "windupCasts": 3676,
+    "releaseExactPct": 89.06,
+    "postEndExactPct": 88.94,
+    "energyCasts": 181,
+    "energyExactPct": 99.45,
+    "castCountPlusOnePct": 99.77,
+    "componentInterruptedReleasedCasts": 0,
+    "recordedInterrupts": 124,
+    "recordedInterruptsReproducedWithin1Tick": 56,
+    "seededRuleViolations": {
+      "cooldown": 54,
+      "noRetailAbility": 123,
+      "charges": 77,
+      "casting": 3
+    },
+    "classes": {
+      "pass": 3344,
+      "windup-1": 260,
+      "clock": 180,
+      "windup:none": 123,
+      "instant:release+1": 21,
+      "windup+1": 16,
+      "postEnd-1": 5,
+      "fields": 5,
+      "windup-2": 2,
+      "postEnd-190": 2,
+      "postEnd+6": 2,
+      "postEnd-172": 1,
+      "energy": 1,
+      "postEnd+3": 1,
+      "postEnd-183": 1,
+      "windup+2": 1,
+      "postEnd-187": 1,
+      "instant:release+2": 1,
+      "postEnd-189": 1,
+      "postEnd-178": 1
+    },
+    "releaseResidualTicks": {
+      "-2": 2,
+      "-1": 260,
+      "0": 3274,
+      "1": 16,
+      "2": 1,
+      "9": 123
+    },
+    "postEndResidualTicksWhenReleaseExact": {
+      "-9": 7,
+      "-1": 5,
+      "0": 3530,
+      "3": 1,
+      "6": 2
+    },
+    "clockResidualCentis": {
+      "-6": 1,
+      "-4": 2,
+      "-3": 227,
+      "-2": 47,
+      "-1": 61,
+      "0": 28587,
+      "1": 24790,
+      "2": 1144,
+      "3": 518,
+      "4": 1418,
+      "5": 11,
+      "6": 1,
+      "7": 6,
+      "8": 1
+    }
+  },
+  "libraryAttributedReleasesOnly": {
+    "castsReleased": 3969,
+    "passPct": 72.23,
+    "timingAndFieldsPassPct": 88.54,
+    "windupCasts": 3676,
+    "releaseExactPct": 89.06,
+    "postEndExactPct": 88.99,
+    "energyCasts": 181,
+    "energyExactPct": 99.45,
+    "castCountPlusOnePct": 99.77,
+    "componentInterruptedReleasedCasts": 0,
+    "recordedInterrupts": 124,
+    "recordedInterruptsReproducedWithin1Tick": 49,
+    "seededRuleViolations": {
+      "cooldown": 97,
+      "charges": 20,
+      "casting": 12,
+      "energy": 21,
+      "channeling": 1,
+      "postcast": 1
+    },
+    "classes": {
+      "pass": 2867,
+      "clock": 647,
+      "windup-1": 278,
+      "windup+1": 97,
+      "fields": 17,
+      "postEnd-25": 8,
+      "postEnd-1": 5,
+      "windup+2": 5,
+      "instant:release+2": 5,
+      "windup-25": 4,
+      "windup-2": 3,
+      "windup-24": 3,
+      "windup-21": 3,
+      "windup-11": 2,
+      "windup-3": 2,
+      "instant:release+1": 2,
+      "postEnd+6": 2,
+      "postEnd-24": 2,
+      "energy": 1,
+      "postEnd-188": 1,
+      "postEnd-12": 1,
+      "postEnd+3": 1,
+      "windup-19": 1,
+      "postEnd-180": 1,
+      "postEnd-189": 1,
+      "windup-20": 1,
+      "postEnd-13": 1,
+      "postEnd-21": 1,
+      "postEnd-185": 1,
+      "postEnd-184": 1,
+      "windup-6": 1,
+      "postEnd-6": 1,
+      "windup-12": 1,
+      "windup-13": 1,
+      "postEnd-176": 1
+    },
+    "releaseResidualTicks": {
+      "-9": 16,
+      "-6": 1,
+      "-3": 2,
+      "-2": 3,
+      "-1": 278,
+      "0": 3274,
+      "1": 97,
+      "2": 5
+    },
+    "postEndResidualTicksWhenReleaseExact": {
+      "-9": 19,
+      "-6": 1,
+      "-1": 5,
+      "0": 3532,
+      "3": 1,
+      "6": 2
+    },
+    "clockResidualCentis": {
+      "-7": 22,
+      "-6": 30,
+      "-5": 16,
+      "-4": 110,
+      "-3": 689,
+      "-2": 2232,
+      "-1": 5020,
+      "0": 40512,
+      "1": 7096,
+      "2": 307,
+      "3": 888,
+      "4": 1086,
+      "5": 1,
+      "6": 1,
+      "7": 24,
+      "9": 56
+    }
+  },
+  "retailVariants": {
+    "Latency 0.0667 s for every owner": {
+      "releaseExactPct": 66.26,
+      "postEndExactPct": 67.66,
+      "energyExactPct": 99.48,
+      "recordedInterruptsReproducedWithin1Tick": "52/124",
+      "releasedCastsInterrupted": 0,
+      "releaseResidual": {
+        "-9": 2,
+        "-2": 36,
+        "-1": 1287,
+        "0": 2906,
+        "1": 15,
+        "2": 1,
+        "9": 139
+      }
+    },
+    "Latency 0.05 s for every owner": {
+      "releaseExactPct": 53.9,
+      "postEndExactPct": 50.27,
+      "energyExactPct": 99.48,
+      "recordedInterruptsReproducedWithin1Tick": "57/124",
+      "releasedCastsInterrupted": 1,
+      "releaseResidual": {
+        "-4": 1,
+        "-3": 1,
+        "-2": 2,
+        "-1": 212,
+        "0": 2364,
+        "1": 1664,
+        "2": 1,
+        "4": 1,
+        "9": 140
+      }
+    },
+    "Latency 0.08 s for every owner": {
+      "releaseExactPct": 42.77,
+      "postEndExactPct": 46.21,
+      "energyExactPct": 99.48,
+      "recordedInterruptsReproducedWithin1Tick": "49/124",
+      "releasedCastsInterrupted": 0,
+      "releaseResidual": {
+        "-9": 2,
+        "-4": 1,
+        "-3": 2,
+        "-2": 193,
+        "-1": 2166,
+        "0": 1876,
+        "1": 6,
+        "2": 1,
+        "9": 139
+      }
+    },
+    "Latency 0 s for every owner": {
+      "releaseExactPct": 6.41,
+      "postEndExactPct": 5.9,
+      "energyExactPct": 99.48,
+      "recordedInterruptsReproducedWithin1Tick": "58/124",
+      "releasedCastsInterrupted": 15,
+      "releaseResidual": {
+        "0": 281,
+        "1": 1438,
+        "2": 2508,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "8": 1,
+        "9": 155
+      }
+    },
+    "per-owner Latency + causal tracker (library main mode)": {
+      "releaseExactPct": 87.03,
+      "postEndExactPct": 86.86,
+      "energyExactPct": 99.48,
+      "recordedInterruptsReproducedWithin1Tick": "56/124",
+      "releasedCastsInterrupted": 0,
+      "releaseResidual": {
+        "-2": 2,
+        "-1": 287,
+        "0": 3817,
+        "1": 139,
+        "2": 2,
+        "9": 139
+      }
+    },
+    "oracle: best Latency per owner (20 ms grid 0..0.12 s, upper bound)": {
+      "releaseExactPct": 87.48,
+      "postEndExactPct": 85.36,
+      "energyExactPct": 99.48,
+      "recordedInterruptsReproducedWithin1Tick": "57/124",
+      "releasedCastsInterrupted": 0,
+      "releaseResidual": {
+        "-2": 5,
+        "-1": 303,
+        "0": 3837,
+        "1": 100,
+        "2": 2,
+        "9": 139
+      },
+      "latencyPerOwner_s": {
+        "0.04": 13,
+        "0.06": 17,
+        "0.08": 23
+      }
+    },
+    "per-owner Latency + interrupt on IsMovementControlled rising edge": {
+      "releaseExactPct": 82.81,
+      "postEndExactPct": 83.05,
+      "energyExactPct": 77.08,
+      "recordedInterruptsReproducedWithin1Tick": "75/124",
+      "releasedCastsInterrupted": 183,
+      "releaseResidual": {
+        "-2": 9,
+        "-1": 406,
+        "0": 3632,
+        "1": 16,
+        "2": 1,
+        "9": 322
+      }
+    }
+  },
+  "retailDiagnostics": {
+    "windupReleaseExact_both": 3514,
+    "retailOnly": 302,
+    "libraryOnly": 355,
+    "neither": 215,
+    "retailOnlyByAbility": {
+      "TrickShotAbility": 55,
+      "SplinterAbility": 37,
+      "SwordSlashSecondAbility": 22,
+      "SoulBoltAbility": 20,
+      "SwordSlashAbility": 20,
+      "BashComboThirdAbility": 20,
+      "HammerOfJusticeAbility": 15,
+      "HammerOfJusticeSecondAbility": 14,
+      "SeismicShockAbility": 9,
+      "IceLanceAbility": 9,
+      "SplinterSecondAbility": 6,
+      "MalevolentSpiritAbility": 5,
+      "SpiritGuideAbility": 5,
+      "MirrorImageAbility": 4,
+      "SunlightAbility": 4,
+      "DragonPalmAbility": 3,
+      "ThunderClapAbility": 3,
+      "ToxicBoltAbility": 3,
+      "FireballSecondAbility": 3,
+      "SnowboardAbility": 3,
+      "ColdSnapAbility": 3,
+      "ParryAbility": 2,
+      "SunriseAbility": 2,
+      "CrescentStrikeAbility": 2,
+      "ChargedStrikeAbility": 2
+    },
+    "libraryOnlyByAbility": {
+      "CrescentStrikeChargedAbility": 98,
+      "TrickShotAbility": 51,
+      "CrescentStrikeAbility": 39,
+      "HammerOfJusticeChargedAbility": 35,
+      "CrescentStrikeSecondAbility": 27,
+      "IceLanceAbility": 16,
+      "GlacialPrismAbility": 11,
+      "ColdSnapAbility": 10,
+      "HammerOfJusticeAbility": 9,
+      "SnowboardAbility": 8,
+      "SplinterAbility": 7,
+      "SwordSlashSecondAbility": 6,
+      "GrandConjurationAbility": 6,
+      "PortalAbility": 5,
+      "PrismaticStrikeAbility": 4,
+      "SwordSlashAbility": 3,
+      "HammerOfJusticeSecondAbility": 3,
+      "SheepTrickAbility": 2,
+      "MirrorImageAbility": 2,
+      "SplinterSecondAbility": 2,
+      "SunlightAbility": 2,
+      "MalevolentSpiritAbility": 1,
+      "SoulBoltAbility": 1,
+      "SunriseAbility": 1,
+      "ToxicBoltAbility": 1
+    },
+    "abilitiesMissingFromRetailTables": {
+      "CrescentStrikeChargedAbility": 98,
+      "HammerOfJusticeChargedAbility": 41
+    },
+    "instantCastsReleaseResidual(pressed on the recorded release tick)": {
+      "0": 271,
+      "1": 21,
+      "2": 1
+    }
+  },
+  "perChampion": {
+    "Alchemist": {
+      "retail": {
+        "casts": 270,
+        "releaseExactPct": 98.5,
+        "postEndExactPct": 98.15,
+        "energyExactPct": 100
+      },
+      "library": {
+        "casts": 270,
+        "releaseExactPct": 96.63,
+        "postEndExactPct": 96.3,
+        "energyExactPct": 100
+      }
+    },
+    "Astronomer": {
+      "retail": {
+        "casts": 935,
+        "releaseExactPct": 81.37,
+        "postEndExactPct": 80.53,
+        "energyExactPct": 100
+      },
+      "library": {
+        "casts": 935,
+        "releaseExactPct": 98.61,
+        "postEndExactPct": 97.43,
+        "energyExactPct": 100
+      }
+    },
+    "FrostMage": {
+      "retail": {
+        "casts": 451,
+        "releaseExactPct": 70.54,
+        "postEndExactPct": 70.73,
+        "energyExactPct": 100
+      },
+      "library": {
+        "casts": 451,
+        "releaseExactPct": 69.2,
+        "postEndExactPct": 69.4,
+        "energyExactPct": 100
+      }
+    },
+    "Igniter": {
+      "retail": {
+        "casts": 655,
+        "releaseExactPct": 98.8,
+        "postEndExactPct": 98.02,
+        "energyExactPct": 100
+      },
+      "library": {
+        "casts": 655,
+        "releaseExactPct": 97.95,
+        "postEndExactPct": 97.71,
+        "energyExactPct": 100
+      }
+    },
+    "MirrorMage": {
+      "retail": {
+        "casts": 478,
+        "releaseExactPct": 69.87,
+        "postEndExactPct": 69.46,
+        "energyExactPct": 100
+      },
+      "library": {
+        "casts": 478,
+        "releaseExactPct": 71.13,
+        "postEndExactPct": 70.08,
+        "energyExactPct": 100
+      }
+    },
+    "Paladin": {
+      "retail": {
+        "casts": 420,
+        "releaseExactPct": 81.51,
+        "postEndExactPct": 81.9,
+        "energyExactPct": 100
+      },
+      "library": {
+        "casts": 420,
+        "releaseExactPct": 84.9,
+        "postEndExactPct": 85.24,
+        "energyExactPct": 100
+      }
+    },
+    "Psychopomp": {
+      "retail": {
+        "casts": 461,
+        "releaseExactPct": 98.73,
+        "postEndExactPct": 98.05,
+        "energyExactPct": 95.83
+      },
+      "library": {
+        "casts": 461,
+        "releaseExactPct": 91.35,
+        "postEndExactPct": 91.76,
+        "energyExactPct": 95.83
+      }
+    },
+    "Ravener": {
+      "retail": {
+        "casts": 400,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": 100
+      },
+      "library": {
+        "casts": 400,
+        "releaseExactPct": 92.5,
+        "postEndExactPct": 91.5,
+        "energyExactPct": 100
+      }
+    },
+    "Swordmaster": {
+      "retail": {
+        "casts": 356,
+        "releaseExactPct": 88.64,
+        "postEndExactPct": 88.48,
+        "energyExactPct": 100
+      },
+      "library": {
+        "casts": 356,
+        "releaseExactPct": 70.45,
+        "postEndExactPct": 76.4,
+        "energyExactPct": 100
+      }
+    },
+    "Thorn": {
+      "retail": {
+        "casts": 253,
+        "releaseExactPct": 98.71,
+        "postEndExactPct": 97.63,
+        "energyExactPct": 100
+      },
+      "library": {
+        "casts": 253,
+        "releaseExactPct": 97,
+        "postEndExactPct": 96.05,
+        "energyExactPct": 100
+      }
+    }
+  },
+  "perAbility": {
+    "TrickShotAbility": {
+      "retail": {
+        "n": 382,
+        "releaseExactPct": 80.63,
+        "postEndExactPct": 80.37,
+        "energyExactPct": NaN,
+        "violations": {
+          "cooldown": 1
+        },
+        "releaseResidual": {
+          "-2": 2,
+          "-1": 72,
+          "0": 308
+        }
+      },
+      "library": {
+        "n": 382,
+        "releaseExactPct": 79.58,
+        "postEndExactPct": 78.53,
+        "energyExactPct": NaN,
+        "violations": {
+          "cooldown": 1
+        },
+        "releaseResidual": {
+          "-9": 2,
+          "-3": 1,
+          "-2": 1,
+          "-1": 22,
+          "0": 304,
+          "1": 51,
+          "2": 1
+        }
+      }
+    },
+    "SoulBoltAbility": {
+      "retail": {
+        "n": 333,
+        "releaseExactPct": 99.4,
+        "postEndExactPct": 99.4,
+        "energyExactPct": NaN,
+        "violations": {
+          "cooldown": 1
+        },
+        "releaseResidual": {
+          "0": 331,
+          "1": 2
+        }
+      },
+      "library": {
+        "n": 333,
+        "releaseExactPct": 93.69,
+        "postEndExactPct": 93.39,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 11,
+          "0": 312,
+          "1": 10
+        }
+      }
+    },
+    "CrescentStrikeAbility": {
+      "retail": {
+        "n": 219,
+        "releaseExactPct": 82.19,
+        "postEndExactPct": 82.19,
+        "energyExactPct": NaN,
+        "violations": {
+          "casting": 1
+        },
+        "releaseResidual": {
+          "-1": 39,
+          "0": 180
+        }
+      },
+      "library": {
+        "n": 219,
+        "releaseExactPct": 99.09,
+        "postEndExactPct": 98.63,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-9": 1,
+          "-3": 1,
+          "0": 217
+        }
+      }
+    },
+    "FireballAbility": {
+      "retail": {
+        "n": 214,
+        "releaseExactPct": 99.07,
+        "postEndExactPct": 99.07,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 1,
+          "0": 212,
+          "1": 1
+        }
+      },
+      "library": {
+        "n": 214,
+        "releaseExactPct": 99.07,
+        "postEndExactPct": 99.07,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-9": 1,
+          "-1": 1,
+          "0": 212
+        }
+      }
+    },
+    "SunlightAbility": {
+      "retail": {
+        "n": 190,
+        "releaseExactPct": 98.42,
+        "postEndExactPct": 96.84,
+        "energyExactPct": NaN,
+        "violations": {
+          "charges": 54
+        },
+        "releaseResidual": {
+          "-1": 2,
+          "0": 187,
+          "1": 1
+        }
+      },
+      "library": {
+        "n": 190,
+        "releaseExactPct": 97.37,
+        "postEndExactPct": 95.79,
+        "energyExactPct": NaN,
+        "violations": {
+          "charges": 13
+        },
+        "releaseResidual": {
+          "-9": 2,
+          "-3": 1,
+          "-1": 2,
+          "0": 185
+        }
+      }
+    },
+    "SplinterAbility": {
+      "retail": {
+        "n": 158,
+        "releaseExactPct": 92.41,
+        "postEndExactPct": 92.41,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 12,
+          "0": 146
+        }
+      },
+      "library": {
+        "n": 158,
+        "releaseExactPct": 73.42,
+        "postEndExactPct": 73.42,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-9": 2,
+          "-1": 6,
+          "0": 116,
+          "1": 34
+        }
+      }
+    },
+    "FireballSecondAbility": {
+      "retail": {
+        "n": 154,
+        "releaseExactPct": 100,
+        "postEndExactPct": 99.35,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 154
+        }
+      },
+      "library": {
+        "n": 154,
+        "releaseExactPct": 98.05,
+        "postEndExactPct": 97.4,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-9": 1,
+          "-6": 1,
+          "0": 151,
+          "1": 1
+        }
+      }
+    },
+    "CrescentStrikeSecondAbility": {
+      "retail": {
+        "n": 136,
+        "releaseExactPct": 79.41,
+        "postEndExactPct": 77.94,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 27,
+          "0": 108,
+          "1": 1
+        }
+      },
+      "library": {
+        "n": 136,
+        "releaseExactPct": 98.53,
+        "postEndExactPct": 97.06,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-9": 1,
+          "0": 134,
+          "1": 1
+        }
+      }
+    },
+    "ToxicBoltAbility": {
+      "retail": {
+        "n": 131,
+        "releaseExactPct": 97.71,
+        "postEndExactPct": 97.71,
+        "energyExactPct": NaN,
+        "violations": {
+          "cooldown": 3
+        },
+        "releaseResidual": {
+          "-1": 1,
+          "0": 128,
+          "1": 1,
+          "2": 1
+        }
+      },
+      "library": {
+        "n": 131,
+        "releaseExactPct": 96.18,
+        "postEndExactPct": 96.18,
+        "energyExactPct": NaN,
+        "violations": {
+          "cooldown": 2
+        },
+        "releaseResidual": {
+          "-9": 1,
+          "-1": 1,
+          "0": 126,
+          "1": 3
+        }
+      }
+    },
+    "SwordSlashAbility": {
+      "retail": {
+        "n": 110,
+        "releaseExactPct": 88.18,
+        "postEndExactPct": 88.18,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 10,
+          "0": 97,
+          "1": 3
+        }
+      },
+      "library": {
+        "n": 110,
+        "releaseExactPct": 72.73,
+        "postEndExactPct": 71.82,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-9": 1,
+          "-1": 28,
+          "0": 80,
+          "1": 1
+        }
+      }
+    },
+    "SplinterSecondAbility": {
+      "retail": {
+        "n": 107,
+        "releaseExactPct": 98.13,
+        "postEndExactPct": 98.13,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 2,
+          "0": 105
+        }
+      },
+      "library": {
+        "n": 107,
+        "releaseExactPct": 94.39,
+        "postEndExactPct": 94.39,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 101,
+          "1": 6
+        }
+      }
+    },
+    "BashComboAbility": {
+      "retail": {
+        "n": 104,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 104
+        }
+      },
+      "library": {
+        "n": 104,
+        "releaseExactPct": 99.04,
+        "postEndExactPct": 97.12,
+        "energyExactPct": NaN,
+        "violations": {
+          "channeling": 1
+        },
+        "releaseResidual": {
+          "0": 103,
+          "1": 1
+        }
+      }
+    },
+    "CrescentStrikeChargedAbility": {
+      "retail": {
+        "n": 98,
+        "releaseExactPct": 0,
+        "postEndExactPct": 0,
+        "energyExactPct": NaN,
+        "violations": {
+          "noRetailAbility": 98
+        },
+        "releaseResidual": {
+          "9": 98
+        }
+      },
+      "library": {
+        "n": 98,
+        "releaseExactPct": 100,
+        "postEndExactPct": 97.96,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 98
+        }
+      }
+    },
+    "SwordSlashSecondAbility": {
+      "retail": {
+        "n": 84,
+        "releaseExactPct": 80.95,
+        "postEndExactPct": 80.95,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 10,
+          "0": 68,
+          "1": 6
+        }
+      },
+      "library": {
+        "n": 84,
+        "releaseExactPct": 61.9,
+        "postEndExactPct": 61.9,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 30,
+          "0": 52,
+          "1": 2
+        }
+      }
+    },
+    "VolcanoEruptionAbility": {
+      "retail": {
+        "n": 80,
+        "releaseExactPct": 98.75,
+        "postEndExactPct": 98.75,
+        "energyExactPct": NaN,
+        "violations": {
+          "cooldown": 11
+        },
+        "releaseResidual": {
+          "-1": 1,
+          "0": 79
+        }
+      },
+      "library": {
+        "n": 80,
+        "releaseExactPct": 97.5,
+        "postEndExactPct": 97.5,
+        "energyExactPct": NaN,
+        "violations": {
+          "cooldown": 18
+        },
+        "releaseResidual": {
+          "-1": 1,
+          "0": 78,
+          "1": 1
+        }
+      }
+    },
+    "HolyLightAbility": {
+      "retail": {
+        "n": 78,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          "charges": 9
+        },
+        "releaseResidual": {
+          "0": 78
+        }
+      },
+      "library": {
+        "n": 78,
+        "releaseExactPct": 98.72,
+        "postEndExactPct": 98.72,
+        "energyExactPct": NaN,
+        "violations": {
+          "charges": 5
+        },
+        "releaseResidual": {
+          "0": 77,
+          "1": 1
+        }
+      }
+    },
+    "BashComboSecondAbility": {
+      "retail": {
+        "n": 74,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          "casting": 1
+        },
+        "releaseResidual": {
+          "0": 74
+        }
+      },
+      "library": {
+        "n": 74,
+        "releaseExactPct": 98.65,
+        "postEndExactPct": 97.3,
+        "energyExactPct": NaN,
+        "violations": {
+          "casting": 1
+        },
+        "releaseResidual": {
+          "0": 73,
+          "1": 1
+        }
+      }
+    },
+    "HealingPotionAbility": {
+      "retail": {
+        "n": 71,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          "charges": 14
+        },
+        "releaseResidual": {
+          "0": 71
+        }
+      },
+      "library": {
+        "n": 71,
+        "releaseExactPct": 98.59,
+        "postEndExactPct": 98.59,
+        "energyExactPct": NaN,
+        "violations": {
+          "charges": 2
+        },
+        "releaseResidual": {
+          "-1": 1,
+          "0": 70
+        }
+      }
+    },
+    "ExtendedCelestialSplitAbility": {
+      "retail": {
+        "n": 67,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          "cooldown": 1
+        },
+        "releaseResidual": {
+          "0": 67
+        }
+      },
+      "library": {
+        "n": 67,
+        "releaseExactPct": 98.51,
+        "postEndExactPct": 98.51,
+        "energyExactPct": NaN,
+        "violations": {
+          "cooldown": 1,
+          "casting": 1
+        },
+        "releaseResidual": {
+          "0": 66,
+          "1": 1
+        }
+      }
+    },
+    "LunarStrikeAbility": {
+      "retail": {
+        "n": 66,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          "cooldown": 1
+        },
+        "releaseResidual": {
+          "0": 66
+        }
+      },
+      "library": {
+        "n": 66,
+        "releaseExactPct": 98.48,
+        "postEndExactPct": 98.48,
+        "energyExactPct": NaN,
+        "violations": {
+          "cooldown": 1
+        },
+        "releaseResidual": {
+          "-9": 1,
+          "0": 65
+        }
+      }
+    },
+    "HammerOfJusticeAbility": {
+      "retail": {
+        "n": 66,
+        "releaseExactPct": 68.18,
+        "postEndExactPct": 68.18,
+        "energyExactPct": NaN,
+        "violations": {
+          "casting": 1
+        },
+        "releaseResidual": {
+          "-1": 21,
+          "0": 45
+        }
+      },
+      "library": {
+        "n": 66,
+        "releaseExactPct": 59.09,
+        "postEndExactPct": 57.58,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 27,
+          "0": 39
+        }
+      }
+    },
+    "IceLanceAbility": {
+      "retail": {
+        "n": 63,
+        "releaseExactPct": 57.14,
+        "postEndExactPct": 57.14,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 27,
+          "0": 36
+        }
+      },
+      "library": {
+        "n": 63,
+        "releaseExactPct": 68.25,
+        "postEndExactPct": 68.25,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 12,
+          "0": 43,
+          "1": 8
+        }
+      }
+    },
+    "BashComboThirdAbility": {
+      "retail": {
+        "n": 59,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 59
+        }
+      },
+      "library": {
+        "n": 59,
+        "releaseExactPct": 66.1,
+        "postEndExactPct": 64.41,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 39,
+          "1": 20
+        }
+      }
+    },
+    "LesserLunarStrikeAbility": {
+      "retail": {
+        "n": 58,
+        "releaseExactPct": 100,
+        "postEndExactPct": 98.28,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 58
+        }
+      },
+      "library": {
+        "n": 58,
+        "releaseExactPct": 100,
+        "postEndExactPct": 98.28,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 58
+        }
+      }
+    },
+    "FireStormWildfireAbility": {
+      "retail": {
+        "n": 57,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 57
+        }
+      },
+      "library": {
+        "n": 57,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          "cooldown": 1
+        },
+        "releaseResidual": {
+          "0": 57
+        }
+      }
+    },
+    "SunriseAbility": {
+      "retail": {
+        "n": 53,
+        "releaseExactPct": 98.08,
+        "postEndExactPct": 96.23,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 1,
+          "0": 51
+        }
+      },
+      "library": {
+        "n": 53,
+        "releaseExactPct": 96.15,
+        "postEndExactPct": 96.23,
+        "energyExactPct": NaN,
+        "violations": {
+          "casting": 2
+        },
+        "releaseResidual": {
+          "0": 50,
+          "1": 2
+        }
+      }
+    },
+    "MoltenFistAbility": {
+      "retail": {
+        "n": 51,
+        "releaseExactPct": 96.08,
+        "postEndExactPct": 96.08,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 2,
+          "0": 49
+        }
+      },
+      "library": {
+        "n": 51,
+        "releaseExactPct": 96.08,
+        "postEndExactPct": 96.08,
+        "energyExactPct": NaN,
+        "violations": {
+          "cooldown": 16,
+          "casting": 1
+        },
+        "releaseResidual": {
+          "-1": 1,
+          "0": 49,
+          "2": 1
+        }
+      }
+    },
+    "ColdSnapAbility": {
+      "retail": {
+        "n": 48,
+        "releaseExactPct": 27.08,
+        "postEndExactPct": 27.08,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 35,
+          "0": 13
+        }
+      },
+      "library": {
+        "n": 48,
+        "releaseExactPct": 41.67,
+        "postEndExactPct": 41.67,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 28,
+          "0": 20
+        }
+      }
+    },
+    "RootClawAbility": {
+      "retail": {
+        "n": 47,
+        "releaseExactPct": 100,
+        "postEndExactPct": 97.87,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 47
+        }
+      },
+      "library": {
+        "n": 47,
+        "releaseExactPct": 100,
+        "postEndExactPct": 95.74,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 47
+        }
+      }
+    },
+    "SearingDisplacementAbility": {
+      "retail": {
+        "n": 44,
+        "releaseExactPct": 50,
+        "postEndExactPct": 90.91,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 1,
+          "0": 1
+        }
+      },
+      "library": {
+        "n": 44,
+        "releaseExactPct": 50,
+        "postEndExactPct": 95.45,
+        "energyExactPct": NaN,
+        "violations": {
+          "cooldown": 27
+        },
+        "releaseResidual": {
+          "-1": 1,
+          "0": 1
+        }
+      }
+    },
+    "HammerOfJusticeChargedAbility": {
+      "retail": {
+        "n": 41,
+        "releaseExactPct": 0,
+        "postEndExactPct": 0,
+        "energyExactPct": NaN,
+        "violations": {
+          "noRetailAbility": 41
+        },
+        "releaseResidual": {
+          "9": 41
+        }
+      },
+      "library": {
+        "n": 41,
+        "releaseExactPct": 85.37,
+        "postEndExactPct": 82.93,
+        "energyExactPct": NaN,
+        "violations": {
+          "postcast": 1
+        },
+        "releaseResidual": {
+          "-9": 1,
+          "-1": 5,
+          "0": 35
+        }
+      }
+    },
+    "HammerOfJusticeSecondAbility": {
+      "retail": {
+        "n": 41,
+        "releaseExactPct": 80.49,
+        "postEndExactPct": 80.49,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 7,
+          "0": 33,
+          "1": 1
+        }
+      },
+      "library": {
+        "n": 41,
+        "releaseExactPct": 53.66,
+        "postEndExactPct": 53.66,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 19,
+          "0": 22
+        }
+      }
+    },
+    "InterveneAbility": {
+      "retail": {
+        "n": 40,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          "cooldown": 3
+        },
+        "releaseResidual": {
+          "0": 40
+        }
+      },
+      "library": {
+        "n": 40,
+        "releaseExactPct": 97.5,
+        "postEndExactPct": 97.5,
+        "energyExactPct": NaN,
+        "violations": {
+          "cooldown": 2
+        },
+        "releaseResidual": {
+          "-1": 1,
+          "0": 39
+        }
+      }
+    },
+    "RootClawSecondAbility": {
+      "retail": {
+        "n": 39,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 39
+        }
+      },
+      "library": {
+        "n": 39,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 39
+        }
+      }
+    },
+    "StormMaceAbility": {
+      "retail": {
+        "n": 38,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 38
+        }
+      },
+      "library": {
+        "n": 38,
+        "releaseExactPct": 94.74,
+        "postEndExactPct": 94.74,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 1,
+          "0": 36,
+          "1": 1
+        }
+      }
+    },
+    "HeavenlyStrikeAbility": {
+      "retail": {
+        "n": 36,
+        "releaseExactPct": NaN,
+        "postEndExactPct": 91.67,
+        "energyExactPct": NaN,
+        "violations": {
+          "cooldown": 1
+        },
+        "releaseResidual": {
+          
+        }
+      },
+      "library": {
+        "n": 36,
+        "releaseExactPct": NaN,
+        "postEndExactPct": 94.44,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          
+        }
+      }
+    },
+    "ElectricShieldAbility": {
+      "retail": {
+        "n": 36,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 36
+        }
+      },
+      "library": {
+        "n": 36,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 36
+        }
+      }
+    },
+    "DireThornsAbility": {
+      "retail": {
+        "n": 35,
+        "releaseExactPct": 100,
+        "postEndExactPct": 97.14,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 35
+        }
+      },
+      "library": {
+        "n": 35,
+        "releaseExactPct": 97.14,
+        "postEndExactPct": 94.29,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 1,
+          "0": 34
+        }
+      }
+    },
+    "SeismicShockAbility": {
+      "retail": {
+        "n": 34,
+        "releaseExactPct": 100,
+        "postEndExactPct": 97.06,
+        "energyExactPct": NaN,
+        "violations": {
+          "cooldown": 1
+        },
+        "releaseResidual": {
+          "0": 34
+        }
+      },
+      "library": {
+        "n": 34,
+        "releaseExactPct": 73.53,
+        "postEndExactPct": 73.53,
+        "energyExactPct": NaN,
+        "violations": {
+          "cooldown": 1
+        },
+        "releaseResidual": {
+          "-9": 1,
+          "-1": 8,
+          "0": 25
+        }
+      }
+    },
+    "ThunderClapAbility": {
+      "retail": {
+        "n": 33,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          "cooldown": 4
+        },
+        "releaseResidual": {
+          "0": 33
+        }
+      },
+      "library": {
+        "n": 33,
+        "releaseExactPct": 90.91,
+        "postEndExactPct": 90.91,
+        "energyExactPct": NaN,
+        "violations": {
+          "cooldown": 3,
+          "casting": 3
+        },
+        "releaseResidual": {
+          "0": 30,
+          "1": 3
+        }
+      }
+    },
+    "SpringAbility": {
+      "retail": {
+        "n": 33,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 33
+        }
+      },
+      "library": {
+        "n": 33,
+        "releaseExactPct": 96.97,
+        "postEndExactPct": 96.97,
+        "energyExactPct": NaN,
+        "violations": {
+          "casting": 1
+        },
+        "releaseResidual": {
+          "0": 32,
+          "1": 1
+        }
+      }
+    },
+    "EvilClutchAbility": {
+      "retail": {
+        "n": 32,
+        "releaseExactPct": 96.88,
+        "postEndExactPct": 96.88,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 1,
+          "0": 31
+        }
+      },
+      "library": {
+        "n": 32,
+        "releaseExactPct": 90.62,
+        "postEndExactPct": 90.62,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 3,
+          "0": 29
+        }
+      }
+    },
+    "MalevolentSpiritAbility": {
+      "retail": {
+        "n": 31,
+        "releaseExactPct": 96.77,
+        "postEndExactPct": 96.77,
+        "energyExactPct": NaN,
+        "violations": {
+          "casting": 1
+        },
+        "releaseResidual": {
+          "-2": 1,
+          "0": 30
+        }
+      },
+      "library": {
+        "n": 31,
+        "releaseExactPct": 83.87,
+        "postEndExactPct": 83.87,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 4,
+          "0": 26,
+          "1": 1
+        }
+      }
+    },
+    "RetributionAbility": {
+      "retail": {
+        "n": 31,
+        "releaseExactPct": 100,
+        "postEndExactPct": 87.1,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 1
+        }
+      },
+      "library": {
+        "n": 31,
+        "releaseExactPct": 0,
+        "postEndExactPct": 96.77,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-2": 1
+        }
+      }
+    },
+    "GlacialPrismAbility": {
+      "retail": {
+        "n": 31,
+        "releaseExactPct": 6.45,
+        "postEndExactPct": 6.45,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-2": 1,
+          "-1": 28,
+          "0": 2
+        }
+      },
+      "library": {
+        "n": 31,
+        "releaseExactPct": 38.71,
+        "postEndExactPct": 38.71,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-2": 1,
+          "-1": 18,
+          "0": 12
+        }
+      }
+    },
+    "RootClawThirdAbility": {
+      "retail": {
+        "n": 29,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 29
+        }
+      },
+      "library": {
+        "n": 29,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 29
+        }
+      }
+    },
+    "EntanglingRootsAbility": {
+      "retail": {
+        "n": 29,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          "cooldown": 7
+        },
+        "releaseResidual": {
+          "0": 29
+        }
+      },
+      "library": {
+        "n": 29,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          "cooldown": 6
+        },
+        "releaseResidual": {
+          "0": 29
+        }
+      }
+    },
+    "FireWallAbility": {
+      "retail": {
+        "n": 29,
+        "releaseExactPct": 0,
+        "postEndExactPct": 89.66,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 1
+        }
+      },
+      "library": {
+        "n": 29,
+        "releaseExactPct": 0,
+        "postEndExactPct": 96.55,
+        "energyExactPct": 100,
+        "violations": {
+          "energy": 13
+        },
+        "releaseResidual": {
+          "-1": 1
+        }
+      }
+    },
+    "PanicFlaskAbility": {
+      "retail": {
+        "n": 29,
+        "releaseExactPct": 100,
+        "postEndExactPct": 96.55,
+        "energyExactPct": NaN,
+        "violations": {
+          "cooldown": 1
+        },
+        "releaseResidual": {
+          "0": 29
+        }
+      },
+      "library": {
+        "n": 29,
+        "releaseExactPct": 100,
+        "postEndExactPct": 96.55,
+        "energyExactPct": NaN,
+        "violations": {
+          "cooldown": 1
+        },
+        "releaseResidual": {
+          "0": 29
+        }
+      }
+    },
+    "SmiteAbility": {
+      "retail": {
+        "n": 29,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 29
+        }
+      },
+      "library": {
+        "n": 29,
+        "releaseExactPct": 96.55,
+        "postEndExactPct": 96.55,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-9": 1,
+          "0": 28
+        }
+      }
+    },
+    "SmiteProjectileAbility": {
+      "retail": {
+        "n": 29,
+        "releaseExactPct": 96.55,
+        "postEndExactPct": 93.1,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 28,
+          "1": 1
+        }
+      },
+      "library": {
+        "n": 29,
+        "releaseExactPct": 96.55,
+        "postEndExactPct": 93.1,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 28,
+          "1": 1
+        }
+      }
+    },
+    "ParryAbility": {
+      "retail": {
+        "n": 28,
+        "releaseExactPct": 100,
+        "postEndExactPct": 92.86,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 2
+        }
+      },
+      "library": {
+        "n": 28,
+        "releaseExactPct": 0,
+        "postEndExactPct": 85.71,
+        "energyExactPct": NaN,
+        "violations": {
+          "casting": 1
+        },
+        "releaseResidual": {
+          "-9": 1,
+          "-1": 1
+        }
+      }
+    },
+    "GrandConjurationAbility": {
+      "retail": {
+        "n": 28,
+        "releaseExactPct": 60.71,
+        "postEndExactPct": 57.14,
+        "energyExactPct": NaN,
+        "violations": {
+          "cooldown": 1
+        },
+        "releaseResidual": {
+          "-1": 11,
+          "0": 17
+        }
+      },
+      "library": {
+        "n": 28,
+        "releaseExactPct": 78.57,
+        "postEndExactPct": 75,
+        "energyExactPct": NaN,
+        "violations": {
+          "cooldown": 1
+        },
+        "releaseResidual": {
+          "-1": 5,
+          "0": 22,
+          "2": 1
+        }
+      }
+    },
+    "PrismaticStrikeAbility": {
+      "retail": {
+        "n": 27,
+        "releaseExactPct": 85.19,
+        "postEndExactPct": 85.19,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 4,
+          "0": 23
+        }
+      },
+      "library": {
+        "n": 27,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 27
+        }
+      }
+    },
+    "ClarityPotionAbility": {
+      "retail": {
+        "n": 27,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 27
+        }
+      },
+      "library": {
+        "n": 27,
+        "releaseExactPct": 96.3,
+        "postEndExactPct": 96.3,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 1,
+          "0": 26
+        }
+      }
+    },
+    "DivineShieldAbility": {
+      "retail": {
+        "n": 27,
+        "releaseExactPct": NaN,
+        "postEndExactPct": 88.89,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          
+        }
+      },
+      "library": {
+        "n": 27,
+        "releaseExactPct": NaN,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          
+        }
+      }
+    },
+    "SmiteProjectileSecondAbility": {
+      "retail": {
+        "n": 26,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          "cooldown": 1
+        },
+        "releaseResidual": {
+          "0": 26
+        }
+      },
+      "library": {
+        "n": 26,
+        "releaseExactPct": 96.15,
+        "postEndExactPct": 96.15,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 1,
+          "0": 25
+        }
+      }
+    },
+    "SnowboardAbility": {
+      "retail": {
+        "n": 26,
+        "releaseExactPct": 21.74,
+        "postEndExactPct": 30.77,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-2": 1,
+          "-1": 17,
+          "0": 5
+        }
+      },
+      "library": {
+        "n": 26,
+        "releaseExactPct": 43.48,
+        "postEndExactPct": 50,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 13,
+          "0": 10
+        }
+      }
+    },
+    "SpiritRiftAbility": {
+      "retail": {
+        "n": 25,
+        "releaseExactPct": 0,
+        "postEndExactPct": 88,
+        "energyExactPct": NaN,
+        "violations": {
+          "cooldown": 8
+        },
+        "releaseResidual": {
+          "-1": 1
+        }
+      },
+      "library": {
+        "n": 25,
+        "releaseExactPct": 0,
+        "postEndExactPct": 92,
+        "energyExactPct": NaN,
+        "violations": {
+          "cooldown": 8
+        },
+        "releaseResidual": {
+          "-1": 1
+        }
+      }
+    },
+    "SpiritGuideAbility": {
+      "retail": {
+        "n": 25,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 25
+        }
+      },
+      "library": {
+        "n": 25,
+        "releaseExactPct": 80,
+        "postEndExactPct": 80,
+        "energyExactPct": NaN,
+        "violations": {
+          "casting": 2
+        },
+        "releaseResidual": {
+          "-1": 3,
+          "0": 20,
+          "2": 2
+        }
+      }
+    },
+    "SheepTrickAbility": {
+      "retail": {
+        "n": 23,
+        "releaseExactPct": 8.7,
+        "postEndExactPct": 8.7,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 21,
+          "0": 2
+        }
+      },
+      "library": {
+        "n": 23,
+        "releaseExactPct": 17.39,
+        "postEndExactPct": 17.39,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 19,
+          "0": 4
+        }
+      }
+    },
+    "SpiritGuideRecastAbility": {
+      "retail": {
+        "n": 22,
+        "releaseExactPct": 50,
+        "postEndExactPct": 90.91,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 1,
+          "0": 1
+        }
+      },
+      "library": {
+        "n": 22,
+        "releaseExactPct": 0,
+        "postEndExactPct": 86.36,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-2": 1,
+          "-1": 1
+        }
+      }
+    },
+    "SmiteProjectileThirdAbility": {
+      "retail": {
+        "n": 22,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 22
+        }
+      },
+      "library": {
+        "n": 22,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 22
+        }
+      }
+    },
+    "MirrorImageAbility": {
+      "retail": {
+        "n": 20,
+        "releaseExactPct": 25,
+        "postEndExactPct": 25,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 15,
+          "0": 5
+        }
+      },
+      "library": {
+        "n": 20,
+        "releaseExactPct": 15,
+        "postEndExactPct": 15,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 17,
+          "0": 3
+        }
+      }
+    },
+    "DragonPalmAbility": {
+      "retail": {
+        "n": 18,
+        "releaseExactPct": 94.44,
+        "postEndExactPct": 94.44,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 1,
+          "0": 17
+        }
+      },
+      "library": {
+        "n": 18,
+        "releaseExactPct": 77.78,
+        "postEndExactPct": 77.78,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-2": 1,
+          "-1": 3,
+          "0": 14
+        }
+      }
+    },
+    "BurrowAlternateAbility": {
+      "retail": {
+        "n": 18,
+        "releaseExactPct": NaN,
+        "postEndExactPct": 94.44,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          
+        }
+      },
+      "library": {
+        "n": 18,
+        "releaseExactPct": NaN,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          
+        }
+      }
+    },
+    "AstralBeamAbility": {
+      "retail": {
+        "n": 17,
+        "releaseExactPct": 94.12,
+        "postEndExactPct": 88.24,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 1,
+          "0": 16
+        }
+      },
+      "library": {
+        "n": 17,
+        "releaseExactPct": 100,
+        "postEndExactPct": 94.12,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 17
+        }
+      }
+    },
+    "BlazeFireballAbility": {
+      "retail": {
+        "n": 17,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 17
+        }
+      },
+      "library": {
+        "n": 17,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 17
+        }
+      }
+    },
+    "PortalAbility": {
+      "retail": {
+        "n": 16,
+        "releaseExactPct": 0,
+        "postEndExactPct": 0,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 16
+        }
+      },
+      "library": {
+        "n": 16,
+        "releaseExactPct": 31.25,
+        "postEndExactPct": 31.25,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 11,
+          "0": 5
+        }
+      }
+    },
+    "WhiplashAbility": {
+      "retail": {
+        "n": 15,
+        "releaseExactPct": 93.33,
+        "postEndExactPct": 93.33,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 1,
+          "0": 14
+        }
+      },
+      "library": {
+        "n": 15,
+        "releaseExactPct": 93.33,
+        "postEndExactPct": 93.33,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 1,
+          "0": 14
+        }
+      }
+    },
+    "SlicingWindsAbility": {
+      "retail": {
+        "n": 14,
+        "releaseExactPct": 100,
+        "postEndExactPct": 92.86,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 14
+        }
+      },
+      "library": {
+        "n": 14,
+        "releaseExactPct": 100,
+        "postEndExactPct": 92.86,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 14
+        }
+      }
+    },
+    "SoulDrainAbility": {
+      "retail": {
+        "n": 11,
+        "releaseExactPct": NaN,
+        "postEndExactPct": 100,
+        "energyExactPct": 100,
+        "violations": {
+          "cooldown": 7
+        },
+        "releaseResidual": {
+          
+        }
+      },
+      "library": {
+        "n": 11,
+        "releaseExactPct": NaN,
+        "postEndExactPct": 100,
+        "energyExactPct": 100,
+        "violations": {
+          "cooldown": 7
+        },
+        "releaseResidual": {
+          
+        }
+      }
+    },
+    "ChargedStrikeAbility": {
+      "retail": {
+        "n": 11,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": 100,
+        "violations": {
+          "cooldown": 1
+        },
+        "releaseResidual": {
+          "0": 11
+        }
+      },
+      "library": {
+        "n": 11,
+        "releaseExactPct": 81.82,
+        "postEndExactPct": 81.82,
+        "energyExactPct": 100,
+        "violations": {
+          "cooldown": 1
+        },
+        "releaseResidual": {
+          "0": 9,
+          "1": 2
+        }
+      }
+    },
+    "PixieAbility": {
+      "retail": {
+        "n": 9,
+        "releaseExactPct": NaN,
+        "postEndExactPct": 88.89,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          
+        }
+      },
+      "library": {
+        "n": 9,
+        "releaseExactPct": NaN,
+        "postEndExactPct": 100,
+        "energyExactPct": 100,
+        "violations": {
+          "energy": 1
+        },
+        "releaseResidual": {
+          
+        }
+      }
+    },
+    "AegisOfValorAbility": {
+      "retail": {
+        "n": 9,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": 100,
+        "violations": {
+          "cooldown": 1
+        },
+        "releaseResidual": {
+          "0": 9
+        }
+      },
+      "library": {
+        "n": 9,
+        "releaseExactPct": 88.89,
+        "postEndExactPct": 88.89,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-9": 1,
+          "0": 8
+        }
+      }
+    },
+    "LawBringerAbility": {
+      "retail": {
+        "n": 9,
+        "releaseExactPct": NaN,
+        "postEndExactPct": 88.89,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          
+        }
+      },
+      "library": {
+        "n": 9,
+        "releaseExactPct": NaN,
+        "postEndExactPct": 88.89,
+        "energyExactPct": 100,
+        "violations": {
+          "energy": 2
+        },
+        "releaseResidual": {
+          
+        }
+      }
+    },
+    "ThePrestigeAbility": {
+      "retail": {
+        "n": 8,
+        "releaseExactPct": 25,
+        "postEndExactPct": 25,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 6,
+          "0": 2
+        }
+      },
+      "library": {
+        "n": 8,
+        "releaseExactPct": 25,
+        "postEndExactPct": 25,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 6,
+          "0": 2
+        }
+      }
+    },
+    "PolarBarrierAbilityAlt": {
+      "retail": {
+        "n": 8,
+        "releaseExactPct": 12.5,
+        "postEndExactPct": 12.5,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 7,
+          "0": 1
+        }
+      },
+      "library": {
+        "n": 8,
+        "releaseExactPct": 25,
+        "postEndExactPct": 25,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 6,
+          "0": 2
+        }
+      }
+    },
+    "CripplingGooAbility": {
+      "retail": {
+        "n": 7,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": 100,
+        "violations": {
+          "cooldown": 1
+        },
+        "releaseResidual": {
+          "0": 7
+        }
+      },
+      "library": {
+        "n": 7,
+        "releaseExactPct": 85.71,
+        "postEndExactPct": 85.71,
+        "energyExactPct": 100,
+        "violations": {
+          "cooldown": 1
+        },
+        "releaseResidual": {
+          "0": 6,
+          "2": 1
+        }
+      }
+    },
+    "AvalancheAbility": {
+      "retail": {
+        "n": 7,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 7
+        }
+      },
+      "library": {
+        "n": 7,
+        "releaseExactPct": 71.43,
+        "postEndExactPct": 71.43,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 1,
+          "0": 5,
+          "1": 1
+        }
+      }
+    },
+    "DeadRootsAbility": {
+      "retail": {
+        "n": 6,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 6
+        }
+      },
+      "library": {
+        "n": 6,
+        "releaseExactPct": 83.33,
+        "postEndExactPct": 83.33,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 5,
+          "1": 1
+        }
+      }
+    },
+    "ShockVaultAbility": {
+      "retail": {
+        "n": 4,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 4
+        }
+      },
+      "library": {
+        "n": 4,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 4
+        }
+      }
+    },
+    "LightningStrikeAbility": {
+      "retail": {
+        "n": 4,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 4
+        }
+      },
+      "library": {
+        "n": 4,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 4
+        }
+      }
+    },
+    "InfernalDisplacementAbility": {
+      "retail": {
+        "n": 4,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 4
+        }
+      },
+      "library": {
+        "n": 4,
+        "releaseExactPct": 75,
+        "postEndExactPct": 50,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 3,
+          "1": 1
+        }
+      }
+    },
+    "MountAbility": {
+      "retail": {
+        "n": 4,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 4
+        }
+      },
+      "library": {
+        "n": 4,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 4
+        }
+      }
+    },
+    "AncestralSpiritAbility": {
+      "retail": {
+        "n": 3,
+        "releaseExactPct": NaN,
+        "postEndExactPct": 100,
+        "energyExactPct": 66.67,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          
+        }
+      },
+      "library": {
+        "n": 3,
+        "releaseExactPct": NaN,
+        "postEndExactPct": 66.67,
+        "energyExactPct": 66.67,
+        "violations": {
+          "energy": 3
+        },
+        "releaseResidual": {
+          
+        }
+      }
+    },
+    "GaloppAbility": {
+      "retail": {
+        "n": 3,
+        "releaseExactPct": 66.67,
+        "postEndExactPct": 66.67,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 1,
+          "0": 2
+        }
+      },
+      "library": {
+        "n": 3,
+        "releaseExactPct": 66.67,
+        "postEndExactPct": 66.67,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 1,
+          "0": 2
+        }
+      }
+    },
+    "RollAbility": {
+      "retail": {
+        "n": 3,
+        "releaseExactPct": NaN,
+        "postEndExactPct": 100,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          
+        }
+      },
+      "library": {
+        "n": 3,
+        "releaseExactPct": NaN,
+        "postEndExactPct": 100,
+        "energyExactPct": 100,
+        "violations": {
+          "energy": 1
+        },
+        "releaseResidual": {
+          
+        }
+      }
+    },
+    "VolcanoAbility": {
+      "retail": {
+        "n": 2,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 2
+        }
+      },
+      "library": {
+        "n": 2,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 2
+        }
+      }
+    },
+    "FireStormAbility": {
+      "retail": {
+        "n": 2,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 2
+        }
+      },
+      "library": {
+        "n": 2,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 2
+        }
+      }
+    },
+    "ThunderSlamAbility": {
+      "retail": {
+        "n": 2,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 2
+        }
+      },
+      "library": {
+        "n": 2,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 2
+        }
+      }
+    },
+    "RootNetworkAbility": {
+      "retail": {
+        "n": 2,
+        "releaseExactPct": NaN,
+        "postEndExactPct": 100,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          
+        }
+      },
+      "library": {
+        "n": 2,
+        "releaseExactPct": NaN,
+        "postEndExactPct": 100,
+        "energyExactPct": 100,
+        "violations": {
+          "energy": 1
+        },
+        "releaseResidual": {
+          
+        }
+      }
+    },
+    "SnowConeAbility": {
+      "retail": {
+        "n": 2,
+        "releaseExactPct": 50,
+        "postEndExactPct": 50,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 1,
+          "0": 1
+        }
+      },
+      "library": {
+        "n": 2,
+        "releaseExactPct": 50,
+        "postEndExactPct": 50,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 1,
+          "0": 1
+        }
+      }
+    },
+    "CrescentGaleAbility": {
+      "retail": {
+        "n": 2,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 2
+        }
+      },
+      "library": {
+        "n": 2,
+        "releaseExactPct": 100,
+        "postEndExactPct": 50,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 2
+        }
+      }
+    },
+    "WrathOfTheTigerAbility": {
+      "retail": {
+        "n": 1,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 1
+        }
+      },
+      "library": {
+        "n": 1,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 1
+        }
+      }
+    },
+    "RabbitFormAbility": {
+      "retail": {
+        "n": 1,
+        "releaseExactPct": 0,
+        "postEndExactPct": 0,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 1
+        }
+      },
+      "library": {
+        "n": 1,
+        "releaseExactPct": 0,
+        "postEndExactPct": 0,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 1
+        }
+      }
+    },
+    "SoulTransferAbility": {
+      "retail": {
+        "n": 1,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 1
+        }
+      },
+      "library": {
+        "n": 1,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 1
+        }
+      }
+    },
+    "SoulTransferRecastAbility": {
+      "retail": {
+        "n": 1,
+        "releaseExactPct": NaN,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          
+        }
+      },
+      "library": {
+        "n": 1,
+        "releaseExactPct": NaN,
+        "postEndExactPct": 100,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          
+        }
+      }
+    },
+    "BarrierAbility": {
+      "retail": {
+        "n": 1,
+        "releaseExactPct": 0,
+        "postEndExactPct": 0,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 1
+        }
+      },
+      "library": {
+        "n": 1,
+        "releaseExactPct": 0,
+        "postEndExactPct": 0,
+        "energyExactPct": NaN,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 1
+        }
+      }
+    },
+    "DeadlyInjectionAbility": {
+      "retail": {
+        "n": 1,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 1
+        }
+      },
+      "library": {
+        "n": 1,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 1
+        }
+      }
+    },
+    "IceBlockAbility": {
+      "retail": {
+        "n": 1,
+        "releaseExactPct": 0,
+        "postEndExactPct": 0,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 1
+        }
+      },
+      "library": {
+        "n": 1,
+        "releaseExactPct": 0,
+        "postEndExactPct": 0,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "-1": 1
+        }
+      }
+    },
+    "CrusadeAbility": {
+      "retail": {
+        "n": 1,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 1
+        }
+      },
+      "library": {
+        "n": 1,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 1
+        }
+      }
+    },
+    "SanctuaryAbility": {
+      "retail": {
+        "n": 1,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 1
+        }
+      },
+      "library": {
+        "n": 1,
+        "releaseExactPct": 100,
+        "postEndExactPct": 100,
+        "energyExactPct": 100,
+        "violations": {
+          
+        },
+        "releaseResidual": {
+          "0": 1
+        }
+      }
+    }
+  },
+  "performance": {
+    "note": "microseconds per champion per server tick. Retail: RetailCastAuthority.Step (states in, #WX/#ZX intake, #JY.Update, fields out; compiled delegates, no reflection per call) measured inside the authority; library: whole AbilitySystem replay loop of the owner divided by its ticks. Walk: RetailWalkAuthority.Execute per command vs Locomotion.Execute (in walking).",
+    "retailCastStepMicros_perChampion": {
+      "Psychopomp": {
+        "n": 4,
+        "mean": 93.79,
+        "p50": 97.62,
+        "p95": 117.07
+      },
+      "Swordmaster": {
+        "n": 4,
+        "mean": 72.92,
+        "p50": 77.26,
+        "p95": 84.14
+      },
+      "Astronomer": {
+        "n": 9,
+        "mean": 178.17,
+        "p50": 172.24,
+        "p95": 232.59
+      },
+      "MirrorMage": {
+        "n": 4,
+        "mean": 119.15,
+        "p50": 110.75,
+        "p95": 157.96
+      },
+      "Thorn": {
+        "n": 4,
+        "mean": 91.73,
+        "p50": 93.36,
+        "p95": 114.12
+      },
+      "Igniter": {
+        "n": 9,
+        "mean": 95.39,
+        "p50": 90.52,
+        "p95": 128.26
+      },
+      "Ravener": {
+        "n": 4,
+        "mean": 118.95,
+        "p50": 113.86,
+        "p95": 159.69
+      },
+      "Alchemist": {
+        "n": 4,
+        "mean": 106.18,
+        "p50": 107.55,
+        "p95": 113.78
+      },
+      "Paladin": {
+        "n": 6,
+        "mean": 235.44,
+        "p50": 192.04,
+        "p95": 497.26
+      },
+      "FrostMage": {
+        "n": 5,
+        "mean": 92.93,
+        "p50": 81.26,
+        "p95": 125.15
+      }
+    },
+    "libraryCastStepMicros_perChampion": {
+      "Psychopomp": {
+        "n": 4,
+        "mean": 4.01,
+        "p50": 0.39,
+        "p95": 15.01
+      },
+      "Swordmaster": {
+        "n": 4,
+        "mean": 0.35,
+        "p50": 0.36,
+        "p95": 0.44
+      },
+      "Astronomer": {
+        "n": 9,
+        "mean": 0.46,
+        "p50": 0.41,
+        "p95": 0.76
+      },
+      "MirrorMage": {
+        "n": 4,
+        "mean": 0.37,
+        "p50": 0.38,
+        "p95": 0.43
+      },
+      "Thorn": {
+        "n": 4,
+        "mean": 0.36,
+        "p50": 0.3,
+        "p95": 0.58
+      },
+      "Igniter": {
+        "n": 9,
+        "mean": 0.3,
+        "p50": 0.29,
+        "p95": 0.4
+      },
+      "Ravener": {
+        "n": 4,
+        "mean": 0.31,
+        "p50": 0.33,
+        "p95": 0.39
+      },
+      "Alchemist": {
+        "n": 4,
+        "mean": 0.36,
+        "p50": 0.34,
+        "p95": 0.54
+      },
+      "Paladin": {
+        "n": 6,
+        "mean": 0.34,
+        "p50": 0.33,
+        "p95": 0.4
+      },
+      "FrostMage": {
+        "n": 5,
+        "mean": 0.27,
+        "p50": 0.27,
+        "p95": 0.31
+      }
+    },
+    "retailLogErrorsPerStep_perChampion (each captures Environment.StackTrace)": {
+      "Psychopomp": {
+        "n": 4,
+        "mean": 0.74,
+        "p50": 0.81,
+        "p95": 0.87
+      },
+      "Swordmaster": {
+        "n": 4,
+        "mean": 0.57,
+        "p50": 0.6,
+        "p95": 0.67
+      },
+      "Astronomer": {
+        "n": 9,
+        "mean": 1.65,
+        "p50": 1.66,
+        "p95": 1.7
+      },
+      "MirrorMage": {
+        "n": 4,
+        "mean": 0.88,
+        "p50": 0.91,
+        "p95": 0.94
+      },
+      "Thorn": {
+        "n": 4,
+        "mean": 0.57,
+        "p50": 0.63,
+        "p95": 0.65
+      },
+      "Igniter": {
+        "n": 9,
+        "mean": 0.68,
+        "p50": 0.72,
+        "p95": 0.88
+      },
+      "Ravener": {
+        "n": 4,
+        "mean": 0.72,
+        "p50": 0.71,
+        "p95": 0.92
+      },
+      "Alchemist": {
+        "n": 4,
+        "mean": 0.69,
+        "p50": 0.71,
+        "p95": 0.72
+      },
+      "Paladin": {
+        "n": 6,
+        "mean": 1.71,
+        "p50": 1.7,
+        "p95": 1.99
+      },
+      "FrostMage": {
+        "n": 5,
+        "mean": 0.72,
+        "p50": 0.72,
+        "p95": 0.83
+      }
+    },
+    "retailCastStepMicros_all": {
+      "n": 53,
+      "mean": 127.36,
+      "p50": 107.71,
+      "p95": 232.59
+    },
+    "libraryCastStepMicros_all": {
+      "n": 53,
+      "mean": 0.63,
+      "p50": 0.33,
+      "p95": 0.58
+    }
+  },
+  "walking": {
+    "method": "Actor histories (movement gate input): every walking tick (no cast/post-cast, travel, control, stun, death; IsMovementImpaired only when held on both ticks) replayed open loop from the recorded pose and Velocity with the tick\u0027s ΔLastCommandTime split into ~33 ms commands carrying the recorded InputDirection (as MovementGate.LocomotionPass); MovementSpeed/Friction/Acceleration from the wire. Retail = RetailWalkAuthority (#E7b::#Ot server path, retail map + slide solver, SpawnBlock off); library = Locomotion (retail #y7b velocity rule since this change) with MovementMap.",
+    "ticks": 144578,
+    "overspeedTicks": 2899,
+    "positionPass(\u003c=0.02)_retail": {
+      "rest": 0.992,
+      "all": 0.7676,
+      "accelFromRest": 0.1672,
+      "accel": 0.5769,
+      "steady": 0.8304,
+      "turn": 0.25,
+      "decel": 0.56,
+      "impaired": 0.9822,
+      "overspeed": 0.1704,
+      "mapHit": 0.798
+    },
+    "positionPass(\u003c=0.02)_library": {
+      "rest": 0.9926,
+      "all": 0.7764,
+      "accelFromRest": 0.1676,
+      "accel": 0.5807,
+      "steady": 0.8507,
+      "turn": 0.2549,
+      "decel": 0.561,
+      "impaired": 0.985,
+      "overspeed": 0.1704,
+      "mapHit": 0.806
+    },
+    "velocityPass(\u003c=0.05)_retail": {
+      "rest": 0.9999,
+      "all": 0.697,
+      "accelFromRest": 0.2405,
+      "accel": 0.4022,
+      "steady": 0.7195,
+      "turn": 0.0378,
+      "decel": 0.7954,
+      "impaired": 0.9836,
+      "overspeed": 0.0876,
+      "mapHit": 0.5815
+    },
+    "velocityPass(\u003c=0.05)_library": {
+      "rest": 0.9999,
+      "all": 0.7034,
+      "accelFromRest": 0.2412,
+      "accel": 0.4051,
+      "steady": 0.7339,
+      "turn": 0.0386,
+      "decel": 0.7954,
+      "impaired": 0.9894,
+      "overspeed": 0.0876,
+      "mapHit": 0.5947
+    },
+    "positionError_retail": {
+      "rest": {
+        "n": 34626,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "all": {
+        "n": 144578,
+        "mean": 0.04,
+        "p50": 0,
+        "p95": 0.15
+      },
+      "accelFromRest": {
+        "n": 5776,
+        "mean": 0.14,
+        "p50": 0.12,
+        "p95": 0.2
+      },
+      "accel": {
+        "n": 21720,
+        "mean": 0.06,
+        "p50": 0.01,
+        "p95": 0.17
+      },
+      "steady": {
+        "n": 52627,
+        "mean": 0.05,
+        "p50": 0,
+        "p95": 0.17
+      },
+      "turn": {
+        "n": 8461,
+        "mean": 0.07,
+        "p50": 0.04,
+        "p95": 0.17
+      },
+      "decel": {
+        "n": 3109,
+        "mean": 0.04,
+        "p50": 0.01,
+        "p95": 0.13
+      },
+      "impaired": {
+        "n": 15360,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "overspeed": {
+        "n": 2899,
+        "mean": 0.08,
+        "p50": 0.03,
+        "p95": 0.12
+      },
+      "mapHit": {
+        "n": 2361,
+        "mean": 0.02,
+        "p50": 0,
+        "p95": 0.11
+      }
+    },
+    "positionError_library": {
+      "rest": {
+        "n": 34626,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "all": {
+        "n": 144578,
+        "mean": 0.03,
+        "p50": 0,
+        "p95": 0.15
+      },
+      "accelFromRest": {
+        "n": 5776,
+        "mean": 0.1,
+        "p50": 0.12,
+        "p95": 0.18
+      },
+      "accel": {
+        "n": 21720,
+        "mean": 0.04,
+        "p50": 0.01,
+        "p95": 0.16
+      },
+      "steady": {
+        "n": 52627,
+        "mean": 0.03,
+        "p50": 0,
+        "p95": 0.17
+      },
+      "turn": {
+        "n": 8461,
+        "mean": 0.06,
+        "p50": 0.04,
+        "p95": 0.17
+      },
+      "decel": {
+        "n": 3109,
+        "mean": 0.04,
+        "p50": 0.01,
+        "p95": 0.14
+      },
+      "impaired": {
+        "n": 15360,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "overspeed": {
+        "n": 2899,
+        "mean": 0.05,
+        "p50": 0.03,
+        "p95": 0.12
+      },
+      "mapHit": {
+        "n": 2361,
+        "mean": 0.03,
+        "p50": 0,
+        "p95": 0.11
+      }
+    },
+    "retailVsLibraryPosition": {
+      "n": 144578,
+      "mean": 0.01,
+      "p50": 0,
+      "p95": 0
+    },
+    "variant_3commandsPerTick": {
+      "positionPass(\u003c=0.02)_retail": {
+        "rest": 0.9921,
+        "all": 0.7961,
+        "accelFromRest": 0.2382,
+        "accel": 0.5984,
+        "steady": 0.8497,
+        "turn": 0.3416,
+        "decel": 0.5938,
+        "impaired": 0.986,
+        "overspeed": 0.6119
+      },
+      "positionPass(\u003c=0.02)_library": {
+        "rest": 0.9926,
+        "all": 0.7965,
+        "accelFromRest": 0.2386,
+        "accel": 0.5944,
+        "steady": 0.8515,
+        "turn": 0.3387,
+        "decel": 0.5947,
+        "impaired": 0.9885,
+        "overspeed": 0.6185
+      },
+      "velocityPass(\u003c=0.05)_retail": {
+        "rest": 0.9999,
+        "all": 0.7172,
+        "accelFromRest": 0.2408,
+        "accel": 0.4151,
+        "steady": 0.7539,
+        "turn": 0.1046,
+        "decel": 0.7954,
+        "impaired": 0.9834,
+        "overspeed": 0.1811
+      },
+      "velocityPass(\u003c=0.05)_library": {
+        "rest": 0.9999,
+        "all": 0.7568,
+        "accelFromRest": 0.2412,
+        "accel": 0.4692,
+        "steady": 0.8357,
+        "turn": 0.1174,
+        "decel": 0.7954,
+        "impaired": 0.9894,
+        "overspeed": 0.1952
+      }
+    },
+    "variant_libraryOverspeedEpsilon0_1commandPerTick_positionPass(\u003c=0.02)": {
+      "rest": 0.9926,
+      "all": 0.7694,
+      "accelFromRest": 0.1676,
+      "accel": 0.5784,
+      "steady": 0.833,
+      "turn": 0.251,
+      "decel": 0.561,
+      "impaired": 0.985,
+      "overspeed": 0.1704
+    },
+    "retailVsLibraryPosition\u003c=1mm": 0.9828,
+    "performance_microsPerCommand": {
+      "retail": {
+        "n": 54,
+        "mean": 8.63,
+        "p50": 6.53,
+        "p95": 11.4
+      },
+      "library": 0.687
+    },
+    "note": "Body push: other champions are separate RetailChampions placed only when stepped, so the retail dynamic-collision push is not exercised here (open-loop single-actor replay, as the library gate)."
+  },
+  "mismatchSamples_retail": [
+    "261124-053721:20/1 SpiritGuideRecastAbility CT 0.1 press 2726 R 2727/2726 end 2736/2735 lib 2726/2735 idle 19",
+    "261124-053721:20/1 SpiritRiftAbility CT 0.1 press 2756 R 2757/2756 end 2772/2771 lib 2756/2771 idle 20",
+    "261124-053721:38/1 ParryAbility CT 0.1 press 2309 R 2309/2310 end 2312/2313 lib 2309/2312 idle 0 instant",
+    "261124-053721:38/1 SwordSlashAbility CT 0.35 press 3784 R 3792/3793 end 3801/3801 lib 3792/3800 idle 2",
+    "261124-053721:38/1 SwordSlashSecondAbility CT 0.35 press 3802 R 3810/3811 end 3818/3819 lib 3810/3818 idle 1",
+    "261124-053721:38/1 SlicingWindsAbility CT 0.35 press 4346 R 4354/4354 end 4363/4362 lib 4354/4362 idle 22",
+    "261124-053721:38/1 HeavenlyStrikeAbility CT 0.1 press 5215 R 5215/5216 end 5218/5219 lib 5215/5218 idle 0 instant",
+    "261124-053721:38/1 SeismicShockAbility CT 0.8 press 5427 R 5449/5449 end 5628/5456 lib 5448/5457 idle 2",
+    "261124-053721:32/1 CrescentStrikeChargedAbility CT 0.3 press 695 R 702/none end 711/none lib 702/711 idle 299 viol noRetailAbility",
+    "261124-053721:32/1 CrescentStrikeChargedAbility CT 0.3 press 1465 R 1472/none end 1481/none lib 1472/1481 idle 300 viol noRetailAbility",
+    "261124-053721:32/1 CrescentStrikeChargedAbility CT 0.3 press 2042 R 2049/none end 2058/none lib 2049/2058 idle 2 viol noRetailAbility",
+    "261124-053721:32/1 CrescentStrikeChargedAbility CT 0.3 press 2579 R 2586/none end 2595/none lib 2586/2595 idle 6 viol noRetailAbility",
+    "261124-053721:32/1 CrescentStrikeAbility CT 0.3 press 2596 R 2604/2603 end 2612/2611 lib 2604/2612 idle 1",
+    "261124-053721:32/1 CrescentStrikeSecondAbility CT 0.3 press 2613 R 2621/2620 end 2629/2628 lib 2621/2629 idle 1",
+    "261124-053721:32/1 CrescentStrikeAbility CT 0.3 press 2630 R 2638/2637 end 2646/2645 lib 2638/2646 idle 1",
+    "261124-053721:32/1 CrescentStrikeSecondAbility CT 0.3 press 2647 R 2655/2654 end 2663/2662 lib 2655/2663 idle 1",
+    "261124-053721:32/1 CrescentStrikeChargedAbility CT 0.3 press 2884 R 2891/none end 2900/none lib 2891/2900 idle 40 viol noRetailAbility",
+    "261124-053721:32/1 CrescentStrikeChargedAbility CT 0.3 press 3408 R 3415/none end 3424/none lib 3415/3424 idle 12 viol noRetailAbility",
+    "261124-053721:32/1 CrescentStrikeChargedAbility CT 0.3 press 3750 R 3757/none end 3766/none lib 3757/3766 idle 15 viol noRetailAbility",
+    "261124-053721:32/1 CrescentStrikeChargedAbility CT 0.3 press 3857 R 3864/none end 3873/none lib 3864/3873 idle 31 viol noRetailAbility",
+    "261124-053721:32/1 CrescentStrikeChargedAbility CT 0.3 press 4122 R 4129/none end 4138/none lib 4129/4138 idle 9 viol noRetailAbility",
+    "261124-053721:32/1 CrescentStrikeChargedAbility CT 0.3 press 4621 R 4628/none end 4637/none lib 4628/4637 idle 14 viol noRetailAbility",
+    "261124-053721:32/1 CrescentStrikeAbility CT 0.3 press 4638 R 4646/4645 end 4654/4653 lib 4646/4654 idle 1",
+    "261124-053721:32/1 CrescentStrikeSecondAbility CT 0.3 press 4655 R 4663/4662 end 4671/4670 lib 4663/4671 idle 1",
+    "261124-053721:32/1 CrescentStrikeAbility CT 0.3 press 4672 R 4680/4679 end 4688/4687 lib 4680/4688 idle 1",
+    "261124-053721:32/1 CrescentStrikeSecondAbility CT 0.3 press 4689 R 4697/4696 end 4705/4704 lib 4697/4705 idle 1",
+    "261124-053721:32/1 CrescentStrikeAbility CT 0.3 press 4706 R 4714/4713 end 4722/4721 lib 4714/4722 idle 1",
+    "261124-053721:32/1 PrismaticStrikeAbility CT 0.1 press 4723 R 4725/4724 end 4728/4727 lib 4725/4728 idle 1",
+    "261124-053721:32/1 CrescentStrikeChargedAbility CT 0.3 press 4755 R 4763/none end 4772/none lib 4763/4772 idle 1 viol noRetailAbility",
+    "261124-053721:32/1 CrescentStrikeChargedAbility CT 0.3 press 5038 R 5045/none end 5054/none lib 5045/5054 idle 38 viol noRetailAbility",
+    "261124-053721:32/1 CrescentStrikeChargedAbility CT 0.3 press 5295 R 5303/none end 5312/none lib 5303/5312 idle 1 viol noRetailAbility",
+    "261124-053721:32/1 CrescentStrikeAbility CT 0.3 press 5313 R 5321/5320 end 5329/5328 lib 5321/5329 idle 1",
+    "261124-053721:26/1 TrickShotAbility CT 0.35 press 910 R 919/918 end 922/921 lib 918/921 idle 300",
+    "261124-053721:26/1 TrickShotAbility CT 0.35 press 936 R 945/944 end 948/947 lib 945/948 idle 14",
+    "261124-053721:26/1 TrickShotAbility CT 0.35 press 1399 R 1408/1407 end 1411/1410 lib 1407/1410 idle 276",
+    "261124-053721:26/1 TrickShotAbility CT 0.35 press 1425 R 1434/1433 end 1437/1436 lib 1434/1437 idle 14",
+    "261124-053721:26/1 TrickShotAbility CT 0.35 press 1451 R 1460/1459 end 1463/1462 lib 1460/1463 idle 14",
+    "261124-053721:26/1 PortalAbility CT 0.1 press 2231 R 2232/2231 end 2240/2239 lib 2231/2239 idle 0",
+    "261124-053721:26/1 SheepTrickAbility CT 0.3 press 2274 R 2281/2280 end 2287/2286 lib 2280/2286 idle 10",
+    "261124-053721:26/1 MirrorImageAbility CT 0.1 press 2443 R 2444/2443 end 2453/2452 lib 2443/2452 idle 9",
+    "261124-053721:26/1 MirrorImageAbility CT 0.1 press 2869 R 2870/2869 end 2879/2878 lib 2869/2878 idle 118",
+    "261124-053721:26/1 TrickShotAbility CT 0.35 press 2944 R 2953/2952 end 2956/2955 lib 2952/2955 idle 14",
+    "261124-053721:26/1 PortalAbility CT 0.1 press 2963 R 2964/2963 end 2972/2971 lib 2964/2972 idle 7",
+    "261124-053721:26/1 SheepTrickAbility CT 0.3 press 2990 R 2997/2996 end 3003/3002 lib 2997/3003 idle 18",
+    "261124-053721:26/1 TrickShotAbility CT 0.35 press 3012 R 3021/3020 end 3024/3023 lib 3021/3024 idle 9",
+    "261124-053721:26/1 TrickShotAbility CT 0.35 press 3042 R 3051/3050 end 3054/3053 lib 3051/3054 idle 18",
+    "261124-053721:26/1 GrandConjurationAbility CT 1 press 3087 R 3115/3114 end 3124/3123 lib 3115/3124 idle 33",
+    "261124-053721:26/1 TrickShotAbility CT 0.35 press 3152 R 3161/3160 end 3164/3163 lib 3161/3164 idle 28",
+    "261124-053721:26/1 MirrorImageAbility CT 0.1 press 3197 R 3198/3197 end 3207/3206 lib 3197/3206 idle 8",
+    "261124-053721:26/1 TrickShotAbility CT 0.35 press 3220 R 3229/3228 end 3231/3231 lib 3228/3231 idle 13",
+    "261124-053721:26/1 TrickShotAbility CT 0.35 press 3245 R 3254/3253 end 3257/3256 lib 3254/3257 idle 14",
+    "261124-053721:26/1 TrickShotAbility CT 0.35 press 3271 R 3280/3279 end 3283/3282 lib 3280/3283 idle 14",
+    "261124-053721:26/1 TrickShotAbility CT 0.35 press 3347 R 3356/3355 end 3359/3358 lib 3355/3358 idle 14",
+    "261124-053721:26/1 TrickShotAbility CT 0.35 press 3448 R 3457/3456 end 3460/3459 lib 3456/3459 idle 14",
+    "261124-053721:26/1 GrandConjurationAbility CT 1 press 3468 R 3496/3495 end 3505/3504 lib 3496/3505 idle 8",
+    "261124-053721:26/1 TrickShotAbility CT 0.35 press 3514 R 3523/3522 end 3526/3525 lib 3523/3526 idle 9",
+    "261124-053721:26/1 PortalAbility CT 0.1 press 3568 R 3569/3568 end 3577/3576 lib 3569/3577 idle 42",
+    "261124-053721:26/1 TrickShotAbility CT 0.35 press 3616 R 3625/3624 end 3628/3627 lib 3625/3628 idle 39",
+    "261124-053721:26/1 TrickShotAbility CT 0.35 press 3642 R 3651/3650 end 3654/3653 lib 3651/3654 idle 14",
+    "261124-053721:26/1 ThePrestigeAbility CT 0.4 press 3718 R 3728/3727 end 3737/3736 lib 3727/3736 idle 11",
+    "261124-053721:26/1 TrickShotAbility CT 0.35 press 3789 R 3799/3797 end 3801/3800 lib 3797/3800 idle 15",
+    "261124-053721:26/1 TrickShotAbility CT 0.35 press 3846 R 3855/3854 end 3857/3857 lib 3855/3858 idle 3",
+    "261124-053721:26/1 TrickShotAbility CT 0.35 press 3896 R 3905/3904 end 3908/3907 lib 3904/3907 idle 14",
+    "261124-053721:26/1 PortalAbility CT 0.1 press 3970 R 3971/3970 end 3979/3978 lib 3970/3978 idle 12",
+    "261124-053721:26/1 SheepTrickAbility CT 0.3 press 4025 R 4032/4031 end 4038/4037 lib 4031/4037 idle 46",
+    "261124-053721:26/1 MirrorImageAbility CT 0.1 press 4117 R 4118/4117 end 4127/4126 lib 4117/4126 idle 49",
+    "261124-053721:26/1 RabbitFormAbility CT 0.1 press 4248 R 4249/4248 end 4258/4257 lib 4248/4257 idle 51",
+    "261124-053721:26/1 TrickShotAbility CT 0.35 press 4350 R 4358/4358 end 4362/4361 lib 4358/4361 idle 14",
+    "261124-053721:26/1 PortalAbility CT 0.1 press 4423 R 4424/4423 end 4432/4431 lib 4423/4431 idle 12",
+    "261124-053721:26/1 TrickShotAbility CT 0.35 press 4490 R 4499/4498 end 4502/4501 lib 4498/4501 idle 58",
+    "261124-053721:26/1 TrickShotAbility CT 0.35 press 4516 R 4525/4524 end 4528/4527 lib 4525/4528 idle 14",
+    "261124-053721:26/1 TrickShotAbility CT 0.35 press 4542 R 4551/4550 end 4554/4553 lib 4551/4554 idle 14",
+    "261124-053721:26/1 TrickShotAbility CT 0.35 press 4568 R 4577/4576 end 4580/4579 lib 4577/4580 idle 14",
+    "261124-053721:26/1 TrickShotAbility CT 0.35 press 4594 R 4603/4602 end 4606/4605 lib 4603/4606 idle 14",
+    "261124-053721:26/1 SheepTrickAbility CT 0.3 press 4717 R 4724/4723 end 4730/4729 lib 4723/4729 idle 45",
+    "261124-053721:26/1 MirrorImageAbility CT 0.1 press 5323 R 5324/5323 end 5333/5332 lib 5323/5332 idle 8",
+    "261124-053721:372/2 SpiritRiftAbility CT 0.1 press 6287 R 6287/6288 end 6302/6303 lib 6287/6302 idle 0 instant",
+    "261124-053721:372/2 SoulBoltAbility CT 0.3 press 6304 R 6311/6312 end 6317/6318 lib 6310/6316 idle 2",
+    "261124-053721:372/2 SpiritRiftAbility CT 0.1 press 9754 R 9754/9755 end 9769/9770 lib 9754/9769 idle 0 instant",
+    "261124-053721:372/2 MalevolentSpiritAbility CT 0.7 press 9770 R 9790/9788 end 9796/9794 lib 9790/9796 idle 1 viol casting"
+  ]
+}

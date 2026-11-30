@@ -1,0 +1,2893 @@
+{
+  "scope": "Zander kit scripts (dataserver/Kits/Zander; retail folder Characters\\MirrorMage, champion type MirrorMage 1496688063) replay-seeded against every v410 recording with a MirrorMage. Effects predicted by the scripts are compared with the recorded server on the same tick. Flights use the Projectile component on the recorded spawn seed; projectile hits use the recorded removal Target, Grand Conjuration pierce hits the synced Targets list.",
+  "summary": {
+    "kitTableChecks": 5905,
+    "kitTablePass": 5720,
+    "kitTableRate": 96.87,
+    "allAttributedChecks": 5928,
+    "allAttributedPass": 5741,
+    "allAttributedRate": 96.85
+  },
+  "replays": [
+    {
+      "recording": "261124-053721.clientreplay",
+      "mirrorMage": [
+        "26:1",
+        "385:2",
+        "395:4",
+        "465:5"
+      ],
+      "ticks": 19556,
+      "scriptedObjects": 1559,
+      "ownedSpawnsByType": {
+        "AbilityStateSystem": 3,
+        "ArcaneCatalyst": 27,
+        "ArenaItemSystem": 4,
+        "BattleriteStateSystem": 2,
+        "CardShieldBuff": 16,
+        "DuplicateTrickShotLeft": 42,
+        "DuplicateTrickShotRight": 42,
+        "EffectEventSpell": 4,
+        "GrandConjuration": 28,
+        "GrandConjurationDuplicate": 7,
+        "HeartsBuff": 169,
+        "HideCharacterBuff": 1,
+        "Knockback": 20,
+        "MirrorImage": 20,
+        "MirrorImageMoveBuff": 20,
+        "MirrorImageTextBuff": 20,
+        "MirrorImageThrow": 20,
+        "MountBuff": 5,
+        "PortalArea": 16,
+        "PortalBuff": 16,
+        "PortalThrow": 16,
+        "RabbitFormBuff": 1,
+        "RoundFinishedCC": 3,
+        "SheepTrick": 23,
+        "SheepTrickDebuff": 11,
+        "Slow": 2,
+        "SpawnSummonBuff": 3,
+        "StackedDeckBuff": 20,
+        "StackedDeckLeft": 20,
+        "StackedDeckProjectile": 20,
+        "StackedDeckRight": 20,
+        "Stun": 1,
+        "ThePrestige": 8,
+        "ThePrestigeTextBuff": 8,
+        "ThePrestigeThrow": 8,
+        "TrickShotLeft": 338,
+        "TrickShotRight": 338,
+        "TrickShotSingleProjectile": 38
+      },
+      "ritesAssumedFromEarlierRound": [
+        
+      ],
+      "rites": {
+        "26:1": [
+          "ArcaneShenanigansUpgrade",
+          "LeadAstrayUpgrade",
+          "ShowdownUpgrade",
+          "StackedDeckUpgrade",
+          "PoofUpgrade"
+        ],
+        "385:2": [
+          "ArcaneShenanigansUpgrade",
+          "LeadAstrayUpgrade",
+          "ShowdownUpgrade",
+          "StackedDeckUpgrade",
+          "PoofUpgrade"
+        ],
+        "395:4": [
+          "ArcaneShenanigansUpgrade",
+          "LeadAstrayUpgrade",
+          "ShowdownUpgrade",
+          "StackedDeckUpgrade",
+          "PoofUpgrade"
+        ],
+        "465:5": [
+          "ArcaneShenanigansUpgrade",
+          "LeadAstrayUpgrade",
+          "ShowdownUpgrade",
+          "StackedDeckUpgrade",
+          "PoofUpgrade"
+        ]
+      }
+    }
+  ],
+  "measuredSwitches": {
+    "CatalystAmplifies": true,
+    "EffectsOnlyOnCharacters": true,
+    "SingleUsesParentSpell": true,
+    "SingleSelfHeal": false,
+    "PrestigeSpawnKnockback": false,
+    "PoofOnCloneEnd": true,
+    "GrandBonusVsCatalyst": false,
+    "CardsHealClones": true,
+    "HeartsOnlyOnCharacters": true,
+    "SheepEnergyPerTarget": true,
+    "SheepPostMove": true,
+    "CloneKnockbackPostMove": true,
+    "ImageSpawnKnockback": false,
+    "PortalSkipsSpawnTick": true,
+    "PortalPostMove": false,
+    "CloneAimsAtCursor": true,
+    "LeadAstrayOnBreakOnly": false
+  },
+  "kitTable": [
+    {
+      "object": "TrickShotSpawn",
+      "family": "(none)",
+      "decision": "script",
+      "mechanism": "never on the wire (synthesised from the volley); composition Left+Right (SpawnOffset 0.8), StackedDeck +StackedDeckProjectile (buff consumed), MirrorImage copy (Single / StackedDeck pair), ThePrestige DuplicateTrickShot pair; clones aim at the cursor",
+      "status": "scripted, gated",
+      "checks": 3454,
+      "pass": 3338,
+      "rate": 96.64,
+      "byCheck": {
+        "TrickShotSpawn|consume:StackedDeckBuff": "20/20",
+        "TrickShotSpawn|spawn:DuplicateTrickShotLeft(prestige)": "42/42",
+        "TrickShotSpawn|spawn:DuplicateTrickShotRight(prestige)": "42/42",
+        "TrickShotSpawn|spawn:StackedDeckLeft(image)": "20/20",
+        "TrickShotSpawn|spawn:StackedDeckProjectile": "20/20",
+        "TrickShotSpawn|spawn:StackedDeckRight(image)": "20/20",
+        "TrickShotSpawn|spawn:TrickShotLeft": "338/338",
+        "TrickShotSpawn|spawn:TrickShotRight": "338/338",
+        "TrickShotSpawn|spawn:TrickShotSingleProjectile(image)": "38/40",
+        "TrickShotSpawn|spawnDir:DuplicateTrickShotLeft(prestige)": "8/42",
+        "TrickShotSpawn|spawnDir:DuplicateTrickShotRight(prestige)": "8/42",
+        "TrickShotSpawn|spawnDir:StackedDeckLeft(image)": "9/20",
+        "TrickShotSpawn|spawnDir:StackedDeckProjectile": "20/20",
+        "TrickShotSpawn|spawnDir:StackedDeckRight(image)": "9/20",
+        "TrickShotSpawn|spawnDir:TrickShotLeft": "338/338",
+        "TrickShotSpawn|spawnDir:TrickShotRight": "338/338",
+        "TrickShotSpawn|spawnDir:TrickShotSingleProjectile(image)": "19/38",
+        "TrickShotSpawn|spawnPos:DuplicateTrickShotLeft(prestige)": "41/42",
+        "TrickShotSpawn|spawnPos:DuplicateTrickShotRight(prestige)": "41/42",
+        "TrickShotSpawn|spawnPos:StackedDeckLeft(image)": "20/20",
+        "TrickShotSpawn|spawnPos:StackedDeckProjectile": "20/20",
+        "TrickShotSpawn|spawnPos:StackedDeckRight(image)": "20/20",
+        "TrickShotSpawn|spawnPos:TrickShotLeft": "338/338",
+        "TrickShotSpawn|spawnPos:TrickShotRight": "338/338",
+        "TrickShotSpawn|spawnPos:TrickShotSingleProjectile(image)": "35/38",
+        "recall:spawn DuplicateTrickShotLeft|explained": "42/42",
+        "recall:spawn DuplicateTrickShotRight|explained": "42/42",
+        "recall:spawn StackedDeckLeft|explained": "20/20",
+        "recall:spawn StackedDeckProjectile|explained": "20/20",
+        "recall:spawn StackedDeckRight|explained": "20/20",
+        "recall:spawn TrickShotLeft|explained": "338/338",
+        "recall:spawn TrickShotRight|explained": "338/338",
+        "recall:spawn TrickShotSingleProjectile|explained": "38/38"
+      }
+    },
+    {
+      "object": "TrickShotLeft",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "flight = Projectile (SidePositionCurve, PriorityCollision); enemy Damage 6 + EnergyGain 3; ally Healing 5 + HeartsBuff + floor(3*healed/5); SelfHealing 2",
+      "status": "scripted, gated",
+      "checks": 634,
+      "pass": 617,
+      "rate": 97.32,
+      "byCheck": {
+        "TrickShotLeft|buff:HeartsBuff": "106/106",
+        "TrickShotLeft|damage": "42/43",
+        "TrickShotLeft|energy": "54/55",
+        "TrickShotLeft|flight:hit": "196/203",
+        "TrickShotLeft|flight:other(consistent)": "8/9",
+        "TrickShotLeft|flight:rangeEnd": "121/126",
+        "TrickShotLeft|heal(support)": "90/91",
+        "TrickShotLeft|heal(support, incl. clone)": "0/1"
+      }
+    },
+    {
+      "object": "TrickShotRight",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "same script (mirrored SidePositionCurve)",
+      "status": "scripted, gated",
+      "checks": 502,
+      "pass": 480,
+      "rate": 95.62,
+      "byCheck": {
+        "TrickShotRight|buff:HeartsBuff": "33/33",
+        "TrickShotRight|damage": "31/31",
+        "TrickShotRight|energy": "36/39",
+        "TrickShotRight|flight:hit": "167/175",
+        "TrickShotRight|flight:other(consistent)": "7/7",
+        "TrickShotRight|flight:rangeEnd": "146/156",
+        "TrickShotRight|heal(support)": "57/58",
+        "TrickShotRight|heal(support, incl. clone)": "3/3"
+      }
+    },
+    {
+      "object": "TrickShotSingleProjectile",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "MirrorImage copy: same script, per-type constants (no Damage/SelfHealing, EnergyGain 0)",
+      "status": "scripted, gated",
+      "checks": 56,
+      "pass": 54,
+      "rate": 96.43,
+      "byCheck": {
+        "TrickShotSingleProjectile|buff:HeartsBuff": "7/7",
+        "TrickShotSingleProjectile|damage": "4/4",
+        "TrickShotSingleProjectile|flight:hit": "13/13",
+        "TrickShotSingleProjectile|flight:other(consistent)": "2/2",
+        "TrickShotSingleProjectile|flight:rangeEnd": "22/23",
+        "TrickShotSingleProjectile|heal(support)": "6/7"
+      }
+    },
+    {
+      "object": "DuplicateTrickShotLeft",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "ThePrestige copy (IsDuplicate, IsUltimate): same script; may hit Zander (OwnerCollisionFilter)",
+      "status": "scripted, gated",
+      "checks": 76,
+      "pass": 74,
+      "rate": 97.37,
+      "byCheck": {
+        "DuplicateTrickShotLeft|buff:HeartsBuff": "6/6",
+        "DuplicateTrickShotLeft|damage": "8/8",
+        "DuplicateTrickShotLeft|energy": "9/9",
+        "DuplicateTrickShotLeft|flight:hit": "21/22",
+        "DuplicateTrickShotLeft|flight:rangeEnd": "19/20",
+        "DuplicateTrickShotLeft|heal(support)": "11/11"
+      }
+    },
+    {
+      "object": "DuplicateTrickShotRight",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "ThePrestige copy: same script",
+      "status": "scripted, gated",
+      "checks": 67,
+      "pass": 66,
+      "rate": 98.51,
+      "byCheck": {
+        "DuplicateTrickShotRight|buff:HeartsBuff": "3/3",
+        "DuplicateTrickShotRight|damage": "7/7",
+        "DuplicateTrickShotRight|energy": "5/5",
+        "DuplicateTrickShotRight|flight:hit": "20/20",
+        "DuplicateTrickShotRight|flight:rangeEnd": "22/22",
+        "DuplicateTrickShotRight|heal(support)": "9/10"
+      }
+    },
+    {
+      "object": "StackedDeckProjectile",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "StackedDeck extra card from the owner: same script",
+      "status": "scripted, partial",
+      "checks": 24,
+      "pass": 21,
+      "rate": 87.5,
+      "byCheck": {
+        "StackedDeckProjectile|buff:HeartsBuff": "2/2",
+        "StackedDeckProjectile|flight:hit": "11/11",
+        "StackedDeckProjectile|flight:rangeEnd": "8/9",
+        "StackedDeckProjectile|heal(support)": "0/2"
+      }
+    },
+    {
+      "object": "StackedDeckLeft",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "StackedDeck MirrorImage pair: same script",
+      "status": "scripted, gated",
+      "checks": 25,
+      "pass": 25,
+      "rate": 100,
+      "byCheck": {
+        "StackedDeckLeft|buff:HeartsBuff": "2/2",
+        "StackedDeckLeft|damage": "1/1",
+        "StackedDeckLeft|flight:hit": "6/6",
+        "StackedDeckLeft|flight:other(consistent)": "5/5",
+        "StackedDeckLeft|flight:rangeEnd": "9/9",
+        "StackedDeckLeft|heal(support)": "2/2"
+      }
+    },
+    {
+      "object": "StackedDeckRight",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "StackedDeck MirrorImage pair: same script",
+      "status": "scripted, gated",
+      "checks": 25,
+      "pass": 25,
+      "rate": 100,
+      "byCheck": {
+        "StackedDeckRight|damage": "2/2",
+        "StackedDeckRight|energy": "1/1",
+        "StackedDeckRight|flight:hit": "6/6",
+        "StackedDeckRight|flight:other(consistent)": "4/4",
+        "StackedDeckRight|flight:rangeEnd": "10/10",
+        "StackedDeckRight|heal(support)": "2/2"
+      }
+    },
+    {
+      "object": "ThreeOfAKindProjectile",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "ThreeOfAKind extra Prestige card: same script (no v410 evidence)",
+      "status": "scripted, no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "HeartsBuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "ally fortify buff (FortifyFactor 0.15 Effects fold, Ticks LastTick 4 s) applied by the card script; HeartRestoration heal unverified",
+      "status": "scripted, gated",
+      "checks": 270,
+      "pass": 263,
+      "rate": 97.41,
+      "byCheck": {
+        "HeartsBuff|support(credit)": "103/108",
+        "recall:HeartsBuff|explained": "160/162"
+      }
+    },
+    {
+      "object": "GrandConjuration",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "pierce/bounce = Projectile; per enemy n: Damage 28*0.6^n, EnergyGain round(10*0.6^n), ArcaneCatalyst, knockback 0.6/0.15 along flight; Prestige duplicate spawn",
+      "status": "scripted, partial",
+      "checks": 141,
+      "pass": 131,
+      "rate": 92.91,
+      "byCheck": {
+        "GrandConjuration|buff:ArcaneCatalyst": "15/15",
+        "GrandConjuration|damage": "15/16",
+        "GrandConjuration|duration:Knockback": "15/15",
+        "GrandConjuration|energy": "15/16",
+        "GrandConjuration|flight:other(consistent)": "17/18",
+        "GrandConjuration|flight:rangeEnd": "9/10",
+        "GrandConjuration|knockback:Knockback": "15/15",
+        "GrandConjuration|knockback:targetWithin0.35": "15/15",
+        "GrandConjuration|spawn:GrandConjurationDuplicate(prestige)": "7/7",
+        "GrandConjuration|spawnDir:GrandConjurationDuplicate(prestige)": "1/7",
+        "GrandConjuration|spawnPos:GrandConjurationDuplicate(prestige)": "7/7"
+      }
+    },
+    {
+      "object": "GrandConjurationDuplicate",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "ThePrestige copy (IsDuplicate): same hit script without energy",
+      "status": "scripted, gated",
+      "checks": 33,
+      "pass": 32,
+      "rate": 96.97,
+      "byCheck": {
+        "GrandConjurationDuplicate|buff:ArcaneCatalyst": "3/3",
+        "GrandConjurationDuplicate|damage": "4/4",
+        "GrandConjurationDuplicate|duration:Knockback": "4/4",
+        "GrandConjurationDuplicate|flight:other(consistent)": "4/4",
+        "GrandConjurationDuplicate|flight:rangeEnd": "2/3",
+        "GrandConjurationDuplicate|knockback:Knockback": "4/4",
+        "GrandConjurationDuplicate|knockback:targetWithin0.35": "4/4",
+        "recall:spawn GrandConjurationDuplicate|explained": "7/7"
+      }
+    },
+    {
+      "object": "ArcaneCatalyst",
+      "family": "Effects",
+      "decision": "exception",
+      "mechanism": "debuff 2.5 s applied by GrandConjuration / LeadAstray; AmplifyFactor 0.15: Zander hits x1.15 (ZanderData.Dmg) and other attackers\u0027 extra 15% credited to his Damage stat",
+      "status": "exception, gated",
+      "checks": 42,
+      "pass": 41,
+      "rate": 97.62,
+      "byCheck": {
+        "ArcaneCatalyst|damage(amplify credit)": "14/15",
+        "recall:ArcaneCatalyst|explained": "27/27"
+      }
+    },
+    {
+      "object": "SheepTrick",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "throw landing (removal) : enemies within Radius 1.75 -\u003e SheepTrickDebuff 2.2 s, EnergyGain 6 per target",
+      "status": "scripted, gated",
+      "checks": 26,
+      "pass": 26,
+      "rate": 100,
+      "byCheck": {
+        "SheepTrick|buff:SheepTrickDebuff": "10/10",
+        "SheepTrick|duration:SheepTrickDebuff": "10/10",
+        "SheepTrick|energy": "6/6"
+      }
+    },
+    {
+      "object": "SheepTrickDebuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "polymorph (BuffSystem Duration + DestroyOnDamage 20); LeadAstray ArcaneCatalyst on break",
+      "status": "scripted, gated",
+      "checks": 20,
+      "pass": 19,
+      "rate": 95,
+      "byCheck": {
+        "SheepTrickDebuff|buff:ArcaneCatalyst": "9/9",
+        "recall:SheepTrickDebuff|explained": "10/11"
+      }
+    },
+    {
+      "object": "MirrorImageMoveBuff",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "TravelBuff = Movement; landing: MirrorImageThrow at StartPosition",
+      "status": "scripted, gated",
+      "checks": 60,
+      "pass": 60,
+      "rate": 100,
+      "byCheck": {
+        "MirrorImageMoveBuff|spawn:MirrorImageThrow": "20/20",
+        "MirrorImageMoveBuff|spawnPos:MirrorImageThrow": "20/20",
+        "recall:spawn MirrorImageThrow|explained": "20/20"
+      }
+    },
+    {
+      "object": "MirrorImageThrow",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "Throw (0 flight, removed spawn+1): MirrorImage (Health 30, Duration 4) + MirrorImageTextBuff; StackedDeck buff on the owner",
+      "status": "scripted, gated",
+      "checks": 218,
+      "pass": 218,
+      "rate": 100,
+      "byCheck": {
+        "MirrorImageThrow|buff:StackedDeckBuff": "19/19",
+        "MirrorImageThrow|spawn:MirrorImage": "20/20",
+        "MirrorImageThrow|spawn:MirrorImageTextBuff": "20/20",
+        "MirrorImageThrow|spawnDuration:MirrorImage": "20/20",
+        "MirrorImageThrow|spawnDuration:MirrorImageTextBuff": "20/20",
+        "MirrorImageThrow|spawnHealth:MirrorImage": "20/20",
+        "MirrorImageThrow|spawnPos:MirrorImage": "20/20",
+        "MirrorImageThrow|spawnTarget:MirrorImage": "20/20",
+        "recall:StackedDeckBuff|explained": "19/19",
+        "recall:spawn MirrorImageTextBuff|explained": "20/20",
+        "recall:spawn MirrorImage|explained": "20/20"
+      }
+    },
+    {
+      "object": "MirrorImage",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "clone ledger for volleys; spawn knockback KnocbackRadius 2 (1.2/0.2, switch); Living target of cards",
+      "status": "scripted, no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "StackedDeckBuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "rite buff (Duration 3) from MirrorImageThrow; consumed by the next volley",
+      "status": "scripted, gated",
+      "checks": 20,
+      "pass": 20,
+      "rate": 100,
+      "byCheck": {
+        "recall:consume StackedDeckBuff|explained": "20/20"
+      }
+    },
+    {
+      "object": "ThePrestigeThrow",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "Throw (0 flight): ThePrestige (Health 50, Duration 6) + ThePrestigeTextBuff at TargetPosition",
+      "status": "scripted, gated",
+      "checks": 72,
+      "pass": 72,
+      "rate": 100,
+      "byCheck": {
+        "ThePrestigeThrow|spawn:ThePrestige": "8/8",
+        "ThePrestigeThrow|spawn:ThePrestigeTextBuff": "8/8",
+        "ThePrestigeThrow|spawnDuration:ThePrestige": "8/8",
+        "ThePrestigeThrow|spawnDuration:ThePrestigeTextBuff": "8/8",
+        "ThePrestigeThrow|spawnHealth:ThePrestige": "8/8",
+        "ThePrestigeThrow|spawnPos:ThePrestige": "8/8",
+        "ThePrestigeThrow|spawnTarget:ThePrestige": "8/8",
+        "recall:spawn ThePrestigeTextBuff|explained": "8/8",
+        "recall:spawn ThePrestige|explained": "8/8"
+      }
+    },
+    {
+      "object": "ThePrestige",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "clone ledger: copies Trick Shot (DuplicateTrickShot pair), Grand Conjuration (duplicate); spawn knockback 2/0.3 within KnocbackRadius 2",
+      "status": "scripted, gated",
+      "checks": 3,
+      "pass": 3,
+      "rate": 100,
+      "byCheck": {
+        "ThePrestige|buff:Stun": "1/1",
+        "ThePrestige|damage": "1/1",
+        "ThePrestige|duration:Stun": "1/1"
+      }
+    },
+    {
+      "object": "PortalThrow",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "Throw 0.1 s: PortalArea at TargetPosition",
+      "status": "scripted, gated",
+      "checks": 48,
+      "pass": 48,
+      "rate": 100,
+      "byCheck": {
+        "PortalThrow|spawn:PortalArea": "16/16",
+        "PortalThrow|spawnPos:PortalArea": "16/16",
+        "recall:spawn PortalArea|explained": "16/16"
+      }
+    },
+    {
+      "object": "PortalArea",
+      "family": "(none)",
+      "decision": "script",
+      "mechanism": "occupancy: nearest unvisited ally within Radius 1.6 -\u003e PortalBuff; inactive 1.2 s after each entry",
+      "status": "scripted, partial",
+      "checks": 32,
+      "pass": 30,
+      "rate": 93.75,
+      "byCheck": {
+        "PortalArea|buff:PortalBuff": "15/16",
+        "recall:PortalBuff|explained": "15/16"
+      }
+    },
+    {
+      "object": "PortalBuff",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "TravelBuff (Movement exception: PreWait 1 s); landing: Showdown CardShieldBuff + Shield 12",
+      "status": "scripted, gated",
+      "checks": 32,
+      "pass": 32,
+      "rate": 100,
+      "byCheck": {
+        "PortalBuff|buff:CardShieldBuff": "16/16",
+        "PortalBuff|shield": "16/16"
+      }
+    },
+    {
+      "object": "CardShieldBuff",
+      "family": "Effects",
+      "decision": "generic",
+      "mechanism": "shield buff (Duration 3, MaxShield 40); amount from the Showdown Shield effect; absorbed damage credited to Support",
+      "status": "generic, gated",
+      "checks": 21,
+      "pass": 21,
+      "rate": 100,
+      "byCheck": {
+        "CardShieldBuff|support(credit)": "5/5",
+        "recall:CardShieldBuff|explained": "16/16"
+      }
+    },
+    {
+      "object": "RabbitFormBuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "self haste 0.8 (Effects fold); spawn knockback 2/0.2 within KnockbackRadius 2.5",
+      "status": "scripted, gated",
+      "checks": 4,
+      "pass": 4,
+      "rate": 100,
+      "byCheck": {
+        "RabbitFormBuff|buff:HeartsBuff": "1/1",
+        "RabbitFormBuff|duration:Knockback": "1/1",
+        "RabbitFormBuff|knockback:Knockback": "1/1",
+        "RabbitFormBuff|knockback:targetWithin0.35": "1/1"
+      }
+    },
+    {
+      "object": "PoofExplosion",
+      "family": "(none)",
+      "decision": "script",
+      "mechanism": "Poof rite explosion: Damage 15 + Stun 0.75 within 2.2 (no v410 evidence)",
+      "status": "scripted, no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "PoofExplosionUltimate",
+      "family": "(none)",
+      "decision": "script",
+      "mechanism": "Poof rite (Prestige): Damage 20 + Stun 1 within 2.5 (no v410 evidence)",
+      "status": "scripted, no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    }
+  ],
+  "riteTable": [
+    {
+      "rite": "StackedDeckUpgrade",
+      "decision": "script",
+      "mechanism": "TrickShotSpawnScript (+StackedDeckProjectile, consume) + MirrorImageThrowScript (StackedDeckBuff 3 s) + image StackedDeck pair"
+    },
+    {
+      "rite": "ShowdownUpgrade",
+      "decision": "script",
+      "mechanism": "PortalBuffScript: CardShieldBuff + ShieldValue 12 on landing"
+    },
+    {
+      "rite": "PhantasmagoriaUpgrade",
+      "decision": "script",
+      "mechanism": "MirrorImageThrowScript: clone Health +12, Duration +2"
+    },
+    {
+      "rite": "LastingFormUpgrade",
+      "decision": "script",
+      "mechanism": "SheepTrickScript: +BonusDuration 0.5 vs Catalyst carriers (unverified)"
+    },
+    {
+      "rite": "BunnyHopUpgrade",
+      "decision": "generic",
+      "mechanism": "Rites slot swap RabbitForm -\u003e RabbitKick"
+    },
+    {
+      "rite": "AceUpTheSleeveUpgrade",
+      "decision": "exception",
+      "mechanism": "Grand Conjuration cooldown -6 s on a portal travel (CooldownReduction; cooldowns are not on the wire)"
+    },
+    {
+      "rite": "AwestruckUpgrade",
+      "decision": "script",
+      "mechanism": "GrandConjurationScript: BuffType 2046833332 for 1.7 s per hit"
+    },
+    {
+      "rite": "PoofUpgrade",
+      "decision": "script",
+      "mechanism": "PoofScript (explosion object); clone end -\u003e explosion spawn is a host CreateObject (unverified)"
+    },
+    {
+      "rite": "LeadAstrayUpgrade",
+      "decision": "script",
+      "mechanism": "SheepTrickDebuffScript: ArcaneCatalyst on break"
+    },
+    {
+      "rite": "LateToTheShowUpgrade",
+      "decision": "script",
+      "mechanism": "PortalBuffScript: haste BuffType 2 s (unverified)"
+    },
+    {
+      "rite": "TheBigStageUpgrade",
+      "decision": "generic",
+      "mechanism": "Rites slot swap + AreaBonusFactor (Rites library)"
+    },
+    {
+      "rite": "HeartRestorationUpgrade",
+      "decision": "script",
+      "mechanism": "HeartsBuffScript: Healing 4 on LastTick (unverified)"
+    },
+    {
+      "rite": "ThreeOfAKindUpgrade",
+      "decision": "script",
+      "mechanism": "TrickShotSpawnScript: Prestige ExtraProjectile (unverified)"
+    },
+    {
+      "rite": "AroundTheWorldUpgrade",
+      "decision": "generic",
+      "mechanism": "Rites slot swap Portal -\u003e PortalAroundTheWorld (+RangeBonus)"
+    },
+    {
+      "rite": "ArcaneShenanigansUpgrade",
+      "decision": "generic",
+      "mechanism": "Projectile library bounce (BounceDirections 16) + Rites RangeFactor 0.15 (GrandConjuration 11.5)"
+    },
+    {
+      "rite": "TransformationSicknessUpgrade",
+      "decision": "exception",
+      "mechanism": "SheepTrickDebuff slow 0.2 after the polymorph (Effects; no v410 evidence)"
+    }
+  ],
+  "otherObjects": [
+    {
+      "object": "TrickShotAbility",
+      "family": "Cast",
+      "decision": "generic",
+      "evidence": "cast pipeline (CastObject TrickShotSpawn)"
+    },
+    {
+      "object": "GrandConjurationAbility",
+      "family": "Cast",
+      "decision": "generic",
+      "evidence": "cast pipeline"
+    },
+    {
+      "object": "MirrorImageAbility",
+      "family": "Cast",
+      "decision": "generic",
+      "evidence": "cast pipeline (CastObject MirrorImageMoveBuff)"
+    },
+    {
+      "object": "PortalAbility",
+      "family": "Cast",
+      "decision": "generic",
+      "evidence": "cast pipeline (CastObject PortalThrow)"
+    },
+    {
+      "object": "SheepTrickAbility",
+      "family": "Cast",
+      "decision": "generic",
+      "evidence": "cast pipeline"
+    },
+    {
+      "object": "RabbitFormAbility",
+      "family": "Cast",
+      "decision": "generic",
+      "evidence": "cast pipeline (CastObject RabbitFormBuff)"
+    },
+    {
+      "object": "SpotlightAbility",
+      "family": "Cast",
+      "decision": "generic",
+      "evidence": "EX Grand Conjuration slot; no v410 casts"
+    },
+    {
+      "object": "ThePrestigeAbility",
+      "family": "Cast",
+      "decision": "generic",
+      "evidence": "ultimate (EnergyCost 100)"
+    },
+    {
+      "object": "PortalRecastAbility",
+      "family": "Cast",
+      "decision": "exception",
+      "evidence": "recast slot swap via PortalArea RecastBuff (not in v410)"
+    },
+    {
+      "object": "PortalRecastBuff",
+      "family": "Effects",
+      "decision": "exception",
+      "evidence": "RecastBuff; no v410 evidence"
+    },
+    {
+      "object": "PortalRecast",
+      "family": "(none)",
+      "decision": "exception",
+      "evidence": "recast object (MoveIllusionType PortalIllusionBuff): moves the MirrorImage through the portal; no v410 evidence"
+    },
+    {
+      "object": "PortalIllusionBuff",
+      "family": "Movement",
+      "decision": "exception",
+      "evidence": "clone TravelBuff through the portal (UseOwnerStartPosition); no v410 evidence"
+    },
+    {
+      "object": "IllusionHideBuff",
+      "family": "Effects",
+      "decision": "generic",
+      "evidence": "presentation; no v410 evidence"
+    },
+    {
+      "object": "PortalBuffExtended",
+      "family": "Movement",
+      "decision": "generic",
+      "evidence": "AroundTheWorld variant TravelBuff (MaxRange 9.6); PortalBuffScript drives its landing"
+    },
+    {
+      "object": "PortalAroundTheWorldAbility",
+      "family": "Cast",
+      "decision": "generic",
+      "evidence": "Rites slot swap"
+    },
+    {
+      "object": "PortalAroundTheWorldThrow",
+      "family": "Strikes",
+      "decision": "script",
+      "evidence": "PortalThrowScript (MaxRange 10.8)"
+    },
+    {
+      "object": "SpotlightThrow",
+      "family": "Strikes",
+      "decision": "generic",
+      "evidence": "EX throw: knockback 2.25/0.35 + Slow 1.5 in Radius 2.2 (data vocabulary); SpotlightArea spawn; no v410 casts"
+    },
+    {
+      "object": "SpotlightArea",
+      "family": "(none)",
+      "decision": "generic",
+      "evidence": "Ticks healing area (Healing 6 / 4 ticks, Radius 2.2); no v410 evidence"
+    },
+    {
+      "object": "MindgameAbility",
+      "family": "Cast",
+      "decision": "generic",
+      "evidence": "EX slot of Mirror Image in older data; no v410 casts"
+    },
+    {
+      "object": "MindgameThrow",
+      "family": "Strikes",
+      "decision": "exception",
+      "evidence": "Mindgame clone spawner (MindgameIllusion2); no v410 evidence"
+    },
+    {
+      "object": "MindgameMoveBuff",
+      "family": "Movement",
+      "decision": "exception",
+      "evidence": "TravelBuff with AreaRadius damage; no v410 evidence"
+    },
+    {
+      "object": "MindgameMoveBuffSelf",
+      "family": "Movement",
+      "decision": "exception",
+      "evidence": "self variant; no v410 evidence"
+    },
+    {
+      "object": "MindgameIllusion2",
+      "family": "Effects",
+      "decision": "exception",
+      "evidence": "MirrorImage subtype; CloneScript-compatible; no v410 evidence"
+    },
+    {
+      "object": "MirrorImageTextBuff",
+      "family": "Effects",
+      "decision": "generic",
+      "evidence": "presentation buff on the clone; spawned by MirrorImageThrowScript (spawn checks)"
+    },
+    {
+      "object": "ThePrestigeTextBuff",
+      "family": "Effects",
+      "decision": "generic",
+      "evidence": "presentation buff on the clone; spawned by ThePrestigeThrowScript (spawn checks)"
+    },
+    {
+      "object": "SheepTrickTheBigStageAbility",
+      "family": "Cast",
+      "decision": "generic",
+      "evidence": "TheBigStage slot swap"
+    },
+    {
+      "object": "SheepTrickTheBigStage",
+      "family": "Strikes",
+      "decision": "script",
+      "evidence": "SheepTrickScript (Radius 1.925)"
+    },
+    {
+      "object": "RabbitKickAbility",
+      "family": "Cast",
+      "decision": "generic",
+      "evidence": "BunnyHop slot swap"
+    },
+    {
+      "object": "RabbitKick",
+      "family": "Movement",
+      "decision": "exception",
+      "evidence": "Dash with launch (LaunchSpell RabbitKickLaunch), wall stun; no v410 evidence"
+    },
+    {
+      "object": "RabbitKickLaunch",
+      "family": "Movement",
+      "decision": "exception",
+      "evidence": "TravelBuff launch on the kicked target; no v410 evidence"
+    },
+    {
+      "object": "ArcaneSurge",
+      "family": "Projectile",
+      "decision": "generic",
+      "evidence": "Old\\ArcaneSurge (unused kit generation; not in the v410 loadout)"
+    },
+    {
+      "object": "ArcaneSurgeDuplicate",
+      "family": "Projectile",
+      "decision": "generic",
+      "evidence": "Old\\ArcaneSurge"
+    },
+    {
+      "object": "ArcaneSurgeSelfKnockback",
+      "family": "Movement",
+      "decision": "generic",
+      "evidence": "Old\\ArcaneSurge"
+    },
+    {
+      "object": "ArcaneSurgeAbility",
+      "family": "Cast",
+      "decision": "generic",
+      "evidence": "Old\\ArcaneSurge"
+    }
+  ],
+  "checks": {
+    "(mixed)|damage": {
+      "n": 52,
+      "pass": 51,
+      "rate": 98.08
+    },
+    "(mixed)|energy": {
+      "n": 63,
+      "pass": 56,
+      "rate": 88.89
+    },
+    "(mixed)|heal(support)": {
+      "n": 118,
+      "pass": 110,
+      "rate": 93.22
+    },
+    "(mixed)|heal(support, incl. clone)": {
+      "n": 7,
+      "pass": 5,
+      "rate": 71.43
+    },
+    "(mixed)|heal(support, with credit)": {
+      "n": 4,
+      "pass": 3,
+      "rate": 75
+    },
+    "(mixed)|support(credit)": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "(none predicted)|damage": {
+      "n": 1,
+      "pass": 0,
+      "rate": 0
+    },
+    "(none predicted)|energy": {
+      "n": 64,
+      "pass": 0,
+      "rate": 0
+    },
+    "(none predicted)|heal(support)": {
+      "n": 2,
+      "pass": 0,
+      "rate": 0
+    },
+    "(not visible to the recorder)|MirrorImageThrow buff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(not visible to the recorder)|TrickShotLeft buff": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "(not visible to the recorder)|TrickShotRight buff": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "(same-tick reapplication)|DuplicateTrickShotRight HeartsBuff": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "(same-tick reapplication)|SheepTrickDebuff ArcaneCatalyst": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(same-tick reapplication)|StackedDeckProjectile HeartsBuff": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "(same-tick reapplication)|StackedDeckRight HeartsBuff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(same-tick reapplication)|TrickShotRight HeartsBuff": {
+      "n": 57,
+      "pass": 57,
+      "rate": 100
+    },
+    "(target killed by the hit)|SheepTrickDebuff buff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "ArcaneCatalyst|damage(amplify credit)": {
+      "n": 15,
+      "pass": 14,
+      "rate": 93.33
+    },
+    "CardShieldBuff|support(credit)": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "DuplicateTrickShotLeft|buff:HeartsBuff": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "DuplicateTrickShotLeft|damage": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "DuplicateTrickShotLeft|energy": {
+      "n": 9,
+      "pass": 9,
+      "rate": 100
+    },
+    "DuplicateTrickShotLeft|flight:hit": {
+      "n": 22,
+      "pass": 21,
+      "rate": 95.45
+    },
+    "DuplicateTrickShotLeft|flight:rangeEnd": {
+      "n": 20,
+      "pass": 19,
+      "rate": 95
+    },
+    "DuplicateTrickShotLeft|heal(support)": {
+      "n": 11,
+      "pass": 11,
+      "rate": 100
+    },
+    "DuplicateTrickShotRight|buff:HeartsBuff": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "DuplicateTrickShotRight|damage": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "DuplicateTrickShotRight|energy": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "DuplicateTrickShotRight|flight:hit": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "DuplicateTrickShotRight|flight:rangeEnd": {
+      "n": 22,
+      "pass": 22,
+      "rate": 100
+    },
+    "DuplicateTrickShotRight|heal(support)": {
+      "n": 10,
+      "pass": 9,
+      "rate": 90
+    },
+    "GrandConjurationDuplicate|buff:ArcaneCatalyst": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "GrandConjurationDuplicate|damage": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "GrandConjurationDuplicate|duration:Knockback": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "GrandConjurationDuplicate|flight:other(consistent)": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "GrandConjurationDuplicate|flight:rangeEnd": {
+      "n": 3,
+      "pass": 2,
+      "rate": 66.67
+    },
+    "GrandConjurationDuplicate|knockback:Knockback": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "GrandConjurationDuplicate|knockback:targetWithin0.35": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "GrandConjuration|buff:ArcaneCatalyst": {
+      "n": 15,
+      "pass": 15,
+      "rate": 100
+    },
+    "GrandConjuration|damage": {
+      "n": 16,
+      "pass": 15,
+      "rate": 93.75
+    },
+    "GrandConjuration|duration:Knockback": {
+      "n": 15,
+      "pass": 15,
+      "rate": 100
+    },
+    "GrandConjuration|energy": {
+      "n": 16,
+      "pass": 15,
+      "rate": 93.75
+    },
+    "GrandConjuration|flight:other(consistent)": {
+      "n": 18,
+      "pass": 17,
+      "rate": 94.44
+    },
+    "GrandConjuration|flight:rangeEnd": {
+      "n": 10,
+      "pass": 9,
+      "rate": 90
+    },
+    "GrandConjuration|knockback:Knockback": {
+      "n": 15,
+      "pass": 15,
+      "rate": 100
+    },
+    "GrandConjuration|knockback:targetWithin0.35": {
+      "n": 15,
+      "pass": 15,
+      "rate": 100
+    },
+    "GrandConjuration|spawn:GrandConjurationDuplicate(prestige)": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "GrandConjuration|spawnDir:GrandConjurationDuplicate(prestige)": {
+      "n": 7,
+      "pass": 1,
+      "rate": 14.29
+    },
+    "GrandConjuration|spawnPos:GrandConjurationDuplicate(prestige)": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "HeartsBuff|support(credit)": {
+      "n": 108,
+      "pass": 103,
+      "rate": 95.37
+    },
+    "MirrorImageMoveBuff|spawn:MirrorImageThrow": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "MirrorImageMoveBuff|spawnPos:MirrorImageThrow": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "MirrorImageThrow|buff:StackedDeckBuff": {
+      "n": 19,
+      "pass": 19,
+      "rate": 100
+    },
+    "MirrorImageThrow|spawn:MirrorImage": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "MirrorImageThrow|spawn:MirrorImageTextBuff": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "MirrorImageThrow|spawnDuration:MirrorImage": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "MirrorImageThrow|spawnDuration:MirrorImageTextBuff": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "MirrorImageThrow|spawnHealth:MirrorImage": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "MirrorImageThrow|spawnPos:MirrorImage": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "MirrorImageThrow|spawnTarget:MirrorImage": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "PortalArea|buff:PortalBuff": {
+      "n": 16,
+      "pass": 15,
+      "rate": 93.75
+    },
+    "PortalBuff|buff:CardShieldBuff": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "PortalBuff|shield": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "PortalThrow|spawn:PortalArea": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "PortalThrow|spawnPos:PortalArea": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "RabbitFormBuff|buff:HeartsBuff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "RabbitFormBuff|duration:Knockback": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "RabbitFormBuff|knockback:Knockback": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "RabbitFormBuff|knockback:targetWithin0.35": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "SheepTrickDebuff (end kind)|Broken": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "SheepTrickDebuff (end kind)|Expired": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "SheepTrickDebuff|buff:ArcaneCatalyst": {
+      "n": 9,
+      "pass": 9,
+      "rate": 100
+    },
+    "SheepTrick|buff:SheepTrickDebuff": {
+      "n": 10,
+      "pass": 10,
+      "rate": 100
+    },
+    "SheepTrick|duration:SheepTrickDebuff": {
+      "n": 10,
+      "pass": 10,
+      "rate": 100
+    },
+    "SheepTrick|energy": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "StackedDeckLeft|buff:HeartsBuff": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "StackedDeckLeft|damage": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "StackedDeckLeft|flight:hit": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "StackedDeckLeft|flight:other(consistent)": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "StackedDeckLeft|flight:rangeEnd": {
+      "n": 9,
+      "pass": 9,
+      "rate": 100
+    },
+    "StackedDeckLeft|heal(support)": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "StackedDeckProjectile|buff:HeartsBuff": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "StackedDeckProjectile|flight:hit": {
+      "n": 11,
+      "pass": 11,
+      "rate": 100
+    },
+    "StackedDeckProjectile|flight:rangeEnd": {
+      "n": 9,
+      "pass": 8,
+      "rate": 88.89
+    },
+    "StackedDeckProjectile|heal(support)": {
+      "n": 2,
+      "pass": 0,
+      "rate": 0
+    },
+    "StackedDeckRight|damage": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "StackedDeckRight|energy": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "StackedDeckRight|flight:hit": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "StackedDeckRight|flight:other(consistent)": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "StackedDeckRight|flight:rangeEnd": {
+      "n": 10,
+      "pass": 10,
+      "rate": 100
+    },
+    "StackedDeckRight|heal(support)": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "ThePrestigeThrow|spawn:ThePrestige": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "ThePrestigeThrow|spawn:ThePrestigeTextBuff": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "ThePrestigeThrow|spawnDuration:ThePrestige": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "ThePrestigeThrow|spawnDuration:ThePrestigeTextBuff": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "ThePrestigeThrow|spawnHealth:ThePrestige": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "ThePrestigeThrow|spawnPos:ThePrestige": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "ThePrestigeThrow|spawnTarget:ThePrestige": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "ThePrestige|buff:Stun": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "ThePrestige|damage": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "ThePrestige|duration:Stun": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "TrickShotLeft|buff:HeartsBuff": {
+      "n": 106,
+      "pass": 106,
+      "rate": 100
+    },
+    "TrickShotLeft|damage": {
+      "n": 43,
+      "pass": 42,
+      "rate": 97.67
+    },
+    "TrickShotLeft|energy": {
+      "n": 55,
+      "pass": 54,
+      "rate": 98.18
+    },
+    "TrickShotLeft|flight:hit": {
+      "n": 203,
+      "pass": 196,
+      "rate": 96.55
+    },
+    "TrickShotLeft|flight:other(consistent)": {
+      "n": 9,
+      "pass": 8,
+      "rate": 88.89
+    },
+    "TrickShotLeft|flight:rangeEnd": {
+      "n": 126,
+      "pass": 121,
+      "rate": 96.03
+    },
+    "TrickShotLeft|heal(support)": {
+      "n": 91,
+      "pass": 90,
+      "rate": 98.9
+    },
+    "TrickShotLeft|heal(support, incl. clone)": {
+      "n": 1,
+      "pass": 0,
+      "rate": 0
+    },
+    "TrickShotRight|buff:HeartsBuff": {
+      "n": 33,
+      "pass": 33,
+      "rate": 100
+    },
+    "TrickShotRight|damage": {
+      "n": 31,
+      "pass": 31,
+      "rate": 100
+    },
+    "TrickShotRight|energy": {
+      "n": 39,
+      "pass": 36,
+      "rate": 92.31
+    },
+    "TrickShotRight|flight:hit": {
+      "n": 175,
+      "pass": 167,
+      "rate": 95.43
+    },
+    "TrickShotRight|flight:other(consistent)": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "TrickShotRight|flight:rangeEnd": {
+      "n": 156,
+      "pass": 146,
+      "rate": 93.59
+    },
+    "TrickShotRight|heal(support)": {
+      "n": 58,
+      "pass": 57,
+      "rate": 98.28
+    },
+    "TrickShotRight|heal(support, incl. clone)": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "TrickShotSingleProjectile|buff:HeartsBuff": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "TrickShotSingleProjectile|damage": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "TrickShotSingleProjectile|flight:hit": {
+      "n": 13,
+      "pass": 13,
+      "rate": 100
+    },
+    "TrickShotSingleProjectile|flight:other(consistent)": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "TrickShotSingleProjectile|flight:rangeEnd": {
+      "n": 23,
+      "pass": 22,
+      "rate": 95.65
+    },
+    "TrickShotSingleProjectile|heal(support)": {
+      "n": 7,
+      "pass": 6,
+      "rate": 85.71
+    },
+    "TrickShotSpawn|consume:StackedDeckBuff": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "TrickShotSpawn|spawn:DuplicateTrickShotLeft(prestige)": {
+      "n": 42,
+      "pass": 42,
+      "rate": 100
+    },
+    "TrickShotSpawn|spawn:DuplicateTrickShotRight(prestige)": {
+      "n": 42,
+      "pass": 42,
+      "rate": 100
+    },
+    "TrickShotSpawn|spawn:StackedDeckLeft(image)": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "TrickShotSpawn|spawn:StackedDeckProjectile": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "TrickShotSpawn|spawn:StackedDeckRight(image)": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "TrickShotSpawn|spawn:TrickShotLeft": {
+      "n": 338,
+      "pass": 338,
+      "rate": 100
+    },
+    "TrickShotSpawn|spawn:TrickShotRight": {
+      "n": 338,
+      "pass": 338,
+      "rate": 100
+    },
+    "TrickShotSpawn|spawn:TrickShotSingleProjectile(image)": {
+      "n": 40,
+      "pass": 38,
+      "rate": 95
+    },
+    "TrickShotSpawn|spawnDir:DuplicateTrickShotLeft(prestige)": {
+      "n": 42,
+      "pass": 8,
+      "rate": 19.05
+    },
+    "TrickShotSpawn|spawnDir:DuplicateTrickShotRight(prestige)": {
+      "n": 42,
+      "pass": 8,
+      "rate": 19.05
+    },
+    "TrickShotSpawn|spawnDir:StackedDeckLeft(image)": {
+      "n": 20,
+      "pass": 9,
+      "rate": 45
+    },
+    "TrickShotSpawn|spawnDir:StackedDeckProjectile": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "TrickShotSpawn|spawnDir:StackedDeckRight(image)": {
+      "n": 20,
+      "pass": 9,
+      "rate": 45
+    },
+    "TrickShotSpawn|spawnDir:TrickShotLeft": {
+      "n": 338,
+      "pass": 338,
+      "rate": 100
+    },
+    "TrickShotSpawn|spawnDir:TrickShotRight": {
+      "n": 338,
+      "pass": 338,
+      "rate": 100
+    },
+    "TrickShotSpawn|spawnDir:TrickShotSingleProjectile(image)": {
+      "n": 38,
+      "pass": 19,
+      "rate": 50
+    },
+    "TrickShotSpawn|spawnPos:DuplicateTrickShotLeft(prestige)": {
+      "n": 42,
+      "pass": 41,
+      "rate": 97.62
+    },
+    "TrickShotSpawn|spawnPos:DuplicateTrickShotRight(prestige)": {
+      "n": 42,
+      "pass": 41,
+      "rate": 97.62
+    },
+    "TrickShotSpawn|spawnPos:StackedDeckLeft(image)": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "TrickShotSpawn|spawnPos:StackedDeckProjectile": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "TrickShotSpawn|spawnPos:StackedDeckRight(image)": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "TrickShotSpawn|spawnPos:TrickShotLeft": {
+      "n": 338,
+      "pass": 338,
+      "rate": 100
+    },
+    "TrickShotSpawn|spawnPos:TrickShotRight": {
+      "n": 338,
+      "pass": 338,
+      "rate": 100
+    },
+    "TrickShotSpawn|spawnPos:TrickShotSingleProjectile(image)": {
+      "n": 38,
+      "pass": 35,
+      "rate": 92.11
+    },
+    "recall:ArcaneCatalyst|explained": {
+      "n": 27,
+      "pass": 27,
+      "rate": 100
+    },
+    "recall:CardShieldBuff|explained": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "recall:HeartsBuff|explained": {
+      "n": 162,
+      "pass": 160,
+      "rate": 98.77
+    },
+    "recall:Knockback|explained": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "recall:PortalBuff|explained": {
+      "n": 16,
+      "pass": 15,
+      "rate": 93.75
+    },
+    "recall:SheepTrickDebuff|explained": {
+      "n": 11,
+      "pass": 10,
+      "rate": 90.91
+    },
+    "recall:Slow|explained": {
+      "n": 2,
+      "pass": 0,
+      "rate": 0
+    },
+    "recall:StackedDeckBuff|explained": {
+      "n": 19,
+      "pass": 19,
+      "rate": 100
+    },
+    "recall:Stun|explained": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "recall:consume StackedDeckBuff|explained": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "recall:spawn DuplicateTrickShotLeft|explained": {
+      "n": 42,
+      "pass": 42,
+      "rate": 100
+    },
+    "recall:spawn DuplicateTrickShotRight|explained": {
+      "n": 42,
+      "pass": 42,
+      "rate": 100
+    },
+    "recall:spawn GrandConjurationDuplicate|explained": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "recall:spawn MirrorImageTextBuff|explained": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "recall:spawn MirrorImageThrow|explained": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "recall:spawn MirrorImage|explained": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "recall:spawn PortalArea|explained": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "recall:spawn StackedDeckLeft|explained": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "recall:spawn StackedDeckProjectile|explained": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "recall:spawn StackedDeckRight|explained": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "recall:spawn ThePrestigeTextBuff|explained": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "recall:spawn ThePrestige|explained": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "recall:spawn TrickShotLeft|explained": {
+      "n": 338,
+      "pass": 338,
+      "rate": 100
+    },
+    "recall:spawn TrickShotRight|explained": {
+      "n": 338,
+      "pass": 338,
+      "rate": 100
+    },
+    "recall:spawn TrickShotSingleProjectile|explained": {
+      "n": 38,
+      "pass": 38,
+      "rate": 100
+    }
+  },
+  "distributions": {
+    "GrandConjuration knockback TargetPosition error (m)": {
+      "n": 15,
+      "p10": 0.004,
+      "p25": 0.008,
+      "median": 0.021,
+      "p75": 0.03,
+      "p90": 0.078,
+      "max": 0.085
+    },
+    "GrandConjuration knockback TargetPosition error without input influence (m)": {
+      "n": 15,
+      "p10": 0.012,
+      "p25": 0.293,
+      "median": 0.298,
+      "p75": 0.301,
+      "p90": 0.308,
+      "max": 0.308
+    },
+    "GrandConjuration knockback |TargetPosition - P0post| (m)": {
+      "n": 15,
+      "p10": 0.505,
+      "p25": 0.592,
+      "median": 0.77,
+      "p75": 0.874,
+      "p90": 0.887,
+      "max": 0.898
+    },
+    "GrandConjuration spawn GrandConjurationDuplicate (prestige) direction error (deg)": {
+      "n": 7,
+      "p10": 2.112,
+      "p25": 3.036,
+      "median": 4.234,
+      "p75": 11.573,
+      "p90": 12.145,
+      "max": 12.145
+    },
+    "GrandConjuration spawn GrandConjurationDuplicate (prestige) position error (m)": {
+      "n": 7,
+      "p10": 0.02,
+      "p25": 0.028,
+      "median": 0.039,
+      "p75": 0.108,
+      "p90": 0.117,
+      "max": 0.117
+    },
+    "GrandConjurationDuplicate knockback TargetPosition error (m)": {
+      "n": 4,
+      "p10": 0.009,
+      "p25": 0.011,
+      "median": 0.026,
+      "p75": 0.034,
+      "p90": 0.034,
+      "max": 0.034
+    },
+    "GrandConjurationDuplicate knockback TargetPosition error without input influence (m)": {
+      "n": 4,
+      "p10": 0.009,
+      "p25": 0.299,
+      "median": 0.308,
+      "p75": 0.308,
+      "p90": 0.308,
+      "max": 0.308
+    },
+    "GrandConjurationDuplicate knockback |TargetPosition - P0post| (m)": {
+      "n": 4,
+      "p10": 0.565,
+      "p25": 0.591,
+      "median": 0.696,
+      "p75": 0.714,
+      "p90": 0.714,
+      "max": 0.714
+    },
+    "MirrorImageMoveBuff spawn MirrorImageThrow (clone spawner) position error (m)": {
+      "n": 20,
+      "p10": 0,
+      "p25": 0,
+      "median": 0,
+      "p75": 0,
+      "p90": 0,
+      "max": 0
+    },
+    "MirrorImageThrow spawn MirrorImage (clone) position error (m)": {
+      "n": 20,
+      "p10": 0,
+      "p25": 0,
+      "median": 0,
+      "p75": 0,
+      "p90": 0,
+      "max": 0
+    },
+    "PortalThrow spawn PortalArea (portal) position error (m)": {
+      "n": 16,
+      "p10": 0.001,
+      "p25": 0.005,
+      "median": 0.009,
+      "p75": 0.01,
+      "p90": 0.011,
+      "max": 0.011
+    },
+    "RabbitFormBuff knockback TargetPosition error (m)": {
+      "n": 1,
+      "p10": 0.313,
+      "p25": 0.313,
+      "median": 0.313,
+      "p75": 0.313,
+      "p90": 0.313,
+      "max": 0.313
+    },
+    "RabbitFormBuff knockback TargetPosition error without input influence (m)": {
+      "n": 1,
+      "p10": 0.296,
+      "p25": 0.296,
+      "median": 0.296,
+      "p75": 0.296,
+      "p90": 0.296,
+      "max": 0.296
+    },
+    "RabbitFormBuff knockback |TargetPosition - P0post| (m)": {
+      "n": 1,
+      "p10": 1.708,
+      "p25": 1.708,
+      "median": 1.708,
+      "p75": 1.708,
+      "p90": 1.708,
+      "max": 1.708
+    },
+    "ThePrestigeThrow spawn ThePrestige (clone) position error (m)": {
+      "n": 8,
+      "p10": 0,
+      "p25": 0,
+      "median": 0,
+      "p75": 0,
+      "p90": 0,
+      "max": 0
+    },
+    "TrickShotSpawn spawn DuplicateTrickShotLeft (prestige) direction error (deg)": {
+      "n": 42,
+      "p10": 2.406,
+      "p25": 3.195,
+      "median": 5.537,
+      "p75": 8.238,
+      "p90": 11.077,
+      "max": 18.061
+    },
+    "TrickShotSpawn spawn DuplicateTrickShotLeft (prestige) position error (m)": {
+      "n": 42,
+      "p10": 0.031,
+      "p25": 0.043,
+      "median": 0.078,
+      "p75": 0.123,
+      "p90": 0.16,
+      "max": 0.254
+    },
+    "TrickShotSpawn spawn DuplicateTrickShotRight (prestige) direction error (deg)": {
+      "n": 42,
+      "p10": 2.406,
+      "p25": 3.195,
+      "median": 5.537,
+      "p75": 8.238,
+      "p90": 11.077,
+      "max": 18.061
+    },
+    "TrickShotSpawn spawn DuplicateTrickShotRight (prestige) position error (m)": {
+      "n": 42,
+      "p10": 0.031,
+      "p25": 0.043,
+      "median": 0.078,
+      "p75": 0.123,
+      "p90": 0.16,
+      "max": 0.254
+    },
+    "TrickShotSpawn spawn StackedDeckLeft (image) direction error (deg)": {
+      "n": 20,
+      "p10": 2.23,
+      "p25": 2.567,
+      "median": 3.501,
+      "p75": 6.545,
+      "p90": 12.576,
+      "max": 18.162
+    },
+    "TrickShotSpawn spawn StackedDeckLeft (image) position error (m)": {
+      "n": 20,
+      "p10": 0.031,
+      "p25": 0.038,
+      "median": 0.054,
+      "p75": 0.09,
+      "p90": 0.175,
+      "max": 0.248
+    },
+    "TrickShotSpawn spawn StackedDeckProjectile (StackedDeck) direction error (deg)": {
+      "n": 20,
+      "p10": 0,
+      "p25": 0,
+      "median": 0,
+      "p75": 0,
+      "p90": 0.02,
+      "max": 0.02
+    },
+    "TrickShotSpawn spawn StackedDeckProjectile (StackedDeck) position error (m)": {
+      "n": 20,
+      "p10": 0.002,
+      "p25": 0.004,
+      "median": 0.008,
+      "p75": 0.009,
+      "p90": 0.012,
+      "max": 0.023
+    },
+    "TrickShotSpawn spawn StackedDeckRight (image) direction error (deg)": {
+      "n": 20,
+      "p10": 2.23,
+      "p25": 2.567,
+      "median": 3.501,
+      "p75": 6.545,
+      "p90": 12.576,
+      "max": 18.162
+    },
+    "TrickShotSpawn spawn StackedDeckRight (image) position error (m)": {
+      "n": 20,
+      "p10": 0.031,
+      "p25": 0.038,
+      "median": 0.054,
+      "p75": 0.09,
+      "p90": 0.175,
+      "max": 0.248
+    },
+    "TrickShotSpawn spawn TrickShotLeft (owner) direction error (deg)": {
+      "n": 338,
+      "p10": 0,
+      "p25": 0,
+      "median": 0,
+      "p75": 0,
+      "p90": 0,
+      "max": 0.02
+    },
+    "TrickShotSpawn spawn TrickShotLeft (owner) position error (m)": {
+      "n": 338,
+      "p10": 0.003,
+      "p25": 0.006,
+      "median": 0.008,
+      "p75": 0.011,
+      "p90": 0.013,
+      "max": 0.145
+    },
+    "TrickShotSpawn spawn TrickShotRight (owner) direction error (deg)": {
+      "n": 338,
+      "p10": 0,
+      "p25": 0,
+      "median": 0,
+      "p75": 0,
+      "p90": 0,
+      "max": 0.02
+    },
+    "TrickShotSpawn spawn TrickShotRight (owner) position error (m)": {
+      "n": 338,
+      "p10": 0.003,
+      "p25": 0.006,
+      "median": 0.008,
+      "p75": 0.011,
+      "p90": 0.013,
+      "max": 0.145
+    },
+    "TrickShotSpawn spawn TrickShotSingleProjectile (image) direction error (deg)": {
+      "n": 38,
+      "p10": 0.961,
+      "p25": 1.524,
+      "median": 3.243,
+      "p75": 6.584,
+      "p90": 17.506,
+      "max": 27.258
+    },
+    "TrickShotSpawn spawn TrickShotSingleProjectile (image) position error (m)": {
+      "n": 38,
+      "p10": 0.009,
+      "p25": 0.021,
+      "median": 0.045,
+      "p75": 0.097,
+      "p90": 0.241,
+      "max": 0.379
+    },
+    "TrickShotSpawn: |card StartPosition - (post-move pose + 0.8 dir)| (m)": {
+      "n": 338,
+      "p10": 0.003,
+      "p25": 0.005,
+      "median": 0.008,
+      "p75": 0.011,
+      "p90": 0.013,
+      "max": 0.225
+    },
+    "TrickShotSpawn: |card StartPosition - (pre-move pose + 0.8 dir)| (m)": {
+      "n": 338,
+      "p10": 0.003,
+      "p25": 0.006,
+      "median": 0.008,
+      "p75": 0.011,
+      "p90": 0.013,
+      "max": 0.145
+    },
+    "clone aim (Image) vs clone synced AimDirection this tick (deg)": {
+      "n": 78,
+      "p10": 12.206,
+      "p25": 25.87,
+      "median": 39.179,
+      "p75": 63.214,
+      "p90": 122.6,
+      "max": 166.517
+    },
+    "clone aim (Image) vs current-tick cursor point (deg)": {
+      "n": 78,
+      "p10": 1.077,
+      "p25": 2.252,
+      "median": 3.926,
+      "p75": 5.992,
+      "p90": 12.21,
+      "max": 22.751
+    },
+    "clone aim (Image) vs implied - min(AimLength, 6.0) (m)": {
+      "n": 76,
+      "p10": -0.546,
+      "p25": -0.131,
+      "median": 0.806,
+      "p75": 1.76,
+      "p90": 3.161,
+      "max": 5.431
+    },
+    "clone aim (Image) vs implied - min(AimLength, 6.5) (m)": {
+      "n": 76,
+      "p10": -0.646,
+      "p25": -0.331,
+      "median": 0.306,
+      "p75": 1.26,
+      "p90": 2.661,
+      "max": 4.931
+    },
+    "clone aim (Image) vs implied - min(AimLength, 7.3) (m)": {
+      "n": 76,
+      "p10": -0.743,
+      "p25": -0.415,
+      "median": -0.035,
+      "p75": 0.46,
+      "p90": 1.861,
+      "max": 4.131
+    },
+    "clone aim (Image) vs implied cursor distance (m)": {
+      "n": 76,
+      "p10": 4.476,
+      "p25": 5.428,
+      "median": 6.806,
+      "p75": 7.76,
+      "p90": 9.161,
+      "max": 11.431
+    },
+    "clone aim (Image) vs implied cursor distance - current AimLength (m)": {
+      "n": 76,
+      "p10": -0.94,
+      "p25": -0.806,
+      "median": -0.658,
+      "p75": -0.345,
+      "p90": 0.041,
+      "max": 0.845
+    },
+    "clone aim (Image) vs implied cursor distance - prev AimLength (m)": {
+      "n": 76,
+      "p10": -0.959,
+      "p25": -0.771,
+      "median": -0.646,
+      "p75": -0.235,
+      "p90": 0.031,
+      "max": 0.795
+    },
+    "clone aim (Image) vs owner card dir copied (deg)": {
+      "n": 78,
+      "p10": 18.185,
+      "p25": 28.09,
+      "median": 58.297,
+      "p75": 85.858,
+      "p90": 117.773,
+      "max": 178.726
+    },
+    "clone aim (Image) vs owner card dir x AimLength from card start (deg)": {
+      "n": 78,
+      "p10": 0.635,
+      "p25": 1.661,
+      "median": 2.917,
+      "p75": 4.56,
+      "p90": 7.246,
+      "max": 23.881
+    },
+    "clone aim (Image) vs owner pos + card dir x 3.6 PerfectHitDistance (deg)": {
+      "n": 78,
+      "p10": 1.974,
+      "p25": 12.42,
+      "median": 24.968,
+      "p75": 38.573,
+      "p90": 84.165,
+      "max": 175.296
+    },
+    "clone aim (Image) vs owner pos + card dir x 6.5 (deg)": {
+      "n": 78,
+      "p10": 1.12,
+      "p25": 3.728,
+      "median": 7.606,
+      "p75": 16.314,
+      "p90": 30.947,
+      "max": 81.937
+    },
+    "clone aim (Image) vs prev AimLength (m)": {
+      "n": 76,
+      "p10": 4.81,
+      "p25": 5.76,
+      "median": 7.38,
+      "p75": 8.36,
+      "p90": 9.87,
+      "max": 12.01
+    },
+    "clone aim (Image) vs prev-tick cursor point (deg)": {
+      "n": 78,
+      "p10": 1.077,
+      "p25": 2.268,
+      "median": 3.423,
+      "p75": 6.545,
+      "p90": 12.576,
+      "max": 27.258
+    },
+    "clone aim (Image) vs |StartPosition - clone pose| - 0.8 (m)": {
+      "n": 78,
+      "p10": -0.003,
+      "p25": 0,
+      "median": 0.003,
+      "p75": 0.007,
+      "p90": 0.009,
+      "max": 0.011
+    },
+    "clone aim (Prestige) vs clone synced AimDirection this tick (deg)": {
+      "n": 84,
+      "p10": 56.866,
+      "p25": 80.502,
+      "median": 109.012,
+      "p75": 144.812,
+      "p90": 164.945,
+      "max": 179.202
+    },
+    "clone aim (Prestige) vs current-tick cursor point (deg)": {
+      "n": 84,
+      "p10": 2.397,
+      "p25": 3.114,
+      "median": 5.168,
+      "p75": 7.815,
+      "p90": 10.056,
+      "max": 21.372
+    },
+    "clone aim (Prestige) vs implied - min(AimLength, 6.0) (m)": {
+      "n": 84,
+      "p10": -0.745,
+      "p25": -0.424,
+      "median": 0.078,
+      "p75": 0.942,
+      "p90": 1.379,
+      "max": 3.703
+    },
+    "clone aim (Prestige) vs implied - min(AimLength, 6.5) (m)": {
+      "n": 84,
+      "p10": -0.791,
+      "p25": -0.458,
+      "median": -0.025,
+      "p75": 0.442,
+      "p90": 0.879,
+      "max": 3.203
+    },
+    "clone aim (Prestige) vs implied - min(AimLength, 7.3) (m)": {
+      "n": 84,
+      "p10": -0.849,
+      "p25": -0.745,
+      "median": -0.232,
+      "p75": 0.072,
+      "p90": 0.302,
+      "max": 2.403
+    },
+    "clone aim (Prestige) vs implied cursor distance (m)": {
+      "n": 84,
+      "p10": 2.816,
+      "p25": 4.371,
+      "median": 5.589,
+      "p75": 6.942,
+      "p90": 7.379,
+      "max": 9.703
+    },
+    "clone aim (Prestige) vs implied cursor distance - current AimLength (m)": {
+      "n": 84,
+      "p10": -0.962,
+      "p25": -0.839,
+      "median": -0.648,
+      "p75": -0.113,
+      "p90": 0.028,
+      "max": 0.208
+    },
+    "clone aim (Prestige) vs implied cursor distance - prev AimLength (m)": {
+      "n": 84,
+      "p10": -0.982,
+      "p25": -0.86,
+      "median": -0.658,
+      "p75": -0.141,
+      "p90": 0.078,
+      "max": 0.375
+    },
+    "clone aim (Prestige) vs owner card dir copied (deg)": {
+      "n": 84,
+      "p10": 9.833,
+      "p25": 29.208,
+      "median": 46.976,
+      "p75": 84.527,
+      "p90": 123.977,
+      "max": 166.249
+    },
+    "clone aim (Prestige) vs owner card dir x AimLength from card start (deg)": {
+      "n": 84,
+      "p10": 0.652,
+      "p25": 1.37,
+      "median": 3.462,
+      "p75": 5.805,
+      "p90": 10.237,
+      "max": 19.447
+    },
+    "clone aim (Prestige) vs owner pos + card dir x 3.6 PerfectHitDistance (deg)": {
+      "n": 84,
+      "p10": 2.515,
+      "p25": 9.278,
+      "median": 18.814,
+      "p75": 30.869,
+      "p90": 48.473,
+      "max": 123.005
+    },
+    "clone aim (Prestige) vs owner pos + card dir x 6.5 (deg)": {
+      "n": 84,
+      "p10": 0.538,
+      "p25": 2.259,
+      "median": 7.905,
+      "p75": 19.494,
+      "p90": 54.355,
+      "max": 111.03
+    },
+    "clone aim (Prestige) vs prev AimLength (m)": {
+      "n": 84,
+      "p10": 3.39,
+      "p25": 4.86,
+      "median": 6.13,
+      "p75": 7.42,
+      "p90": 8.12,
+      "max": 11.48
+    },
+    "clone aim (Prestige) vs prev-tick cursor point (deg)": {
+      "n": 84,
+      "p10": 2.406,
+      "p25": 3.195,
+      "median": 5.537,
+      "p75": 8.238,
+      "p90": 11.077,
+      "max": 18.061
+    },
+    "clone aim (Prestige) vs |StartPosition - clone pose| - 0.8 (m)": {
+      "n": 84,
+      "p10": -0.005,
+      "p25": -0.002,
+      "median": 0.004,
+      "p75": 0.007,
+      "p90": 0.01,
+      "max": 0.01
+    },
+    "damage ratio recorded/predicted ((mixed))": {
+      "n": 51,
+      "p10": 1,
+      "p25": 1,
+      "median": 1,
+      "p75": 1,
+      "p90": 1,
+      "max": 1
+    },
+    "damage ratio recorded/predicted (ArcaneCatalyst)": {
+      "n": 14,
+      "p10": 1,
+      "p25": 1,
+      "median": 1,
+      "p75": 1,
+      "p90": 1.028,
+      "max": 1.083
+    },
+    "damage ratio recorded/predicted (DuplicateTrickShotLeft)": {
+      "n": 8,
+      "p10": 1,
+      "p25": 1,
+      "median": 1,
+      "p75": 1,
+      "p90": 1,
+      "max": 1
+    },
+    "damage ratio recorded/predicted (DuplicateTrickShotRight)": {
+      "n": 7,
+      "p10": 0.986,
+      "p25": 1,
+      "median": 1,
+      "p75": 1,
+      "p90": 1,
+      "max": 1
+    },
+    "damage ratio recorded/predicted (GrandConjuration)": {
+      "n": 15,
+      "p10": 1,
+      "p25": 1,
+      "median": 1,
+      "p75": 1,
+      "p90": 1.003,
+      "max": 1.004
+    },
+    "damage ratio recorded/predicted (GrandConjurationDuplicate)": {
+      "n": 4,
+      "p10": 1,
+      "p25": 1,
+      "median": 1,
+      "p75": 1,
+      "p90": 1,
+      "max": 1
+    },
+    "damage ratio recorded/predicted (StackedDeckLeft)": {
+      "n": 1,
+      "p10": 1,
+      "p25": 1,
+      "median": 1,
+      "p75": 1,
+      "p90": 1,
+      "max": 1
+    },
+    "damage ratio recorded/predicted (StackedDeckRight)": {
+      "n": 2,
+      "p10": 1,
+      "p25": 1,
+      "median": 1,
+      "p75": 1,
+      "p90": 1,
+      "max": 1
+    },
+    "damage ratio recorded/predicted (ThePrestige)": {
+      "n": 1,
+      "p10": 1,
+      "p25": 1,
+      "median": 1,
+      "p75": 1,
+      "p90": 1,
+      "max": 1
+    },
+    "damage ratio recorded/predicted (TrickShotLeft)": {
+      "n": 43,
+      "p10": 1,
+      "p25": 1,
+      "median": 1,
+      "p75": 1,
+      "p90": 1,
+      "max": 1
+    },
+    "damage ratio recorded/predicted (TrickShotRight)": {
+      "n": 31,
+      "p10": 1,
+      "p25": 1,
+      "median": 1,
+      "p75": 1,
+      "p90": 1,
+      "max": 1.017
+    },
+    "damage ratio recorded/predicted (TrickShotSingleProjectile)": {
+      "n": 4,
+      "p10": 1,
+      "p25": 1,
+      "median": 1,
+      "p75": 1,
+      "p90": 1,
+      "max": 1
+    },
+    "support credit recorded/predicted": {
+      "n": 113,
+      "p10": 0.977,
+      "p25": 1,
+      "median": 1,
+      "p75": 1,
+      "p90": 1.054,
+      "max": 1.672
+    }
+  },
+  "failures": {
+    "(none predicted)|energy": [
+      "261124-053721 t922 dEnergy 6 predicted 0 []",
+      "261124-053721 t950 dEnergy 6 predicted 0 []",
+      "261124-053721 t976 dEnergy 6 predicted 0 []",
+      "261124-053721 t1000 dEnergy 6 predicted 0 []",
+      "261124-053721 t1027 dEnergy 6 predicted 0 []",
+      "261124-053721 t1053 dEnergy 6 predicted 0 []",
+      "261124-053721 t1077 dEnergy 6 predicted 0 []",
+      "261124-053721 t1127 dEnergy 6 predicted 0 []",
+      "261124-053721 t1441 dEnergy 3 predicted 0 []",
+      "261124-053721 t1469 dEnergy 3 predicted 0 []",
+      "261124-053721 t1471 dEnergy 3 predicted 0 []",
+      "261124-053721 t1493 dEnergy 3 predicted 0 []"
+    ],
+    "TrickShotSpawn|spawnDir:TrickShotSingleProjectile(image)": [
+      "261124-053721 t2523 recorded {X:-0.86 Y:0.49} predicted {X:-0.933022 Y:0.3598192} 8.6 deg",
+      "261124-053721 t2927 recorded {X:-0.77 Y:-0.63} predicted {X:-0.6361074 Y:-0.7716005} 11.2 deg",
+      "261124-053721 t2953 recorded {X:-0.32 Y:-0.94} predicted {X:-0.002311577 Y:-0.9999974} 18.7 deg",
+      "261124-053721 t5378 recorded {X:0.98 Y:-0.15} predicted {X:0.9289555 Y:-0.3701913} 13.0 deg",
+      "261124-053721 t5403 recorded {X:0.98 Y:-0.16} predicted {X:0.9542161 Y:-0.299118} 8.1 deg",
+      "261124-053721 t5428 recorded {X:0.99 Y:-0.08} predicted {X:0.9890594 Y:-0.1475174} 3.9 deg",
+      "261124-053721 t5453 recorded {X:0.99 Y:-0.08} predicted {X:0.9905975 Y:-0.1368085} 3.2 deg",
+      "261124-053721 t7124 recorded {X:0.99 Y:0.06} predicted {X:0.9618672 Y:-0.2735171} 19.3 deg",
+      "261124-053721 t8436 recorded {X:-0.09 Y:0.99} predicted {X:-0.1798763 Y:0.9836892} 5.2 deg",
+      "261124-053721 t12604 recorded {X:-0.99 Y:-0.1} predicted {X:-0.9719893 Y:-0.2350248} 7.8 deg",
+      "261124-053721 t12629 recorded {X:-0.99 Y:-0.07} predicted {X:-0.9907149 Y:-0.1359556} 3.8 deg",
+      "261124-053721 t13458 recorded {X:0.85 Y:0.51} predicted {X:0.9725407 Y:0.2327333} 17.5 deg"
+    ],
+    "TrickShotSpawn|spawn:TrickShotSingleProjectile(image)": [
+      "261124-053721 t2548 predicted TrickShotSingleProjectile (image) at {X:-4.935297 Y:-7.207984}; recorded owned spawns: TrickShotLeft,TrickShotRight",
+      "261124-053721 t2573 predicted TrickShotSingleProjectile (image) at {X:-4.873765 Y:-7.173048}; recorded owned spawns: TrickShotLeft,TrickShotRight"
+    ],
+    "TrickShotLeft|flight:other(consistent)": [
+      "261124-053721 t2557 predicted Hit@86513 32:1 payload -6723727,262886846,-1404948945"
+    ],
+    "TrickShotLeft|flight:hit": [
+      "261124-053721 t2732 recorded hit 32:1 predicted Hit@92656 32:1",
+      "261124-053721 t3332 recorded hit 32:1 predicted Hit@113011 32:1",
+      "261124-053721 t8184 recorded hit 372:2 predicted none",
+      "261124-053721 t9057 recorded hit 386:2 predicted none",
+      "261124-053721 t10580 recorded hit 386:2 predicted Hit@356873 380:2",
+      "261124-053721 t13960 recorded hit 408:4 predicted none",
+      "261124-053721 t16992 recorded hit 718:5 predicted Hit@570588 718:5"
+    ],
+    "TrickShotSpawn|spawnDir:StackedDeckLeft(image)": [
+      "261124-053721 t2902 recorded {X:-0.4 Y:-0.91} predicted {X:-0.1934217 Y:-0.9811157} 12.6 deg",
+      "261124-053721 t3798 recorded {X:0.03 Y:-0.99} predicted {X:-0.06535453 Y:-0.9978622} 5.5 deg",
+      "261124-053721 t5353 recorded {X:0.99 Y:0.04} predicted {X:0.9855765 Y:-0.1692306} 12.1 deg",
+      "261124-053721 t7098 recorded {X:0.99 Y:0.07} predicted {X:0.9697981 Y:-0.2439087} 18.2 deg",
+      "261124-053721 t7730 recorded {X:0.96 Y:-0.24} predicted {X:0.9378573 Y:-0.347021} 6.3 deg",
+      "261124-053721 t8899 recorded {X:0.98 Y:0.19} predicted {X:0.9913322 Y:0.1313788} 3.4 deg",
+      "261124-053721 t13433 recorded {X:0.89 Y:0.45} predicted {X:0.9398375 Y:0.341622} 6.8 deg",
+      "261124-053721 t14270 recorded {X:0.2 Y:0.97} predicted {X:0.312261 Y:0.9499964} 6.5 deg",
+      "261124-053721 t17300 recorded {X:0.64 Y:-0.76} predicted {X:0.5927336 Y:-0.8053987} 3.7 deg",
+      "261124-053721 t17792 recorded {X:-0.36 Y:-0.93} predicted {X:-0.3033675 Y:-0.9528736} 3.5 deg",
+      "261124-053721 t18598 recorded {X:0.96 Y:-0.25} predicted {X:0.9482455 Y:-0.317538} 3.9 deg"
+    ],
+    "TrickShotSpawn|spawnDir:StackedDeckRight(image)": [
+      "261124-053721 t2902 recorded {X:-0.4 Y:-0.91} predicted {X:-0.1934217 Y:-0.9811157} 12.6 deg",
+      "261124-053721 t3798 recorded {X:0.03 Y:-0.99} predicted {X:-0.06535453 Y:-0.9978622} 5.5 deg",
+      "261124-053721 t5353 recorded {X:0.99 Y:0.04} predicted {X:0.9855765 Y:-0.1692306} 12.1 deg",
+      "261124-053721 t7098 recorded {X:0.99 Y:0.07} predicted {X:0.9697981 Y:-0.2439087} 18.2 deg",
+      "261124-053721 t7730 recorded {X:0.96 Y:-0.24} predicted {X:0.9378573 Y:-0.347021} 6.3 deg",
+      "261124-053721 t8899 recorded {X:0.98 Y:0.19} predicted {X:0.9913322 Y:0.1313788} 3.4 deg",
+      "261124-053721 t13433 recorded {X:0.89 Y:0.45} predicted {X:0.9398375 Y:0.341622} 6.8 deg",
+      "261124-053721 t14270 recorded {X:0.2 Y:0.97} predicted {X:0.312261 Y:0.9499964} 6.5 deg",
+      "261124-053721 t17300 recorded {X:0.64 Y:-0.76} predicted {X:0.5927336 Y:-0.8053987} 3.7 deg",
+      "261124-053721 t17792 recorded {X:-0.36 Y:-0.93} predicted {X:-0.3033675 Y:-0.9528736} 3.5 deg",
+      "261124-053721 t18598 recorded {X:0.96 Y:-0.25} predicted {X:0.9482455 Y:-0.317538} 3.9 deg"
+    ],
+    "TrickShotRight|energy": [
+      "261124-053721 t2905 dEnergy 6 predicted 3 [TrickShotRight:3(ScaleByHealed)]",
+      "261124-053721 t10541 dEnergy 28 predicted 3 [TrickShotRight:3()]",
+      "261124-053721 t10915 dEnergy 0 predicted 3 [TrickShotRight:3(ScaleByHealed)]"
+    ],
+    "(mixed)|heal(support)": [
+      "261124-053721 t2905 dSupport 14 predicted 12 [TrickShotRight-\u003e32:1:5(card), TrickShotRight-\u003e26:1:2(self), StackedDeckProjectile-\u003e32:1:5(card)]",
+      "261124-053721 t4153 dSupport 6 predicted 4 [TrickShotLeft-\u003e26:1:2(self), TrickShotRight-\u003e26:1:2(self)]",
+      "261124-053721 t7732 dSupport 6 predicted 4 [TrickShotLeft-\u003e386:2:0(card), TrickShotLeft-\u003e385:2:2(self), TrickShotRight-\u003e386:2:0(card), TrickShotRight-\u003e385:2:2(self), StackedDeckProjectile-\u003e386:2:0(card)]",
+      "261124-053721 t8416 dSupport 6 predicted 4 [TrickShotLeft-\u003e385:2:2(self), TrickShotRight-\u003e385:2:2(self)]",
+      "261124-053721 t9962 dSupport 21 predicted 19 [TrickShotLeft-\u003e386:2:5(card), TrickShotLeft-\u003e385:2:2(self), TrickShotRight-\u003e386:2:5(card), TrickShotRight-\u003e385:2:2(self), StackedDeckProjectile-\u003e386:2:5(card)]",
+      "261124-053721 t13277 dSupport 4.5 predicted 10 [TrickShotLeft-\u003e408:4:5(card), TrickShotLeft-\u003e395:4:0(self), TrickShotRight-\u003e408:4:5(card), TrickShotRight-\u003e395:4:0(self)]",
+      "261124-053721 t14275 dSupport 6 predicted 4 [TrickShotLeft-\u003e395:4:2(self), TrickShotRight-\u003e395:4:2(self)]",
+      "261124-053721 t16937 dSupport 4 predicted 2 [TrickShotRight-\u003e432:5:0(card), TrickShotRight-\u003e465:5:2(self), StackedDeckProjectile-\u003e432:5:0(card)]"
+    ],
+    "TrickShotSpawn|spawnPos:TrickShotSingleProjectile(image)": [
+      "261124-053721 t2953 recorded {X:-6.22 Y:2.08} predicted {X:-5.970476 Y:2.042824} err 0.252",
+      "261124-053721 t7124 recorded {X:4 Y:2.9} predicted {X:3.972244 Y:2.638893} err 0.263",
+      "261124-053721 t16984 recorded {X:5.53 Y:1.95} predicted {X:5.4423 Y:1.581028} err 0.379"
+    ],
+    "StackedDeckProjectile|heal(support)": [
+      "261124-053721 t3232 dSupport 4.9 predicted 3 [StackedDeckProjectile-\u003e32:1:3(card)]",
+      "261124-053721 t17801 dSupport 7 predicted 5 [StackedDeckProjectile-\u003e432:5:5(card)]"
+    ],
+    "TrickShotSpawn|spawnDir:DuplicateTrickShotLeft(prestige)": [
+      "261124-053721 t3749 recorded {X:-0.9 Y:0.43} predicted {X:-0.9259664 Y:0.3776059} 3.4 deg",
+      "261124-053721 t3854 recorded {X:-0.99 Y:-0.07} predicted {X:-0.9922064 Y:-0.1246055} 3.1 deg",
+      "261124-053721 t8487 recorded {X:1 Y:0} predicted {X:0.9628699 Y:-0.2699658} 15.7 deg",
+      "261124-053721 t8512 recorded {X:0.42 Y:-0.9} predicted {X:0.1346216 Y:-0.9908971} 17.3 deg",
+      "261124-053721 t8537 recorded {X:0.62 Y:-0.78} predicted {X:0.3685705 Y:-0.9295998} 16.9 deg",
+      "261124-053721 t8562 recorded {X:-0.2 Y:-0.97} predicted {X:-0.1151177 Y:-0.9933519} 5.0 deg",
+      "261124-053721 t8587 recorded {X:0.8 Y:-0.59} predicted {X:0.7393549 Y:-0.6733159} 5.9 deg",
+      "261124-053721 t9503 recorded {X:0.2 Y:0.97} predicted {X:0.3482173 Y:0.9374139} 8.7 deg",
+      "261124-053721 t9528 recorded {X:0.01 Y:0.99} predicted {X:0.09548544 Y:0.9954308} 4.9 deg",
+      "261124-053721 t9553 recorded {X:0.13 Y:0.99} predicted {X:0.2252614 Y:0.9742983} 5.5 deg",
+      "261124-053721 t9616 recorded {X:-0.99 Y:0.09} predicted {X:-0.9999212 Y:0.01255084} 4.5 deg",
+      "261124-053721 t9666 recorded {X:-0.9 Y:0.41} predicted {X:-0.934422 Y:0.3561678} 3.6 deg"
+    ],
+    "TrickShotSpawn|spawnDir:DuplicateTrickShotRight(prestige)": [
+      "261124-053721 t3749 recorded {X:-0.9 Y:0.43} predicted {X:-0.9259664 Y:0.3776059} 3.4 deg",
+      "261124-053721 t3854 recorded {X:-0.99 Y:-0.07} predicted {X:-0.9922064 Y:-0.1246055} 3.1 deg",
+      "261124-053721 t8487 recorded {X:1 Y:0} predicted {X:0.9628699 Y:-0.2699658} 15.7 deg",
+      "261124-053721 t8512 recorded {X:0.42 Y:-0.9} predicted {X:0.1346216 Y:-0.9908971} 17.3 deg",
+      "261124-053721 t8537 recorded {X:0.62 Y:-0.78} predicted {X:0.3685705 Y:-0.9295998} 16.9 deg",
+      "261124-053721 t8562 recorded {X:-0.2 Y:-0.97} predicted {X:-0.1151177 Y:-0.9933519} 5.0 deg",
+      "261124-053721 t8587 recorded {X:0.8 Y:-0.59} predicted {X:0.7393549 Y:-0.6733159} 5.9 deg",
+      "261124-053721 t9503 recorded {X:0.2 Y:0.97} predicted {X:0.3482173 Y:0.9374139} 8.7 deg",
+      "261124-053721 t9528 recorded {X:0.01 Y:0.99} predicted {X:0.09548544 Y:0.9954308} 4.9 deg",
+      "261124-053721 t9553 recorded {X:0.13 Y:0.99} predicted {X:0.2252614 Y:0.9742983} 5.5 deg",
+      "261124-053721 t9616 recorded {X:-0.99 Y:0.09} predicted {X:-0.9999212 Y:0.01255084} 4.5 deg",
+      "261124-053721 t9666 recorded {X:-0.9 Y:0.41} predicted {X:-0.934422 Y:0.3561678} 3.6 deg"
+    ],
+    "(mixed)|heal(support, incl. clone)": [
+      "261124-053721 t3799 dSupport 8 predicted 6 [TrickShotLeft-\u003e674:1:0(card), TrickShotLeft-\u003e26:1:2(self), StackedDeckProjectile-\u003e674:1:0(card), StackedDeckLeft-\u003e26:1:2(self), StackedDeckRight-\u003e26:1:2(self)]",
+      "261124-053721 t3855 dSupport 6 predicted 4 [TrickShotLeft-\u003e674:1:0(card), TrickShotLeft-\u003e26:1:2(self), TrickShotRight-\u003e674:1:0(card), TrickShotRight-\u003e26:1:2(self)]"
+    ],
+    "(mixed)|heal(support, with credit)": [
+      "261124-053721 t3806 dSupport 7 predicted 7.882 [DuplicateTrickShotLeft-\u003e32:1:5(card), DuplicateTrickShotLeft-\u003e26:1:2(self), HeartsBuff-\u003e32:1:0.882(fortify credit)]"
+    ],
+    "DuplicateTrickShotRight|heal(support)": [
+      "261124-053721 t3807 dSupport 2.5 predicted 2 [DuplicateTrickShotRight-\u003e26:1:2(self)]"
+    ],
+    "TrickShotRight|flight:rangeEnd": [
+      "261124-053721 t3809 recorded rangeEnd predicted Hit@128891 674:1",
+      "261124-053721 t5255 recorded rangeEnd predicted Hit@177071 38:1",
+      "261124-053721 t9357 recorded rangeEnd predicted Hit@315773 386:2",
+      "261124-053721 t9445 recorded rangeEnd predicted Hit@318690 380:2",
+      "261124-053721 t10599 recorded rangeEnd predicted Hit@356873 380:2",
+      "261124-053721 t13867 recorded rangeEnd predicted Hit@465994 824:4",
+      "261124-053721 t14314 recorded rangeEnd predicted Hit@480255 32:3",
+      "261124-053721 t17311 recorded rangeEnd predicted Hit@581446 430:5",
+      "261124-053721 t18099 recorded rangeEnd predicted Hit@608196 432:5",
+      "261124-053721 t18158 recorded rangeEnd predicted Hit@610197 432:5"
+    ],
+    "(none predicted)|heal(support)": [
+      "261124-053721 t3897 dSupport 3 predicted 0 []",
+      "261124-053721 t11022 dSupport 2.3 predicted 0 []"
+    ],
+    "(mixed)|energy": [
+      "261124-053721 t4153 dEnergy 9 predicted 6 [TrickShotLeft:3(), TrickShotRight:3()]",
+      "261124-053721 t7252 dEnergy 6 predicted 5 [TrickShotLeft:3(ScaleByHealed), TrickShotRight:2(ScaleByHealed)]",
+      "261124-053721 t8416 dEnergy 9 predicted 6 [TrickShotLeft:3(), TrickShotRight:3()]",
+      "261124-053721 t9962 dEnergy 9 predicted 6 [TrickShotLeft:3(ScaleByHealed), TrickShotRight:3(ScaleByHealed)]",
+      "261124-053721 t13277 dEnergy 2 predicted 6 [TrickShotLeft:3(ScaleByHealed), TrickShotRight:3(ScaleByHealed)]",
+      "261124-053721 t14038 dEnergy 0 predicted 6 [TrickShotLeft:0(ScaleByHealed), TrickShotRight:0(ScaleByHealed), DuplicateTrickShotLeft:3(), DuplicateTrickShotRight:3()]",
+      "261124-053721 t14275 dEnergy 9 predicted 6 [TrickShotLeft:3(), TrickShotRight:3()]"
+    ],
+    "TrickShotLeft|flight:rangeEnd": [
+      "261124-053721 t5255 recorded rangeEnd predicted Hit@177071 38:1",
+      "261124-053721 t8548 recorded rangeEnd predicted Hit@288188 263:3",
+      "261124-053721 t9357 recorded rangeEnd predicted Hit@315773 386:2",
+      "261124-053721 t14314 recorded rangeEnd predicted Hit@480255 32:3",
+      "261124-053721 t17311 recorded rangeEnd predicted Hit@581446 430:5"
+    ],
+    "TrickShotSingleProjectile|heal(support)": [
+      "261124-053721 t5437 dSupport 0 predicted 3.1 [TrickShotSingleProjectile-\u003e32:1:3.1(card)]"
+    ],
+    "TrickShotLeft|heal(support, incl. clone)": [
+      "261124-053721 t7133 dSupport 5 predicted 0 [TrickShotLeft-\u003e651:2:0(card), TrickShotLeft-\u003e385:2:0(self)]"
+    ],
+    "TrickShotSingleProjectile|flight:rangeEnd": [
+      "261124-053721 t7167 recorded rangeEnd predicted Hit@241088 380:2"
+    ],
+    "HeartsBuff|support(credit)": [
+      "261124-053721 t7182 dSupport 0 predicted 2.118 [HeartsBuff-\u003e386:2:2.118(fortify credit)]",
+      "261124-053721 t9881 dSupport 0 predicted 0.371 [HeartsBuff-\u003e386:2:0.371(fortify credit)]",
+      "261124-053721 t13110 dSupport 0 predicted 0.618 [HeartsBuff-\u003e408:4:0.618(fortify credit)]",
+      "261124-053721 t13942 dSupport 1.8 predicted 1.076 [HeartsBuff-\u003e408:4:1.076(fortify credit)]",
+      "261124-053721 t16888 dSupport 1.2 predicted 1.006 [HeartsBuff-\u003e432:5:1.006(fortify credit)]"
+    ],
+    "TrickShotRight|flight:hit": [
+      "261124-053721 t7360 recorded hit 386:2 predicted none",
+      "261124-053721 t7757 recorded hit 386:2 predicted Hit@261441 386:2",
+      "261124-053721 t8544 recorded hit 263:3 predicted Hit@288154 263:3",
+      "261124-053721 t8566 recorded hit 263:3 predicted Hit@288901 263:3",
+      "261124-053721 t9509 recorded hit 380:2 predicted none",
+      "261124-053721 t16992 recorded hit 718:5 predicted Hit@570588 718:5",
+      "261124-053721 t18970 recorded hit 571:6 predicted Hit@637745 432:5",
+      "261124-053721 t19023 recorded hit 432:5 predicted Hit@639475 571:6"
+    ],
+    "recall:HeartsBuff|explained": [
+      "261124-053721 t7834 HeartsBuff on 386:2(Astronomer) ability TrickShotAbility",
+      "261124-053721 t18944 HeartsBuff on 432:5(Astronomer) ability TrickShotAbility"
+    ],
+    "GrandConjuration|flight:other(consistent)": [
+      "261124-053721 t8349 predicted Pierce@281256 380:2 payload -845891075,LastTargetHit,1661145854"
+    ],
+    "DuplicateTrickShotLeft|flight:hit": [
+      "261124-053721 t8514 recorded hit 380:2 predicted Hit@287137 380:2"
+    ],
+    "ArcaneCatalyst|damage(amplify credit)": [
+      "261124-053721 t9342 dDamage 0 predicted 0.522 [ArcaneCatalyst-\u003e372:2:0.522(amplify credit)]"
+    ],
+    "GrandConjuration|spawnDir:GrandConjurationDuplicate(prestige)": [
+      "261124-053721 t9594 recorded {X:0.55 Y:0.83} predicted {X:0.7083837 Y:0.7058275} 11.6 deg",
+      "261124-053721 t10490 recorded {X:0.99 Y:-0.05} predicted {X:0.9928735 Y:-0.1191729} 4.0 deg",
+      "261124-053721 t13990 recorded {X:0.96 Y:-0.24} predicted {X:0.9495908 Y:-0.3134921} 4.2 deg",
+      "261124-053721 t14567 recorded {X:0.89 Y:-0.44} predicted {X:0.8716999 Y:-0.49004} 3.0 deg",
+      "261124-053721 t17879 recorded {X:0.99 Y:0.06} predicted {X:0.9885561 Y:-0.1508533} 12.1 deg",
+      "261124-053721 t18660 recorded {X:0.82 Y:-0.56} predicted {X:0.743569 Y:-0.6686593} 7.6 deg"
+    ],
+    "GrandConjurationDuplicate|flight:rangeEnd": [
+      "261124-053721 t9613 recorded rangeEnd predicted Pierce@324470 372:2"
+    ],
+    "TrickShotLeft|damage": [
+      "261124-053721 t9669 dDamage 6 predicted 6.9 [TrickShotLeft-\u003e380:2:6.9]"
+    ],
+    "TrickShotRight|heal(support)": [
+      "261124-053721 t10915 dSupport 3.4 predicted 7 [TrickShotRight-\u003e386:2:5(card), TrickShotRight-\u003e385:2:2(self)]"
+    ],
+    "recall:Slow|explained": [
+      "261124-053721 t12504 Slow on 27:3(Psychopomp) ability 0",
+      "261124-053721 t16345 Slow on 430:5(Swordmaster) ability 0"
+    ],
+    "PortalArea|buff:PortalBuff": [
+      "261124-053721 t12980 predicted PortalBuff on 408:4(Astronomer) (teleport); recorded owned spawns this tick: "
+    ],
+    "recall:PortalBuff|explained": [
+      "261124-053721 t12981 PortalBuff on 408:4(Astronomer) ability PortalAbility"
+    ],
+    "(none predicted)|damage": [
+      "261124-053721 t13998 dDamage 28 predicted 0 []"
+    ],
+    "GrandConjuration|damage": [
+      "261124-053721 t13999 dDamage 0 predicted 28 [GrandConjuration-\u003e27:3:28]"
+    ],
+    "GrandConjuration|energy": [
+      "261124-053721 t13999 dEnergy 0 predicted 10 [GrandConjuration:10()]"
+    ],
+    "(mixed)|damage": [
+      "261124-053721 t14038 dDamage 0 predicted 12 [DuplicateTrickShotLeft-\u003e32:3:6, DuplicateTrickShotRight-\u003e32:3:6]"
+    ],
+    "DuplicateTrickShotLeft|flight:rangeEnd": [
+      "261124-053721 t14070 recorded rangeEnd predicted Hit@472115 32:3"
+    ],
+    "TrickShotSpawn|spawnPos:DuplicateTrickShotLeft(prestige)": [
+      "261124-053721 t14531 recorded {X:-2.89 Y:-1.9} predicted {X:-3.055303 Y:-2.093388} err 0.254"
+    ],
+    "TrickShotSpawn|spawnPos:DuplicateTrickShotRight(prestige)": [
+      "261124-053721 t14531 recorded {X:-2.89 Y:-1.9} predicted {X:-3.055303 Y:-2.093388} err 0.254"
+    ],
+    "GrandConjuration|flight:rangeEnd": [
+      "261124-053721 t14584 recorded rangeEnd predicted Pierce@489645 32:3"
+    ],
+    "TrickShotLeft|energy": [
+      "261124-053721 t16796 dEnergy 25 predicted 3 [TrickShotLeft:3(ScaleByHealed)]"
+    ],
+    "TrickShotLeft|heal(support)": [
+      "261124-053721 t16796 dSupport 0 predicted 7 [TrickShotLeft-\u003e432:5:5(card), TrickShotLeft-\u003e465:5:2(self)]"
+    ],
+    "recall:SheepTrickDebuff|explained": [
+      "261124-053721 t17051 SheepTrickDebuff on 430:5(Swordmaster) ability SheepTrickAbility"
+    ],
+    "StackedDeckProjectile|flight:rangeEnd": [
+      "261124-053721 t17311 recorded rangeEnd predicted Hit@581446 430:5"
+    ]
+  },
+  "scripts": [
+    {
+      "script": "TrickShotSpawnScript",
+      "types": [
+        "TrickShotSpawn"
+      ],
+      "mechanism": "Volley: Left+Right from owner (SpawnOffset 0.8); StackedDeckBuff -\u003e +StackedDeckProjectile (consumed); MirrorImage copy (Single or StackedDeck pair); ThePrestige DuplicateTrickShot pair; clones aim at the cursor"
+    },
+    {
+      "script": "TrickShotScript",
+      "types": [
+        "TrickShotLeft",
+        "TrickShotRight",
+        "DuplicateTrickShotLeft",
+        "DuplicateTrickShotRight",
+        "TrickShotSingleProjectile",
+        "StackedDeckLeft",
+        "StackedDeckRight",
+        "StackedDeckProjectile",
+        "ThreeOfAKindProjectile"
+      ],
+      "mechanism": "Projectile flight; enemy: Damage 6 + EnergyGain 3; ally: Healing 5 + HeartsBuff 4 s + floor(3*healed/5) energy; SelfHealing 2 on any hit (per-type constants)"
+    },
+    {
+      "script": "GrandConjurationScript",
+      "types": [
+        "GrandConjuration",
+        "GrandConjurationDuplicate"
+      ],
+      "mechanism": "Projectile pierce/bounce; per enemy n: Damage 28*0.6^n, EnergyGain round(10*0.6^n) (original only), ArcaneCatalyst, knockback 0.6/0.15 along flight; Awestruck; Prestige duplicate"
+    },
+    {
+      "script": "SheepTrickScript",
+      "types": [
+        "SheepTrick",
+        "SheepTrickTheBigStage"
+      ],
+      "mechanism": "Throw landing: enemies in Radius 1.75 -\u003e SheepTrickDebuff Duration 2.2, EnergyGain 6 per target; LastingForm/Prestige copy unverified"
+    },
+    {
+      "script": "SheepTrickDebuffScript",
+      "types": [
+        "SheepTrickDebuff"
+      ],
+      "mechanism": "Polymorph debuff (BuffSystem: Duration, DestroyOnDamage 20); LeadAstray: ArcaneCatalyst when broken"
+    },
+    {
+      "script": "MirrorImageMoveScript",
+      "types": [
+        "MirrorImageMoveBuff"
+      ],
+      "mechanism": "TravelBuff (Movement); landing: MirrorImageThrow at the travel StartPosition"
+    },
+    {
+      "script": "MirrorImageThrowScript",
+      "types": [
+        "MirrorImageThrow"
+      ],
+      "mechanism": "Throw removal: MirrorImage clone (Health 30, Duration 4; Phantasmagoria +12/+2) + MirrorImageTextBuff; StackedDeck rite: StackedDeckBuff 3 s on the owner"
+    },
+    {
+      "script": "MindgameThrowScript",
+      "types": [
+        "MindgameThrow"
+      ],
+      "mechanism": "Throw removal: CreateObject MindgameIllusion2 clone at StartPosition (Health 30, Duration 4); travel moves not scripted"
+    },
+    {
+      "script": "CloneScript",
+      "types": [
+        "MirrorImage",
+        "ThePrestige"
+      ],
+      "mechanism": "Clone ledger (owner, pose); spawn knockback within KnocbackRadius 2 away from the clone (Prestige 2/0.3, Image 1.2/0.2); copies casts via the volley/duplicate scripts"
+    },
+    {
+      "script": "ThePrestigeThrowScript",
+      "types": [
+        "ThePrestigeThrow"
+      ],
+      "mechanism": "Throw removal: ThePrestige clone at TargetPosition (Health 50, Duration 6) + ThePrestigeTextBuff"
+    },
+    {
+      "script": "PortalThrowScript",
+      "types": [
+        "PortalThrow",
+        "PortalAroundTheWorldThrow"
+      ],
+      "mechanism": "Throw removal: PortalArea at TargetPosition"
+    },
+    {
+      "script": "PortalAreaScript",
+      "types": [
+        "PortalArea"
+      ],
+      "mechanism": "Area occupancy: nearest unvisited ally within Radius 1.6 -\u003e PortalBuff (TeleportBuff); inactive InactiveDuration 1.2 s after each entry"
+    },
+    {
+      "script": "PortalBuffScript",
+      "types": [
+        "PortalBuff",
+        "PortalBuffExtended"
+      ],
+      "mechanism": "TravelBuff (Movement exception); landing: Showdown CardShieldBuff 3 s + Shield 12; LateToTheShow haste (unverified)"
+    },
+    {
+      "script": "RabbitFormScript",
+      "types": [
+        "RabbitFormBuff"
+      ],
+      "mechanism": "Self buff (haste 0.8 Effects fold) + BuffType HeartsBuff on the owner; spawn: knockback 2/0.2 on enemies within KnockbackRadius 2.5 away from the owner"
+    },
+    {
+      "script": "HeartsBuffScript",
+      "types": [
+        "HeartsBuff"
+      ],
+      "mechanism": "Fortify buff (Effects fold, Ticks LastTick); HeartRestoration: Healing 4 on LastTick (unverified)"
+    },
+    {
+      "script": "PoofScript",
+      "types": [
+        "PoofExplosion",
+        "PoofExplosionUltimate"
+      ],
+      "mechanism": "Explosion object: enemies within Radius take Damage and DebuffType (Stun) for DebuffDuration (unverified)"
+    }
+  ],
+  "findings": [
+    "Identity: the roster ledger\u0027s Zander id 1496688063 is the Character row MirrorMage (Characters\\MirrorMage); its TrickShotAbility 1987108759 -\u003e CastObject TrickShotSpawn 891995199 (ledger castObject). Only 261124-053721 has a MirrorMage in v410: four champion entities (26:1, 385:2, 395:4, 465:5), one loadout ArcaneShenanigans, LeadAstray, Showdown, StackedDeck, Poof (each round\u0027s BattleriteStateSystem is on the wire; no rite set was assumed).",
+    "Release coverage: every Zander-owned spawn type in the recording is driven by a kit script or matched as a scripted spawn: TrickShotLeft/Right 338 volleys, TrickShotSingleProjectile 38, StackedDeckProjectile/Left/Right 20 each, DuplicateTrickShotLeft/Right 42, GrandConjuration 28 (+7 Prestige duplicates), MirrorImageMoveBuff/Throw/MirrorImage 20, ThePrestigeThrow/ThePrestige 8, PortalThrow/PortalArea/PortalBuff 16, SheepTrick 23 (11 polymorphs), RabbitFormBuff 1. TrickShotSpawn is never sent; the gate synthesises it from the volley (spawn:TrickShotLeft/Right 338/338, StartPosition error 0.008 m median).",
+    "Trick Shot hit (per-type constants, measured): enemy Damage 6 + EnergyGain 3; ally Healing 5 + HeartsBuff (4 s) + floor(3 x healed / 5) energy; SelfHealing 2 on any hit. TrickShotSingleProjectile (MirrorImage copy) has no Damage/Healing of its own and inherits them from ParentSpell TrickShotLeft (damage 4/4, heals 6/7), EnergyGain 0 and no self heal. DuplicateTrickShot (ThePrestige copy) is a full card: energy 3, self heal 2, and it can hit and heal Zander (its Owner is the Prestige, so the Projectile component\u0027s owner exclusion skips the clone, not Zander).",
+    "Energy, HeartsBuff, ArcaneCatalyst and the polymorph apply only to characters: hits on RiteOfBonesObject / clones deal damage (Damage stat) but give no energy and no debuff (TrickShot energy 54/55 + 36/39 with the rule; GC catalyst on a rite object never spawned; SheepTrick on a RiteOfBonesObject never spawned).",
+    "Both cards of a volley often hit the same ally on one tick: the wire carries one HeartsBuff (65 same-tick reapplications are collapsed and not scored); the same holds for GC + LeadAstray catalysts on one tick.",
+    "Clone volleys: a live MirrorImage copies every Trick Shot volley (TrickShotSingleProjectile, or the StackedDeckLeft/Right pair while StackedDeckBuff lives: 20/20); a live ThePrestige fires the DuplicateTrickShotLeft/Right pair (42/42) and a GrandConjurationDuplicate (7/7). Cards start at the clone pose + 0.8 along the aim (0.003 m median). They aim at the owner\u0027s cursor point: direction error 3.2 deg (image) / 5.5 deg (Prestige) / 4.2 deg (GC duplicate) median with pose + AimDirection x AimLength from the replay; the implied cursor distance is 0-1 m short of the synced AimLength, so the exact cursor (client input) is not recoverable from the recording - spawnDir rows fail at a 3 deg tolerance for that reason, not for the composition.",
+    "StackedDeck: MirrorImageThrow\u0027s removal grants StackedDeckBuff (Duration 3) on the owner; the next volley adds StackedDeckProjectile and the image pair and consumes the buff (consume 20/20, recalled consumptions 20/20).",
+    "Grand Conjuration: per pierced enemy n: Damage 28 x 0.6^n, EnergyGain round(10 x 0.6^n) (original only), ArcaneCatalyst, Knockback 0.6 / 0.15 along the current flight direction (TargetPosition 0.021 m median with KnockbackRules input influence, 15/15). Pierce contacts come from the synced Targets list (+ removal LastTargetHit); the ArcaneShenanigans bounce/redirect is the Projectile library (flight checks \u0027other(consistent)\u0027 17/18).",
+    "ArcaneCatalyst AmplifyFactor 0.15: Zander\u0027s own hits on a carrier are x1.15, and other attackers\u0027 damage on a carrier of his Catalyst raises his Damage stat by the extra 15% (taken x 0.15 / 1.15; 14 of 15 \u0027(none predicted)\u0027 damage rises explained). With CatalystAmplifies off 12 damage rows fail.",
+    "Support stat = effective heals + damage prevented by his HeartsBuff (FortifyFactor 0.15: taken x 0.15 / 0.85) + damage absorbed by his Showdown CardShieldBuff (support credit recorded/predicted 1.00 median over 113 ticks; 103/108 HeartsBuff credit rows).",
+    "Sheep Trick lands on the throw\u0027s removal tick (post-move poses): enemies within Radius 1.75 + body get SheepTrickDebuff 2.2 s and Zander gains EnergyGain 6 per target (10/10, energy 6/6). LeadAstray applies ArcaneCatalyst when the polymorph ends for any reason - broken by damage (payload empty) or expired (9/9).",
+    "Mirror Image: MirrorImageMoveBuff\u0027s removal spawns MirrorImageThrow at the travel StartPosition (20/20, 0 m); the throw\u0027s removal spawns MirrorImage (Health 30, Duration 4, Target = owner) + MirrorImageTextBuff (20/20). ThePrestigeThrow spawns ThePrestige (Health 50, Duration 6) at TargetPosition (8/8). Neither clone knocks anyone back on spawn although both carry KnocbackRadius/Knockback constants (0 Knockback spawns in 2 + 3 spawns with an enemy inside; switches ImageSpawnKnockback / PrestigeSpawnKnockback off).",
+    "Poof: an ending ThePrestige explodes (PoofExplosionUltimate: Damage 20 + Stun 1 s within 2.5): t8645 Stun on 380:2 and +20 Damage (1/1). The explosion object itself is not sent.",
+    "Portal: PortalThrow\u0027s removal spawns PortalArea at TargetPosition (16/16, 0.009 m); from the tick after it opens the nearest unvisited ally within Radius 1.6 + body gets PortalBuff, then the area is inactive for 1.2 s (15/16; one entry predicted a tick early). Showdown: PortalBuff\u0027s landing gives CardShieldBuff + Shield 12 (16/16 buffs, 16/16 shields).",
+    "Rabbit Form: RabbitFormBuff applies its BuffType HeartsBuff on Zander and knocks back enemies within 2.5 m by 2 m / 0.2 s (1/1).",
+    "Residuals: 64 \u0027(none predicted)\u0027 energy rises are warmup volleys before t2051 whose cards are not on the wire; flight misses are the Projectile component\u0027s (TrickShot hit 196/203, rangeEnd 121/126); one GC hit lands a tick before its Targets list update (t13998/9)."
+  ],
+  "libraryRequests": [
+    "KitApi/IKitContext: AimLengthOf(champion) or a host-filled cast-object AimPoint (cursor = pose + AimDirection x AimLength). Clone volleys (MirrorImage / ThePrestige Trick Shot, Prestige Grand Conjuration duplicate) aim at the cursor point; the gate seeds State \"AimPoint\" on the spawner.",
+    "KitApi: a clone/object query (IKitContext.ObjectsOwnedBy(owner, typeId) with poses) so volleys find the owner\u0027s MirrorImage / ThePrestige without the kit-side ledger (ZanderData.Clones).",
+    "KitApi: hook for pierce contacts (OnHit is called per new entry of the projectile\u0027s synced Targets list by this gate; MatchSim\u0027s Projectile component must report every pierced character in order).",
+    "KitApi: documented removal-reason vocabulary for OnRemoved (\"Interrupted\", \"Replaced\", \"TargetGone\", \"LastTick\", \"Expired\", \"Wall\", \"Broken\" = early removal without payload such as DestroyOnDamage).",
+    "KitApi: KitEffectKind.Spawn needs the spawned object\u0027s init values (Health, Duration, Target) as named fields; the kit uses Amount = Health and Duration = Duration for clones.",
+    "MatchSim: TrickShotSpawn (spawner, never sent) is expanded by MatchSim\u0027s generic Projectile* constant rule from the owner pose; replace it with the kit script (volley composition depends on StackedDeckBuff and live clones).",
+    "Effects/DamageResolver: ArcaneCatalyst AmplifyFactor as an incoming-damage modification of the carrier (the kit multiplies in ZanderData.Dmg behind the CatalystAmplifies switch).",
+    "Vitals: Support stat = effective heals (incl. heals on clones) + shield absorption (Showdown CardShield).",
+    "Build: MatchSim loads every bin/DataHost.Kits.*.dll; this build writes to a temp name and moves into place."
+  ],
+  "notScored": "\u0027(not visible to the recorder)\u0027 rows are predictions whose owner or target was out of the recording client\u0027s sight; \u0027(none predicted)\u0027 / \u0027(mixed)\u0027 rows are stat rises with no or several predicted causes (they count in allAttributed, not in the kit table); recall:* rows count recorded Zander-owned spawns / consumptions explained by a prediction on the same tick; \u0027(end kind)\u0027 rows are counts."
+}

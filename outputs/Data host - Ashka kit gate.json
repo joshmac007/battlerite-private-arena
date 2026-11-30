@@ -1,0 +1,1585 @@
+{
+  "scope": "Ashka kit scripts (dataserver/Kits/Ashka) replay-seeded against every v410 recording with an Igniter. Effects predicted by the scripts are compared with the recorded server on the same tick. Flights use the Projectile component on the recorded spawn seed.",
+  "replays": [
+    {
+      "recording": "261124-053721.clientreplay",
+      "igniters": [
+        
+      ],
+      "ticks": 19556,
+      "scriptedObjects": 0,
+      "rites": {
+        
+      }
+    },
+    {
+      "recording": "261124-055058.clientreplay",
+      "igniters": [
+        "38:1",
+        "35:2",
+        "616:2",
+        "656:3"
+      ],
+      "ticks": 19195,
+      "scriptedObjects": 431,
+      "rites": {
+        "38:1": [
+          "WildfireUpgrade",
+          "FireWardUpgrade",
+          "EruptionNewUpgrade",
+          "MoltenCoreUpgrade",
+          "MagmaNewUpgrade"
+        ],
+        "35:2": [
+          "WildfireUpgrade",
+          "FireWardUpgrade",
+          "EruptionNewUpgrade",
+          "MoltenCoreUpgrade",
+          "MagmaNewUpgrade"
+        ],
+        "616:2": [
+          "WildfireUpgrade",
+          "FireWardUpgrade",
+          "EruptionNewUpgrade",
+          "MoltenCoreUpgrade",
+          "MagmaNewUpgrade"
+        ],
+        "656:3": [
+          "WildfireUpgrade",
+          "FireWardUpgrade",
+          "EruptionNewUpgrade",
+          "MoltenCoreUpgrade",
+          "MagmaNewUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "261124-060238.clientreplay",
+      "igniters": [
+        "38:1",
+        "212:2",
+        "794:2",
+        "558:3",
+        "653:4"
+      ],
+      "ticks": 24867,
+      "scriptedObjects": 570,
+      "rites": {
+        "38:1": [
+          "WildfireUpgrade",
+          "FireWardUpgrade",
+          "EruptionNewUpgrade",
+          "MoltenCoreUpgrade",
+          "MagmaNewUpgrade"
+        ],
+        "212:2": [
+          "WildfireUpgrade",
+          "FireWardUpgrade",
+          "EruptionNewUpgrade",
+          "MoltenCoreUpgrade",
+          "MagmaNewUpgrade"
+        ],
+        "794:2": [
+          "WildfireUpgrade",
+          "FireWardUpgrade",
+          "EruptionNewUpgrade",
+          "MoltenCoreUpgrade",
+          "MagmaNewUpgrade"
+        ],
+        "558:3": [
+          "WildfireUpgrade",
+          "FireWardUpgrade",
+          "EruptionNewUpgrade",
+          "MoltenCoreUpgrade",
+          "MagmaNewUpgrade"
+        ],
+        "653:4": [
+          "WildfireUpgrade",
+          "FireWardUpgrade",
+          "EruptionNewUpgrade",
+          "MoltenCoreUpgrade",
+          "MagmaNewUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "261126-032744.clientreplay",
+      "igniters": [
+        
+      ],
+      "ticks": 2122,
+      "scriptedObjects": 0,
+      "rites": {
+        
+      }
+    }
+  ],
+  "measuredSwitches": {
+    "ReapplyOnlyIfIgnited": true,
+    "MagmaBonusOnIgnitedHit": false,
+    "ChannelSkipsSpawnTick": true,
+    "IgniteTicksOnSpawnTick": false,
+    "MagmaBonusOnImpactTick": true,
+    "PushFromHitPoint": false,
+    "WallUsesReapplyGate": true
+  },
+  "kitTable": [
+    {
+      "object": "Fireball",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "ReapplyBuff: Ignite refreshed on ignited targets; Magma bonus",
+      "status": "scripted, gated",
+      "checks": 308,
+      "pass": 294,
+      "rate": 95.45,
+      "byCheck": {
+        "buff:Ignite": "12/13",
+        "damage": "50/50",
+        "damage(dummy health)": "8/8",
+        "energy": "49/58",
+        "flight:hit": "55/58",
+        "flight:other(consistent)": "14/14",
+        "flight:rangeEnd": "106/107"
+      }
+    },
+    {
+      "object": "FireballSecond",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "inherits Fireball (SpawnOffset -0.1); same script",
+      "status": "scripted, partial",
+      "checks": 217,
+      "pass": 202,
+      "rate": 93.09,
+      "byCheck": {
+        "buff:Ignite": "7/7",
+        "damage": "35/35",
+        "damage(dummy health)": "4/4",
+        "energy": "26/40",
+        "flight:hit": "40/40",
+        "flight:other(consistent)": "18/18",
+        "flight:rangeEnd": "72/73"
+      }
+    },
+    {
+      "object": "BlazeFireballProjectileHeavy",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "consumes BlazeNewBuff on spawn; vocabulary hit (Ignite, knockback 0.7/0.1)",
+      "status": "scripted, gated",
+      "checks": 69,
+      "pass": 69,
+      "rate": 100,
+      "byCheck": {
+        "buff:Ignite": "7/7",
+        "consume:BlazeNewBuff": "13/13",
+        "damage": "7/7",
+        "duration:Knockback": "7/7",
+        "energy": "7/7",
+        "flight:hit": "7/7",
+        "flight:other(consistent)": "1/1",
+        "flight:rangeEnd": "6/6",
+        "knockback:Knockback": "7/7",
+        "knockback:targetWithin0.35": "7/7"
+      }
+    },
+    {
+      "object": "FireStormChannel",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "Ticks TickOnImpact fire FireStormProjectile; LastTick removal",
+      "status": "scripted, gated",
+      "checks": 13,
+      "pass": 13,
+      "rate": 100,
+      "byCheck": {
+        "endTickRecall": "2/2",
+        "removeSelf:LastTick": "2/2",
+        "spawn:FireStormProjectile": "3/3",
+        "spawnRange:FireStormProjectile": "3/3",
+        "spawnStart:FireStormProjectile": "3/3"
+      }
+    },
+    {
+      "object": "FireStormWildfireChannel",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "variant (Wildfire rite): Duration 1.5, TickCount 4; same script",
+      "status": "scripted, gated",
+      "checks": 656,
+      "pass": 648,
+      "rate": 98.78,
+      "byCheck": {
+        "endTickRecall": "51/57",
+        "removeSelf:LastTick": "51/51",
+        "spawn:FireStormProjectile": "182/184",
+        "spawnRange:FireStormProjectile": "182/182",
+        "spawnStart:FireStormProjectile": "182/182"
+      }
+    },
+    {
+      "object": "FireStormProjectile",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "vocabulary hit (Ignite always, knockback 1/0.11), Magma bonus; Combustion unverified",
+      "status": "scripted, partial",
+      "checks": 556,
+      "pass": 528,
+      "rate": 94.96,
+      "byCheck": {
+        "buff:Ignite": "53/53",
+        "damage": "70/70",
+        "damage(dummy health)": "9/9",
+        "duration:Knockback": "53/53",
+        "energy": "62/80",
+        "flight:hit": "77/80",
+        "flight:other(consistent)": "31/31",
+        "flight:rangeEnd": "71/74",
+        "knockback:Knockback": "53/53",
+        "knockback:targetWithin0.35": "49/53"
+      }
+    },
+    {
+      "object": "SearingDisplacement",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "TravelBuff motion = Movement; landing Radius hit + FireWard/Blaze rite buffs",
+      "status": "scripted, gated",
+      "checks": 53,
+      "pass": 51,
+      "rate": 96.23,
+      "byCheck": {
+        "buff:FireWardBuff": "43/43",
+        "damage": "4/4",
+        "damage(dummy health)": "0/1",
+        "energy": "4/5"
+      }
+    },
+    {
+      "object": "MoltenFist",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "Dash = Movement; contact: DashHit removal, MoltenFistLaunch rebound, Knockback 5/0.55, Slow 0.25/1.5, MoltenCore BlazeNewBuff",
+      "status": "scripted, partial",
+      "checks": 316,
+      "pass": 230,
+      "rate": 72.78,
+      "byCheck": {
+        "buff:BlazeNewBuff": "26/30",
+        "buff:Slow": "16/27",
+        "contact:hitOrMiss": "38/51",
+        "contact:tick": "21/27",
+        "duration:Knockback": "16/16",
+        "duration:Slow": "16/16",
+        "energy": "19/30",
+        "knockback:Knockback": "16/27",
+        "knockback:targetWithin0.35": "1/16",
+        "removeSelf:DashHit": "26/30",
+        "slowFactor": "16/16",
+        "spawn:MoltenFistLaunch": "19/30"
+      }
+    },
+    {
+      "object": "MoltenFistLaunch",
+      "family": "Movement",
+      "decision": "generic",
+      "mechanism": "TravelBuff on the dasher spawned by the MoltenFist script; motion generic (movement gate 96%)",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "FireWall",
+      "family": "Strikes",
+      "decision": "exception",
+      "mechanism": "StrikeRules LineFollowUp (registered by Strikes)",
+      "status": "no v410 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "FireWallLine",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "line contact applies Ignite with MinimumReapplyDuration gate (trigger rule unresolved)",
+      "status": "scripted, partial",
+      "checks": 25,
+      "pass": 1,
+      "rate": 4,
+      "byCheck": {
+        "buff:Ignite": "1/25"
+      }
+    },
+    {
+      "object": "Volcano",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "throw landing: Radius hit Damage/Energy/Stun 0.6; Inferno/EmberFire hooks",
+      "status": "scripted, gated",
+      "checks": 2,
+      "pass": 2,
+      "rate": 100,
+      "byCheck": {
+        "damage(dummy health)": "1/1",
+        "energy": "1/1"
+      }
+    },
+    {
+      "object": "VolcanoEruption",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "variant (Eruption rite), Radius 2.1; same script",
+      "status": "scripted, gated",
+      "checks": 114,
+      "pass": 113,
+      "rate": 99.12,
+      "byCheck": {
+        "buff:Stun": "26/26",
+        "damage": "26/26",
+        "damage(dummy health)": "6/6",
+        "duration:Stun": "26/26",
+        "energy": "29/30"
+      }
+    },
+    {
+      "object": "InfernalDisplacement",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "TravelBuff; trail AreaSpell at start; path hit once: Damage, FlyingStun, Ignite",
+      "status": "scripted, partial",
+      "checks": 23,
+      "pass": 21,
+      "rate": 91.3,
+      "byCheck": {
+        "buff:FlyingStun": "3/4",
+        "buff:Ignite": "3/4",
+        "damage": "4/4",
+        "duration:FlyingStun": "3/3",
+        "spawn:InfernalDisplacementLineArea": "4/4",
+        "spawnStart:InfernalDisplacementLineArea": "4/4"
+      }
+    },
+    {
+      "object": "InfernalDisplacementLineArea",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "trail line Ticks: DamagePerTick + Ignite",
+      "status": "scripted, partial",
+      "checks": 40,
+      "pass": 30,
+      "rate": 75,
+      "byCheck": {
+        "buff:Ignite": "9/19",
+        "damage": "13/13",
+        "endTickRecall": "4/4",
+        "removeSelf:LastTick": "4/4"
+      }
+    },
+    {
+      "object": "Ignite",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "Ticks DoT (TickOnImpact), DestroyAfterTicks",
+      "status": "scripted, gated",
+      "checks": 365,
+      "pass": 361,
+      "rate": 98.9,
+      "byCheck": {
+        "damage": "252/254",
+        "damage(dummy health)": "19/21",
+        "endTickRecall": "45/45",
+        "removeSelf:TicksDone": "45/45"
+      }
+    },
+    {
+      "object": "FireWardBuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "Shield +FireWardShieldAmount on spawn",
+      "status": "scripted, gated",
+      "checks": 44,
+      "pass": 44,
+      "rate": 100,
+      "byCheck": {
+        "shield": "44/44"
+      }
+    },
+    {
+      "object": "BlazeNewBuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "slot 1 -\u003e BlazeFireballAbility; consumed by the Blaze cast",
+      "status": "scripted, partial",
+      "checks": 14,
+      "pass": 13,
+      "rate": 92.86,
+      "byCheck": {
+        "consumedByBlazeCast": "13/14"
+      }
+    }
+  ],
+  "checks": {
+    "(mixed)|damage": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "(mixed)|damage(dummy health)": {
+      "n": 1,
+      "pass": 0,
+      "rate": 0
+    },
+    "(none predicted)|damage": {
+      "n": 7,
+      "pass": 0,
+      "rate": 0
+    },
+    "(none predicted)|energy": {
+      "n": 100,
+      "pass": 0,
+      "rate": 0
+    },
+    "(not visible to the recorder)|FireStormChannel spawn": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "(not visible to the recorder)|FireStormProjectile buff": {
+      "n": 54,
+      "pass": 54,
+      "rate": 100
+    },
+    "(not visible to the recorder)|FireStormWildfireChannel spawn": {
+      "n": 32,
+      "pass": 32,
+      "rate": 100
+    },
+    "(not visible to the recorder)|FireWallLine buff": {
+      "n": 30,
+      "pass": 30,
+      "rate": 100
+    },
+    "(not visible to the recorder)|Fireball buff": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "(not visible to the recorder)|FireballSecond buff": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "(not visible to the recorder)|InfernalDisplacementLineArea buff": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "(not visible to the recorder)|MoltenFist buff": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "(not visible to the recorder)|SearingDisplacement buff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(not visible to the recorder)|Volcano buff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "(not visible to the recorder)|VolcanoEruption buff": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "BlazeFireballProjectileHeavy|buff:Ignite": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "BlazeFireballProjectileHeavy|consume:BlazeNewBuff": {
+      "n": 13,
+      "pass": 13,
+      "rate": 100
+    },
+    "BlazeFireballProjectileHeavy|damage": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "BlazeFireballProjectileHeavy|duration:Knockback": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "BlazeFireballProjectileHeavy|energy": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "BlazeFireballProjectileHeavy|flight:hit": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "BlazeFireballProjectileHeavy|flight:other(consistent)": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "BlazeFireballProjectileHeavy|flight:rangeEnd": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "BlazeFireballProjectileHeavy|knockback:Knockback": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "BlazeFireballProjectileHeavy|knockback:targetWithin0.35": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "BlazeNewBuff|consumedByBlazeCast": {
+      "n": 14,
+      "pass": 13,
+      "rate": 92.86
+    },
+    "FireStormChannel|endTickRecall": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "FireStormChannel|removeSelf:LastTick": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "FireStormChannel|spawn:FireStormProjectile": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "FireStormChannel|spawnRange:FireStormProjectile": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "FireStormChannel|spawnStart:FireStormProjectile": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "FireStormProjectile|buff:Ignite": {
+      "n": 53,
+      "pass": 53,
+      "rate": 100
+    },
+    "FireStormProjectile|damage": {
+      "n": 70,
+      "pass": 70,
+      "rate": 100
+    },
+    "FireStormProjectile|damage(dummy health)": {
+      "n": 9,
+      "pass": 9,
+      "rate": 100
+    },
+    "FireStormProjectile|duration:Knockback": {
+      "n": 53,
+      "pass": 53,
+      "rate": 100
+    },
+    "FireStormProjectile|energy": {
+      "n": 80,
+      "pass": 62,
+      "rate": 77.5
+    },
+    "FireStormProjectile|flight:hit": {
+      "n": 80,
+      "pass": 77,
+      "rate": 96.25
+    },
+    "FireStormProjectile|flight:other(consistent)": {
+      "n": 31,
+      "pass": 31,
+      "rate": 100
+    },
+    "FireStormProjectile|flight:rangeEnd": {
+      "n": 74,
+      "pass": 71,
+      "rate": 95.95
+    },
+    "FireStormProjectile|knockback:Knockback": {
+      "n": 53,
+      "pass": 53,
+      "rate": 100
+    },
+    "FireStormProjectile|knockback:targetWithin0.35": {
+      "n": 53,
+      "pass": 49,
+      "rate": 92.45
+    },
+    "FireStormWildfireChannel|endTickRecall": {
+      "n": 57,
+      "pass": 51,
+      "rate": 89.47
+    },
+    "FireStormWildfireChannel|removeSelf:LastTick": {
+      "n": 51,
+      "pass": 51,
+      "rate": 100
+    },
+    "FireStormWildfireChannel|spawn:FireStormProjectile": {
+      "n": 184,
+      "pass": 182,
+      "rate": 98.91
+    },
+    "FireStormWildfireChannel|spawnRange:FireStormProjectile": {
+      "n": 182,
+      "pass": 182,
+      "rate": 100
+    },
+    "FireStormWildfireChannel|spawnStart:FireStormProjectile": {
+      "n": 182,
+      "pass": 182,
+      "rate": 100
+    },
+    "FireWallLine|buff:Ignite": {
+      "n": 25,
+      "pass": 1,
+      "rate": 4
+    },
+    "FireWardBuff|shield": {
+      "n": 44,
+      "pass": 44,
+      "rate": 100
+    },
+    "FireballSecond|buff:Ignite": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "FireballSecond|damage": {
+      "n": 35,
+      "pass": 35,
+      "rate": 100
+    },
+    "FireballSecond|damage(dummy health)": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "FireballSecond|energy": {
+      "n": 40,
+      "pass": 26,
+      "rate": 65
+    },
+    "FireballSecond|flight:hit": {
+      "n": 40,
+      "pass": 40,
+      "rate": 100
+    },
+    "FireballSecond|flight:other(consistent)": {
+      "n": 18,
+      "pass": 18,
+      "rate": 100
+    },
+    "FireballSecond|flight:rangeEnd": {
+      "n": 73,
+      "pass": 72,
+      "rate": 98.63
+    },
+    "Fireball|buff:Ignite": {
+      "n": 13,
+      "pass": 12,
+      "rate": 92.31
+    },
+    "Fireball|damage": {
+      "n": 50,
+      "pass": 50,
+      "rate": 100
+    },
+    "Fireball|damage(dummy health)": {
+      "n": 8,
+      "pass": 8,
+      "rate": 100
+    },
+    "Fireball|energy": {
+      "n": 58,
+      "pass": 49,
+      "rate": 84.48
+    },
+    "Fireball|flight:hit": {
+      "n": 58,
+      "pass": 55,
+      "rate": 94.83
+    },
+    "Fireball|flight:other(consistent)": {
+      "n": 14,
+      "pass": 14,
+      "rate": 100
+    },
+    "Fireball|flight:rangeEnd": {
+      "n": 107,
+      "pass": 106,
+      "rate": 99.07
+    },
+    "Ignite|damage": {
+      "n": 254,
+      "pass": 252,
+      "rate": 99.21
+    },
+    "Ignite|damage(dummy health)": {
+      "n": 21,
+      "pass": 19,
+      "rate": 90.48
+    },
+    "Ignite|endTickRecall": {
+      "n": 45,
+      "pass": 45,
+      "rate": 100
+    },
+    "Ignite|removeSelf:TicksDone": {
+      "n": 45,
+      "pass": 45,
+      "rate": 100
+    },
+    "InfernalDisplacementLineArea|buff:Ignite": {
+      "n": 19,
+      "pass": 9,
+      "rate": 47.37
+    },
+    "InfernalDisplacementLineArea|damage": {
+      "n": 13,
+      "pass": 13,
+      "rate": 100
+    },
+    "InfernalDisplacementLineArea|endTickRecall": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "InfernalDisplacementLineArea|removeSelf:LastTick": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "InfernalDisplacement|buff:FlyingStun": {
+      "n": 4,
+      "pass": 3,
+      "rate": 75
+    },
+    "InfernalDisplacement|buff:Ignite": {
+      "n": 4,
+      "pass": 3,
+      "rate": 75
+    },
+    "InfernalDisplacement|damage": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "InfernalDisplacement|duration:FlyingStun": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "InfernalDisplacement|spawn:InfernalDisplacementLineArea": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "InfernalDisplacement|spawnStart:InfernalDisplacementLineArea": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "MoltenFist|buff:BlazeNewBuff": {
+      "n": 30,
+      "pass": 26,
+      "rate": 86.67
+    },
+    "MoltenFist|buff:Slow": {
+      "n": 27,
+      "pass": 16,
+      "rate": 59.26
+    },
+    "MoltenFist|contact:hitOrMiss": {
+      "n": 51,
+      "pass": 38,
+      "rate": 74.51
+    },
+    "MoltenFist|contact:tick": {
+      "n": 27,
+      "pass": 21,
+      "rate": 77.78
+    },
+    "MoltenFist|duration:Knockback": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "MoltenFist|duration:Slow": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "MoltenFist|energy": {
+      "n": 30,
+      "pass": 19,
+      "rate": 63.33
+    },
+    "MoltenFist|knockback:Knockback": {
+      "n": 27,
+      "pass": 16,
+      "rate": 59.26
+    },
+    "MoltenFist|knockback:targetWithin0.35": {
+      "n": 16,
+      "pass": 1,
+      "rate": 6.25
+    },
+    "MoltenFist|removeSelf:DashHit": {
+      "n": 30,
+      "pass": 26,
+      "rate": 86.67
+    },
+    "MoltenFist|slowFactor": {
+      "n": 16,
+      "pass": 16,
+      "rate": 100
+    },
+    "MoltenFist|spawn:MoltenFistLaunch": {
+      "n": 30,
+      "pass": 19,
+      "rate": 63.33
+    },
+    "SearingDisplacement|buff:FireWardBuff": {
+      "n": 43,
+      "pass": 43,
+      "rate": 100
+    },
+    "SearingDisplacement|damage": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "SearingDisplacement|damage(dummy health)": {
+      "n": 1,
+      "pass": 0,
+      "rate": 0
+    },
+    "SearingDisplacement|energy": {
+      "n": 5,
+      "pass": 4,
+      "rate": 80
+    },
+    "VolcanoEruption|buff:Stun": {
+      "n": 26,
+      "pass": 26,
+      "rate": 100
+    },
+    "VolcanoEruption|damage": {
+      "n": 26,
+      "pass": 26,
+      "rate": 100
+    },
+    "VolcanoEruption|damage(dummy health)": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "VolcanoEruption|duration:Stun": {
+      "n": 26,
+      "pass": 26,
+      "rate": 100
+    },
+    "VolcanoEruption|energy": {
+      "n": 30,
+      "pass": 29,
+      "rate": 96.67
+    },
+    "Volcano|damage(dummy health)": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "Volcano|energy": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "recall:BlazeNewBuff|explained": {
+      "n": 50,
+      "pass": 26,
+      "rate": 52
+    },
+    "recall:EffectEventSpell|explained": {
+      "n": 60,
+      "pass": 0,
+      "rate": 0
+    },
+    "recall:FireStormProjectile|spawnExplained": {
+      "n": 185,
+      "pass": 185,
+      "rate": 100
+    },
+    "recall:FireWallLine|spawnExplained": {
+      "n": 26,
+      "pass": 26,
+      "rate": 100
+    },
+    "recall:FireWardBuff|explained": {
+      "n": 44,
+      "pass": 43,
+      "rate": 97.73
+    },
+    "recall:FlyingStun|explained": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "recall:Ignite|explained": {
+      "n": 128,
+      "pass": 92,
+      "rate": 71.88
+    },
+    "recall:InfernalDisplacementLineArea|spawnExplained": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "recall:Knockback|explained": {
+      "n": 104,
+      "pass": 76,
+      "rate": 73.08
+    },
+    "recall:MoltenFistLaunch|spawnExplained": {
+      "n": 24,
+      "pass": 19,
+      "rate": 79.17
+    },
+    "recall:Slow|explained": {
+      "n": 22,
+      "pass": 16,
+      "rate": 72.73
+    },
+    "recall:Stun|explained": {
+      "n": 33,
+      "pass": 26,
+      "rate": 78.79
+    }
+  },
+  "distributions": {
+    "BlazeFireballProjectileHeavy knockback TargetPosition error (m)": {
+      "n": 7,
+      "median": 0.234,
+      "p90": 0.268,
+      "max": 0.268
+    },
+    "BlazeFireballProjectileHeavy knockback TargetPosition error, P0 = target pre-move pose (m)": {
+      "n": 7,
+      "median": 0.321,
+      "p90": 0.363,
+      "max": 0.363
+    },
+    "BlazeFireballProjectileHeavy knockback angle push vs owner-\u003etarget (deg)": {
+      "n": 7,
+      "median": 12.115,
+      "p90": 21.793,
+      "max": 21.793
+    },
+    "BlazeFireballProjectileHeavy knockback angle push vs script dir (deg)": {
+      "n": 7,
+      "median": 8.922,
+      "p90": 22.369,
+      "max": 22.369
+    },
+    "BlazeFireballProjectileHeavy knockback |TargetPosition - P0post| (m)": {
+      "n": 7,
+      "median": 0.818,
+      "p90": 0.917,
+      "max": 0.917
+    },
+    "FireStormChannel -\u003e FireStormProjectile start error (m)": {
+      "n": 3,
+      "median": 0.009,
+      "p90": 0.009,
+      "max": 0.009
+    },
+    "FireStormProjectile knockback TargetPosition error (m)": {
+      "n": 53,
+      "median": 0.307,
+      "p90": 0.324,
+      "max": 0.369
+    },
+    "FireStormProjectile knockback TargetPosition error, P0 = target pre-move pose (m)": {
+      "n": 53,
+      "median": 0.376,
+      "p90": 0.444,
+      "max": 0.709
+    },
+    "FireStormProjectile knockback angle push vs owner-\u003etarget (deg)": {
+      "n": 53,
+      "median": 10.507,
+      "p90": 21.674,
+      "max": 39.311
+    },
+    "FireStormProjectile knockback angle push vs script dir (deg)": {
+      "n": 53,
+      "median": 11.55,
+      "p90": 17.605,
+      "max": 18.222
+    },
+    "FireStormProjectile knockback |TargetPosition - P0post| (m)": {
+      "n": 53,
+      "median": 0.973,
+      "p90": 1.277,
+      "max": 1.311
+    },
+    "FireStormWildfireChannel -\u003e FireStormProjectile start error (m)": {
+      "n": 182,
+      "median": 0.008,
+      "p90": 0.012,
+      "max": 0.04
+    },
+    "FireWall Ignite: line age (s)": {
+      "n": 26,
+      "median": 0.509,
+      "p90": 2.033,
+      "max": 2.508
+    },
+    "FireWall Ignite: target crossed the line this tick (1/0)": {
+      "n": 26,
+      "median": 0,
+      "p90": 0,
+      "max": 0
+    },
+    "FireWall Ignite: target distance to the line (m)": {
+      "n": 26,
+      "median": 0.658,
+      "p90": 1.017,
+      "max": 1.145
+    },
+    "InfernalDisplacement -\u003e InfernalDisplacementLineArea start error (m)": {
+      "n": 4,
+      "median": 0.01,
+      "p90": 0.01,
+      "max": 0.01
+    },
+    "MoltenFist knockback TargetPosition error (m)": {
+      "n": 16,
+      "median": 1.61,
+      "p90": 1.663,
+      "max": 1.803
+    },
+    "MoltenFist knockback TargetPosition error, P0 = target pre-move pose (m)": {
+      "n": 16,
+      "median": 1.706,
+      "p90": 1.834,
+      "max": 1.949
+    },
+    "MoltenFist knockback angle push vs owner-\u003etarget (deg)": {
+      "n": 16,
+      "median": 22.097,
+      "p90": 75.517,
+      "max": 87.365
+    },
+    "MoltenFist knockback angle push vs script dir (deg)": {
+      "n": 16,
+      "median": 12.628,
+      "p90": 19.192,
+      "max": 19.294
+    },
+    "MoltenFist knockback |TargetPosition - P0post| (m)": {
+      "n": 16,
+      "median": 4.486,
+      "p90": 6.061,
+      "max": 6.291
+    },
+    "MoltenFistLaunch TargetPosition vs owner + dir*MaxRangeLaunch (m)": {
+      "n": 19,
+      "median": 7.676,
+      "p90": 9.002,
+      "max": 9.387
+    },
+    "MoltenFistLaunch TargetPosition vs owner - dir*MaxRangeLaunch (m)": {
+      "n": 19,
+      "median": 2.324,
+      "p90": 4.845,
+      "max": 4.847
+    },
+    "MoltenFistLaunch |TargetPosition - owner| (m)": {
+      "n": 19,
+      "median": 2.677,
+      "p90": 4.002,
+      "max": 4.387
+    }
+  },
+  "failures": {
+    "recall:Stun|explained": [
+      "261124-055058 t490 Stun on 14:1 ability VolcanoAbility",
+      "261124-055058 t6632 Stun on 76:2 ability VolcanoEruptionAbility",
+      "261124-055058 t10344 Stun on 637:2 ability VolcanoEruptionAbility",
+      "261124-055058 t14781 Stun on 677:3 ability VolcanoEruptionAbility",
+      "261124-055058 t14781 Stun on 678:3 ability VolcanoEruptionAbility",
+      "261124-055058 t15100 Stun on 743:3 ability VolcanoEruptionAbility",
+      "261124-055058 t15100 Stun on 631:3 ability VolcanoEruptionAbility"
+    ],
+    "recall:Ignite|explained": [
+      "261124-055058 t573 Ignite on 16:1 ability FireStormAbility",
+      "261124-055058 t602 Ignite on 11:1 ability FireStormAbility",
+      "261124-055058 t616 Ignite on 11:1 ability FireballAbility",
+      "261124-055058 t10205 Ignite on 641:2 ability FireStormWildfireAbility",
+      "261124-055058 t10218 Ignite on 641:2 ability FireStormWildfireAbility",
+      "261124-055058 t10233 Ignite on 641:2 ability FireStormWildfireAbility",
+      "261124-055058 t10448 Ignite on 693:2 ability FireWallAbility",
+      "261124-055058 t10448 Ignite on 699:2 ability FireWallAbility",
+      "261124-055058 t10477 Ignite on 693:2 ability FireWallAbility",
+      "261124-055058 t10477 Ignite on 699:2 ability FireWallAbility"
+    ],
+    "recall:Knockback|explained": [
+      "261124-055058 t573 Knockback on 16:1 ability FireStormAbility",
+      "261124-055058 t602 Knockback on 11:1 ability FireStormAbility",
+      "261124-055058 t6673 Knockback on 17:2 ability MoltenFistAbility",
+      "261124-055058 t8437 Knockback on 251:2 ability FireStormWildfireAbility",
+      "261124-055058 t10205 Knockback on 641:2 ability FireStormWildfireAbility",
+      "261124-055058 t10218 Knockback on 641:2 ability FireStormWildfireAbility",
+      "261124-055058 t10233 Knockback on 641:2 ability FireStormWildfireAbility",
+      "261124-055058 t10387 Knockback on 693:2 ability MoltenFistAbility",
+      "261124-055058 t14668 Knockback on 680:3 ability FireStormWildfireAbility",
+      "261124-055058 t14682 Knockback on 680:3 ability FireStormWildfireAbility"
+    ],
+    "Ignite|damage(dummy health)": [
+      "261124-055058 t574 dummy drop 1 predicted 2",
+      "261124-055058 t617 dummy drop 0 predicted 2"
+    ],
+    "FireStormProjectile|knockback:targetWithin0.35": [
+      "261124-055058 t2960 err 0.37",
+      "261124-055058 t2975 err 0.36",
+      "261124-055058 t12418 err 0.37",
+      "261124-055058 t17136 err 0.36"
+    ],
+    "FireStormProjectile|flight:hit": [
+      "261124-055058 t2975 recorded hit 32:1 predicted none",
+      "261124-060238 t12850 recorded hit 806:2 predicted none",
+      "261124-060238 t22717 recorded hit 651:4 predicted none"
+    ],
+    "recall:BlazeNewBuff|explained": [
+      "261124-055058 t3115 BlazeNewBuff on 38:1 ability MoltenFistAbility",
+      "261124-055058 t8246 BlazeNewBuff on 35:2 ability MoltenFistAbility",
+      "261124-055058 t8786 BlazeNewBuff on 35:2 ability MoltenFistAbility",
+      "261124-055058 t9262 BlazeNewBuff on 35:2 ability MoltenFistAbility",
+      "261124-055058 t11126 BlazeNewBuff on 616:2 ability MoltenFistAbility",
+      "261124-055058 t11439 BlazeNewBuff on 616:2 ability MoltenFistAbility",
+      "261124-055058 t12797 BlazeNewBuff on 616:2 ability MoltenFistAbility",
+      "261124-055058 t13072 BlazeNewBuff on 616:2 ability MoltenFistAbility",
+      "261124-055058 t13927 BlazeNewBuff on 616:2 ability MoltenFistAbility",
+      "261124-055058 t16161 BlazeNewBuff on 656:3 ability MoltenFistAbility"
+    ],
+    "recall:EffectEventSpell|explained": [
+      "261124-055058 t3633 EffectEventSpell on 38:1 ability 0",
+      "261124-055058 t3689 EffectEventSpell on 32:1 ability 0",
+      "261124-055058 t3689 EffectEventSpell on 32:1 ability 0",
+      "261124-055058 t4074 EffectEventSpell on 32:1 ability 0",
+      "261124-055058 t4074 EffectEventSpell on 32:1 ability 0",
+      "261124-055058 t6673 EffectEventSpell on 17:2 ability 0",
+      "261124-055058 t6673 EffectEventSpell on 17:2 ability 0",
+      "261124-055058 t8979 EffectEventSpell on 54:2 ability 0",
+      "261124-055058 t9591 EffectEventSpell on 59:2 ability 0",
+      "261124-055058 t9591 EffectEventSpell on 59:2 ability 0"
+    ],
+    "MoltenFist|knockback:targetWithin0.35": [
+      "261124-055058 t3689 err 1.65",
+      "261124-055058 t4074 err 1.56",
+      "261124-055058 t9591 err 1.66",
+      "261124-055058 t11765 err 1.65",
+      "261124-055058 t16791 err 1.57",
+      "261124-055058 t17379 err 1.66",
+      "261124-055058 t17872 err 1.66",
+      "261124-060238 t4273 err 1.61",
+      "261124-060238 t5711 err 1.61",
+      "261124-060238 t8555 err 1.80"
+    ],
+    "(none predicted)|energy": [
+      "261124-055058 t4139 dEnergy 25 predicted 0",
+      "261124-055058 t4161 dEnergy 7 predicted 0",
+      "261124-055058 t8453 dEnergy 25 predicted 0",
+      "261124-055058 t8830 dEnergy 63 predicted 0",
+      "261124-055058 t11639 dEnergy 8 predicted 0",
+      "261124-055058 t11662 dEnergy 8 predicted 0",
+      "261124-055058 t12700 dEnergy 25 predicted 0",
+      "261124-055058 t13580 dEnergy 9 predicted 0",
+      "261124-055058 t13964 dEnergy 8 predicted 0",
+      "261124-055058 t16036 dEnergy 25 predicted 0"
+    ],
+    "recall:Slow|explained": [
+      "261124-055058 t6673 Slow on 17:2 ability MoltenFistAbility",
+      "261124-055058 t10387 Slow on 693:2 ability MoltenFistAbility",
+      "261124-055058 t14791 Slow on 678:3 ability MoltenFistAbility",
+      "261124-055058 t16161 Slow on 669:3 ability MoltenFistAbility",
+      "261124-060238 t5198 Slow on 26:1 ability MoltenFistAbility",
+      "261124-060238 t16616 Slow on 716:3 ability MoltenFistAbility"
+    ],
+    "SearingDisplacement|damage(dummy health)": [
+      "261124-055058 t6800 dummy drop 13 predicted 10"
+    ],
+    "SearingDisplacement|energy": [
+      "261124-055058 t6800 dEnergy 0 predicted 5"
+    ],
+    "FireStormProjectile|flight:rangeEnd": [
+      "261124-055058 t6955 recorded rangeEnd predicted Wall@234192",
+      "261124-055058 t11988 recorded rangeEnd predicted Hit@403198 623:2",
+      "261124-060238 t16755 recorded rangeEnd predicted Hit@562432 102:4"
+    ],
+    "MoltenFist|energy": [
+      "261124-055058 t7555 dEnergy 0 predicted 6",
+      "261124-055058 t11118 dEnergy 0 predicted 6",
+      "261124-055058 t12283 dEnergy 0 predicted 6",
+      "261124-055058 t13064 dEnergy 0 predicted 6",
+      "261124-055058 t16160 dEnergy 0 predicted 6",
+      "261124-060238 t7933 dEnergy 0 predicted 6",
+      "261124-060238 t8918 dEnergy 0 predicted 6",
+      "261124-060238 t13171 dEnergy 0 predicted 6",
+      "261124-060238 t17961 dEnergy 0 predicted 6",
+      "261124-060238 t21962 dEnergy 0 predicted 6"
+    ],
+    "MoltenFist|buff:Slow": [
+      "261124-055058 t7555 predicted Slow on 59:2 (Slow); recorded owned spawns this tick: BlazeNewBuff-\u003e35:2",
+      "261124-055058 t11118 predicted Slow on 624:2 (Slow); recorded owned spawns this tick: ",
+      "261124-055058 t12283 predicted Slow on 624:2 (Slow); recorded owned spawns this tick: BlazeNewBuff-\u003e616:2",
+      "261124-055058 t13064 predicted Slow on 624:2 (Slow); recorded owned spawns this tick: ",
+      "261124-055058 t16160 predicted Slow on 669:3 (Slow); recorded owned spawns this tick: ",
+      "261124-060238 t7933 predicted Slow on 219:2 (Slow); recorded owned spawns this tick: BlazeNewBuff-\u003e212:2",
+      "261124-060238 t8918 predicted Slow on 219:2 (Slow); recorded owned spawns this tick: BlazeNewBuff-\u003e212:2",
+      "261124-060238 t13171 predicted Slow on 806:2 (Slow); recorded owned spawns this tick: ",
+      "261124-060238 t17961 predicted Slow on 716:3 (Slow); recorded owned spawns this tick: BlazeNewBuff-\u003e558:3",
+      "261124-060238 t21962 predicted Slow on 651:4 (Slow); recorded owned spawns this tick: BlazeNewBuff-\u003e653:4"
+    ],
+    "MoltenFist|knockback:Knockback": [
+      "261124-055058 t7555 predicted Knockback on 59:2; recorded owned spawns this tick: BlazeNewBuff-\u003e35:2",
+      "261124-055058 t11118 predicted Knockback on 624:2; recorded owned spawns this tick: ",
+      "261124-055058 t12283 predicted Knockback on 624:2; recorded owned spawns this tick: BlazeNewBuff-\u003e616:2",
+      "261124-055058 t13064 predicted Knockback on 624:2; recorded owned spawns this tick: ",
+      "261124-055058 t16160 predicted Knockback on 669:3; recorded owned spawns this tick: ",
+      "261124-060238 t7933 predicted Knockback on 219:2; recorded owned spawns this tick: BlazeNewBuff-\u003e212:2",
+      "261124-060238 t8918 predicted Knockback on 219:2; recorded owned spawns this tick: BlazeNewBuff-\u003e212:2",
+      "261124-060238 t13171 predicted Knockback on 806:2; recorded owned spawns this tick: ",
+      "261124-060238 t17961 predicted Knockback on 716:3; recorded owned spawns this tick: BlazeNewBuff-\u003e558:3",
+      "261124-060238 t21962 predicted Knockback on 651:4; recorded owned spawns this tick: BlazeNewBuff-\u003e653:4"
+    ],
+    "MoltenFist|spawn:MoltenFistLaunch": [
+      "261124-055058 t7555 predicted MoltenFistLaunch not spawned; owned spawns: BlazeNewBuff",
+      "261124-055058 t11118 predicted MoltenFistLaunch not spawned; owned spawns: ",
+      "261124-055058 t12283 predicted MoltenFistLaunch not spawned; owned spawns: BlazeNewBuff",
+      "261124-055058 t13064 predicted MoltenFistLaunch not spawned; owned spawns: ",
+      "261124-055058 t16160 predicted MoltenFistLaunch not spawned; owned spawns: ",
+      "261124-060238 t7933 predicted MoltenFistLaunch not spawned; owned spawns: BlazeNewBuff",
+      "261124-060238 t8918 predicted MoltenFistLaunch not spawned; owned spawns: BlazeNewBuff",
+      "261124-060238 t13171 predicted MoltenFistLaunch not spawned; owned spawns: ",
+      "261124-060238 t17961 predicted MoltenFistLaunch not spawned; owned spawns: BlazeNewBuff",
+      "261124-060238 t21962 predicted MoltenFistLaunch not spawned; owned spawns: BlazeNewBuff"
+    ],
+    "FireStormProjectile|energy": [
+      "261124-055058 t8437 dEnergy 0 predicted 6",
+      "261124-055058 t16005 dEnergy 0 predicted 6",
+      "261124-055058 t16019 dEnergy 0 predicted 6",
+      "261124-055058 t16035 dEnergy 0 predicted 6",
+      "261124-055058 t17498 dEnergy 0 predicted 6",
+      "261124-055058 t17514 dEnergy 0 predicted 6",
+      "261124-060238 t11535 dEnergy 0 predicted 6",
+      "261124-060238 t11549 dEnergy 0 predicted 6",
+      "261124-060238 t11565 dEnergy 0 predicted 6",
+      "261124-060238 t16709 dEnergy 0 predicted 6"
+    ],
+    "InfernalDisplacementLineArea|buff:Ignite": [
+      "261124-055058 t8988 predicted Ignite on 54:2; recorded owned spawns this tick: ",
+      "261124-055058 t9018 predicted Ignite on 54:2; recorded owned spawns this tick: ",
+      "261124-055058 t9047 predicted Ignite on 54:2; recorded owned spawns this tick: Ignite-\u003e59:2",
+      "261124-055058 t9077 predicted Ignite on 54:2; recorded owned spawns this tick: ",
+      "261124-055058 t14076 predicted Ignite on 624:2; recorded owned spawns this tick: ",
+      "261124-060238 t6176 predicted Ignite on 20:1; recorded owned spawns this tick: ",
+      "261124-060238 t6176 predicted Ignite on 26:1; recorded owned spawns this tick: ",
+      "261124-060238 t6206 predicted Ignite on 20:1; recorded owned spawns this tick: ",
+      "261124-060238 t6206 predicted Ignite on 26:1; recorded owned spawns this tick: ",
+      "261124-060238 t6235 predicted Ignite on 26:1; recorded owned spawns this tick: "
+    ],
+    "(mixed)|damage(dummy health)": [
+      "261124-055058 t10508 dummy drop 15 predicted 17"
+    ],
+    "MoltenFist|buff:BlazeNewBuff": [
+      "261124-055058 t11118 predicted BlazeNewBuff on 616:2 (MoltenCore); recorded owned spawns this tick: ",
+      "261124-055058 t13064 predicted BlazeNewBuff on 616:2 (MoltenCore); recorded owned spawns this tick: ",
+      "261124-055058 t16160 predicted BlazeNewBuff on 656:3 (MoltenCore); recorded owned spawns this tick: ",
+      "261124-060238 t13171 predicted BlazeNewBuff on 794:2 (MoltenCore); recorded owned spawns this tick: "
+    ],
+    "MoltenFist|removeSelf:DashHit": [
+      "261124-055058 t11118 predicted DashHit removal of 785:2 not recorded this tick",
+      "261124-055058 t13064 predicted DashHit removal of 402:3 not recorded this tick",
+      "261124-055058 t16160 predicted DashHit removal of 37:3 not recorded this tick",
+      "261124-060238 t13171 predicted DashHit removal of 409:3 not recorded this tick"
+    ],
+    "MoltenFist|contact:hitOrMiss": [
+      "261124-055058 t11126 recorded miss predicted hit@11118",
+      "261124-055058 t13072 recorded miss predicted hit@13064",
+      "261124-055058 t13927 recorded hit predicted miss",
+      "261124-060238 t657 recorded hit predicted miss",
+      "261124-060238 t5198 recorded hit predicted miss",
+      "261124-060238 t7348 recorded hit predicted miss",
+      "261124-060238 t7933 recorded miss predicted hit@7933",
+      "261124-060238 t8918 recorded miss predicted hit@8918",
+      "261124-060238 t13179 recorded miss predicted hit@13171",
+      "261124-060238 t16616 recorded hit predicted miss"
+    ],
+    "FireballSecond|flight:rangeEnd": [
+      "261124-055058 t11283 recorded rangeEnd predicted Hit@379367 624:2"
+    ],
+    "FireballSecond|energy": [
+      "261124-055058 t11540 dEnergy 0 predicted 6",
+      "261124-055058 t12634 dEnergy 0 predicted 6",
+      "261124-055058 t12677 dEnergy 0 predicted 6",
+      "261124-055058 t13540 dEnergy 0 predicted 6",
+      "261124-060238 t3388 dEnergy 0 predicted 6",
+      "261124-060238 t4170 dEnergy 0 predicted 6",
+      "261124-060238 t8329 dEnergy 0 predicted 6",
+      "261124-060238 t12196 dEnergy 0 predicted 6",
+      "261124-060238 t12236 dEnergy 0 predicted 6",
+      "261124-060238 t13315 dEnergy 0 predicted 6"
+    ],
+    "FireStormWildfireChannel|endTickRecall": [
+      "t11726 age 394406 payload -436697301,-1335249111",
+      "t16282 age 547308 payload -436697301,-1335249111",
+      "t3568 age 120978 payload -436697301,-1335249111",
+      "t13102 age 441045 payload -436697301,-1335249111",
+      "t17527 age 588675 payload -1335249111",
+      "t18758 age 629608 payload -436697301,-1335249111"
+    ],
+    "BlazeNewBuff|consumedByBlazeCast": [
+      "261124-055058 t11828"
+    ],
+    "FireWallLine|buff:Ignite": [
+      "261124-055058 t12021 predicted Ignite on 624:2 (wall); recorded owned spawns this tick: ",
+      "261124-055058 t12036 predicted Ignite on 624:2 (wall); recorded owned spawns this tick: ",
+      "261124-055058 t12051 predicted Ignite on 624:2 (wall); recorded owned spawns this tick: ",
+      "261124-055058 t12066 predicted Ignite on 624:2 (wall); recorded owned spawns this tick: ",
+      "261124-055058 t13610 predicted Ignite on 624:2 (wall); recorded owned spawns this tick: ",
+      "261124-055058 t16103 predicted Ignite on 669:3 (wall); recorded owned spawns this tick: ",
+      "261124-055058 t16118 predicted Ignite on 669:3 (wall); recorded owned spawns this tick: ",
+      "261124-060238 t3862 predicted Ignite on 20:1 (wall); recorded owned spawns this tick: ",
+      "261124-060238 t3877 predicted Ignite on 20:1 (wall); recorded owned spawns this tick: ",
+      "261124-060238 t4826 predicted Ignite on 20:1 (wall); recorded owned spawns this tick: "
+    ],
+    "Fireball|energy": [
+      "261124-055058 t12699 dEnergy 0 predicted 6",
+      "261124-055058 t13508 dEnergy 0 predicted 6",
+      "261124-055058 t13561 dEnergy 0 predicted 6",
+      "261124-055058 t15968 dEnergy 0 predicted 6",
+      "261124-060238 t3410 dEnergy 0 predicted 6",
+      "261124-060238 t12216 dEnergy 0 predicted 6",
+      "261124-060238 t13292 dEnergy 0 predicted 6",
+      "261124-060238 t18147 dEnergy 0 predicted 6",
+      "261124-060238 t18189 dEnergy 0 predicted 6"
+    ],
+    "MoltenFist|contact:tick": [
+      "261124-055058 recorded t13927 predicted t-1",
+      "261124-055058 recorded t16161 predicted t16160",
+      "261124-060238 recorded t657 predicted t-1",
+      "261124-060238 recorded t5198 predicted t-1",
+      "261124-060238 recorded t7348 predicted t-1",
+      "261124-060238 recorded t16616 predicted t-1"
+    ],
+    "Fireball|flight:rangeEnd": [
+      "261124-055058 t15140 recorded rangeEnd predicted Wall@508548"
+    ],
+    "recall:MoltenFistLaunch|spawnExplained": [
+      "261124-055058 t16161 unpredicted MoltenFistLaunch",
+      "261124-060238 t657 unpredicted MoltenFistLaunch",
+      "261124-060238 t5198 unpredicted MoltenFistLaunch",
+      "261124-060238 t7348 unpredicted MoltenFistLaunch",
+      "261124-060238 t16616 unpredicted MoltenFistLaunch"
+    ],
+    "Fireball|flight:hit": [
+      "261124-060238 t3718 recorded hit 20:1 predicted RangeEnd@126075",
+      "261124-060238 t9550 recorded hit 219:2 predicted none",
+      "261124-060238 t18729 recorded hit 716:3 predicted none"
+    ],
+    "Ignite|damage": [
+      "261124-060238 t4871 dDamage 0 predicted 2 [Ignite:2(tick)]",
+      "261124-060238 t5138 dDamage 0 predicted 2 [Ignite:2(tick)]"
+    ],
+    "(none predicted)|damage": [
+      "261124-060238 t5139 dDamage 2 predicted 0 []",
+      "261124-060238 t8426 dDamage 16 predicted 0 []",
+      "261124-060238 t8439 dDamage 16 predicted 0 []",
+      "261124-060238 t9644 dDamage 36 predicted 0 []",
+      "261124-060238 t12255 dDamage 15 predicted 0 []",
+      "261124-060238 t12278 dDamage 15 predicted 0 []",
+      "261124-060238 t16822 dDamage 15 predicted 0 []"
+    ],
+    "InfernalDisplacement|buff:FlyingStun": [
+      "261124-060238 t9614 predicted FlyingStun on 219:2; recorded owned spawns this tick: EffectEventSpell-\u003e219:2"
+    ],
+    "InfernalDisplacement|buff:Ignite": [
+      "261124-060238 t9614 predicted Ignite on 219:2; recorded owned spawns this tick: EffectEventSpell-\u003e219:2"
+    ],
+    "Fireball|buff:Ignite": [
+      "261124-060238 t9689 predicted Ignite on 223:2 (ReapplyBuff); recorded owned spawns this tick: "
+    ],
+    "recall:FireWardBuff|explained": [
+      "261124-060238 t17666 FireWardBuff on 558:3 ability SearingDisplacementAbility"
+    ],
+    "FireStormWildfireChannel|spawn:FireStormProjectile": [
+      "261124-060238 t17957 predicted FireStormProjectile not spawned; owned spawns: ",
+      "261124-060238 t18758 predicted FireStormProjectile not spawned; owned spawns: "
+    ],
+    "VolcanoEruption|energy": [
+      "261124-060238 t18142 dEnergy 0 predicted 5"
+    ]
+  },
+  "scripts": [
+    {
+      "script": "FireballScript",
+      "types": [
+        "Fireball",
+        "FireballSecond",
+        "ShapeShiftFireball"
+      ],
+      "mechanism": "Projectile component flight; hit: Damage+EnergyGain, ReapplyBuff=Ignite refreshed only if the target is already ignited, Magma +BonusDamage vs ignited"
+    },
+    {
+      "script": "HeavyFireballScript",
+      "types": [
+        "BlazeFireballProjectileHeavy",
+        "IFireProjectileHeavy",
+        "RagingFireProjectileHeavy"
+      ],
+      "mechanism": "Projectile component flight; spawn consumes the owner\u0027s BlazeBuff constant type; hit = data vocabulary (Ignite, knockback along Direction)"
+    },
+    {
+      "script": "FireStormChannelScript",
+      "types": [
+        "FireStormChannel",
+        "FireStormWildfireChannel",
+        "FireStormHeatChannel",
+        "FireStormHeatWildfireChannel"
+      ],
+      "mechanism": "Channel buff; Ticks (TickOnImpact) each fire ProjectileType at owner+SpawnOffset along the aim; LastTick removal"
+    },
+    {
+      "script": "FireStormProjectileScript",
+      "types": [
+        "FireStormProjectile"
+      ],
+      "mechanism": "Projectile component flight; hit = data vocabulary; Magma bonus vs ignited; Combustion area (unverified)"
+    },
+    {
+      "script": "SearingFlightScript",
+      "types": [
+        "SearingDisplacement",
+        "SearingFireTravelSpell"
+      ],
+      "mechanism": "TravelBuff (Movement: PreWait retarget, distance-fraction duration); landing: Radius hit Damage+EnergyGain; rites FireWard/BlazeNew/Blaze/BurningFeet on landing"
+    },
+    {
+      "script": "MoltenFistScript",
+      "types": [
+        "MoltenFist",
+        "MoltenFistMachPunch"
+      ],
+      "mechanism": "Dash (Movement); first enemy contact: remove (DashHit), LaunchSpell rebound on the dasher, Knockback+Slow+EnergyGain on the enemy; MoltenCore/Knockout/Pummel"
+    },
+    {
+      "script": "FireWallLineScript",
+      "types": [
+        "FireWallLine"
+      ],
+      "mechanism": "AreaObject line P01-P02 (Radius); enemies touching it get Ignite, re-applied no sooner than MinimumReapplyDuration"
+    },
+    {
+      "script": "VolcanoScript",
+      "types": [
+        "Volcano",
+        "VolcanoEruption"
+      ],
+      "mechanism": "Throw landing; enemies within Radius: Damage+EnergyGain+Stun(StunDuration); Inferno/EmberFire rite hooks"
+    },
+    {
+      "script": "InfernalDisplacementScript",
+      "types": [
+        "InfernalDisplacement"
+      ],
+      "mechanism": "TravelBuff; spawn AreaSpell trail at start; path Radius hit once per target: Damage, FlyingStun, Ignite; RagingFire on arrival"
+    },
+    {
+      "script": "InfernalLineAreaScript",
+      "types": [
+        "InfernalDisplacementLineArea"
+      ],
+      "mechanism": "AreaObject trail line; Ticks deal DamagePerTick + Ignite (MinimumReapplyDuration) to enemies inside; LastTick removal"
+    },
+    {
+      "script": "IgniteScript",
+      "types": [
+        "Ignite"
+      ],
+      "mechanism": "Ticks DoT: Damage per TickOnImpact tick (first on spawn+1); WasReapplied = replaced a live Ignite; Magma BonusDamage on the impact tick of a fresh Ignite"
+    },
+    {
+      "script": "ShieldBuffScript",
+      "types": [
+        "FireWardBuff",
+        "EmberFireBuff"
+      ],
+      "mechanism": "Buff Modification = Shield +rite amount (FireWardShieldAmount / ShieldValue) on spawn, removed with the buff"
+    },
+    {
+      "script": "EmpowerBuffScript",
+      "types": [
+        "BlazeBuff",
+        "BlazeNewBuff",
+        "BurningFeetBuff",
+        "SearingFireBuff",
+        "RagingFireBuff"
+      ],
+      "mechanism": "Slot 1 swapped to EmpoweredAbility/Ability1 while live, restored on removal; consumed by the empowered cast"
+    }
+  ],
+  "findings": [
+    "Fireball ReapplyBuff: Ignite is re-applied only when the target already carries one (12/13 vs 12/41 when always applied).",
+    "Ignite Ticks: TickOnImpact 0, D/3, 2D/3, D with the first tick on spawn+1 (mixed-cause damage ticks 3/3 vs 1/91 on the spawn tick); per-tick amount = Damage.",
+    "WasReapplied (server-only Ignite state) gates Magma: MagmaNewUpgrade.BonusDamage (2) is added to the impact tick of an Ignite that did not replace a live one; reapplied impact ticks deal 2 (Ignite damage 252/254 with the rule, 195/254 without). Magma does not add to Fireball/Fire Storm hits (37/38 vs 36/38).",
+    "Fire Storm channels: projectiles at TickOnImpact times k*D/(n-1), first on spawn+1, a tick fires when age + frame \u003e= its time; start = owner pre-move pose + Direction*SpawnOffset.y (median 0.008 m), synced Range = Range - SpawnOffset.y; channel removed on the last tick (LastTick).",
+    "Projectile knockbacks (Fire Storm 1 m/0.11 s, Blaze 0.7 m/0.1 s): P0 = target pose on the spawn tick (post-move, 0.23-0.31 m median error vs 0.32-0.38 pre-move); push along the flight Direction (9-12 deg median) beats hit-point-\u003etarget (41-45 deg).",
+    "Ashka\u0027s Damage/Energy stats arrive only on ticks her entity is sent; ArenaDummy hits credit Energy but not the Damage stat (dummy Health is scored instead). Energy saturates at MaxEnergy; about 20% of predicted EnergyGain ticks show no rise (Effects spec reports 92-98% coverage; cause unknown).",
+    "Searing Flight landing: Radius 1.5 hit (Damage 10, EnergyGain 5) and Fire Ward (FireWardBuff + Shield 16 = FireWardShieldAmount) on the removal tick: 43/43 buffs, 44/44 shields.",
+    "BlazeNewBuff (MoltenCore) is consumed on the Blaze cast tick (13/13); the Blaze projectile applies Ignite and Knockback 39 from data (7/7).",
+    "Molten Fist: host dash contact tested along the previous tick\u0027s step (contact tick 21/27 vs 10/27 along this tick\u0027s step); 13/51 hit-or-miss disagreements remain (radius/Angle 90 cone not applied); knockback distance 4.5 m median vs KnockbackRange 5 (spread 3.1-6.3, movement spec 6.1); MoltenFistLaunch TargetPosition rule unknown (|TP-owner| median 2.7 m, MaxRangeLaunch 5).",
+    "FireWallLine: the simple contact rule (touch + MinimumReapplyDuration) predicts 25 applications, 1 recorded. Recorded wall Ignites (26) hit targets 0.66 m median from the line (touching), line age median 0.51 s, never on a crossing; the trigger rule (TriggerTimer state, CustomCollisionCheck) is unresolved.",
+    "InfernalDisplacement: path hit (Radius 1.2 swept along this tick\u0027s motion, once per target): FlyingStun 3/4, Ignite 3/4, Damage 4/4; trail area spawned at the start pose (0.01 m) and removed on its last tick 4/4; LineArea ticks every 0.5 s (TickOnImpact False) deal DamagePerTick 13/13 checks.",
+    "Volcano/VolcanoEruption landing: Stun 26/26 (Duration = StunDuration), damage 26/26, energy 29/30.",
+    "LevelBasedCooldown (FireStorm/MoltenFist/SearingDisplacement/Volcano abilities) is a per-level list [8,7,6]-style; Arena abilities run at Level 0 with the plain Cooldown constant (Cast gate passes these abilities without it). Not scripted."
+  ],
+  "libraryRequests": [
+    "Sim/MatchSim: call KitRegistry scripts (KitApi hooks OnSpawn/OnTick/OnHit/OnMoved/OnRemoved) and apply KitEffects with the existing libraries; AshkaKit.Install(catalog) registers Ashka.",
+    "Sim/MatchSim: Ticks-driven objects (channels, Ignite) evaluate ticks from spawn+1 with the one-frame look-ahead (Effects BuffSystem.Step already looks ahead; it should skip the spawn tick for TickOnImpact buffs).",
+    "Movement/Displacement: FindContact should be run at the start of a tick on the previous step (measured on MoltenFist); expose the object\u0027s Angle (cone) for dash contacts.",
+    "Movement: knockback P0 = target pose on the spawn tick after its own motion; direction = source flight Direction for projectiles.",
+    "Effects/BuffSystem: expose \u0027replaced a live instance\u0027 on Spawned events (Ignite WasReapplied) so kit scripts need not recompute it.",
+    "Strikes/StrikeRules FireWall note: FireWallLine Ignite application rule is not a plain contact pulse (see findings)."
+  ],
+  "notScored": "Rows \u0027(not visible to the recorder)\u0027 are predictions whose owner or target was out of the recording client\u0027s sight (no spawn on the wire); \u0027(none predicted)\u0027 / \u0027(mixed)\u0027 rows are stat rises with no or several predicted causes (energy pickups, round resets, unobserved projectiles). recall:* rows count recorded Ashka-owned spawns explained by a prediction on the same tick."
+}

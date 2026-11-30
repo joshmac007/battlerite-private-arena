@@ -1,0 +1,1549 @@
+{
+  "scope": "Shifu kit scripts (dataserver/Kits/Shifu; retail folder Characters\\Spearmaster) replay-seeded against every installed v409 recording with a Spearmaster (no v410 recording has one; v409 gameplay = v410, only SharedSeason* types differ). Replays decoded with dataserver/data/v409 (NetworkStructure.bin + Gameplay.go.bin); constants from the v410 retail catalog. Effects predicted by the scripts are compared with the recorded server on the same tick. Flights use the Projectile component on the recorded spawn seed; melee hits use the recorded TargetsHit lists; Impale contacts the recorded ImpactEffect events; Kunju triggers enemy-side evidence (negated projectile / melee hit list).",
+  "summary": {
+    "kitTableChecks": 3375,
+    "kitTablePass": 3295,
+    "kitTableRate": 97.63,
+    "allAttributedChecks": 3399,
+    "allAttributedPass": 3319,
+    "allAttributedRate": 97.65
+  },
+  "releases": {
+    "ChargedKunjuSpearSlashAbility": 52,
+    "FleetfootAbility": 123,
+    "GaloppAbility": 7,
+    "ImpaleAbility": 303,
+    "JavelinAbility": 206,
+    "KunjuAbility": 59,
+    "MountAbility": 2,
+    "SpearSlashAbility": 327,
+    "SpearSlashSecondAbility": 248,
+    "TempestRushAbility": 3,
+    "TendonSwingAbility": 7,
+    "WhirlwindAbility": 22
+  },
+  "castObjectSpawns": {
+    "ChargedKunjuSpearSlash (scripted)": 52,
+    "Fleetfoot (scripted)": 123,
+    "Impale (scripted)": 305,
+    "Javelin (scripted)": 197,
+    "KunjuBuff (scripted)": 57,
+    "SpearSlash (scripted)": 255,
+    "SpearSlashSecond (scripted)": 179,
+    "TempestRushBuff (scripted)": 3,
+    "TendonSwing (scripted)": 6,
+    "WhirlwindBuff (scripted)": 22
+  },
+  "replays": [
+    {
+      "recording": "240325-061509.clientreplay",
+      "folder": "Battlerite\\ClientReplays",
+      "gameplayVersion": 409,
+      "matchType": "PRIVATE",
+      "spearmaster": [
+        "20:1",
+        "697:1",
+        "680:2"
+      ],
+      "ticks": 11538,
+      "releases": 129,
+      "scriptedObjects": 127,
+      "rites": {
+        "32:1": [
+          "IceBreakerUpgrade",
+          "CrystallineLatticeUpgrade",
+          "FigureSkatingUpgrade",
+          "ArcticCloakUpgrade",
+          "SnowstormUpgrade"
+        ],
+        "38:1": [
+          "DeadlyStarUpgrade",
+          "CrippleUpgrade",
+          "DrawingBloodUpgrade",
+          "MomentumStrikeUpgrade",
+          "GoingForTheThroatUpgrade"
+        ],
+        "20:1": [
+          "CeremonialSpearUpgrade",
+          "FerociousStanceUpgrade",
+          "DirtyTricksUpgrade",
+          "ReadiedOffenseUpgrade",
+          "ThrustUpgrade"
+        ],
+        "26:1": [
+          "SurpriseShotUpgrade",
+          "DelightUpgrade",
+          "AmbushUpgrade",
+          "ExplosiveJumpUpgrade",
+          "BlackPowderUpgrade"
+        ],
+        "715:1": [
+          "DeadlyStarUpgrade",
+          "CrippleUpgrade",
+          "DrawingBloodUpgrade",
+          "MomentumStrikeUpgrade",
+          "GoingForTheThroatUpgrade"
+        ],
+        "709:1": [
+          "SurpriseShotUpgrade",
+          "DelightUpgrade",
+          "AmbushUpgrade",
+          "ExplosiveJumpUpgrade",
+          "BlackPowderUpgrade"
+        ],
+        "697:1": [
+          "CeremonialSpearUpgrade",
+          "FerociousStanceUpgrade",
+          "DirtyTricksUpgrade",
+          "ReadiedOffenseUpgrade",
+          "ThrustUpgrade"
+        ],
+        "703:1": [
+          "IceBreakerUpgrade",
+          "CrystallineLatticeUpgrade",
+          "FigureSkatingUpgrade",
+          "ArcticCloakUpgrade",
+          "SnowstormUpgrade"
+        ],
+        "30:2": [
+          "DeadlyStarUpgrade",
+          "CrippleUpgrade",
+          "DrawingBloodUpgrade",
+          "MomentumStrikeUpgrade",
+          "GoingForTheThroatUpgrade"
+        ],
+        "684:2": [
+          "SurpriseShotUpgrade",
+          "DelightUpgrade",
+          "AmbushUpgrade",
+          "ExplosiveJumpUpgrade",
+          "BlackPowderUpgrade"
+        ],
+        "680:2": [
+          "CeremonialSpearUpgrade",
+          "FerociousStanceUpgrade",
+          "DirtyTricksUpgrade",
+          "ReadiedOffenseUpgrade",
+          "ThrustUpgrade"
+        ],
+        "672:2": [
+          "IceBreakerUpgrade",
+          "CrystallineLatticeUpgrade",
+          "FigureSkatingUpgrade",
+          "ArcticCloakUpgrade",
+          "SnowstormUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "240403-052448.clientreplay",
+      "folder": "Battlerite\\ClientReplays",
+      "gameplayVersion": 409,
+      "matchType": "PRIVATE",
+      "spearmaster": [
+        "20:1",
+        "624:2",
+        "70:4",
+        "784:5"
+      ],
+      "ticks": 20403,
+      "releases": 630,
+      "scriptedObjects": 641,
+      "rites": {
+        "26:1": [
+          "NaturesCycleUpgrade",
+          "NaturesPresenceNewUpgrade",
+          "CautiousUpgrade",
+          "SharingUpgrade",
+          "PollenUpgrade"
+        ],
+        "20:1": [
+          "CeremonialSpearUpgrade",
+          "FerociousStanceUpgrade",
+          "DirtyTricksUpgrade",
+          "ReadiedOffenseUpgrade",
+          "ThrustUpgrade"
+        ],
+        "38:1": [
+          "ReversalUpgrade",
+          "RenewUpgrade",
+          "RewindUpgrade",
+          "ChronoShiftUpgrade",
+          "DehydrationNewUpgrade"
+        ],
+        "32:1": [
+          "HeadlongRushUpgrade",
+          "OverflowingPowerUpgrade",
+          "InvigorateUpgrade",
+          "DuelistUpgrade",
+          "AerialStrikeUpgrade"
+        ],
+        "695:2": [
+          "NaturesCycleUpgrade",
+          "NaturesPresenceNewUpgrade",
+          "CautiousUpgrade",
+          "SharingUpgrade",
+          "PollenUpgrade"
+        ],
+        "624:2": [
+          "CeremonialSpearUpgrade",
+          "FerociousStanceUpgrade",
+          "DirtyTricksUpgrade",
+          "ReadiedOffenseUpgrade",
+          "ThrustUpgrade"
+        ],
+        "688:2": [
+          "ReversalUpgrade",
+          "RenewUpgrade",
+          "RewindUpgrade",
+          "ChronoShiftUpgrade",
+          "DehydrationNewUpgrade"
+        ],
+        "687:2": [
+          "HeadlongRushUpgrade",
+          "OverflowingPowerUpgrade",
+          "InvigorateUpgrade",
+          "DuelistUpgrade",
+          "AerialStrikeUpgrade"
+        ],
+        "86:4": [
+          "NaturesCycleUpgrade",
+          "NaturesPresenceNewUpgrade",
+          "CautiousUpgrade",
+          "SharingUpgrade",
+          "PollenUpgrade"
+        ],
+        "70:4": [
+          "CeremonialSpearUpgrade",
+          "FerociousStanceUpgrade",
+          "DirtyTricksUpgrade",
+          "ReadiedOffenseUpgrade",
+          "ThrustUpgrade"
+        ],
+        "64:4": [
+          "HeadlongRushUpgrade",
+          "OverflowingPowerUpgrade",
+          "InvigorateUpgrade",
+          "DuelistUpgrade",
+          "AerialStrikeUpgrade"
+        ],
+        "35:4": [
+          "ReversalUpgrade",
+          "RenewUpgrade",
+          "RewindUpgrade",
+          "ChronoShiftUpgrade",
+          "DehydrationNewUpgrade"
+        ],
+        "798:5": [
+          "NaturesCycleUpgrade",
+          "NaturesPresenceNewUpgrade",
+          "CautiousUpgrade",
+          "SharingUpgrade",
+          "PollenUpgrade"
+        ],
+        "784:5": [
+          "CeremonialSpearUpgrade",
+          "FerociousStanceUpgrade",
+          "DirtyTricksUpgrade",
+          "ReadiedOffenseUpgrade",
+          "ThrustUpgrade"
+        ],
+        "763:5": [
+          "HeadlongRushUpgrade",
+          "OverflowingPowerUpgrade",
+          "InvigorateUpgrade",
+          "DuelistUpgrade",
+          "AerialStrikeUpgrade"
+        ],
+        "704:5": [
+          "ReversalUpgrade",
+          "RenewUpgrade",
+          "RewindUpgrade",
+          "ChronoShiftUpgrade",
+          "DehydrationNewUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "250714-051224.clientreplay",
+      "folder": "Battlerite\\ClientReplays",
+      "gameplayVersion": 409,
+      "matchType": "PRIVATE",
+      "spearmaster": [
+        "20:1",
+        "567:2",
+        "419:3"
+      ],
+      "ticks": 12707,
+      "releases": 346,
+      "scriptedObjects": 284,
+      "rites": {
+        "32:1": [
+          "NaturesCycleUpgrade",
+          "PollenUpgrade",
+          "CrescendoUpgrade",
+          "RefreshingSeedUpgrade",
+          "GrowingPowerUpgrade"
+        ],
+        "20:1": [
+          "CeremonialSpearUpgrade",
+          "FerociousStanceUpgrade",
+          "DirtyTricksUpgrade",
+          "ReadiedOffenseUpgrade",
+          "ThrustUpgrade"
+        ],
+        "26:1": [
+          "PotencyUpgrade",
+          "StimulantUpgrade",
+          "AlacrityUpgrade",
+          "CompanionPotionUpgrade",
+          "WeakeningToxicUpgrade"
+        ],
+        "38:1": [
+          "SoakingWetUpgrade",
+          "FountainUpgrade",
+          "SpringWaterUpgrade",
+          "TsunamiUpgrade",
+          "TastyFishUpgrade"
+        ],
+        "594:2": [
+          "NaturesCycleUpgrade",
+          "PollenUpgrade",
+          "CrescendoUpgrade",
+          "RefreshingSeedUpgrade",
+          "GrowingPowerUpgrade"
+        ],
+        "587:2": [
+          "PotencyUpgrade",
+          "StimulantUpgrade",
+          "AlacrityUpgrade",
+          "CompanionPotionUpgrade",
+          "WeakeningToxicUpgrade"
+        ],
+        "592:2": [
+          "SoakingWetUpgrade",
+          "FountainUpgrade",
+          "SpringWaterUpgrade",
+          "TsunamiUpgrade",
+          "TastyFishUpgrade"
+        ],
+        "567:2": [
+          "CeremonialSpearUpgrade",
+          "FerociousStanceUpgrade",
+          "DirtyTricksUpgrade",
+          "ReadiedOffenseUpgrade",
+          "ThrustUpgrade"
+        ],
+        "407:3": [
+          "NaturesCycleUpgrade",
+          "PollenUpgrade",
+          "CrescendoUpgrade",
+          "RefreshingSeedUpgrade",
+          "GrowingPowerUpgrade"
+        ],
+        "391:3": [
+          "PotencyUpgrade",
+          "StimulantUpgrade",
+          "AlacrityUpgrade",
+          "CompanionPotionUpgrade",
+          "WeakeningToxicUpgrade"
+        ],
+        "434:3": [
+          "SoakingWetUpgrade",
+          "FountainUpgrade",
+          "SpringWaterUpgrade",
+          "TsunamiUpgrade",
+          "TastyFishUpgrade"
+        ],
+        "419:3": [
+          "CeremonialSpearUpgrade",
+          "FerociousStanceUpgrade",
+          "DirtyTricksUpgrade",
+          "ReadiedOffenseUpgrade",
+          "ThrustUpgrade"
+        ]
+      }
+    },
+    {
+      "recording": "251029-042822.clientreplay",
+      "folder": "Battlerite\\ClientReplays",
+      "gameplayVersion": 409,
+      "matchType": "PRIVATE",
+      "spearmaster": [
+        "20:1",
+        "248:2",
+        "108:3",
+        "842:3"
+      ],
+      "ticks": 13191,
+      "releases": 254,
+      "scriptedObjects": 184,
+      "rites": {
+        "32:1": [
+          "StranglingGraspUpgrade",
+          "LurkerUpgrade",
+          "WhiplashUpgrade",
+          "NoEscapeUpgrade",
+          "SinisterSapUpgrade"
+        ],
+        "26:1": [
+          "IceBreakerUpgrade",
+          "CrystallineLatticeUpgrade",
+          "FigureSkatingUpgrade",
+          "ArcticCloakUpgrade",
+          "SnowstormUpgrade"
+        ],
+        "20:1": [
+          "CeremonialSpearUpgrade",
+          "FerociousStanceUpgrade",
+          "DirtyTricksUpgrade",
+          "ReadiedOffenseUpgrade",
+          "ThrustUpgrade"
+        ],
+        "38:1": [
+          "DriveUpgrade",
+          "ShadowShotUpgrade",
+          "ExplosiveJumpUpgrade",
+          "DesperadoUpgrade",
+          "BlackPowderUpgrade"
+        ],
+        "264:2": [
+          "StranglingGraspUpgrade",
+          "LurkerUpgrade",
+          "WhiplashUpgrade",
+          "NoEscapeUpgrade",
+          "SinisterSapUpgrade"
+        ],
+        "266:2": [
+          "DriveUpgrade",
+          "ShadowShotUpgrade",
+          "ExplosiveJumpUpgrade",
+          "DesperadoUpgrade",
+          "BlackPowderUpgrade"
+        ],
+        "254:2": [
+          "IceBreakerUpgrade",
+          "CrystallineLatticeUpgrade",
+          "FigureSkatingUpgrade",
+          "ArcticCloakUpgrade",
+          "SnowstormUpgrade"
+        ],
+        "248:2": [
+          "CeremonialSpearUpgrade",
+          "FerociousStanceUpgrade",
+          "DirtyTricksUpgrade",
+          "ReadiedOffenseUpgrade",
+          "ThrustUpgrade"
+        ],
+        "125:3": [
+          "StranglingGraspUpgrade",
+          "LurkerUpgrade",
+          "WhiplashUpgrade",
+          "NoEscapeUpgrade",
+          "SinisterSapUpgrade"
+        ],
+        "134:3": [
+          "DriveUpgrade",
+          "ShadowShotUpgrade",
+          "ExplosiveJumpUpgrade",
+          "DesperadoUpgrade",
+          "BlackPowderUpgrade"
+        ],
+        "115:3": [
+          "IceBreakerUpgrade",
+          "CrystallineLatticeUpgrade",
+          "FigureSkatingUpgrade",
+          "ArcticCloakUpgrade",
+          "SnowstormUpgrade"
+        ],
+        "108:3": [
+          "CeremonialSpearUpgrade",
+          "FerociousStanceUpgrade",
+          "DirtyTricksUpgrade",
+          "ReadiedOffenseUpgrade",
+          "ThrustUpgrade"
+        ],
+        "807:3": [
+          "StranglingGraspUpgrade",
+          "LurkerUpgrade",
+          "WhiplashUpgrade",
+          "NoEscapeUpgrade",
+          "SinisterSapUpgrade"
+        ],
+        "854:3": [
+          "DriveUpgrade",
+          "ShadowShotUpgrade",
+          "ExplosiveJumpUpgrade",
+          "DesperadoUpgrade",
+          "BlackPowderUpgrade"
+        ],
+        "851:3": [
+          "IceBreakerUpgrade",
+          "CrystallineLatticeUpgrade",
+          "FigureSkatingUpgrade",
+          "ArcticCloakUpgrade",
+          "SnowstormUpgrade"
+        ],
+        "842:3": [
+          "CeremonialSpearUpgrade",
+          "FerociousStanceUpgrade",
+          "DirtyTricksUpgrade",
+          "ReadiedOffenseUpgrade",
+          "ThrustUpgrade"
+        ]
+      }
+    }
+  ],
+  "measuredSwitches": {
+    "SlashKnockback": false,
+    "RageOncePerSwing": true,
+    "ImpaleReductionPerHit": true,
+    "ImpaleEnergyOnce": false,
+    "ImpaleKnockbackFullOnly": true,
+    "CeremonialOncePerDash": false,
+    "CeremonialReducedPerHit": true,
+    "RespectCounters": true,
+    "KunjuMantraAdds": true,
+    "KunjuFlyRageAlways": false,
+    "JavelinStop": 1.3,
+    "JavelinWallLeap": true,
+    "JavelinWallStop": 0.8,
+    "ReadinessOnFleetfootEnd": true,
+    "ReadinessNeedsHit": 1,
+    "EmpowerFold": true,
+    "EmpowerDamage": false,
+    "WhirlwindTickOnImpact": true,
+    "WhirlwindTickDelayMs": 0
+  },
+  "measuredSwitchAlternatives(kitTableRate)": {
+    "SlashKnockback=1": 90.08,
+    "RageOncePerSwing=0": "97.63 (no multi-target swing with Rage room: undecided)",
+    "ImpaleReductionPerHit=0": 96.95,
+    "ImpaleEnergyOnce=1": 97.27,
+    "ImpaleKnockbackFullOnly=0": 93.7,
+    "CeremonialOncePerDash=1": 97.24,
+    "CeremonialReducedPerHit=0": 97.24,
+    "RespectCounters=0": 95.91,
+    "EmpowerFold=0": 96.74,
+    "EmpowerDamage=1": 96.92,
+    "ReadinessOnFleetfootEnd=0": 93.27,
+    "ReadinessNeedsHit=0": 91.53,
+    "ReadinessNeedsHit=2": 93.41,
+    "JavelinWallLeap=0": 97.1,
+    "JavelinStop=1.0 / 1.2 / 1.4 / 1.5 / 1.6": "96.80 / 97.39 / 97.60 / 97.57 / 97.51",
+    "JavelinWallStop=0.5 / 1.1": "97.30 / 97.42",
+    "WhirlwindTickOnImpact=0": 94.75,
+    "KunjuFlyRageAlways": "untestable (FerociousStance on every recorded Shifu)",
+    "KunjuMantraAdds": "untestable (no Mantra)",
+    "gate DurationWireFloor=0": 96.33,
+    "gate SeedKunjuFromFly=0": 97.09,
+    "gate SyncRage=0": 95.88,
+    "gate ImpaleBack=0 / 1.0, ImpaleLateralBody=0 (contactModel diag)": "259 / 260, 232 of 297 (default 261)"
+  },
+  "whatRemains": [
+    "Impale contact geometry: the kit relies on the host\u0027s contact event; the measured capsule model agrees 87.9% (36 disagreements).",
+    "Kunju triggers from pulse/channel hits (9/35) have no enemy-side evidence in the gate (seeded from KunjuFly EnemyTarget); 2 KunjuFly spawns are unexplained (trigger not seen).",
+    "Javelin flights: Projectile component 109/119 hits (target choice / range end on crowded shots) - Projectile library.",
+    "Whirlwind: 4/102 tick damage misses (targets in range that took no damage: Retribution/immune states, RiteOfEarth objects, a 3-target tick during a round transition).",
+    "Rites with no v409 evidence: Mantra, PoisedToStrike, Skewer, Meditation, SwiftFeet, TheSpearIsTheWay (trigger not scripted), SpearSlinger, JavelinMaster, WhirlingBlade, ReadiedBlade, SpearDance, SpearLunge; Harpoon (0 casts) and TempestRush (3 casts) effects unscored.",
+    "Shield-absorb Support credit (WhirlwindShield) and Rage resets at round start are host/Vitals rules (\u0027(none predicted)\u0027 rows)."
+  ],
+  "kunjuTriggerEvidence": {
+    "melee": 3,
+    "removal": 23,
+    "seeded": 9
+  },
+  "kitTable": [
+    {
+      "object": "SpearSlash",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "melee hit list (Strikes); Damage 10 + EnergyGain 5 (characters); first hit +Rage 1; no knockback (inherited KnockbackRange 0.7 unused)",
+      "status": "script, gated",
+      "checks": 356,
+      "pass": 352,
+      "rate": 98.88,
+      "byCheck": {
+        "SpearSlash|damage": "130/131",
+        "SpearSlash|energy": "105/107",
+        "SpearSlash|rage": "117/118"
+      }
+    },
+    {
+      "object": "SpearSlashSecond",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "same script (combo second swing, same constants)",
+      "status": "script, gated",
+      "checks": 233,
+      "pass": 233,
+      "rate": 100,
+      "byCheck": {
+        "SpearSlashSecond|damage": "87/87",
+        "SpearSlashSecond|energy": "69/69",
+        "SpearSlashSecond|rage": "77/77"
+      }
+    },
+    {
+      "object": "ChargedKunjuSpearSlash",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "readiness slash: Damage 17 (+PoisedToStrike 8) + EnergyGain 5, +Rage; consumes KunjuMeleeAttackBuff",
+      "status": "script, gated",
+      "checks": 83,
+      "pass": 83,
+      "rate": 100,
+      "byCheck": {
+        "ChargedKunjuSpearSlash|damage": "32/32",
+        "ChargedKunjuSpearSlash|energy": "24/24",
+        "ChargedKunjuSpearSlash|rage": "27/27"
+      }
+    },
+    {
+      "object": "Impale",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "Dash; spends all Rage; contact on the last tick: Damage 10 + BonusDamage 5 x Rage (+Thrust 3), reduced per further target; EnergyGain 6; FullyCharged knockback 1/0.3; CeremonialSpear heal 2 + 2 x Rage; Skewer slow",
+      "status": "script, gated",
+      "checks": 886,
+      "pass": 850,
+      "rate": 95.94,
+      "byCheck": {
+        "Impale|contactModel(diag)": "261/297",
+        "Impale|damage": "136/136",
+        "Impale|duration:Knockback": "24/24",
+        "Impale|energy": "125/125",
+        "Impale|heal(support)": "108/108",
+        "Impale|knockback:Knockback": "24/24",
+        "Impale|knockback:targetWithin0.35": "24/24",
+        "Impale|rage": "148/148"
+      }
+    },
+    {
+      "object": "SpearLungeImpale",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "SpearLunge variant (Range 3, Duration 0.3); same script",
+      "status": "script, no v409 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "Javelin",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "flight = Projectile; hit Damage 12 (+JavelinMaster 4) + EnergyGain 8; owner JavelinBuff leap (Duration lerp(0.2, 0.4, D/14)); DirtyTricks Immobilize 1.2",
+      "status": "script, gated",
+      "checks": 1087,
+      "pass": 1063,
+      "rate": 97.79,
+      "byCheck": {
+        "Javelin|buff:Immobilize": "103/105",
+        "Javelin|buff:JavelinBuff": "124/127",
+        "Javelin|damage": "108/108",
+        "Javelin|duration:Immobilize": "103/103",
+        "Javelin|duration:JavelinBuff": "121/124",
+        "Javelin|energy": "95/96",
+        "Javelin|flight:hit": "109/119",
+        "Javelin|flight:other(consistent)": "26/29",
+        "Javelin|flight:rangeEnd": "47/49",
+        "recall:Immobilize|explained": "103/103",
+        "recall:JavelinBuff|explained": "124/124"
+      }
+    },
+    {
+      "object": "SpearSlingerRecastJavelin",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "SpearSlinger recast; same script",
+      "status": "script, no v409 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "KunjuBuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "Trance counter; host OnNegated: heal Healing 16 (+Mantra 10), KunjuFly leap at the attacker, RemoveSelf",
+      "status": "script, gated",
+      "checks": 243,
+      "pass": 232,
+      "rate": 95.47,
+      "byCheck": {
+        "KunjuBuff|attacker = KunjuFly EnemyTarget": "35/35",
+        "KunjuBuff|buff:KunjuFly": "35/35",
+        "KunjuBuff|duration:KunjuFly": "35/35",
+        "KunjuBuff|enemyTarget:KunjuFly": "35/35",
+        "KunjuBuff|heal(support)": "31/31",
+        "KunjuBuff|trigger evidence(diag)": "26/35",
+        "recall:KunjuFly|explained": "35/37"
+      }
+    },
+    {
+      "object": "KunjuFly",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "TravelBuff at the attacker; landing: KunjuFleetfoot 0.5 s + KunjuMeleeAttackBuff 3 s, +Rage",
+      "status": "script, gated",
+      "checks": 282,
+      "pass": 281,
+      "rate": 99.65,
+      "byCheck": {
+        "KunjuFly|buff:KunjuFleetfoot": "37/37",
+        "KunjuFly|buff:KunjuMeleeAttackBuff": "37/37",
+        "KunjuFly|duration:KunjuFleetfoot": "37/37",
+        "KunjuFly|duration:KunjuMeleeAttackBuff": "37/37",
+        "KunjuFly|rage": "36/36",
+        "recall:KunjuFleetfoot|explained": "37/37",
+        "recall:KunjuMeleeAttackBuff|explained": "60/61"
+      }
+    },
+    {
+      "object": "Fleetfoot",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "haste buff; ReadiedOffense readiness at the end; SwiftFeet follow-up haste; Meditation ally heal",
+      "status": "script, gated",
+      "checks": 23,
+      "pass": 23,
+      "rate": 100,
+      "byCheck": {
+        "Fleetfoot|buff:KunjuMeleeAttackBuff": "23/23"
+      }
+    },
+    {
+      "object": "TempestRushBuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "EX haste buff; same script",
+      "status": "script, no v409 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "TendonSwing",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "AreaMelee hit list; Damage 12 (+WhirlingBlade 4) + Incapacitate 2.3 s; WhirlingBlade energy 15; ReadiedBlade readiness",
+      "status": "script, gated",
+      "checks": 20,
+      "pass": 20,
+      "rate": 100,
+      "byCheck": {
+        "TendonSwing|buff:Incapacitate": "5/5",
+        "TendonSwing|damage": "5/5",
+        "TendonSwing|duration:Incapacitate": "5/5",
+        "recall:Incapacitate|explained": "5/5"
+      }
+    },
+    {
+      "object": "WhirlwindBuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "ultimate channel; WhirlwindShield 30 on spawn; Ticks: Damage 112 / 12 within Radius 2",
+      "status": "script, gated",
+      "checks": 162,
+      "pass": 158,
+      "rate": 97.53,
+      "byCheck": {
+        "WhirlwindBuff|buff:WhirlwindShield": "20/20",
+        "WhirlwindBuff|damage": "98/102",
+        "WhirlwindBuff|duration:WhirlwindShield": "20/20",
+        "recall:WhirlwindShield|explained": "20/20"
+      }
+    },
+    {
+      "object": "Harpoon",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "EX Javelin: Damage 16 + pull (no v409 cast)",
+      "status": "script, no v409 checks",
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    }
+  ],
+  "riteTable": [
+    {
+      "rite": "ThrustUpgrade",
+      "decision": "script",
+      "mechanism": "ImpaleScript +BonusDamage (+BonusDamagePerCharge x Rage)"
+    },
+    {
+      "rite": "SpearLungeUpgrade",
+      "decision": "generic",
+      "mechanism": "Impale -\u003e SpearLungeImpale ability swap (Rites engine)"
+    },
+    {
+      "rite": "CeremonialSpearUpgrade",
+      "decision": "script",
+      "mechanism": "ImpaleScript: heal CeremonialSpearHealingBonus + PerCharge x Rage on a hit"
+    },
+    {
+      "rite": "TheSpearIsTheWayUpgrade",
+      "decision": "exception",
+      "mechanism": "BonusEnergy 8 with Fleetfoot/TempestRush (trigger not scripted)"
+    },
+    {
+      "rite": "MeditationUpgrade",
+      "decision": "script",
+      "mechanism": "FleetfootScript: Healing 14 to allies within Radius 4 on the cast"
+    },
+    {
+      "rite": "SkewerUpgrade",
+      "decision": "script",
+      "mechanism": "ImpaleScript: BuffType slow SlowDurationBase + SlowDurationBonus x Rage"
+    },
+    {
+      "rite": "PoisedToStrikeUpgrade",
+      "decision": "script",
+      "mechanism": "SpearSlashScript: charged slash +PoisedToStrikeBonusDamage"
+    },
+    {
+      "rite": "MantraUpgrade",
+      "decision": "script",
+      "mechanism": "KunjuBuffScript: +MantraHealing on the trigger"
+    },
+    {
+      "rite": "SpearSlingerUpgrade",
+      "decision": "generic",
+      "mechanism": "Javelin RecastAbility (cast pipeline) -\u003e SpearSlingerRecastJavelin (scripted)"
+    },
+    {
+      "rite": "JavelinMasterUpgrade",
+      "decision": "script",
+      "mechanism": "JavelinScript +BonusDamage (range factor: Projectile Range from the synced spawn)"
+    },
+    {
+      "rite": "DirtyTricksUpgrade",
+      "decision": "script",
+      "mechanism": "JavelinScript: DirtyTricksBuffType (Immobilize) DirtyTricksRootDuration"
+    },
+    {
+      "rite": "WhirlingBladeUpgrade",
+      "decision": "script",
+      "mechanism": "TendonSwingScript +BonusDamage, EnergyGain"
+    },
+    {
+      "rite": "SpearDanceUpgrade",
+      "decision": "generic",
+      "mechanism": "WhirlwindBuff speed modifier (Effects fold)"
+    },
+    {
+      "rite": "FerociousStanceUpgrade",
+      "decision": "script",
+      "mechanism": "Rage max +RageBonus; KunjuFly landing +ChargeAmount Rage"
+    },
+    {
+      "rite": "ReadiedOffenseUpgrade",
+      "decision": "script",
+      "mechanism": "FleetfootScript: ReadinessBuff (KunjuMeleeAttackBuff) when Fleetfoot ends"
+    },
+    {
+      "rite": "ReadiedBladeUpgrade",
+      "decision": "script",
+      "mechanism": "TendonSwingScript: readiness buff on a hit"
+    },
+    {
+      "rite": "SwiftFeetUpgrade",
+      "decision": "script",
+      "mechanism": "FleetfootScript: SwiftFeetBuff BonusDuration at the end"
+    }
+  ],
+  "otherObjects": [
+    {
+      "object": "Spearmaster",
+      "family": "champion",
+      "note": "Shifu (ledger 763360732)"
+    },
+    {
+      "object": "SpearSlashAbility, SpearSlashSecondAbility, ChargedKunjuSpearSlashAbility, ImpaleAbility, SpearLungeImpaleAbility, JavelinAbility, SpearSlingerJavelinAbility, HarpoonAbility, FleetfootAbility, TempestRushAbility, KunjuAbility, TendonSwingAbility, WhirlwindAbility",
+      "family": "Cast",
+      "note": "ability rows: release timing / energy / cooldown / charges by the Cast library; not kit scripts"
+    },
+    {
+      "object": "JavelinBuff, KunjuFly",
+      "family": "Movement",
+      "note": "TravelBuff motion (Displacement Travel); created by the Javelin / Kunju scripts"
+    },
+    {
+      "object": "KunjuFleetfoot, KunjuMeleeAttackBuff, SwiftFeetBuff, WhirlwindShield",
+      "family": "Effects",
+      "note": "plain buffs (haste / readiness / shield) created by scripts"
+    },
+    {
+      "object": "Rage",
+      "family": "(champion)",
+      "note": "Rage component: hosts own the synced field; scripts emit ChargeProgress Note Rage"
+    }
+  ],
+  "checks": {
+    "(none predicted)|damage": {
+      "n": 16,
+      "pass": 0,
+      "rate": 0
+    },
+    "(none predicted)|energy": {
+      "n": 136,
+      "pass": 0,
+      "rate": 0
+    },
+    "(none predicted)|heal(support)": {
+      "n": 30,
+      "pass": 0,
+      "rate": 0
+    },
+    "(none predicted)|rage": {
+      "n": 172,
+      "pass": 0,
+      "rate": 0
+    },
+    "(not visible to the recorder)|Fleetfoot buff": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "(not visible to the recorder)|WhirlwindBuff buff": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "(target killed by the hit)|Impale buff": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "(target killed by the hit)|Javelin buff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "ChargedKunjuSpearSlash|damage": {
+      "n": 32,
+      "pass": 32,
+      "rate": 100
+    },
+    "ChargedKunjuSpearSlash|energy": {
+      "n": 24,
+      "pass": 24,
+      "rate": 100
+    },
+    "ChargedKunjuSpearSlash|rage": {
+      "n": 27,
+      "pass": 27,
+      "rate": 100
+    },
+    "Fleetfoot|buff:KunjuMeleeAttackBuff": {
+      "n": 23,
+      "pass": 23,
+      "rate": 100
+    },
+    "Impale|contactModel(diag)": {
+      "n": 297,
+      "pass": 261,
+      "rate": 87.88
+    },
+    "Impale|damage": {
+      "n": 136,
+      "pass": 136,
+      "rate": 100
+    },
+    "Impale|duration:Knockback": {
+      "n": 24,
+      "pass": 24,
+      "rate": 100
+    },
+    "Impale|energy": {
+      "n": 125,
+      "pass": 125,
+      "rate": 100
+    },
+    "Impale|heal(support)": {
+      "n": 108,
+      "pass": 108,
+      "rate": 100
+    },
+    "Impale|knockback:Knockback": {
+      "n": 24,
+      "pass": 24,
+      "rate": 100
+    },
+    "Impale|knockback:targetWithin0.35": {
+      "n": 24,
+      "pass": 24,
+      "rate": 100
+    },
+    "Impale|rage": {
+      "n": 148,
+      "pass": 148,
+      "rate": 100
+    },
+    "Javelin|buff:Immobilize": {
+      "n": 105,
+      "pass": 103,
+      "rate": 98.1
+    },
+    "Javelin|buff:JavelinBuff": {
+      "n": 127,
+      "pass": 124,
+      "rate": 97.64
+    },
+    "Javelin|damage": {
+      "n": 108,
+      "pass": 108,
+      "rate": 100
+    },
+    "Javelin|duration:Immobilize": {
+      "n": 103,
+      "pass": 103,
+      "rate": 100
+    },
+    "Javelin|duration:JavelinBuff": {
+      "n": 124,
+      "pass": 121,
+      "rate": 97.58
+    },
+    "Javelin|energy": {
+      "n": 96,
+      "pass": 95,
+      "rate": 98.96
+    },
+    "Javelin|flight:hit": {
+      "n": 119,
+      "pass": 109,
+      "rate": 91.6
+    },
+    "Javelin|flight:other(consistent)": {
+      "n": 29,
+      "pass": 26,
+      "rate": 89.66
+    },
+    "Javelin|flight:rangeEnd": {
+      "n": 49,
+      "pass": 47,
+      "rate": 95.92
+    },
+    "KunjuBuff|attacker = KunjuFly EnemyTarget": {
+      "n": 35,
+      "pass": 35,
+      "rate": 100
+    },
+    "KunjuBuff|buff:KunjuFly": {
+      "n": 35,
+      "pass": 35,
+      "rate": 100
+    },
+    "KunjuBuff|duration:KunjuFly": {
+      "n": 35,
+      "pass": 35,
+      "rate": 100
+    },
+    "KunjuBuff|enemyTarget:KunjuFly": {
+      "n": 35,
+      "pass": 35,
+      "rate": 100
+    },
+    "KunjuBuff|heal(support)": {
+      "n": 31,
+      "pass": 31,
+      "rate": 100
+    },
+    "KunjuBuff|trigger evidence(diag)": {
+      "n": 35,
+      "pass": 26,
+      "rate": 74.29
+    },
+    "KunjuFly|buff:KunjuFleetfoot": {
+      "n": 37,
+      "pass": 37,
+      "rate": 100
+    },
+    "KunjuFly|buff:KunjuMeleeAttackBuff": {
+      "n": 37,
+      "pass": 37,
+      "rate": 100
+    },
+    "KunjuFly|duration:KunjuFleetfoot": {
+      "n": 37,
+      "pass": 37,
+      "rate": 100
+    },
+    "KunjuFly|duration:KunjuMeleeAttackBuff": {
+      "n": 37,
+      "pass": 37,
+      "rate": 100
+    },
+    "KunjuFly|rage": {
+      "n": 36,
+      "pass": 36,
+      "rate": 100
+    },
+    "SpearSlashSecond|damage": {
+      "n": 87,
+      "pass": 87,
+      "rate": 100
+    },
+    "SpearSlashSecond|energy": {
+      "n": 69,
+      "pass": 69,
+      "rate": 100
+    },
+    "SpearSlashSecond|rage": {
+      "n": 77,
+      "pass": 77,
+      "rate": 100
+    },
+    "SpearSlash|damage": {
+      "n": 131,
+      "pass": 130,
+      "rate": 99.24
+    },
+    "SpearSlash|energy": {
+      "n": 107,
+      "pass": 105,
+      "rate": 98.13
+    },
+    "SpearSlash|rage": {
+      "n": 118,
+      "pass": 117,
+      "rate": 99.15
+    },
+    "TendonSwing|buff:Incapacitate": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "TendonSwing|damage": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "TendonSwing|duration:Incapacitate": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "WhirlwindBuff|buff:WhirlwindShield": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "WhirlwindBuff|damage": {
+      "n": 102,
+      "pass": 98,
+      "rate": 96.08
+    },
+    "WhirlwindBuff|duration:WhirlwindShield": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    },
+    "recall:Immobilize|explained": {
+      "n": 103,
+      "pass": 103,
+      "rate": 100
+    },
+    "recall:Incapacitate|explained": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "recall:JavelinBuff|explained": {
+      "n": 124,
+      "pass": 124,
+      "rate": 100
+    },
+    "recall:Knockback|explained": {
+      "n": 24,
+      "pass": 24,
+      "rate": 100
+    },
+    "recall:KunjuFleetfoot|explained": {
+      "n": 37,
+      "pass": 37,
+      "rate": 100
+    },
+    "recall:KunjuFly|explained": {
+      "n": 37,
+      "pass": 35,
+      "rate": 94.59
+    },
+    "recall:KunjuMeleeAttackBuff|explained": {
+      "n": 61,
+      "pass": 60,
+      "rate": 98.36
+    },
+    "recall:WhirlwindShield|explained": {
+      "n": 20,
+      "pass": 20,
+      "rate": 100
+    }
+  },
+  "distributions": {
+    "Impale Knockback Duration recorded - predicted (s)": {
+      "n": 24,
+      "median": 0,
+      "p90": 0,
+      "max": 0
+    },
+    "Impale contact tick - spawn (ticks)": {
+      "n": 176,
+      "median": 2,
+      "p90": 5,
+      "max": 5
+    },
+    "Impale hit along (m)": {
+      "n": 176,
+      "median": 1.171,
+      "p90": 3.302,
+      "max": 3.995
+    },
+    "Impale hit lateral - body (m)": {
+      "n": 176,
+      "median": -0.245,
+      "p90": 0.258,
+      "max": 0.703
+    },
+    "Impale knockback TargetPosition error (m)": {
+      "n": 24,
+      "median": 0.025,
+      "p90": 0.136,
+      "max": 0.15
+    },
+    "Impale knockback TargetPosition error without input influence (m)": {
+      "n": 24,
+      "median": 0.497,
+      "p90": 0.509,
+      "max": 0.592
+    },
+    "Impale knockback |TargetPosition - P0post| (m)": {
+      "n": 24,
+      "median": 1.115,
+      "p90": 1.443,
+      "max": 1.497
+    },
+    "Impale miss along (m)": {
+      "n": 121,
+      "median": 1.825,
+      "p90": 4.578,
+      "max": 5.579
+    },
+    "Impale miss lateral - body (m)": {
+      "n": 121,
+      "median": 1.049,
+      "p90": 2.535,
+      "max": 3.357
+    },
+    "Javelin Immobilize Duration recorded - predicted (s)": {
+      "n": 103,
+      "median": 0,
+      "p90": 0,
+      "max": 0
+    },
+    "Javelin JavelinBuff Duration recorded - predicted (s)": {
+      "n": 124,
+      "median": -0.004,
+      "p90": 0,
+      "max": 0.009
+    },
+    "KunjuBuff KunjuFly Duration recorded - predicted (s)": {
+      "n": 35,
+      "median": 0,
+      "p90": 0,
+      "max": 0
+    },
+    "KunjuFly KunjuFleetfoot Duration recorded - predicted (s)": {
+      "n": 37,
+      "median": 0,
+      "p90": 0,
+      "max": 0
+    },
+    "KunjuFly KunjuMeleeAttackBuff Duration recorded - predicted (s)": {
+      "n": 37,
+      "median": 0,
+      "p90": 0,
+      "max": 0
+    },
+    "TendonSwing Incapacitate Duration recorded - predicted (s)": {
+      "n": 5,
+      "median": 0,
+      "p90": 0,
+      "max": 0
+    },
+    "WhirlwindBuff WhirlwindShield Duration recorded - predicted (s)": {
+      "n": 20,
+      "median": 0,
+      "p90": 0,
+      "max": 0
+    }
+  },
+  "failures": {
+    "(none predicted)|energy": [
+      "240325-061509 t939 20:1 dEnergy 5 predicted 0 []",
+      "240325-061509 t957 20:1 dEnergy 5 predicted 0 []",
+      "240325-061509 t976 20:1 dEnergy 6 predicted 0 []",
+      "240325-061509 t1173 20:1 dEnergy 5 predicted 0 []",
+      "240325-061509 t1191 20:1 dEnergy 5 predicted 0 []",
+      "240325-061509 t4100 20:1 dEnergy 25 predicted 0 []",
+      "240325-061509 t4375 20:1 dEnergy 8 predicted 0 []",
+      "240325-061509 t7659 697:1 dEnergy 25 predicted 0 []",
+      "240325-061509 t8363 697:1 dEnergy 6 predicted 0 []",
+      "240403-052448 t3893 20:1 dEnergy 6 predicted 0 []",
+      "240403-052448 t4874 20:1 dEnergy 25 predicted 0 []",
+      "240403-052448 t5648 20:1 dEnergy 25 predicted 0 []",
+      "240403-052448 t6361 20:1 dEnergy 25 predicted 0 []",
+      "240403-052448 t9947 624:2 dEnergy 25 predicted 0 []",
+      "240403-052448 t15049 70:4 dEnergy 50 predicted 0 []"
+    ],
+    "(none predicted)|rage": [
+      "240325-061509 t1136 20:1 dRage 1 predicted 0 (mirror 0)",
+      "240325-061509 t1155 20:1 dRage 1 predicted 0 (mirror 1)",
+      "240325-061509 t1173 20:1 dRage 1 predicted 0 (mirror 2)",
+      "240325-061509 t3079 20:1 dRage -3 predicted 0 (mirror 3)",
+      "240325-061509 t4061 20:1 dRage 1 predicted 0 (mirror 2)",
+      "240325-061509 t4080 20:1 dRage 1 predicted 0 (mirror 3)",
+      "240325-061509 t4808 20:1 dRage 1 predicted 0 (mirror 0)",
+      "240325-061509 t4827 20:1 dRage 1 predicted 0 (mirror 1)",
+      "240325-061509 t4845 20:1 dRage 1 predicted 0 (mirror 2)",
+      "240325-061509 t8362 697:1 dRage 1 predicted 0 (mirror 0)",
+      "240325-061509 t11573 680:2 dRage 1 predicted 0 (mirror 1)",
+      "240325-061509 t11591 680:2 dRage 1 predicted 0 (mirror 2)",
+      "240403-052448 t2331 20:1 dRage -1 predicted 0 (mirror 1)",
+      "240403-052448 t3328 20:1 dRage 1 predicted 0 (mirror 0)",
+      "240403-052448 t3347 20:1 dRage 1 predicted 0 (mirror 1)"
+    ],
+    "(none predicted)|heal(support)": [
+      "240325-061509 t7770 697:1 dSupport 6 predicted 0 [] rises: ",
+      "240325-061509 t7817 697:1 dSupport 6 predicted 0 [] rises: ",
+      "240325-061509 t7954 697:1 dSupport 16 predicted 0 [] rises: 697:1(Spearmaster{ArenaInventoryManagerBuff,ArenaEquipmentWindWalkersBuff,ArenaEquipmentHeartOfBoulderPassBuff})+16/room40",
+      "240325-061509 t8484 697:1 dSupport 6 predicted 0 [] rises: ",
+      "240325-061509 t8492 697:1 dSupport 6 predicted 0 [] rises: ",
+      "240325-061509 t8493 697:1 dSupport 15.5 predicted 0 [] rises: ",
+      "240325-061509 t11366 680:2 dSupport 6 predicted 0 [] rises: ",
+      "240325-061509 t11369 680:2 dSupport 6 predicted 0 [] rises: ",
+      "240325-061509 t11373 680:2 dSupport 6 predicted 0 [] rises: ",
+      "240325-061509 t11377 680:2 dSupport 6 predicted 0 [] rises: ",
+      "240325-061509 t11978 680:2 dSupport 6 predicted 0 [] rises: ",
+      "240403-052448 t3893 20:1 dSupport 2 predicted 0 [] rises: 20:1(Spearmaster{ArenaInventoryManagerBuff,NourishBuff,Impale})+2/room22.4 dmg+13",
+      "240403-052448 t4985 20:1 dSupport 10 predicted 0 [] rises: 20:1(Spearmaster{ArenaInventoryManagerBuff,WhirlwindBuff,WhirlwindShield})0/room0 dmg+9.3",
+      "240403-052448 t5799 20:1 dSupport 10 predicted 0 [] rises: ",
+      "240403-052448 t14539 70:4 dSupport 20 predicted 0 [] rises: "
+    ],
+    "recall:KunjuFly|explained": [
+      "240325-061509 t7954 KunjuFly on 697:1(Spearmaster) ability KunjuAbility Duration 0.150000005960464",
+      "251029-042822 t12406 KunjuFly on 842:3(Spearmaster) ability KunjuAbility Duration 0.150000005960464"
+    ],
+    "Impale|contactModel(diag)": [
+      "240325-061509 t? pred False rec True along 3.99 lat 0.07 r 0.6",
+      "240325-061509 t? pred False rec True along 3.55 lat 0.86 r 0.6",
+      "240325-061509 t? pred False rec True along 3.50 lat 0.57 r 0.6",
+      "240403-052448 t? pred False rec True along 3.60 lat 0.40 r 0.6",
+      "240403-052448 t? pred True rec False along 0.16 lat 0.52 r 0.6",
+      "240403-052448 t? pred False rec True along 3.40 lat 0.72 r 0.6",
+      "240403-052448 t? pred False rec True along 3.62 lat 0.43 r 0.65",
+      "240403-052448 t? pred True rec False along 0.98 lat 0.37 r 0.65",
+      "240403-052448 t? pred True rec False along 1.34 lat 0.19 r 0.65",
+      "240403-052448 t? pred False rec True along 3.50 lat 0.10 r 0.65",
+      "240403-052448 t? pred True rec False along 1.02 lat 0.13 r 0.6",
+      "240403-052448 t? pred False rec True along 3.34 lat 0.30 r 0.65",
+      "240403-052448 t? pred True rec False along 1.17 lat 0.69 r 0.65",
+      "240403-052448 t? pred True rec False along 0.95 lat 0.68 r 0.6",
+      "240403-052448 t? pred True rec False along 1.07 lat 0.36 r 0.6"
+    ],
+    "Javelin|flight:hit": [
+      "240403-052448 t1712 recorded hit 8:1 predicted Hit@58027 8:1",
+      "240403-052448 t5100 recorded hit 20:1 predicted Hit@172914 32:1",
+      "240403-052448 t10330 recorded hit 624:2 predicted RangeEnd@347591",
+      "240403-052448 t11998 recorded hit 70:4 predicted RangeEnd@402879",
+      "240403-052448 t12133 recorded hit 314:4 predicted Hit@408068 64:4",
+      "240403-052448 t12401 recorded hit 64:4 predicted none",
+      "240403-052448 t13024 recorded hit 86:4 predicted Hit@438275 64:4",
+      "240403-052448 t17139 recorded hit 784:5 predicted Wall@575759",
+      "240403-052448 t17680 recorded hit 784:5 predicted Wall@594238",
+      "240403-052448 t18215 recorded hit 798:5 predicted Hit@612469 763:5"
+    ],
+    "KunjuBuff|trigger evidence(diag)": [
+      "240403-052448 t3258 recorded KunjuFly True evidence ",
+      "240403-052448 t4356 recorded KunjuFly True evidence ",
+      "240403-052448 t5217 recorded KunjuFly True evidence ",
+      "240403-052448 t5382 recorded KunjuFly True evidence ",
+      "240403-052448 t8132 recorded KunjuFly True evidence ",
+      "240403-052448 t8396 recorded KunjuFly True evidence ",
+      "240403-052448 t9610 recorded KunjuFly True evidence ",
+      "240403-052448 t12015 recorded KunjuFly True evidence ",
+      "240403-052448 t15017 recorded KunjuFly True evidence "
+    ],
+    "(none predicted)|damage": [
+      "240403-052448 t3893 20:1 dDamage 13 predicted 0 []",
+      "240403-052448 t18649 784:5 dDamage 10.1 predicted 0 []",
+      "240403-052448 t19268 784:5 dDamage 9.3 predicted 0 []",
+      "240403-052448 t19274 784:5 dDamage 9.3 predicted 0 []",
+      "240403-052448 t19281 784:5 dDamage 9.4 predicted 0 []",
+      "240403-052448 t19333 784:5 dDamage 9.3 predicted 0 []",
+      "240403-052448 t19340 784:5 dDamage 9.3 predicted 0 []",
+      "240403-052448 t19348 784:5 dDamage 9.4 predicted 0 []",
+      "250714-051224 t4694 20:1 dDamage 10 predicted 0 []",
+      "250714-051224 t5055 20:1 dDamage 10 predicted 0 []",
+      "250714-051224 t8600 567:2 dDamage 10 predicted 0 []",
+      "250714-051224 t10944 419:3 dDamage 10 predicted 0 []",
+      "251029-042822 t3879 20:1 dDamage 10 predicted 0 []",
+      "251029-042822 t3897 20:1 dDamage 10 predicted 0 []",
+      "251029-042822 t3915 20:1 dDamage 10 predicted 0 []"
+    ],
+    "Javelin|duration:JavelinBuff": [
+      "240403-052448 t6046 recorded 0.230000004172325 predicted 0.2205214",
+      "240403-052448 t13069 recorded 0.209999993443489 predicted 0.224876",
+      "250714-051224 t3512 recorded 0.28999999165535 predicted 0.3022116"
+    ],
+    "Javelin|buff:Immobilize": [
+      "240403-052448 t6474 predicted Immobilize on 38:1(Herald) (DirtyTricks); recorded owned spawns this tick: JavelinBuff-\u003e20:1",
+      "240403-052448 t19375 predicted Immobilize on 763:5(Swordmaster) (DirtyTricks); recorded owned spawns this tick: JavelinBuff-\u003e784:5"
+    ],
+    "Javelin|flight:rangeEnd": [
+      "240403-052448 t8303 recorded rangeEnd predicted Hit@279560 687:2",
+      "240403-052448 t19774 recorded rangeEnd predicted RangeEnd@664171"
+    ],
+    "Javelin|energy": [
+      "240403-052448 t8591 624:2 dEnergy 33 predicted 8 [Javelin:8]"
+    ],
+    "WhirlwindBuff|damage": [
+      "240403-052448 t9377 624:2 dDamage 0 predicted 9.333 [WhirlwindBuff-\u003e687:2(Swordmaster):9.333(tick){ArenaInventoryManagerBuff,SlicingWindsBuffSecond,Retribution} d=2.30]",
+      "250714-051224 t8098 567:2 dDamage 18.6 predicted 9.333 [WhirlwindBuff-\u003e587:2(Alchemist):9.333(tick){ArenaInventoryManagerBuff} d=1.19]",
+      "250714-051224 t11714 419:3 dDamage 18.7 predicted 9.333 [WhirlwindBuff-\u003e407:3(Druid):9.333(tick){ArenaInventoryManagerBuff,NourishBuff} d=1.46]",
+      "251029-042822 t3979 20:1 dDamage 0 predicted 9.333 [WhirlwindBuff-\u003e32:1(Thorn):9.333(tick){ArenaInventoryManagerBuff,Immobilize} d=1.30]"
+    ],
+    "Javelin|flight:other(consistent)": [
+      "240403-052448 t9447 predicted Hit@318520 687:2 payload -6723727,262886846,-1404948945",
+      "240403-052448 t9660 predicted Hit@325573 687:2 payload -6723727,262886846,-1404948945",
+      "240403-052448 t17386 predicted Wall@584031 payload -6723727,262886846,-1404948945"
+    ],
+    "Javelin|buff:JavelinBuff": [
+      "240403-052448 t9447 predicted JavelinBuff on 624:2(Spearmaster) (wallLeap); recorded owned spawns this tick: ",
+      "240403-052448 t9660 predicted JavelinBuff on 624:2(Spearmaster) (wallLeap); recorded owned spawns this tick: ",
+      "240403-052448 t17386 predicted JavelinBuff on 784:5(Spearmaster) (wallLeap); recorded owned spawns this tick: "
+    ],
+    "SpearSlash|energy": [
+      "250714-051224 t8124 567:2 dEnergy 6 predicted 5 [SpearSlash:5]",
+      "250714-051224 t8601 567:2 dEnergy 0 predicted 5 [SpearSlash:5]"
+    ],
+    "SpearSlash|damage": [
+      "250714-051224 t8601 567:2 dDamage 0 predicted 10 [SpearSlash-\u003e587:2(Alchemist):10{ArenaInventoryManagerBuff} d=1.50]"
+    ],
+    "SpearSlash|rage": [
+      "250714-051224 t8601 567:2 dRage 0 predicted 1 (mirror 3)"
+    ],
+    "recall:KunjuMeleeAttackBuff|explained": [
+      "250714-051224 t8637 KunjuMeleeAttackBuff on 567:2(Spearmaster) ability 0 Duration 3"
+    ]
+  },
+  "scripts": [
+    {
+      "script": "SpearSlashScript",
+      "types": [
+        "SpearSlash",
+        "SpearSlashSecond",
+        "ChargedKunjuSpearSlash"
+      ],
+      "mechanism": "Melee hit list; Damage (+PoisedToStrike charged) + EnergyGain; first hit +Rage; charged slash consumes KunjuMeleeAttackBuff"
+    },
+    {
+      "script": "ImpaleScript",
+      "types": [
+        "Impale",
+        "SpearLungeImpale"
+      ],
+      "mechanism": "Dash; spends Rage; per hit Damage+BonusDamage*Rage(+Thrust) reduced per further target, EnergyGain; FullyCharged knockback; CeremonialSpear heal, Skewer slow"
+    },
+    {
+      "script": "JavelinScript",
+      "types": [
+        "Javelin",
+        "SpearSlingerRecastJavelin"
+      ],
+      "mechanism": "Projectile flight; hit Damage(+JavelinMaster)+EnergyGain, owner JavelinBuff travel to the target (distance Duration), DirtyTricks root"
+    },
+    {
+      "script": "HarpoonScript",
+      "types": [
+        "Harpoon"
+      ],
+      "mechanism": "Projectile flight; hit Damage + KnockbackRules pull (no v409 evidence)"
+    },
+    {
+      "script": "KunjuBuffScript",
+      "types": [
+        "KunjuBuff"
+      ],
+      "mechanism": "counter: on negate heal Healing(+Mantra), KunjuFly travel at the attacker, RemoveSelf Triggered"
+    },
+    {
+      "script": "KunjuFlyScript",
+      "types": [
+        "KunjuFly"
+      ],
+      "mechanism": "TravelBuff; landing: KunjuFleetfoot + KunjuMeleeAttackBuff, +Rage"
+    },
+    {
+      "script": "FleetfootScript",
+      "types": [
+        "Fleetfoot",
+        "TempestRushBuff"
+      ],
+      "mechanism": "haste buff; ReadiedOffense readiness at the end, SwiftFeet follow-up haste, Meditation ally heal"
+    },
+    {
+      "script": "TendonSwingScript",
+      "types": [
+        "TendonSwing"
+      ],
+      "mechanism": "AreaMelee hit list; Damage(+WhirlingBlade) + Incapacitate StunDuration; WhirlingBlade energy; ReadiedBlade readiness"
+    },
+    {
+      "script": "WhirlwindScript",
+      "types": [
+        "WhirlwindBuff"
+      ],
+      "mechanism": "channel: WhirlwindShield on spawn; Ticks Damage/TickCount within Radius of the holder"
+    }
+  ],
+  "findings": [
+    "Shifu\u0027s retail folder is Characters\\Spearmaster (champion type Spearmaster 763360732 = ledger id). No v410 recording has one; 4 installed v409 recordings do (240325-061509, 240403-052448, 250714-051224, 251029-042822; 14 Spearmaster entities, 1,359 releases). They decode with dataserver/data/v409 (a private copy can be passed with --data); constants come from the v410 RetailCatalog. Every recorded Shifu runs the same 5 rites (CeremonialSpear, FerociousStance, DirtyTricks, ReadiedOffense, Thrust): the other 12 rites are data-only, unscored.",
+    "Spear Slash (SpearSlash / SpearSlashSecond / ChargedKunjuSpearSlash): per enemy in the recorded TargetsHit Damage 10 (charged 17) + EnergyGain 5; the swing adds Rage 1 (Rage constant, inherited by the charged slash). The inherited KnockbackRange 0.7 / KnockbackType is never used (0 Knockback spawns from 434 swings; SlashKnockback=1: 90.08%). Hits listed on a target holding a DirectHitCounter buff (Parry, TimeBenderBuff) deal nothing and give no energy or Rage (RespectCounters=0: 95.91%).",
+    "Rage (MaxRage 3 + FerociousStance RageBonus 1 = 4): +1 per slash that hits, +ChargeAmount 1 on the KunjuFly landing (FerociousStance), spent entirely by Impale on its LAST tick (the removal tick, not the spawn tick: rage 148/148 after the fix, 0/148 before). Impale\u0027s synced spawn flag FullyCharged = Rage at max. With the host\u0027s Rage synced into the mirror every tick rage checks pass; mirror-only (SyncRage=0) 95.88% because Rage also resets at round start outside the kit\u0027s view.",
+    "Impale: contacts happen on the dash\u0027s removal tick (recorded ImpactEffect EffectEventSpell per hit target: 176 contacts, median 2 ticks after spawn). Damage per target k (0-based) = (Damage 10 + BonusDamage 5 x Rage + Thrust 3) x (1 - DamageReductionPerHit 0.4)^k (Rage 3, 2 targets: 28 + 16.8 = 44.8; ImpaleReductionPerHit=0: 96.95%); EnergyGain 6 per target (ImpaleEnergyOnce=1: 97.27%); knockback KnockbackRange 1 / KnockbackDuration 0.3 along the dash only when FullyCharged (24/24, TargetPosition 0.025 m median with input influence; on every hit: 93.70%); CeremonialSpear heals (2 + 2 x Rage) per target with the same reduction (8 + 4.8 = 12.8; once per dash 97.24%, unreduced 97.24%). Rage is spent even when the dash misses.",
+    "Impale contact model (host side, measured beside the recorded contacts): post-move owner pose on the removal tick, dash direction spawn pose -\u003e TargetPosition; an enemy is hit when along is in [-0.5, Length 2.6 + its radius] and |lateral| \u003c= Radius 0.8 + its radius: 261/297 agreements (87.9%; hit lateral - body median -0.25 m, p90 0.26 m; ImpaleBack 0 / 1.0: 259 / 260, no body in the lateral test: 232). Not good enough to replace the host\u0027s contact event; open.",
+    "Javelin: projectile hit (recorded removal Target) Damage 12 + EnergyGain 8, DirtyTricks Immobilize 1.2 s (103/103 durations), and the owner leaps (JavelinBuff TravelBuff, UseDistanceFraction: Duration = lerp(MinDuration 0.2, Duration 0.4, D / MaxRange 14)) with D = |owner - target| - 1.3 m (JavelinStop 1.0: 96.80%, 1.2: 97.39%, 1.3: 97.63%, 1.4: 97.60%, 1.5: 97.57%). A Javelin that hits a wall (removal payload -6723727 with contact point + normal) also leaps the owner to the contact point, 0.8 m short (13 spawns unexplained without it; JavelinWallLeap=0: 97.10%; wall stop 0.5 / 1.1: 97.30 / 97.42%). The synced JavelinBuff Duration is the computed value truncated to 0.01 s (recorded 0.28 for 0.2889; residual always in (-0.01, 0]; DurationWireFloor=0: 96.33%).",
+    "Kunju (KunjuBuff: Trance + DirectHitCounter): a negated direct hit heals the holder Healing 16 (31/31), applies KunjuFly (TravelBuff 0.15 s, EnemyTarget = the attacker, 35/35) and ends the counter; the KunjuFly landing (removal) applies BuffType KunjuFleetfoot 0.5 s + BuffType2 KunjuMeleeAttackBuff 3 s (readiness for ChargedKunjuSpearSlash) and +1 Rage (37/37). Removal payload -436697301 means \u0027channel ended early\u0027 (also a stun interrupt without a trigger, 240325 t7315), so the trigger truth is the KunjuFly spawn. Enemy-side evidence (a projectile removal naming Shifu or the counter, a new enemy melee TargetsHit entry for Shifu) finds 26/35 triggers; the rest are pulse/channel hits (RetributionChannel) - the gate seeds those from the recorded KunjuFly EnemyTarget (SeedKunjuFromFly=0: 97.09%).",
+    "ReadiedOffense: the readiness buff (KunjuMeleeAttackBuff, no AbilityType) is applied when Fleetfoot ends only if a SpearSlash-family swing hit during Fleetfoot (23/23; any hit by Shifu: 46%, unconditional: 19%; applied on the cast: kit table 93.27%).",
+    "Healing folds (other champions\u0027 buffs): an allied Blossom\u0027s Empower (HealthfulBarkBuff, EmpowerFactor 0.3) raises Shifu\u0027s heals (CeremonialSpear 2 -\u003e 2.6) but NOT his damage (Impale 13 and Javelin 12 unchanged; EmpowerDamage=1: 96.92%); receiver reductions add up with it: SandsOfTimeBuff + Dehydration 0.25 (6 -\u003e 4.5), ToxicBoltDebuff + WeakeningToxic 0.2 (Kunju 16 -\u003e 12.8). EmpowerFold=0: 96.74%. Support stat = effective self heal.",
+    "Whirlwind (WhirlwindBuff, Ticks): WhirlwindShield ShieldAmount 30 for the buff Duration on spawn (20/20); TickCount 12 ticks of Damage 112 / 12 = 9.33 to enemies within Radius 2 (+ their radius) at k x Duration / (TickCount - 1) = k x 0.25 s, first tick on the first frame after the spawn, one server frame (\u003c= 34 ms) of look-ahead (recorder gaps make FrameMillis longer and fired ticks early; (k+1) x D / n timing: 94.75%). Energy drains each tick (EnergyCost 75 + InitialEnergyCost 25: Cast/Effects). While WhirlwindShield absorbs damage Shifu\u0027s Support rises by the absorbed amount (shield-absorb Support credit, Vitals).",
+    "Tendon Swing (EX): AreaMelee hit list; Damage 12 + Incapacitate (BuffType) for StunDuration 2.3 s (5/5).",
+    "Release coverage: 1,359 attributed releases (SpearSlash 327, SpearSlashSecond 248, Impale 303, Javelin 206, Fleetfoot 123, Kunju 59, ChargedKunjuSpearSlash 52, Whirlwind 22, TendonSwing 7, TempestRush 3, Galopp/Mount 9); every cast object (1,202) is driven by a kit script. Harpoon (EX Javelin), SpearLungeImpale, SpearSlingerRecastJavelin and TempestRush effects have no or almost no v409 evidence."
+  ],
+  "libraryRequests": [
+    "KitApi (additive): KitCharacterInfo.Rage (and MaxRage) so Rage scripts (Shifu Impale BonusDamage x Rage, CeremonialSpear) read the host\u0027s synced Rage instead of a script mirror; today ShifuData.Rage mirrors it from ChargeProgress effects and the gate resyncs it from the recording.",
+    "Host contract: piercing melee dashes (Dash with IsMeleeAttack + IsPiercing, Length/Radius: Impale) need a host contact event on the dash\u0027s last tick listing every target in hit order (OnHit per target, k-th call = k-th target); the gate seeds it from the recorded ImpactEffect EffectEventSpell; a geometric model agrees 87.9%.",
+    "Host contract: OnNegated for Trance/DirectHitCounter buffs must also fire for pulse and channel hits (RetributionChannel) and out-of-sight attackers; IsCountering must cover DirectionalShield counters (TimeBenderBuff) for melee hit lists (slash TargetsHit lists include counter holders whose hit deals nothing).",
+    "Effects/Vitals: one shared healing fold - an ally\u0027s Empower (HealthfulBarkBuff) raises heals but not damage for champions other than Blossom; receiver reductions (SandsOfTimeBuff+Dehydration, ToxicBoltDebuff+WeakeningToxic) are additive. Blossom and Shifu each carry a copy.",
+    "Vitals: a shield owner\u0027s Support stat rises by the damage its shield absorbs (WhirlwindShield: Support +6 / Shield -6 per enemy hit); today \u0027(none predicted) heal(support)\u0027 rows.",
+    "Movement/TravelBuff: the synced Duration of distance-scaled TravelBuffs is truncated to 0.01 s on the wire (JavelinBuff); JavelinBuff stops short of the target (~1.3 m centre to landing, wall ~0.8 m) - a TravelBuff stop-distance rule in DisplacementRules would replace the kit constants.",
+    "KitTicks.Due: look-ahead must be one server frame (\u003c= 34 ms), not the recorder\u0027s FrameMillis (recording gaps fired Whirlwind ticks early); WhirlwindScript passes Math.Min(FrameMillis, 34).",
+    "Gate tooling: a shared v409 loader with a private data copy - concurrent gates lock dataserver/data/v409/Gameplay.go.bin (IOException); ShifuGate takes --data \u003cdir\u003e."
+  ],
+  "notScored": "\u0027(not visible to the recorder)\u0027 rows are predictions whose owner or target was out of the recording client\u0027s sight; \u0027(none predicted)\u0027 / \u0027(mixed)\u0027 rows are stat rises with no or several predicted causes (they count in allAttributed, not in the kit table). recall:* rows count recorded Shifu-owned spawns explained by a prediction on the same tick."
+}

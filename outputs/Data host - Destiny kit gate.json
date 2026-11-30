@@ -1,0 +1,2073 @@
+{
+  "scope": "Destiny kit scripts (dataserver/Kits/Destiny; retail folder Characters\\MetalWarden, champion type MetalWarden 870711570) replay-seeded against every v409 recording with a MetalWarden (no v410 evidence exists), decoded with the v409 schema (dataserver/data/v409; v409 gameplay = v410). Effects predicted by the scripts are compared with the recorded server on the same tick. Flights use the Projectile component on the recorded spawn seed; throws the Strikes Throw component; orb / pinball contacts are seeded from the recorded hit effects; Plasma Wall / Prison contacts come from the gate\u0027s area finder.",
+  "summary": {
+    "recordingsWithMetalWarden": 1,
+    "kitTableChecks": 503,
+    "kitTablePass": 484,
+    "kitTableRate": 96.22,
+    "allAttributedChecks": 566,
+    "allAttributedPass": 543,
+    "allAttributedRate": 95.94
+  },
+  "replays": [
+    {
+      "recording": "250728-063437.clientreplay",
+      "set": "installed",
+      "gameplayVersion": 409,
+      "map": "37bc7bd5353c26b4e93cb844b3c67c12",
+      "matchType": "PRIVATE",
+      "metalWarden": [
+        "22:1",
+        "187:2",
+        "444:3"
+      ],
+      "ticks": 11119,
+      "releases": 180,
+      "scriptedObjects": 228,
+      "rites": {
+        "22:1": [
+          "PowerAttachmentUpgrade",
+          "DispatchUpgrade",
+          "ReboundUpgrade",
+          "HealingPlasmaUpgrade",
+          "SizzleUpgrade"
+        ],
+        "187:2": [
+          "PowerAttachmentUpgrade",
+          "DispatchUpgrade",
+          "ReboundUpgrade",
+          "HealingPlasmaUpgrade",
+          "SizzleUpgrade"
+        ],
+        "444:3": [
+          "PowerAttachmentUpgrade",
+          "DispatchUpgrade",
+          "ReboundUpgrade",
+          "HealingPlasmaUpgrade",
+          "SizzleUpgrade"
+        ]
+      }
+    }
+  ],
+  "counts": {
+    "counter: negation event (enemy projectile Fireball)": 1,
+    "counter: negation event (enemy projectile FireballSecond)": 1,
+    "counter: negation event (enemy projectile SandsOfTime)": 3,
+    "flight other removal Blaster [2083703273,Negated,-1242974177]": 2,
+    "flight other removal Blaster [Negated,-1242974177]": 4,
+    "flight other removal ChargedBolt [Negated]": 3,
+    "hit effect without a live orb/pinball/projectile/throw (0) t10498": 1,
+    "hit effect without a live orb/pinball/projectile/throw (0) t9541": 1,
+    "release BlasterAbility": 93,
+    "release ChargedBoltAbility": 23,
+    "release DefensiveMatrixAbility": 1,
+    "release GaloppAbility": 1,
+    "release MagneticOrbAlternateAbility": 9,
+    "release MagneticOrbBounceAbility": 9,
+    "release MegaSphereAbility": 9,
+    "release PinballAbility": 1,
+    "release PlasmaPrisonAbility": 2,
+    "release PlasmaWallAbility": 15,
+    "release ShieldBlasterAbility": 9,
+    "release SkyStrikeCounterAbility": 8,
+    "removal Blaster Blocked": 3,
+    "removal Blaster Consumed": 3,
+    "removal Blaster RangeEnd": 25,
+    "removal Blaster Wall": 4,
+    "removal Blaster removed": 58,
+    "removal ChargedBolt Consumed": 3,
+    "removal ChargedBolt RangeEnd": 3,
+    "removal ChargedBolt removed": 17,
+    "removal ChargedBoltSpellBlock Duration": 8,
+    "removal ChargedBoltSpellBlock Expired": 2,
+    "removal DefensiveMatrix Duration": 1,
+    "removal MagneticOrbAlternate Duration": 5,
+    "removal MagneticOrbAlternate removed": 13,
+    "removal MagneticOrbBounce Expired": 9,
+    "removal MegaSphereProjectile Expired": 3,
+    "removal MegaSphereProjectile Triggered": 6,
+    "removal Pinball Interrupted": 1,
+    "removal Pinball Replaced": 2,
+    "removal PinballLast Wall": 1,
+    "removal PlasmaPrison Expired": 2,
+    "removal PlasmaPrisonDebuff Triggered": 1,
+    "removal PlasmaPrisonDebuff removed": 2,
+    "removal PlasmaWallLeashDebuff Expired": 8,
+    "removal PlasmaWallLeashDebuff removed": 2,
+    "removal PlasmaWallLineArea Expired": 15,
+    "removal ShieldBlaster Wall": 2,
+    "removal ShieldBlaster removed": 7,
+    "removal SkyStrikeAreaSpell Expired": 7,
+    "removal SkyStrikeChannelBuff Expired": 7,
+    "removal SkyStrikeCounter Duration": 1,
+    "removal SkyStrikeCounter removed": 7,
+    "seeded contact on an unhitable/dead mirror t3260": 1
+  },
+  "coverage": {
+    "Blaster": {
+      "spawned": 93,
+      "scripted": 93
+    },
+    "ChargedBolt": {
+      "spawned": 23,
+      "scripted": 23
+    },
+    "ChargedBoltSilence": {
+      "spawned": 5,
+      "scripted": 0
+    },
+    "ChargedBoltSpellBlock": {
+      "spawned": 10,
+      "scripted": 10
+    },
+    "DefensiveMatrix": {
+      "spawned": 1,
+      "scripted": 1
+    },
+    "DefensiveMatrixBuffCheck": {
+      "spawned": 1,
+      "scripted": 0
+    },
+    "MagneticOrbAlternate": {
+      "spawned": 18,
+      "scripted": 18
+    },
+    "MagneticOrbBounce": {
+      "spawned": 9,
+      "scripted": 9
+    },
+    "MegaSphereProjectile": {
+      "spawned": 9,
+      "scripted": 9
+    },
+    "Pinball": {
+      "spawned": 3,
+      "scripted": 3
+    },
+    "PinballLast": {
+      "spawned": 1,
+      "scripted": 1
+    },
+    "PlasmaPrison": {
+      "spawned": 2,
+      "scripted": 2
+    },
+    "PlasmaPrisonDebuff": {
+      "spawned": 3,
+      "scripted": 3
+    },
+    "PlasmaPrisonThrow": {
+      "spawned": 2,
+      "scripted": 0
+    },
+    "PlasmaWall": {
+      "spawned": 15,
+      "scripted": 0
+    },
+    "PlasmaWallLeashDebuff": {
+      "spawned": 10,
+      "scripted": 10
+    },
+    "PlasmaWallLineArea": {
+      "spawned": 15,
+      "scripted": 15
+    },
+    "PlasmaWallSnareDebuff": {
+      "spawned": 5,
+      "scripted": 0
+    },
+    "ShieldBlaster": {
+      "spawned": 9,
+      "scripted": 9
+    },
+    "ShieldBlasterBuff": {
+      "spawned": 10,
+      "scripted": 0
+    },
+    "SkyStrikeAreaSpell": {
+      "spawned": 7,
+      "scripted": 7
+    },
+    "SkyStrikeChannelBuff": {
+      "spawned": 7,
+      "scripted": 7
+    },
+    "SkyStrikeCounter": {
+      "spawned": 8,
+      "scripted": 8
+    }
+  },
+  "measuredSwitches": {
+    "BoltDamageByCharge": true,
+    "BoltEnergyByCharge": false,
+    "BoltSilencesChanneler": true,
+    "BoltSilencesCaster": false,
+    "SpellBlockTriggerSilence": true,
+    "BoltSpellBlock": true,
+    "EnergyOnCharactersOnly": true,
+    "ShieldBlasterSelfOnAllyHit": true,
+    "OrbPushFromDestiny": false,
+    "ReboundKnockbackFactor": true,
+    "ReboundStretchesDuration": true,
+    "OrbEnergy": true,
+    "CounterEnergy": true,
+    "SkyStrikePushFromCentre": true,
+    "HealingPlasmaShields": true,
+    "SphereExplodesOnly": true,
+    "SphereRangeEndSmallKnockback": true,
+    "SphereStopsAtTargetRange": true,
+    "SphereKnockbackDistance": 1.5,
+    "SphereRadiusAddsTarget": true,
+    "BounceDamage": false,
+    "BounceRespawnsOrb": true,
+    "BounceRespawnExtra": 0,
+    "PinballDamageList": true,
+    "PinballKnockback": false,
+    "LeashBreakSnares": true,
+    "PrisonEscapeBuff": false,
+    "SizzleOnBreak": true
+  },
+  "measuredAlternatives": {
+    
+  },
+  "kitTable": [
+    {
+      "object": "Blaster",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "flight = Projectile (consumed by the first hit); enemy: Damage 16 + EnergyGain 7 (characters); Charged Bolt cooldown -1 s (not on the wire); shot into the Mega Sphere: hands Damage/EnergyGain to the explosion",
+      "status": "script, gated",
+      "spawnsInV409": 93,
+      "checks": 201,
+      "pass": 195,
+      "rate": 97.01,
+      "byCheck": {
+        "Blaster|damage": "19/19",
+        "Blaster|damage(dummy health)": "36/36",
+        "Blaster|energy": "53/53",
+        "Blaster|flight:hit": "55/55",
+        "Blaster|flight:hit(own projectile reflected back, unmodelled)": "0/3",
+        "Blaster|flight:other(consistent)": "6/6",
+        "Blaster|flight:rangeEnd": "23/25",
+        "Blaster|flight:wall": "3/4"
+      }
+    },
+    {
+      "object": "BlasterBoosted",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "Plasma Infusion boosted Blaster (Range 10, ally ShieldValue 8) [data only, no v409 spawn]",
+      "status": "script, no v409 checks",
+      "spawnsInV409": 0,
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "ChargedBolt",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "charge-up projectile; Damage lerp(MinDamage 8, MaxDamage 30, ChargeupFraction) (+Power Attachment 1/5 -\u003e 9..35), EnergyGain 10; ChargedBoltSpellBlock 0.25 s, or ChargedBoltSilence lerp(0.4, 0.8) at once on a channeling target",
+      "status": "script, gated",
+      "spawnsInV409": 23,
+      "checks": 69,
+      "pass": 66,
+      "rate": 95.65,
+      "byCheck": {
+        "ChargedBolt|buff:ChargedBoltSilence": "2/2",
+        "ChargedBolt|buff:ChargedBoltSpellBlock": "6/7",
+        "ChargedBolt|damage": "10/10",
+        "ChargedBolt|damage(dummy health)": "5/5",
+        "ChargedBolt|duration:ChargedBoltSilence": "2/2",
+        "ChargedBolt|duration:ChargedBoltSpellBlock": "6/6",
+        "ChargedBolt|energy": "14/14",
+        "ChargedBolt|flight:hit": "15/15",
+        "ChargedBolt|flight:hit(own projectile reflected back, unmodelled)": "0/2",
+        "ChargedBolt|flight:other(consistent)": "3/3",
+        "ChargedBolt|flight:rangeEnd": "3/3"
+      }
+    },
+    {
+      "object": "ChargedBoltSpellBlock",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "spell-block carrier; removed early without payload (holder cast) -\u003e ChargedBoltSilence with the bolt\u0027s charge-scaled duration",
+      "status": "script, gated",
+      "spawnsInV409": 10,
+      "checks": 4,
+      "pass": 4,
+      "rate": 100,
+      "byCheck": {
+        "ChargedBoltSpellBlock|buff:ChargedBoltSilence": "2/2",
+        "ChargedBoltSpellBlock|duration:ChargedBoltSilence": "2/2"
+      }
+    },
+    {
+      "object": "ShieldBlaster",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "Defensive Matrix M1 (hits allies): every hit shields Destiny ShieldValue 10; enemy Damage 6; ally ShieldValueAlly 10 (ShieldBlasterBuff, ShieldDuration 4, MaxShield 40)",
+      "status": "script, partial",
+      "spawnsInV409": 9,
+      "checks": 37,
+      "pass": 30,
+      "rate": 81.08,
+      "byCheck": {
+        "ShieldBlaster|buff:ShieldBlasterBuff": "2/2",
+        "ShieldBlaster|buff:ShieldBlasterBuff (live: refreshed, no spawn)": "10/10",
+        "ShieldBlaster|damage(dummy health)": "2/2",
+        "ShieldBlaster|duration:ShieldBlasterBuff": "2/2",
+        "ShieldBlaster|flight:hit": "2/2",
+        "ShieldBlaster|flight:hit(ally; Components has no ally contact)": "0/5",
+        "ShieldBlaster|flight:wall": "0/2",
+        "ShieldBlaster|shield": "12/12"
+      }
+    },
+    {
+      "object": "DefensiveMatrix",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "EX ability-swap buff (cast pipeline); spawn: ShieldBlasterBuff ShieldValue 10 on Destiny",
+      "status": "script, gated",
+      "spawnsInV409": 1,
+      "checks": 3,
+      "pass": 3,
+      "rate": 100,
+      "byCheck": {
+        "DefensiveMatrix|buff:ShieldBlasterBuff": "1/1",
+        "DefensiveMatrix|duration:ShieldBlasterBuff": "1/1",
+        "DefensiveMatrix|shield": "1/1"
+      }
+    },
+    {
+      "object": "MagneticOrbAlternate",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "channel orb (discharges on hit); contact (seeded): Damage 14 (+Rebound 6), EnergyGain 4, knockback 5 / 0.4 s along the orb Direction (Rebound: x1.25 range and duration = 6.25 / 0.5; full input influence)",
+      "status": "script, gated",
+      "spawnsInV409": 18,
+      "checks": 33,
+      "pass": 33,
+      "rate": 100,
+      "byCheck": {
+        "MagneticOrbAlternate|damage": "7/7",
+        "MagneticOrbAlternate|damage(dummy health)": "1/1",
+        "MagneticOrbAlternate|duration:Knockback": "6/6",
+        "MagneticOrbAlternate|energy": "7/7",
+        "MagneticOrbAlternate|knockback:Knockback": "6/6",
+        "MagneticOrbAlternate|knockback:targetWithin0.35": "6/6"
+      }
+    },
+    {
+      "object": "MagneticOrbBounce",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "Dispatch recast TravelBuff; landing at Duration: Radius 1.705 knockback 2.5 / 0.2 from the landing pose, no damage; orb re-spawned with its remaining Duration",
+      "status": "script, gated",
+      "spawnsInV409": 9,
+      "checks": 19,
+      "pass": 19,
+      "rate": 100,
+      "byCheck": {
+        "MagneticOrbBounce|duration:Knockback": "5/5",
+        "MagneticOrbBounce|knockback:Knockback": "5/5",
+        "MagneticOrbBounce|knockback:targetWithin0.35": "5/5",
+        "MagneticOrbBounce|spawn:MagneticOrbAlternate": "2/2",
+        "MagneticOrbBounce|spawnDuration(+-0.04):MagneticOrbAlternate": "2/2"
+      }
+    },
+    {
+      "object": "MegaSphereProjectile",
+      "family": "Projectile",
+      "decision": "script",
+      "mechanism": "slow projectile with no character contact (kit ProjectileRule); travels to TargetRange and hovers; explosion at range end (removal without payload) or when shot (TriggeredExplosion): enemies within ExplosionRadius 2.75: Damage 14 (+trigger Damage, +trigger EnergyGain each), GradualSlow 1 s, knockback 1.5 m / 0.3 s from the sphere",
+      "status": "script, partial",
+      "spawnsInV409": 9,
+      "checks": 27,
+      "pass": 25,
+      "rate": 92.59,
+      "byCheck": {
+        "MegaSphereProjectile|buff:GradualSlow": "2/2",
+        "MegaSphereProjectile|damage": "2/2",
+        "MegaSphereProjectile|damage(dummy health)": "3/3",
+        "MegaSphereProjectile|duration:GradualSlow": "2/2",
+        "MegaSphereProjectile|duration:Knockback": "2/2",
+        "MegaSphereProjectile|energy": "3/3",
+        "MegaSphereProjectile|flight:rangeEnd(no payload)": "2/3",
+        "MegaSphereProjectile|flight:triggered(alive until shot)": "5/6",
+        "MegaSphereProjectile|knockback:Knockback": "2/2",
+        "MegaSphereProjectile|knockback:targetWithin0.35": "2/2"
+      }
+    },
+    {
+      "object": "SkyStrikeCounter",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "Trance counter; negation (enemy projectile removal names the counter): EnergyGain 5, SkyStrikeChannelBuff on Destiny, consumed",
+      "status": "script, gated",
+      "spawnsInV409": 8,
+      "checks": 15,
+      "pass": 15,
+      "rate": 100,
+      "byCheck": {
+        "SkyStrikeCounter|buff:SkyStrikeChannelBuff": "5/5",
+        "SkyStrikeCounter|energy": "5/5",
+        "SkyStrikeCounter|removeSelf(recorded removal this tick)": "5/5"
+      }
+    },
+    {
+      "object": "SkyStrikeChannelBuff",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "leap buff (curve); end: Healing Plasma StartValue 12 shield on Destiny (new ShieldBlasterBuff 4 s)",
+      "status": "script, gated",
+      "spawnsInV409": 7,
+      "checks": 21,
+      "pass": 21,
+      "rate": 100,
+      "byCheck": {
+        "SkyStrikeChannelBuff|buff:ShieldBlasterBuff": "7/7",
+        "SkyStrikeChannelBuff|duration:ShieldBlasterBuff": "7/7",
+        "SkyStrikeChannelBuff|shield": "7/7"
+      }
+    },
+    {
+      "object": "SkyStrikeAreaSpell",
+      "family": "Strikes",
+      "decision": "script",
+      "mechanism": "Throw landing (TimeUntilHit 0.6, Radius 1.7): Damage 22, EnergyGain 5, knockback 2.5 / 0.2 from centre (input influence); Healing Plasma +10 shield per enemy hit",
+      "status": "script, gated",
+      "spawnsInV409": 7,
+      "checks": 37,
+      "pass": 36,
+      "rate": 97.3,
+      "byCheck": {
+        "SkyStrikeAreaSpell|damage": "5/5",
+        "SkyStrikeAreaSpell|duration:Knockback": "5/5",
+        "SkyStrikeAreaSpell|energy": "5/5",
+        "SkyStrikeAreaSpell|knockback:Knockback": "5/5",
+        "SkyStrikeAreaSpell|knockback:targetWithin0.35": "4/5",
+        "SkyStrikeAreaSpell|landing:tick": "7/7",
+        "SkyStrikeAreaSpell|shield": "5/5"
+      }
+    },
+    {
+      "object": "PlasmaWall",
+      "family": "Strikes",
+      "decision": "generic",
+      "mechanism": "Throw (TimeUntilHit 0.2) creating PlasmaWallLineArea (Strikes Throw follow-up)",
+      "status": "generic, no v409 checks",
+      "spawnsInV409": 15,
+      "checks": 0,
+      "pass": 0,
+      "rate": null,
+      "byCheck": {
+        
+      }
+    },
+    {
+      "object": "PlasmaWallLineArea",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "line area (Position01-Position02, Radius 0.3); enemy contact from the tick after the spawn: PlasmaWallLeashDebuff (Duration 5, ends with the line)",
+      "status": "script, gated",
+      "spawnsInV409": 15,
+      "checks": 12,
+      "pass": 12,
+      "rate": 100,
+      "byCheck": {
+        "PlasmaWallLineArea|buff:PlasmaWallLeashDebuff": "6/6",
+        "PlasmaWallLineArea|duration:PlasmaWallLeashDebuff": "6/6"
+      }
+    },
+    {
+      "object": "PlasmaWallLeashDebuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "tether; break (removed without payload before the line ends): PlasmaWallSnareDebuff (Sizzle: 0.5 / 2 s) + Sizzle Damage 10",
+      "status": "script, gated",
+      "spawnsInV409": 10,
+      "checks": 15,
+      "pass": 15,
+      "rate": 100,
+      "byCheck": {
+        "PlasmaWallLeashDebuff|buff:PlasmaWallSnareDebuff": "5/5",
+        "PlasmaWallLeashDebuff|damage": "5/5",
+        "PlasmaWallLeashDebuff|duration:PlasmaWallSnareDebuff": "5/5"
+      }
+    },
+    {
+      "object": "PlasmaPrisonThrow",
+      "family": "Strikes",
+      "decision": "generic",
+      "mechanism": "EX throw (TimeUntilHit 0.3) creating PlasmaPrison",
+      "status": "generic, gated",
+      "spawnsInV409": 2,
+      "checks": 2,
+      "pass": 2,
+      "rate": 100,
+      "byCheck": {
+        "PlasmaPrisonThrow|landing:tick": "2/2"
+      }
+    },
+    {
+      "object": "PlasmaPrison",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "area; enemy inside from the tick after the spawn: PlasmaPrisonDebuff (Duration 0)",
+      "status": "script, gated",
+      "spawnsInV409": 2,
+      "checks": 1,
+      "pass": 1,
+      "rate": 100,
+      "byCheck": {
+        "PlasmaPrison|buff:PlasmaPrisonDebuff": "1/1"
+      }
+    },
+    {
+      "object": "PlasmaPrisonDebuff",
+      "family": "Effects",
+      "decision": "script",
+      "mechanism": "prison tether; removed with Triggered (escape): Sizzle Damage 10 (Stun 34 / 1.2 s not recorded, off)",
+      "status": "script, gated",
+      "spawnsInV409": 3,
+      "checks": 1,
+      "pass": 1,
+      "rate": 100,
+      "byCheck": {
+        "PlasmaPrisonDebuff|damage": "1/1"
+      }
+    },
+    {
+      "object": "Pinball",
+      "family": "Movement",
+      "decision": "script",
+      "mechanism": "ultimate dash with bounces; contact (seeded): DamageList[k] 40/32/24/16/8 over the whole ultimate, FlyingStun 0.6 s, no knockback",
+      "status": "script, gated",
+      "spawnsInV409": 3,
+      "checks": 6,
+      "pass": 6,
+      "rate": 100,
+      "byCheck": {
+        "Pinball|buff:FlyingStun": "2/2",
+        "Pinball|damage": "2/2",
+        "Pinball|duration:FlyingStun": "2/2"
+      }
+    }
+  ],
+  "riteTable": [
+    {
+      "rite": "PowerAttachmentUpgrade",
+      "decision": "script",
+      "mechanism": "Charged Bolt MinDamage +1 / MaxDamage +5 (10/10 damage ticks with the wire-quantization band)",
+      "evidence": "equipped (v409)"
+    },
+    {
+      "rite": "DispatchUpgrade",
+      "decision": "generic+script",
+      "mechanism": "Magnetic Orb recast -\u003e MagneticOrbBounce (cast pipeline); landing knockback + orb re-spawn scripted",
+      "evidence": "equipped (v409)"
+    },
+    {
+      "rite": "ReboundUpgrade",
+      "decision": "script",
+      "mechanism": "Magnetic Orb +BonusDamage 6 (7/7), knockback range and duration x(1 + KnockbackBonus 0.25) (duration 6/6)",
+      "evidence": "equipped (v409)"
+    },
+    {
+      "rite": "HealingPlasmaUpgrade",
+      "decision": "script",
+      "mechanism": "Sky Strike: StartValue 12 shield when the leap buff ends, +ShieldValue 10 per enemy hit by the area",
+      "evidence": "equipped (v409)"
+    },
+    {
+      "rite": "SizzleUpgrade",
+      "decision": "script",
+      "mechanism": "Plasma Wall leash break: snare SlowFactor 0.5 for BuffDuration 2 + Damage 10; Plasma Prison escape: Damage 10",
+      "evidence": "equipped (v409)"
+    },
+    {
+      "rite": "SilencingBlastUpgrade",
+      "decision": "script",
+      "mechanism": "Charged Bolt silence +0.7 s [data only]",
+      "evidence": "drills only"
+    },
+    {
+      "rite": "GlobeTrotterUpgrade",
+      "decision": "exception",
+      "mechanism": "Magnetic Orb haste +0.35 for 1 s (not modelled)",
+      "evidence": "drills only"
+    },
+    {
+      "rite": "PlasmaRainsFromAboveUpgrade",
+      "decision": "script",
+      "mechanism": "Sky Strike +6 damage [data only]",
+      "evidence": "drills only"
+    },
+    {
+      "rite": "IOThrottlingUpgrade",
+      "decision": "script",
+      "mechanism": "Sky Strike IOThrottlingDebuff 2.5 s [data only]",
+      "evidence": "drills only"
+    },
+    {
+      "rite": "PlasmaBoosterUpgrade",
+      "decision": "exception",
+      "mechanism": "Plasma Wall ally haste + shield (not modelled)",
+      "evidence": "drills only"
+    },
+    {
+      "rite": "PlasmaAcceleratorUpgrade",
+      "decision": "exception",
+      "mechanism": "projectiles through Plasma Wall +2 damage / ally speed (not modelled)",
+      "evidence": "drills only"
+    },
+    {
+      "rite": "LastingPlasmaUpgrade",
+      "decision": "generic",
+      "mechanism": "cooldown / line duration (rite engine; the leash script reads the line\u0027s synced Duration)",
+      "evidence": "drills only"
+    },
+    {
+      "rite": "PlasmaInfusionUpgrade",
+      "decision": "exception",
+      "mechanism": "Blaster through Plasma Prison becomes BlasterBoosted (not modelled)",
+      "evidence": "drills only"
+    },
+    {
+      "rite": "ExpansionPackUpgrade",
+      "decision": "script",
+      "mechanism": "Mega Sphere explosion also applies the rite BuffType for Duration [data only]; NOTE GradualSlow is the sphere\u0027s own BuffType and lands without the rite (v409 2/2), so the drill\u0027s ExpansionPack failure is the Sim missing the explosion, not the rite",
+      "evidence": "drills only"
+    },
+    {
+      "rite": "BumperBallUpgrade",
+      "decision": "script",
+      "mechanism": "Pinball +8 damage [data only], +2 bounces (Movement)",
+      "evidence": "drills only"
+    },
+    {
+      "rite": "TransformerUpgrade",
+      "decision": "generic",
+      "mechanism": "Pinball +2 bounces (Movement)",
+      "evidence": "drills only"
+    },
+    {
+      "rite": "JackpotUpgrade",
+      "decision": "exception",
+      "mechanism": "Pinball debuff (not modelled)",
+      "evidence": "drills only"
+    },
+    {
+      "rite": "DefenseProtocolUpgrade",
+      "decision": "script",
+      "mechanism": "Defensive Matrix shield 16 (old rite) [data only]",
+      "evidence": "drills only"
+    }
+  ],
+  "drillEvidence": [
+    {
+      "scenario": "Destiny.BlasterAbility.base.EnemyCenter",
+      "status": "pass",
+      "castObject": "Blaster",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.BlasterAbility.base.EnemyEdge",
+      "status": "pass",
+      "castObject": "Blaster",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.BlasterAbility.base.EnemyOut",
+      "status": "pass",
+      "castObject": "Blaster",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.BlasterAbility.base.EnemyBehindWall",
+      "status": "pass",
+      "castObject": "Blaster",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.BlasterAbility.base.Ally",
+      "status": "pass",
+      "castObject": "Blaster",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.ChargedBoltAbility.base.EnemyCenter",
+      "status": "pass",
+      "castObject": "ChargedBolt",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.ChargedBoltAbility.base.EnemyEdge",
+      "status": "pass",
+      "castObject": "ChargedBolt",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.ChargedBoltAbility.base.EnemyOut",
+      "status": "pass",
+      "castObject": "ChargedBolt",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.ChargedBoltAbility.base.EnemyBehindWall",
+      "status": "pass",
+      "castObject": "ChargedBolt",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.DefensiveMatrixAbility.EX.ex.Self",
+      "status": "pass",
+      "castObject": "DefensiveMatrixBuffCheck",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.DefensiveMatrixAbility.EX.ex.EnemyNear",
+      "status": "pass",
+      "castObject": "DefensiveMatrixBuffCheck",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.DefensiveMatrixAbility.EX.energy-short.Self",
+      "status": "pass",
+      "castObject": "DefensiveMatrixBuffCheck",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.MagneticOrbAlternateAbility.base.Self",
+      "status": "pass",
+      "castObject": "MagneticOrbAlternate",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.MagneticOrbAlternateAbility.base.EnemyNear",
+      "status": "pass",
+      "castObject": "MagneticOrbAlternate",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.SkyStrikeCounterAbility.base.Self",
+      "status": "pass",
+      "castObject": "SkyStrikeCounter",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.SkyStrikeCounterAbility.base.EnemyNear",
+      "status": "pass",
+      "castObject": "SkyStrikeCounter",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.PlasmaWallAbility.base.EnemyCenter",
+      "status": "pass",
+      "castObject": "PlasmaWall",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.PlasmaWallAbility.base.EnemyEdge",
+      "status": "pass",
+      "castObject": "PlasmaWall",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.PlasmaWallAbility.base.EnemyOut",
+      "status": "pass",
+      "castObject": "PlasmaWall",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.PlasmaPrisonAbility.EX.ex.EnemyCenter",
+      "status": "pass",
+      "castObject": "PlasmaPrisonThrow",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.PlasmaPrisonAbility.EX.ex.EnemyEdge",
+      "status": "pass",
+      "castObject": "PlasmaPrisonThrow",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.PlasmaPrisonAbility.EX.ex.EnemyOut",
+      "status": "pass",
+      "castObject": "PlasmaPrisonThrow",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.PlasmaPrisonAbility.EX.energy-short.EnemyCenter",
+      "status": "pass",
+      "castObject": "PlasmaPrisonThrow",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.MegaSphereAbility.base.EnemyCenter",
+      "status": "pass",
+      "castObject": "MegaSphereProjectile",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.MegaSphereAbility.base.EnemyEdge",
+      "status": "pass",
+      "castObject": "MegaSphereProjectile",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.MegaSphereAbility.base.EnemyOut",
+      "status": "pass",
+      "castObject": "MegaSphereProjectile",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.MegaSphereAbility.base.EnemyBehindWall",
+      "status": "pass",
+      "castObject": "MegaSphereProjectile",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.PinballAbility.ultimate.Self",
+      "status": "pass",
+      "castObject": "Pinball",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.PinballAbility.ultimate.EnemyNear",
+      "status": "pass",
+      "castObject": "Pinball",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.PinballAbility.energy-short.Self",
+      "status": "pass",
+      "castObject": "Pinball",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.PinballAbility.prebuff:FlyingStun.EnemyNear",
+      "status": "pass",
+      "castObject": "Pinball",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.BumperBallUpgrade.PinballAbility.rite.Self",
+      "status": "pass",
+      "castObject": "Pinball",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.DefenseProtocolUpgrade.DefensiveMatrixAbility.EX.rite.Self",
+      "status": "pass",
+      "castObject": "DefensiveMatrixBuffCheck",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.DispatchUpgrade.MagneticOrbBounceAbility.rite-recast.Self",
+      "status": "pass",
+      "castObject": "MagneticOrbBounce",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.ExpansionPackUpgrade.MegaSphereAbility.rite.EnemyCenter",
+      "status": "pass",
+      "castObject": "MegaSphereProjectile",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.GlobeTrotterUpgrade.MagneticOrbAlternateAbility.rite.Self",
+      "status": "pass",
+      "castObject": "MagneticOrbAlternate",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.HealingPlasmaUpgrade.SkyStrikeCounterAbility.rite.Self",
+      "status": "pass",
+      "castObject": "SkyStrikeCounter",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.IOThrottlingUpgrade.SkyStrikeCounterAbility.rite.Self",
+      "status": "pass",
+      "castObject": "SkyStrikeCounter",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.JackpotUpgrade.PinballAbility.rite.Self",
+      "status": "pass",
+      "castObject": "Pinball",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.LastingPlasmaUpgrade.PlasmaWallAbility.rite.EnemyCenter",
+      "status": "pass",
+      "castObject": "PlasmaWall",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.PlasmaAcceleratorUpgrade.PlasmaWallAbility.rite.EnemyCenter",
+      "status": "pass",
+      "castObject": "PlasmaWall",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.PlasmaBoosterUpgrade.PlasmaWallAbility.rite.EnemyCenter",
+      "status": "pass",
+      "castObject": "PlasmaWall",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.PlasmaInfusionUpgrade.BlasterAbility.rite.EnemyCenter",
+      "status": "pass",
+      "castObject": "Blaster",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.PlasmaInfusionUpgrade.BlasterAbility.rite.Ally",
+      "status": "pass",
+      "castObject": "Blaster",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.PlasmaProtocolUpgrade.BlasterAbility.rite-kitwide.EnemyCenter",
+      "status": "pass",
+      "castObject": "Blaster",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.PlasmaProtocolUpgrade.BlasterAbility.rite-kitwide.Ally",
+      "status": "pass",
+      "castObject": "Blaster",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.PlasmaRainsFromAboveUpgrade.SkyStrikeCounterAbility.rite.Self",
+      "status": "pass",
+      "castObject": "SkyStrikeCounter",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.PowerAttachmentUpgrade.ChargedBoltAbility.rite.EnemyCenter",
+      "status": "pass",
+      "castObject": "ChargedBolt",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.ReboundUpgrade.MagneticOrbAlternateAbility.rite.Self",
+      "status": "pass",
+      "castObject": "MagneticOrbAlternate",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.SilencingBlastUpgrade.ChargedBoltAbility.rite.EnemyCenter",
+      "status": "pass",
+      "castObject": "ChargedBolt",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.SizzleUpgrade.PlasmaWallAbility.rite.EnemyCenter",
+      "status": "pass",
+      "castObject": "PlasmaWall",
+      "fails": [
+        
+      ]
+    },
+    {
+      "scenario": "Destiny.TransformerUpgrade.PinballAbility.rite.Self",
+      "status": "pass",
+      "castObject": "Pinball",
+      "fails": [
+        
+      ]
+    }
+  ],
+  "otherObjects": [
+    {
+      "object": "BlasterAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "ChargedBoltAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "ChargedBoltSilence",
+      "decision": "see kit notes"
+    },
+    {
+      "object": "ChargedPlasma",
+      "decision": "see kit notes"
+    },
+    {
+      "object": "ChargedPlasmaAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "DefensiveMatrixAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "DefensiveMatrixBuffCheck",
+      "decision": "see kit notes"
+    },
+    {
+      "object": "DefensiveMatrixSecondaryAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "IOThrottlingDebuff",
+      "decision": "see kit notes"
+    },
+    {
+      "object": "MagneticOrbAlternateAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "MagneticOrbBounceAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "MagneticStormTravel",
+      "decision": "see kit notes"
+    },
+    {
+      "object": "MegaSphereAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "MetalWarden",
+      "decision": "champion"
+    },
+    {
+      "object": "PinballAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "PinballLast",
+      "decision": "see kit notes"
+    },
+    {
+      "object": "PlasmaPrisonAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "PlasmaProtocolUpgrade",
+      "decision": "see kit notes"
+    },
+    {
+      "object": "PlasmaWallAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "PlasmaWallSnareDebuff",
+      "decision": "see kit notes"
+    },
+    {
+      "object": "ShieldBlasterAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "ShieldBlasterBoosted",
+      "decision": "see kit notes"
+    },
+    {
+      "object": "ShieldBlasterBuff",
+      "decision": "see kit notes"
+    },
+    {
+      "object": "SkyStrikeAbility",
+      "decision": "generic (Cast pipeline)"
+    },
+    {
+      "object": "SkyStrikeAreaSpellBlastProcessing",
+      "decision": "see kit notes"
+    },
+    {
+      "object": "SkyStrikeCounterAbility",
+      "decision": "generic (Cast pipeline)"
+    }
+  ],
+  "checks": {
+    "(cooldown, not on the wire)|Blaster Blaster hit": {
+      "n": 55,
+      "pass": 55,
+      "rate": 100
+    },
+    "(none predicted)|damage": {
+      "n": 1,
+      "pass": 0,
+      "rate": 0
+    },
+    "(none predicted)|energy": {
+      "n": 1,
+      "pass": 0,
+      "rate": 0
+    },
+    "(none predicted, no damage)|energy": {
+      "n": 7,
+      "pass": 0,
+      "rate": 0
+    },
+    "(not visible to the recorder)|ChargedBolt buff": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "(not visible to the recorder)|MagneticOrbAlternate buff": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "(not visible to the recorder)|MagneticOrbBounce buff": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "(not visible to the recorder)|MegaSphereProjectile buff": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "(not visible to the recorder)|PlasmaPrison buff": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "(not visible to the recorder)|PlasmaWallLineArea buff": {
+      "n": 4,
+      "pass": 4,
+      "rate": 100
+    },
+    "Blaster|damage": {
+      "n": 19,
+      "pass": 19,
+      "rate": 100
+    },
+    "Blaster|damage(dummy health)": {
+      "n": 36,
+      "pass": 36,
+      "rate": 100
+    },
+    "Blaster|energy": {
+      "n": 53,
+      "pass": 53,
+      "rate": 100
+    },
+    "Blaster|flight:hit": {
+      "n": 55,
+      "pass": 55,
+      "rate": 100
+    },
+    "Blaster|flight:hit(own projectile reflected back, unmodelled)": {
+      "n": 3,
+      "pass": 0,
+      "rate": 0
+    },
+    "Blaster|flight:other(consistent)": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "Blaster|flight:rangeEnd": {
+      "n": 25,
+      "pass": 23,
+      "rate": 92
+    },
+    "Blaster|flight:wall": {
+      "n": 4,
+      "pass": 3,
+      "rate": 75
+    },
+    "ChargedBoltSpellBlock|buff:ChargedBoltSilence": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "ChargedBoltSpellBlock|duration:ChargedBoltSilence": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "ChargedBolt|buff:ChargedBoltSilence": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "ChargedBolt|buff:ChargedBoltSpellBlock": {
+      "n": 7,
+      "pass": 6,
+      "rate": 85.71
+    },
+    "ChargedBolt|damage": {
+      "n": 10,
+      "pass": 10,
+      "rate": 100
+    },
+    "ChargedBolt|damage(dummy health)": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "ChargedBolt|duration:ChargedBoltSilence": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "ChargedBolt|duration:ChargedBoltSpellBlock": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "ChargedBolt|energy": {
+      "n": 14,
+      "pass": 14,
+      "rate": 100
+    },
+    "ChargedBolt|flight:hit": {
+      "n": 15,
+      "pass": 15,
+      "rate": 100
+    },
+    "ChargedBolt|flight:hit(own projectile reflected back, unmodelled)": {
+      "n": 2,
+      "pass": 0,
+      "rate": 0
+    },
+    "ChargedBolt|flight:other(consistent)": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "ChargedBolt|flight:rangeEnd": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "DefensiveMatrix|buff:ShieldBlasterBuff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "DefensiveMatrix|duration:ShieldBlasterBuff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "DefensiveMatrix|shield": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "MagneticOrbAlternate|damage": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "MagneticOrbAlternate|damage(dummy health)": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "MagneticOrbAlternate|duration:Knockback": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "MagneticOrbAlternate|energy": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "MagneticOrbAlternate|knockback:Knockback": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "MagneticOrbAlternate|knockback:targetWithin0.35": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "MagneticOrbBounce|duration:Knockback": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "MagneticOrbBounce|knockback:Knockback": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "MagneticOrbBounce|knockback:targetWithin0.35": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "MagneticOrbBounce|spawn:MagneticOrbAlternate": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "MagneticOrbBounce|spawnDuration(+-0.04):MagneticOrbAlternate": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "MegaSphereProjectile|buff:GradualSlow": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "MegaSphereProjectile|damage": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "MegaSphereProjectile|damage(dummy health)": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "MegaSphereProjectile|duration:GradualSlow": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "MegaSphereProjectile|duration:Knockback": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "MegaSphereProjectile|energy": {
+      "n": 3,
+      "pass": 3,
+      "rate": 100
+    },
+    "MegaSphereProjectile|flight:rangeEnd(no payload)": {
+      "n": 3,
+      "pass": 2,
+      "rate": 66.67
+    },
+    "MegaSphereProjectile|flight:triggered(alive until shot)": {
+      "n": 6,
+      "pass": 5,
+      "rate": 83.33
+    },
+    "MegaSphereProjectile|knockback:Knockback": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "MegaSphereProjectile|knockback:targetWithin0.35": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "Pinball|buff:FlyingStun": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "Pinball|damage": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "Pinball|duration:FlyingStun": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "PlasmaPrisonDebuff|damage": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "PlasmaPrisonThrow|landing:tick": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "PlasmaPrison|buff:PlasmaPrisonDebuff": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "PlasmaWallLeashDebuff|buff:PlasmaWallSnareDebuff": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "PlasmaWallLeashDebuff|damage": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "PlasmaWallLeashDebuff|duration:PlasmaWallSnareDebuff": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "PlasmaWallLineArea|buff:PlasmaWallLeashDebuff": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "PlasmaWallLineArea|duration:PlasmaWallLeashDebuff": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "ShieldBlaster|buff:ShieldBlasterBuff": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "ShieldBlaster|buff:ShieldBlasterBuff (live: refreshed, no spawn)": {
+      "n": 10,
+      "pass": 10,
+      "rate": 100
+    },
+    "ShieldBlaster|damage(dummy health)": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "ShieldBlaster|duration:ShieldBlasterBuff": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "ShieldBlaster|flight:hit": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "ShieldBlaster|flight:hit(ally; Components has no ally contact)": {
+      "n": 5,
+      "pass": 0,
+      "rate": 0
+    },
+    "ShieldBlaster|flight:wall": {
+      "n": 2,
+      "pass": 0,
+      "rate": 0
+    },
+    "ShieldBlaster|shield": {
+      "n": 12,
+      "pass": 12,
+      "rate": 100
+    },
+    "SkyStrikeAreaSpell|damage": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "SkyStrikeAreaSpell|duration:Knockback": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "SkyStrikeAreaSpell|energy": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "SkyStrikeAreaSpell|knockback:Knockback": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "SkyStrikeAreaSpell|knockback:targetWithin0.35": {
+      "n": 5,
+      "pass": 4,
+      "rate": 80
+    },
+    "SkyStrikeAreaSpell|landing:tick": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "SkyStrikeAreaSpell|shield": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "SkyStrikeChannelBuff|buff:ShieldBlasterBuff": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "SkyStrikeChannelBuff|duration:ShieldBlasterBuff": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "SkyStrikeChannelBuff|shield": {
+      "n": 7,
+      "pass": 7,
+      "rate": 100
+    },
+    "SkyStrikeCounter|buff:SkyStrikeChannelBuff": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "SkyStrikeCounter|energy": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "SkyStrikeCounter|removeSelf(recorded removal this tick)": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "recall:ChargedBoltSilence|explained": {
+      "n": 5,
+      "pass": 4,
+      "rate": 80
+    },
+    "recall:ChargedBoltSpellBlock|explained": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "recall:FlyingStun (PinballAbility)|explained": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "recall:GradualSlow (MegaSphereAbility)|explained": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "recall:Knockback (MagneticOrbAlternateAbility)|explained": {
+      "n": 7,
+      "pass": 6,
+      "rate": 85.71
+    },
+    "recall:Knockback (MagneticOrbBounceAbility)|explained": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "recall:Knockback (MegaSphereAbility)|explained": {
+      "n": 2,
+      "pass": 2,
+      "rate": 100
+    },
+    "recall:Knockback (SkyStrikeCounterAbility)|explained": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "recall:PlasmaPrisonDebuff|explained": {
+      "n": 1,
+      "pass": 1,
+      "rate": 100
+    },
+    "recall:PlasmaWallLeashDebuff|explained": {
+      "n": 6,
+      "pass": 6,
+      "rate": 100
+    },
+    "recall:PlasmaWallSnareDebuff|explained": {
+      "n": 5,
+      "pass": 5,
+      "rate": 100
+    },
+    "recall:ShieldBlasterBuff|explained": {
+      "n": 10,
+      "pass": 10,
+      "rate": 100
+    },
+    "recall:SkyStrikeChannelBuff|explained": {
+      "n": 7,
+      "pass": 5,
+      "rate": 71.43
+    }
+  },
+  "distributions": {
+    "ChargedBolt damage: recorded - predicted": {
+      "n": 10,
+      "median": 0,
+      "p10": -0.11,
+      "p90": 0.09,
+      "max": 0.09
+    },
+    "DefensiveMatrix shield: rise - predicted": {
+      "n": 1,
+      "median": 0,
+      "p10": 0,
+      "p90": 0,
+      "max": 0
+    },
+    "MagneticOrbAlternate Knockback TargetPosition error (m)": {
+      "n": 6,
+      "median": 0.184,
+      "p10": 0.172,
+      "p90": 0.302,
+      "max": 0.302
+    },
+    "MagneticOrbAlternate knockback direction error (deg)": {
+      "n": 6,
+      "median": 8.47,
+      "p10": 0.609,
+      "p90": 13.135,
+      "max": 13.135
+    },
+    "MagneticOrbAlternate knockback error without input influence (m)": {
+      "n": 6,
+      "median": 1.702,
+      "p10": 1.694,
+      "p90": 1.731,
+      "max": 1.731
+    },
+    "MagneticOrbAlternate knockback |TP-P0| (m)": {
+      "n": 6,
+      "median": 7.706,
+      "p10": 5.148,
+      "p90": 7.979,
+      "max": 7.979
+    },
+    "MagneticOrbBounce Knockback TargetPosition error (m)": {
+      "n": 5,
+      "median": 0.013,
+      "p10": 0.005,
+      "p90": 0.024,
+      "max": 0.024
+    },
+    "MagneticOrbBounce knockback direction error (deg)": {
+      "n": 5,
+      "median": 12.389,
+      "p10": 9.587,
+      "p90": 15.418,
+      "max": 15.418
+    },
+    "MagneticOrbBounce knockback error without input influence (m)": {
+      "n": 5,
+      "median": 0.679,
+      "p10": 0.666,
+      "p90": 0.705,
+      "max": 0.705
+    },
+    "MagneticOrbBounce knockback |TP-P0| (m)": {
+      "n": 5,
+      "median": 2.9,
+      "p10": 2.175,
+      "p90": 2.985,
+      "max": 2.985
+    },
+    "MagneticOrbBounce spawn Duration: recorded - predicted": {
+      "n": 2,
+      "median": 0.032,
+      "p10": 0.026,
+      "p90": 0.032,
+      "max": 0.032
+    },
+    "MegaSphereProjectile Knockback TargetPosition error (m)": {
+      "n": 2,
+      "median": 0.227,
+      "p10": 0.019,
+      "p90": 0.227,
+      "max": 0.227
+    },
+    "MegaSphereProjectile knockback direction error (deg)": {
+      "n": 2,
+      "median": 8.678,
+      "p10": 0.695,
+      "p90": 8.678,
+      "max": 8.678
+    },
+    "MegaSphereProjectile knockback error without input influence (m)": {
+      "n": 2,
+      "median": 0.227,
+      "p10": 0.019,
+      "p90": 0.227,
+      "max": 0.227
+    },
+    "MegaSphereProjectile knockback |TP-P0| (m)": {
+      "n": 2,
+      "median": 1.5,
+      "p10": 1.496,
+      "p90": 1.5,
+      "max": 1.5
+    },
+    "ShieldBlaster shield: rise - predicted": {
+      "n": 12,
+      "median": 0,
+      "p10": 0,
+      "p90": 0,
+      "max": 0
+    },
+    "SkyStrikeAreaSpell Knockback TargetPosition error (m)": {
+      "n": 5,
+      "median": 0.095,
+      "p10": 0.026,
+      "p90": 0.534,
+      "max": 0.534
+    },
+    "SkyStrikeAreaSpell knockback direction error (deg)": {
+      "n": 5,
+      "median": 4.504,
+      "p10": 1.28,
+      "p90": 21.61,
+      "max": 21.61
+    },
+    "SkyStrikeAreaSpell knockback error without input influence (m)": {
+      "n": 5,
+      "median": 0.728,
+      "p10": 0.681,
+      "p90": 1.167,
+      "max": 1.167
+    },
+    "SkyStrikeAreaSpell knockback |TP-P0| (m)": {
+      "n": 5,
+      "median": 3.145,
+      "p10": 3.042,
+      "p90": 3.299,
+      "max": 3.299
+    },
+    "SkyStrikeAreaSpell shield: rise - predicted": {
+      "n": 5,
+      "median": 0,
+      "p10": 0,
+      "p90": 0,
+      "max": 0
+    },
+    "SkyStrikeChannelBuff shield: rise - predicted": {
+      "n": 7,
+      "median": 0,
+      "p10": 0,
+      "p90": 0,
+      "max": 0
+    }
+  },
+  "failures": {
+    "ShieldBlaster|flight:hit(ally; Components has no ally contact)": [
+      "250728-063437 t1740 recorded ally hit 46:1 predicted none",
+      "250728-063437 t1752 recorded ally hit 46:1 predicted none",
+      "250728-063437 t1788 recorded ally hit 46:1 predicted none",
+      "250728-063437 t1824 recorded ally hit 52:1 predicted none",
+      "250728-063437 t1836 recorded ally hit 52:1 predicted none"
+    ],
+    "ShieldBlaster|flight:wall": [
+      "250728-063437 t1769 recorded wall predicted none",
+      "250728-063437 t1807 recorded wall predicted none"
+    ],
+    "Blaster|flight:wall": [
+      "250728-063437 t1858 recorded wall predicted none"
+    ],
+    "Blaster|flight:rangeEnd": [
+      "250728-063437 t2146 recorded rangeEnd predicted Hit@72488 405:1",
+      "250728-063437 t9317 recorded rangeEnd predicted Hit@310696 394:3"
+    ],
+    "(none predicted, no damage)|energy": [
+      "250728-063437 t3204 dEnergy 25 predicted 0",
+      "250728-063437 t5764 dEnergy 8 predicted 0",
+      "250728-063437 t6933 dEnergy 5 predicted 0",
+      "250728-063437 t9420 dEnergy 8 predicted 0",
+      "250728-063437 t10098 dEnergy 25 predicted 0",
+      "250728-063437 t10523 dEnergy 5 predicted 0",
+      "250728-063437 t10735 dEnergy 40 predicted 0"
+    ],
+    "(none predicted)|damage": [
+      "250728-063437 t3260 dDamage 20 predicted 0 []"
+    ],
+    "(none predicted)|energy": [
+      "250728-063437 t3260 dEnergy 4 predicted 0"
+    ],
+    "recall:Knockback (MagneticOrbAlternateAbility)|explained": [
+      "250728-063437 t3260 Knockback on 34:1 ability MagneticOrbAlternateAbility dur 0.5"
+    ],
+    "ChargedBolt|flight:hit(own projectile reflected back, unmodelled)": [
+      "250728-063437 t5901 recorded self hit 187:2 predicted Hit@197317 180:2",
+      "250728-063437 t10905 recorded self hit 444:3 predicted Hit@363536 425:3"
+    ],
+    "MegaSphereProjectile|flight:rangeEnd(no payload)": [
+      "250728-063437 t6150 recorded payload-less end; predicted Wall@203618 (-2271 ms)"
+    ],
+    "MegaSphereProjectile|flight:triggered(alive until shot)": [
+      "250728-063437 t6652 predicted Wall@222223"
+    ],
+    "ChargedBolt|buff:ChargedBoltSpellBlock": [
+      "250728-063437 t6911 predicted ChargedBoltSpellBlock on 18:2 (SpellBlock); recorded owned spawns this tick: ChargedBoltSilence-\u003e18:2,EffectEventSpell-\u003e18:2"
+    ],
+    "recall:ChargedBoltSilence|explained": [
+      "250728-063437 t6911 ChargedBoltSilence on 18:2 ability ChargedBoltAbility dur 0.409999996423721"
+    ],
+    "recall:SkyStrikeChannelBuff|explained": [
+      "250728-063437 t6933 SkyStrikeChannelBuff on 187:2 ability SkyStrikeCounterAbility dur 5",
+      "250728-063437 t10523 SkyStrikeChannelBuff on 444:3 ability SkyStrikeCounterAbility dur 5"
+    ],
+    "SkyStrikeAreaSpell|knockback:targetWithin0.35": [
+      "250728-063437 t6990 Knockback err 0.53 |TP-P0| 3.04 predicted 2.50 dirDot 0.93"
+    ],
+    "Blaster|flight:hit(own projectile reflected back, unmodelled)": [
+      "250728-063437 t8925 recorded self hit 444:3 predicted Hit@297340 425:3",
+      "250728-063437 t9639 recorded self hit 444:3 predicted Hit@320996 425:3",
+      "250728-063437 t10881 recorded self hit 444:3 predicted Hit@362791 425:3"
+    ]
+  },
+  "scripts": [
+    {
+      "script": "BlasterScript",
+      "types": [
+        "Blaster",
+        "BlasterBoosted"
+      ],
+      "mechanism": "Projectile (consumed by first hit); enemy Damage+EnergyGain, Charged Bolt cooldown -1 s; boosted: ally shield; sphere trigger"
+    },
+    {
+      "script": "ChargedBoltScript",
+      "types": [
+        "ChargedBolt"
+      ],
+      "mechanism": "Projectile; Damage lerp(Min,Max,ChargeupFraction) (+PowerAttachment), EnergyGain, SpellBlock carrier / Silence on a casting target"
+    },
+    {
+      "script": "SpellBlockScript",
+      "types": [
+        "ChargedBoltSpellBlock"
+      ],
+      "mechanism": "spell-block carrier (Effects CastTriggered); early end (holder cast): ChargedBoltSilence with the bolt\u0027s charge-scaled duration"
+    },
+    {
+      "script": "ShieldBlasterScript",
+      "types": [
+        "ShieldBlaster",
+        "ShieldBlasterBoosted"
+      ],
+      "mechanism": "Projectile (allies too); every hit: Destiny shield ShieldValue; enemy: Damage; ally: shield ShieldValueAlly (ShieldBlasterBuff, ShieldDuration)"
+    },
+    {
+      "script": "DefensiveMatrixScript",
+      "types": [
+        "DefensiveMatrix"
+      ],
+      "mechanism": "ability-swap buff (cast pipeline); spawn: ShieldBlasterBuff ShieldValue on Destiny"
+    },
+    {
+      "script": "MagneticOrbScript",
+      "types": [
+        "MagneticOrbAlternate"
+      ],
+      "mechanism": "channel orb (Movement); contact: Damage (+Rebound), EnergyGain, enemy knockback (Rebound x1.25 range and duration)"
+    },
+    {
+      "script": "MagneticOrbBounceScript",
+      "types": [
+        "MagneticOrbBounce"
+      ],
+      "mechanism": "TravelBuff (Movement); landing at Duration: Radius area knockback (no damage); orb re-spawned with its remaining Duration"
+    },
+    {
+      "script": "MegaSphereScript",
+      "types": [
+        "MegaSphereProjectile"
+      ],
+      "mechanism": "Projectile (no character contact); explosion at range end or when shot: Damage (+trigger Damage/EnergyGain), GradualSlow, knockback from the sphere"
+    },
+    {
+      "script": "SkyStrikeCounterScript",
+      "types": [
+        "SkyStrikeCounter"
+      ],
+      "mechanism": "counter (host negation); negated hit: EnergyGain, SkyStrikeChannelBuff on Destiny, consumed"
+    },
+    {
+      "script": "SkyStrikeChannelScript",
+      "types": [
+        "SkyStrikeChannelBuff"
+      ],
+      "mechanism": "leap buff (Movement / curve); end: Healing Plasma StartValue shield on Destiny"
+    },
+    {
+      "script": "SkyStrikeAreaScript",
+      "types": [
+        "SkyStrikeAreaSpell",
+        "SkyStrikeAreaSpellBlastProcessing"
+      ],
+      "mechanism": "Throw landing (Strikes); enemy: Damage (+PlasmaRains), EnergyGain, knockback from centre; Healing Plasma shield per hit; IO Throttling debuff"
+    },
+    {
+      "script": "PlasmaWallLineScript",
+      "types": [
+        "PlasmaWallLineArea"
+      ],
+      "mechanism": "line area (AreaObject); enemy contact (from the tick after spawn): leash debuff (Duration from the debuff)"
+    },
+    {
+      "script": "PlasmaWallLeashScript",
+      "types": [
+        "PlasmaWallLeashDebuff"
+      ],
+      "mechanism": "tether debuff; break (early removal): snare (+Sizzle damage)"
+    },
+    {
+      "script": "PlasmaPrisonScript",
+      "types": [
+        "PlasmaPrison"
+      ],
+      "mechanism": "area (AreaObject); enemy inside (from the tick after spawn): PlasmaPrisonDebuff"
+    },
+    {
+      "script": "PlasmaPrisonDebuffScript",
+      "types": [
+        "PlasmaPrisonDebuff"
+      ],
+      "mechanism": "prison tether; triggered (escape): BuffType for BuffDuration, Sizzle damage"
+    },
+    {
+      "script": "PinballScript",
+      "types": [
+        "Pinball",
+        "PinballLast"
+      ],
+      "mechanism": "piercing Dash with bounces (Movement); contact: DamageList[k] over the ultimate (+BumperBall), FlyingStun"
+    }
+  ],
+  "findings": [
+    "Destiny\u0027s retail folder is Characters\\MetalWarden (champion type MetalWarden 870711570 = ledger Destiny id). No v410 recording has a MetalWarden; exactly one v409 recording does (250728-063437, PRIVATE, 3 MetalWarden entities over three rounds, 180 releases: Blaster 93, Charged Bolt 23, Plasma Wall 15, Shield Blaster 9, Mega Sphere 9, Magnetic Orb 9 + Dispatch bounce 9, Sky Strike 8, Plasma Prison 2, Defensive Matrix 1, Pinball 1). Rites in it: Power Attachment, Dispatch, Rebound, Healing Plasma, Sizzle. Everything else is [data only] or drills only.",
+    "Charged Bolt: ChargeupFraction is floored to 0.01 on the wire: damage 10 at cf 0.03, 30.5 at cf 0.82, 9.7 at cf 0.02 all fit lerp(9, 35, cf + 0.0077) (Power Attachment 9..35). The gate seeds cf + 0.005 and accepts a 0.13 quantization band (10/10 damage ticks, 5/5 dummy drops); silence durations confirm it (0.73 at cf 0.82..0.83 = lerp(0.4, 0.8)). EnergyGain 10 on every hit (14/14), not scaled.",
+    "Charged Bolt silence: the immediate ChargedBoltSilence goes on targets that are channeling (FireStormHeatWildfireChannel live: 3/3); a target with CastingAbilityType set (BloodAxe) got the SpellBlock carrier instead (so the drill\u0027s \u0027expected SpellBlock\u0027 on a dummy is right and the Sim simply drops the carrier). The ChargedBoltSpellBlock carrier (0.25 s, 6/6 durations) removed without payload (holder cast during it) is followed by ChargedBoltSilence with the bolt\u0027s charge-scaled duration (0.41 at cf 0.03), 2/2.",
+    "Shield Blaster hits allies (ProjectileCollisionFilter 8544) and every hit, ally or enemy, shields Destiny ShieldValue 10; the ally gets ShieldValueAlly 10. All Destiny shields are ShieldBlasterBuff (Duration 4, MaxShield 40): a grant on a live buff refreshes it in place (no new entity) and tops up to 40 (12/12 shield rises with the cap).",
+    "Magnetic Orb: the orb discharges (ends) on its hit; contact = Damage 14 + Rebound 6 = 20 (7/7), EnergyGain 4 (7/7). Rebound multiplies both KnockbackRange and KnockbackDuration by 1.25 (Duration 0.5: 6/6). TargetPosition = P0 + (the orb channel\u0027s synced Direction) x 6.25 + the target\u0027s input offset at full influence (KnockbackCanCastAbilities False): 6/6 within 0.35 m, median error 0.18 m (1.70 m without the input term; the Destiny -\u003e target line gives 3/6).",
+    "Dispatch: the MagneticOrbBounce landing (first tick with age \u003e= Duration 0.7) knocks enemies within Radius 1.705 back 2.5 / 0.2 s from the landing pose (with input influence: median error 0.013 m, 5/5) and deals no damage (0 Damage-stat rise on 4 landing ticks; the drills expected none either). It then re-spawns MagneticOrbAlternate on Destiny with the orb\u0027s remaining Duration (+0.03 s, one frame: 2/2 within 0.04).",
+    "Mega Sphere never collides with characters in flight (the Projectile component predicted hits 3 s early). It travels to its synced TargetRange and hovers until its lifetime Range / Speed (3.455 s) ends, then explodes (removal without payload); a Destiny projectile that reaches it is Negated (Blaster payload names the sphere) and the sphere explodes (TriggeredExplosion). Explosion: enemies within ExplosionRadius 2.75 take Damage 14 plus the trigger\u0027s Damage (Blaster 16 -\u003e 30, two dummies 30 + 30) and Destiny gains the trigger\u0027s EnergyGain per enemy (7, 14 for two); every target gets GradualSlow (the sphere\u0027s own BuffType, BuffDuration 1, without Expansion Pack) and a knockback of 1.50 m / 0.3 s from the sphere (2/2, both explosion kinds; neither KnockbackRange 2 nor KnockbackRangeExplosion 4 fits).",
+    "Sky Strike: the counter fires when an enemy projectile is Negated by it (the removal payload field -1242974177 names the counter, 5/5 such events); it grants EnergyGain 5 and spawns SkyStrikeChannelBuff on the same tick, the counter leaves with payload (-436697301, -1335249111). 2 of 7 triggers have no negated projectile on the wire (hidden source). An enemy melee TargetsHit containing Destiny during the counter does not trigger it (WarAxe, 2 events 2 ticks early). Healing Plasma: when SkyStrikeChannelBuff ends Destiny gets a new ShieldBlasterBuff of StartValue 12 (7/7), and the area landing 3 ticks later adds ShieldValue 10 (5/5, one enemy each). Area knockback 2.5 / 0.2 from the centre with input influence (median 0.095 m).",
+    "Plasma Wall: the line area tests enemies from the tick after its spawn (6/6 leash spawns on the right tick); PlasmaWallLeashDebuff carries its own Duration 5 (not BuffDuration 1.5) and ends with the line. A leash that breaks (removed without payload while the line lives) applies PlasmaWallSnareDebuff (Sizzle BuffDuration 2) and Sizzle Damage 10 on that tick (5/5); the dummy leashes never broke (no damage). Plasma Prison: PlasmaPrisonDebuff (Duration 0) on enemies inside from the tick after the spawn; removed with the Triggered payload (escape) it deals Sizzle Damage 10 (1/1); no Stun 34 spawn was recorded for that escape.",
+    "Pinball: contacts deal DamageList by contact order over the ultimate (40 then 32, 2/2) and FlyingStun 0.6 s (2/2); no Knockback spawn on the targets.",
+    "Scoring notes: Blaster / Charged Bolt flights recorded as hitting Destiny herself (4) are reflections by the enemy Vanguard (Bakko) shield; 2 Blaster range ends predicted as hits on dummies; Shield Blaster ally hits fail the flight check because the Projectile component has no ally contact for non-PriorityCollision projectiles (component gap, see change requests)."
+  ],
+  "remaining": [
+    "Mega Sphere explosion knockback distance (1.5 m measured twice) has no data constant behind it; explosion radius vs the target\u0027s radius is untested (no miss inside 3.5 m).",
+    "2 of 7 Sky Strike triggers have no negated projectile on the wire (melee or hidden source); counter negation of melee is unmodelled (host contract IsCountering covers it).",
+    "One Charged Bolt silence (t6911) on a target with no visible channel or cast; one orb contact on a target the mirror flags unhitable (t3260).",
+    "Not in the recording ([data only] / drills only): BlasterBoosted / Plasma Infusion, Plasma Accelerator, Plasma Booster, Globe Trotter, IO Throttling, Plasma Rains, Silencing Blast, Expansion Pack, Bumper Ball, Transformer, Jackpot, Lasting Plasma, Defense Protocol; Pinball bounce damage beyond the second contact; Plasma Prison escape Stun 34.",
+    "Cooldown effects (Blaster -1 s Charged Bolt cooldown) are not on the wire."
+  ],
+  "libraryRequests": [
+    "Components/Projectile: honour ProjectileCollisionFilter for ally contacts (Shield Blaster 8544 hits allies: 4/4 recorded ally hits predicted as no hit). Today allies are only hit with PriorityCollision.",
+    "Components/Projectile: a projectile-vs-projectile contact event (Destiny projectiles reaching her Mega Sphere: Negated + TriggeredExplosion) so the host can call OnRemoved(Consumed) on the projectile, then OnRemoved(Triggered) on the sphere. The kit hands the trigger damage over through DestinyKit.PendingTrigger and needs that order.",
+    "Components/Projectile: Mega Sphere ignores map collision in flight (2 flights predicted Wall 2.3 s / earlier than the recorded end) and stops at its synced TargetRange; the kit only removes character contact (SphereRule).",
+    "Effects (CastTriggered SpellBlock): the triggered Silence duration comes from the applier (ChargedBolt: lerp(MinSilenceDuration, MaxSilenceDuration, ChargeupFraction)), not a constant; a generic SpellBlock handler would need the carrier to remember it (the kit scripts ChargedBoltSpellBlock today).",
+    "Effects: immediate silence on hit for targets holding a Channeling buff (ChargedBolt 3/3; Jade\u0027s DisablingShot uses CastingAbilityType, which the Destiny evidence contradicts 0/1) - worth one shared rule.",
+    "Net/precision: ChargeupFraction is floored to 0.01 on the wire; hosts that write it should keep the server-side fraction for damage (the gate seeds cf + 0.005)."
+  ],
+  "changeRequests": [
+    "KitApi (additive): a projectile-vs-object contact hook or KitRemoveReason guidance for \u0027consumed by another of the owner\u0027s objects\u0027 (Mega Sphere trigger) and an ordering guarantee (consumed projectile\u0027s OnRemoved before the triggered object\u0027s). HOST-CONTRACT: map removal payload Negated + field -1242974177 naming an own object -\u003e Consumed, naming a counter -\u003e Blocked; TriggeredExplosion / Triggered -\u003e Triggered.",
+    "HOST-CONTRACT: counter negation for projectiles = the projectile\u0027s removal payload Negated with field -1242974177 naming the counter buff; call OnNegated on that buff (SkyStrikeCounter 5/5).",
+    "IKitWorld (additive): IsChanneling(target) / casting state, so the Charged Bolt silence rule does not need the DestinyKit.CastingAbility hook or the buff mirror.",
+    "Drills (Data host - drills.json, rerun 19:03 with DataHost.Kits.Destiny.dll loaded): the ChargedBoltSpellBlock failures are gone; ChargedBolt \u0027damage expected 0, observed 8/9\u0027 is a drill expectation gap (ChargedBolt has no Damage constant: lerp(MinDamage, MaxDamage, ChargeupFraction) -\u003e 8 at fraction 0, 9 with Power Attachment). MegaSphere \u0027expected direct hit at t47\u0027 contradicts v409 (no character contact; explosion at lifetime end ~t106 or when shot) - the drill expectation should follow the kit. The BehindWall ChargedBolt hit is the shared Projectile map-pass issue; Dispatch recast rejected \u0027silenced\u0027 is a Cast-pipeline RecastBuff issue; the wire.decode \u0027unexpected removal payload\u0027 failures hit every champion (not this kit).",
+    "Sim/SimKits.MapReason: maps Effects \u0027Expired\u0027 to Duration for every buff, so a buff that ends early without payload (Plasma Wall leash break -\u003e snare + Sizzle; ChargedBoltSpellBlock triggered by a cast -\u003e Silence) never reaches the kit as Expired. HOST-CONTRACT already distinguishes Duration (payload Duration=True) from Expired (no payload); MatchSim should pass Expired / Triggered for those ends."
+  ],
+  "notScored": "\u0027(not visible to the recorder)\u0027 rows are predictions whose owner or target was out of the recording client\u0027s sight; \u0027(none predicted)\u0027 / \u0027(mixed)\u0027 rows are stat rises with no or several predicted causes. recall:* rows count recorded Destiny-owned spawns explained by a prediction on the same tick."
+}

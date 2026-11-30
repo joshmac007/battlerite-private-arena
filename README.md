@@ -1,5 +1,7 @@
 # Battlerite Private Arena
 
+Start with the [developer handoff](work/arena-native/HANDOFF.md) for playtest instructions, current roster coverage, the verification workflow and the next unfinished task.
+
 A Windows development project for playing private 2v2 and 3v3 matches inside the Battlerite client. It targets Steam build 25058153, gameplay v410. The private host runs match rules, combat and network replication. The client renders the arena, stock champions and custom Illaoi.
 
 ## Current build
