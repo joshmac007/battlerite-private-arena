@@ -27,7 +27,7 @@ namespace DataHost.Host
         }
         static string Arg(string[] a,string k){int i=Array.IndexOf(a,k);return i>=0 && i+1<a.Length?a[i+1]:null;}
 
-        sealed class Win{public int K,Start,Window;public string Id;public List<object[]> Ticks=new List<object[]>();public List<object[]> Spawns=new List<object[]>(),Removes=new List<object[]>(),Hits=new List<object[]>();}
+        sealed class Win{public int K,Start,Window;public string Id;public List<object[]> Ticks=new List<object[]>();public List<object[]> Spawns=new List<object[]>(),Removes=new List<object[]>(),Hits=new List<object[]>(),Releases=new List<object[]>();}
 
         static int Run(string[] args)
         {
@@ -48,6 +48,14 @@ namespace DataHost.Host
                 var w=wins.FirstOrDefault(x=>t>=x.Start && t<x.Start+x.Window);if(w==null)continue;
                 double amt=m.Groups[5].Success?double.Parse(m.Groups[5].Value,System.Globalization.CultureInfo.InvariantCulture):0;
                 w.Hits.Add(new object[]{t-w.Start,m.Groups[2].Value,int.Parse(m.Groups[3].Value),int.Parse(m.Groups[4].Value),amt,m.Groups[6].Success?m.Groups[6].Value:""});
+            }
+            // Server Released events (host log "T Released Ability sA [cost]"): offline energy.release is that event's cost
+            var rx2=new Regex(@"""event"":""sim"",""tick"":(\d+),""e"":""\d+ Released (\S+) s0(?: (-?[0-9.]+))?");
+            foreach(var line in File.ReadLines(Path.Combine(run,"shadow.ndjson"))){
+                var m=rx2.Match(line);if(!m.Success)continue;
+                int t=int.Parse(m.Groups[1].Value);
+                var w=wins.FirstOrDefault(x=>t>=x.Start && t<x.Start+x.Window);if(w==null)continue;
+                w.Releases.Add(new object[]{t-w.Start,m.Groups[2].Value,m.Groups[3].Success?double.Parse(m.Groups[3].Value,System.Globalization.CultureInfo.InvariantCulture):0.0});
             }
             var replay=Directory.GetFiles(Path.Combine(run,client,@"Battlerite\ClientReplays"),"*.clientreplay").OrderBy(f=>f).Last();
             var schema=NetworkSchema.LoadClient(Path.Combine(run,client));
@@ -84,7 +92,7 @@ namespace DataHost.Host
             }
             var report=new Dictionary<string,object>{{"run",Path.GetFileName(run)},{"client",client},{"replay",Path.GetFileName(replay)},
                 {"heroFields",heroFields.Concat(new[]{"X","Y"}).ToArray()},{"heroes",heroes},
-                {"drills",wins.Select(w=>new Dictionary<string,object>{{"k",w.K},{"id",w.Id},{"start",w.Start},{"window",w.Window},{"ticks",w.Ticks},{"spawns",w.Spawns},{"removes",w.Removes},{"hits",w.Hits}}).ToList()}};
+                {"drills",wins.Select(w=>new Dictionary<string,object>{{"k",w.K},{"id",w.Id},{"start",w.Start},{"window",w.Window},{"ticks",w.Ticks},{"spawns",w.Spawns},{"removes",w.Removes},{"hits",w.Hits},{"releases",w.Releases}}).ToList()}};
             File.WriteAllText(outPath,new JavaScriptSerializer{MaxJsonLength=int.MaxValue}.Serialize(report));
             Out.WriteLine("drill windows "+wins.Count+", wrote "+outPath);
             return 0;

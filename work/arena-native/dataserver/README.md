@@ -59,11 +59,20 @@ Every drill runs through 4 real private clients and the sim host (`DATAHOST_MODE
 | --- | --- | --- | --- | --- | --- |
 | Ashka, no battlerites | 33 | 33 | 33 | `4-mixed-df32e591` | - |
 | Lucie, no battlerites | 30 | 30 | 30 | `4-mixed-b5f116f6` | - |
-| Freya, no battlerites | 48 | 38 | 48 | `4-mixed-9e6a13cf` | BashComboSecond ×5, BashComboThird ×5 (cast.release / hit.tick / spawn / remove 1–2 ticks early) |
-| Thorn, no battlerites | 48 | 39 | 48 | `4-mixed-5bdaadea` | RootClawSecond ×4, RootClawThird ×5 (same, 1–2 ticks early) |
+| Alysia, no battlerites | 34 | 34 | 34 | `4-mixed-3abfa0de` | - |
+| Sirius, no battlerites | 31 | 28 | 31 | `4-mixed-7a6cffa8` | CrescentStrikeSecond ×3 (chain link 1–2 ticks early) |
+| Raigon, no battlerites | 38 | 34 | 38 | `4-mixed-a1e96c41` | SwordSlashSecond ×4 (chain link) |
+| Freya, no battlerites | 48 | 38 | 48 | `4-mixed-9e6a13cf` | BashComboSecond ×5, BashComboThird ×5 (chain link) |
+| Thorn, no battlerites | 48 | 39 | 48 | `4-mixed-5bdaadea` | RootClawSecond ×4, RootClawThird ×5 (chain link) |
 | Ashka, HeatUpgrade | 1 | 1 | 1 | `4-mixed-6b623d71` | - |
 
-All 19 remaining fails are chain links pressed while the previous link is still casting. The retail client does not queue a press in the same ability group under 3 s (oracle-findings §2); it casts on the held key once the slot is castable. The offline sim buffers the tap instead. So the live link starts 2–4 ticks after castability, and its windup is up to 2 ticks shorter (the idle-capped latency compensation `CastModel.WindupTicks`). The offline expectations assume the buffered start. This is the same retail-correct difference as same-slot presses during cooldown (`specs/feel.md` §4). It resolves only if the sim's 6-tick buffer adopts the retail queue rules.
+Every remaining fail is a chain link pressed while the previous link still casts. Offline now emulates the retail client's intake
+(`AbilitySystem.ClientIntake`: send when castable on the held key, retail queue windows). Both sides start the link at the first
+castable tick, but live the cast reaches the server 2–4 ticks later (client→host delay). The server's windup rule caps latency
+compensation by idle time (`CastModel.WindupTicks`, c = min(2, idle + L − 2)). So a link that arrives later winds up 1–2 ticks
+shorter than the offline link that arrives exactly at castability. Example, Thorn RootClawSecond: live castable t24, start t28,
+windup 9; offline start t22, windup 11. Open decision: model the client→server delay offline (e.g. +2 ticks on sends), or accept
+this class.
 
 ### Champion kits (all 28; verified 2026-11-29 19:30 in one sweep, 4 gates at a time after the concurrency fix)
 

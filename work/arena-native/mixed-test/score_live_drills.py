@@ -107,6 +107,11 @@ def observe(d, check, seat, offline_meta):
         # offline = the Released event's cost; live sees the client's energy delta, which also carries an on-hit EnergyGain
         # landing on the release tick (melee: Freya Bash, Thorn Root Claw +5), so only the decrease is the cost
         delta = (value_at(en, release) - value_at(en, release - 1)) if release is not None and value_at(en, release - 1) is not None else None
+        # the server's Released event carries the cost exactly as offline reads it (kit-paid costs such as Astral Beam's
+        # channel drain change the energy on the release tick without being the cast's cost)
+        rel = [a for r, t, a in d.get("releases") or [] if t == ab and (start is None or r >= start)]
+        if rel and delta is not None:
+            return ("num", rel[0], start)
         return ("num", None if delta is None else min(0, delta), start)
     if check == "spawn.castObject":
         return ("tick", spawn, start)
@@ -167,6 +172,11 @@ def observe(d, check, seat, offline_meta):
         return ("num", value_at(series(d, hero, "Energy"), 10 ** 9), start)
     if check.startswith("remove:"):
         name = check.split(":", 1)[1]
+        # the removal of the object spawned by the tested cast (offline: spawn at/after the final press, then its removal), not a
+        # prefix link's object of the same type (Alysia Splinter chain)
+        sp = next((i for r, i, t in d["spawns"] if t == name and (start is None or r >= start)), None)
+        if sp is not None:
+            return ("tick", next((r for r, i, t in d["removes"] if i == sp and (start is None or r >= start)), None), start)
         return ("tick", next((r for r, i, t in d["removes"] if t == name and (start is None or r >= start)), None), start)
     if check.startswith("buff:"):
         name = check.split(":", 1)[1]

@@ -81,6 +81,13 @@ namespace DataHost.Host
             }
             foreach(var p in d.Pre){
                 // energy:caster=25  rage:caster=10  health:ally=20  buff:enemy:Static=6
+                // charged:caster[=1]: the charged ability (Sirius Crescent Strike) ready or not (DrillPre prints value 0 without "=0")
+                if(p.StartsWith("charged:")){
+                    SimChampion cw;var who0=p.Substring(8).Split('=');
+                    if(built.TryGetValue(who0[0],out cw) && cw.Cast.Charged!=null)cw.Cast.SetChargedReady(tick,who0.Length>1 && who0[1]!="0");
+                    else Gap("drill:chargedNotApplied");
+                    continue;
+                }
                 var kv=p.Split('=');if(kv.Length!=2)continue;
                 var lhs=kv[0].Split(':');double v;if(!double.TryParse(kv[1],NumberStyles.Float,CultureInfo.InvariantCulture,out v))continue;
                 if(lhs[0]=="buff" && lhs.Length==3){
