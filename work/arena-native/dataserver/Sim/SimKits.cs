@@ -100,7 +100,7 @@ namespace DataHost.Sim
             if (o.Buff != null) { ko.State["Duration"] = (float)o.Buff.Duration; ko.State["Stacks"] = o.Buff.Stacks; if (o.Buff.Def.Type.Is("Slow")) ko.State["SlowFactor"] = (float)o.Buff.SlowFactor; }
             // KitApi: State = type defaults + the synced spawn fields (Spawn writes them before KitSpawn)
             if (o.Net != null)
-                foreach (var f in new[] { "Position", "StartPosition", "TargetPosition", "Direction", "Range", "Duration", "LifeTime", "Radius", "SlowFactor", "Stacks" })
+                foreach (var f in new[] { "Position", "StartPosition", "TargetPosition", "Direction", "Range", "Duration", "LifeTime", "Radius", "SlowFactor", "Stacks", "OneWayTrip" })
                 {
                     if (!o.Net.Has(f)) continue;
                     try
@@ -116,6 +116,12 @@ namespace DataHost.Sim
                     }
                     catch (Exception) { }
                 }
+            else if (o.Kind == ObjKind.Displacement && o.Target != null && o.Target.Motion.Active != null)
+            {
+                var d = o.Target.Motion.Active;
+                ko.State["StartPosition"] = d.StartPosition; ko.State["TargetPosition"] = d.TargetPosition;
+                ko.State["Direction"] = d.Direction; ko.State["Duration"] = d.Duration; ko.State["OneWayTrip"] = d.OneWayTrip;
+            }
             if (o.P != null) ko.State["Position"] = o.P.Position;
             return ko;
         }

@@ -470,6 +470,12 @@ namespace DataHost.Sim
             c.MotionFlags = displaced ? step.Flags : default(MotionFlags);
             if (displaced && step.Remove)
             {
+                if (Positions != PositionSource.External)
+                {
+                    // Update the landing pose before kit OnRemoved / FollowUp run on the arrival tick
+                    // (e.g. CelestialSplit / SunriseFly arrival AOE).
+                    c.Position = step.Position; c.Walk.Position = c.Position; c.Walk.Velocity = new Vector2(0, 0);
+                }
                 var ended = c.DisplacementNow; RemoveDisplacementEntity(c); c.MotionFlags = default(MotionFlags);
                 var follow = ended.Def.Type.TypeRef("SpellType");
                 var ownerC = ChampionOf(ended.Owner);
@@ -705,11 +711,14 @@ namespace DataHost.Sim
                 o.Kind = ObjKind.Displacement;
                 var def = DisplacementDef.For(t);
                 var mover = target ?? owner;
-                var d = def.Kind == DisplacementKind.Dash ? Displacement.Dash(def, NowMs, mover.Position, cursor) : Displacement.Travel(def, NowMs, mover.Position, cursor);
+                var d = def.Kind == DisplacementKind.Dash
+                    ? Displacement.Dash(def, NowMs, mover.Position, cursor)
+                    : Displacement.Travel(def, NowMs, mover.Position, cursor, Data.MoveMap, mover.MapRadius, aim);
                 d.Id = o.Id; d.Target = IdOf(mover); d.Owner = ownerId; d.Team = owner.Team; d.MoverRadius = mover.MapRadius;
                 InstallDisplacement(mover, d, o);
-                Put(o.Net, "Target", mover.Net); Put(o.Net, "TargetPosition", d.TargetPosition); Put(o.Net, "Duration", d.Duration);
+                Put(o.Net, "Target", mover.Net); Put(o.Net, "StartPosition", d.StartPosition); Put(o.Net, "TargetPosition", d.TargetPosition); Put(o.Net, "Duration", d.Duration);
                 Put(o.Net, "Direction", d.Direction);   // TravelBuff/Dash wire (ThunderClap 234/234, Spring 449/449, SearingDisplacement 426/426)
+                if (def.IsCurveTravel) Put(o.Net, "OneWayTrip", d.OneWayTrip);
             }
             else if (t.Is(BuffCatalog.BuffTemplateId))
             {

@@ -361,7 +361,11 @@ namespace DataHost.Kits.Sirius
         public override void OnRemoved(IKitContext ctx, KitObject o, string reason)
         {
             if (reason == "Interrupted") return;
-            Vector2 at; if (!SiriusKit.Measured.SplitAtOwner || !ctx.TryPosition(o.Owner, out at)) at = o.State.Vec("TargetPosition");
+            // When OneWayTrip is False (landing outside the playable map), Sirius bounces back to StartPosition and arrival damage/heal
+            // resolves around StartPosition (v409: 7/7 observed hits at SP, 2/2 non-hits at TP).
+            Vector2 at;
+            if (!SiriusKit.Measured.SplitAtOwner || !ctx.TryPosition(o.Owner, out at))
+                at = o.State.Bool("OneWayTrip", true) ? o.State.Vec("TargetPosition") : o.State.Vec("StartPosition");
             float r = o.Type.Single("Radius");
             bool cosmic = o.Type.Name == "ExtendedCelestialSplit" && ctx.HasRite(o.Owner, d.CosmicReachRite);
             bool sunwell = ctx.HasRite(o.Owner, d.SunwellRite);

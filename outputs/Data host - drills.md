@@ -1,6 +1,6 @@
 # Data host - isolated per-ability drills
 
-Generated 2026-11-30T11:37:02 by `dataserver/bin/DrillRunner.exe` (sources `dataserver/Drills/`, build `build_drills.ps1`). Machine-readable: `Data host - drills.json`; live plan: `Data host - live drill plan.json`.
+Generated 2026-11-30T12:53:23 by `dataserver/bin/DrillRunner.exe` (sources `dataserver/Drills/`, build `build_drills.ps1`). Machine-readable: `Data host - drills.json`; live plan: `Data host - live drill plan.json`.
 
 Each scenario: one champion at a fixed open site facing +X, TutorialDummy targets that never act, a fresh `MatchSim`, expectations from retail constants (battlerites through `RiteLoadout.Effective`) and the measured rules in `specs/*.md`. `unknown` = no rule; only the observation is kept. Clock: 34 ms per tick (world clock), press on tick 5 after a 5-tick idle start. site -8,0; wall site -14,5 wall at +3.69. Dummy: TutorialDummy (1233344932), SpellCollisionRadius 0.6.
 
@@ -20,7 +20,7 @@ Checks by kind:
 | cast.rejected | 84 | 0 | 0 |
 | cast.release | 1386 | 0 | 30 |
 | cast.started | 1470 | 0 | 30 |
-| caster.displacement | 139 | 0 | 30 |
+| caster.displacement | 144 | 0 | 30 |
 | damage | 643 | 0 | 314 |
 | duration | 428 | 0 | 131 |
 | energy.final | 668 | 0 | 431 |
@@ -1382,8 +1382,8 @@ Evidence: `replay` = the item (ability, cast object or rite) has v410/v409 repla
 | Shifu | ThrustUpgrade | rite | Dash | Kits/Shifu | drill-only | 1 | 1 | 0 | 0 |
 | Shifu | WhirlingBladeUpgrade | rite | Melee | Kits/Shifu | drill-only | 1 | 1 | 0 | 0 |
 | Sirius | AstralBeamAbility | ability | Channel | Kits/Sirius | replay | 3 | 3 | 0 | 0 |
-| Sirius | CelestialRiftAbility | ability | Buff | Kits/Sirius | drill-only | 3 | 3 | 0 | 0 |
-| Sirius | CelestialSplitAbility | ability | Buff | Kits/Sirius | drill-only | 2 | 2 | 0 | 0 |
+| Sirius | CelestialRiftAbility | ability | Travel | Kits/Sirius | drill-only | 3 | 3 | 0 | 0 |
+| Sirius | CelestialSplitAbility | ability | Travel | Kits/Sirius | drill-only | 2 | 2 | 0 | 0 |
 | Sirius | CrescentGaleAbility | ability | Projectile | Kits/Sirius | replay | 5 | 5 | 0 | 0 |
 | Sirius | CrescentStrikeAbility | ability | Melee | Kits/Sirius | replay | 3 | 3 | 0 | 0 |
 | Sirius | CrescentStrikeChargedAbility | ability | Melee | Kits/Sirius | replay | 3 | 3 | 0 | 0 |
@@ -1393,7 +1393,7 @@ Evidence: `replay` = the item (ability, cast object or rite) has v410/v409 repla
 | Sirius | SunlightAbility | ability | Throw | Kits/Sirius | replay | 1 | 1 | 0 | 0 |
 | Sirius | SunriseAbility | ability | Channel | Kits/Sirius | replay | 2 | 2 | 0 | 0 |
 | Sirius | CelestialCycleUpgrade | rite | Dash | - | replay | 1 | 1 | 0 | 0 |
-| Sirius | CosmicReachUpgrade | rite | Buff | Kits/Sirius | replay | 1 | 1 | 0 | 0 |
+| Sirius | CosmicReachUpgrade | rite | Travel | Kits/Sirius | replay | 1 | 1 | 0 | 0 |
 | Sirius | CripplingSlashUpgrade | rite | Melee | Kits/Sirius | drill-only | 1 | 1 | 0 | 0 |
 | Sirius | DaybreakUpgrade | rite | Travel | Kits/Sirius | drill-only | 1 | 1 | 0 | 0 |
 | Sirius | DebilitatingSlashUpgrade | rite | Melee | Kits/Sirius | drill-only | 1 | 1 | 0 | 0 |
@@ -1404,13 +1404,13 @@ Evidence: `replay` = the item (ability, cast object or rite) has v410/v409 repla
 | Sirius | LunaticUpgrade | rite | Throw | Kits/Sirius | replay | 2 | 2 | 0 | 0 |
 | Sirius | MoonlightUpgrade | rite | Throw | Kits/Sirius | drill-only | 2 | 2 | 0 | 0 |
 | Sirius | MoonStoneUpgrade | rite | Throw | Kits/Sirius | drill-only | 2 | 2 | 0 | 0 |
-| Sirius | OrbitNewUpgrade | rite | Buff | Kits/Sirius | drill-only | 1 | 1 | 0 | 0 |
+| Sirius | OrbitNewUpgrade | rite | Travel | Kits/Sirius | drill-only | 1 | 1 | 0 | 0 |
 | Sirius | RadianceUpgrade | rite | Throw | Kits/Sirius | drill-only | 1 | 1 | 0 | 0 |
 | Sirius | SarosCycleUpgrade | rite | Melee | Kits/Sirius | drill-only | 1 | 1 | 0 | 0 |
 | Sirius | SarosSlashUpgrade | rite | Melee | Kits/Sirius | drill-only | 1 | 1 | 0 | 0 |
 | Sirius | SunBathUpgrade | rite | Throw | Kits/Sirius | drill-only | 1 | 1 | 0 | 0 |
 | Sirius | SunScreenUpgrade | rite | Channel | Kits/Sirius | drill-only | 1 | 1 | 0 | 0 |
-| Sirius | SunwellUpgrade | rite | Buff | Kits/Sirius | replay | 1 | 1 | 0 | 0 |
+| Sirius | SunwellUpgrade | rite | Travel | Kits/Sirius | replay | 1 | 1 | 0 | 0 |
 | Taya | CompanionCallAbility | ability | Throw | - | replay | 4 | 4 | 0 | 0 |
 | Taya | HasteAbility | ability | Buff | Kits/Taya | replay | 2 | 2 | 0 | 0 |
 | Taya | RazorBoomerangAbility | ability | Projectile:Curve | Kits/Taya | replay | 3 | 3 | 0 | 0 |

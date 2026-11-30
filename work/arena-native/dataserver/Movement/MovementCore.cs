@@ -29,6 +29,12 @@ namespace DataHost.Movement
     public interface IMovementMap
     {
         Vector2 Move(Vector2 from, Vector2 to, float radius, int collideFlags, WallResponse response, out bool hit);
+        /// <summary>Retail StaticCollisionSolver.PointInsideMap(from, to, ignore): true when <paramref name="to"/> is inside the playable map.</summary>
+        bool PointInsideMap(Vector2 from, Vector2 to, int collideFlags);
+        /// <summary>Landing-point validity for curve-travel buffs (CelestialSplit/CelestialRift): returns false (return trip) when
+        /// <paramref name="target"/> is outside the playable map; when inside the map but touching an edge, pushes out with
+        /// AimAssistance.MoveCircleFromCollision if the adjusted point stays inside the map.</summary>
+        bool AdjustLanding(Vector2 from, float radius, int collideFlags, ref Vector2 target);
     }
 
     /// <summary>Retail arena collision (Maps/&lt;guid&gt;.clg) with both the slide solver and the stop-at-wall response.</summary>
@@ -37,6 +43,7 @@ namespace DataHost.Movement
         readonly LevelGeometry geo;
         readonly SpatialMapCollision map = new SpatialMapCollision();
         readonly StaticCollisionSolver<int> solver;
+        readonly AimAssistance<int> aim;
         readonly HashSet<int> disabled = new HashSet<int>();
         public readonly string Guid;
         public int Queries, Hits;
@@ -48,6 +55,7 @@ namespace DataHost.Movement
             map.SetMapData(geo.SpatialMapData);
             solver = new StaticCollisionSolver<int>(new PhysicsEntityContainer<int>(8));
             solver.SetLevelGeometry(geo);
+            aim = new AimAssistance<int>(new Random(1), solver);
         }
 
         public IEnumerable<int> DisabledGeometry { get { return disabled; } }
@@ -79,6 +87,24 @@ namespace DataHost.Movement
             if (!cd.IsColliding) return b;
             hit = true; Hits++;
             return CollisionResponse.GetFreePosition(r, cd.CollisionPoint, cd.CollisionNormal);
+        }
+
+        public bool PointInsideMap(Vector2 from, Vector2 to, int collideFlags)
+        {
+            return solver.PointInsideMap(from, to, Ignore(collideFlags));
+        }
+
+        public bool AdjustLanding(Vector2 from, float radius, int collideFlags, ref Vector2 target)
+        {
+            var ign = Ignore(collideFlags);
+            if (!solver.PointInsideMap(from, target, ign)) return false;
+            if (solver.CheckCircleCollision(target, radius, ign))
+            {
+                var p = target;
+                if (aim.MoveCircleFromCollision(radius, ref p, from) && solver.PointInsideMap(from, p, ign))
+                    target = p;
+            }
+            return true;
         }
     }
 
