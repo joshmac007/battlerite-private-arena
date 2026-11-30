@@ -46,7 +46,7 @@ def warmup_lines(drills):
     lines, start = [], 0
     for k, keys in enumerate(groups):
         window = WARM_STEP * len(keys) + 60
-        lines.append(f"drill {k} Warmup.{first['champion']}.{k} {start} {window}")
+        lines.append(f"drill {k} Warmup.{first['champion'].replace(' ', '_')}.{k} {start} {window}")
         for st in first["seats"]:
             role = st["role"].split(" ")[0]
             face = st.get("face", [1, 0])
@@ -75,7 +75,7 @@ def build(champion, out, plan=PLAN, ids=None, limit=None, rites=None, warmup=Tru
     k0 = len([l for l in lines if l.startswith("drill ")])
     for k, d in enumerate(drills, start=k0):
         window = int(d["observeTicks"]) + GAP
-        lines.append(f"drill {k} {d['id']} {start} {window}")
+        lines.append(f"drill {k} {d['id'].replace(' ', '_')} {start} {window}")   # space-separated format ("Shen Rao", "Ruh Kaan")
         for s in d["seats"]:
             role = s["role"].split(" ")[0]
             face = s.get("face", [1, 0])

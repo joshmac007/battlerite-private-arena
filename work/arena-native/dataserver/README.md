@@ -57,22 +57,45 @@ Every drill runs through 4 real private clients and the sim host (`DATAHOST_MODE
 - presses reach the sim `DrillMatrix.SendDelayTicks` (2, the live harness's measured delay) after the client sends them;
 - `duration:` checks measure the buff's actual removal.
 
-| Session (no battlerites) | Drills | Live pass | Offline pass | Run |
-| --- | --- | --- | --- | --- |
-| Ashka | 33 | 33 | 33 | `4-mixed-df32e591` |
-| Lucie | 30 | 30 | 30 | `4-mixed-b5f116f6` |
-| Alysia | 34 | 34 | 34 | `4-mixed-3abfa0de` |
-| Sirius | 31 | 31 | 31 | `4-mixed-7a6cffa8` |
-| Raigon | 38 | 38 | 38 | `4-mixed-a1e96c41` |
-| Poloma | 37 | 34 | 34 | `4-mixed-3cf64755` (3 drills are offline-unknown, unscored live) |
-| Ulric | 29 | 29 | 29 | `4-mixed-f0dbaef2` |
-| Zander | 29 | 29 | 29 | `4-mixed-82fefccd` |
-| Freya | 48 | 48 | 48 | `4-mixed-9e6a13cf` |
-| Thorn | 48 | 48 | 48 | `4-mixed-43bbe7fc` |
-| Bakko (v409 evidence) | 36 | 36 | 36 | `4-mixed-7daf48ff` |
-| Ashka, HeatUpgrade | 1 | 1 | 1 | `4-mixed-6b623d71` |
+| Champion (no battlerites) | Drills | Live pass | Offline pass | Run | Live fails |
+| --- | --- | --- | --- | --- | --- |
+| Ashka | 33 | 33 | 33 | `4-mixed-df32e591` | - |
+| Lucie | 30 | 30 | 30 | `4-mixed-b5f116f6` | - |
+| Alysia | 34 | 34 | 34 | `4-mixed-3abfa0de` | - |
+| Sirius | 31 | 31 | 31 | `4-mixed-7a6cffa8` | - |
+| Raigon | 38 | 38 | 38 | `4-mixed-a1e96c41` | - |
+| Poloma | 37 | 34 | 34 | `4-mixed-3cf64755` | - (3 recast drills offline-unknown, unscored) |
+| Ulric | 29 | 29 | 29 | `4-mixed-f0dbaef2` | - |
+| Zander | 29 | 29 | 29 | `4-mixed-82fefccd` | - |
+| Freya | 48 | 48 | 48 | `4-mixed-9e6a13cf` | - |
+| Thorn | 48 | 48 | 48 | `4-mixed-43bbe7fc` | - |
+| Bakko | 36 | 36 | 36 | `4-mixed-7daf48ff` | - |
+| Jade | 37 | 37 | 37 | `4-mixed-92b5425b` | - |
+| Blossom | 32 | 32 | 32 | `4-mixed-3d083dad` | - |
+| Pestilus | 33 | 33 | 33 | `4-mixed-832d94d7` | - |
+| Oldur | 30 | 30 | 30 | `4-mixed-52670555` | - |
+| Croak | 34 | 33 | 34 | `4-mixed-7df65d5e` | FrogLeapRecastAbility.recast.Self (caster.displacement) |
+| Ezmo | 30 | 29 | 30 | `4-mixed-29b84685` | ShackleAbility.base.EnemyEdge (buff, damage, duration, energy.final, hit, hit.tick) |
+| Jamila | 42 | 41 | 42 | `4-mixed-a1ce99ef` | ElusiveStrikeChargedAbility.base.Self (caster.displacement) |
+| Rook | 31 | 31 | 31 | `4-mixed-78ce5719` | - |
+| Jumong | 54 | 42 | 42 | `4-mixed-054a73a6` | - (12 recast drills offline-unknown, unscored) |
+| Pearl | 36 | 36 | 36 | `4-mixed-5fbd550b` | - |
+| Shifu | 50 | 44 | 44 | `4-mixed-a15757fd` | - (6 recast drills offline-unknown, unscored) |
+| Iva | 25 | 25 | 25 | `4-mixed-d08a1062` | - |
+| Shen Rao | 28 | 28 | 28 | `4-mixed-806ce321` | - |
+| Ruh Kaan | 40 | 40 | 40 | `4-mixed-7f2efc32` | - |
+| Taya | 25 | 24 | 25 | `4-mixed-8d216a66` | WindBombAbility.base.EnemyCenter (knockback.distance) |
+| Destiny | 31 | 31 | 31 | `4-mixed-ff118a78` | - |
+| Varesh | 35 | 34 | 35 | `4-mixed-b7340b4f` | HandOfPunishmentAbility.EX.ex.EnemyBehindWall (buff, damage, duration, hit, hit.tick) |
+| Ashka, HeatUpgrade | 1 | 1 | 1 | `4-mixed-6b623d71` | - |
 
-Live = offline for every scored drill of all 11 champions run. Other v409 champions (Jade, Blossom, Pestilus, Oldur, Croak, ...) can't run yet: the legacy host's lobby only knows the `ArenaChampion` roster (Alysia, Ashka, Bakko, Illaoi, Thorn, Ulric, Sirius, Zander, Poloma, Raigon, Freya, Lucie; `TeamArenaWorld.cs`), and it needs per-champion wardrobe and preload data (`ArenaBattleFrames.WardrobeFor`, `MixedArenaHost` schema list).
+All 28 champions run live (host `datahost-drill27`/earlier, observer `datahost-drill-observer11` for the v409 set). Totals: 986 drills; 965 pass offline (the other 21 are offline-unknown recasts, unscored live) and 960 pass live. Five live-only differences remain:
+- **Post-dash creep of ~0.4–0.5 m.** Croak FrogLeapRecast Self 5.0 vs 4.5 and Jamila ElusiveStrikeCharged Self 8.9 vs 8.5. Croak's NoxiousLunge Self shows the same creep, though it now passes. The dash ends at the expected distance, then the hero creeps 3–8 ticks later. Suspected reconciliation of the walk velocity after a dash; not investigated.
+- **Taya WindBomb EnemyCenter:** knockback 1.0 m vs 0.
+- **Varesh HandOfPunishment EX EnemyBehindWall:** no hit live.
+- **Ezmo Shackle EnemyEdge:** no hit live (range edge).
+
+Seats outside the legacy `ArenaChampion` enum run through `dataserver/Host/HostRoster.cs` (sim mode only).
 
 ### Champion kits (all 28; verified 2026-11-29 19:30 in one sweep, 4 gates at a time after the concurrency fix)
 

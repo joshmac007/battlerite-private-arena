@@ -171,7 +171,9 @@ def observe(d, check, seat, offline_meta):
         return ("num", round(max(dist), 2) if dist else None, start)
     if check == "caster.displacement":
         xs, ys = series(d, 0, "X"), series(d, 0, "Y")
-        x0, y0 = value_at(xs, 1), value_at(ys, 1)
+        # offline measures from the final press pose (a recast's source may have moved the caster: FrogLeap, Displace)
+        p0 = start if (start is not None and offline_meta.get("_inputs", 1) > 1) else 1
+        x0, y0 = value_at(xs, p0), value_at(ys, p0)
         last = [(x, y) for (r, ms, x), (_, _, y) in zip(xs, ys) if x is not None]
         return ("num", round(((last[-1][0] - x0) ** 2 + (last[-1][1] - y0) ** 2) ** .5, 2) if last and x0 is not None else None, start)
     if check == "energy.final":
@@ -213,7 +215,8 @@ def score(live_files, out=None):
             d["targets"] = [sp[3] if len(sp) > 3 else -1 for sp in d["spawns"]]
             d["spawns"] = [sp[:3] for sp in d["spawns"]]
             d["heroes"] = live.get("heroes")
-            p, o = plan.get(d["id"]), offline.get(d["id"], {})
+            did = d["id"] if d["id"] in plan else d["id"].replace("_", " ")   # schedules write "Shen_Rao" for "Shen Rao"
+            p, o = plan.get(did), offline.get(did, {})
             if not p:
                 continue
             own = [i for i in p["inputs"] if i["seat"] == 0]
