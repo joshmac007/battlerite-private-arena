@@ -266,10 +266,16 @@ static class DrillRunner
             // Live presses reach the server already client-queued, so offline presses are fed at that tick too.
             var cps = new List<ClientPress>();
             { var seenKeys = new HashSet<string>(); foreach (var p in s.Presses) { string key = p.Slot + "/" + p.Ex; cps.Add(new ClientPress { P = p, Hold = seenKeys.Contains(key) ? ChainHoldTicks : TapHoldTicks }); seenKeys.Add(key); } }
+            // Client -> server send delay (SendDelayTicks, default 2 = the live harness: 267 of 293 single-press live drills started
+            // 2 ticks after the offline press). A sent press reaches the sim SendDelayTicks later; while one is in flight the client
+            // (which already predicts that cast) sends nothing else.
+            var inFlight = new List<KeyValuePair<int, DrillPress>>();
             for (int t = 1; t <= s.Ticks; t++)
             {
                 var inp = new SeatInput { Aim = new Vector2(1, 0), AimLength = Math.Max(1, s.Distance) };
                 var sendNow = new List<DrillPress>();
+                var arrive = new List<DrillPress>();
+                for (int q = 0; q < inFlight.Count; q++) if (inFlight[q].Key <= t) { arrive.Add(inFlight[q].Value); inFlight.RemoveAt(q--); }
                 foreach (var cp in cps)
                 {
                     if (cp.Done || cp.P.Tick > t) continue;
@@ -282,7 +288,7 @@ static class DrillRunner
                         o.Events.Add(new SimEvent { Kind = SimEventKind.Rejected, Tick = t, Seat = 0, TargetSeat = -1, Type = "client", Note = cp.LastReason ?? "?" });
                         continue;
                     }
-                    if (sendNow.Count > 0) continue;   // one cast intake per client frame
+                    if (sendNow.Count > 0 || inFlight.Count > 0) continue;   // one cast intake per client frame; nothing while a cast is in flight
                     string r = sim.ClientIntake(caster, cp.P.Slot, cp.P.Ex, t);
                     if (r == "send") { sendNow.Add(cp.P); cp.Done = true; cp.SentTick = t; }
                     else { cp.LastReason = r.Substring(r.IndexOf(':') + 1); if (r.StartsWith("queue") && held) cp.Queued = true; }
@@ -290,9 +296,10 @@ static class DrillRunner
                 // the matrix writes cursors relative to the start pose; a press after a prefix moved the caster (recast after FrogLeap,
                 // JetPack, LastMinute, GrandArrival...) aims the same offset from where the caster now stands, as a player re-aims
                 Vector2 moved = caster.Position - o.Caster0; bool reAim = t > s.Presses[0].Tick && V2.Dist(caster.Position, o.Caster0) > 0.05f;
-                foreach (var p in sendNow)
+                foreach (var p in sendNow) { if (DrillMatrix.SendDelayTicks > 0 && ClientQueueModel && p.ForceAbility == 0) inFlight.Add(new KeyValuePair<int, DrillPress>(t + DrillMatrix.SendDelayTicks, p)); else arrive.Add(p); }
+                foreach (var p in arrive)
                     inp.Presses.Add(new CastPress { Slot = p.Slot, Ex = p.Ex, AimDir = new Vector2(p.AimX, p.AimY), Cursor = p.CursorX.HasValue ? new Vector2(p.CursorX.Value, p.CursorY.Value) + (reAim ? moved : new Vector2(0, 0)) : (Vector2?)null, ForceAbility = p.ForceAbility });
-                if (sendNow.Contains(s.Presses.Last())) o.CasterAtPress = caster.Position;   // displacement of the final cast only (a recast's source may have moved the caster)
+                if (arrive.Contains(s.Presses.Last())) o.CasterAtPress = caster.Position;   // displacement of the final cast only (a recast's source may have moved the caster)
                 sim.Step(t, t * DrillMatrix.MsPerTick, new Dictionary<int, SeatInput> { { 0, inp } });
                 o.Events.AddRange(sim.Events);
                 if (enemy != null)
@@ -466,9 +473,17 @@ static class DrillRunner
                     else if (x.Check.StartsWith("duration:"))
                     {
                         string bn = x.Check.Substring(9);
+                        // the buff's actual lifetime (spawn -> removal on the world clock), not only its spawned Duration: a buff the
+                        // sim never removed (DestroyAfterDuration False without a removal rule) used to pass on its nominal Duration
                         var b = ev.Where(e => e.Kind == SimEventKind.Spawn && e.Type == bn && e.TargetSeat == seat && e.Tick >= finalPress.Tick).ToList();
-                        observed = b.Count == 0 ? "not spawned" : b[0].Amount.ToString("0.###"); tick = b.Count > 0 ? b[0].Tick : relTick;
-                        ok = b.Count > 0 && Math.Abs(b[0].Amount - x.Num.Value) <= x.Tol;
+                        tick = b.Count > 0 ? b[0].Tick : relTick;
+                        if (b.Count == 0) { observed = "not spawned"; ok = false; break; }
+                        var bsp = b[0];
+                        var brm = ev.FirstOrDefault(e => e.Kind == SimEventKind.Remove && e.Tick >= bsp.Tick && (bsp.EntityIndex >= 0 ? e.EntityIndex == bsp.EntityIndex : e.Type == bn));
+                        if (brm.Type == null) { observed = "spawned Duration " + bsp.Amount.ToString("0.###") + ", not removed by t" + s.Ticks; ok = false; break; }
+                        double life = (brm.Tick - bsp.Tick) * DrillMatrix.MsPerTick / 1000.0;
+                        observed = life.ToString("0.###") + " (spawned Duration " + bsp.Amount.ToString("0.###") + ", t" + bsp.Tick + "-t" + brm.Tick + ")";
+                        ok = Math.Abs(life - x.Num.Value) <= x.Tol + DrillMatrix.MsPerTick / 1000.0;   // world-clock removal: up to one tick after Duration
                     }
                     else if (x.Check.StartsWith("remove:"))
                     {

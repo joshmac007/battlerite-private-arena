@@ -52,6 +52,8 @@ namespace DataHost.Effects
         public double Duration; public bool HasOwnDuration;     // Duration declared below the Buff template
         public int MaxStacks,MaxPerOwnerOnTarget,MaxOnTarget,Level;
         public bool DestroyAfterDuration,CanBeDispelled;
+        /// <summary>The buff dies on the first step with age >= Duration (H1, H1b): DestroyAfterDuration, or no other owner of its end.</summary>
+        public bool ExpireAtDuration;
         public bool DestroyOnDamage; public double DamageThreshold;   // DestroyOnDamage + DamageTreshhold: removed once the damage taken since spawn reaches the threshold (SheepTrickDebuff 20)
         public int ResistanceTypeFlag,CCBarType;
         public CCFlags CC;
@@ -136,6 +138,14 @@ namespace DataHost.Effects
                 try{d.TickCurve=t.Curve("TickCurve");}catch{d.TickCurve=null;}
             }
             d.Damage=Num(t,"Damage");d.Healing=Num(t,"Healing");
+            // Expiry at Duration also for DestroyAfterDuration=False buffs that no other mechanism owns (H1b). The v409+v410 survey of
+            // every DestroyAfterDuration=False buff spawn (ClientReplays, data/replays-archive, Old\409): plain buffs end at their synced Duration or earlier, never
+            // systematically later (RabbitFormBuff 18/18 at Duration, HealingWaveChannel 363 at / 12 early / 0 late, HealingPotionBuff
+            // 724/287/0, GlacialPrism 552/78/26, MirrorImage 190/83/46, ThePrestige 35/17/43, FireStorm*Channel 492/98/0; the late ones
+            // had their Duration extended after spawn). The flag is not "keep forever"; it marks buffs whose end another owner can decide
+            // first. Excluded (their owner ends them): travel/dash buffs (Movement), RecastBuff (Cast windows), Channeling (the channel),
+            // meter buffs (MaxFrost: Duration carries the meter maximum), Ticks with DestroyAfterTicks (the last tick).
+            d.ExpireAtDuration=d.DestroyAfterDuration||!(d.IsTravel||t.Is("RecastBuff")||t.Is("Channeling")||t.HasConst("MaxFrost")||(d.HasTicks&&d.DestroyAfterTicks));
             return d;
         }
 
@@ -243,7 +253,7 @@ namespace DataHost.Effects
 
         public const double Eps=0.0005;
         /// <summary>DestroyAfterDuration rule (world clock).</summary>
-        public bool DurationElapsed(double now){return Def.DestroyAfterDuration&&Duration>0&&Age(now)>=Duration-Eps;}
+        public bool DurationElapsed(double now){return Def.ExpireAtDuration&&Duration>0&&Age(now)>=Duration-Eps;}
         /// <summary>Ticks schedule: trigger time of tick k (0-based fire index) relative to CreateTime.</summary>
         public double TickTime(int k)
         {

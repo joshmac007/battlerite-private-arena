@@ -100,6 +100,11 @@ namespace DataHost.Drills
     public sealed class DrillMatrix
     {
         public const int MsPerTick = 34, PressTick = 5, DummyType = 1233344932;
+        /// <summary>Client -> server send delay of a press (ticks). Live harness: 267 of 293 single-press live drills started 2 ticks after
+        /// the client press. DrillRunner delivers each client-sent press this many ticks later; expectations count from the arrival.
+        /// Env DRILL_SEND_DELAY overrides (0 = the press tick is the server tick, as before 2026-11-30).</summary>
+        public static int SendDelayTicks = ReadDelay();
+        static int ReadDelay() { int d; return int.TryParse(Environment.GetEnvironmentVariable("DRILL_SEND_DELAY"), out d) ? d : 2; }
         public readonly RetailCatalog Cat; public readonly AbilityLibrary Lib; public readonly BuffCatalog Buffs; public readonly RiteCatalog Rites;
         public readonly MapGeometry Map;
         public Vector2 Site, WallSite; public float WallDistance = -1; public bool HasWallSite;
@@ -437,7 +442,7 @@ namespace DataHost.Drills
                 s.Presses.Add(new DrillPress { Tick = t, Slot = pSlot, Ex = pEx, AimX = 1, AimY = 0, CursorX = cursor.X, CursorY = cursor.Y, Why = "prefix " + p.Name });
                 { RetailType pco; if (Cat.TryGet(p.CastObject, out pco) && (co == null || pco.Id != co.Id)) s.PrefixObjects.Add(pco.Name); }
                 double pc = GateCost(lo, p); if (pc > 0) { s.CasterEnergy += Cost(lo, p); if (s.CasterEnergy < pc) s.CasterEnergy = pc; }
-                int rel0 = t - 1 + Windup(Ct(lo, p), idle);
+                int rel0 = t + SendDelayTicks - 1 + Windup(Ct(lo, p), idle);   // the press reaches the server SendDelayTicks after the client sends it
                 prefixRelease = rel0;
                 int post = PostTicks(Post(lo, p));
                 int legal = rel0 + post; if (!p.IgnoreGlobalCooldown && a.IgnoreGlobalCooldown == false) legal = Math.Max(legal, rel0 + (int)Math.Round(30 * p.GlobalCooldown) + 1);
@@ -446,8 +451,8 @@ namespace DataHost.Drills
                 lastEnd = rel0 + post;
                 if (recastItem && it.Recast.Trigger == RecastTrigger.Hit) { recastOpen = -2; }
                 if (recastItem && it.Recast.Trigger == RecastTrigger.Release) recastOpen = rel0;
-                t = Math.Max(legal, t + 1);
-                idle = (t - 1) - lastEnd + 1;
+                t = Math.Max(legal, t + 1);   // the client sends the next link once it is castable (server time; ClientIntake)
+                idle = (t + SendDelayTicks - 1) - lastEnd + 1;
                 if (pc > 0 && s.Pre.All(x => x.Kind != "energy")) s.Pre.Add(new DrillPre { Kind = "energy", Who = "caster", Value = s.CasterEnergy });
             }
             if (s.Pre.Any(x => x.Kind == "energy")) s.Pre.First(x => x.Kind == "energy").Value = s.CasterEnergy;
@@ -473,7 +478,7 @@ namespace DataHost.Drills
                     t = Math.Max(t, prefixRelease + fl);
                 }
                 else t += 6;
-                idle = (t - 1) - lastEnd + 1;
+                idle = (t + SendDelayTicks - 1) - lastEnd + 1;
             }
             int pressTick = t;
             s.Presses.Add(new DrillPress { Tick = pressTick, Slot = it.Slot, Ex = it.Ex, AimX = 1, AimY = 0, CursorX = cursor.X, CursorY = cursor.Y, Why = "cast " + a.Name });
@@ -490,7 +495,7 @@ namespace DataHost.Drills
                 + (travelNote != null ? "; pressed after the source travel ends (" + travelNote + ") [evidence: library fixer, recasts are never started during the caster's own travel: 0/202 FrogLeapRecast, 0/238 DisplaceRecast, 0/66 JetPackUTurn, 0/48 LastMinute, 0/52 InstinctRecast, 0/41 DragonPalmRecast, 0/77 QuickStrike]" : "")
                 + (hitRecastTarget ? "; Hit-triggered window: enemy placed on the source's path, pressed after its flight (window opening not modelled: unknown) [evidence: newer-kits fixer, recasts needing a prior hit need a target]" : "")
                 + (chainList.Count > 2 && !recastItem ? "; all " + chainList.Count + " prefix links pressed [evidence: library fixer, AssassinsCutFourth needs 4 presses]" : ""), Owner = castOwner, Unknown = !prefixOk });
-            int release = pressTick - 1 + Windup(Ct(lo, a), idle);
+            int release = pressTick + SendDelayTicks - 1 + Windup(Ct(lo, a), idle);
             s.Expected.Add(new Expect { Check = "cast.release", Tick = release, Rule = "R2+gate: ceil(30*CastTime)-c (c=min(2,idle)); CastTime " + Ct(lo, a).ToString("0.###") + (idle >= 100000 ? ", first cast" : ", idle " + idle), Owner = castOwner, Unknown = !prefixOk });
             s.Expected.Add(new Expect { Check = "energy.release", Num = -cost, Tol = 0.01, Rule = "R10: cost on the release tick" + (a.IsUltimate ? " (ultimate 100 when EnergyCost 0)" : ""), Owner = castOwner, Unknown = !prefixOk });
             int post0 = PostTicks(Post(lo, a));
@@ -695,7 +700,9 @@ namespace DataHost.Drills
             Correct(s, co, eff, rite, geo.Reach, D, release, dIdxAll);
             int last = Math.Max(release + post0, s.Expected.Where(e => e.Tick.HasValue).Select(e => e.Tick.Value + e.TickTol).DefaultIfEmpty(0).Max());
             double maxDur = s.Expected.Where(e => e.Check.StartsWith("duration:") && e.Num.HasValue).Select(e => e.Num.Value).DefaultIfEmpty(0).Max();
-            last = Math.Max(last, release + AgeTicks(Math.Min(maxDur, 7)) + 2);
+            // the duration check measures the buff's removal, so observe until a buff applied at the latest expected hit has ended
+            int lastHit = s.Expected.Where(e => (e.Check == "hit.tick" || e.Check.StartsWith("remove:")) && e.Tick.HasValue).Select(e => e.Tick.Value + e.TickTol).DefaultIfEmpty(release).Max();
+            last = Math.Max(last, Math.Max(release, lastHit) + AgeTicks(Math.Min(maxDur, 7)) + 2);
             s.Ticks = Math.Min(300, Math.Max(Math.Max(last + 12, release + 45), s.MinTicks));
             Finish(s);
         }
