@@ -13,6 +13,11 @@ namespace DataHost.Host
     {
         static readonly string[] Names={"Alysia","Ashka","Bakko","Blossom","Croak","Destiny","Ezmo","Freya","Iva","Jade","Jamila","Jumong","Lucie","Oldur",
             "Pearl","Pestilus","Poloma","Raigon","Rook","Ruh Kaan","Shen Rao","Shifu","Sirius","Taya","Thorn","Ulric","Varesh","Zander"};
+        static readonly Dictionary<string,string> Roles=new Dictionary<string,string>{
+            {"Bakko","Melee"},{"Croak","Melee"},{"Freya","Melee"},{"Jamila","Melee"},{"Raigon","Melee"},{"Rook","Melee"},{"Ruh Kaan","Melee"},{"Shifu","Melee"},{"Thorn","Melee"},
+            {"Alysia","Ranged"},{"Ashka","Ranged"},{"Destiny","Ranged"},{"Ezmo","Ranged"},{"Iva","Ranged"},{"Jade","Ranged"},{"Jumong","Ranged"},{"Shen Rao","Ranged"},{"Taya","Ranged"},{"Varesh","Ranged"},
+            {"Blossom","Support"},{"Lucie","Support"},{"Oldur","Support"},{"Pearl","Support"},{"Pestilus","Support"},{"Poloma","Support"},{"Sirius","Support"},{"Ulric","Support"},{"Zander","Support"}
+        };
         static readonly string[] Slots={"M1","M2","Space","Q","E","R","F","Passive"};
         static int Main(string[] args){RetailBoot.Install();return Run(args);}
         [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
@@ -29,7 +34,8 @@ namespace DataHost.Host
                 var all=RetailValue.List(ct.OwnConsts.First(c=>c.Name=="AllBattlerites").Value).TypeIds().Select(id=>cat.Get(id)).ToList();
                 var defc=ct.OwnConsts.FirstOrDefault(c=>c.Name=="DefaultUpgrades");
                 var def=defc==null?new int[0]:RetailValue.List(defc.Value).TypeIds();
-                sb.Append(count++>0?",\n":"").Append("    {\"name\": \""+name+"\", \"id\": "+ct.Id+", \"folder\": \""+ct.Name+"\", \"default\": ["+string.Join(", ",def.Where(d=>all.Any(t=>t.Id==d)).Select(d=>"\""+cat.Get(d).Name+"\""))+"],\n      \"battlerites\": [");
+                string role=Roles.ContainsKey(name)?Roles[name]:"Melee";
+                sb.Append(count++>0?",\n":"").Append("    {\"name\": \""+name+"\", \"id\": "+ct.Id+", \"folder\": \""+ct.Name+"\", \"role\": \""+role+"\", \"default\": ["+string.Join(", ",def.Where(d=>all.Any(t=>t.Id==d)).Select(d=>"\""+cat.Get(d).Name+"\""))+"],\n      \"battlerites\": [");
                 sb.Append(string.Join(", ",all.Select(t=>{int slot=999;try{slot=t.Enum("UpgradeAbilitySlot").Value;}catch{}
                     return "{\"name\": \""+label(t).Replace("\"","'")+"\", \"type\": \""+t.Name+"\", \"slot\": \""+(slot>=0 && slot<Slots.Length?Slots[slot]:"Passive")+"\"}";})));
                 sb.Append("]}");

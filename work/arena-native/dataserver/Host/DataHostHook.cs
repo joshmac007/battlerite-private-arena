@@ -40,7 +40,7 @@ internal sealed partial class MixedArenaHost
                     h.Owner=i;      // every owner gets its hero as LocalUser state (retail), which carries LastClientCastCounter
                     sim.FillHero(h);
                     if(lastCastCounter!=null)h.Add("LastClientCastCounter",Gameplay.GameValue.Create<int>(lastCastCounter[i]));
-                    try{if(i<peers.Count)h.Add("Latency",Gameplay.GameValue.Create<float>(peers[i].AverageRoundtripTime*1000f*0.5f));}catch{}
+                    try{if(i<peers.Count && peers[i]!=null)h.Add("Latency",Gameplay.GameValue.Create<float>(peers[i].AverageRoundtripTime*1000f*0.5f));}catch{}
                     dataHostRows.Add(h);
                 }
                 dataHostShots.Clear();
@@ -92,7 +92,7 @@ internal sealed partial class MixedArenaHost
         if(snapshotInitTick<0 || ack<snapshotInitTick){send=false;SnapshotsDroppedBeforeInitAck++;return;}
         method=Lidgren.Network.NetDeliveryMethod.UnreliableSequenced;SnapshotsUnreliable++;
         if(recipient==0 && tick%300==0){
-            string rtt="";try{rtt=string.Join(",",peers.Select(p=>Math.Round(p.AverageRoundtripTime*1000)));}catch{}
+            string rtt="";try{rtt=string.Join(",",peers.Select(p=>p==null?0:Math.Round(p.AverageRoundtripTime*1000)));}catch{}
             dataHost.Log("{\"event\":\"snapshots\",\"tick\":"+tick+",\"unreliable\":"+SnapshotsUnreliable+",\"droppedBeforeInitAck\":"+SnapshotsDroppedBeforeInitAck+",\"ack\":["+string.Join(",",clientWorldAck)+"],\"rttMs\":["+rtt+"]}");
         }
     }
@@ -237,15 +237,20 @@ internal sealed partial class MixedArenaHost
             if(s.Direction.LengthSquared()>.001f)si.Aim=s.Direction;
             if(s.HasAimLength && !float.IsNaN(s.AimLength))si.AimLength=s.AimLength;
             bool ex=((held|pressed)&Flag("EX"))!=0;
+            bool selfCast=((held|pressed)&Flag("SelfCast"))!=0;
+            if(selfCast)si.AimLength=0f;
+            if((pressed&Flag("Interrupt"))!=0)si.Cancel=true;
             var aimDir=s.Direction.LengthSquared()>.001f?s.Direction:new MathCore.Vector2(0,0);
-            MathCore.Vector2? cursor=null;if(s.HasAimLength && !float.IsNaN(s.AimLength) && aimDir.LengthSquared()>.001f)cursor=dataHost.SimHost.Position(i)+aimDir.Normalized*s.AimLength;
+            MathCore.Vector2? cursor=selfCast?(MathCore.Vector2?)dataHost.SimHost.Position(i):null;
+            if(!selfCast && s.HasAimLength && !float.IsNaN(s.AimLength) && aimDir.LengthSquared()>.001f)cursor=dataHost.SimHost.Position(i)+aimDir.Normalized*s.AimLength;
             for(int k=1;k<=8;k++){
                 int f=Flag("Ability"+k);if(f==0)continue;
                 if((pressed&f)==0 && !(k==1 && (held&f)!=0))continue;   // M1 repeats while held (as the legacy room routes it)
-                si.Presses.Add(new DataHost.Sim.CastPress{Slot=k,Ex=ex,AimDir=aimDir,Cursor=cursor});
+                bool inst=dataHost.SimHost.IsInstantCast(i,k,ex);
+                si.Presses.Add(new DataHost.Sim.CastPress{Slot=k,Ex=ex,AimDir=inst?aimDir:default(MathCore.Vector2),Cursor=inst||selfCast?cursor:null});
             }
-            if((pressed&Flag("EXAbility1"))!=0)si.Presses.Add(new DataHost.Sim.CastPress{Slot=2,Ex=true,AimDir=aimDir,Cursor=cursor});
-            if((pressed&Flag("EXAbility2"))!=0)si.Presses.Add(new DataHost.Sim.CastPress{Slot=3,Ex=true,AimDir=aimDir,Cursor=cursor});
+            if((pressed&Flag("EXAbility1"))!=0){bool inst=dataHost.SimHost.IsInstantCast(i,2,true);si.Presses.Add(new DataHost.Sim.CastPress{Slot=2,Ex=true,AimDir=inst?aimDir:default(MathCore.Vector2),Cursor=inst||selfCast?cursor:null});}
+            if((pressed&Flag("EXAbility2"))!=0){bool inst=dataHost.SimHost.IsInstantCast(i,3,true);si.Presses.Add(new DataHost.Sim.CastPress{Slot=3,Ex=true,AimDir=inst?aimDir:default(MathCore.Vector2),Cursor=inst||selfCast?cursor:null});}
             // Client-predicted casts: the client's cast slot is the owner AbilityStateSystem ability row; once a seat's client
             // counts casts, the counter is the press source (supersedes button edges, which would double the cast).
             bool counted=false;
@@ -253,13 +258,18 @@ internal sealed partial class MixedArenaHost
             foreach(var cp in counterPresses){
                 if(cp.Item1!=i)continue;
                 bool cex;int slot=dataHost.SimHost.ResolveClientCast(i,cp.Item2,dataHost.HostWorld,out cex);
-                // The cast's aim is the controls aim of the message that delivered the cast frame (the client's aim when it predicted
-                // the cast), not the newest message's: by the host tick the player may have moved the cursor (live Croak FrogLeapRecast
-                // dashed to the default 5 m because the drill aim had already been released when the tick read the newest sample).
+                // Instant casts (CastTime == 0, e.g. Croak FrogLeapRecast) use the cast frame's aim so a same-tick cursor
+                // release cannot overwrite them. Windup casts (CastTime > 0) leave AimDir=(0,0) and Cursor=null so MatchSim
+                // tracks the player's live aim through the windup and fires at the release-tick aim (retail: 96.1% Projectile,
+                // 91.6% TravelBuff, 100% PBAoE).
                 var pAim=aimDir;var pCursor=cursor;var fr=cp.Item4;
-                if(fr!=null && fr.Aim.LengthSquared()>.001f && !float.IsNaN(fr.AimLength)){pAim=fr.Aim;pCursor=dataHost.SimHost.Position(i)+fr.Aim.Normalized*fr.AimLength;}
-                if(slot>0){if(!counted){si.Presses.Clear();counted=true;usesCounter[i]=true;}dataHost.SimHost.NoteCounterPress(i,tick);si.Presses.Add(new DataHost.Sim.CastPress{Slot=slot,Ex=cex,AimDir=pAim,Cursor=pCursor});
-                    if(fr!=null){si.Aim=pAim;si.AimLength=fr.AimLength;}
+                if(!selfCast && fr!=null && fr.Aim.LengthSquared()>.001f && !float.IsNaN(fr.AimLength)){pAim=fr.Aim;pCursor=dataHost.SimHost.Position(i)+fr.Aim.Normalized*fr.AimLength;}
+                if(slot>0){
+                    if(!counted){si.Presses.Clear();counted=true;usesCounter[i]=true;}
+                    dataHost.SimHost.NoteCounterPress(i,tick);
+                    bool inst=dataHost.SimHost.IsInstantCast(i,slot,cex);
+                    si.Presses.Add(new DataHost.Sim.CastPress{Slot=slot,Ex=cex,AimDir=inst?pAim:default(MathCore.Vector2),Cursor=inst||selfCast?pCursor:null});
+                    if(inst && fr!=null && !selfCast){si.Aim=pAim;si.AimLength=fr.AimLength;}
                     if(dataHost.SimHost.DrillMode)dataHost.Log("{\"event\":\"counter-press\",\"tick\":"+tick+",\"seat\":"+i+",\"slot\":"+slot+",\"aim\":["+pAim.X.ToString("0.###",System.Globalization.CultureInfo.InvariantCulture)+","+pAim.Y.ToString("0.###",System.Globalization.CultureInfo.InvariantCulture)+"],\"len\":"+(fr==null?"null":fr.AimLength.ToString("0.###",System.Globalization.CultureInfo.InvariantCulture))+",\"tickLen\":"+s.AimLength.ToString("0.###",System.Globalization.CultureInfo.InvariantCulture)+"}");
                     // Retail lockstep: the release makes AbilityCastCount equal to that cast's client counter (v410 owner
                     // recordings: AbilityCastCount == LastClientCastCounter whenever idle; echo on start, count on release).
@@ -273,11 +283,12 @@ internal sealed partial class MixedArenaHost
                 dataHost.Log("{\"event\":\"press\",\"tick\":"+tick+",\"seat\":"+i+",\"flags\":"+pressed+",\"held\":"+held+",\"counted\":"+(counted?"true":"false")+",\"presses\":\""+string.Join(" ",si.Presses.Select(x=>x.Slot+(x.Ex?"x":"")))+"\"}");
             result[i]=si;
         }
-        if(simScript)SimScript(result);
+        if(simScript || (botSeats!=null && botSeats.Any(b=>b)))SimScript(result);
         return result;
     }
 
     // DATAHOST_SIM_SCRIPT=1: host-side scripted seats (bring-up driver; the stock observers only script legacy kits).
+    // DATAHOST_BOT_SEATS=1,2,...: runs the same host-side AI only for the listed 0-based bot seats so solo/partial matches work.
     // Each living champion walks to the nearest living enemy and, once within 6 units, presses its slots in turn
     // (M1, M2, Space, Q, E, R, F, with EX on every fourth press), aiming at the target; client movement is replaced.
     readonly bool simScript=Environment.GetEnvironmentVariable("DATAHOST_SIM_SCRIPT")=="1";
@@ -290,6 +301,7 @@ internal sealed partial class MixedArenaHost
         var sim=dataHost.SimHost.Sim;
         if(scriptStep==null)scriptStep=new int[n];
         foreach(var c in sim.Champions){
+            if(!simScript && (botSeats==null || c.Seat>=botSeats.Length || !botSeats[c.Seat]))continue;
             if(c.Dead)continue;
             DataHost.Sim.SimChampion target=null;float best=float.MaxValue;
             foreach(var o in sim.Champions){if(o.Team==c.Team || o.Dead)continue;var d=o.Position-c.Position;float l=d.LengthSquared();if(l<best){best=l;target=o;}}

@@ -19,6 +19,9 @@ internal sealed partial class MixedArenaHost
     bool RagingRam(int seat){return Array.IndexOf(equippedRites[seat],StockBakkoRules.RagingRamRite)>=0;}
     readonly NetServer net;
     readonly List<NetConnection> peers=new List<NetConnection>();
+    readonly bool[] botSeats;
+    readonly string[] reservedIps;
+    bool matchStarted;
     readonly PrivateArenaOpening.Packet[] opening;
     readonly bool generatedOpening;
     readonly NativeTrainingInput[] input;
@@ -87,8 +90,24 @@ internal sealed partial class MixedArenaHost
             MaximumConnections=n,AcceptIncomingConnections=true};
         config.EnableMessageType(NetIncomingMessageType.ConnectionApproval);
         net=new NetServer(config);
+        botSeats=new bool[n];
+        for(int i=0;i<n;i++)peers.Add(null);
+        var botEnv=Environment.GetEnvironmentVariable("DATAHOST_BOT_SEATS");
+        if(!string.IsNullOrWhiteSpace(botEnv)){
+            foreach(var part in botEnv.Split(',')){
+                int idx;
+                if(int.TryParse(part.Trim(),out idx) && idx>=0 && idx<n) botSeats[idx]=true;
+            }
+        }
+        var ipEnv=Environment.GetEnvironmentVariable("DATAHOST_SEAT_IPS");
+        if(!string.IsNullOrWhiteSpace(ipEnv)){
+            var parts=ipEnv.Split(',');
+            reservedIps=new string[n];
+            for(int i=0;i<n;i++) reservedIps[i]=i<parts.Length?parts[i].Trim():"*";
+        }
         heroes=new NativeTrainingFrames.ArenaActor[n];vitals=new NativeTrainingFrames.ArenaVitals[n];
         input=new NativeTrainingInput[n];ready=new bool[n];owned=new bool[n];sequence=new int[n];
+        for(int i=0;i<n;i++) if(botSeats[i]){ready[i]=true;owned[i]=true;}
         alternate=new bool[n];castBegin=new int[n];castCount=new int[n];lastSwing=new int[n];
         types=new int[n];teams=new int[n];ownerPrimary=new int[n];spawns=new Vector2[n];ids=new GameObjectId[n];aim=new Vector2[n];
         var selected=args.Length>=7?args[6].Split(','):null;
@@ -153,10 +172,11 @@ internal sealed partial class MixedArenaHost
     }
     void Broadcast(byte[] bytes,int bits)
     {
-        foreach(var c in peers) net.SendMessage(Wrap(bytes,bits),c,NetDeliveryMethod.ReliableOrdered);
+        foreach(var c in peers) if(c!=null) net.SendMessage(Wrap(bytes,bits),c,NetDeliveryMethod.ReliableOrdered);
     }
     void SyncInput(int seat)
     {
+        if(peers[seat]==null) return;
         var sample=input[seat];
         var sync=new VesperCue{Kind=VesperCue.Action.InputSync,Actor=heroes[seat].Entity,Tick=tick,
             Heading=sample.LastSequence&65535,DurationTicks=sample.LastSequence>>16,
@@ -164,19 +184,42 @@ internal sealed partial class MixedArenaHost
         int bits;byte[] data=NativeTrainingFrames.Presentation(sync,out bits);
         net.SendMessage(Wrap(data,bits),peers[seat],NetDeliveryMethod.ReliableOrdered);
     }
+    int AssignSeat(string remoteIp)
+    {
+        if(reservedIps!=null){
+            for(int i=0;i<n;i++){
+                if(!botSeats[i] && peers[i]==null && string.Equals(reservedIps[i],remoteIp,StringComparison.OrdinalIgnoreCase))
+                    return i;
+            }
+        }
+        for(int i=0;i<n;i++){
+            if(!botSeats[i] && peers[i]==null && (reservedIps==null || string.IsNullOrEmpty(reservedIps[i]) || reservedIps[i]=="*"))
+                return i;
+        }
+        return -1;
+    }
+    bool AllSeatsConnected()
+    {
+        for(int i=0;i<n;i++) if(!botSeats[i] && (peers[i]==null || peers[i].Status!=NetConnectionStatus.Connected)) return false;
+        return true;
+    }
     void ReadNetwork()
     {
         NetIncomingMessage msg;
         while((msg=net.ReadMessage())!=null) try {
             var c=msg.SenderConnection;int seat=peers.IndexOf(c);
             if(msg.MessageType==NetIncomingMessageType.ConnectionApproval) {
-                if(seat<0 && peers.Count<n) {
-                    peers.Add(c);c.Approve(Wrap(opening[0].Data,opening[0].Bits));
-                    Console.WriteLine("Seat {0}/{1} joined",peers.Count,n);
+                string remoteIp=c.RemoteEndpoint!=null && c.RemoteEndpoint.Address!=null?c.RemoteEndpoint.Address.ToString():"";
+                int assigned=seat<0?AssignSeat(remoteIp):-1;
+                if(assigned>=0) {
+                    peers[assigned]=c;c.Approve(Wrap(opening[0].Data,opening[0].Bits));
+                    Console.WriteLine("Seat {0}/{1} joined ({2})",assigned+1,n,remoteIp);
                 } else c.Deny("Private arena full");
             }
-            if(msg.MessageType==NetIncomingMessageType.StatusChanged && seat>=0 && c.Status==NetConnectionStatus.Disconnected)
+            if(msg.MessageType==NetIncomingMessageType.StatusChanged && seat>=0 && c.Status==NetConnectionStatus.Disconnected) {
+                if(!matchStarted) { peers[seat]=null; Console.WriteLine("Seat {0}/{1} left before start",seat+1,n); continue; }
                 throw new IOException("A private player disconnected: seat "+(seat+1));
+            }
             if(msg.MessageType!=NetIncomingMessageType.Data || seat<0) continue;
             var sample=input[seat];
             DataInput(seat,msg);
@@ -811,7 +854,7 @@ internal sealed partial class MixedArenaHost
             DataEnvelope(i,init,ref data);
             var method=NetDeliveryMethod.ReliableOrdered;bool send=true;
             DataSend(i,init,ref method,ref send);
-            if(send)net.SendMessage(Wrap(data,data.Length*8),peers[i],method);
+            if(send && peers[i]!=null)net.SendMessage(Wrap(data,data.Length*8),peers[i],method);
         }
         foreach(var id in removed)naturalExpiries.Remove(id);
         destroyedOrbs.Clear();dispels.Clear();
@@ -920,11 +963,13 @@ internal sealed partial class MixedArenaHost
     {
         net.Start();
         try {
-            Console.WriteLine("Waiting for {0} private clients on UDP port {1}",n,net.Port);
+            int humanCount=botSeats.Count(b=>!b);
+            Console.WriteLine("Waiting for {0} private clients on UDP port {1} ({2} seats total)",humanCount,net.Port,n);
             var clock=new Stopwatch();int next=1;double due=0;
             while(roundEnd<0 || tick-roundEnd<90) {
                 ReadNetwork();
-                if(peers.Count==n && peers.All(c=>c.Status==NetConnectionStatus.Connected)) {
+                if(AllSeatsConnected()) {
+                    matchStarted=true;
                     if(!clock.IsRunning) clock.Start();
                     while(next<opening.Length && opening[next].Time-opening[0].Time<=clock.Elapsed.TotalSeconds) {
                         var f=opening[next++];Broadcast(f.Data,f.Bits);

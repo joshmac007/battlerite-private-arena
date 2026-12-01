@@ -10,6 +10,7 @@ The [roster ledger](outputs/Battlerite%20-%20private%20Arena%20roster%20status.m
 
 ## Development
 
+- [Launcher & Installer](work/launcher/README.md) provides the Windows GUI installer (`BattleriteArenaSetup.exe`), GitHub Releases delta auto-updater, Hamachi/VPN/LAN Game Browser, Pre-Match Lobby with visual 28-champion + 5-battlerite selection, Solo Practice vs AI Bots, and Network/Firewall Doctor.
 - [Arena host](work/arena-native/) contains the server, match rules, champion implementations and build scripts.
 - [Client mod](work/native-retail/) contains native input, HUD and presentation changes, the Illaoi kit and the private-client tooling.
 - [Illaoi art](work/illaoi-art/) contains the model and animation generator, icon sources and visual checks. [Runtime assets](assets/Illaoi/) contain the model data and icons used by the private client.
