@@ -25,7 +25,7 @@ namespace DataHost.Kits.Taya
         public readonly float BreathOfAirHealing, ColdWindDuration, CrossCutBase, CrossCutBonus, HeavyBaseBonus, HeavyIntersectBonus, TailwindDuration,
             TailwindRadius, WindFuryDuration, WindFuryDuration2, CycloneDuration, TrackingBonus, TrackingDurationIncrease, WindStreamAreaBonus,
             WindStreamHasteBonus, TurbulentBonus, TurbulentDamage, WindShieldValue, WindShieldDuration;
-        public readonly int ColdWindDebuff, TailwindBuff, WindFuryBuff, WindFuryBuff2, CycloneDebuff, CycloneKnockback, TrackingMaxHits;
+        public readonly int ColdWindDebuff, TailwindBuff, GaleSpell, WindFuryBuff, WindFuryBuff2, CycloneDebuff, CycloneKnockback, TrackingMaxHits;
 
         public TayaData(RetailCatalog cat)
         {
@@ -42,7 +42,7 @@ namespace DataHost.Kits.Taya
             SurpriseAttackRite = T("SurpriseAttackUpgrade").Id;
             u = T("HeavyBoomerangsUpgrade"); HeavyBoomerangsRite = u.Id; HeavyBaseBonus = u.Single("BaseBonusDuration"); HeavyIntersectBonus = u.Single("IntersectBonusDuration");
             u = T("TailwindUpgrade"); TailwindRite = u.Id; TailwindBuff = u.TypeId("TailwindBuff"); TailwindDuration = u.Single("TailwindDuration"); TailwindRadius = u.Single("TailwindRadius");
-            GaleRite = T("GaleUpgrade").Id;
+            u = T("GaleUpgrade"); GaleRite = u.Id; GaleSpell = u.TypeId("GaleSpell");
             u = T("WindFuryUpgrade"); WindFuryRite = u.Id; WindFuryBuff = u.TypeId("BuffType"); WindFuryBuff2 = u.TypeId("BuffType2"); WindFuryDuration = u.Single("Duration"); WindFuryDuration2 = u.Single("Duration2");
             u = T("CycloneUpgrade"); CycloneRite = u.Id; CycloneDebuff = u.TypeId("CycloneDebuff"); CycloneDuration = u.Single("CycloneDuration"); CycloneKnockback = u.TypeId("CycloneKnockback");
             VortexRite = T("VortexUpgrade").Id;
@@ -399,8 +399,13 @@ namespace DataHost.Kits.Taya
         public override string Mechanism { get { return "cast-object haste (Effects); Tailwind: Haste TailwindDuration on allies within TailwindRadius"; } }
         public override void OnSpawn(IKitContext ctx, KitObject o)
         {
-            if (!ctx.HasRite(o.Owner, d.TailwindRite)) return;
             Vector2 p; if (!ctx.TryPosition(o.Owner, out p)) return;
+            if (ctx.HasRite(o.Owner, d.GaleRite) && d.GaleSpell != 0)
+            {
+                var aim = ctx.AimOf(o.Owner) ?? new Vector2(1, 0);
+                ctx.Emit(new KitEffect { Kind = KitEffectKind.Spawn, Source = o.Owner, TypeId = d.GaleSpell, Position = p, Direction = aim, Cause = o.Id, AbilityType = o.AbilityType, Note = "Gale" });
+            }
+            if (!ctx.HasRite(o.Owner, d.TailwindRite)) return;
             foreach (var ch in TayaData.InCircle(ctx, p, d.TailwindRadius, TayaKit.Measured.TargetRadiusInAreas))
             {
                 if (!TayaData.Ally(ch, o.Team) || !d.IsCharacter(ch) || (TayaKit.Measured.TailwindAlliesOnly && ch.Id == o.Owner)) continue;

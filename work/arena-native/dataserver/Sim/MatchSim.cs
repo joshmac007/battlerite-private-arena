@@ -170,6 +170,10 @@ namespace DataHost.Sim
         /// <summary>Owner-recipient applications already done by this object (once per object).</summary>
         public readonly HashSet<int> OwnerApplied = new HashSet<int>();
         public SimChampion Target;
+        /// <summary>Non-champion object this buff is attached to (e.g. Swarm on Queen).</summary>
+        public SimObject HostObject;
+        /// <summary>Targets already contacted by a Dash displacement object.</summary>
+        public HashSet<EntityId> DashHitSeen;
     }
 
     public sealed class SimConfig
@@ -454,13 +458,14 @@ namespace DataHost.Sim
                 views.Add(new CharacterView { Id = IdOf(c), TypeId = c.Type.Id, Team = c.Team, Position = c.PrevPosition, SpellCollisionRadius = c.SpellRadius,
                     IsDead = c.Dead, IsUnHitable = c.IsUnHitable, IsImmaterial = c.IsImmaterial });
             }
-            // 2. buffs
+            // 2. buffs: run kit-scripted buff ticks before Buffs.Step so DestroyAfterTicks channels (DireThornsChannel,
+            // FireStorm*Channel) fire their final tick before Buffs.Step removes them as TicksDone.
+            KitTickBuffs();
             buffEvents.Clear();
             Buffs.Step(now, frameMs / 1000.0, buffEvents);
             HandleBuffEvents(null, null);
             StepEnvironment();
             StepChannelPulses();
-            KitTickBuffs();
             // 3. objects
             foreach (var o in Objects.ToList()) if (!o.Dead) TickObject(o);
             Objects.RemoveAll(o => o.Dead);
@@ -470,6 +475,13 @@ namespace DataHost.Sim
             if (BodyPushEnabled && Positions != PositionSource.External) BuildPhysicsBodies(usePrevImmaterial: true);
             else physicsBodies.Clear();
             foreach (var c in Champions) Move(c, inputs != null && inputs.ContainsKey(c.Seat) ? inputs[c.Seat] : null);
+            // Sweep active Dash contacts in a separate pass after all champions have moved so seat order never mixes pre/post poses.
+            foreach (var c in Champions)
+            {
+                var d = c.DisplacementNow;
+                if (d != null && d.Def.Kind == DisplacementKind.Dash && d.Phase == MotionPhase.Moving && !d.ForcedStop && !d.Removed)
+                    CheckDashContacts(c, d, c.PrevPosition, c.Position);
+            }
             preMoveExternalSpeed.Clear();
             StepPickups();
             // 5. casts
@@ -557,6 +569,93 @@ namespace DataHost.Sim
             else if (!c.Dead) WalkCommands(c, inp, 0, inp != null && inp.PressCommandIndex.HasValue ? inp.PressCommandIndex.Value : int.MaxValue);
             else AcknowledgeCommands(c, inp, 0);
             c.WasMoving = V2.Dist(before, c.Position) > 1e-3f;
+        }
+
+        /// <summary>Sweep active Dash contacts along this tick's step a->b (Movement.Displacement.FindContact semantics).
+        /// ContactAllies dashes (Intervene / InterveneExtended / Crusade) favor allies within Radius without stopping,
+        /// and check enemies within EnemyRadius (or Radius) shifted by ForwardRange, triggering ForcedStop if configured.
+        /// Other dashes with Radius > 0 hit enemies along the swept segment and apply RemoveOnContact / ForcedStop / Hold.</summary>
+        void CheckDashContacts(SimChampion mover, Displacement d, Vector2 a, Vector2 b)
+        {
+            if (d.Def.Radius <= 0 && d.Def.EnemyRadius <= 0) return;
+            var dashObj = Objects.FirstOrDefault(x => x.D == d && !x.Dead);
+            if (dashObj == null) return;
+            if (dashObj.DashHitSeen == null) dashObj.DashHitSeen = new HashSet<EntityId>();
+            var rule = d.Def.Rule;
+            var ab = new Vector2(b.X - a.X, b.Y - a.Y); float L2 = V2.Dot(ab, ab);
+            if (rule != null && rule.ContactAllies)
+            {
+                // Ally contacts (Radius): favor without stopping the dash (v409 240402-051833 r2 +82..+92 Intervene).
+                if (d.Def.Radius > 0)
+                {
+                    foreach (var ch in Champions)
+                    {
+                        if (ch == mover || ch.Dead || ch.IsUnHitable || ch.Team != d.Team) continue;
+                        var cid = IdOf(ch);
+                        if (dashObj.DashHitSeen.Contains(cid)) continue;
+                        float R = d.Def.Radius + ch.SpellRadius;
+                        float t = L2 > 0 ? Math.Max(0, Math.Min(1, V2.Dot(new Vector2(ch.Position.X - a.X, ch.Position.Y - a.Y), ab) / L2)) : 0;
+                        var q = new Vector2(a.X + ab.X * t, a.Y + ab.Y * t);
+                        if (V2.Dist(q, ch.Position) <= R) { dashObj.DashHitSeen.Add(cid); Hit(dashObj, ch, q, Relation.Allies); }
+                    }
+                }
+                // Enemy contacts (EnemyRadius at +ForwardRange): ForcedStop on Intervene / InterveneExtended, piercing on Crusade.
+                float er = d.Def.EnemyRadius > 0 ? d.Def.EnemyRadius : d.Def.Radius;
+                var fwd = d.Def.ForwardRange > 0 ? d.Direction * d.Def.ForwardRange : new Vector2(0, 0);
+                var ea = new Vector2(a.X + fwd.X, a.Y + fwd.Y);
+                SimChampion bestEnemy = null; float bestT = float.MaxValue; Vector2 bestQ = b;
+                foreach (var ch in Champions)
+                {
+                    if (ch == mover || ch.Dead || ch.IsUnHitable || ch.Team == d.Team) continue;
+                    var cid = IdOf(ch);
+                    if (dashObj.DashHitSeen.Contains(cid)) continue;
+                    float R = er + ch.SpellRadius;
+                    float t = L2 > 0 ? Math.Max(0, Math.Min(1, V2.Dot(new Vector2(ch.Position.X - ea.X, ch.Position.Y - ea.Y), ab) / L2)) : 0;
+                    var q = new Vector2(ea.X + ab.X * t, ea.Y + ab.Y * t);
+                    if (V2.Dist(q, ch.Position) <= R)
+                    {
+                        if (rule.ForcedStopOnContact) { if (t < bestT) { bestT = t; bestEnemy = ch; bestQ = q; } }
+                        else { dashObj.DashHitSeen.Add(cid); Hit(dashObj, ch, q, Relation.Enemies); }
+                    }
+                }
+                if (bestEnemy != null)
+                {
+                    dashObj.DashHitSeen.Add(IdOf(bestEnemy));
+                    Hit(dashObj, bestEnemy, bestQ, Relation.Enemies);
+                    d.Stop(NowMs);
+                }
+                return;
+            }
+            // Non-ally dashes (MoltenFist, Rush, RookBall, NoxiousLunge, VenomWind, ShieldDash, Impale, ElusiveStrikeCharged, ...).
+            bool stopsFirst = rule != null && (rule.RemoveOnContact || rule.ForcedStopOnContact || rule.HoldUntilDuration);
+            var fwd2 = d.Def.ForwardRange > 0 ? d.Direction * d.Def.ForwardRange : new Vector2(0, 0);
+            var sa = new Vector2(a.X + fwd2.X, a.Y + fwd2.Y);
+            SimChampion first = null; float firstT = float.MaxValue; Vector2 firstQ = b;
+            foreach (var ch in Champions)
+            {
+                if (ch == mover || ch.Dead || ch.IsUnHitable || ch.Team == d.Team) continue;
+                var cid = IdOf(ch);
+                if (dashObj.DashHitSeen.Contains(cid)) continue;
+                float R = d.Def.Radius + ch.SpellRadius;
+                float t = L2 > 0 ? Math.Max(0, Math.Min(1, V2.Dot(new Vector2(ch.Position.X - sa.X, ch.Position.Y - sa.Y), ab) / L2)) : 0;
+                var q = new Vector2(sa.X + ab.X * t, sa.Y + ab.Y * t);
+                if (V2.Dist(q, ch.Position) <= R)
+                {
+                    if (stopsFirst) { if (t < firstT) { firstT = t; first = ch; firstQ = q; } }
+                    else { dashObj.DashHitSeen.Add(cid); Hit(dashObj, ch, q, Relation.Enemies); if (dashObj.Dead || d.Removed) return; }
+                }
+            }
+            if (first != null)
+            {
+                dashObj.DashHitSeen.Add(IdOf(first));
+                Hit(dashObj, first, firstQ, Relation.Enemies);
+                if (!dashObj.Dead && !d.Removed)
+                {
+                    if (rule.RemoveOnContact) Kill(dashObj, "DashHit");
+                    else if (rule.ForcedStopOnContact) d.Stop(NowMs);
+                    else if (rule.HoldUntilDuration) d.Hold(NowMs);
+                }
+            }
         }
 
         void AcknowledgeCommands(SimChampion c, SeatInput inp, int from)
@@ -786,6 +885,35 @@ namespace DataHost.Sim
                 var inner = t.TypeRef("CastObject");
                 if (inner != null && inner.Id != t.Id) return Spawn(inner, owner, abilityType, origin, aim, cursor, category, target);
             }
+            // SingleTarget cast-object wrappers (OtherSideSingleTarget -> OtherSideBuff, SwarmSingleTarget -> Swarm, BarrierSingleTarget -> Barrier,
+            // InhibitorsGuardSingleTarget -> InhibitorsGuard, GlacialPrismSingleTarget -> GlacialPrism, TimeTravelSingleTarget -> TimeTravelFly, ...)
+            // never reach the wire in retail; they resolve an ally/self target within MaxRange closest to the cursor and apply ApplyBuffType.
+            if (t.Is("SingleTarget"))
+            {
+                var bt = t.TypeRef("ApplyBuffType");
+                if (bt != null && bt.Id != t.Id)
+                {
+                    var picked = target;
+                    if (picked == null)
+                    {
+                        float maxR = t.Single("MaxRange", 15f);
+                        float bestD = float.MaxValue;
+                        foreach (var ch in Champions)
+                        {
+                            if (ch.Dead || ch.IsUnHitable || ch.Team != owner.Team) continue;
+                            if (maxR > 0 && ch != owner && V2.Dist(ch.Position, owner.Position) > maxR + ch.SpellRadius) continue;
+                            float cd = V2.Dist(ch.Position, cursor);
+                            if (cd < bestD) { bestD = cd; picked = ch; }
+                        }
+                        if (picked == null) picked = owner;
+                    }
+                    if (DisplacementDef.IsDisplacement(bt) && !bt.Is(DisplacementDef.KnockbackId))
+                        return Spawn(bt, owner, abilityType, picked.Position, aim, cursor, category, picked);
+                    var stEff = owner.Loadout.Effective(t);
+                    ApplyBuff(bt, owner, picked, abilityType, t, stEff, "Buff", "ApplyBuffType", durationOverride: durationOverride);
+                    return null;
+                }
+            }
             var eff = owner.Loadout.Effective(t);
             var o = new SimObject { Type = t, Eff = eff, Owner = owner, AbilityType = abilityType, Category = category, SpawnMs = NowMs, Target = target };
             o.Net = NewEntity(t, owner);
@@ -859,6 +987,8 @@ namespace DataHost.Sim
                     ? Displacement.Dash(def, NowMs, mover.Position, cursor)
                     : Displacement.Travel(def, NowMs, mover.Position, cursor, Data.MoveMap, mover.MapRadius, aim);
                 d.Id = o.Id; d.Target = IdOf(mover); d.Owner = ownerId; d.Team = owner.Team; d.MoverRadius = mover.MapRadius;
+                if (!def.CalculateTargetOnSpawn && def.Kind == DisplacementKind.Travel)
+                    d.AimAtRetarget = _ => { d.Cursor = mover.Position + mover.Aim * mover.AimLength; return mover.Aim; };
                 o.D = d;
                 InstallDisplacement(mover, d, o);
                 Put(o.Net, "Target", mover.Net); Put(o.Net, "StartPosition", d.StartPosition); Put(o.Net, "TargetPosition", d.TargetPosition); Put(o.Net, "Duration", d.Duration);
@@ -1068,7 +1198,7 @@ namespace DataHost.Sim
                     if (o.Target != null && o.Target.DisplacementEntity != o.Net && o.Net != null) Kill(o, "replaced");
                     break;
                 case ObjKind.Generic:
-                    if (NowMs >= o.RemoveAtMs) Kill(o, "lifetime");
+                    if (NowMs >= o.RemoveAtMs || (o.HostObject != null && o.HostObject.Dead)) Kill(o, o.HostObject != null && o.HostObject.Dead ? "targetDied" : "lifetime");
                     break;
             }
         }
@@ -1088,6 +1218,12 @@ namespace DataHost.Sim
         {
             if (o.Dead) return;
             o.Dead = true;
+            if (o.Kind == ObjKind.Displacement && o.Target != null && o.D != null && o.Target.Motion.Active == o.D)
+            {
+                o.D.Remove(why == "DashHit" ? DataHost.Movement.RemovalReason.Hit : DataHost.Movement.RemovalReason.External);
+                o.Target.Motion.Clear();
+                if (o.Target.DisplacementEntity == o.Net) o.Target.DisplacementEntity = null;
+            }
             if (!silent) KitRemoved(o, why);
             if (o.Net != null && World != null) World.Remove(o.Net, silent ? null : RemovalPayloadFor(o, why));
             if (!silent) Emit(SimEventKind.Remove, o.Type.Name, o.Type.Id, o.Owner, o.Target, 0, why, o.Category, o.Net);
@@ -1313,6 +1449,16 @@ namespace DataHost.Sim
 
         void InstallKnockback(SimChampion owner, SimChampion target, RetailType kbType, Displacement d, int abilityType, bool canCast = true, string sourceName = null)
         {
+            // BuffResistanceFlags immunity (e.g. RookBall BuffResistance=5, BuffResistanceFlags=19351 vs Knockback ResistanceTypeFlag=2, ResistanceValue=0).
+            int kbFlag = kbType.Enum("ResistanceTypeFlag").Value;
+            if (kbFlag != 0)
+            {
+                float kbVal = kbType.Single("ResistanceValue", 0);
+                var act = target.Motion.Active;
+                if (act != null && !act.Removed && (act.Def.Type.Enum("BuffResistanceFlags").Value & kbFlag) != 0 && act.Def.Type.Single("BuffResistance", 0) > kbVal) return;
+                foreach (var b in Buffs.On(target))
+                    if ((b.Def.Type.Enum("BuffResistanceFlags").Value & kbFlag) != 0 && b.Def.Type.Single("BuffResistance", 0) > kbVal) return;
+            }
             var so = new SimObject { Kind = ObjKind.Displacement, Type = kbType, Eff = owner.Loadout.Effective(kbType), Owner = owner, AbilityType = abilityType, Category = "Knockback", SpawnMs = NowMs };
             so.Net = NewEntity(kbType, owner); so.Id = so.Net != null ? new EntityId(so.Net.Index, so.Net.Generation) : new EntityId(950, 1);
             d.Id = so.Id; d.Target = IdOf(target); d.Owner = IdOf(owner); d.Team = owner.Team; d.MoverRadius = target.MapRadius;
