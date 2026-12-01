@@ -12,27 +12,91 @@ function Test-Installed {
     (Test-Path -LiteralPath (Join-Path $private 'server-sim\MixedArenaHost.exe'))
 }
 
+# Steam libraries: registry (HKCU / HKLM) or the default folder, plus every library in libraryfolders.vdf.
+function Get-SteamLibraries {
+    $roots = @()
+    foreach ($k in 'HKCU:\Software\Valve\Steam', 'HKLM:\SOFTWARE\WOW6432Node\Valve\Steam', 'HKLM:\SOFTWARE\Valve\Steam') {
+        $p = Get-ItemProperty -LiteralPath $k -ErrorAction SilentlyContinue
+        if ($p) { foreach ($v in $p.SteamPath, $p.InstallPath) { if ($v) { $roots += $v.Replace('/', '\') } } }
+    }
+    if (${env:ProgramFiles(x86)}) { $roots += Join-Path ${env:ProgramFiles(x86)} 'Steam' }
+    $libs = @()
+    foreach ($r in ($roots | Select-Object -Unique)) {
+        if (!(Test-Path -LiteralPath $r)) { continue }
+        $libs += $r
+        $vdf = Join-Path $r 'steamapps\libraryfolders.vdf'
+        if (Test-Path -LiteralPath $vdf) {
+            foreach ($line in [IO.File]::ReadAllLines($vdf)) { if ($line -match '^\s*"(?:path|\d+)"\s+"([^"]+)"\s*$') { $libs += $Matches[1].Replace('\', '\') } }
+        }
+    }
+    @($libs | Where-Object { Test-Path -LiteralPath $_ } | ForEach-Object { [IO.Path]::GetFullPath($_).TrimEnd('\') } | Select-Object -Unique)
+}
+
+function Get-BattleriteBuild([string]$game) {
+    $manifest = Join-Path (Split-Path (Split-Path $game)) 'appmanifest_504370.acf'
+    if ((Test-Path -LiteralPath $manifest) -and ([IO.File]::ReadAllText($manifest) -match '"buildid"\s+"(\d+)"')) { return $Matches[1] }
+    return $null
+}
+
+# The Steam copy of Battlerite (needs build 25058153): found automatically, otherwise picked in a folder window.
+function Find-Battlerite {
+    $found = @(foreach ($lib in Get-SteamLibraries) {
+        $g = Join-Path $lib 'steamapps\common\Battlerite'
+        if (Test-Path -LiteralPath (Join-Path $g 'Battlerite.exe')) { $g }
+    }) | Select-Object -Unique
+    $game = $null
+    if (@($found).Count -ge 1) { $game = @($found)[0]; Write-Host "Found Battlerite at $game" }
+    while (!$game) {
+        Write-Host 'Could not find Battlerite automatically. Pick the Battlerite folder (the one with Battlerite.exe, usually ...\steamapps\common\Battlerite).' -ForegroundColor Yellow
+        Add-Type -AssemblyName System.Windows.Forms
+        $dialog = New-Object System.Windows.Forms.FolderBrowserDialog
+        $dialog.Description = 'Pick your Steam Battlerite folder (contains Battlerite.exe)'
+        if ($dialog.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK) { throw 'Battlerite folder not chosen.' }
+        if (Test-Path -LiteralPath (Join-Path $dialog.SelectedPath 'Battlerite.exe')) { $game = $dialog.SelectedPath } else { Write-Host 'That folder has no Battlerite.exe.' -ForegroundColor Red }
+    }
+    $build = Get-BattleriteBuild $game
+    if ($build -and $build -ne '25058153') {
+        throw "Your Battlerite is build $build, but this kit needs build 25058153. In Steam, update Battlerite (right-click > Properties > Installed Files > Verify integrity), then try again."
+    }
+    return [IO.Path]::GetFullPath($game).TrimEnd('\')
+}
+
+function Test-InsidePath([string]$path, [string]$parent) {
+    ($path.TrimEnd('\') + '\').StartsWith($parent.TrimEnd('\') + '\', [StringComparison]::OrdinalIgnoreCase)
+}
+
+# The install folder must not be inside Steam (the installer refuses) or Program Files (needs admin rights).
+function Test-InstallFolder([string]$target) {
+    foreach ($lib in Get-SteamLibraries) { if (Test-InsidePath $target $lib) { Write-Host "That folder is inside Steam ($lib). Pick a folder outside Steam, for example C:\Games." -ForegroundColor Red; return $false } }
+    foreach ($pf in $env:ProgramFiles, ${env:ProgramFiles(x86)}, $env:windir) { if ($pf -and (Test-InsidePath $target $pf)) { Write-Host "Pick a folder outside $pf, for example C:\Games." -ForegroundColor Red; return $false } }
+    return $true
+}
+
 # First run: choose where the game copy goes (about 3 GB). Installing elsewhere copies this kit there, installs there,
 # adds a desktop shortcut and continues from the new folder.
 function Select-InstallFolder {
+    $suggest = Join-Path ([IO.Path]::GetPathRoot($root)) 'Games\Battlerite Sim Arena'
     Write-Host ''
-    Write-Host 'Where should Battlerite Sim Arena be installed? It needs about 3 GB.'
-    Write-Host ("  Enter = here: {0}" -f $root)
+    Write-Host 'Where should Battlerite Sim Arena be installed? It needs about 3 GB. Do NOT pick a folder inside Steam.'
+    Write-Host ("  Enter = {0}" -f $suggest)
+    Write-Host ("  H     = here: {0}" -f $root)
     Write-Host '  B     = browse for another folder'
     Write-Host '  or type a folder path'
     $a = (Read-Host 'Install location').Trim().Trim('"')
-    if (!$a) { return $root }
-    if ($a -match '^[Bb]$') {
+    if (!$a) { $a = $suggest }
+    elseif ($a -match '^[Hh]$') { $a = $root }
+    elseif ($a -match '^[Bb]$') {
         Add-Type -AssemblyName System.Windows.Forms
         $dialog = New-Object System.Windows.Forms.FolderBrowserDialog
-        $dialog.Description = 'Choose a folder for Battlerite Sim Arena (a "Battlerite Sim Arena" folder is created inside it)'
+        $dialog.Description = 'Choose a folder OUTSIDE Steam (a "Battlerite Sim Arena" folder is created inside it)'
         $dialog.ShowNewFolderButton = $true
         if ($dialog.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK) { return $null }
         $a = Join-Path $dialog.SelectedPath 'Battlerite Sim Arena'
     }
-    return [IO.Path]::GetFullPath($a)
+    $a = [IO.Path]::GetFullPath($a)
+    if (!(Test-InstallFolder $a)) { return $null }
+    return $a
 }
-
 function Copy-KitTo([string]$target) {
     $drive = [IO.Path]::GetPathRoot($target)
     $free = (New-Object IO.DriveInfo $drive).AvailableFreeSpace
@@ -57,7 +121,8 @@ function Install-Arena {
     Write-Host 'First-time setup: copying your Steam copy of Battlerite into a private copy (about 2.5 GB).'
     Write-Host 'This takes a few minutes. Your Steam install is not changed.'
     Write-Host ''
-    & (Join-Path $root 'InstallSimArena.ps1')
+    $steam = Find-Battlerite
+    & (Join-Path $root 'InstallSimArena.ps1') -SteamInstall $steam
     Write-Host ''
     Write-Host 'Setup finished.' -ForegroundColor Green
 }
