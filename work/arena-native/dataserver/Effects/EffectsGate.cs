@@ -177,8 +177,9 @@ static class EffectsGate
                     double? hf=null;
                     if(hasteFromApplier&&def.Speed.Count==0&&!def.HasteFromApplier&&applier!=null&&applier.HasConst("HasteFactor")&&!def.Type.Is("Weaken")&&ApplierHasteNames.Contains(def.Name))hf=applier.Float("HasteFactor");
                     double sct=F(e,"ServerCreateTime",double.NaN);
+                    double? initSlow=e.Has("SlowFactor")?F(e,"SlowFactor"):(def.MaxSlow>0&&e.Has("FrostFactor")?def.FrostSlowFor(F(e,"FrostFactor")):(double?)null);
                     var inst=bs.Apply(new ApplyRequest{Def=def,Target=c.T,Owner=owner,AbilityType=ab,Applier=applier,Duration=wd,
-                        SlowFactor=e.Has("SlowFactor")?F(e,"SlowFactor"):(double?)null,HasteFactor=hf,Stacks=(int)F(e,"Stacks",1),Mode=ReapplyMode.Coexist},null);
+                        SlowFactor=initSlow,HasteFactor=hf,Stacks=(int)F(e,"Stacks",1),Mode=ReapplyMode.Coexist},null);
                     inst.CreateTime=now;
                     var m=new BuffMirror{E=e,B=inst,Target=c,Owner=owner,SpawnTick=t.Number,SpawnMs=t.Ms,LastDuration=wd,FirstDuration=wd};
                     mirrors[e]=m;byInstance[inst]=m;allMirrors.Add(m);
@@ -197,6 +198,7 @@ static class EffectsGate
                         m.B.Duration=wd;m.LastDuration=wd;
                     }
                     if(e.Has("SlowFactor")){double sf=F(e,"SlowFactor");if(Math.Abs(sf-m.B.SlowFactor)>1e-6)bs.SetSlowFactor(m.B,sf);}
+                    else if(m.B.Def.MaxSlow>0&&e.Has("FrostFactor")){double sf=m.B.Def.FrostSlowFor(F(e,"FrostFactor"));if(Math.Abs(sf-m.B.SlowFactor)>1e-6)bs.SetSlowFactor(m.B,sf);}
                 }
                 // step the buff system on the world clock (spawns of this tick included)
                 var evs=new List<BuffEvent>();

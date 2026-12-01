@@ -869,11 +869,8 @@ namespace DataHost.Drills
                     }
                     break;
                 case "Jade":
-                    if (ab.StartsWith("Snipe") && enemy)
-                    {
-                        if (rn == "SurpriseShotUpgrade") { Set(s, "buff:Stun", "enemy", e => e.Unknown = true, NF + ": Snipe stun only from a stealth cast / SurpriseShot"); Set(s, "duration:Stun", "enemy", e => e.Unknown = true, NF + ": Snipe stun only from a stealth cast / SurpriseShot"); }
-                        else SetBuff(s, "Stun", "enemy", false, NF + ": Snipe stun only from a stealth cast / SurpriseShot");
-                    }
+                    if (ab.StartsWith("Snipe") && enemy && rn == "SurpriseShotUpgrade")
+                        Set(s, "duration:Stun", "enemy", e => e.Num += RiteF(rite, "BaseBonusDuration"), NF + ": SurpriseShot adds BaseBonusDuration (0.3 s) to Snipe's base StunDuration (0.5 s)");
                     if (rn == "DeadlyFocusUpgrade" && enemy && !double.IsNaN(RiteF(rite, "DeadlyFocusBonusDamage"))) Set(s, "damage", "enemy", e => { if (!e.Unknown && e.Num > 0) e.Num = BaseF(co, "Damage") + RiteF(rite, "DeadlyFocusBonusDamage"); }, NF + ": rite constant DeadlyFocusBonusDamage");
                     break;
                 case "Jamila":
@@ -890,6 +887,11 @@ namespace DataHost.Drills
                     break;
                 case "Jumong":
                     if (ab.StartsWith("DragonSlayer") && enemy) SetBuff(s, "Stun", "enemy", false, NF + ": DragonSlayer applies DragonSlayerStun, not BuffType2 Stun");
+                    if (ab == "BearTrapAbility" && enemy && s.Target != TargetKind.EnemyOut && s.Target != TargetKind.EnemyBehindWall)
+                    {
+                        var trap = Cat.Find("BearTrap");
+                        if (trap != null) EnergyFinal(s, BaseF(trap, "EnergyGain"), "Jumong kit gate: BearTrap arms after ActivationTime 0.5 s, springs on the enemy dummy and grants EnergyGain 5");
+                    }
                     break;
                 case "Lucie":
                     if (rn == "DeadlyBrewUpgrade" && enemy) SetNum(s, "damage", "enemy", BaseF(co, "Damage") + RiteF(rite, "Damage"), KF + ": rite constant DeadlyBrew Damage read by the script");
@@ -903,6 +905,11 @@ namespace DataHost.Drills
                     break;
                 case "Pearl":
                     if (rn == "RipplingWatersUpgrade" && enemy) SetNum(s, "damage", "enemy", BaseF(co, "Damage"), NF + ": RipplingWaters bonus needs a barrier crossing");
+                    if (rn == "OceanTideUpgrade" && ab == "DiveAbility")
+                    {
+                        var bar = Cat.Find("OceanSageWaterBarrierArea");
+                        if (bar != null) Set(s, "caster.displacement", null, e => e.Num += BaseF(bar, "KnockbackRange"), "Pearl kit gate: OceanTide spawns OceanSageWaterBarrierArea at the Dive landing, pushing Pearl out by KnockbackRange 1.3 m");
+                    }
                     break;
                 case "Pestilus":
                     if (rn == "SpiderlingVenomUpgrade" && enemy) { SetNum(s, "damage", "enemy", RiteF(rite, "Damage"), "Pestilus kit gate: venom Damage 8 per enemy (rite constant)"); Set(s, "duration:Panic", "enemy", e => e.Num += RiteF(rite, "BonusPanicDuration"), "Pestilus kit gate: Panic DebuffDuration 1.5 + SpiderlingVenom 0.5 = 2.0 recorded"); }

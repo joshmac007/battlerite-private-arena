@@ -255,7 +255,7 @@ namespace DataHost.Kits.Rook
             Vector2 p;
             if (RookKit.Measured.LeapCentreTargetPosition && o.State.Has("TargetPosition")) p = o.State.Vec("TargetPosition");
             else if (!ctx.TryPosition(o.Owner, out p)) return;
-            var fwd = o.State.Has("Direction") ? o.State.Vec("Direction") : default(Vector2);
+            var fwd = ctx.AimOf(o.Owner) ?? (o.State.Has("Direction") ? o.State.Vec("Direction") : default(Vector2));
             if (V2.Len(fwd) > 1e-3f) p = p + V2.Norm(fwd) * o.Type.Single("Offset") * RookKit.Measured.CrushingOffsetScale;
             float r = o.Type.Single("Radius");
             float dmg = o.Type.Single("Damage") + (ctx.HasRite(o.Owner, d.RookSmashRite) ? d.RookSmashBonus : 0);

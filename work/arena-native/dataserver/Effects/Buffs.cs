@@ -59,6 +59,8 @@ namespace DataHost.Effects
         public CCFlags CC;
         public List<SpeedMod> Speed=new List<SpeedMod>();
         public double SlowFactor;                                // const default (wire value overrides)
+        public double MaxSlow; public RetailCurve SlowCurve;     // meter-driven slow curve (FrostDebuff: MaxSlow * SlowCurve(FrostFactor))
+        public double FrostSlowFor(double factor){if(MaxSlow<=0)return 0;double x=Math.Max(0,Math.Min(1,factor));return MaxSlow*(SlowCurve!=null&&SlowCurve.Keys.Length>=2?SlowCurve.Evaluate(x):x);}
         // Ticks component
         public bool HasTicks; public int TickCount; public double TickDuration; public bool TickOnImpact,DestroyAfterTicks; public RetailCurve TickCurve;
         public double Damage,Healing;
@@ -161,6 +163,10 @@ namespace DataHost.Effects
                 d.Gradual=t.Is("GradualSlow")||t.Is("GradualHaste");
                 if(t.Is("GradualSlow"))d.Speed.Add(new SpeedMod{Stack=ModStack.Multiplicative,FromSlowFactor=true,Why="GradualSlow"});
                 if(t.Is("Slow"))d.Speed.Add(new SpeedMod{Stack=ModStack.Multiplicative,FromSlowFactor=true,Why="Slow"});
+                else if(t.HasConst("MaxSlow")&&t.HasConst("SlowCurve")){
+                    d.MaxSlow=Num(t,"MaxSlow");try{d.SlowCurve=t.Curve("SlowCurve");}catch{d.SlowCurve=null;}
+                    if(d.MaxSlow>0)d.Speed.Add(new SpeedMod{Stack=ModStack.Multiplicative,FromSlowFactor=true,Why="SlowCurve"});
+                }
                 else if(t.HasConst("SlowFactor")&&!t.Is("GradualSlow"))d.Speed.Add(new SpeedMod{Stack=ModStack.Multiplicative,Value=1-Num(t,"SlowFactor"),Why="own SlowFactor"});
                 double h=Num(t,"HasteFactor");
                 bool curveHaste=t.Consts.Keys.Any(k=>k.EndsWith("HasteCurve"));
@@ -274,7 +280,8 @@ namespace DataHost.Effects
         public RetailType Applier;                  // spell object that applies (for Duration constants and the reapply predictor)
         public double? Duration;                    // explicit (e.g. replay mirror); else resolved from data
         public double? SlowFactor;                  // Slow's synced SlowFactor; else const
-        public double? HasteFactor;                 // applier-provided haste (SpringBuff); else const
+        public double? HasteFactor;                 // applier-provided haste (SpringBuff, FigureSkating on GlacialPrism); else const
+        public bool GradualHaste;                   // fade HasteFactor linearly over Duration (FigureSkating on GlacialPrism)
         public int? Stacks;
         public ReapplyMode? Mode;                   // override the predictor
     }
@@ -375,7 +382,7 @@ namespace DataHost.Effects
                 var ms=st.Get(StatNames.MovementSpeed)??st.Float(StatNames.MovementSpeed,3.75,StatNames.MovementSpeedPrecision);
                 b.Mods.Add(ms.Add(ModStack.MultiplicativeBaseAdd,ModValue.Float(hf.Value),0,b));
             }
-            if(b.Def.Gradual){b.GradualMods=new List<KeyValuePair<Modification,double>>();foreach(var m in b.Mods)if(m.State==StatNames.MovementSpeed&&(m.Stack==ModStack.Multiplicative||m.Stack==ModStack.MultiplicativeBaseAdd))b.GradualMods.Add(new KeyValuePair<Modification,double>(m,m.Value.F));}
+            if(b.Def.Gradual||r.GradualHaste){b.GradualMods=new List<KeyValuePair<Modification,double>>();foreach(var m in b.Mods)if(m.State==StatNames.MovementSpeed&&(m.Stack==ModStack.Multiplicative||m.Stack==ModStack.MultiplicativeBaseAdd))b.GradualMods.Add(new KeyValuePair<Modification,double>(m,m.Value.F));}
             if((b.Def.CC&CCFlags.MovementImpaired)!=0)b.Mods.Add(st.Flag(StatNames.IsMovementImpaired).Add(ModStack.Set,ModValue.Bool(true),0,b));
             if((b.Def.CC&CCFlags.Interrupted)!=0)b.Mods.Add(st.Flag(StatNames.IsInterrupted).Add(ModStack.Set,ModValue.Bool(true),0,b));
             if((b.Def.CC&CCFlags.RotationImpaired)!=0)b.Mods.Add(st.Flag(StatNames.IsRotationImpaired).Add(ModStack.Set,ModValue.Bool(true),0,b));

@@ -270,8 +270,10 @@ namespace DataHost.Kits.Jade
             d.Damage(ctx, o, target, dmg);
             d.Energy(ctx, o, o.Type.Single("EnergyGain"), target);
             bool surprise = o.Get("surprise", false);
-            if (surprise || (JadeKit.Measured.SnipeStunFromStealthCast && o.Get("stealthCast", false)))
-                d.Buff(ctx, o, target.Id, o.Type.TypeId("BuffType"), o.Type.Single("StunDuration") + (ctx.HasRite(o.Owner, d.SurpriseShotRite) ? d.SurpriseShot.Single("BaseBonusDuration") : 0) + (surprise ? d.SurpriseShotBuff.Single("BonusDuration") : 0), surprise ? "SurpriseShot" : "stealth cast");
+            // Replay census (v409+v410, 117/126 Snipe hits): Snipe always stuns characters for StunDuration (0.5 s);
+            // SurpriseShotUpgrade adds BaseBonusDuration (0.3 s -> 0.8 s), and consuming SurpriseShot buff adds BonusDuration (0.5 s -> 1.3 s).
+            if (d.IsCharacter(target))
+                d.Buff(ctx, o, target.Id, o.Type.TypeId("BuffType"), o.Type.Single("StunDuration") + (ctx.HasRite(o.Owner, d.SurpriseShotRite) ? d.SurpriseShot.Single("BaseBonusDuration") : 0) + (surprise ? d.SurpriseShotBuff.Single("BonusDuration") : 0), surprise ? "SurpriseShot" : "Snipe");
             if (ctx.HasRite(o.Owner, d.ShadowShotRite) && d.IsCharacter(target)) d.Heal(ctx, o, o.Owner, d.ShadowShot.Single("Healing"), "ShadowShot");
         }
     }

@@ -464,6 +464,12 @@ namespace DataHost.Kits.Jamila
         public TranceScript(JamilaData d) { this.d = d; }
         public override string[] Types { get { return new[] { "ShadowStalkTrance" }; } }
         public override string Mechanism { get { return "Trance counter; counter: ShadowStalkStealth + ShadowStalkImmaterialBuff (+CrimsonBlur haste, ShroudOfShadows fortify)"; } }
+        public override void OnNegated(IKitContext ctx, KitObject o, CharacterView attacker, KitHitInfo hit)
+        {
+            if (o.Get("triggered", false)) return;
+            o.Scratch["triggered"] = true;
+            ctx.Emit(new KitEffect { Kind = KitEffectKind.RemoveSelf, Source = o.Owner, Target = o.Id, Cause = o.Id, Note = KitRemoveReason.Triggered });
+        }
         public override void OnRemoved(IKitContext ctx, KitObject o, string reason)
         {
             if (!JamilaKit.Measured.TranceStealthOnCounter) return;

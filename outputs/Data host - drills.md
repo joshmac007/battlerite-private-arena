@@ -1,6 +1,6 @@
 # Data host - isolated per-ability drills
 
-Generated 2026-11-30T20:15:02 by `dataserver/bin/DrillRunner.exe` (sources `dataserver/Drills/`, build `build_drills.ps1`). Machine-readable: `Data host - drills.json`; live plan: `Data host - live drill plan.json`.
+Generated 2026-11-30T20:53:44 by `dataserver/bin/DrillRunner.exe` (sources `dataserver/Drills/`, build `build_drills.ps1`). Machine-readable: `Data host - drills.json`; live plan: `Data host - live drill plan.json`.
 
 Each scenario: one champion at a fixed open site facing +X, TutorialDummy targets that never act, a fresh `MatchSim`, expectations from retail constants (battlerites through `RiteLoadout.Effective`) and the measured rules in `specs/*.md`. `unknown` = no rule; only the observation is kept. Clock: 34 ms per tick (world clock), press on tick 5 after a 5-tick idle start. site -8,0; wall site -14,5 wall at +3.69. Dummy: TutorialDummy (1233344932), SpellCollisionRadius 0.6.
 
@@ -10,25 +10,25 @@ Each scenario: one champion at a fixed open site facing +X, TutorialDummy target
 | ---: | ---: | ---: | ---: |
 | 1500 | 1475 | 0 | 25 |
 
-Wire validity: 216083/216083 snapshot entries decoded over 121913 snapshots (0 failed).
+Wire validity: 216427/216427 snapshot entries decoded over 121919 snapshots (0 failed).
 
 Checks by kind:
 
 | check | pass | fail | unknown |
 | --- | ---: | ---: | ---: |
-| buff | 476 | 0 | 373 |
+| buff | 477 | 0 | 372 |
 | cast.rejected | 84 | 0 | 0 |
 | cast.release | 1390 | 0 | 26 |
 | cast.started | 1474 | 0 | 26 |
-| caster.displacement | 144 | 0 | 30 |
-| damage | 643 | 0 | 314 |
-| duration | 428 | 0 | 131 |
-| energy.final | 668 | 0 | 431 |
+| caster.displacement | 141 | 0 | 33 |
+| damage | 642 | 0 | 315 |
+| duration | 433 | 0 | 130 |
+| energy.final | 667 | 0 | 432 |
 | energy.release | 1390 | 0 | 26 |
 | heal | 36 | 0 | 15 |
 | hit | 702 | 0 | 397 |
 | hit.tick | 475 | 0 | 0 |
-| knockback | 144 | 0 | 111 |
+| knockback | 143 | 0 | 112 |
 | knockback.distance | 82 | 0 | 17 |
 | remove | 884 | 0 | 37 |
 | rite.trigger | 0 | 0 | 338 |
@@ -83,14 +83,14 @@ Checks by kind:
 
 Constants-only expectations that replays proved wrong were corrected in `Drills/Matrix.cs` (generic rules in the hit/cast model, per-object rules in `DrillMatrix.Correct`). Numbers still come from retail constants (object or rite); the evidence named in brackets is the replay source: library fixer (projectile walls, recast timing, chain presses, Varesh consume, Shifu per-hit knockback), kit fixer for the first 11 kits, newer-kits fixer for the other 17, and the `Data host - <Champion> kit gate.json` measured rules/findings.
 
-Corrected expectations: 549 in 262 scenarios.
+Corrected expectations: 551 in 267 scenarios.
 
 | evidence | corrected expectations |
 | --- | ---: |
-| newer-kits fixer (17 newer kits) | 225 |
+| newer-kits fixer (17 newer kits) | 220 |
 | kit fixer (first 11 kits) | 190 |
 | library fixer (projectile walls, recast timing, chain presses, Varesh, Shifu) | 96 |
-| kit gate report measured rules | 28 |
+| kit gate report measured rules | 35 |
 | data | 10 |
 
 <details><summary>Alysia (10 scenarios)</summary>
@@ -152,7 +152,7 @@ Corrected expectations: 549 in 262 scenarios.
 
 </details>
 
-<details><summary>Blossom (6 scenarios)</summary>
+<details><summary>Blossom (7 scenarios)</summary>
 
 - `Blossom.ThwackAbility.uncharged.EnemyCenter` knockback@enemy: yes -> no [kit fixer, first 11 kits (replays): light Thwack no knockback/slow]
 - `Blossom.ThwackAbility.uncharged.EnemyCenter` knockback.distance@enemy: 0.5+-0.35 -> dropped [kit fixer, first 11 kits (replays)]
@@ -162,6 +162,10 @@ Corrected expectations: 549 in 262 scenarios.
 - `Blossom.ThwackAbility.uncharged.EnemyEdge` knockback.distance@enemy: 0.5+-0.35 -> dropped [kit fixer, first 11 kits (replays)]
 - `Blossom.ThwackAbility.uncharged.EnemyEdge` buff:Slow@enemy: yes -> no [kit fixer, first 11 kits (replays): light Thwack no knockback/slow]
 - `Blossom.ThwackAbility.uncharged.EnemyEdge` duration:Slow@enemy: 1.5+-0.011 -> dropped [kit fixer, first 11 kits (replays): light Thwack no knockback/slow]
+- `Blossom.BoomBloomAbility.base.EnemyOut` hit@enemy: no -> yes [newer-kits fixer (replays): range-end BoomBloom detonation (Radius 2.65) hits the EnemyOut target]
+- `Blossom.BoomBloomAbility.base.EnemyOut` damage@enemy: 0+-0.51 -> unknown [newer-kits fixer (replays): range-end BoomBloom detonation (Radius 2.65) hits the EnemyOut target]
+- `Blossom.BoomBloomAbility.base.EnemyOut` knockback@enemy: no -> unknown [newer-kits fixer (replays): range-end BoomBloom detonation (Radius 2.65) hits the EnemyOut target]
+- `Blossom.BoomBloomAbility.base.EnemyOut` energy.final@caster: 0+-0.51 -> unknown [newer-kits fixer (replays): range-end BoomBloom detonation (Radius 2.65) hits the EnemyOut target]
 - `Blossom.BoomBloomAbility.base.EnemyBehindWall` hit@enemy: yes [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
 - `Blossom.BoomBloomAbility.base.EnemyBehindWall` hit.tick@enemy: t29+-1 [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
 - `Blossom.BoomBloomAbility.base.EnemyBehindWall` knockback.distance@enemy: 1+-0.35 -> unknown [rig: behind-wall dummy pose overlaps map geometry (MapCollisionRadius 0.6), knockback starts with a push-out]
@@ -297,20 +301,11 @@ Corrected expectations: 549 in 262 scenarios.
 
 </details>
 
-<details><summary>Jade (6 scenarios)</summary>
+<details><summary>Jade (3 scenarios)</summary>
 
-- `Jade.SnipeAbility.base.EnemyCenter` buff:Stun@enemy: yes -> no [newer-kits fixer (replays): Snipe stun only from a stealth cast / SurpriseShot]
-- `Jade.SnipeAbility.base.EnemyCenter` duration:Stun@enemy: 0.5+-0.011 -> dropped [newer-kits fixer (replays): Snipe stun only from a stealth cast / SurpriseShot]
-- `Jade.SnipeAbility.base.EnemyEdge` buff:Stun@enemy: yes -> no [newer-kits fixer (replays): Snipe stun only from a stealth cast / SurpriseShot]
-- `Jade.SnipeAbility.base.EnemyEdge` duration:Stun@enemy: 0.5+-0.011 -> dropped [newer-kits fixer (replays): Snipe stun only from a stealth cast / SurpriseShot]
 - `Jade.DisablingShotAbility.base.EnemyBehindWall` hit@enemy: unknown [evidence: library fixer, retail SoulBolt] (CollisionFlags 71, MapCollisionRadius 0.1)
-- `Jade.DeadlyFocusUpgrade.SnipeAbility.rite.EnemyCenter` buff:Stun@enemy: yes -> no [newer-kits fixer (replays): Snipe stun only from a stealth cast / SurpriseShot]
-- `Jade.DeadlyFocusUpgrade.SnipeAbility.rite.EnemyCenter` duration:Stun@enemy: 0.5+-0.011 -> dropped [newer-kits fixer (replays): Snipe stun only from a stealth cast / SurpriseShot]
 - `Jade.DeadlyFocusUpgrade.SnipeAbility.rite.EnemyCenter` damage@enemy: 38+-0.51 -> 43+-0.51 [newer-kits fixer (replays): rite constant DeadlyFocusBonusDamage]
-- `Jade.ShadowShotUpgrade.SnipeAbility.rite.EnemyCenter` buff:Stun@enemy: yes -> no [newer-kits fixer (replays): Snipe stun only from a stealth cast / SurpriseShot]
-- `Jade.ShadowShotUpgrade.SnipeAbility.rite.EnemyCenter` duration:Stun@enemy: 0.5+-0.011 -> dropped [newer-kits fixer (replays): Snipe stun only from a stealth cast / SurpriseShot]
-- `Jade.SurpriseShotUpgrade.SnipeAbility.rite.EnemyCenter` buff:Stun@enemy: yes -> unknown [newer-kits fixer (replays): Snipe stun only from a stealth cast / SurpriseShot]
-- `Jade.SurpriseShotUpgrade.SnipeAbility.rite.EnemyCenter` duration:Stun@enemy: 0.5+-0.011 -> unknown [newer-kits fixer (replays): Snipe stun only from a stealth cast / SurpriseShot]
+- `Jade.SurpriseShotUpgrade.SnipeAbility.rite.EnemyCenter` duration:Stun@enemy: 0.5+-0.011 -> 0.8+-0.011 [newer-kits fixer (replays): SurpriseShot adds BaseBonusDuration (0.3 s) to Snipe's base StunDuration (0.5 s)]
 
 </details>
 
@@ -345,7 +340,7 @@ Corrected expectations: 549 in 262 scenarios.
 
 </details>
 
-<details><summary>Jumong (29 scenarios)</summary>
+<details><summary>Jumong (35 scenarios)</summary>
 
 - `Jumong.HuntingArrowAbility.base.EnemyCenter` buff:SeekersMarkBuff@enemy: no [consumed, not applied: kit fixer / newer-kits fixer]
 - `Jumong.HuntingArrowAbility.base.EnemyEdge` buff:SeekersMarkBuff@enemy: no [consumed, not applied: kit fixer / newer-kits fixer]
@@ -375,6 +370,8 @@ Corrected expectations: 549 in 262 scenarios.
 - `Jumong.RainOfArrowsRecastAbility.recast.EnemyEdge` cast.started: unknown [evidence: newer-kits fixer, recasts needing a prior hit need a target]
 - `Jumong.RainOfArrowsRecastAbility.recast.EnemyOut` cast.started: unknown [evidence: newer-kits fixer, recasts needing a prior hit need a target]
 - `Jumong.RainOfArrowsRecastAbility.rage.EnemyCenter` cast.started: unknown [evidence: newer-kits fixer, recasts needing a prior hit need a target]
+- `Jumong.BearTrapAbility.base.EnemyCenter` energy.final@caster: 0+-0.51 -> 5+-0.51 [Jumong kit gate: BearTrap arms after ActivationTime 0.5 s, springs on the enemy dummy and grants EnergyGain 5]
+- `Jumong.BearTrapAbility.base.EnemyEdge` energy.final@caster: 0+-0.51 -> 5+-0.51 [Jumong kit gate: BearTrap arms after ActivationTime 0.5 s, springs on the enemy dummy and grants EnergyGain 5]
 - `Jumong.DragonSlayerAbility.ultimate.EnemyCenter` damage@enemy: 45+-0.51 [evidence: kit fixer, ImpactDamage/DamageList/MinDamage]
 - `Jumong.DragonSlayerAbility.ultimate.EnemyCenter` buff:Stun@enemy: yes -> no [newer-kits fixer (replays): DragonSlayer applies DragonSlayerStun, not BuffType2 Stun]
 - `Jumong.DragonSlayerAbility.ultimate.EnemyCenter` duration:Stun@enemy: 1.2+-0.011 -> dropped [newer-kits fixer (replays): DragonSlayer applies DragonSlayerStun, not BuffType2 Stun]
@@ -396,7 +393,11 @@ Corrected expectations: 549 in 262 scenarios.
 - `Jumong.DeadeyeUpgrade.DragonSlayerAbility.rite.EnemyCenter` damage@enemy: 45+-0.51 -> 50+-0.51 [Destiny kit gate: rite MinDamage adds to lerp(MinDamage, MaxDamage, 0) (ChargedBolt 9 with Power Attachment)]
 - `Jumong.DeadeyeUpgrade.DragonSlayerAbility.rite.EnemyCenter` buff:Stun@enemy: yes -> no [newer-kits fixer (replays): DragonSlayer applies DragonSlayerStun, not BuffType2 Stun]
 - `Jumong.DeadeyeUpgrade.DragonSlayerAbility.rite.EnemyCenter` duration:Stun@enemy: 1.2+-0.011 -> dropped [newer-kits fixer (replays): DragonSlayer applies DragonSlayerStun, not BuffType2 Stun]
+- `Jumong.DeadlyTrapUpgrade.BearTrapAbility.rite.EnemyCenter` energy.final@caster: 0+-0.51 -> 5+-0.51 [Jumong kit gate: BearTrap arms after ActivationTime 0.5 s, springs on the enemy dummy and grants EnergyGain 5]
 - `Jumong.DeathMarkUpgrade.HuntingArrowAbility.rite-kitwide.EnemyCenter` buff:SeekersMarkBuff@enemy: no [consumed, not applied: kit fixer / newer-kits fixer]
+- `Jumong.DisablingTrapUpgrade.BearTrapAbility.rite.EnemyCenter` energy.final@caster: 0+-0.51 -> 5+-0.51 [Jumong kit gate: BearTrap arms after ActivationTime 0.5 s, springs on the enemy dummy and grants EnergyGain 5]
+- `Jumong.MarkedPreyUpgrade.BearTrapAbility.rite.EnemyCenter` energy.final@caster: 0+-0.51 -> 5+-0.51 [Jumong kit gate: BearTrap arms after ActivationTime 0.5 s, springs on the enemy dummy and grants EnergyGain 5]
+- `Jumong.TrapperUpgrade.BearTrapAbility.rite.EnemyCenter` energy.final@caster: 0+-0.51 -> 5+-0.51 [Jumong kit gate: BearTrap arms after ActivationTime 0.5 s, springs on the enemy dummy and grants EnergyGain 5]
 
 </details>
 
@@ -438,8 +439,9 @@ Corrected expectations: 549 in 262 scenarios.
 
 </details>
 
-<details><summary>Pearl (1 scenarios)</summary>
+<details><summary>Pearl (2 scenarios)</summary>
 
+- `Pearl.OceanTideUpgrade.DiveAbility.rite.Self` caster.displacement: 4.2+-0.35 -> 5.5+-0.35 [Pearl kit gate: OceanTide spawns OceanSageWaterBarrierArea at the Dive landing, pushing Pearl out by KnockbackRange 1.3 m]
 - `Pearl.RipplingWatersUpgrade.VolatileWaterAbility.rite.EnemyCenter` damage@enemy: 18+-0.51 -> 15+-0.51 [newer-kits fixer (replays): RipplingWaters bonus needs a barrier crossing]
 
 </details>
@@ -790,20 +792,20 @@ Evidence: `replay` = the item (ability, cast object or rite) has v410/v409 repla
 | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
 | Alysia | AvalancheAbility | ability | Generic | Kits/Alysia | replay | 4 | 4 | 0 | 0 |
 | Alysia | ColdSnapAbility | ability | Throw | Kits/Alysia | replay | 4 | 4 | 0 | 0 |
-| Alysia | GlacialPrismAbility | ability | Generic | - | replay | 1 | 1 | 0 | 0 |
-| Alysia | IceBlockAbility | ability | Generic | - | replay | 2 | 2 | 0 | 0 |
+| Alysia | GlacialPrismAbility | ability | Generic | Kits/Alysia | replay | 1 | 1 | 0 | 0 |
+| Alysia | IceBlockAbility | ability | Generic | Kits/Alysia | replay | 2 | 2 | 0 | 0 |
 | Alysia | IceLanceAbility | ability | Projectile | Kits/Alysia | replay | 5 | 5 | 0 | 0 |
 | Alysia | PolarBarrierAbilityAlt | ability | Generic | - | replay | 3 | 3 | 0 | 0 |
 | Alysia | SnowboardAbility | ability | Travel | Kits/Alysia | replay | 3 | 3 | 0 | 0 |
 | Alysia | SnowConeAbility | ability | Channel | Kits/Alysia | replay | 4 | 4 | 0 | 0 |
 | Alysia | SplinterAbility | ability | Projectile | Kits/Alysia | replay | 4 | 4 | 0 | 0 |
 | Alysia | SplinterSecondAbility | ability | Projectile | Kits/Alysia | replay | 4 | 4 | 0 | 0 |
-| Alysia | ArcticBlastUpgrade | rite | Generic | - | drill-only | 1 | 1 | 0 | 0 |
+| Alysia | ArcticBlastUpgrade | rite | Generic | Kits/Alysia | drill-only | 1 | 1 | 0 | 0 |
 | Alysia | ArcticCloakUpgrade | rite | Throw | Kits/Alysia | replay | 1 | 1 | 0 | 0 |
 | Alysia | BlizzardUpgrade | rite | Throw | Kits/Alysia | drill-only | 1 | 1 | 0 | 0 |
 | Alysia | CryogenicLanceUpgrade | rite | Projectile | Kits/Alysia | drill-only | 1 | 1 | 0 | 0 |
-| Alysia | CrystallineLatticeUpgrade | rite | Generic | - | replay | 1 | 1 | 0 | 0 |
-| Alysia | FigureSkatingUpgrade | rite | Generic | - | replay | 1 | 1 | 0 | 0 |
+| Alysia | CrystallineLatticeUpgrade | rite | Generic | Kits/Alysia | replay | 1 | 1 | 0 | 0 |
+| Alysia | FigureSkatingUpgrade | rite | Generic | Kits/Alysia | replay | 1 | 1 | 0 | 0 |
 | Alysia | FractalUpgrade | rite | Projectile | Kits/Alysia | drill-only | 1 | 1 | 0 | 0 |
 | Alysia | FrostNovaUpgrade | rite | Travel | Kits/Alysia | drill-only | 1 | 1 | 0 | 0 |
 | Alysia | FrozenMuseUpgrade | rite | Projectile | Kits/Alysia | drill-only | 1 | 1 | 0 | 0 |

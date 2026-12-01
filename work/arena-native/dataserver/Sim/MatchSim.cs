@@ -169,6 +169,8 @@ namespace DataHost.Sim
         public int SpawnMs, RemoveAtMs = int.MaxValue, PierceSeen, RecastKey; public bool Dead, Silent;
         /// <summary>Owner-recipient applications already done by this object (once per object).</summary>
         public readonly HashSet<int> OwnerApplied = new HashSet<int>();
+        /// <summary>Characters already contacted by a Dash object (dedup across moving ticks).</summary>
+        public HashSet<EntityId> DashHits;
         public SimChampion Target;
         /// <summary>Non-champion object this buff is attached to (e.g. Swarm on Queen).</summary>
         public SimObject HostObject;
@@ -220,9 +222,20 @@ namespace DataHost.Sim
         public static void ResetKits() { foreach (var m in kitResets) { try { m.Invoke(null, null); } catch (Exception) { } } }
         static void RegisterResets(System.Reflection.Assembly asm)
         {
+            const System.Reflection.BindingFlags pubStatic = System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.DeclaredOnly;
             foreach (var t in asm.GetTypes())
-                foreach (var m in t.GetMethods(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.DeclaredOnly))
+            {
+                foreach (var m in t.GetMethods(pubStatic))
                     if (m.Name == "Reset" && m.GetParameters().Length == 0 && !kitResets.Contains(m)) kitResets.Add(m);
+                // Wire kit-exposed casting-state host hooks (JadeKit/IvaKit/DestinyKit.CastingAbility, IvaKit.CastingAbilityNow)
+                // only when unset so standalone replay gates keep their own hooks.
+                var fCast = t.GetField("CastingAbility", pubStatic);
+                if (fCast != null && fCast.FieldType == typeof(Func<DataHost.Kits.IKitContext, EntityId, int>) && fCast.GetValue(null) == null)
+                    fCast.SetValue(null, MatchSim.KitCastingAbility);
+                var fCastNow = t.GetField("CastingAbilityNow", pubStatic);
+                if (fCastNow != null && fCastNow.FieldType == typeof(Func<DataHost.Kits.IKitContext, EntityId, int>) && fCastNow.GetValue(null) == null)
+                    fCastNow.SetValue(null, MatchSim.KitCastingAbilityNow);
+            }
         }
         void LoadKitAssemblies()
         {
@@ -822,6 +835,7 @@ namespace DataHost.Sim
             }
         }
 
+
         // ------------------------------------------------------------------ casts
         /// <summary>Retail client intake for a press by champion c now (AbilitySystem.ClientIntake with the champion's current flags).</summary>
         public string ClientIntake(SimChampion c, int slot, bool ex, int tick)
@@ -935,7 +949,7 @@ namespace DataHost.Sim
             // SingleTarget cast-object wrappers (OtherSideSingleTarget -> OtherSideBuff, SwarmSingleTarget -> Swarm, BarrierSingleTarget -> Barrier,
             // InhibitorsGuardSingleTarget -> InhibitorsGuard, GlacialPrismSingleTarget -> GlacialPrism, TimeTravelSingleTarget -> TimeTravelFly, ...)
             // never reach the wire in retail; they resolve an ally/self target within MaxRange closest to the cursor and apply ApplyBuffType.
-            if (t.Is("SingleTarget"))
+            if (t.Is("SingleTarget") && KitRegistry.Get(t.Id) == null) // a kit-scripted SingleTarget (GlacialPrismSingleTargetScript) runs silently below
             {
                 var bt = t.TypeRef("ApplyBuffType");
                 if (bt != null && bt.Id != t.Id)
@@ -1067,13 +1081,30 @@ namespace DataHost.Sim
                 double life = SafeF(eff, "LifeTime", SafeF(eff, "Duration", 0));
                 bool kitOwned = life <= 0 && KitRegistry.Get(t.Id) != null;   // kit-owned objects with no lifetime (EvilClutch hand): the kit removes them; 10 s cap
                 o.RemoveAtMs = NowMs + (int)Math.Round((kitOwned ? 10.0 : Math.Max(life, 0.034)) * 1000);
-                Put(o.Net, "Position", cursor);
+                var spawnAt = cursor;
+                if (!positionIsStart)
+                {
+                    // Ground-placed generic cast objects (EvilClutch MinRange 2, Range 9.5; 35/35 retail spawns <= 9.50 m) clamp cursor to [MinRange, MaxRange/Range].
+                    double maxR = SafeF(eff, "MaxRange", SafeF(eff, "Range", 0));
+                    double minR = SafeF(eff, "MinRange", 0);
+                    if (maxR > 0)
+                    {
+                        var v = spawnAt - origin;
+                        float d = V2.Len(v);
+                        var dir = d > 1e-4f ? v * (1f / d) : aim;
+                        float cd = (float)Math.Max(minR, Math.Min(maxR, d));
+                        spawnAt = origin + dir * cd;
+                    }
+                }
+                Put(o.Net, "Position", spawnAt);
                 Gap("genericObject:" + t.Name);
-                // spawner objects (TrickShotSpawn): never reach the wire (v410: TrickShotSpawn is never sent).
-                // When the champion's kit scripts the spawner (TrickShotSpawnScript: StackedDeck + MirrorImage / ThePrestige clone volleys),
-                // run its OnSpawn silently with origin/aim/cursor; otherwise fall back to spawning every Projectile* constant.
+                // spawner objects (TrickShotSpawn) and scripted SingleTarget cast objects (GlacialPrismSingleTarget): never reach the wire.
+                // When the champion's kit scripts the spawner (TrickShotSpawnScript: StackedDeck + MirrorImage / ThePrestige clone volleys,
+                // or GlacialPrismSingleTargetScript: ally-targeted GlacialPrism/IceBlock), run its OnSpawn silently with origin/aim/cursor;
+                // otherwise fall back to spawning every Projectile* constant.
                 bool isSpawner = t.Consts.Values.Any(cst => cst.ValueType == "GameObjectTypeId" && cst.Owner.IsCharacterPath
-                    && cst.Name.StartsWith("Projectile", StringComparison.Ordinal) && t.TypeRef(cst.Name) != null && ProjectileDef.IsProjectileFamily(t.TypeRef(cst.Name)));
+                    && cst.Name.StartsWith("Projectile", StringComparison.Ordinal) && t.TypeRef(cst.Name) != null && ProjectileDef.IsProjectileFamily(t.TypeRef(cst.Name)))
+                    || (t.Is("SingleTarget") && KitRegistry.Get(t.Id) != null);
                 if (isSpawner)
                 {
                     if (KitRegistry.Get(t.Id) != null)
@@ -1617,7 +1648,17 @@ namespace DataHost.Sim
             if (dur <= 0 && category == "Buff" && bd.DestroyAfterDuration) { Gap("buffWithoutDuration:" + bt.Name); return null; }
             if (stacks.HasValue && bd.MaxStacks > 0) stacks = Math.Min(stacks.Value, bd.MaxStacks);
             var evs = new List<BuffEvent>();
-            var inst = Buffs.Apply(new ApplyRequest { Def = bd, Target = target, Owner = owner, AbilityType = abilityType, Applier = applier == bt ? null : applier, Duration = dur, SlowFactor = slowFactor, Stacks = stacks }, evs);
+            double? hasteFactor = null; bool gradualHaste = false;
+            if (owner != null && bt.HasConst("UpgradeSkating"))
+            {
+                int skId = bt.TypeId("UpgradeSkating");
+                if (skId != 0 && owner.Loadout.Has(skId))
+                {
+                    var sk = Data.Catalog.Get(skId);
+                    if (sk != null && sk.HasConst("HasteFactor")) { hasteFactor = sk.Float("HasteFactor", 0); gradualHaste = true; }
+                }
+            }
+            var inst = Buffs.Apply(new ApplyRequest { Def = bd, Target = target, Owner = owner, AbilityType = abilityType, Applier = applier == bt ? null : applier, Duration = dur, SlowFactor = slowFactor, HasteFactor = hasteFactor, GradualHaste = gradualHaste, Stacks = stacks }, evs);
             HandleList(evs, owner, category, spawnPos, health, aimDir);
             if (inst != null) initialDuration[inst] = inst.Duration;
             return inst;

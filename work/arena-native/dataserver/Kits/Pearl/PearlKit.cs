@@ -536,6 +536,12 @@ namespace DataHost.Kits.Pearl
         public TidalWaveScript(PearlData d) { this.d = d; }
         public override string[] Types { get { return new[] { "TidalWaveTrance" }; } }
         public override string Mechanism { get { return "Trance; trigger: enemies in Radius: Damage + knockback; EnergyGain; self Healing; Tsunami projectiles"; } }
+        public override void OnNegated(IKitContext ctx, KitObject o, CharacterView attacker, KitHitInfo hit)
+        {
+            if (o.Get("triggered", false)) return;
+            o.Scratch["triggered"] = true;
+            ctx.Emit(new KitEffect { Kind = KitEffectKind.RemoveSelf, Source = o.Owner, Target = o.Id, Cause = o.Id, Note = KitRemoveReason.Triggered });
+        }
         public override void OnRemoved(IKitContext ctx, KitObject o, string reason)
         {
             if (reason != KitRemoveReason.Blocked && reason != KitRemoveReason.Triggered) return;

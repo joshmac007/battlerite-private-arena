@@ -26,6 +26,7 @@ namespace DataHost.Sim
         sealed class KitHost : IKitContext, IKitWorld
         {
             readonly MatchSim sim; public readonly List<KitEffect> Out = new List<KitEffect>();
+            internal MatchSim Sim { get { return sim; } }
             public KitHost(MatchSim s) { sim = s; }
             public int NowMillis { get { return sim.NowMs; } }
             public IReadOnlyList<CharacterView> Characters { get { return sim.views; } }
@@ -72,6 +73,14 @@ namespace DataHost.Sim
                 return sim.CounterBuff(t, sim.ChampionOf(attacker)) != null;
             }
         }
+
+        internal static readonly Func<IKitContext, EntityId, int> KitCastingAbility = (ctx, id) =>
+        {
+            var h = ctx as KitHost;
+            var c = h == null ? null : h.Sim.ChampionOf(id);
+            return c != null && c.Fields.IsCasting ? c.Fields.CastingAbilityType : 0;
+        };
+        internal static readonly Func<IKitContext, EntityId, int> KitCastingAbilityNow = (ctx, id) => 0;
 
         KitHost kitHost;
         /// <summary>Timed shields from kit effects (FireWard): the unabsorbed part is removed when the shield's duration ends.</summary>
@@ -306,7 +315,18 @@ namespace DataHost.Sim
         }
         void KitTickBuffs()
         {
-            foreach (var kv in kitBuffs.ToList()) { if (!kv.Key.Alive) continue; KitRegistry.Get(kv.Key.Def.Id).OnTick(Ctx, kv.Value.Value); Flush(kv.Value.Key, kv.Key); }
+            foreach (var kv in kitBuffs.ToList())
+            {
+                if (!kv.Key.Alive) continue;
+                KitRegistry.Get(kv.Key.Def.Id).OnTick(Ctx, kv.Value.Value);
+                Flush(kv.Value.Key, kv.Key);
+                if (kv.Key.Alive && kv.Key.Def.MaxSlow > 0 && kv.Value.Value.State.Has("PredictedFrostFactor"))
+                {
+                    float ff = kv.Value.Value.State.Float("PredictedFrostFactor");
+                    Put(kv.Value.Key.Net, "FrostFactor", ff);
+                    Buffs.SetSlowFactor(kv.Key, kv.Key.Def.FrostSlowFor(ff));
+                }
+            }
         }
         void KitBuffRemoved(BuffInstance b, string why)
         {
@@ -420,7 +440,7 @@ namespace DataHost.Sim
                                         null, null, null, e.Duration > 0 ? (double?)e.Duration : null, slow ? (double?)e.Amount : null, e.Stacks > 0 ? (int?)e.Stacks : null);
                                     SimObject bo; if (bi != null && buffObjects.TryGetValue(bi, out bo))
                                     {
-                                        if (!slow && e.Amount != 0) foreach (var f in new[] { "ShieldAmount", "FrostFactor" }) if (bo.Net != null && bo.Net.Has(f)) { Put(bo.Net, f, e.Amount); var ko = KitObjectOf(bo); if (ko != null) ko.State[f] = e.Amount; break; }
+                                        if (!slow && e.Amount != 0) foreach (var f in new[] { "ShieldAmount", "FrostFactor" }) if (bo.Net != null && bo.Net.Has(f)) { Put(bo.Net, f, e.Amount); var ko = KitObjectOf(bo); if (ko != null) ko.State[f] = e.Amount; if (f == "FrostFactor" && bi.Def.MaxSlow > 0) Buffs.SetSlowFactor(bi, bi.Def.FrostSlowFor(e.Amount)); break; }
                                         if (e.Stacks > 0) Put(bo.Net, "Stacks", bi.Stacks);
                                         ApplyPayload(bo, e.Payload, type.Name);
                                     }
@@ -454,7 +474,7 @@ namespace DataHost.Sim
                         if (tgt != null) foreach (var b in Buffs.On(tgt).Where(x => x.Def.Id == e.TypeId).ToList()) RemoveBuff(b, e.Note ?? KitRemoveReason.Consumed);
                         break;
                     case KitEffectKind.Knockback:
-                        if (tgt != null && type != null && src != null && !tgt.Dead && !tgt.IsUnHitable)
+                        if (tgt != null && type != null && src != null && !tgt.Dead && (!tgt.IsUnHitable || tgt == src)) // own pushes still apply (OceanTide barrier at the Dive landing pushes Pearl out while the Dive buff is still on)
                         {
                             float lerp = 0; if (e.Payload != null && e.Payload.Has("LerpFactor")) lerp = e.Payload.Float("LerpFactor");
                             var d = Displacement.Knockback(DisplacementDef.For(type), NowMs, tgt.Position, e.Direction, e.Amount, e.Duration, lerp);

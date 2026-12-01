@@ -354,6 +354,23 @@ namespace DataHost.Kits.Jumong
         public BearTrapScript(JumongData d) { this.d = d; }
         public override string[] Types { get { return new[] { "BearTrap" }; } }
         public override string Mechanism { get { return "trap: armed after ActivationTime; first enemy within EnterRadius: Immobilize DebuffDuration + EnergyGain; DeadlyTrap/DisablingTrap/MarkedPrey"; } }
+        public override void OnTick(IKitContext ctx, KitObject o)
+        {
+            if (o.Get("sprung", false)) return;
+            if ((ctx.NowMillis - o.SpawnMillis) / 1000f < o.Type.Single("ActivationTime") - 0.0005f) return;
+            var at = o.State.Vec("Position"); float r = o.Type.Single("EnterRadius");
+            foreach (var c in ctx.Characters)
+            {
+                if (!JumongData.Enemy(c, o.Team) || !d.IsCharacter(c)) continue;
+                float dist = V2.Dist(JumongKit.Measured.TrapPostMove ? JumongData.PoseOf(ctx, c) : c.Position, at) - c.SpellCollisionRadius;
+                if (dist <= r + JumongKit.Measured.TrapExtraReach)
+                {
+                    o.Scratch["sprung"] = true;
+                    ctx.Emit(new KitEffect { Kind = KitEffectKind.RemoveSelf, Source = o.Owner, Target = o.Id, Cause = o.Id, Note = KitRemoveReason.Triggered });
+                    return;
+                }
+            }
+        }
         public override void OnRemoved(IKitContext ctx, KitObject o, string reason)
         {
             if (reason == KitRemoveReason.Removed || reason == KitRemoveReason.Duration) return;
