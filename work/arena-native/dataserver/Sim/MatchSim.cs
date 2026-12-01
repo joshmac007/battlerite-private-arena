@@ -169,6 +169,8 @@ namespace DataHost.Sim
         public int SpawnMs, RemoveAtMs = int.MaxValue, PierceSeen; public bool Dead, Silent;
         /// <summary>Owner-recipient applications already done by this object (once per object).</summary>
         public readonly HashSet<int> OwnerApplied = new HashSet<int>();
+        /// <summary>Characters already contacted by a Dash object (dedup across moving ticks).</summary>
+        public HashSet<EntityId> DashHits;
         public SimChampion Target;
     }
 
@@ -216,9 +218,20 @@ namespace DataHost.Sim
         public static void ResetKits() { foreach (var m in kitResets) { try { m.Invoke(null, null); } catch (Exception) { } } }
         static void RegisterResets(System.Reflection.Assembly asm)
         {
+            const System.Reflection.BindingFlags pubStatic = System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.DeclaredOnly;
             foreach (var t in asm.GetTypes())
-                foreach (var m in t.GetMethods(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.DeclaredOnly))
+            {
+                foreach (var m in t.GetMethods(pubStatic))
                     if (m.Name == "Reset" && m.GetParameters().Length == 0 && !kitResets.Contains(m)) kitResets.Add(m);
+                // Wire kit-exposed casting-state host hooks (JadeKit/IvaKit/DestinyKit.CastingAbility, IvaKit.CastingAbilityNow)
+                // only when unset so standalone replay gates keep their own hooks.
+                var fCast = t.GetField("CastingAbility", pubStatic);
+                if (fCast != null && fCast.FieldType == typeof(Func<DataHost.Kits.IKitContext, EntityId, int>) && fCast.GetValue(null) == null)
+                    fCast.SetValue(null, MatchSim.KitCastingAbility);
+                var fCastNow = t.GetField("CastingAbilityNow", pubStatic);
+                if (fCastNow != null && fCastNow.FieldType == typeof(Func<DataHost.Kits.IKitContext, EntityId, int>) && fCastNow.GetValue(null) == null)
+                    fCastNow.SetValue(null, MatchSim.KitCastingAbilityNow);
+            }
         }
         void LoadKitAssemblies()
         {
@@ -519,7 +532,14 @@ namespace DataHost.Sim
             var step = c.Motion.Step(NowMs, c.Position, Data.MoveMap);
             bool displaced = c.DisplacementNow != null;
             c.MotionFlags = displaced ? step.Flags : default(MotionFlags);
-            if (displaced && step.Remove)
+            bool dashRemovedByContact = false;
+            if (displaced && c.DisplacementNow.Def.Kind == DisplacementKind.Dash && c.DisplacementNow.Def.Radius > 0 && !c.DisplacementNow.ForcedStop
+                && (step.Phase == MotionPhase.Moving || (step.Remove && step.Reason == RemovalReason.Expired)))
+            {
+                var dashAfter = Positions == PositionSource.External && inp != null && inp.Position.HasValue ? inp.Position.Value : step.Position;
+                dashRemovedByContact = CheckDashContacts(c, c.DisplacementNow, before, dashAfter);
+            }
+            if (displaced && step.Remove && !dashRemovedByContact)
             {
                 if (Positions != PositionSource.External)
                 {
@@ -681,6 +701,64 @@ namespace DataHost.Sim
                 else if (World != null) World.Remove(c.DisplacementEntity);
                 c.DisplacementEntity = null;
             }
+        }
+
+        /// <summary>Swept dash-vs-character contact on segment <paramref name="before"/>→<paramref name="after"/> (reach = Radius + ForwardRange + target SpellCollisionRadius).
+        /// Reports hits via Hit() (which routes to kit OnHit for Rush, MoltenFist, DragonPalm, ShieldDash, Pinball, Intervene) and applies
+        /// DisplacementRule stop/hold/remove semantics. Returns true if the dash was removed by contact (so Move skips normal expiry FollowUp).</summary>
+        bool CheckDashContacts(SimChampion c, Displacement d, Vector2 before, Vector2 after)
+        {
+            var dashObj = Objects.FirstOrDefault(x => x.Kind == ObjKind.Displacement && !x.Dead && x.D == d);
+            if (dashObj == null) return false;
+            float reach = d.Def.Radius + d.Def.Type.Single("ForwardRange", 0);
+            bool allies = d.Def.Rule != null && d.Def.Rule.ContactAllies;
+            var ab = new Vector2(after.X - before.X, after.Y - before.Y);
+            float L2 = V2.Dot(ab, ab);
+            List<KeyValuePair<float, KeyValuePair<CharacterView, Vector2>>> hits = null;
+            for (int i = 0; i < views.Count; i++)
+            {
+                var v = views[i];
+                if (v.Id == d.Target || v.IsDead || v.IsUnHitable) continue;
+                if (!allies && v.Team == d.Team) continue;
+                if (dashObj.DashHits != null && dashObj.DashHits.Contains(v.Id)) continue;
+                float R = reach + v.SpellCollisionRadius;
+                float t = L2 > 0 ? Math.Max(0, Math.Min(1, V2.Dot(new Vector2(v.Position.X - before.X, v.Position.Y - before.Y), ab) / L2)) : 0;
+                var q = new Vector2(before.X + ab.X * t, before.Y + ab.Y * t);
+                if (V2.Dist(q, v.Position) > R) continue;
+                if (hits == null) hits = new List<KeyValuePair<float, KeyValuePair<CharacterView, Vector2>>>();
+                hits.Add(new KeyValuePair<float, KeyValuePair<CharacterView, Vector2>>(t, new KeyValuePair<CharacterView, Vector2>(v, q)));
+            }
+            if (hits == null) return false;
+            if (hits.Count > 1) hits.Sort((x, y) => x.Key.CompareTo(y.Key));
+            if (d.Def.Rule != null && d.Def.Rule.HoldUntilDuration) { d.Hold(NowMs); return false; }
+            if (dashObj.DashHits == null) dashObj.DashHits = new HashSet<EntityId>();
+            if (d.Def.IsPiercing)
+            {
+                for (int i = 0; i < hits.Count; i++)
+                {
+                    var v = hits[i].Value.Key;
+                    if (!dashObj.DashHits.Add(v.Id)) continue;
+                    Hit(dashObj, ChampionOf(v.Id), hits[i].Value.Value);
+                    if (dashObj.Dead || d.Removed) break;
+                }
+            }
+            else
+            {
+                var first = hits[0].Value;
+                dashObj.DashHits.Add(first.Key.Id);
+                Hit(dashObj, ChampionOf(first.Key.Id), first.Value);
+                if (!dashObj.Dead && !d.Removed && d.Def.Rule != null)
+                {
+                    if (d.Def.Rule.RemoveOnContact) { d.Remove(RemovalReason.Hit); RemoveDisplacementEntity(c); }
+                    else if (d.Def.Rule.ForcedStopOnContact) d.Stop(NowMs);
+                }
+            }
+            if (dashObj.Dead || (d.Removed && d.Removal == RemovalReason.Hit))
+            {
+                if (c.Motion.Active == d) { c.Motion.Step(NowMs, after, Data.MoveMap); c.MotionFlags = default(MotionFlags); }
+                return true;
+            }
+            return false;
         }
 
         // ------------------------------------------------------------------ casts
@@ -879,13 +957,30 @@ namespace DataHost.Sim
                 double life = SafeF(eff, "LifeTime", SafeF(eff, "Duration", 0));
                 bool kitOwned = life <= 0 && KitRegistry.Get(t.Id) != null;   // kit-owned objects with no lifetime (EvilClutch hand): the kit removes them; 10 s cap
                 o.RemoveAtMs = NowMs + (int)Math.Round((kitOwned ? 10.0 : Math.Max(life, 0.034)) * 1000);
-                Put(o.Net, "Position", cursor);
+                var spawnAt = cursor;
+                if (!positionIsStart)
+                {
+                    // Ground-placed generic cast objects (EvilClutch MinRange 2, Range 9.5; 35/35 retail spawns <= 9.50 m) clamp cursor to [MinRange, MaxRange/Range].
+                    double maxR = SafeF(eff, "MaxRange", SafeF(eff, "Range", 0));
+                    double minR = SafeF(eff, "MinRange", 0);
+                    if (maxR > 0)
+                    {
+                        var v = spawnAt - origin;
+                        float d = V2.Len(v);
+                        var dir = d > 1e-4f ? v * (1f / d) : aim;
+                        float cd = (float)Math.Max(minR, Math.Min(maxR, d));
+                        spawnAt = origin + dir * cd;
+                    }
+                }
+                Put(o.Net, "Position", spawnAt);
                 Gap("genericObject:" + t.Name);
-                // spawner objects (TrickShotSpawn): never reach the wire (v410: TrickShotSpawn is never sent).
-                // When the champion's kit scripts the spawner (TrickShotSpawnScript: StackedDeck + MirrorImage / ThePrestige clone volleys),
-                // run its OnSpawn silently with origin/aim/cursor; otherwise fall back to spawning every Projectile* constant.
+                // spawner objects (TrickShotSpawn) and scripted SingleTarget cast objects (GlacialPrismSingleTarget): never reach the wire.
+                // When the champion's kit scripts the spawner (TrickShotSpawnScript: StackedDeck + MirrorImage / ThePrestige clone volleys,
+                // or GlacialPrismSingleTargetScript: ally-targeted GlacialPrism/IceBlock), run its OnSpawn silently with origin/aim/cursor;
+                // otherwise fall back to spawning every Projectile* constant.
                 bool isSpawner = t.Consts.Values.Any(cst => cst.ValueType == "GameObjectTypeId" && cst.Owner.IsCharacterPath
-                    && cst.Name.StartsWith("Projectile", StringComparison.Ordinal) && t.TypeRef(cst.Name) != null && ProjectileDef.IsProjectileFamily(t.TypeRef(cst.Name)));
+                    && cst.Name.StartsWith("Projectile", StringComparison.Ordinal) && t.TypeRef(cst.Name) != null && ProjectileDef.IsProjectileFamily(t.TypeRef(cst.Name)))
+                    || (t.Is("SingleTarget") && KitRegistry.Get(t.Id) != null);
                 if (isSpawner)
                 {
                     if (KitRegistry.Get(t.Id) != null)
@@ -1088,6 +1183,11 @@ namespace DataHost.Sim
         {
             if (o.Dead) return;
             o.Dead = true;
+            if (o.Kind == ObjKind.Displacement && o.D != null && !o.D.Removed)
+            {
+                o.D.Remove(RemovalReason.Hit);
+                if (o.Target != null && o.Target.DisplacementEntity == o.Net) o.Target.DisplacementEntity = null;
+            }
             if (!silent) KitRemoved(o, why);
             if (o.Net != null && World != null) World.Remove(o.Net, silent ? null : RemovalPayloadFor(o, why));
             if (!silent) Emit(SimEventKind.Remove, o.Type.Name, o.Type.Id, o.Owner, o.Target, 0, why, o.Category, o.Net);
@@ -1364,7 +1464,17 @@ namespace DataHost.Sim
             if (dur <= 0 && category == "Buff" && bd.DestroyAfterDuration) { Gap("buffWithoutDuration:" + bt.Name); return null; }
             if (stacks.HasValue && bd.MaxStacks > 0) stacks = Math.Min(stacks.Value, bd.MaxStacks);
             var evs = new List<BuffEvent>();
-            var inst = Buffs.Apply(new ApplyRequest { Def = bd, Target = target, Owner = owner, AbilityType = abilityType, Applier = applier == bt ? null : applier, Duration = dur, SlowFactor = slowFactor, Stacks = stacks }, evs);
+            double? hasteFactor = null; bool gradualHaste = false;
+            if (owner != null && bt.HasConst("UpgradeSkating"))
+            {
+                int skId = bt.TypeId("UpgradeSkating");
+                if (skId != 0 && owner.Loadout.Has(skId))
+                {
+                    var sk = Data.Catalog.Get(skId);
+                    if (sk != null && sk.HasConst("HasteFactor")) { hasteFactor = sk.Float("HasteFactor", 0); gradualHaste = true; }
+                }
+            }
+            var inst = Buffs.Apply(new ApplyRequest { Def = bd, Target = target, Owner = owner, AbilityType = abilityType, Applier = applier == bt ? null : applier, Duration = dur, SlowFactor = slowFactor, HasteFactor = hasteFactor, GradualHaste = gradualHaste, Stacks = stacks }, evs);
             HandleList(evs, owner, category, spawnPos, health, aimDir);
             if (inst != null) initialDuration[inst] = inst.Duration;
             return inst;

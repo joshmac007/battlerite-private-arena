@@ -26,6 +26,7 @@ namespace DataHost.Sim
         sealed class KitHost : IKitContext, IKitWorld
         {
             readonly MatchSim sim; public readonly List<KitEffect> Out = new List<KitEffect>();
+            internal MatchSim Sim { get { return sim; } }
             public KitHost(MatchSim s) { sim = s; }
             public int NowMillis { get { return sim.NowMs; } }
             public IReadOnlyList<CharacterView> Characters { get { return sim.views; } }
@@ -72,6 +73,14 @@ namespace DataHost.Sim
                 return sim.CounterBuff(t, sim.ChampionOf(attacker)) != null;
             }
         }
+
+        internal static readonly Func<IKitContext, EntityId, int> KitCastingAbility = (ctx, id) =>
+        {
+            var h = ctx as KitHost;
+            var c = h == null ? null : h.Sim.ChampionOf(id);
+            return c != null && c.Fields.IsCasting ? c.Fields.CastingAbilityType : 0;
+        };
+        internal static readonly Func<IKitContext, EntityId, int> KitCastingAbilityNow = (ctx, id) => 0;
 
         KitHost kitHost;
         /// <summary>Timed shields from kit effects (FireWard): the unabsorbed part is removed when the shield's duration ends.</summary>
@@ -271,7 +280,18 @@ namespace DataHost.Sim
         }
         void KitTickBuffs()
         {
-            foreach (var kv in kitBuffs.ToList()) { if (!kv.Key.Alive) continue; KitRegistry.Get(kv.Key.Def.Id).OnTick(Ctx, kv.Value.Value); Flush(kv.Value.Key, kv.Key); }
+            foreach (var kv in kitBuffs.ToList())
+            {
+                if (!kv.Key.Alive) continue;
+                KitRegistry.Get(kv.Key.Def.Id).OnTick(Ctx, kv.Value.Value);
+                Flush(kv.Value.Key, kv.Key);
+                if (kv.Key.Alive && kv.Key.Def.MaxSlow > 0 && kv.Value.Value.State.Has("PredictedFrostFactor"))
+                {
+                    float ff = kv.Value.Value.State.Float("PredictedFrostFactor");
+                    Put(kv.Value.Key.Net, "FrostFactor", ff);
+                    Buffs.SetSlowFactor(kv.Key, kv.Key.Def.FrostSlowFor(ff));
+                }
+            }
         }
         void KitBuffRemoved(BuffInstance b, string why)
         {
@@ -373,7 +393,7 @@ namespace DataHost.Sim
                                 null, null, null, e.Duration > 0 ? (double?)e.Duration : null, slow ? (double?)e.Amount : null, e.Stacks > 0 ? (int?)e.Stacks : null);
                             SimObject bo; if (bi != null && buffObjects.TryGetValue(bi, out bo))
                             {
-                                if (!slow && e.Amount != 0) foreach (var f in new[] { "ShieldAmount", "FrostFactor" }) if (bo.Net != null && bo.Net.Has(f)) { Put(bo.Net, f, e.Amount); var ko = KitObjectOf(bo); if (ko != null) ko.State[f] = e.Amount; break; }
+                                if (!slow && e.Amount != 0) foreach (var f in new[] { "ShieldAmount", "FrostFactor" }) if (bo.Net != null && bo.Net.Has(f)) { Put(bo.Net, f, e.Amount); var ko = KitObjectOf(bo); if (ko != null) ko.State[f] = e.Amount; if (f == "FrostFactor" && bi.Def.MaxSlow > 0) Buffs.SetSlowFactor(bi, bi.Def.FrostSlowFor(e.Amount)); break; }
                                 if (e.Stacks > 0) Put(bo.Net, "Stacks", bi.Stacks);
                                 ApplyPayload(bo, e.Payload, type.Name);
                             }
@@ -399,10 +419,19 @@ namespace DataHost.Sim
                         if (type != null && src != null)
                         {
                             var dir = V2.Len(e.Direction) > 1e-4f ? V2.Norm(e.Direction) : src.Aim;
-                            // a kit-given TargetPosition is the spawn's cursor (throw landing point: Trapper's second trap 1.85 m on)
-                            var cursor = e.Payload != null && e.Payload.Has("TargetPosition") && e.Payload["TargetPosition"] is Vector2 ? e.Payload.Vec("TargetPosition") : e.Position + dir * src.AimLength;
+                            // a kit-given TargetPosition is the spawn's cursor (throw landing point: Trapper's second trap 1.85 m on).
+                            // Stationary area/generic follow-ups (BoomBloom, LesserBoomBloom, TreeOfLife, trail AreaSpell, SunlightAreaSpell)
+                            // pass their world spawn point in e.Position without TargetPosition: keep cursor at e.Position rather than projecting AimLength forward.
+                            bool hasTarget = e.Payload != null && e.Payload.Has("TargetPosition") && e.Payload["TargetPosition"] is Vector2;
+                            bool isDisp = DisplacementDef.IsDisplacement(type);
+                            bool atOrigin = !hasTarget && !ProjectileDef.IsProjectileFamily(type) && !DataHost.Strikes.ThrowDef.IsThrow(type) && !isDisp;
+                            Vector2 originPos = isDisp && V2.Len(e.Position) < 1e-6f ? (tgt ?? src).Position : e.Position;
+                            var cursor = hasTarget ? e.Payload.Vec("TargetPosition")
+                                : atOrigin ? e.Position
+                                : isDisp ? originPos + (e.Note == "rebound" ? -dir : dir) * (e.Amount > 0 ? e.Amount : src.AimLength)
+                                : e.Position + dir * src.AimLength;
                             // KitEffectKind.Spawn.Position is already the wire StartPosition (includes SpawnOffset; see HOST-CONTRACT.md)
-                            var so = Spawn(type, src, e.AbilityType != 0 ? e.AbilityType : (cause != null ? cause.AbilityType : 0), e.Position, dir, cursor, "FollowUp", tgt,
+                            var so = Spawn(type, src, e.AbilityType != 0 ? e.AbilityType : (cause != null ? cause.AbilityType : 0), originPos, dir, cursor, "FollowUp", tgt,
                                 positionIsStart: true, durationOverride: e.Duration > 0 ? (double?)e.Duration : null,
                                 spawnPos: type.Is(BuffCatalog.BuffTemplateId) ? (Vector2?)e.Position : null,
                                 health: type.Is(BuffCatalog.BuffTemplateId) && e.Amount > 0 ? (float?)e.Amount : null,
