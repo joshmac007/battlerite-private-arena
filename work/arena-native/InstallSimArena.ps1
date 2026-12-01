@@ -45,4 +45,4 @@ $hashes=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'kit-sim/hashes.json')
 foreach($item in $hashes.psobject.Properties){
     if((Get-PrivateFileDigest (Join-Path $sim $item.Name)) -ne $item.Value){throw "Sim host file did not install correctly: $($item.Name)"}
 }
-Write-Output 'Sim Arena is installed. The host opens Host 1v1.cmd, Host 2v2.cmd or Host 3v3.cmd. Friends open Join Sim Arena.cmd.'
+Write-Output 'Sim Arena is installed.'

@@ -1,19 +1,29 @@
-Sim Arena test build for Windows
+BATTLERITE SIM ARENA - START HERE
 
-This private Battlerite build runs Arena matches on Mount Araz - Day with the data-driven private server: any of the 28 champions, with battlerites, in 1v1, 2v2 or 3v3. It is separate from Team Arena: install it to its own folder. This is a development build.
+You need: Battlerite installed and updated in Steam, and Hamachi (vpn.net) joined to the same network as your friends.
 
-Install
-Extract the entire ZIP to its own folder outside Steam, then run Install Sim Arena.cmd. Each player needs their own Steam installation of Battlerite build 25058153. Setup copies the game to a separate private client (about 2.5 GB). Keep the extracted folder after installation.
+1. Extract this whole ZIP into its own folder OUTSIDE Steam (for example C:\Battlerite Sim Arena).
+2. Double-click "Battlerite Sim Arena.cmd".
+   The first time, it copies your game into a private copy (about 2.5 GB, a few minutes). Your Steam install is not changed.
+3. Pick from the menu:
+     1-3  Host a 1v1 / 2v2 / 3v3  (one person hosts)
+     4    Join a friend
 
-Host
-Open Host 1v1.cmd (or Host 2v2.cmd / Host 3v3.cmd). Choose the IPv4 address your friend can reach (LAN, or your VPN adapter such as Tailscale, ZeroTier or Radmin). Pick a champion and up to five battlerites for every seat: seat 1 is you, the next seats are the players in the order they join (odd seats team 1, even seats team 2). Press Enter at the battlerite prompt for the champion's default loadout. Your game opens and joins first; then send the printed BRA@ invite. The match starts when every seat is connected. Keep the host game open.
+HOSTING
+- Say Yes to the firewall question the first time (Windows asks for permission once).
+- Your Hamachi address (25.x.x.x) is picked automatically.
+- Pick a champion and battlerites for each seat (Enter = default battlerites). Seat 1 is you; the other seats fill in the order friends join. Odd seats are team 1, even seats team 2.
+- Your game opens and an invite like BRA@25.1.2.3:54373 is copied to your clipboard. Send it to your friends.
+- Keep your game open. Closing it ends the match.
 
-Join
-Open Join Sim Arena.cmd and paste the invite. The host needs UDP port 54373 reachable from the other players (allow MixedArenaHost.exe through Windows Firewall when asked; on a VPN no router setup is needed). Logs are stored under private/sessions.
+JOINING
+- Copy the invite the host sent you, open "Battlerite Sim Arena.cmd", choose 4 and press Enter.
 
-Matches
-90-second rounds, then a shrinking sudden-death zone. Eliminate the enemy team to win a round; first to three rounds wins the match. To play again, relaunch the host and rejoin.
+Matches: 90-second rounds, first to 3 wins. To play again, pick from the menu again.
 
-Custom lineup without prompts: Host 1v1.cmd -Roster "Jade+GunslingerUpgrade,Croak" (champions in join order, battlerites joined with +, retail names from champion-roster.json; spaces are ignored).
+IF IT WON'T CONNECT
+- In Hamachi, right-click the host and choose Ping. If the ping fails, it is Hamachi or the firewall, not the game.
+- Logs are in the "private\sessions" folder. Send them to the host.
 
-See FRIEND-PLAY.md for what has been verified and the known limits.
+WINDOWS SECURITY WARNING
+This is an unsigned hobby build that copies and patches a private copy of the game, which some antivirus checks flag as a false positive. Only run it if you got it directly from the person who built it.

@@ -16,10 +16,10 @@ $client=Join-Path $private 'client'
 $server=Join-Path $private 'server-sim'
 $game=Join-Path $client 'Battlerite.exe'
 $hostExe=Join-Path $server 'MixedArenaHost.exe'
-if(!(Test-Path -LiteralPath $game)){throw 'Run Install Sim Arena.cmd before playing.'}
+if(!(Test-Path -LiteralPath $game)){throw 'Not installed yet. Open Battlerite Sim Arena.cmd to install.'}
 $rawAddress=$Address
 if($Mode -eq 'Host'){
-    if(!(Test-Path -LiteralPath $hostExe)){throw 'The sim host is missing. Run Install Sim Arena.cmd again.'}
+    if(!(Test-Path -LiteralPath $hostExe)){throw 'The sim host is missing. Choose Reinstall / repair in Battlerite Sim Arena.cmd.'}
     $local=@(foreach($adapter in [Net.NetworkInformation.NetworkInterface]::GetAllNetworkInterfaces()){
         if($adapter.OperationalStatus -ne 'Up'){continue}
         foreach($endpoint in $adapter.GetIPProperties().UnicastAddresses){
@@ -116,7 +116,10 @@ try{
         while(!$player.HasExited -and !$arenaProcess.HasExited -and !(Select-String -LiteralPath $log -Pattern '^Seat 1/' -Quiet)){Start-Sleep -Milliseconds 200}
         if(!$arenaProcess.HasExited -and !$player.HasExited){
             $invite='BRA@'+$ip.IPAddressToString+':'+$Port
-            Write-Host "Send this invite to the other player(s): $invite   (UDP port $Port must be reachable)"
+            try{Set-Clipboard -Value $invite;$copied=' (copied to your clipboard)'}catch{$copied=''}
+            Write-Host ''
+            Write-Host "Send this invite to your friends${copied}: $invite" -ForegroundColor Green
+            Write-Host 'They open Battlerite Sim Arena.cmd, choose Join and paste it. Keep your game open; closing it ends the match.'
             Set-Content -LiteralPath (Join-Path $private 'sim-invite.txt') -Value $invite -Encoding ASCII
         }
     }
