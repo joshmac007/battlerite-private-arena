@@ -456,6 +456,39 @@ namespace DataHost.Drills
                 if (pc > 0 && s.Pre.All(x => x.Kind != "energy")) s.Pre.Add(new DrillPre { Kind = "energy", Who = "caster", Value = s.CasterEnergy });
             }
             if (s.Pre.Any(x => x.Kind == "energy")) s.Pre.First(x => x.Kind == "energy").Value = s.CasterEnergy;
+            if (recastItem && it.Recast.Trigger == RecastTrigger.Removal)
+            {
+                // Removal-triggered anchor projectiles (SpiritGuide, SoulTransfer): open when the projectile ends (hit or range end)
+                RetailType pco = null; var src = chainList.LastOrDefault(); if (src != null) Cat.TryGet(src.CastObject, out pco);
+                if (pco != null && ProjectileDef.IsProjectileFamily(pco))
+                {
+                    var ppd = ProjectileDef.For(pco);
+                    float sp = (float)SafeF(lo.Effective(pco), "Speed", ppd.Speed);
+                    float rdist = s.HasEnemy ? Math.Min(V2.Dist(s.EnemyPos, s.CasterPos), ppd.SyncedRange) : ppd.SyncedRange;
+                    int fl = sp > 0 ? (int)Math.Ceiling(rdist / sp * 1000 / MsPerTick) + 2 : 10;
+                    t = Math.Max(t, prefixRelease + fl);
+                    idle = (t + SendDelayTicks - 1) - lastEnd + 1;
+                }
+            }
+            if (recastItem && it.Recast.Trigger == RecastTrigger.TravelEnd && it.Recast.DynamicEnd)
+            {
+                // Dynamic-end piercing dash (ElusiveStrikeCharged + QuickStrikeUpgrade): opens at dash end only when it touched an enemy
+                RetailType pco = null; var src = chainList.LastOrDefault(); if (src != null) Cat.TryGet(src.CastObject, out pco);
+                if (!s.HasEnemy && pco != null && DisplacementDef.IsDisplacement(pco))
+                {
+                    var dd = DisplacementDef.For(pco);
+                    s.HasEnemy = true; s.EnemyPos = s.CasterPos + fwd * Math.Max(1.5f, dd.Range * 0.5f);
+                }
+            }
+            if (recastItem && it.Recast.Trigger == RecastTrigger.Counter)
+            {
+                // Counter / directional-shield recasts (TimeBenderBuff, Parry+Riposte, Bulwark+ShieldBash, Gust+Puff, ArcaneBarrier+ArcaneBarrage,
+                // Sunrise+Daybreak, WujuReform+Return): open only when the buff negates an incoming attack. Trigger with an enemy projectile.
+                if (!s.HasEnemy) { s.HasEnemy = true; s.EnemyPos = s.CasterPos + fwd * 15f; }
+                s.Pre.Add(new DrillPre { Kind = "counterTrigger", Who = "enemy", Value = prefixRelease + 1 });
+                t = Math.Max(t, prefixRelease + 4);
+                idle = (t + SendDelayTicks - 1) - lastEnd + 1;
+            }
             if (recastItem && it.Recast.Trigger == RecastTrigger.Hit)
             {
                 // a Hit-triggered recast opens only when the source object hits someone (kit fixers: Raigon AerialStrike, ShenRao Relocate, Jamila

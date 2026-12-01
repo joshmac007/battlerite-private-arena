@@ -270,8 +270,18 @@ static class DrillRunner
             // 2 ticks after the offline press). A sent press reaches the sim SendDelayTicks later; while one is in flight the client
             // (which already predicts that cast) sends nothing else.
             var inFlight = new List<KeyValuePair<int, DrillPress>>();
+            var counterTrig = s.Pre.FirstOrDefault(x => x.Kind == "counterTrigger");
             for (int t = 1; t <= s.Ticks; t++)
             {
+                if (counterTrig != null && enemy != null && t == (int)Math.Round(counterTrig.Value))
+                {
+                    var proj = data.Catalog.Find("Fireball");
+                    if (proj != null)
+                    {
+                        var dir = new Vector2(-1, 0);
+                        sim.Spawn(proj, enemy, 0, caster.Position + new Vector2(1.2f, 0), dir, caster.Position, "CastObject", null, positionIsStart: true);
+                    }
+                }
                 var inp = new SeatInput { Aim = new Vector2(1, 0), AimLength = Math.Max(1, s.Distance) };
                 var sendNow = new List<DrillPress>();
                 var arrive = new List<DrillPress>();

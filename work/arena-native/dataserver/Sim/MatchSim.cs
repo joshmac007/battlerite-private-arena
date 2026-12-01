@@ -166,7 +166,7 @@ namespace DataHost.Sim
         public ObjKind Kind; public RetailType Type; public EffectiveType Eff; public SimChampion Owner; public int AbilityType; public string Category;
         public Entity Net; public EntityId Id;
         public Projectile P; public Melee M; public Throw T; public AreaObject A; public PBAoE B; public BuffInstance Buff; public Displacement D;
-        public int SpawnMs, RemoveAtMs = int.MaxValue, PierceSeen; public bool Dead, Silent;
+        public int SpawnMs, RemoveAtMs = int.MaxValue, PierceSeen, RecastKey; public bool Dead, Silent;
         /// <summary>Owner-recipient applications already done by this object (once per object).</summary>
         public readonly HashSet<int> OwnerApplied = new HashSet<int>();
         public SimChampion Target;
@@ -274,6 +274,9 @@ namespace DataHost.Sim
         readonly List<BuffEvent> buffEvents = new List<BuffEvent>();
         readonly Dictionary<BuffInstance, SuddenDeathTicker> suddenDeath = new Dictionary<BuffInstance, SuddenDeathTicker>();
         readonly Dictionary<string, Entity> recastEntities = new Dictionary<string, Entity>();
+        readonly HashSet<BuffInstance> counterRecastOpened = new HashSet<BuffInstance>();
+        readonly HashSet<Displacement> dashTouchedEnemy = new HashSet<Displacement>();
+        int nextRecastSourceKey;
 
         public PositionSource Positions;
         public MatchSim(SimData data)
@@ -499,6 +502,7 @@ namespace DataHost.Sim
                     if (!c.V.IsDead) c.V.Die(now);
                     c.Dead = true; c.Stats.Flag(StatNames.IsDead).Base = ModValue.Bool(true);
                     c.Pipe.Interrupt(tick, "dead");
+                    DrainCastEvents(c);
                     buffEvents.Clear(); Buffs.RemoveAllOn(c, RemoveReason.TargetDied, buffEvents); HandleBuffEvents(null, null);
                     Emit(SimEventKind.Death, c.Type.Name, c.Type.Id, c, null);
                     DropSoulOrb(c);
@@ -519,6 +523,11 @@ namespace DataHost.Sim
             var step = c.Motion.Step(NowMs, c.Position, Data.MoveMap);
             bool displaced = c.DisplacementNow != null;
             c.MotionFlags = displaced ? step.Flags : default(MotionFlags);
+            if (displaced && c.DisplacementNow.Def.Kind == DisplacementKind.Dash && c.DisplacementNow.Def.IsPiercing)
+            {
+                Vector2 endPos = Positions == PositionSource.External && inp != null && inp.Position.HasValue ? inp.Position.Value : step.Position;
+                TrackDashEnemyTouch(c, c.DisplacementNow, before, endPos);
+            }
             if (displaced && step.Remove)
             {
                 if (Positions != PositionSource.External)
@@ -527,9 +536,24 @@ namespace DataHost.Sim
                     // (e.g. CelestialSplit / SunriseFly arrival AOE).
                     c.Position = step.Position; c.Walk.Position = c.Position; c.Walk.Velocity = new Vector2(0, 0);
                 }
-                var ended = c.DisplacementNow; RemoveDisplacementEntity(c); c.MotionFlags = default(MotionFlags);
+                var ended = c.DisplacementNow;
+                var dashObj = c.DisplacementEntity != null ? Objects.FirstOrDefault(x => x.Net == c.DisplacementEntity) : Objects.FirstOrDefault(x => x.D == ended);
+                int dashAbility = dashObj != null ? dashObj.AbilityType : 0;
+                RemoveDisplacementEntity(c); c.MotionFlags = default(MotionFlags);
                 var follow = ended.Def.Type.TypeRef("SpellType");
                 var ownerC = ChampionOf(ended.Owner);
+                bool touched = dashTouchedEnemy.Remove(ended);
+                // Dynamic-end piercing dashes (ElusiveStrikeCharged/Extended, ElusiveStrikeWall2/Extended + QuickStrikeUpgrade):
+                // open recast on actual dash end only when the dash touched an enemy and did not bounce into a wall or get interrupted.
+                if (ended.Def.Kind == DisplacementKind.Dash && ownerC != null && !ownerC.Dead && dashAbility != 0 && touched
+                    && ended.Removal == RemovalReason.Expired && !step.WallHit)
+                {
+                    var ad = ownerC.Lib.Get(dashAbility);
+                    if (ad != null)
+                        foreach (var spec in ownerC.Cast.RecastSpecsFor(ad).ToList())
+                            if (spec.Trigger == RecastTrigger.TravelEnd && spec.DynamicEnd)
+                            { ownerC.Cast.OpenRecastWindow(spec, Tick, null, 0, NowMs); DrainCastEvents(ownerC); }
+                }
                 // TravelBuff projectile SpellTypes (BlackArrow -> BlackArrowProjectile) spawn on the travel's spawn tick, not on end.
                 if (follow != null && ownerC != null && ended.Def.Kind != DisplacementKind.Knockback
                     && !(ended.Def.Kind == DisplacementKind.Travel && ProjectileDef.IsProjectileFamily(follow)))
@@ -672,6 +696,22 @@ namespace DataHost.Sim
             if (V2.Dist(before, c.Position) > 1e-3f) c.WasMoving = true;
         }
 
+        void TrackDashEnemyTouch(SimChampion mover, Displacement d, Vector2 a, Vector2 b)
+        {
+            if (dashTouchedEnemy.Contains(d)) return;
+            float r = d.Def.Radius > 0 ? d.Def.Radius : mover.SpellRadius;
+            foreach (var e in Champions)
+            {
+                if (e.Team == mover.Team || e.Dead || e.IsUnHitable) continue;
+                if (DataHost.Strikes.RetailGeometry.ThickLine(e.PrevPosition, e.SpellRadius, a, b, r, false)
+                    || DataHost.Strikes.RetailGeometry.ThickLine(e.Position, e.SpellRadius, a, b, r, false))
+                {
+                    dashTouchedEnemy.Add(d);
+                    return;
+                }
+            }
+        }
+
         void RemoveDisplacementEntity(SimChampion c)
         {
             if (c.DisplacementEntity != null)
@@ -727,9 +767,16 @@ namespace DataHost.Sim
                 MovementControlled = c.MotionFlags.IsMovementControlled, Dead = c.Dead, Moving = moving, Energy = c.Energy, WorldMs = NowMs };
             c.Fields = c.Pipe.Step(Tick, f);
             c.MoveFraction = c.Pipe.MovementFraction;
-            for (; c.EventCursor < c.Pipe.Events.Count; c.EventCursor++)
+            DrainCastEvents(c);
+            c.PressLog.RemoveAll(kv => kv.Key < Tick - 12);
+        }
+
+        void DrainCastEvents(SimChampion c)
+        {
+            if (c == null || c.Pipe == null) return;
+            while (c.EventCursor < c.Pipe.Events.Count)
             {
-                var e = c.Pipe.Events[c.EventCursor];
+                var e = c.Pipe.Events[c.EventCursor++];
                 string an = e.Ability == null ? null : e.Ability.Name; int aid = e.Ability == null ? 0 : e.Ability.TypeId;
                 switch (e.Kind)
                 {
@@ -758,7 +805,6 @@ namespace DataHost.Sim
                         Emit(SimEventKind.Rejected, an, aid, c, null, 0, e.Reason); Gap("castRejected:" + e.Reason + ":" + an); break;
                 }
             }
-            c.PressLog.RemoveAll(kv => kv.Key < Tick - 12);
         }
 
         /// <summary>Route the released cast object by template.</summary>
@@ -776,7 +822,8 @@ namespace DataHost.Sim
         /// <summary>Spawn any object type with the matching component. origin = owner pose (or final StartPosition when
         /// <paramref name="positionIsStart"/> is true, e.g. KitEffectKind.Spawn which already includes SpawnOffset).</summary>
         public SimObject Spawn(RetailType t, SimChampion owner, int abilityType, Vector2 origin, Vector2 aim, Vector2 cursor, string category, SimChampion target,
-            bool positionIsStart = false, double? durationOverride = null, Vector2? spawnPos = null, float? health = null, Vector2? aimDir = null)
+            bool positionIsStart = false, double? durationOverride = null, Vector2? spawnPos = null, float? health = null, Vector2? aimDir = null,
+            EntityId firedFrom = default(EntityId), bool isBounce = false)
         {
             // Recastable cast-object wrappers (Jumong RainOfArrowsRecast -> RainOfArrowsThrow, RainOfArrowStormRecast -> RainOfArrowStormThrow,
             // BlackArrowRecast -> BlackArrow, SteadyShotRecast -> SteadyShot) never reach the wire in retail (0 wire spawns across all v409
@@ -784,7 +831,7 @@ namespace DataHost.Sim
             if (t.Is("Recastable"))
             {
                 var inner = t.TypeRef("CastObject");
-                if (inner != null && inner.Id != t.Id) return Spawn(inner, owner, abilityType, origin, aim, cursor, category, target);
+                if (inner != null && inner.Id != t.Id) return Spawn(inner, owner, abilityType, origin, aim, cursor, category, target, positionIsStart, durationOverride, spawnPos, health, aimDir, firedFrom, isBounce);
             }
             var eff = owner.Loadout.Effective(t);
             var o = new SimObject { Type = t, Eff = eff, Owner = owner, AbilityType = abilityType, Category = category, SpawnMs = NowMs, Target = target };
@@ -815,6 +862,17 @@ namespace DataHost.Sim
                         : eff.IsModified("Range") ? (float)eff.Derived("Range", -def.SpawnOffset.Y) : def.SyncedRange;
                     o.P = Projectile.FromSynced(def, o.Id, ownerId, owner.Team, start, aim, range, NowMs);
                     Put(o.Net, "StartPosition", start); Put(o.Net, "Direction", aim); Put(o.Net, "Range", range);
+                    if (!firedFrom.IsNone)
+                    {
+                        o.P.State["FiredFrom"] = firedFrom;
+                        var ffc = ChampionOf(firedFrom);
+                        if (ffc != null) Put(o.Net, "FiredFrom", ffc.Net);
+                    }
+                    if (def.Template == ProjectileTemplate.Bouncing && def.BounceDelay > 0 && isBounce)
+                    {
+                        o.P.BeginBounceHold(start, aim);
+                        Put(o.Net, "IsDelayingBounce", true);
+                    }
                 }
                 o.P.Tick(this);   // spawn tick: age 0
             }
@@ -908,6 +966,25 @@ namespace DataHost.Sim
             Objects.Add(o);
             Emit(SimEventKind.Spawn, t.Name, t.Id, owner, target, 0, null, category, o.Net);
             ApplyRechargeBuff(o);
+            // Living summon objects that declare their own RecastAbility + RecastBuff (e.g. Pestilus Queen -> QueenRecastBuff:
+            // 187/187 Queen spawns open QueenRecastBuff on the spawn tick and close it on Queen removal if unused).
+            // Non-Living objects like Zander PortalArea only grant PortalRecastBuff when an illusion enters (6/6 with IllusionHideBuff).
+            if (owner != null && !owner.Dead && t.Is("Living") && !t.Is("Recastable"))
+            {
+                bool isDirectCastObj = false;
+                if (abilityType != 0) { var ad = owner.Lib.Get(abilityType); if (ad != null && ad.CastObject == t.Id) isDirectCastObj = true; }
+                if (!isDirectCastObj)
+                {
+                    var objRecast = RecastSpec.FromObject(t, abilityType);
+                    if (objRecast != null && objRecast.BuffType != 0 && objRecast.Trigger != RecastTrigger.Counter)
+                    {
+                        o.RecastKey = ++nextRecastSourceKey;
+                        double? rDur = durationOverride ?? (t.HasConst("Duration") ? (double?)SafeF(eff, "Duration", objRecast.Duration) : null);
+                        owner.Cast.OpenRecastWindow(objRecast, Tick, rDur, o.RecastKey, NowMs);
+                        DrainCastEvents(owner);
+                    }
+                }
+            }
             KitSpawn(o, origin, aim, cursor);
             if (o.Kind == ObjKind.Melee && o.M != null) foreach (var h in o.M.TargetsHit) Hit(o, ChampionOf(h), o.M.Position);
             // TravelBuff with a Projectile SpellType (Jumong BlackArrow -> BlackArrowProjectile): spawns on the travel's spawn tick
@@ -1022,18 +1099,41 @@ namespace DataHost.Sim
             {
                 case ObjKind.Projectile:
                     {
+                        bool wasDelaying = o.P.State.Bool("IsDelayingBounce");
+                        if (wasDelaying && o.P.Def.BounceDelay > 0 && (NowMs - o.P.SpawnMillis) / 1000f + 1e-4f >= o.P.Def.BounceDelay)
+                        {
+                            // At the end of BounceDelay (MalevolentSpiritSecond: 184/199 match FiredFrom pose, 124/199 re-aim at target),
+                            // update StartPosition to FiredFrom's current pre-move pose and re-aim Direction at the bounce target.
+                            var ffc = ChampionOf(o.P.State.Id("FiredFrom"));
+                            Vector2 bStart = ffc != null ? ffc.PrevPosition : o.P.StartPosition;
+                            Vector2 bDir = o.P.Direction;
+                            if (o.Target != null && !o.Target.Dead && !o.Target.IsUnHitable)
+                            {
+                                var to = o.Target.PrevPosition - bStart;
+                                if (V2.Len(to) > 1e-4f) bDir = V2.Norm(to);
+                            }
+                            o.P.SetBounceLeg(bStart, bDir);
+                        }
                         var rm = o.P.Tick(this);
+                        if (wasDelaying && !o.P.State.Bool("IsDelayingBounce"))
+                        {
+                            Put(o.Net, "IsDelayingBounce", false);
+                            Put(o.Net, "StartPosition", o.P.StartPosition);
+                            Put(o.Net, "Direction", o.P.Direction);
+                        }
                         for (; o.PierceSeen < o.P.PierceHits.Count; o.PierceSeen++) Hit(o, ChampionOf(o.P.PierceHits[o.PierceSeen]), o.P.Position);
                         if (rm != null)
                         {
+                            bool negated = false;
                             if (rm.Kind == RemovalKind.Hit)
                             {
                                 var tgt = ChampionOf(rm.Target);
-                                if (Hit(o, tgt, o.P.Position) && tgt != null && tgt.Team != o.Owner.Team) SpawnHookDash(o, tgt, null);
+                                if (Hit(o, tgt, o.P.Position)) { if (tgt != null && tgt.Team != o.Owner.Team) SpawnHookDash(o, tgt, null); }
+                                else if (tgt != null) negated = true;
                             }
                             else if (rm.Kind == RemovalKind.Wall) SpawnHookDash(o, null, rm.WallPoint);
                             if (o.P.Def.Template == ProjectileTemplate.AOE) Splash(o, o.P.Position);
-                            Kill(o, rm.Kind.ToString());
+                            Kill(o, negated ? "Negated" : rm.Kind.ToString());
                         }
                         else Put(o.Net, "Position", o.P.Position);
                         break;
@@ -1088,6 +1188,13 @@ namespace DataHost.Sim
         {
             if (o.Dead) return;
             o.Dead = true;
+            if (!silent && o.RecastKey != 0 && o.Owner != null) { o.Owner.Cast.CloseRecastByKey(o.RecastKey, Tick, why ?? "removed"); DrainCastEvents(o.Owner); }
+            if (!silent && o.Kind == ObjKind.Projectile && o.Owner != null && !o.Owner.Dead && o.AbilityType != 0
+                && why != "removed" && why != "interrupted" && why != "Negated" && why != "Destroyed")
+            {
+                o.Owner.Cast.NotifyRemoval(o.AbilityType, Tick, NowMs);
+                DrainCastEvents(o.Owner);
+            }
             if (!silent) KitRemoved(o, why);
             if (o.Net != null && World != null) World.Remove(o.Net, silent ? null : RemovalPayloadFor(o, why));
             if (!silent) Emit(SimEventKind.Remove, o.Type.Name, o.Type.Id, o.Owner, o.Target, 0, why, o.Category, o.Net);
@@ -1415,6 +1522,24 @@ namespace DataHost.Sim
                             buffObjects[b] = o;
                             Emit(SimEventKind.Spawn, b.Def.Name, b.Def.Id, o.Owner, target, b.Duration, null, o.Category, o.Net);
                             if (b.Def.Name == "SuddenDeathDebuff") suddenDeath[b] = SuddenDeathTicker.FromRetail(b.Def.Type);
+                            // Buffs that declare their own RecastAbility + RecastBuff (InfestingBuff -> RecastBuff 54/54, BrainBug -> BrainBugRecastBuff,
+                            // WrathOfTheTiger -> RecastBuff, JawsBuff -> JawsRecastBuff) open their recast window on spawn and close it on removal.
+                            if (o.Owner != null && !o.Owner.Dead)
+                            {
+                                bool isDirectCastObj = false;
+                                if (b.AbilityType != 0) { var ad = o.Owner.Lib.Get(b.AbilityType); if (ad != null && ad.CastObject == b.Def.Id) isDirectCastObj = true; }
+                                if (!isDirectCastObj)
+                                {
+                                    var bRecast = RecastSpec.FromObject(b.Def.Type, b.AbilityType);
+                                    if (bRecast != null && bRecast.BuffType != 0 && bRecast.Trigger != RecastTrigger.Counter)
+                                    {
+                                        o.RecastKey = ++nextRecastSourceKey;
+                                        double? bDur = b.Duration > 0 ? (double?)b.Duration : null;
+                                        o.Owner.Cast.OpenRecastWindow(bRecast, Tick, bDur, o.RecastKey, NowMs);
+                                        DrainCastEvents(o.Owner);
+                                    }
+                                }
+                            }
                             KitBuffSpawned(b, o, spawnPos, aimDir);
                             break;
                         }
@@ -1422,8 +1547,10 @@ namespace DataHost.Sim
                         { SimObject o; if (buffObjects.TryGetValue(b, out o)) Put(o.Net, "Duration", (float)b.Duration); break; }
                     case BuffEventKind.Removed:
                         {
+                            counterRecastOpened.Remove(b);
                             SimObject o; if (!buffObjects.TryGetValue(b, out o)) break;
                             buffObjects.Remove(b);
+                            if (o.RecastKey != 0 && o.Owner != null) { o.Owner.Cast.CloseRecastByKey(o.RecastKey, Tick, ev.Reason.ToString()); DrainCastEvents(o.Owner); }
                             string kr; KitBuffRemoved(b, removalReasons.TryGetValue(b, out kr) ? kr : ev.Reason.ToString());
                             if (o.Net != null && World != null) World.Remove(o.Net, BuffRemovalPayload(b, ev));
                             Emit(SimEventKind.Remove, b.Def.Name, b.Def.Id, o.Owner, target, 0, ev.Reason.ToString(), o.Category, o.Net);
