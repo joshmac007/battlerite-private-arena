@@ -365,17 +365,53 @@ namespace DataHost.Sim
                         if (tgt != null) { tgt.V.AddShield(e.Amount); if (buff != null) shieldByBuff[buff] = new KeyValuePair<SimChampion, double>(tgt, e.Amount); else if (e.Duration > 0) shieldExpiry.Add(new KeyValuePair<SimChampion, double[]>(tgt, new double[] { e.Amount, NowMs + e.Duration * 1000 })); }
                         break;
                     case KitEffectKind.ApplyBuff:
-                        if (tgt != null && type != null && src != null)
+                        if (type != null && src != null)
                         {
-                            var applier = cause != null ? cause.Type : null;
-                            bool slow = (e.Note == "Slow" || e.Note == "slow") && e.Amount > 0;
-                            var bi = ApplyBuff(type, src, tgt, e.AbilityType != 0 ? e.AbilityType : (cause != null ? cause.AbilityType : 0), applier, applier != null ? src.Loadout.Effective(applier) : null, "Buff",
-                                null, null, null, e.Duration > 0 ? (double?)e.Duration : null, slow ? (double?)e.Amount : null, e.Stacks > 0 ? (int?)e.Stacks : null);
-                            SimObject bo; if (bi != null && buffObjects.TryGetValue(bi, out bo))
+                            int ab = e.AbilityType != 0 ? e.AbilityType : (cause != null ? cause.AbilityType : 0);
+                            if (tgt != null)
                             {
-                                if (!slow && e.Amount != 0) foreach (var f in new[] { "ShieldAmount", "FrostFactor" }) if (bo.Net != null && bo.Net.Has(f)) { Put(bo.Net, f, e.Amount); var ko = KitObjectOf(bo); if (ko != null) ko.State[f] = e.Amount; break; }
-                                if (e.Stacks > 0) Put(bo.Net, "Stacks", bi.Stacks);
-                                ApplyPayload(bo, e.Payload, type.Name);
+                                // TravelBuff / Dash buffs applied by kit scripts (e.g. PortalAreaScript -> PortalBuff) must install a Displacement.
+                                if (DisplacementDef.IsDisplacement(type) && !type.Is(DisplacementDef.KnockbackId))
+                                {
+                                    var so = Spawn(type, src, ab, tgt.Position, tgt.Aim, tgt.Position + tgt.Aim * tgt.AimLength, "Buff", tgt,
+                                        positionIsStart: true, durationOverride: e.Duration > 0 ? (double?)e.Duration : null);
+                                    if (so != null && !so.Dead) ApplyPayload(so, e.Payload, type.Name);
+                                }
+                                else
+                                {
+                                    var applier = cause != null ? cause.Type : null;
+                                    bool slow = (e.Note == "Slow" || e.Note == "slow") && e.Amount > 0;
+                                    var bi = ApplyBuff(type, src, tgt, ab, applier, applier != null ? src.Loadout.Effective(applier) : null, "Buff",
+                                        null, null, null, e.Duration > 0 ? (double?)e.Duration : null, slow ? (double?)e.Amount : null, e.Stacks > 0 ? (int?)e.Stacks : null);
+                                    SimObject bo; if (bi != null && buffObjects.TryGetValue(bi, out bo))
+                                    {
+                                        if (!slow && e.Amount != 0) foreach (var f in new[] { "ShieldAmount", "FrostFactor" }) if (bo.Net != null && bo.Net.Has(f)) { Put(bo.Net, f, e.Amount); var ko = KitObjectOf(bo); if (ko != null) ko.State[f] = e.Amount; break; }
+                                        if (e.Stacks > 0) Put(bo.Net, "Stacks", bi.Stacks);
+                                        ApplyPayload(bo, e.Payload, type.Name);
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                // Buffs applied to non-champion SimObjects (e.g. SwarmQueen -> Swarm on Queen summon).
+                                var hostObj = ObjectById(e.Target);
+                                if (hostObj != null && !hostObj.Dead && !type.Is("RecastBuff"))
+                                {
+                                    double dur = e.Duration > 0 ? e.Duration : type.Float("Duration", 1);
+                                    var bo = new SimObject { Kind = ObjKind.Generic, Type = type, Eff = src.Loadout.Effective(type), Owner = src, AbilityType = ab, Category = "Buff", SpawnMs = NowMs, HostObject = hostObj };
+                                    bo.RemoveAtMs = NowMs + (int)Math.Round(Math.Max(dur, 0.034) * 1000);
+                                    bo.Net = NewEntity(type, src);
+                                    bo.Id = bo.Net != null ? new EntityId(bo.Net.Index, bo.Net.Generation) : new EntityId(2000 + ++nextBuffLocalId, 1);
+                                    Put(bo.Net, "Owner", src.Net); Put(bo.Net, "OriginalOwner", src.Net); Put(bo.Net, "Target", hostObj.Net);
+                                    Put(bo.Net, "Team", src.Team); Put(bo.Net, "Duration", (float)dur); Put(bo.Net, "ServerCreateTime", NowMs / 1000f);
+                                    if (ab != 0) PutType(bo.Net, "AbilityType", ab);
+                                    Objects.Add(bo);
+                                    Emit(SimEventKind.Spawn, type.Name, type.Id, src, null, dur, null, "Buff", bo.Net);
+                                    KitSpawn(bo);
+                                    var ko = KitObjectOf(bo);
+                                    if (ko != null) { ko.Target = hostObj.Id; ko.State["Duration"] = (float)dur; }
+                                    ApplyPayload(bo, e.Payload, type.Name);
+                                }
                             }
                         }
                         break;
@@ -383,7 +419,7 @@ namespace DataHost.Sim
                         if (tgt != null) foreach (var b in Buffs.On(tgt).Where(x => x.Def.Id == e.TypeId).ToList()) RemoveBuff(b, e.Note ?? KitRemoveReason.Consumed);
                         break;
                     case KitEffectKind.Knockback:
-                        if (tgt != null && type != null && src != null && !tgt.Dead)
+                        if (tgt != null && type != null && src != null && !tgt.Dead && !tgt.IsUnHitable)
                         {
                             float lerp = 0; if (e.Payload != null && e.Payload.Has("LerpFactor")) lerp = e.Payload.Float("LerpFactor");
                             var d = Displacement.Knockback(DisplacementDef.For(type), NowMs, tgt.Position, e.Direction, e.Amount, e.Duration, lerp);
@@ -399,12 +435,28 @@ namespace DataHost.Sim
                         if (type != null && src != null)
                         {
                             var dir = V2.Len(e.Direction) > 1e-4f ? V2.Norm(e.Direction) : src.Aim;
-                            // a kit-given TargetPosition is the spawn's cursor (throw landing point: Trapper's second trap 1.85 m on)
-                            var cursor = e.Payload != null && e.Payload.Has("TargetPosition") && e.Payload["TargetPosition"] is Vector2 ? e.Payload.Vec("TargetPosition") : e.Position + dir * src.AimLength;
+                            var origin = e.Position;
+                            // a kit-given TargetPosition is the spawn's cursor (throw landing point: Trapper's second trap 1.85 m on);
+                            // placed non-directed objects (PortalArea, WindStrikeGale, Queen, areas) spawn at e.Position rather than + aim * AimLength;
+                            // displacement rebounds spawned with zero e.Position (MoltenFistLaunch) originate at the mover's pose toward mover aim.
+                            Vector2 cursor;
+                            if (e.Payload != null && e.Payload.Has("TargetPosition") && e.Payload["TargetPosition"] is Vector2)
+                                cursor = e.Payload.Vec("TargetPosition");
+                            else if (DisplacementDef.IsDisplacement(type) && V2.Len(e.Position) < 1e-4f)
+                            {
+                                var mover = tgt ?? src;
+                                origin = mover.Position;
+                                var mdir = V2.Len(mover.Aim) > 1e-4f ? V2.Norm(mover.Aim) : dir;
+                                cursor = origin + mdir * mover.AimLength;
+                            }
+                            else if (!ProjectileDef.IsProjectileFamily(type) && !DataHost.Strikes.ThrowDef.IsThrow(type) && !DisplacementDef.IsDisplacement(type))
+                                cursor = e.Position;
+                            else
+                                cursor = e.Position + dir * src.AimLength;
                             // KitEffectKind.Spawn.Position is already the wire StartPosition (includes SpawnOffset; see HOST-CONTRACT.md)
-                            var so = Spawn(type, src, e.AbilityType != 0 ? e.AbilityType : (cause != null ? cause.AbilityType : 0), e.Position, dir, cursor, "FollowUp", tgt,
+                            var so = Spawn(type, src, e.AbilityType != 0 ? e.AbilityType : (cause != null ? cause.AbilityType : 0), origin, dir, cursor, "FollowUp", tgt,
                                 positionIsStart: true, durationOverride: e.Duration > 0 ? (double?)e.Duration : null,
-                                spawnPos: type.Is(BuffCatalog.BuffTemplateId) ? (Vector2?)e.Position : null,
+                                spawnPos: type.Is(BuffCatalog.BuffTemplateId) ? (Vector2?)origin : null,
                                 health: type.Is(BuffCatalog.BuffTemplateId) && e.Amount > 0 ? (float?)e.Amount : null,
                                 aimDir: type.Is(BuffCatalog.BuffTemplateId) && V2.Len(e.Direction) > 1e-4f ? (Vector2?)dir : null);
                             if (so != null && !so.Dead)

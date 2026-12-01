@@ -85,12 +85,16 @@ namespace DataHost.Movement
 
         static DisplacementRules()
         {
-            Register(new DisplacementRule { Name = "Intervene", ForcedStopOnContact = true, ContactAllies = true,
-                Note = "UseMinRange clamp [DashMinRange 4, Range 6] and Duration*D/Range come from data; ForcedStop on ally/enemy contact; spell-collider block (payload 1826388739) is an external event." });
+            foreach (var n in new[] { "Intervene", "InterveneExtended" })
+                Register(new DisplacementRule { Name = n, ForcedStopOnContact = true, ContactAllies = true,
+                    Note = "UseMinRange clamp [DashMinRange 4, Range 6] and Duration*D/Range come from data; ForcedStop on enemy contact, ally favor on ally contact without stopping; spell-collider block (payload 1826388739) is an external event." });
+            Register(new DisplacementRule { Name = "Crusade", ContactAllies = true,
+                Note = "EX Intervene piercing dash; ally favor on ally contact, piercing damage/slow on enemies." });
             Register(new DisplacementRule { Name = "DragonPalm", ForcedStopOnContact = true, SpawnOnContact = new[] { "DragonPalmKnockbackWall" },
                 Note = "ForcedStop on hit, spawns its KnockbackType (DragonPalmKnockbackWall) on the enemy." });
-            Register(new DisplacementRule { Name = "MoltenFist", RemoveOnContact = true, SpawnOnContact = new[] { "MoltenFistLaunch@owner", "Knockback" },
-                Note = "Removed on first champion hit (payload -462451296); MoltenFistLaunch rebound on the dasher, 0.55 s Knockback on the enemy." });
+            foreach (var n in new[] { "MoltenFist", "MoltenFistMachPunch" })
+                Register(new DisplacementRule { Name = n, RemoveOnContact = true, SpawnOnContact = new[] { "MoltenFistLaunch@owner", "Knockback" },
+                    Note = "Removed on first champion hit (payload -462451296); MoltenFistLaunch rebound on the dasher, 0.55 s Knockback on the enemy." });
             foreach (var n in new[] { "Rush", "RookBall", "RookBallLast" })
                 Register(new DisplacementRule { Name = n, NoPostWait = true, Note = "Removed at Duration; PostWaitTime 0.2 is not held (v409 removal ages)." });
             Register(new DisplacementRule { Name = "Retribution", HoldUntilDuration = true, Note = "Stops on contact/terrain, removal still at Duration (DestroyAfterDuration)." });
@@ -114,8 +118,8 @@ namespace DataHost.Movement
                     UsePostCastOnWallHit, IsPiercing, LerpBetweenCurves, IsCurveTravel;
         public TravelOptions PreOptions, Options, PostOptions;
         public MotionCurve Curve, Curve2;
-        /// <summary>The object's own MapCollisionRadius state (Dash MapCollision component) and SpellCollision Radius.</summary>
-        public float ObjectMapRadius, Radius;
+        /// <summary>The object's own MapCollisionRadius state (Dash MapCollision component) and SpellCollision Radius / EnemyRadius / ForwardRange.</summary>
+        public float ObjectMapRadius, Radius, EnemyRadius, ForwardRange;
         public int InterruptType;
         public DisplacementRule Rule;
 
@@ -173,6 +177,8 @@ namespace DataHost.Movement
             RetailState s;
             d.ObjectMapRadius = t.TryState("MapCollisionRadius", out s) ? (float)s.DefaultFloat : 0.6f;
             d.Radius = t.Single("Radius", 0);
+            d.EnemyRadius = t.Single("EnemyRadius", 0);
+            d.ForwardRange = t.Single("ForwardRange", 0);
             d.InterruptType = t.Enum("InterruptType").Value;
             d.Rule = DisplacementRules.For(t.Name);
             cache[t.Id] = d;
@@ -529,6 +535,8 @@ namespace DataHost.Movement
             Active = d;
             return old;
         }
+        /// <summary>Clear the active displacement when a kit script removes its own displacement entity early (e.g. MoltenFist DashHit).</summary>
+        public void Clear() { Active = null; }
         public DisplacementStep Step(int nowMillis, Vector2 pos, IMovementMap map)
         {
             if (Active == null) return new DisplacementStep { Position = pos, Phase = MotionPhase.Removed };

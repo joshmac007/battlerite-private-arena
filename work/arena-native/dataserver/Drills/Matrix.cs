@@ -798,6 +798,8 @@ namespace DataHost.Drills
                         Set(s, "knockback", "enemy", e => { e.Bool = false; e.Unknown = false; }, KF + ": light Thwack no knockback/slow"); Drop(s, "knockback.distance", "enemy", KF);
                         foreach (var e in Match(s, "buff:*", "enemy").Where(x => x.Check.Contains("Slow"))) SetBuff(s, e.Check.Substring(5), "enemy", false, KF + ": light Thwack no knockback/slow");
                     }
+                    if (ab == "BoomBloomAbility" && s.Target == TargetKind.EnemyOut)
+                        SetHit(s, "enemy", true, NF + ": range-end BoomBloom detonation (Radius 2.65) hits the EnemyOut target");
                     break;
                 case "Croak":
                     if (ab.StartsWith("BladeStrikeCharged")) SetBuff(s, "NewCamouflage", "caster", false, NF + ": NewCamouflage is a reference, not applied on hit");

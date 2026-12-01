@@ -239,6 +239,12 @@ namespace DataHost.Kits.Thorn
             int p = o.Get("pending", 0); if (p <= 0) return;
             o.Scratch["pending"] = 0; Fire(ctx, o, p);
         }
+        public override void OnRemoved(IKitContext ctx, KitObject o, string reason)
+        {
+            if (reason == KitRemoveReason.Interrupted) return;
+            int p = o.Get("pending", 0); if (p <= 0) return;
+            o.Scratch["pending"] = 0; Fire(ctx, o, p);
+        }
         void Fire(IKitContext ctx, KitObject o, int fire)
         {
             var proj = o.Type.TypeRef("ProjectileType");

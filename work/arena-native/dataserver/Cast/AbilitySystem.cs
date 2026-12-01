@@ -692,8 +692,10 @@ public sealed class AbilitySystem {
             if (why != null && !p.Seeded) {
                 if (tick - p.Tick < Model.BufferTicks && (why == "postcast" || why == "gcd" || why == "casting" || why == "channeling")) continue; // keep buffered
                 // [verified] a press that reaches the server before the cooldown is ready (the client predicts its own clock) waits for it:
-                // the v410 recording seat's held SoulBolt presses 1-3 ticks early start on the ready tick (MatchGate recordedSeatPressRecVsSim)
-                if (why == "cooldown" && Model.BufferCooldownTicks > 0 && CooldownReady(p.Slot, d) - p.Tick <= Model.BufferCooldownTicks) continue;
+                // the v410 recording seat's held SoulBolt presses 1-3 ticks early start on the ready tick (MatchGate recordedSeatPressRecVsSim);
+                // high-latency seats (L > 2, e.g. L=4 training Fireball presses 6-9 ticks early) need proportionally more buffer slack.
+                int bufCd = Model.BufferCooldownTicks > 0 ? Model.BufferCooldownTicks + Math.Max(0, Model.LatencyCompTicks - 2) * 2 : 0;
+                if (why == "cooldown" && bufCd > 0 && CooldownReady(p.Slot, d) - tick <= bufCd) continue;
                 Log(CastEventKind.Rejected, tick, p.Slot, d, why); pending.RemoveAt(i--); continue;
             }
             if (why != null) Log(CastEventKind.Rejected, tick, p.Slot, d, "seeded:" + why);

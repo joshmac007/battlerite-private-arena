@@ -354,7 +354,7 @@ namespace DataHost.Kits.Ulric
                 if (!seen.Add(m)) continue;
                 float given = d.Heal(ctx, o, m, o.Type.Single("Healing"), "favor"); if (m == ally) allyGiven = given;
                 d.Buff(ctx, o, m, o.Type.TypeId("BuffType"), dur, "favor");
-                if (ctx.HasRite(o.Owner, d.DivineProtectionNewRite)) { d.Buff(ctx, o, m, d.HaloShield.Id, d.DivProtShieldDuration, "DivineProtection (unverified)"); d.Shield(ctx, o, m, d.DivProtShield, d.DivProtShieldDuration, "DivineProtection (unverified)"); }
+                if (m != o.Owner && ctx.HasRite(o.Owner, d.DivineProtectionNewRite)) { d.Buff(ctx, o, m, d.HaloShield.Id, d.DivProtShieldDuration, "DivineProtection"); d.Shield(ctx, o, m, d.DivProtShield, d.DivProtShieldDuration, "DivineProtection"); }
             }
             if (UlricKit.Measured.InterveneAllyEnergy) d.EnergyByHeal(ctx, o, o.Type.Single("EnergyGain"), ally, o.Type.Single("Healing"));
         }

@@ -196,7 +196,7 @@ public sealed class RiteCatalog {
                     own.Any(o => o.Name != c.Name && o.Name.StartsWith(prefix, StringComparison.Ordinal) && ResourceName(o.Name) && prefix.Length > 2)) { used.Add(c.Name); refs.Add(c); continue; }
                 RiteOp op = c.Name.Contains("Recast") || recastWindow ? RiteOp.VariantRecast
                           : c.Name.Contains("Replace") ? RiteOp.VariantReplace
-                          : (c.Name == "ExtendedAbility" || c.Name == "NewAbilityType" || c.Name == "AbilityExtended" || x.Name.Contains("Extended") || c.Name == "Ability" || c.Name.EndsWith("AbilityType1") || c.Name.EndsWith("AbilityType2")) ? RiteOp.VariantReplace
+                          : (c.Name == "ExtendedAbility" || c.Name == "NewAbilityType" || c.Name == "AbilityExtended" || x.Name.Contains("Extended") || c.Name == "Ability" || c.Name.EndsWith("AbilityType1") || c.Name.EndsWith("AbilityType2") || c.Name == "RookBounceAbility") ? RiteOp.VariantReplace
                           : RiteOp.VariantGrant;
                 // rename conventions: <Rite>Ability pointing at an "Extended"/alternative of the same slot = replacement
                 if (op == RiteOp.VariantGrant && r.Ability != null && SameFamily(r.Ability, x)) op = RiteOp.VariantReplace;
@@ -373,12 +373,38 @@ public sealed class RiteLoadout {
         var list = new List<RiteInfo>();
         foreach (var id in equipped) { var r = catalog.Info(id); if (r != null) list.Add(r); else Unknown.Add(id.ToString()); }
         Rites = list;
-        foreach (var r in list) foreach (var e in r.Effects) {
-            if (e.Class == RiteClass.NumericModifier && e.Applied) Add(constMods, e.Target.Id, e);
-            else if (e.Class == RiteClass.Resource && e.Applied) {
-                if (e.Op == RiteOp.Cooldown) foreach (var a in catalog.CooldownAbilities(e)) Add(abilityMods, a.Id, e);
-                else if (e.Target != null) Add(abilityMods, e.Target.Id, e);
-            } else if (e.Class == RiteClass.Variant && e.Op == RiteOp.VariantReplace && r.Ability != null) { replace[r.Ability.Id] = e; replacedBase[e.Target.Id] = r.Ability.Id; }
+        var equippedIds = new HashSet<int>(list.Select(x => x.Type.Id));
+        foreach (var r in list) {
+            var repEffects = new List<RiteEffect>();
+            foreach (var e in r.Effects) {
+                if (e.Class == RiteClass.NumericModifier && e.Applied) Add(constMods, e.Target.Id, e);
+                else if (e.Class == RiteClass.Resource && e.Applied) {
+                    if (e.Op == RiteOp.Cooldown) foreach (var a in catalog.CooldownAbilities(e)) Add(abilityMods, a.Id, e);
+                    else if (e.Target != null) Add(abilityMods, e.Target.Id, e);
+                } else if (e.Class == RiteClass.Variant && e.Op == RiteOp.VariantReplace && r.Ability != null) {
+                    repEffects.Add(e);
+                }
+            }
+            if (repEffects.Count == 1) {
+                var e = repEffects[0]; replace[r.Ability.Id] = e; replacedBase[e.Target.Id] = r.Ability.Id;
+            } else if (repEffects.Count > 1) {
+                // Paired ability-replacement rites (HeatUpgrade + WildfireUpgrade, SurpriseAttackUpgrade + ThrowingTechniqueUpgrade,
+                // FullyStockedUpgrade + DynamicSolutionUpgrade): AbilityType1 (or primary <Rite>Ability) applies alone, while
+                // AbilityType2 (or the combined variant) applies only when the paired Upgrade* rite is also equipped.
+                bool paired = r.Type.Consts.Values.Any(c => c.Owner == r.Type && c.ValueType == "GameObjectTypeId" && c.Name.StartsWith("Upgrade", StringComparison.Ordinal) && equippedIds.Contains(RetailValue.TypeId(c.Value)))
+                    || list.Any(o => o != r && o.Ability != null && o.Ability.Id == r.Ability.Id && o.Effects.Any(e => e.Class == RiteClass.Variant && e.Op == RiteOp.VariantReplace));
+                var ab1 = repEffects.FirstOrDefault(e => e.Source != null && e.Source.Name.EndsWith("AbilityType1", StringComparison.Ordinal));
+                var ab2 = repEffects.FirstOrDefault(e => e.Source != null && e.Source.Name.EndsWith("AbilityType2", StringComparison.Ordinal));
+                RiteEffect chosen;
+                if (ab1 != null && ab2 != null) chosen = paired ? ab2 : ab1;
+                else {
+                    var ownName = repEffects.FirstOrDefault(e => e.Source != null && e.Source.Name == r.Type.Name.Replace("Upgrade", "Ability"));
+                    var other = repEffects.FirstOrDefault(e => e != ownName);
+                    chosen = (ownName != null && other != null) ? (paired ? other : ownName) : repEffects[repEffects.Count - 1];
+                }
+                replace[r.Ability.Id] = chosen;
+                foreach (var e in repEffects) replacedBase[e.Target.Id] = r.Ability.Id;
+            }
         }
     }
     static void Add(Dictionary<int, List<RiteEffect>> d, int k, RiteEffect e) { List<RiteEffect> l; if (!d.TryGetValue(k, out l)) d[k] = l = new List<RiteEffect>(); l.Add(e); }
