@@ -436,6 +436,7 @@ namespace DataHost.Kits.Raigon
         public ParryScript(RaigonData d) { this.d = d; }
         public override string[] Types { get { return new[] { "Parry" }; } }
         public override string Mechanism { get { return "Trance; on incoming direct hit: ParryCounterattack (aim; lockout ParryAnimationTime), Riposte recast / Duelist hooks; end: Invigorate ally heal 8 in 2.5"; } }
+        public override void OnNegated(IKitContext ctx, KitObject o, CharacterView attacker, KitHitInfo hit) { OnHit(ctx, o, attacker, hit.At); }
         public override void OnHit(IKitContext ctx, KitObject o, CharacterView attacker, Vector2 at)
         {
             if (o.Get("done", false)) return;

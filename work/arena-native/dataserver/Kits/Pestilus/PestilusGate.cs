@@ -495,7 +495,7 @@ static class PestilusGate
             usedS.Add(m);
             var mp = Vec(m, "TargetPosition") ?? Vec(m, "Position") ?? Vec(m, "StartPosition");
             var rp = Vec(m, "StartPosition") ?? Vec(m, "Position") ?? Vec(m, "SpawnPosition");
-            if (sname == "ArachnophobiaLesser") { var tp = Vec(m, "TargetPosition"); if (tp.HasValue) { double err = V2.Dist(tp.Value, ef.Direction); Measure("ArachnophobiaLesser TargetPosition error (m)", err); Check(kv.Key, "spawn:ArachnophobiaLesser target within 0.1", err <= 0.1, "t" + t.Number + " err " + err.ToString("0.00")); } }
+            if (sname == "ArachnophobiaLesser") { var tp = Vec(m, "TargetPosition"); if (tp.HasValue) { var predTp = ef.Payload != null && ef.Payload.Has("TargetPosition") ? ef.Payload.Vec("TargetPosition") : ef.Direction; double err = V2.Dist(tp.Value, predTp); Measure("ArachnophobiaLesser TargetPosition error (m)", err); Check(kv.Key, "spawn:ArachnophobiaLesser target within 0.1", err <= 0.1, "t" + t.Number + " err " + err.ToString("0.00")); } }
             else if (rp.HasValue && sname != "InfestSecond") { double err = V2.Dist(rp.Value, ef.Position); Measure(kv.Key + " " + sname + " position error (m)", err); Check(kv.Key, "spawn:" + sname + " position within 0.35", err <= 0.35, "t" + t.Number + " err " + err.ToString("0.00")); }
         }
         foreach (var e in spawnedOwned)

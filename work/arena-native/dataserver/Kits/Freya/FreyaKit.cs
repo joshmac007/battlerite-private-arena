@@ -426,6 +426,7 @@ namespace DataHost.Kits.Freya
         public ElectricShieldScript(FreyaData d) { this.d = d; }
         public override string[] Types { get { return new[] { "ElectricShield" }; } }
         public override string Mechanism { get { return "Trance shield; first negated hit per attacker: ESS ShieldAmount[n-1] on the protected, EnergyGain, pull + GradualSlow + Static on the attacker; HammerTime cooldown"; } }
+        public override void OnNegated(IKitContext ctx, KitObject o, CharacterView attacker, KitHitInfo hit) { OnHit(ctx, o, attacker, hit.At); }
         public override void OnHit(IKitContext ctx, KitObject o, CharacterView attacker, Vector2 at)
         {
             if (attacker.Team == o.Team) return;

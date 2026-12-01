@@ -364,7 +364,9 @@ namespace DataHost.Kits.RuhKaan
         public override void OnNegated(IKitContext ctx, KitObject o, CharacterView attacker, KitHitInfo hit)
         {
             if (!o.Get("first", false)) { o.Scratch["first"] = true; if (ctx.HasRite(o.Owner, d.ShadowFuryRite)) d.Buff(ctx, o, o.Owner, d.ShadowFuryBuff.Id, 0, "ShadowFury"); }
-            // one Debuff per attacker per tick (measured: a second negation from the same attacker 12 ticks later re-applies it)
+            // one Debuff per attacker per tick (measured: a second negation from the same attacker 12 ticks later re-applies it).
+            // Replay census (v409, 0/63 negated projectiles applied GradualSlow): only negated melee attacks slow the attacker.
+            if (hit.IsProjectile) return;
             var seen = o.Get<HashSet<long>>("hit", null); if (seen == null) o.Scratch["hit"] = seen = new HashSet<long>();
             if (!seen.Add(((long)ctx.NowMillis << 20) ^ attacker.Id.Index)) return;
             if (attacker.Team != o.Team && d.IsCharacter(attacker)) d.Buff(ctx, o, attacker.Id, d.ConsumeDebuff, o.Type.Single("DebuffDuration"), "ConsumeDebuff");

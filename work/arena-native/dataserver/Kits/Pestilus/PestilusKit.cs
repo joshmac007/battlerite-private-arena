@@ -237,7 +237,12 @@ namespace DataHost.Kits.Pestilus
                 d.Buff(ctx, o, c.Id, o.Type.TypeId("DebuffType"), dur, "Panic");
             }
             if (egg && o.Type.Id == d.Arachnophobia.Id)
-                d.Spawn(ctx, o, d.EggCarrierType, tp, tp + (tp - sp) * d.EggCarrierDistance, default(EntityId), "EggCarrier");
+            {
+                var delta = tp - sp;
+                var dir = V2.Len(delta) > 1e-4f ? V2.Norm(delta) : new Vector2(1, 0);
+                var dest = tp + delta * d.EggCarrierDistance;
+                ctx.Emit(new KitEffect { Kind = KitEffectKind.Spawn, Source = o.Owner, TypeId = d.EggCarrierType, Position = tp, Direction = dir, Cause = o.Id, AbilityType = o.AbilityType, Note = "EggCarrier" }.With("TargetPosition", dest));
+            }
         }
     }
 

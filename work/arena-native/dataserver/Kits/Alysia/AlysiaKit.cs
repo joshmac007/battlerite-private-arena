@@ -201,7 +201,7 @@ namespace DataHost.Kits.Alysia
             Data = new AlysiaData(cat);
             Scripts.AddRange(new KitScript[] {
                 new FrostDebuffScript(Data), new FrozenScript(Data), new SplinterScript(Data), new IceLanceScript(Data), new ColdSnapThrowScript(Data),
-                new ColdSnapAreaScript(Data), new GlacialPrismScript(Data), new SnowboardScript(Data), new SnowConeScript(Data), new AvalancheScript(Data),
+                new ColdSnapAreaScript(Data), new SingleTargetScript(Data), new GlacialPrismScript(Data), new SnowboardScript(Data), new SnowConeScript(Data), new AvalancheScript(Data),
                 new PolarBarrierScript(Data), new IceBlockScript(Data), new FractalSplinterScript(Data) });
             foreach (var s in Scripts) KitRegistry.RegisterByName(cat, s);
         }
@@ -333,6 +333,8 @@ namespace DataHost.Kits.Alysia
         public override void OnHit(IKitContext ctx, KitObject o, CharacterView target, Vector2 at)
         {
             if (target.Team == o.Team) return;
+            o.Scratch["hitTarget"] = target.Id;
+            o.Scratch["hitPos"] = target.Position;
             bool chilled = Frost.Chilled(ctx, target.Id); float before = Frost.Factor(ctx, target.Id);
             if (Frost.IsFrozenAt(ctx, target.Id) && AlysiaKit.Measured.IceBreakerShatters && ctx.HasRite(o.Owner, d.IceBreaker.Id))
             {
@@ -347,6 +349,31 @@ namespace DataHost.Kits.Alysia
             { Frost.Freeze(ctx, o, target, d.Frozen.Single("Duration", 3), d.FrostDebuff.Single("DebuffShield"), "Lance escalation"); return; }
             float chill = o.Type.Single("Frost") + (ctx.HasRite(o.Owner, d.CryogenicLance.Id) ? d.CryogenicLance.Single("BonusChill") : 0);
             Frost.Add(ctx, o, target, chill);
+        }
+        public override void OnRemoved(IKitContext ctx, KitObject o, string reason)
+        {
+            // CryogenicLanceUpgrade: chills enemies within AreaRadius (2.0 + SpellCollisionRadius) on Hit, RangeEnd, and Wall
+            // (v409 census: 49 hits + 53 range/wall ends; splash FrostFactor = IceLance.Frost 0.375; direct target already got 0.625 in OnHit).
+            if (reason != KitRemoveReason.Hit && reason != KitRemoveReason.RangeEnd && reason != KitRemoveReason.Wall) return;
+            if (!ctx.HasRite(o.Owner, d.CryogenicLance.Id)) return;
+            var hitTarget = o.Get("hitTarget", default(EntityId));
+            Vector2 at;
+            if (o.Scratch.ContainsKey("hitPos")) at = o.Get("hitPos", default(Vector2));
+            else if (o.Component is Projectile) at = ((Projectile)o.Component).Position;
+            else
+            {
+                var sp = o.State.Vec("StartPosition"); var dir = V2.Norm(o.State.Vec("Direction"));
+                float rng = o.State.Float("Range", o.Type.Single("Range"));
+                at = sp + dir * Math.Min(rng, o.Type.Single("Speed") * o.AgeSeconds(ctx.NowMillis));
+            }
+            float r = d.CryogenicLance.Single("AreaRadius");
+            float chill = o.Type.Single("Frost");
+            foreach (var c in ctx.Characters)
+            {
+                if (c.Id == hitTarget || !AlysiaData.Enemy(c, o.Team) || !d.TakesDebuffs(c)) continue;
+                if (V2.Dist(AlysiaData.Pos(ctx, c), at) > r + c.SpellCollisionRadius) continue;
+                Frost.Add(ctx, o, c, chill, "CryogenicLance");
+            }
         }
     }
 
@@ -363,7 +390,7 @@ namespace DataHost.Kits.Alysia
         public override string Mechanism { get { return "Throw landing; Radius: Damage 18 + EnergyGain 5 per enemy; chilled -> Frozen 3 s / 20 shell, else Frost 0.625; ArcticCloak prism shield 16 on allies"; } }
         public override void OnRemoved(IKitContext ctx, KitObject o, string reason)
         {
-            var at = o.State.Vec("TargetPosition"); float r = o.Type.Single("Radius");
+            var at = o.State.Vec("TargetPosition"); float r = o.State.Float("Radius", o.Type.Single("Radius"));
             bool cloak = ctx.HasRite(o.Owner, d.ArcticCloak.Id);
             foreach (var c in ctx.Characters)
             {
@@ -409,6 +436,38 @@ namespace DataHost.Kits.Alysia
                     Frost.Add(ctx, o, c, o.Type.Single("DebuffFactor"), "pulse");
                 }
             if (o.Get("ticks", 0) >= n) AlysiaData.End(ctx, o, "LastTick");
+        }
+    }
+
+    // ---------------------------------------------------------------- Glacial Prism / Ice Block SingleTarget selector
+    /// <summary>SingleTarget cast objects (never networked on the wire): select the nearest alive targetable ally to the cursor within
+    /// MaxRange (AllowSelfCast) and apply ApplyBuffType (GlacialPrism / IceBlock), then remove self silently.</summary>
+    public sealed class SingleTargetScript : KitScript
+    {
+        readonly AlysiaData d;
+        public SingleTargetScript(AlysiaData d) { this.d = d; }
+        public override string[] Types { get { return new[] { "GlacialPrismSingleTarget", "IceBlockSingleTarget" }; } }
+        public override string Mechanism { get { return "SingleTarget ally selector: nearest alive ally to cursor within MaxRange (AllowSelfCast) gets ApplyBuffType"; } }
+        public override void OnSpawn(IKitContext ctx, KitObject o)
+        {
+            int buffId = o.Type.TypeId("ApplyBuffType");
+            if (buffId == 0) { AlysiaData.End(ctx, o, "noBuff"); return; }
+            bool allowSelf = o.Type.Bool("AllowSelfCast", true);
+            float maxR = o.Type.Single("MaxRange", 15f);
+            Vector2 op; if (!ctx.TryPosition(o.Owner, out op)) { AlysiaData.End(ctx, o, "noOwner"); return; }
+            var cursor = o.State.Has("AimPoint") ? o.State.Vec("AimPoint") : o.State.Vec("Position");
+            EntityId best = default(EntityId); float bd = float.MaxValue;
+            foreach (var c in ctx.Characters)
+            {
+                if (!AlysiaData.Ally(c, o.Team) || !d.TakesDebuffs(c)) continue;
+                if (!allowSelf && c.Id == o.Owner) continue;
+                if (maxR > 0 && V2.Dist(c.Position, op) > maxR + c.SpellCollisionRadius) continue;
+                float dc = V2.Dist(c.Position, cursor);
+                if (dc < bd) { bd = dc; best = c.Id; }
+            }
+            if (best.IsNone && allowSelf) best = o.Owner;
+            if (!best.IsNone) AlysiaData.Buff(ctx, o, best, buffId, 0, o.Type.Name);
+            AlysiaData.End(ctx, o, "applied");
         }
     }
 

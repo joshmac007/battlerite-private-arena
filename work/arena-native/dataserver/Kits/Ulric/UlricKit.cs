@@ -437,6 +437,7 @@ namespace DataHost.Kits.Ulric
             if (stacks >= t.Int("ProjectilesLevel2")) return t.Int("ProjectilesLevel2Count");
             return stacks > 0 || !UlricKit.Measured.WavesNeedStacks ? 1 : 0;
         }
+        public override void OnNegated(IKitContext ctx, KitObject o, CharacterView attacker, KitHitInfo hit) { OnHit(ctx, o, attacker, hit.At); }
         /// <summary>Host event: a hit was blocked by the shield (ShieldStacks +1).</summary>
         public override void OnHit(IKitContext ctx, KitObject o, CharacterView attacker, Vector2 at)
         {
