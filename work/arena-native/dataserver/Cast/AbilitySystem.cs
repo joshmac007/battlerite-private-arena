@@ -80,12 +80,13 @@ public sealed class AbilityDef {
     public override string ToString() { return Name + " (" + TypeId + ")"; }
 }
 
-public enum RecastTrigger { Release, Hit, TravelEnd }
+public enum RecastTrigger { Release, Hit, TravelEnd, Counter, Removal }
 
 /// <summary>A recast window (RecastBuff): opened by a release or a hit of SourceAbility, lets slot RecastSlotIndex cast RecastAbility
 /// for Duration seconds. Evidence (v410, 109 RecastBuff entities; spec R11):
-///   [verified] the RecastBuff entity spawns on the trigger tick: Lunatic/LunarStrike at release 66/66, SpiritGuide on hit (knockback
-///              tick 20/25), Whiplash/EvilClutch on hit 17/17; fields RecastSlotId (0-based slot), RecastAbility, Duration.
+///   [verified] the RecastBuff entity spawns on the trigger tick: Lunatic/LunarStrike at release 66/66, SpiritGuide on removal
+///              (v409+v410 census: 249/251 Hit/RangeEnd/Wall removals, 0/7 destroyed), Whiplash/EvilClutch on hit 17/17; fields
+///              RecastSlotId (0-based slot), RecastAbility, Duration.
 ///   [verified] used: removed at the recast cast's post-cast end (LesserLunarStrike rm = release+6 = P 58/58, SpiritGuideRecast +9 = P
 ///              22/22, Whiplash +3 = P 15/15).
 ///   [verified] unused: removed on the first tick with age >= Duration + 0.25 s (world clock: excess 252..273 ms, 9/9) unless the owner
@@ -93,12 +94,21 @@ public enum RecastTrigger { Release, Hit, TravelEnd }
 ///   [inferred] ResetCooldownOnRecast (RecastBuff default True): the source ability's cooldown restarts when the recast releases
 ///              (LunarStrike: recast->next LunarStrike >= 12.49 s with Cooldown 12, base->base >= 13.06 s); False (Whiplash) keeps the
 ///              original clock (recast->next EvilClutch 7.81 s with Cooldown 8).
-///   [inferred] trigger: Release when the granting cast object is a Throw or a Buff, else Hit (projectiles / bespoke objects).</summary>
+///   [verified] trigger: Counter for Trance/DirectionalShield/DirectHitCounter buffs (TimeBenderBuff 63/63 on projectile negate,
+///              Parry+Riposte on direct hit negate, WujuReform/Sunrise/Bulwark/Gust/ArcaneBarrier 0 on release); Removal for
+///              anchor-projectile recasts whose buff carries TargetPosition (SpiritGuide, SoulTransfer); TravelEnd for TravelBuff/Dash;
+///              Release for Throw or plain Buff; else Hit.</summary>
 public sealed class RecastSpec {
     public int SourceAbility, RecastAbility, BuffType, RecastSlotIndex;   // RecastSlotIndex: 1-based slot (RecastSlotId + 1); 0 = source slot
-    public double Duration = 3; public bool ResetCooldownOnRecast = true; public RecastTrigger Trigger;
+    public double Duration = 3; public double MinDuration; public bool ResetCooldownOnRecast = true; public RecastTrigger Trigger;
     /// <summary>TravelEnd: seconds from the release to the window (granting TravelBuff PreWaitTime + Duration).</summary>
     public double Delay;
+    /// <summary>When false, the recast slot opens without emitting a wire RecastBuff entity (Blossom HopAndSkipUpgrade: 0/87 wire
+    /// RecastBuff spawns across v409+v410 replays; InstinctStealth/InstinctStealthCautious carry RecastSlotId directly).</summary>
+    public bool WireBuff = true;
+    /// <summary>Variable-duration or bounceable dash (ElusiveStrikeCharged): the host opens the window on actual dash end rather than
+    /// a fixed Delay timer from release.</summary>
+    public bool DynamicEnd;
     /// <summary>[verified v409] The cast object names the recast, but a battlerite with AbilityType = source and a RecastDuration constant enables
     /// it (Javelin -> SpearSlingerJavelinAbility via SpearSlingerUpgrade: 0 RecastBuff after 214 Javelin casts without the rite). Opened only
     /// through the rite's grant (FromRite).</summary>
@@ -113,19 +123,29 @@ public sealed class RecastSpec {
     /// <summary>[verified] removal after an unused window: age >= Duration + this (seconds, world clock).</summary>
     public const double ExpiryGrace = 0.25;
 
-    /// <summary>[verified v409] TravelBuff grants open at the travel end, the first tick with age >= PreWaitTime + Duration (world clock):
+    /// <summary>[verified v409] Counter/shield buffs (Trance, DirectionalShield, DirectHitCounter) open on counter/negation, never at release;
+    /// anchor projectiles whose RecastBuff carries TargetPosition (SpiritGuide, SoulTransfer) open on projectile removal (Hit/RangeEnd/Wall);
+    /// TravelBuff grants open at the travel end, the first tick with age >= PreWaitTime + Duration (world clock):
     /// FrogLeap (0 + 0.55 s) RecastBuff at release + 17 (208/208), Displace (0.15 + 0.3 s) at release + 14 (211/211), JetPack/UTurnUpgrade
     /// at the travel removal. Throw / other Buff grants open at the release; projectiles and bespoke objects on the first hit.</summary>
-    static RecastTrigger TriggerFor(RetailType grantingObject) {
+    static RecastTrigger TriggerFor(RetailType grantingObject, RetailType buff = null) {
+        if (grantingObject == null) return RecastTrigger.Hit;
+        if (grantingObject.Is("Trance") || grantingObject.Is("DirectionalShield") || grantingObject.Is("DirectHitCounter")) return RecastTrigger.Counter;
+        RetailState ts;
+        if (grantingObject.Is("Projectile") && buff != null && buff.TryState("TargetPosition", out ts)) return RecastTrigger.Removal;
         if (IsTravel(grantingObject)) return RecastTrigger.TravelEnd;
-        return grantingObject != null && (grantingObject.Is("Throw") || grantingObject.Is("Buff")) ? RecastTrigger.Release : RecastTrigger.Hit;
+        return grantingObject.Is("Throw") || grantingObject.Is("Buff") ? RecastTrigger.Release : RecastTrigger.Hit;
     }
     /// <summary>[inferred] Dashes as travels: v409 dash-sourced windows open at the dash removal (WrathOfTheTigerDash, ElusiveStrikeCharged end+0).</summary>
     static bool IsTravel(RetailType o) { return o != null && (o.Is("TravelBuff") || o.Is("Dash")); }
     static double DelayFor(RetailType grantingObject) {
         return IsTravel(grantingObject) ? grantingObject.Float("PreWaitTime", 0) + grantingObject.Float("Duration", 0) : 0;
     }
-    /// <summary>Recast constants on a cast object (RecastAbility + RecastBuff, RecastDuration / RecastAbilityDuration, RecastSlotId / RecastAbilitySlot).</summary>
+    static bool IsDynamicEnd(RetailType co) {
+        return co != null && co.Is("Dash") && (co.HasConst("SpellTypeBounce") || (co.HasConst("MinDuration") && co.Float("MinDuration", 0) > 0));
+    }
+    /// <summary>Recast constants on a cast object or follow-up summon/buff (RecastAbility + RecastBuff, RecastDuration / RecastAbilityDuration / Duration,
+    /// RecastSlotId / RecastAbilitySlot / RecastSlot, ResetCooldownOnRecast / RecastResetsCooldown).</summary>
     public static RecastSpec FromObject(RetailType co, int sourceAbility) {
         int ra = co.TypeId("RecastAbility"); if (ra == 0) return null;
         // [verified v409] AllowRecast False: the recast's own cast object (FrogLeapRecast, DisplaceRecast, WujuReformFlyRecast, DragonPalmRecast,
@@ -134,18 +154,39 @@ public sealed class RecastSpec {
         if (co.HasConst("AllowRecast") && !co.Bool("AllowRecast")) return null;
         if (sourceAbility == ra) return null;   // a recast never re-grants itself
         var buff = co.TypeRef("RecastBuff");
-        var s = new RecastSpec { SourceAbility = sourceAbility, RecastAbility = ra, BuffType = buff != null ? buff.Id : 0, Origin = co.Name, Trigger = TriggerFor(co), Delay = DelayFor(co) };
+        var s = new RecastSpec { SourceAbility = sourceAbility, RecastAbility = ra, BuffType = buff != null ? buff.Id : 0, Origin = co.Name, Trigger = TriggerFor(co, buff), Delay = DelayFor(co), DynamicEnd = IsDynamicEnd(co) };
         if (co.Is("Recastable") && co.HasConst("WeaponChargeThreshold")) s.ChargeThreshold = co.Int("WeaponChargeThreshold");
-        s.Duration = co.HasConst("RecastDuration") ? co.Float("RecastDuration") : co.Float("RecastAbilityDuration", 3);
-        int slot = co.HasConst("RecastSlotId") ? co.Int("RecastSlotId", -1) : co.Int("RecastAbilitySlot", -1); s.RecastSlotIndex = slot + 1;
-        s.ResetCooldownOnRecast = co.HasConst("ResetCooldownOnRecast") ? co.Bool("ResetCooldownOnRecast") : (buff == null || ResetDefault(buff));
+        s.Duration = co.HasConst("RecastDuration") ? co.Float("RecastDuration")
+            : co.HasConst("RecastAbilityDuration") ? co.Float("RecastAbilityDuration")
+            : co.HasConst("RecastBuffDuration") ? co.Float("RecastBuffDuration")
+            : co.Float("Duration", 3);
+        int slot = co.HasConst("RecastSlotId") ? co.Int("RecastSlotId", -1)
+            : co.HasConst("RecastAbilitySlot") ? co.Int("RecastAbilitySlot", -1)
+            : co.Int("RecastSlot", -1);
+        s.RecastSlotIndex = slot + 1;
+        s.ResetCooldownOnRecast = co.HasConst("ResetCooldownOnRecast") ? co.Bool("ResetCooldownOnRecast")
+            : co.HasConst("RecastResetsCooldown") ? co.Bool("RecastResetsCooldown")
+            : (buff == null || ResetDefault(buff));
         return s;
     }
     static bool ResetDefault(RetailType buff) { RetailState st; return !buff.TryState("ResetCooldownOnRecast", out st) || RetailValue.Bool(st.Value); }
+    /// <summary>True when another buff in the same champion folder carries the recast window directly (RecastSlotId + a reference to this rite),
+    /// e.g. Blossom InstinctStealth / InstinctStealthCautious -> HopAndSkipUpgrade (0/87 wire RecastBuffs in replays).</summary>
+    static bool CarriedByNonRecastBuff(RetailType rite, RetailCatalog cat) {
+        var dir = rite.Path ?? ""; int sep = dir.IndexOf('\\');
+        if (sep >= 0) { int sep2 = dir.IndexOf('\\', sep + 1); if (sep2 >= 0) dir = dir.Substring(0, sep2 + 1); }
+        foreach (var t in cat.Types) {
+            if (!t.Is("Buff") || t.Is("RecastBuff") || !t.HasConst("RecastSlotId")) continue;
+            if (dir.Length > 0 && (t.Path == null || !t.Path.StartsWith(dir, StringComparison.Ordinal))) continue;
+            foreach (var c in t.Consts.Values)
+                if (c.ValueType == "GameObjectTypeId" && c.Owner.IsCharacterPath && t.TypeId(c.Name) == rite.Id) return true;
+        }
+        return false;
+    }
     /// <summary>Recast granted by an equipped battlerite (LunaticUpgrade, WhiplashUpgrade, RiposteUpgrade...): a GameObjectTypeId constant that
     /// is a RecastBuff, an Ability constant other than AbilityType, a *Recast*Duration float and a *Recast*Slot* int. Null when the rite grants none.</summary>
     public static RecastSpec FromRite(RetailType rite, AbilityLibrary lib) {
-        RetailType buff = null, ability = null; double dur = -1; int slot = -1; bool? reset = null;
+        RetailType buff = null, ability = null; double dur = -1, minDur = 0; int slot = -1; bool? reset = null;
         foreach (var c in rite.Consts.Values) {
             if (!c.Owner.IsCharacterPath) continue;
             if (c.ValueType == "GameObjectTypeId" && c.Name != "AbilityType") {
@@ -153,7 +194,10 @@ public sealed class RecastSpec {
                 if (r.Is("RecastBuff") && buff == null) buff = r;
                 else if (r.Is("Ability") && ability == null) ability = r;
             }
-            else if (c.ValueType == "Float" && c.Name.EndsWith("Duration") && c.Name.Contains("Recast")) dur = rite.Float(c.Name);
+            else if (c.ValueType == "Float" && c.Name.EndsWith("Duration") && c.Name.Contains("Recast")) {
+                if (c.Name.StartsWith("Min", StringComparison.Ordinal)) minDur = rite.Float(c.Name);
+                else if (!c.Name.Contains("Short")) dur = rite.Float(c.Name);
+            }
             else if (c.ValueType == "Int" && c.Name.Contains("Slot") && c.Name.Contains("Recast")) slot = rite.Int(c.Name);
             else if (c.ValueType == "Bool" && c.Name == "ResetCooldownOnRecast") reset = rite.Bool(c.Name);
         }
@@ -164,12 +208,13 @@ public sealed class RecastSpec {
             // rite that enables the recast its source's cast object names (SpearSlingerUpgrade: RecastDuration 3 -> Javelin's SpearSlingerJavelinAbility)
             var g = srcDef != null ? srcDef.Recast : null;
             if (g == null || !g.RiteGated || !rite.HasConst("RecastDuration")) return null;
-            return new RecastSpec { SourceAbility = src, RecastAbility = g.RecastAbility, BuffType = g.BuffType, Duration = rite.Float("RecastDuration", g.Duration), RecastSlotIndex = g.RecastSlotIndex,
-                ResetCooldownOnRecast = reset ?? g.ResetCooldownOnRecast, Trigger = g.Trigger, Delay = g.Delay, Origin = rite.Name };
+            return new RecastSpec { SourceAbility = src, RecastAbility = g.RecastAbility, BuffType = g.BuffType, Duration = rite.Float("RecastDuration", g.Duration), MinDuration = minDur, RecastSlotIndex = g.RecastSlotIndex,
+                ResetCooldownOnRecast = reset ?? g.ResetCooldownOnRecast, Trigger = g.Trigger, Delay = g.Delay, DynamicEnd = g.DynamicEnd, Origin = rite.Name };
         }
         RetailType co = null; if (srcDef != null) lib.Catalog.TryGet(srcDef.CastObject, out co);
-        return new RecastSpec { SourceAbility = src, RecastAbility = ability.Id, BuffType = buff.Id, Duration = dur > 0 ? dur : 3, RecastSlotIndex = slot + 1,
-            ResetCooldownOnRecast = reset ?? ResetDefault(buff), Trigger = TriggerFor(co), Delay = DelayFor(co), Origin = rite.Name };
+        return new RecastSpec { SourceAbility = src, RecastAbility = ability.Id, BuffType = buff.Id, Duration = dur > 0 ? dur : 3, MinDuration = minDur, RecastSlotIndex = slot + 1,
+            ResetCooldownOnRecast = reset ?? ResetDefault(buff), Trigger = TriggerFor(co, buff), Delay = DelayFor(co), DynamicEnd = IsDynamicEnd(co),
+            WireBuff = !CarriedByNonRecastBuff(rite, lib.Catalog), Origin = rite.Name };
     }
     public override string ToString() { return Origin + ": " + SourceAbility + " -> " + RecastAbility + " (" + Trigger + ", " + Duration + " s, slot " + RecastSlotIndex + ")"; }
 }
@@ -381,10 +426,11 @@ public sealed class AbilitySystem {
     bool chargedReady = true; double chargedProgress;
     // CooldownBooster component
     public CooldownBoosterSpec Booster;
-    // recasts: rite grants, hit-triggered grants waiting for a hit, live RecastBuff windows
+    // recasts: rite grants, hit/removal-triggered grants waiting for a hit/removal, live RecastBuff windows
     public readonly List<RecastSpec> RecastGrants = new List<RecastSpec>();
     readonly Dictionary<int, KeyValuePair<RecastSpec, AbilitySlot>> pendingHitRecast = new Dictionary<int, KeyValuePair<RecastSpec, AbilitySlot>>();
-    sealed class RecastWindow { public RecastSpec Spec; public AbilitySlot Slot; public AbilityDef Source, Recast; public int OpenTick; public long OpenMs; public bool Used; }
+    readonly Dictionary<int, KeyValuePair<RecastSpec, AbilitySlot>> pendingRemovalRecast = new Dictionary<int, KeyValuePair<RecastSpec, AbilitySlot>>();
+    sealed class RecastWindow { public RecastSpec Spec; public AbilitySlot Slot; public AbilityDef Source, Recast; public int OpenTick, SourceKey; public long OpenMs; public double Duration; public bool Used; }
     readonly List<RecastWindow> windows = new List<RecastWindow>();
     sealed class PendingTravel { public RecastSpec Spec; public AbilitySlot Slot; public int Tick; public long Ms; }
     readonly List<PendingTravel> pendingTravel = new List<PendingTravel>();
@@ -477,34 +523,65 @@ public sealed class AbilitySystem {
         else if (s.CooldownReadyTick > tick) s.CooldownReadyTick = Math.Max(tick, s.CooldownReadyTick - dt);
     }
 
-    /// <summary>Recast specs fired by a release of d: the cast object's own plus battlerite grants for d.</summary>
-    IEnumerable<RecastSpec> RecastSpecsFor(AbilityDef d) {
-        if (d.Recast != null && !d.Recast.RiteGated && Lib.Get(d.Recast.RecastAbility) != null) yield return d.Recast;
-        foreach (var g in RecastGrants) if (g.SourceAbility == d.TypeId) yield return g;
+    /// <summary>Host: an anchor-projectile cast object (SpiritGuide, SoulTransfer) left the world (Hit, RangeEnd, Wall, Negated).
+    /// Opens removal-triggered recast windows.</summary>
+    public void NotifyRemoval(int abilityId, int tick, long openMs = -1) {
+        KeyValuePair<RecastSpec, AbilitySlot> g;
+        if (abilityId != 0 && pendingRemovalRecast.TryGetValue(abilityId, out g)) { pendingRemovalRecast.Remove(abilityId); OpenRecast(g.Key, g.Value, tick, null, 0, openMs); }
     }
 
-    void OpenRecast(RecastSpec spec, AbilitySlot source, int tick) {
+    /// <summary>Host: open a recast window directly (spawned follow-up/summon/buff recast like Queen/InfestingBuff, counter/shield negate
+    /// like TimeBenderBuff/Parry+Riposte, or dynamic dash end like ElusiveStrike+QuickStrike).</summary>
+    public void OpenRecastWindow(RecastSpec spec, int tick, double? durationOverride = null, int sourceKey = 0, long openMs = -1) {
+        if (spec == null) return;
+        OpenRecast(spec, ResolveSlot(spec.SourceAbility), tick, durationOverride, sourceKey, openMs);
+    }
+
+    /// <summary>Host: close any live unused recast window tied to sourceKey (e.g. Queen died/expired, InfestingBuff ended).</summary>
+    public void CloseRecastByKey(int sourceKey, int tick, string reason) {
+        if (sourceKey == 0) return;
+        foreach (var w in windows.Where(x => x.SourceKey == sourceKey && !x.Used).ToList()) CloseWindow(w, tick, reason);
+    }
+
+    /// <summary>Recast specs fired by a release of d: the cast object's own plus battlerite grants for d (including ability subtypes
+    /// such as ElusiveStrikeChargedExtendedAbility inheriting ElusiveStrikeChargedAbility).</summary>
+    public IEnumerable<RecastSpec> RecastSpecsFor(AbilityDef d) {
+        if (d.Recast != null && !d.Recast.RiteGated && Lib.Get(d.Recast.RecastAbility) != null) yield return d.Recast;
+        RetailType dt = null;
+        foreach (var g in RecastGrants) {
+            if (g.SourceAbility == d.TypeId) { yield return g; continue; }
+            if (g.RecastAbility == d.TypeId) continue;
+            if (dt == null) Lib.Catalog.TryGet(d.TypeId, out dt);
+            if (dt != null && dt.Is(g.SourceAbility)) yield return g;
+        }
+    }
+
+    void OpenRecast(RecastSpec spec, AbilitySlot source, int tick, double? durationOverride = null, int sourceKey = 0, long openMs = -1) {
         var rd = Lib.Get(spec.RecastAbility); if (rd == null) return;
         var slot = (spec.RecastSlotIndex > 0 ? Slot(spec.RecastSlotIndex) : null) ?? source; if (slot == null) return;
+        slot.Family.Add(rd.TypeId);
         foreach (var old in windows.Where(w => w.Slot == slot && !w.Used).ToList()) CloseWindow(old, tick, "replaced");
-        var win = new RecastWindow { Spec = spec, Slot = slot, Source = Lib.Get(spec.SourceAbility), Recast = rd, OpenTick = tick, OpenMs = worldMs };
+        double dur = durationOverride ?? spec.Duration;
+        var win = new RecastWindow { Spec = spec, Slot = slot, Source = Lib.Get(spec.SourceAbility), Recast = rd, OpenTick = tick, OpenMs = openMs >= 0 ? openMs : worldMs, Duration = dur, SourceKey = sourceKey };
         windows.Add(win);
-        slot.Recast = rd; slot.RecastExpireTick = tick + (int)Math.Ceiling(Math.Round(30 * spec.Duration, 6)) - 1;
-        Events.Add(new CastEvent { Kind = CastEventKind.RecastBuffSpawned, Tick = tick, Slot = slot.Index, Ability = win.Source, BuffType = spec.BuffType, RecastAbility = rd.TypeId, Duration = spec.Duration, Reason = spec.Origin });
+        slot.Recast = rd; slot.RecastExpireTick = tick + (int)Math.Ceiling(Math.Round(30 * dur, 6)) - 1;
+        if (spec.WireBuff)
+            Events.Add(new CastEvent { Kind = CastEventKind.RecastBuffSpawned, Tick = tick, Slot = slot.Index, Ability = win.Source, BuffType = spec.BuffType, RecastAbility = rd.TypeId, Duration = dur, Reason = spec.Origin });
     }
 
     void CloseWindow(RecastWindow w, int tick, string reason) {
         if (!windows.Remove(w)) return;
         if (w.Slot.Recast == w.Recast && !w.Used) { w.Slot.Recast = null; w.Slot.RecastExpireTick = int.MinValue; }
         if (curWindow == w) curWindow = null;
-        Events.Add(new CastEvent { Kind = CastEventKind.RecastBuffRemoved, Tick = tick, Slot = w.Slot.Index, Ability = w.Source, BuffType = w.Spec.BuffType, RecastAbility = w.Recast.TypeId, Duration = w.Spec.Duration, Reason = reason });
+        if (w.Spec.WireBuff)
+            Events.Add(new CastEvent { Kind = CastEventKind.RecastBuffRemoved, Tick = tick, Slot = w.Slot.Index, Ability = w.Source, BuffType = w.Spec.BuffType, RecastAbility = w.Recast.TypeId, Duration = w.Duration, Reason = reason });
     }
 
     /// <summary>[verified RecastSpec] unused windows: removed on the first tick with age >= Duration + 0.25 s while not casting.</summary>
     void ExpireWindows(int tick) {
         foreach (var w in windows.ToList()) {
             if (w.Used) continue;
-            double limit = w.Spec.Duration + RecastSpec.ExpiryGrace;
+            double limit = w.Duration + RecastSpec.ExpiryGrace;
             bool expired = worldMs >= 0 && w.OpenMs >= 0 ? (worldMs - w.OpenMs) >= limit * 1000 - 0.5 : tick - w.OpenTick >= (int)Math.Ceiling(Math.Round(30 * limit, 6));
             if (expired && cur == null) CloseWindow(w, tick, "expired");
         }
@@ -563,7 +640,7 @@ public sealed class AbilitySystem {
     /// <summary>Host-driven interrupt (counter, knockback, death...).</summary>
     public void Interrupt(int tick, string reason) {
         if (cur != null && tick < releaseTick) DoInterrupt(tick, reason); else if (channel) EndChannel(tick, reason);
-        if (reason == "dead") { foreach (var w in windows.ToList()) CloseWindow(w, tick, "dead"); pendingHitRecast.Clear(); pendingTravel.Clear(); }
+        if (reason == "dead") { foreach (var w in windows.ToList()) CloseWindow(w, tick, "dead"); pendingHitRecast.Clear(); pendingRemovalRecast.Clear(); pendingTravel.Clear(); }
     }
 
     /// <summary>Idle ticks (IsCasting false) up to and including tick s.</summary>
@@ -783,12 +860,15 @@ public sealed class AbilitySystem {
         // charged variant consumed [verified ChargedAbilitySpec]
         if (Charged != null && d == Charged.Ability && chargedReady) { chargedReady = false; chargedProgress = 0; Log(CastEventKind.ChargedConsumed, tick, s, d, null); }
         if (curWindow != null && curWindow.Recast == d && curWindow.Spec.ChargeThreshold > 0) weaponCharge = 0;   // [inferred] the recast spends the weapon charge
-        // recast windows [verified RecastSpec]: open now (Release trigger) or on the first hit of this release's cast object (Hit trigger)
+        // recast windows [verified RecastSpec]: open now (Release trigger), at TravelEnd (non-dynamic TravelBuff/Dash), on projectile removal
+        // (Removal trigger), or on the first hit (Hit trigger). Counter triggers and dynamic-end dashes are opened by the host.
         foreach (var spec in RecastSpecsFor(d).ToList()) {
             if (curWindow != null && curWindow.Recast == d && spec.RecastAbility == d.TypeId) continue;   // a used recast does not reopen itself
             if (spec.ChargeThreshold > 0 && Model.WeaponChargeGate) { if (weaponCharge >= spec.ChargeThreshold) OpenRecast(spec, s, tick); continue; }   // Recastable: charge gate, opens at the release
+            if (spec.Trigger == RecastTrigger.Counter) continue;
+            if (spec.Trigger == RecastTrigger.Removal) { pendingRemovalRecast[d.TypeId] = new KeyValuePair<RecastSpec, AbilitySlot>(spec, s); continue; }
             if (spec.Trigger == RecastTrigger.Release) OpenRecast(spec, s, tick);
-            else if (spec.Trigger == RecastTrigger.TravelEnd) pendingTravel.Add(new PendingTravel { Spec = spec, Slot = s, Tick = tick, Ms = worldMs });
+            else if (spec.Trigger == RecastTrigger.TravelEnd) { if (!spec.DynamicEnd) pendingTravel.Add(new PendingTravel { Spec = spec, Slot = s, Tick = tick, Ms = worldMs }); }
             else pendingHitRecast[d.TypeId] = new KeyValuePair<RecastSpec, AbilitySlot>(spec, s);
         }
         // channel [verified AbilityDef.ChannelTicks]: the channel buff lives ChannelTicks from the release; IsCasting is not extended

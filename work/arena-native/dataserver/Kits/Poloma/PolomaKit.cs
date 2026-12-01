@@ -83,8 +83,8 @@ namespace DataHost.Kits.Poloma
         { if (amount > 0) ctx.Emit(new KitEffect { Kind = KitEffectKind.Energy, Source = o.Owner, Target = o.Owner, Amount = amount, Duration = scaleBy, Cause = o.Id, Note = note }); }
         public void Buff(IKitContext ctx, KitObject o, EntityId target, int typeId, float duration, string note = null)
         { if (typeId != 0) ctx.Emit(new KitEffect { Kind = KitEffectKind.ApplyBuff, Source = o.Owner, Target = target, TypeId = typeId, Duration = duration, Cause = o.Id, AbilityType = o.AbilityType, Note = note }); }
-        public void Spawn(IKitContext ctx, KitObject o, RetailType type, Vector2 pos, Vector2 dir, EntityId target = default(EntityId), string note = null)
-        { if (type != null) ctx.Emit(new KitEffect { Kind = KitEffectKind.Spawn, Source = o.Owner, Target = target, TypeId = type.Id, Position = pos, Direction = dir, Cause = o.Id, AbilityType = o.AbilityType, Note = note }); }
+        public void Spawn(IKitContext ctx, KitObject o, RetailType type, Vector2 pos, Vector2 dir, EntityId target = default(EntityId), string note = null, StateBag payload = null)
+        { if (type != null) ctx.Emit(new KitEffect { Kind = KitEffectKind.Spawn, Source = o.Owner, Target = target, TypeId = type.Id, Position = pos, Direction = dir, Cause = o.Id, AbilityType = o.AbilityType, Note = note, Payload = payload }); }
 
         /// <summary>SoulBind on an enemy (measured): a live bind from the same owner is refreshed in place (no new entity, Effects
         /// InPlaceBuffs); otherwise a new SoulBind (Duration 6) spawns. Either way the application time is recorded for the share rule.</summary>
@@ -337,7 +337,11 @@ namespace DataHost.Kits.Poloma
                 foreach (var c in ctx.Characters)
                     if (c.Id != target.Id && PolomaData.Enemy(c, o.Team) && d.IsCharacter(c) && V2.Dist(c.Position, target.Position) <= best) { best = V2.Dist(c.Position, target.Position); next = c; }
             }
-            if (next.HasValue) d.Spawn(ctx, o, d.MalevolentSpiritSecond, target.Position, V2.Norm(next.Value.Position - target.Position), next.Value.Id, "bounce");
+            if (next.HasValue)
+            {
+                var pl = new StateBag(); pl["FiredFrom"] = target.Id;
+                d.Spawn(ctx, o, d.MalevolentSpiritSecond, target.Position, V2.Norm(next.Value.Position - target.Position), next.Value.Id, "bounce", pl);
+            }
             else if (ctx.HasRite(o.Owner, d.AffectionRite)) d.Spawn(ctx, o, d.AffectionReturn, target.Position, default(Vector2), default(EntityId), "Affection");
         }
     }

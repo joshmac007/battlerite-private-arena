@@ -2,11 +2,11 @@
   "scope": "Poloma kit scripts (dataserver/Kits/Poloma; retail folder Characters\\Psychopomp) replay-seeded against every v410 recording with a Psychopomp. Effects predicted by the scripts are compared with the recorded server on the same tick. Flights use the Projectile component on the recorded spawn seed; PBAoE impacts use the Strikes PBAoE component; hits use the recorded removal Target (Spirit Guide: the anchor\u0027s RecastTarget).",
   "summary": {
     "kitTableChecks": 3590,
-    "kitTablePass": 3494,
-    "kitTableRate": 97.33,
+    "kitTablePass": 3495,
+    "kitTableRate": 97.35,
     "allAttributedChecks": 3648,
-    "allAttributedPass": 3552,
-    "allAttributedRate": 97.37
+    "allAttributedPass": 3553,
+    "allAttributedRate": 97.4
   },
   "replays": [
     {
@@ -73,8 +73,8 @@
       "mechanism": "flight = Projectile (PriorityCollision ally contact); enemy: Damage 10 + EnergyGain 6 + SoulBind (refresh in place); ally: Healing 8 + SelfHealing 4 + energy floor(6 x healed/8) + SpiritLink on ally and Poloma; live Pixie: SoulBoltPixie copy from the pixie\u0027s pre-step position",
       "status": "script, gated",
       "checks": 1143,
-      "pass": 1120,
-      "rate": 97.99,
+      "pass": 1121,
+      "rate": 98.08,
       "byCheck": {
         "SoulBolt|buff:SoulBind": "31/31",
         "SoulBolt|buff:SpiritLink": "186/186",
@@ -84,7 +84,7 @@
         "SoulBolt|energy": "115/118",
         "SoulBolt|flight:hit": "202/213",
         "SoulBolt|flight:other(consistent)": "17/17",
-        "SoulBolt|flight:rangeEnd": "101/103",
+        "SoulBolt|flight:rangeEnd": "102/103",
         "SoulBolt|heal(support)": "85/92",
         "SoulBolt|spawn:SoulBoltPixie": "46/46",
         "SoulBolt|spawnPosition\u003c=0.15:SoulBoltPixie": "46/46"
@@ -838,8 +838,8 @@
     },
     "SoulBolt|flight:rangeEnd": {
       "n": 103,
-      "pass": 101,
-      "rate": 98.06
+      "pass": 102,
+      "rate": 99.03
     },
     "SoulBolt|heal(support)": {
       "n": 92,
@@ -1337,10 +1337,6 @@
       "261124-053721 t8340 predicted SpiritLink on 380:2(Swordmaster) (link ally); recorded owned spawns this tick: SpiritLink-\u003e372:2,SpiritLink-\u003e380:2",
       "261124-053721 t8340 predicted SpiritLink on 372:2(Psychopomp) (link owner); recorded owned spawns this tick: SpiritLink-\u003e372:2,SpiritLink-\u003e380:2"
     ],
-    "SoulBolt|flight:rangeEnd": [
-      "261124-053721 t8800 recorded rangeEnd predicted Hit@296875 380:2",
-      "261124-053721 t16282 recorded rangeEnd predicted Hit@546498 432:5"
-    ],
     "AncestralSpirit|damage": [
       "261124-053721 t8851 dDamage 0 predicted 12 [AncestralSpirit-\u003e385:2:12]",
       "261124-053721 t10822 dDamage 27 predicted 24 [AncestralSpirit-\u003e385:2:12, AncestralSpirit-\u003e386:2:12]"
@@ -1374,6 +1370,9 @@
     ],
     "AncestralSpirit|heal(support)": [
       "261124-053721 t13942 dSupport 38 predicted 32 [AncestralSpirit-\u003e32:3:16(ancestral), AncestralSpirit-\u003e27:3:16(ancestral)]"
+    ],
+    "SoulBolt|flight:rangeEnd": [
+      "261124-053721 t16282 recorded rangeEnd predicted Hit@546498 432:5"
     ],
     "MalevolentSpiritSecond|damage": [
       "261124-053721 t17049 dDamage 15 predicted 20 [MalevolentSpiritSecond-\u003e465:5:20(hit 1)]"

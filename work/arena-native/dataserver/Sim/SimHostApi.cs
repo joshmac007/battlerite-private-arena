@@ -94,7 +94,7 @@ namespace DataHost.Sim
             foreach (var c in Champions) Buffs.RemoveAllOn(c, RemoveReason.External, evs);
             HandleList(evs, null, null);
             foreach (var kv in recastEntities.ToList()) if (kv.Value != null && World != null) World.Remove(kv.Value);
-            recastEntities.Clear();
+            recastEntities.Clear(); counterRecastOpened.Clear(); dashTouchedEnemy.Clear();
             foreach (var o in SoulOrbs) if (!o.Taken && o.Net != null && World != null) World.Remove(o.Net);
             SoulOrbs.Clear();
             foreach (var s in PickupSites) { var sp = s.Type.TypeRef("Spawner"); s.AvailableAtMs = NowMs + (int)Math.Round((sp != null ? sp.Single("SpawnTime", 25) : s.RespawnSeconds) * 1000); }

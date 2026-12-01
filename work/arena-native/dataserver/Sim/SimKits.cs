@@ -174,11 +174,46 @@ namespace DataHost.Sim
         }
         CharacterView ViewOf(SimChampion c) { var id = c == null ? default(EntityId) : IdOf(c); return views.FirstOrDefault(v => v.Id == id); }
 
-        /// <summary>Direct hit stopped by a counter buff: the buff's script gets OnNegated (else the hit is simply dropped).</summary>
+        /// <summary>Direct hit stopped by a counter buff: the buff's script gets OnNegated (else the hit is simply dropped), and
+        /// counter/shield-gated recast windows (TimeBenderBuff on projectile negate, Parry+RiposteUpgrade on direct hit negate, etc.) open.</summary>
         void Negate(BuffInstance counter, SimObject o, SimChampion target, Vector2 at)
         {
             Gap("negated:" + counter.Def.Name + "<-" + o.Type.Name);
             Emit(SimEventKind.Hit, o.Type.Name, o.Type.Id, o.Owner, target, 0, "negated:" + counter.Def.Name);
+            if (target != null && !target.Dead)
+            {
+                var ct = counter.Def.Type;
+                bool isDirShield = ct.Is("DirectionalShield");
+                // DirectionalShield recasts (TimeBenderBuff: 63/63 with enemy projectile removal, 63/63 single recast per buff) open once on a projectile negate.
+                if (!isDirShield || o.Kind == ObjKind.Projectile)
+                {
+                    var ownSpec = RecastSpec.FromObject(ct, counter.AbilityType);
+                    if (ownSpec != null && ownSpec.Trigger == RecastTrigger.Counter && ownSpec.BuffType != 0 && counterRecastOpened.Add(counter))
+                    {
+                        target.Cast.OpenRecastWindow(ownSpec, Tick, null, 0, NowMs);
+                        DrainCastEvents(target);
+                    }
+                    foreach (var g in target.Cast.RecastGrants)
+                    {
+                        if (g.Trigger != RecastTrigger.Counter) continue;
+                        bool match = counter.AbilityType == g.SourceAbility;
+                        if (!match && counter.AbilityType != 0) { RetailType at2; if (Data.Catalog.TryGet(counter.AbilityType, out at2) && at2.Is(g.SourceAbility)) match = true; }
+                        if (!match) continue;
+                        if (g.MinDuration > 0)
+                        {
+                            // RiposteUpgrade on Parry: each negated hit opens/refreshes RecastBuff with Duration = Parry remaining + MinRecastAbilityDuration (0.5 s)
+                            double rem = Math.Max(0, counter.Duration - counter.Age(NowMs / 1000.0)) + g.MinDuration;
+                            target.Cast.OpenRecastWindow(g, Tick, rem, 0, NowMs);
+                            DrainCastEvents(target);
+                        }
+                        else if (counterRecastOpened.Add(counter))
+                        {
+                            target.Cast.OpenRecastWindow(g, Tick, null, 0, NowMs);
+                            DrainCastEvents(target);
+                        }
+                    }
+                }
+            }
             KeyValuePair<SimObject, KitObject> kv;
             if (kitBuffs.TryGetValue(counter, out kv)) { KitRegistry.Get(counter.Def.Id).OnNegated(Ctx, kv.Value, ViewOf(o.Owner), HitInfo(o, SafeF(o.Eff, "Damage", 0), at)); Flush(kv.Key, counter); }
         }
@@ -454,11 +489,14 @@ namespace DataHost.Sim
                             else
                                 cursor = e.Position + dir * src.AimLength;
                             // KitEffectKind.Spawn.Position is already the wire StartPosition (includes SpawnOffset; see HOST-CONTRACT.md)
+                            var firedFrom = e.Payload != null && e.Payload.Has("FiredFrom") ? e.Payload.Id("FiredFrom") : default(EntityId);
+                            bool isBounce = e.Note == "bounce" || !firedFrom.IsNone;
                             var so = Spawn(type, src, e.AbilityType != 0 ? e.AbilityType : (cause != null ? cause.AbilityType : 0), origin, dir, cursor, "FollowUp", tgt,
                                 positionIsStart: true, durationOverride: e.Duration > 0 ? (double?)e.Duration : null,
                                 spawnPos: type.Is(BuffCatalog.BuffTemplateId) ? (Vector2?)origin : null,
                                 health: type.Is(BuffCatalog.BuffTemplateId) && e.Amount > 0 ? (float?)e.Amount : null,
-                                aimDir: type.Is(BuffCatalog.BuffTemplateId) && V2.Len(e.Direction) > 1e-4f ? (Vector2?)dir : null);
+                                aimDir: type.Is(BuffCatalog.BuffTemplateId) && V2.Len(e.Direction) > 1e-4f ? (Vector2?)dir : null,
+                                firedFrom: firedFrom, isBounce: isBounce);
                             if (so != null && !so.Dead)
                             {
                                 if (so.P != null && e.Payload != null && e.Payload.Has("FiredFrom")) so.P.State["FiredFrom"] = e.Payload.Id("FiredFrom");

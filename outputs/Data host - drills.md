@@ -1,6 +1,6 @@
 # Data host - isolated per-ability drills
 
-Generated 2026-11-30T14:28:23 by `dataserver/bin/DrillRunner.exe` (sources `dataserver/Drills/`, build `build_drills.ps1`). Machine-readable: `Data host - drills.json`; live plan: `Data host - live drill plan.json`.
+Generated 2026-11-30T20:15:02 by `dataserver/bin/DrillRunner.exe` (sources `dataserver/Drills/`, build `build_drills.ps1`). Machine-readable: `Data host - drills.json`; live plan: `Data host - live drill plan.json`.
 
 Each scenario: one champion at a fixed open site facing +X, TutorialDummy targets that never act, a fresh `MatchSim`, expectations from retail constants (battlerites through `RiteLoadout.Effective`) and the measured rules in `specs/*.md`. `unknown` = no rule; only the observation is kept. Clock: 34 ms per tick (world clock), press on tick 5 after a 5-tick idle start. site -8,0; wall site -14,5 wall at +3.69. Dummy: TutorialDummy (1233344932), SpellCollisionRadius 0.6.
 
@@ -8,9 +8,9 @@ Each scenario: one champion at a fixed open site facing +X, TutorialDummy target
 
 | scenarios | pass | fail | unknown |
 | ---: | ---: | ---: | ---: |
-| 1500 | 1472 | 0 | 28 |
+| 1500 | 1475 | 0 | 25 |
 
-Wire validity: 215681/215681 snapshot entries decoded over 121900 snapshots (0 failed).
+Wire validity: 216083/216083 snapshot entries decoded over 121913 snapshots (0 failed).
 
 Checks by kind:
 
@@ -18,13 +18,13 @@ Checks by kind:
 | --- | ---: | ---: | ---: |
 | buff | 476 | 0 | 373 |
 | cast.rejected | 84 | 0 | 0 |
-| cast.release | 1386 | 0 | 30 |
-| cast.started | 1470 | 0 | 30 |
+| cast.release | 1390 | 0 | 26 |
+| cast.started | 1474 | 0 | 26 |
 | caster.displacement | 144 | 0 | 30 |
 | damage | 643 | 0 | 314 |
 | duration | 428 | 0 | 131 |
 | energy.final | 668 | 0 | 431 |
-| energy.release | 1386 | 0 | 30 |
+| energy.release | 1390 | 0 | 26 |
 | heal | 36 | 0 | 15 |
 | hit | 702 | 0 | 397 |
 | hit.tick | 475 | 0 | 0 |
@@ -33,7 +33,7 @@ Checks by kind:
 | remove | 884 | 0 | 37 |
 | rite.trigger | 0 | 0 | 338 |
 | shield | 4 | 0 | 4 |
-| spawn.castObject | 1283 | 0 | 133 |
+| spawn.castObject | 1287 | 0 | 129 |
 | wire.decode | 1500 | 0 | 0 |
 
 ## Per champion
@@ -56,7 +56,7 @@ Checks by kind:
 | Oldur | DataHost.Kits.Oldur.dll | 47 | 47 | 0 | 0 |
 | Pearl | DataHost.Kits.Pearl.dll | 50 | 50 | 0 | 0 |
 | Pestilus | DataHost.Kits.Pestilus.dll | 55 | 55 | 0 | 0 |
-| Poloma | DataHost.Kits.Poloma.dll | 61 | 58 | 0 | 3 |
+| Poloma | DataHost.Kits.Poloma.dll | 61 | 61 | 0 | 0 |
 | Raigon | DataHost.Kits.Raigon.dll | 53 | 52 | 0 | 1 |
 | Rook | DataHost.Kits.Rook.dll | 46 | 46 | 0 | 0 |
 | Ruh Kaan | - | 61 | 61 | 0 | 0 |
@@ -83,11 +83,11 @@ Checks by kind:
 
 Constants-only expectations that replays proved wrong were corrected in `Drills/Matrix.cs` (generic rules in the hit/cast model, per-object rules in `DrillMatrix.Correct`). Numbers still come from retail constants (object or rite); the evidence named in brackets is the replay source: library fixer (projectile walls, recast timing, chain presses, Varesh consume, Shifu per-hit knockback), kit fixer for the first 11 kits, newer-kits fixer for the other 17, and the `Data host - <Champion> kit gate.json` measured rules/findings.
 
-Corrected expectations: 551 in 264 scenarios.
+Corrected expectations: 549 in 262 scenarios.
 
 | evidence | corrected expectations |
 | --- | ---: |
-| newer-kits fixer (17 newer kits) | 227 |
+| newer-kits fixer (17 newer kits) | 225 |
 | kit fixer (first 11 kits) | 190 |
 | library fixer (projectile walls, recast timing, chain presses, Varesh, Shifu) | 96 |
 | kit gate report measured rules | 28 |
@@ -453,16 +453,14 @@ Corrected expectations: 551 in 264 scenarios.
 
 </details>
 
-<details><summary>Poloma (18 scenarios)</summary>
+<details><summary>Poloma (16 scenarios)</summary>
 
 - `Poloma.SoulTransferAbility.EX.ex.EnemyCenter` hit@enemy: yes -> no [kit fixer, first 11 kits (replays): SoulTransfer has no hit effect]
 - `Poloma.SoulTransferAbility.EX.ex.EnemyCenter` hit.tick@enemy: t14+-1 -> dropped [kit fixer, first 11 kits (replays): SoulTransfer has no hit effect]
 - `Poloma.SoulTransferAbility.EX.ex.EnemyEdge` hit@enemy: yes -> no [kit fixer, first 11 kits (replays): SoulTransfer has no hit effect]
 - `Poloma.SoulTransferAbility.EX.ex.EnemyEdge` hit.tick@enemy: t20+-1 -> dropped [kit fixer, first 11 kits (replays): SoulTransfer has no hit effect]
-- `Poloma.SpiritGuideRecastAbility.recast.Self` cast.started: unknown [evidence: newer-kits fixer, recasts needing a prior hit need a target]
-- `Poloma.SpiritGuideRecastAbility.recast.EnemyNear` cast.started: unknown [evidence: newer-kits fixer, recasts needing a prior hit need a target]
-- `Poloma.SoulTransferRecastAbility.recast.Self` cast.started: unknown [evidence: library fixer, recasts are never started during the caster's own travel: 0/202 FrogLeapRecast, 0/238 DisplaceRecast, 0/66 JetPackUTurn, 0/48 LastMinute, 0/52 InstinctRecast, 0/41 DragonPalmRecast, 0/77 QuickStrike]; Hit-triggered window: enemy placed on the source's path, pressed after its flight (window opening not modelled: unknown) [evidence: newer-kits fixer, recasts needing a prior hit need a target]
-- `Poloma.SoulTransferRecastAbility.recast.EnemyNear` cast.started: unknown [evidence: library fixer, recasts are never started during the caster's own travel: 0/202 FrogLeapRecast, 0/238 DisplaceRecast, 0/66 JetPackUTurn, 0/48 LastMinute, 0/52 InstinctRecast, 0/41 DragonPalmRecast, 0/77 QuickStrike]; Hit-triggered window: enemy placed on the source's path, pressed after its flight (window opening not modelled: unknown) [evidence: newer-kits fixer, recasts needing a prior hit need a target]
+- `Poloma.SoulTransferRecastAbility.recast.Self` cast.started: yes [evidence: library fixer, recasts are never started during the caster's own travel: 0/202 FrogLeapRecast, 0/238 DisplaceRecast, 0/66 JetPackUTurn, 0/48 LastMinute, 0/52 InstinctRecast, 0/41 DragonPalmRecast, 0/77 QuickStrike]
+- `Poloma.SoulTransferRecastAbility.recast.EnemyNear` cast.started: yes [evidence: library fixer, recasts are never started during the caster's own travel: 0/202 FrogLeapRecast, 0/238 DisplaceRecast, 0/66 JetPackUTurn, 0/48 LastMinute, 0/52 InstinctRecast, 0/41 DragonPalmRecast, 0/77 QuickStrike]
 - `Poloma.SoulTransferRecastAbility.recast.EnemyNear` hit@enemy: unknown unknown -> no [kit fixer, first 11 kits (replays): SoulTransfer has no hit effect]
 - `Poloma.SoulTransferRecastAbility.recast.EnemyNear` damage@enemy: unknown unknown -> 0+-0.51 [kit fixer, first 11 kits (replays): SoulTransfer has no hit effect]
 - `Poloma.SpiritRiftAbility.base.Ally` hit@ally: yes -> no [kit fixer, first 11 kits (replays) / Poloma kit gate: Spirit Rift / Soul Drain affect enemies; Soul Drain heals Poloma once]
@@ -1229,9 +1227,9 @@ Evidence: `replay` = the item (ability, cast object or rite) has v410/v409 repla
 | Poloma | SoulBoltAbility | ability | Projectile | Kits/Poloma | replay | 5 | 5 | 0 | 0 |
 | Poloma | SoulDrainAbility | ability | PBAoE | Kits/Poloma | replay | 5 | 5 | 0 | 0 |
 | Poloma | SoulTransferAbility | ability | Projectile | Kits/Poloma | replay | 5 | 5 | 0 | 0 |
-| Poloma | SoulTransferRecastAbility | ability | Travel | Kits/Poloma | replay | 2 | 1 | 0 | 1 |
+| Poloma | SoulTransferRecastAbility | ability | Travel | Kits/Poloma | replay | 2 | 2 | 0 | 0 |
 | Poloma | SpiritGuideAbility | ability | Projectile | Kits/Poloma | replay | 5 | 5 | 0 | 0 |
-| Poloma | SpiritGuideRecastAbility | ability | Travel | Kits/Poloma | replay | 2 | 0 | 0 | 2 |
+| Poloma | SpiritGuideRecastAbility | ability | Travel | Kits/Poloma | replay | 2 | 2 | 0 | 0 |
 | Poloma | SpiritRiftAbility | ability | PBAoE | Kits/Poloma | replay | 4 | 4 | 0 | 0 |
 | Poloma | AffectionUpgrade | rite | Projectile:Bouncing | Kits/Poloma | replay | 1 | 1 | 0 | 0 |
 | Poloma | CondemnUpgrade | rite | Channel | Kits/Poloma | drill-only | 1 | 1 | 0 | 0 |
@@ -1568,7 +1566,7 @@ Evidence: `replay` = the item (ability, cast object or rite) has v410/v409 repla
 | Oldur | 7 / 3 | 0 / 17 | 47 / 0 / 0 |
 | Pearl | 4 / 5 | 0 / 14 | 50 / 0 / 0 |
 | Pestilus | 5 / 4 | 0 / 17 | 55 / 0 / 0 |
-| Poloma | 10 / 1 | 5 / 12 | 58 / 0 / 3 |
+| Poloma | 10 / 1 | 5 / 12 | 61 / 0 / 0 |
 | Raigon | 8 / 2 | 5 / 10 | 52 / 0 / 1 |
 | Rook | 9 / 1 | 0 / 15 | 46 / 0 / 0 |
 | Ruh Kaan | 7 / 4 | 0 / 18 | 61 / 0 / 0 |
