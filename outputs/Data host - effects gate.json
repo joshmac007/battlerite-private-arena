@@ -19,7 +19,7 @@
  "buffDefs": {
   "count": 711,
   "withCC": 81,
-  "withSpeed": 96,
+  "withSpeed": 97,
   "withTicks": 63,
   "ccHard": [
    "AerialStrikeDebuff",
@@ -123,6 +123,7 @@
    "FireStormHeatChannel": "Multiplicative 0.3 [SpeedFactor]",
    "FireStormHeatWildfireChannel": "Multiplicative 0.3 [SpeedFactor]",
    "FireStormWildfireChannel": "Multiplicative 0 [SpeedFactor]",
+   "FrostDebuff": "Multiplicative (1-SlowFactor) [SlowCurve]",
    "Galopp": "MultiplicativeBaseAdd 0.33 [HasteFactor]",
    "GradualSlow": "Multiplicative (1-SlowFactor) [GradualSlow]",
    "GustBuff": "Multiplicative 0.8 [SpeedFactor]",
@@ -212,27 +213,27 @@
  ],
  "speed": {
   "summary": {
-   "pass": 154967,
-   "total": 163324
+   "pass": 158357,
+   "total": 163508
   },
   "speedModifiedTicks": {
-   "pass": 40988,
-   "total": 43757,
+   "pass": 44417,
+   "total": 47259,
    "note": "champion ticks with at least one modelled speed modification active"
   },
   "note": "champion ticks, alive, not casting / post-casting, not within one tick of a buff spawn/removal; predicted = retail float32 fold over the buff modifications, quantised floor(v*100) in float32. Excluded categories are listed with a leading parenthesis. floatVsDouble: which quantiser variants pass (double / float+floor / decimal / float div / float mul)",
   "byBuffType": {
    "ArenaInventoryManagerBuff": {
     "fail": 2263,
-    "fail (combined)": 4005,
-    "fail: unaffected (obs=base) (combined)": 729,
+    "fail (combined)": 1443,
+    "fail: unaffected (obs=base) (combined)": 756,
     "pass": 91138,
-    "pass (combined)": 39090
+    "pass (combined)": 41767
    },
    "MountBuff": {
-    "fail (combined)": 102,
+    "fail (combined)": 120,
     "pass": 26804,
-    "pass (combined)": 683
+    "pass (combined)": 664
    },
    "RoundFinishedCC": {
     "fail": 6,
@@ -276,10 +277,11 @@
     "pass (combined)": 1216
    },
    "FrostDebuff": {
-    "fail": 3279,
-    "fail (combined)": 9,
-    "pass": 39,
-    "pass (combined)": 147
+    "fail": 20,
+    "fail (combined)": 27,
+    "fail: unaffected (obs=base)": 35,
+    "pass": 3448,
+    "pass (combined)": 128
    },
    "Barbs": {
     "fail": 516,
@@ -303,10 +305,10 @@
     "pass (combined)": 926
    },
    "FireWardBuff": {
-    "fail (combined)": 137,
-    "fail: unaffected (obs=base) (combined)": 8,
+    "fail (combined)": 4,
+    "fail: unaffected (obs=base) (combined)": 10,
     "pass": 2284,
-    "pass (combined)": 143
+    "pass (combined)": 284
    },
    "Panic": {
     "fail": 8,
@@ -324,10 +326,10 @@
    },
    "Knockback": {
     "fail": 2,
-    "fail (combined)": 104,
+    "fail (combined)": 80,
     "fail: unaffected (obs=base) (combined)": 3,
     "pass": 1530,
-    "pass (combined)": 658
+    "pass (combined)": 693
    },
    "Slow": {
     "fail": 105,
@@ -348,9 +350,10 @@
     "pass (combined)": 36
    },
    "BlazeNewBuff": {
-    "fail (combined)": 183,
+    "fail (combined)": 19,
+    "fail: unaffected (obs=base) (combined)": 3,
     "pass": 1648,
-    "pass (combined)": 193
+    "pass (combined)": 369
    },
    "GradualSlow": {
     "fail": 239,
@@ -424,30 +427,30 @@
     "pass": 1045,
     "pass (combined)": 42
    },
-   "RecastBuff": {
-    "fail (combined)": 45,
-    "fail: unaffected (obs=base) (combined)": 1,
-    "pass": 923,
-    "pass (combined)": 69
-   },
    "AstralBeamBuff": {
-    "fail (combined)": 156,
+    "fail (combined)": 10,
     "pass": 718,
-    "pass (combined)": 161
+    "pass (combined)": 313
    },
    "AstralSelfBuff": {
-    "fail (combined)": 156,
+    "fail (combined)": 10,
     "pass": 718,
-    "pass (combined)": 161
+    "pass (combined)": 313
+   },
+   "RecastBuff": {
+    "fail: unaffected (obs=base) (combined)": 2,
+    "pass": 923,
+    "pass (combined)": 116
    },
    "Parry": {
     "fail: unaffected (obs=base)": 991,
     "pass": 42
    },
    "SunriseTrance": {
-    "fail (combined)": 203,
+    "fail (combined)": 4,
+    "fail: unaffected (obs=base) (combined)": 6,
     "pass": 693,
-    "pass (combined)": 46
+    "pass (combined)": 249
    },
    "SlicingWindsBuff": {
     "fail: unaffected (obs=base) (combined)": 108,
@@ -470,14 +473,14 @@
    },
    "Stun": {
     "fail": 36,
-    "fail (combined)": 94,
+    "fail (combined)": 3,
     "pass": 636,
-    "pass (combined)": 103
+    "pass (combined)": 210
    },
    "SunriseFly": {
-    "fail (combined)": 148,
+    "fail: unaffected (obs=base) (combined)": 4,
     "pass": 678,
-    "pass (combined)": 11
+    "pass (combined)": 165
    },
    "EntanglingRootsBuff": {
     "fail": 47,
@@ -486,25 +489,25 @@
     "pass (combined)": 138
    },
    "ExtendedCelestialSplit": {
-    "fail (combined)": 134,
+    "fail (combined)": 4,
     "pass": 619,
-    "pass (combined)": 31
+    "pass (combined)": 162
    },
    "HeavenlyStrike": {
     "fail: unaffected (obs=base) (combined)": 1,
     "pass": 728,
     "pass (combined)": 26
    },
-   "SearingDisplacement": {
-    "fail (combined)": 79,
-    "pass": 617,
-    "pass (combined)": 52
-   },
    "Penitence": {
-    "fail (combined)": 102,
-    "fail: unaffected (obs=base) (combined)": 4,
+    "fail: unaffected (obs=base) (combined)": 6,
     "pass": 570,
-    "pass (combined)": 65
+    "pass (combined)": 177
+   },
+   "SearingDisplacement": {
+    "fail (combined)": 4,
+    "fail: unaffected (obs=base) (combined)": 1,
+    "pass": 617,
+    "pass (combined)": 130
    },
    "SeismicShockDebuffPerilousHeight": {
     "pass": 653,
@@ -533,20 +536,24 @@
     "pass": 611,
     "pass (combined)": 43
    },
+   "BlindingLightBlind": {
+    "fail: unaffected (obs=base) (combined)": 5,
+    "pass": 427,
+    "pass (combined)": 216
+   },
    "Galopp": {
     "fail (combined)": 17,
     "pass (combined)": 626
-   },
-   "BlindingLightBlind": {
-    "fail (combined)": 141,
-    "fail: unaffected (obs=base) (combined)": 5,
-    "pass": 427,
-    "pass (combined)": 62
    },
    "SheepTrickDebuff": {
     "fail (combined)": 2,
     "pass": 602,
     "pass (combined)": 12
+   },
+   "AstralBuff": {
+    "fail (combined)": 16,
+    "pass": 148,
+    "pass (combined)": 451
    },
    "PortalBuff": {
     "fail (combined)": 1,
@@ -560,11 +567,6 @@
     "fail: unaffected (obs=base) (combined)": 1,
     "pass": 11,
     "pass (combined)": 2
-   },
-   "AstralBuff": {
-    "fail (combined)": 30,
-    "pass": 148,
-    "pass (combined)": 433
    },
    "Immobilize": {
     "fail": 36,
@@ -601,7 +603,7 @@
     "fail (combined)": 4,
     "fail: unaffected (obs=base) (combined)": 6,
     "pass": 192,
-    "pass (combined)": 187
+    "pass (combined)": 189
    },
    "AegisOfValorBuff": {
     "fail": 16,
@@ -612,7 +614,7 @@
    },
    "Frozen": {
     "pass": 372,
-    "pass (combined)": 2
+    "pass (combined)": 5
    },
    "Intervene": {
     "fail: unaffected (obs=base) (combined)": 2,
@@ -620,24 +622,23 @@
     "pass (combined)": 150
    },
    "LawBringerInAir": {
-    "fail (combined)": 11,
+    "fail: unaffected (obs=base) (combined)": 1,
     "pass": 261,
-    "pass (combined)": 1
+    "pass (combined)": 13
+   },
+   "Incapacitate": {
+    "pass": 209,
+    "pass (combined)": 55
+   },
+   "PrismaticStrikeChannel": {
+    "pass": 181,
+    "pass (combined)": 81
    },
    "Spring": {
     "fail": 8,
     "fail: unaffected (obs=base) (combined)": 1,
     "pass": 187,
     "pass (combined)": 66
-   },
-   "Incapacitate": {
-    "fail (combined)": 52,
-    "pass": 209
-   },
-   "PrismaticStrikeChannel": {
-    "fail (combined)": 42,
-    "pass": 181,
-    "pass (combined)": 30
    },
    "MirrorImageMoveBuff": {
     "fail (combined)": 3,
@@ -658,9 +659,8 @@
     "pass (combined)": 211
    },
    "MoltenFistLaunch": {
-    "fail (combined)": 13,
     "pass": 157,
-    "pass (combined)": 10
+    "pass (combined)": 24
    },
    "SpiritGuideRecastMoveBuff": {
     "fail: unaffected (obs=base) (combined)": 1,
@@ -673,16 +673,15 @@
     "pass": 101,
     "pass (combined)": 71
    },
+   "RadiantHitBuff": {
+    "fail: unaffected (obs=base) (combined)": 3,
+    "pass": 128,
+    "pass (combined)": 41
+   },
    "DragonPalm": {
     "fail (combined)": 2,
     "pass": 151,
     "pass (combined)": 17
-   },
-   "RadiantHitBuff": {
-    "fail (combined)": 19,
-    "fail: unaffected (obs=base) (combined)": 3,
-    "pass": 128,
-    "pass (combined)": 16
    },
    "CripplingGooDebuff": {
     "fail": 99,
@@ -713,9 +712,9 @@
     "pass (combined)": 20
    },
    "InfernalDisplacement": {
-    "fail (combined)": 29,
+    "fail: unaffected (obs=base) (combined)": 1,
     "pass": 70,
-    "pass (combined)": 1
+    "pass (combined)": 29
    },
    "LightningStrikeLeap": {
     "pass": 100
@@ -777,6 +776,10 @@
     "pass": 27,
     "pass (combined)": 9
    },
+   "PrismaticStrike": {
+    "pass": 20,
+    "pass (combined)": 15
+   },
    "RootClawKnockback": {
     "fail": 13,
     "pass": 6,
@@ -785,11 +788,6 @@
    "ShockVaultBuff": {
     "fail": 31,
     "fail (combined)": 1
-   },
-   "PrismaticStrike": {
-    "fail (combined)": 5,
-    "pass": 20,
-    "pass (combined)": 5
    },
    "Roll": {
     "pass": 20,
@@ -830,8 +828,7 @@
   },
   "byActiveSet": {
    "(non-champion target, excluded) unmodified": {
-    "fail": 968,
-    "pass": 79431
+    "pass": 79427
    },
    "ArenaInventoryManagerBuff": {
     "pass": 55139
@@ -867,9 +864,14 @@
    "ArenaInventoryManagerBuff+HideCharacterBuff": {
     "pass": 1790
    },
+   "(non-champion target, excluded) modified": {
+    "fail": 471,
+    "pass": 1291
+   },
    "ArenaInventoryManagerBuff+FrostDebuff": {
-    "fail": 1504,
-    "pass": 13
+    "fail": 11,
+    "fail: unaffected (obs=base)": 12,
+    "pass": 1561
    },
    "ArenaInventoryManagerBuff+HeartsBuff": {
     "pass": 1470
@@ -903,15 +905,8 @@
     "fail: unaffected (obs=base)": 14,
     "pass": 807
    },
-   "(non-champion target, excluded) modified": {
-    "fail": 447,
-    "pass": 343
-   },
    "ArenaInventoryManagerBuff+Weaken": {
     "pass": 748
-   },
-   "(boundary tick: buff spawned/removed this or last tick, excluded)": {
-    "fail": 722
    },
    "ArenaInventoryManagerBuff+Static": {
     "pass": 693
@@ -930,6 +925,9 @@
    },
    "ArenaInventoryManagerBuff+HeartsBuff+SoulBind": {
     "pass": 547
+   },
+   "(boundary tick: buff spawned/removed this or last tick, excluded)": {
+    "fail": 538
    },
    "FireWardBuff": {
     "pass": 537
@@ -952,15 +950,16 @@
    "ArenaInventoryManagerBuff+MountBuff+SpawnSummonBuff": {
     "pass": 444
    },
+   "FrostDebuff": {
+    "fail": 5,
+    "fail: unaffected (obs=base)": 4,
+    "pass": 423
+   },
    "ArenaInventoryManagerBuff+MirrorImage": {
     "pass": 428
    },
    "ArenaInventoryManagerBuff+DivineShieldBuff": {
     "pass": 413
-   },
-   "FrostDebuff": {
-    "fail": 407,
-    "pass": 5
    },
    "ArenaInventoryManagerBuff+Barbs+HealingPotionBuff": {
     "pass": 406
@@ -1100,16 +1099,16 @@
   },
   "floatVsDouble": {
    "speed-modified ticks": {
-    "-/-/-/-/-": 2751,
+    "-/-/-/-/-": 2824,
     "-/-/decimal/-/-": 4,
     "-/-/decimal/floatdiv/-": 4,
     "-/float/-/-/-": 7,
     "-/float/decimal/-/-": 3,
     "double/-/-/floatdiv/floatmul": 4,
-    "double/-/decimal/floatdiv/floatmul": 29968,
+    "double/-/decimal/floatdiv/floatmul": 29949,
     "double/float/-/-/floatmul": 1061,
     "double/float/decimal/-/floatmul": 2,
-    "double/float/decimal/floatdiv/floatmul": 9953
+    "double/float/decimal/floatdiv/floatmul": 13401
    }
   }
  },
@@ -4302,9 +4301,9 @@
    "Thorn t10878 base 4 pred 6.52 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #945, MovementSpeed MultiplicativeBaseAdd 0.33 p0 #950]",
    "Thorn t15456 base 4 pred 6.52 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1168, MovementSpeed MultiplicativeBaseAdd 0.33 p0 #1172]",
    "Ravener t15457 base 4.1 pred 6.55 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1171, MovementSpeed MultiplicativeBaseAdd 0.33 p0 #1173]",
-   "Paladin t10964 base 3.9 pred 6.48 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1598, MovementSpeed MultiplicativeBaseAdd 0.33 p0 #1602]",
-   "Paladin t16098 base 3.9 pred 6.48 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1734, MovementSpeed MultiplicativeBaseAdd 0.33 p0 #1738]",
-   "Paladin t20227 base 3.9 pred 6.48 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1885, MovementSpeed MultiplicativeBaseAdd 0.33 p0 #1889]"
+   "Paladin t10964 base 3.9 pred 6.48 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1638, MovementSpeed MultiplicativeBaseAdd 0.33 p0 #1642]",
+   "Paladin t16098 base 3.9 pred 6.48 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1791, MovementSpeed MultiplicativeBaseAdd 0.33 p0 #1795]",
+   "Paladin t20227 base 3.9 pred 6.48 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1953, MovementSpeed MultiplicativeBaseAdd 0.33 p0 #1957]"
   ],
   "duration:RecastBuff": [
    "wire 1.79999995231628 predicted 0 via own Duration (fallback) ability 1273702386 appliers LunaticUpgrade",
@@ -4654,7 +4653,7 @@
   ],
   "speed:ArenaInventoryManagerBuff+GradualSlow+Stun": [
    "MirrorMage t5251 base 3.75 pred 2.00 obs 2.01 mods [MovementSpeed Multiplicative 0.53583331204123108 p1 #141]",
-   "Paladin t11915 base 3.9 pred 3.43 obs 3.44 mods [MovementSpeed Multiplicative 0.882000000000005 p1 #1624]"
+   "Paladin t11915 base 3.9 pred 3.43 obs 3.44 mods [MovementSpeed Multiplicative 0.882000000000005 p1 #1669]"
   ],
   "speed:Parry+SpiritLink": [
    "Swordmaster t6230 base 4.1 pred 3.07 obs 4.10 mods [MovementSpeed Multiplicative 0.75 p1 #157]",
@@ -5035,12 +5034,12 @@
    "Ravener t5863 base 4.1 pred 2.46 obs 4.10 mods [MovementSpeed Multiplicative 0.59999999403953552 p1 #786]",
    "Ravener t9660 base 4.1 pred 3.07 obs 4.10 mods [MovementSpeed Multiplicative 0.75 p1 #919]",
    "Ravener t12845 base 4.1 pred 2.46 obs 4.10 mods [MovementSpeed Multiplicative 0.59999999403953552 p1 #1057]",
-   "Paladin t5756 base 3.9 pred 2.92 obs 3.90 mods [MovementSpeed Multiplicative 0.75 p1 #1462]",
-   "FrostMage t9263 base 3.75 pred 2.43 obs 3.75 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #1568]",
-   "Paladin t9295 base 3.9 pred 2.53 obs 3.90 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #1573]",
-   "Astronomer t11161 base 3.9 pred 1.95 obs 3.90 mods [MovementSpeed Multiplicative 0.5 p1 #1603]",
-   "FrostMage t14855 base 3.75 pred 2.43 obs 3.75 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #1724]",
-   "FrostMage t17569 base 3.75 pred 2.43 obs 3.75 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #1812]"
+   "Paladin t5756 base 3.9 pred 2.92 obs 3.90 mods [MovementSpeed Multiplicative 0.75 p1 #1484]",
+   "FrostMage t9263 base 3.75 pred 2.43 obs 3.75 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #1605]",
+   "Paladin t9295 base 3.9 pred 2.53 obs 3.90 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #1610]",
+   "Astronomer t11161 base 3.9 pred 1.95 obs 3.90 mods [MovementSpeed Multiplicative 0.5 p1 #1643]",
+   "FrostMage t14855 base 3.75 pred 2.43 obs 3.75 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #1781]",
+   "FrostMage t17569 base 3.75 pred 2.43 obs 3.75 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #1877]"
   ],
   "speed:ArcaneCatalyst+DragonPalm+GradualSlow+SpiritLink+Weaken": [
    "Swordmaster t18146 base 4.1 pred 3.34 obs 3.33 mods [MovementSpeed Multiplicative 0.81500000000005457 p1 #559]",
@@ -5547,8 +5546,8 @@
   ],
   "speed:ArenaInventoryManagerBuff+Ignite+Slow": [
    "Ravener t4140 base 4.1 pred 2.76 obs 3.68 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #735, MovementSpeed Multiplicative 0.75 p1 #731]",
-   "Paladin t9522 base 3.9 pred 2.63 obs 3.51 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1581, MovementSpeed Multiplicative 0.75 p1 #1587]",
-   "Paladin t17553 base 3.9 pred 1.71 obs 2.63 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1798, MovementSpeed Multiplicative 0.75 p1 #1804, MovementSpeed Multiplicative 0.65000000596046448 p1 #1808]"
+   "Paladin t9522 base 3.9 pred 2.63 obs 3.51 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1618, MovementSpeed Multiplicative 0.75 p1 #1625]",
+   "Paladin t17553 base 3.9 pred 1.71 obs 2.63 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1863, MovementSpeed Multiplicative 0.75 p1 #1869, MovementSpeed Multiplicative 0.65000000596046448 p1 #1873]"
   ],
   "speed:ArenaInventoryManagerBuff+Barrier": [
    "Alchemist t4148 base 3.75 pred 3.75 obs 4.98 mods []",
@@ -5975,13 +5974,13 @@
   "speed:ArenaInventoryManagerBuff+Ignite": [
    "Ravener t9179 base 4.1 pred 3.68 obs 4.10 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #902]",
    "Ravener t13743 base 4.1 pred 3.68 obs 4.10 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1093]",
-   "Paladin t3232 base 3.9 pred 3.51 obs 3.90 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1369]",
-   "Paladin t4073 base 3.9 pred 3.51 obs 3.90 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1400]",
-   "FrostMage t8301 base 3.75 pred 3.37 obs 3.75 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1520]",
-   "Paladin t8998 base 3.9 pred 3.51 obs 3.90 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1544]",
-   "Paladin t12982 base 3.9 pred 3.51 obs 3.90 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1645]",
-   "Paladin t16426 base 3.9 pred 3.51 obs 3.90 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1748]",
-   "Paladin t22849 base 3.9 pred 3.51 obs 3.90 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1976]"
+   "Paladin t3232 base 3.9 pred 3.51 obs 3.90 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1378]",
+   "Paladin t4073 base 3.9 pred 3.51 obs 3.90 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1414]",
+   "FrostMage t8301 base 3.75 pred 3.37 obs 3.75 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1549]",
+   "Paladin t8998 base 3.9 pred 3.51 obs 3.90 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1578]",
+   "Paladin t12982 base 3.9 pred 3.51 obs 3.90 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1695]",
+   "Paladin t16426 base 3.9 pred 3.51 obs 3.90 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1807]",
+   "Paladin t22849 base 3.9 pred 3.51 obs 3.90 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #2052]"
   ],
   "speed:FireWardBuff+MoltenFist": [
    "Igniter t9259 base 3.75 pred 2.81 obs 3.75 mods [MovementSpeed Multiplicative 0.75 p1 #909]",
@@ -6216,12 +6215,12 @@
    "Igniter t16678 base 3.75 pred 0.00 obs 3.75 mods [MovementSpeed Multiplicative 0 p1 #1227]",
    "Igniter t17171 base 3.75 pred 0.00 obs 3.75 mods [MovementSpeed Multiplicative 0 p1 #1255]",
    "Igniter t17504 base 3.75 pred 0.00 obs 3.75 mods [MovementSpeed Multiplicative 0 p1 #1272]",
-   "Igniter t1797 base 3.75 pred 0.00 obs 3.75 mods [MovementSpeed Multiplicative 0 p1 #1352]",
-   "Igniter t2254 base 3.75 pred 0.00 obs 3.75 mods [MovementSpeed Multiplicative 0 p1 #1357]",
-   "Igniter t3134 base 3.75 pred 0.00 obs 3.75 mods [MovementSpeed Multiplicative 0 p1 #1368]",
-   "Igniter t4650 base 3.75 pred 0.00 obs 3.75 mods [MovementSpeed Multiplicative 0 p1 #1420]",
-   "Igniter t5800 base 3.75 pred 0.00 obs 3.75 mods [MovementSpeed Multiplicative 0 p1 #1464]",
-   "Igniter t6955 base 3.75 pred 0.00 obs 3.75 mods [MovementSpeed Multiplicative 0 p1 #1496]"
+   "Igniter t1797 base 3.75 pred 0.00 obs 3.75 mods [MovementSpeed Multiplicative 0 p1 #1357]",
+   "Igniter t2254 base 3.75 pred 0.00 obs 3.75 mods [MovementSpeed Multiplicative 0 p1 #1364]",
+   "Igniter t3134 base 3.75 pred 0.00 obs 3.75 mods [MovementSpeed Multiplicative 0 p1 #1377]",
+   "Igniter t4650 base 3.75 pred 0.00 obs 3.75 mods [MovementSpeed Multiplicative 0 p1 #1437]",
+   "Igniter t5800 base 3.75 pred 0.00 obs 3.75 mods [MovementSpeed Multiplicative 0 p1 #1486]",
+   "Igniter t6955 base 3.75 pred 0.00 obs 3.75 mods [MovementSpeed Multiplicative 0 p1 #1521]"
   ],
   "speed:ArenaInventoryManagerBuff+Barbs+EntanglingRootsBuff+HealingPotionBuff+Immobilize+Knockback+Slow": [
    "Ravener t15975 base 4.1 pred 2.05 obs 4.10 mods [MovementSpeed Multiplicative 0.5 p1 #1178]"
@@ -6329,12 +6328,12 @@
    "Igniter t654 base 3.75 pred 2.81 obs 3.75 mods [MovementSpeed Multiplicative 0.75 p1 #1344]",
    "Igniter t655 base 3.75 pred 2.81 obs 3.75 mods [MovementSpeed Multiplicative 0.75 p1 #1344]",
    "Igniter t656 base 3.75 pred 2.81 obs 3.75 mods [MovementSpeed Multiplicative 0.75 p1 #1344]",
-   "Igniter t2021 base 3.75 pred 2.81 obs 3.75 mods [MovementSpeed Multiplicative 0.75 p1 #1356]",
-   "Igniter t2022 base 3.75 pred 2.81 obs 3.75 mods [MovementSpeed Multiplicative 0.75 p1 #1356]",
-   "Igniter t2023 base 3.75 pred 2.81 obs 3.75 mods [MovementSpeed Multiplicative 0.75 p1 #1356]",
-   "Igniter t3160 base 3.75 pred 2.81 obs 3.75 mods [MovementSpeed Multiplicative 0.75 p1 #1371]",
-   "Igniter t3161 base 3.75 pred 2.81 obs 3.75 mods [MovementSpeed Multiplicative 0.75 p1 #1371]",
-   "Igniter t3162 base 3.75 pred 2.81 obs 3.75 mods [MovementSpeed Multiplicative 0.75 p1 #1371]"
+   "Igniter t2021 base 3.75 pred 2.81 obs 3.75 mods [MovementSpeed Multiplicative 0.75 p1 #1362]",
+   "Igniter t2022 base 3.75 pred 2.81 obs 3.75 mods [MovementSpeed Multiplicative 0.75 p1 #1362]",
+   "Igniter t2023 base 3.75 pred 2.81 obs 3.75 mods [MovementSpeed Multiplicative 0.75 p1 #1362]",
+   "Igniter t3160 base 3.75 pred 2.81 obs 3.75 mods [MovementSpeed Multiplicative 0.75 p1 #1380]",
+   "Igniter t3161 base 3.75 pred 2.81 obs 3.75 mods [MovementSpeed Multiplicative 0.75 p1 #1380]",
+   "Igniter t3162 base 3.75 pred 2.81 obs 3.75 mods [MovementSpeed Multiplicative 0.75 p1 #1380]"
   ],
   "speed:ArenaInventoryManagerBuff+Barbs+Barrier+Ignite+Knockback": [
    "Ravener t17138 base 4.1 pred 3.68 obs 4.90 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1256]",
@@ -6540,7 +6539,7 @@
    "Astronomer t11658 prevShield 20 dh 2.00 ds 0.00 active ArenaInventoryManagerBuff+Frozen"
   ],
   "speed:ArenaInventoryManagerBuff+SnowConeChannel": [
-   "FrostMage t1276 base 3.75 pred 2.25 obs 3.75 mods [MovementSpeed Multiplicative 0.6 p1 #1348]"
+   "FrostMage t1276 base 3.75 pred 2.25 obs 3.75 mods [MovementSpeed Multiplicative 0.6 p1 #1350]"
   ],
   "duration:Intervene": [
    "wire 0.300000011920929 predicted 0.35 via own Duration ability 716090704 appliers InterveneAbility",
@@ -6569,20 +6568,6 @@
    "Paladin t2072 base 3.9 pred 3.90 obs 5.33 mods []",
    "Paladin t2073 base 3.9 pred 3.90 obs 5.28 mods []",
    "Paladin t2074 base 3.9 pred 3.90 obs 5.23 mods []"
-  ],
-  "speed:ArenaInventoryManagerBuff+FrostDebuff": [
-   "Igniter t3001 base 3.75 pred 3.75 obs 3.37 mods []",
-   "Astronomer t3006 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Igniter t3014 base 3.75 pred 3.75 obs 3.18 mods []",
-   "Igniter t3015 base 3.75 pred 3.75 obs 3.18 mods []",
-   "Igniter t3016 base 3.75 pred 3.75 obs 3.18 mods []",
-   "Igniter t3017 base 3.75 pred 3.75 obs 3.18 mods []",
-   "Igniter t3018 base 3.75 pred 3.75 obs 3.18 mods []",
-   "Igniter t3019 base 3.75 pred 3.75 obs 3.18 mods []",
-   "Igniter t3020 base 3.75 pred 3.75 obs 3.18 mods []",
-   "Igniter t3021 base 3.75 pred 3.75 obs 3.18 mods []",
-   "Igniter t3022 base 3.75 pred 3.75 obs 3.18 mods []",
-   "Astronomer t3023 base 3.9 pred 3.90 obs 3.78 mods []"
   ],
   "duration:Lightbringer": [
    "wire 5.5 predicted 3 via Intervene.DebuffDuration ability 716090704 appliers Intervene/InterveneExtended",
@@ -6626,47 +6611,19 @@
    "FrostMage t3311 base 3.75 pred 3.75 obs 4.08 mods []",
    "FrostMage t3312 base 3.75 pred 3.75 obs 4.03 mods []"
   ],
-  "speed:ArenaInventoryManagerBuff+FrostDebuff+RecastBuff": [
-   "Astronomer t3353 base 3.9 pred 3.90 obs 3.83 mods []",
-   "Astronomer t3354 base 3.9 pred 3.90 obs 3.83 mods []",
-   "Astronomer t3355 base 3.9 pred 3.90 obs 3.83 mods []",
-   "Astronomer t3369 base 3.9 pred 3.90 obs 3.87 mods []",
-   "Astronomer t4851 base 3.9 pred 3.90 obs 3.12 mods []",
-   "Astronomer t4852 base 3.9 pred 3.90 obs 3.14 mods []",
-   "Astronomer t4853 base 3.9 pred 3.90 obs 3.17 mods []",
-   "Astronomer t4854 base 3.9 pred 3.90 obs 3.19 mods []",
-   "Astronomer t4899 base 3.9 pred 3.90 obs 3.46 mods []",
-   "Astronomer t4900 base 3.9 pred 3.90 obs 3.46 mods []",
-   "Astronomer t4926 base 3.9 pred 3.90 obs 3.30 mods []",
-   "Astronomer t8397 base 3.9 pred 3.90 obs 3.82 mods []"
-  ],
-  "speed:ArenaInventoryManagerBuff+FrostDebuff+SearingDisplacement": [
-   "Igniter t3653 base 3.75 pred 3.75 obs 3.65 mods []",
-   "Igniter t3654 base 3.75 pred 3.75 obs 3.65 mods []",
-   "Igniter t3655 base 3.75 pred 3.75 obs 3.66 mods []",
-   "Igniter t3656 base 3.75 pred 3.75 obs 3.66 mods []",
-   "Igniter t3657 base 3.75 pred 3.75 obs 3.66 mods []",
-   "Igniter t3658 base 3.75 pred 3.75 obs 3.67 mods []",
-   "Igniter t3659 base 3.75 pred 3.75 obs 3.67 mods []",
-   "Igniter t3660 base 3.75 pred 3.75 obs 3.68 mods []",
-   "Igniter t3661 base 3.75 pred 3.75 obs 3.68 mods []",
-   "Igniter t3662 base 3.75 pred 3.75 obs 3.68 mods []",
-   "Igniter t3663 base 3.75 pred 3.75 obs 3.69 mods []",
-   "Igniter t3664 base 3.75 pred 3.75 obs 3.69 mods []"
-  ],
-  "speed:ArenaInventoryManagerBuff+FireWardBuff+FrostDebuff": [
-   "Igniter t3670 base 3.75 pred 3.75 obs 3.71 mods []",
-   "Igniter t3671 base 3.75 pred 3.75 obs 3.71 mods []",
-   "Igniter t3672 base 3.75 pred 3.75 obs 3.71 mods []",
-   "Igniter t3673 base 3.75 pred 3.75 obs 3.72 mods []",
-   "Igniter t3674 base 3.75 pred 3.75 obs 3.72 mods []",
-   "Igniter t3675 base 3.75 pred 3.75 obs 3.72 mods []",
-   "Igniter t3676 base 3.75 pred 3.75 obs 3.72 mods []",
-   "Igniter t3677 base 3.75 pred 3.75 obs 3.73 mods []",
-   "Igniter t3678 base 3.75 pred 3.75 obs 3.73 mods []",
-   "Igniter t3679 base 3.75 pred 3.75 obs 3.73 mods []",
-   "Igniter t3680 base 3.75 pred 3.75 obs 3.73 mods []",
-   "Igniter t3681 base 3.75 pred 3.75 obs 3.73 mods []"
+  "speed:ArenaInventoryManagerBuff+FrostDebuff": [
+   "Igniter t3375 base 3.75 pred 3.74 obs 3.75 mods [MovementSpeed Multiplicative 0.99989816253816255 p1 #1386]",
+   "Astronomer t3379 base 3.9 pred 3.89 obs 3.90 mods [MovementSpeed Multiplicative 0.9998979111651155 p1 #1387]",
+   "Igniter t3583 base 3.75 pred 3.18 obs 3.37 mods [MovementSpeed Multiplicative 0.84810848333265 p1 #1399]",
+   "Astronomer t4352 base 3.9 pred 3.89 obs 3.90 mods [MovementSpeed Multiplicative 0.9998540959664004 p1 #1431]",
+   "Astronomer t4756 base 3.9 pred 3.30 obs 3.50 mods [MovementSpeed Multiplicative 0.84810848333265 p1 #1442]",
+   "Astronomer t4949 base 3.9 pred 2.73 obs 3.47 mods [MovementSpeed Multiplicative 0.7 p1 #1442]",
+   "Astronomer t5186 base 3.9 pred 3.89 obs 3.90 mods [MovementSpeed Multiplicative 0.99989333123941648 p1 #1463]",
+   "Astronomer t8110 base 3.9 pred 3.89 obs 3.90 mods [MovementSpeed Multiplicative 0.99990199145293257 p1 #1547]",
+   "Astronomer t8275 base 3.9 pred 3.00 obs 3.30 mods [MovementSpeed Multiplicative 0.77026734593464274 p1 #1552]",
+   "Astronomer t8423 base 3.9 pred 3.89 obs 3.90 mods [MovementSpeed Multiplicative 0.99958760894387177 p1 #1552]",
+   "Astronomer t8884 base 3.9 pred 3.89 obs 3.90 mods [MovementSpeed Multiplicative 0.999769844021379 p1 #1576]",
+   "Astronomer t9038 base 3.9 pred 3.89 obs 3.90 mods [MovementSpeed Multiplicative 0.99988646711352691 p1 #1585]"
   ],
   "speed:ArenaInventoryManagerBuff+GlacialPrism+Weaken": [
    "Paladin t3684 base 3.9 pred 3.90 obs 5.42 mods []",
@@ -6682,102 +6639,42 @@
    "FrostMage t8636 base 3.75 pred 3.75 obs 4.76 mods []",
    "FrostMage t8637 base 3.75 pred 3.75 obs 4.71 mods []"
   ],
+  "speed:ArenaInventoryManagerBuff+FireWardBuff+FrostDebuff": [
+   "Igniter t3687 base 3.75 pred 3.74 obs 3.75 mods [MovementSpeed Multiplicative 0.99991050955204763 p1 #1399]",
+   "Igniter t22465 base 3.75 pred 3.74 obs 3.75 mods [MovementSpeed Multiplicative 0.99988075407765686 p1 #2046]"
+  ],
   "speed:ArenaInventoryManagerBuff+GlacialPrism+HaloShieldBuff+SmiteBuff+Weaken": [
    "Paladin t3710 base 3.9 pred 3.90 obs 4.19 mods []",
    "Paladin t3711 base 3.9 pred 3.90 obs 4.14 mods []",
    "Paladin t3712 base 3.9 pred 3.90 obs 4.10 mods []"
   ],
-  "speed:ArenaInventoryManagerBuff+FrostDebuff+SunriseTrance": [
-   "Astronomer t3746 base 3.9 pred 3.90 obs 3.80 mods []",
-   "Astronomer t3747 base 3.9 pred 3.90 obs 3.80 mods []",
-   "Astronomer t3748 base 3.9 pred 3.90 obs 3.81 mods []",
-   "Astronomer t3749 base 3.9 pred 3.90 obs 3.81 mods []",
-   "Astronomer t3750 base 3.9 pred 3.90 obs 3.82 mods []",
-   "Astronomer t3751 base 3.9 pred 3.90 obs 3.82 mods []",
-   "Astronomer t3752 base 3.9 pred 3.90 obs 3.82 mods []",
-   "Astronomer t3753 base 3.9 pred 3.90 obs 3.83 mods []",
-   "Astronomer t3754 base 3.9 pred 3.90 obs 3.83 mods []",
-   "Astronomer t3755 base 3.9 pred 3.90 obs 3.83 mods []",
-   "Astronomer t3756 base 3.9 pred 3.90 obs 3.84 mods []",
-   "Astronomer t3757 base 3.9 pred 3.90 obs 3.84 mods []"
-  ],
   "speed:ArenaInventoryManagerBuff+FrostDebuff+SunriseFly": [
-   "Astronomer t3761 base 3.9 pred 3.90 obs 3.85 mods []",
-   "Astronomer t3762 base 3.9 pred 3.90 obs 3.86 mods []",
-   "Astronomer t3763 base 3.9 pred 3.90 obs 3.86 mods []",
-   "Astronomer t3764 base 3.9 pred 3.90 obs 3.86 mods []",
-   "Astronomer t3765 base 3.9 pred 3.90 obs 3.86 mods []",
-   "Astronomer t3766 base 3.9 pred 3.90 obs 3.87 mods []",
-   "Astronomer t3767 base 3.9 pred 3.90 obs 3.87 mods []",
-   "Astronomer t3768 base 3.9 pred 3.90 obs 3.87 mods []",
-   "Astronomer t3769 base 3.9 pred 3.90 obs 3.87 mods []",
-   "Astronomer t3770 base 3.9 pred 3.90 obs 3.88 mods []",
-   "Astronomer t3771 base 3.9 pred 3.90 obs 3.88 mods []",
-   "Astronomer t3772 base 3.9 pred 3.90 obs 3.88 mods []"
+   "Astronomer t3779 base 3.9 pred 3.89 obs 3.90 mods [MovementSpeed Multiplicative 0.99987529357322413 p1 #1407]",
+   "Astronomer t4151 base 3.9 pred 3.89 obs 3.90 mods [MovementSpeed Multiplicative 0.999969569644923 p1 #1416]",
+   "Astronomer t5104 base 3.9 pred 3.89 obs 3.90 mods [MovementSpeed Multiplicative 0.999619288605738 p1 #1461]",
+   "Astronomer t14216 base 3.9 pred 3.89 obs 3.90 mods [MovementSpeed Multiplicative 0.99962494104389754 p1 #1768]"
   ],
   "speed:ArenaInventoryManagerBuff+BlindingLightBlind+FireStormWildfireChannel": [
-   "Igniter t3965 base 3.75 pred 0.00 obs 3.75 mods [MovementSpeed Multiplicative 0 p1 #1397]",
-   "Igniter t5321 base 3.75 pred 0.00 obs 3.75 mods [MovementSpeed Multiplicative 0 p1 #1452]"
+   "Igniter t3965 base 3.75 pred 0.00 obs 3.75 mods [MovementSpeed Multiplicative 0 p1 #1411]",
+   "Igniter t5321 base 3.75 pred 0.00 obs 3.75 mods [MovementSpeed Multiplicative 0 p1 #1473]"
   ],
   "speed:ArenaInventoryManagerBuff+GlacialPrism+Ignite": [
-   "Paladin t4032 base 3.9 pred 3.51 obs 5.08 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1400]",
-   "Paladin t4033 base 3.9 pred 3.51 obs 5.03 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1400]",
-   "Paladin t4034 base 3.9 pred 3.51 obs 4.98 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1400]",
-   "Paladin t4035 base 3.9 pred 3.51 obs 4.94 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1400]",
-   "Paladin t4036 base 3.9 pred 3.51 obs 4.89 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1400]",
-   "Paladin t4037 base 3.9 pred 3.51 obs 4.84 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1400]",
-   "Paladin t4038 base 3.9 pred 3.51 obs 4.79 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1400]",
-   "Paladin t4039 base 3.9 pred 3.51 obs 4.75 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1400]",
-   "Paladin t4040 base 3.9 pred 3.51 obs 4.70 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1400]",
-   "Paladin t4041 base 3.9 pred 3.51 obs 4.65 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1400]",
-   "Paladin t4042 base 3.9 pred 3.51 obs 4.60 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1400]",
-   "Paladin t4043 base 3.9 pred 3.51 obs 4.56 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1400]"
-  ],
-  "speed:ArenaInventoryManagerBuff+ExtendedCelestialSplit+FrostDebuff": [
-   "Astronomer t4087 base 3.9 pred 3.90 obs 3.64 mods []",
-   "Astronomer t4088 base 3.9 pred 3.90 obs 3.64 mods []",
-   "Astronomer t4089 base 3.9 pred 3.90 obs 3.64 mods []",
-   "Astronomer t4090 base 3.9 pred 3.90 obs 3.64 mods []",
-   "Astronomer t4091 base 3.9 pred 3.90 obs 3.64 mods []",
-   "Astronomer t4092 base 3.9 pred 3.90 obs 3.64 mods []",
-   "Astronomer t4093 base 3.9 pred 3.90 obs 3.65 mods []",
-   "Astronomer t4094 base 3.9 pred 3.90 obs 3.66 mods []",
-   "Astronomer t4095 base 3.9 pred 3.90 obs 3.67 mods []",
-   "Astronomer t4096 base 3.9 pred 3.90 obs 3.67 mods []",
-   "Astronomer t4097 base 3.9 pred 3.90 obs 3.68 mods []",
-   "Astronomer t4098 base 3.9 pred 3.90 obs 3.69 mods []"
-  ],
-  "speed:ArenaInventoryManagerBuff+AstralBeamBuff+AstralSelfBuff+BlindingLightBlind+FrostDebuff": [
-   "Astronomer t4294 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t4295 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t4296 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t4297 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t4298 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t4299 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t4300 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t4301 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t4302 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t4303 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t4304 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t4305 base 3.9 pred 3.90 obs 3.74 mods []"
+   "Paladin t4032 base 3.9 pred 3.51 obs 5.08 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1414]",
+   "Paladin t4033 base 3.9 pred 3.51 obs 5.03 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1414]",
+   "Paladin t4034 base 3.9 pred 3.51 obs 4.98 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1414]",
+   "Paladin t4035 base 3.9 pred 3.51 obs 4.94 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1414]",
+   "Paladin t4036 base 3.9 pred 3.51 obs 4.89 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1414]",
+   "Paladin t4037 base 3.9 pred 3.51 obs 4.84 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1414]",
+   "Paladin t4038 base 3.9 pred 3.51 obs 4.79 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1414]",
+   "Paladin t4039 base 3.9 pred 3.51 obs 4.75 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1414]",
+   "Paladin t4040 base 3.9 pred 3.51 obs 4.70 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1414]",
+   "Paladin t4041 base 3.9 pred 3.51 obs 4.65 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1414]",
+   "Paladin t4042 base 3.9 pred 3.51 obs 4.60 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1414]",
+   "Paladin t4043 base 3.9 pred 3.51 obs 4.56 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1414]"
   ],
   "speed:ArenaInventoryManagerBuff+Slow+Snowboard": [
-   "FrostMage t4310 base 3.75 pred 2.43 obs 3.75 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #1417]",
-   "FrostMage t21535 base 3.75 pred 2.43 obs 3.75 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #1940]"
-  ],
-  "speed:ArenaInventoryManagerBuff+BlindingLightBlind+FrostDebuff": [
-   "Astronomer t4319 base 3.9 pred 3.90 obs 3.80 mods []",
-   "Astronomer t4320 base 3.9 pred 3.90 obs 3.80 mods []",
-   "Astronomer t4321 base 3.9 pred 3.90 obs 3.81 mods []",
-   "Astronomer t4322 base 3.9 pred 3.90 obs 3.81 mods []",
-   "Astronomer t4323 base 3.9 pred 3.90 obs 3.81 mods []",
-   "Astronomer t4324 base 3.9 pred 3.90 obs 3.82 mods []",
-   "Astronomer t4325 base 3.9 pred 3.90 obs 3.82 mods []",
-   "Astronomer t4326 base 3.9 pred 3.90 obs 3.83 mods []",
-   "Astronomer t4327 base 3.9 pred 3.90 obs 3.83 mods []",
-   "Astronomer t4328 base 3.9 pred 3.90 obs 3.83 mods []",
-   "Astronomer t4329 base 3.9 pred 3.90 obs 3.84 mods []",
-   "Astronomer t4330 base 3.9 pred 3.90 obs 3.84 mods []"
+   "FrostMage t4310 base 3.75 pred 2.43 obs 3.75 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #1433]",
+   "FrostMage t21535 base 3.75 pred 2.43 obs 3.75 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #2011]"
   ],
   "duration:LawBringerInAir": [
    "wire 1.79999995231628 predicted 0 via own Duration (fallback) ability 353791176 appliers LawBringerProjectile",
@@ -6788,36 +6685,12 @@
    "wire 1.79999995231628 predicted 0 via own Duration (fallback) ability 353791176 appliers LawBringerProjectile"
   ],
   "speed:ArenaInventoryManagerBuff+Ignite+Lightbringer": [
-   "Paladin t4759 base 3.9 pred 3.51 obs 3.90 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1421]",
-   "Paladin t5227 base 3.9 pred 3.51 obs 3.90 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1442]",
-   "Paladin t20625 base 3.9 pred 3.51 obs 3.90 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1895]"
+   "Paladin t4759 base 3.9 pred 3.51 obs 3.90 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1438]",
+   "Paladin t5227 base 3.9 pred 3.51 obs 3.90 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1462]",
+   "Paladin t20625 base 3.9 pred 3.51 obs 3.90 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1963]"
   ],
   "speed:ArenaInventoryManagerBuff+FrostDebuff+Stun": [
-   "Astronomer t4816 base 3.9 pred 3.90 obs 3.51 mods []",
-   "Astronomer t4817 base 3.9 pred 3.90 obs 3.52 mods []",
-   "Astronomer t4818 base 3.9 pred 3.90 obs 3.53 mods []",
-   "Astronomer t4819 base 3.9 pred 3.90 obs 3.54 mods []",
-   "Astronomer t4820 base 3.9 pred 3.90 obs 3.55 mods []",
-   "Astronomer t4821 base 3.9 pred 3.90 obs 3.56 mods []",
-   "Astronomer t4822 base 3.9 pred 3.90 obs 3.56 mods []",
-   "Astronomer t4823 base 3.9 pred 3.90 obs 3.57 mods []",
-   "Astronomer t4824 base 3.9 pred 3.90 obs 3.58 mods []",
-   "Astronomer t4825 base 3.9 pred 3.90 obs 3.59 mods []",
-   "Astronomer t4826 base 3.9 pred 3.90 obs 3.60 mods []",
-   "Astronomer t4827 base 3.9 pred 3.90 obs 2.91 mods []"
-  ],
-  "speed:ArenaInventoryManagerBuff+ExtendedCelestialSplit+FrostDebuff+RecastBuff": [
-   "Astronomer t4862 base 3.9 pred 3.90 obs 3.34 mods []",
-   "Astronomer t4863 base 3.9 pred 3.90 obs 3.35 mods []",
-   "Astronomer t4864 base 3.9 pred 3.90 obs 3.37 mods []",
-   "Astronomer t4865 base 3.9 pred 3.90 obs 3.38 mods []",
-   "Astronomer t4866 base 3.9 pred 3.90 obs 3.40 mods []",
-   "Astronomer t4867 base 3.9 pred 3.90 obs 3.41 mods []",
-   "Astronomer t4868 base 3.9 pred 3.90 obs 3.42 mods []",
-   "Astronomer t4869 base 3.9 pred 3.90 obs 3.44 mods []",
-   "Astronomer t4870 base 3.9 pred 3.90 obs 3.45 mods []",
-   "Astronomer t4871 base 3.9 pred 3.90 obs 3.46 mods []",
-   "Astronomer t4872 base 3.9 pred 3.90 obs 3.47 mods []"
+   "Astronomer t4826 base 3.9 pred 2.91 obs 3.60 mods [MovementSpeed Multiplicative 0.7462961946275728 p1 #1442]"
   ],
   "cc:Frozen": [
    "Astronomer t5068 flags None raw MI type Bool False seen True",
@@ -6828,89 +6701,56 @@
    "Astronomer t24008 flags None raw MI type Bool False seen True"
   ],
   "speed:ArenaInventoryManagerBuff+Lightbringer+Slow": [
-   "FrostMage t5243 base 3.75 pred 2.81 obs 3.75 mods [MovementSpeed Multiplicative 0.75 p1 #1445]"
+   "FrostMage t5243 base 3.75 pred 2.81 obs 3.75 mods [MovementSpeed Multiplicative 0.75 p1 #1466]"
   ],
   "speed:ArenaInventoryManagerBuff+DivineShieldBuff+GradualSlow+Knockback+Lightbringer": [
-   "Paladin t5254 base 3.9 pred 0.53 obs 0.52 mods [MovementSpeed Multiplicative 0.13599999999999568 p1 #1450]"
+   "Paladin t5254 base 3.9 pred 0.53 obs 0.52 mods [MovementSpeed Multiplicative 0.13599999999999568 p1 #1471]"
   ],
   "speed:ArenaInventoryManagerBuff+DivineShieldBuff+GradualSlow+Lightbringer": [
-   "Paladin t5258 base 3.9 pred 1.06 obs 1.05 mods [MovementSpeed Multiplicative 0.27199999999999136 p1 #1450]"
+   "Paladin t5258 base 3.9 pred 1.06 obs 1.05 mods [MovementSpeed Multiplicative 0.27199999999999136 p1 #1471]"
   ],
   "speed:ArenaInventoryManagerBuff+DivineShieldBuff+GradualSlow+Lightbringer+Weaken": [
-   "Paladin t5266 base 3.9 pred 2.12 obs 2.11 mods [MovementSpeed Multiplicative 0.54399999999998272 p1 #1450]",
-   "Paladin t5271 base 3.9 pred 2.78 obs 2.77 mods [MovementSpeed Multiplicative 0.71299999999999386 p1 #1450]",
-   "Paladin t5275 base 3.9 pred 3.31 obs 3.30 mods [MovementSpeed Multiplicative 0.84899999999998954 p1 #1450]",
-   "Paladin t5279 base 3.9 pred 3.84 obs 3.83 mods [MovementSpeed Multiplicative 0.98499999999998522 p1 #1450]"
+   "Paladin t5266 base 3.9 pred 2.12 obs 2.11 mods [MovementSpeed Multiplicative 0.54399999999998272 p1 #1471]",
+   "Paladin t5271 base 3.9 pred 2.78 obs 2.77 mods [MovementSpeed Multiplicative 0.71299999999999386 p1 #1471]",
+   "Paladin t5275 base 3.9 pred 3.31 obs 3.30 mods [MovementSpeed Multiplicative 0.84899999999998954 p1 #1471]",
+   "Paladin t5279 base 3.9 pred 3.84 obs 3.83 mods [MovementSpeed Multiplicative 0.98499999999998522 p1 #1471]"
   ],
   "speed:ArenaInventoryManagerBuff+Ignite+SnowConeChannel": [
-   "FrostMage t5369 base 3.75 pred 2.02 obs 3.37 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1456, MovementSpeed Multiplicative 0.6 p1 #1458]"
+   "FrostMage t5369 base 3.75 pred 2.02 obs 3.37 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1477, MovementSpeed Multiplicative 0.6 p1 #1479]"
   ],
   "speed:ArenaInventoryManagerBuff+GlacialPrism+Ignite+Lightbringer": [
-   "Paladin t5585 base 3.9 pred 3.51 obs 5.36 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1459]",
-   "Paladin t5586 base 3.9 pred 3.51 obs 5.31 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1459]",
-   "Paladin t5587 base 3.9 pred 3.51 obs 5.27 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1459]",
-   "Paladin t5588 base 3.9 pred 3.51 obs 5.22 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1459]",
-   "Paladin t5589 base 3.9 pred 3.51 obs 5.17 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1459]",
-   "Paladin t5590 base 3.9 pred 3.51 obs 5.12 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1459]",
-   "Paladin t5591 base 3.9 pred 3.51 obs 5.08 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1459]",
-   "Paladin t5592 base 3.9 pred 3.51 obs 5.03 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1459]",
-   "Paladin t5593 base 3.9 pred 3.51 obs 4.98 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1459]",
-   "Paladin t5594 base 3.9 pred 3.51 obs 4.94 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1459]",
-   "Paladin t5595 base 3.9 pred 3.51 obs 4.89 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1459]",
-   "Paladin t5596 base 3.9 pred 3.51 obs 4.84 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1459]"
+   "Paladin t5585 base 3.9 pred 3.51 obs 5.36 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1480]",
+   "Paladin t5586 base 3.9 pred 3.51 obs 5.31 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1480]",
+   "Paladin t5587 base 3.9 pred 3.51 obs 5.27 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1480]",
+   "Paladin t5588 base 3.9 pred 3.51 obs 5.22 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1480]",
+   "Paladin t5589 base 3.9 pred 3.51 obs 5.17 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1480]",
+   "Paladin t5590 base 3.9 pred 3.51 obs 5.12 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1480]",
+   "Paladin t5591 base 3.9 pred 3.51 obs 5.08 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1480]",
+   "Paladin t5592 base 3.9 pred 3.51 obs 5.03 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1480]",
+   "Paladin t5593 base 3.9 pred 3.51 obs 4.98 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1480]",
+   "Paladin t5594 base 3.9 pred 3.51 obs 4.94 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1480]",
+   "Paladin t5595 base 3.9 pred 3.51 obs 4.89 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1480]",
+   "Paladin t5596 base 3.9 pred 3.51 obs 4.84 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1480]"
   ],
   "speed:ArenaInventoryManagerBuff+Ignite+LawBringerLeap": [
-   "Paladin t5925 base 3.9 pred 3.51 obs 3.90 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1465]"
-  ],
-  "speed:ArenaInventoryManagerBuff+FrostDebuff+PrismaticStrikeChannel": [
-   "Astronomer t6001 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t6002 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t8594 base 3.9 pred 3.90 obs 3.30 mods []",
-   "Astronomer t8595 base 3.9 pred 3.90 obs 3.30 mods []",
-   "Astronomer t8596 base 3.9 pred 3.90 obs 3.30 mods []",
-   "Astronomer t8597 base 3.9 pred 3.90 obs 3.30 mods []",
-   "Astronomer t8598 base 3.9 pred 3.90 obs 3.32 mods []",
-   "Astronomer t8599 base 3.9 pred 3.90 obs 3.34 mods []",
-   "Astronomer t8600 base 3.9 pred 3.90 obs 3.35 mods []",
-   "Astronomer t8601 base 3.9 pred 3.90 obs 3.37 mods []",
-   "Astronomer t11885 base 3.9 pred 3.90 obs 3.50 mods []",
-   "Astronomer t11886 base 3.9 pred 3.90 obs 3.50 mods []"
+   "Paladin t5925 base 3.9 pred 3.51 obs 3.90 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1488]"
   ],
   "speed:ArenaInventoryManagerBuff+GradualSlow+Lightbringer+Weaken": [
-   "FrostMage t6007 base 3.75 pred 1.02 obs 1.01 mods [MovementSpeed Multiplicative 0.27199999999999136 p1 #1470]",
-   "FrostMage t6011 base 3.75 pred 1.53 obs 1.52 mods [MovementSpeed Multiplicative 0.40799999999998704 p1 #1470]"
+   "FrostMage t6007 base 3.75 pred 1.02 obs 1.01 mods [MovementSpeed Multiplicative 0.27199999999999136 p1 #1493]",
+   "FrostMage t6011 base 3.75 pred 1.53 obs 1.52 mods [MovementSpeed Multiplicative 0.40799999999998704 p1 #1493]"
   ],
   "speed:ArenaInventoryManagerBuff+Ignite+RoundFinishedCC": [
-   "FrostMage t6577 base 3.75 pred 3.37 obs 3.75 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1494]"
+   "FrostMage t6577 base 3.75 pred 3.37 obs 3.75 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1519]"
   ],
   "speed:AegisOfValorBuff+ArenaInventoryManagerBuff+RoundFinishedCC": [
-   "Paladin t6609 base 3.9 pred 4.87 obs 3.90 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1495]"
+   "Paladin t6609 base 3.9 pred 4.87 obs 3.90 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1520]"
   ],
-  "speed:ArenaInventoryManagerBuff+BlindingLightBlind+FrostDebuff+Knockback+RadiantHitBuff": [
-   "Astronomer t8288 base 3.9 pred 3.90 obs 3.00 mods []",
-   "Astronomer t8289 base 3.9 pred 3.90 obs 3.00 mods []"
-  ],
-  "speed:ArenaInventoryManagerBuff+BlindingLightBlind+FrostDebuff+RadiantHitBuff": [
-   "Astronomer t8291 base 3.9 pred 3.90 obs 2.73 mods []",
-   "Astronomer t8292 base 3.9 pred 3.90 obs 2.73 mods []",
-   "Astronomer t8293 base 3.9 pred 3.90 obs 2.73 mods []"
-  ],
-  "speed:ArenaInventoryManagerBuff+BlindingLightBlind+ExtendedCelestialSplit+FrostDebuff+RadiantHitBuff": [
-   "Astronomer t8301 base 3.9 pred 3.90 obs 2.73 mods []"
-  ],
-  "speed:ArenaInventoryManagerBuff+BlindingLightBlind+ExtendedCelestialSplit+FrostDebuff": [
-   "Astronomer t8303 base 3.9 pred 3.90 obs 2.73 mods []",
-   "Astronomer t8304 base 3.9 pred 3.90 obs 2.73 mods []",
-   "Astronomer t8305 base 3.9 pred 3.90 obs 2.73 mods []",
-   "Astronomer t8306 base 3.9 pred 3.90 obs 2.73 mods []",
-   "Astronomer t8307 base 3.9 pred 3.90 obs 2.74 mods []",
-   "Astronomer t8308 base 3.9 pred 3.90 obs 2.75 mods []",
-   "Astronomer t8309 base 3.9 pred 3.90 obs 2.77 mods []",
-   "Astronomer t8310 base 3.9 pred 3.90 obs 2.79 mods []",
-   "Astronomer t8311 base 3.9 pred 3.90 obs 2.81 mods []",
-   "Astronomer t8312 base 3.9 pred 3.90 obs 2.83 mods []",
-   "Astronomer t8313 base 3.9 pred 3.90 obs 2.85 mods []",
-   "Astronomer t8314 base 3.9 pred 3.90 obs 2.87 mods []"
+  "speed:ArenaInventoryManagerBuff+FrostDebuff+SunriseTrance": [
+   "Astronomer t8260 base 3.9 pred 3.30 obs 3.50 mods [MovementSpeed Multiplicative 0.84810848333265 p1 #1552]",
+   "Astronomer t8686 base 3.9 pred 3.89 obs 3.90 mods [MovementSpeed Multiplicative 0.99978020425429248 p1 #1573]",
+   "Astronomer t9535 base 3.9 pred 3.89 obs 3.90 mods [MovementSpeed Multiplicative 0.99986019460593822 p1 #1623]",
+   "Astronomer t12343 base 3.9 pred 3.89 obs 3.90 mods [MovementSpeed Multiplicative 0.99988662884173451 p1 #1682]",
+   "Astronomer t12952 base 3.9 pred 3.89 obs 3.90 mods [MovementSpeed Multiplicative 0.99989801822341318 p1 #1707]"
   ],
   "speed:ArenaInventoryManagerBuff+GlacialPrism+Lightbringer+Stun": [
    "Paladin t8537 base 3.9 pred 3.90 obs 5.61 mods []",
@@ -6927,65 +6767,36 @@
    "Paladin t8548 base 3.9 pred 3.90 obs 5.09 mods []"
   ],
   "speed:ArenaInventoryManagerBuff+FrostDebuff+MoltenFist": [
-   "Igniter t8554 base 3.75 pred 2.81 obs 3.43 mods [MovementSpeed Multiplicative 0.75 p1 #1537]",
-   "Igniter t21085 base 3.75 pred 2.81 obs 3.56 mods [MovementSpeed Multiplicative 0.75 p1 #1920]",
-   "Igniter t21086 base 3.75 pred 2.81 obs 3.57 mods [MovementSpeed Multiplicative 0.75 p1 #1920]",
-   "Igniter t21087 base 3.75 pred 2.81 obs 3.57 mods [MovementSpeed Multiplicative 0.75 p1 #1920]",
-   "Igniter t23065 base 3.75 pred 2.81 obs 3.59 mods [MovementSpeed Multiplicative 0.75 p1 #1984]",
-   "Igniter t23066 base 3.75 pred 2.81 obs 3.59 mods [MovementSpeed Multiplicative 0.75 p1 #1984]",
-   "Igniter t23067 base 3.75 pred 2.81 obs 3.59 mods [MovementSpeed Multiplicative 0.75 p1 #1984]"
+   "Igniter t8554 base 3.75 pred 2.57 obs 3.43 mods [MovementSpeed Multiplicative 0.91655079225615221 p1 #1565, MovementSpeed Multiplicative 0.75 p1 #1569]",
+   "Igniter t21085 base 3.75 pred 2.67 obs 3.56 mods [MovementSpeed Multiplicative 0.95050732919694747 p1 #1985, MovementSpeed Multiplicative 0.75 p1 #1990]",
+   "Igniter t21086 base 3.75 pred 2.67 obs 3.57 mods [MovementSpeed Multiplicative 0.952182844613757 p1 #1985, MovementSpeed Multiplicative 0.75 p1 #1990]",
+   "Igniter t21087 base 3.75 pred 2.68 obs 3.57 mods [MovementSpeed Multiplicative 0.95382435782154329 p1 #1985, MovementSpeed Multiplicative 0.75 p1 #1990]",
+   "Igniter t23065 base 3.75 pred 2.69 obs 3.59 mods [MovementSpeed Multiplicative 0.95963385565082437 p1 #2060, MovementSpeed Multiplicative 0.75 p1 #2062]",
+   "Igniter t23066 base 3.75 pred 2.69 obs 3.59 mods [MovementSpeed Multiplicative 0.95963385565082437 p1 #2060, MovementSpeed Multiplicative 0.75 p1 #2062]",
+   "Igniter t23067 base 3.75 pred 2.69 obs 3.59 mods [MovementSpeed Multiplicative 0.95963385565082437 p1 #2060, MovementSpeed Multiplicative 0.75 p1 #2062]"
   ],
   "speed:ArenaInventoryManagerBuff+GlacialPrism+Knockback+Lightbringer+Slow": [
-   "Paladin t8557 base 3.9 pred 2.92 obs 3.50 mods [MovementSpeed Multiplicative 0.75 p1 #1539]",
-   "Paladin t8558 base 3.9 pred 2.92 obs 3.46 mods [MovementSpeed Multiplicative 0.75 p1 #1539]",
-   "Paladin t8559 base 3.9 pred 2.92 obs 3.43 mods [MovementSpeed Multiplicative 0.75 p1 #1539]",
-   "Paladin t8560 base 3.9 pred 2.92 obs 3.39 mods [MovementSpeed Multiplicative 0.75 p1 #1539]",
-   "Paladin t8561 base 3.9 pred 2.92 obs 3.35 mods [MovementSpeed Multiplicative 0.75 p1 #1539]",
-   "Paladin t8562 base 3.9 pred 2.92 obs 3.32 mods [MovementSpeed Multiplicative 0.75 p1 #1539]",
-   "Paladin t8563 base 3.9 pred 2.92 obs 3.28 mods [MovementSpeed Multiplicative 0.75 p1 #1539]",
-   "Paladin t8564 base 3.9 pred 2.92 obs 3.25 mods [MovementSpeed Multiplicative 0.75 p1 #1539]",
-   "Paladin t8565 base 3.9 pred 2.92 obs 3.21 mods [MovementSpeed Multiplicative 0.75 p1 #1539]",
-   "Paladin t8566 base 3.9 pred 2.92 obs 3.18 mods [MovementSpeed Multiplicative 0.75 p1 #1539]",
-   "Paladin t8567 base 3.9 pred 2.92 obs 3.14 mods [MovementSpeed Multiplicative 0.75 p1 #1539]",
-   "Paladin t8568 base 3.9 pred 2.92 obs 3.11 mods [MovementSpeed Multiplicative 0.75 p1 #1539]"
-  ],
-  "speed:ArenaInventoryManagerBuff+BlazeNewBuff+FrostDebuff+MoltenFistLaunch": [
-   "Igniter t8557 base 3.75 pred 3.75 obs 3.46 mods []",
-   "Igniter t8558 base 3.75 pred 3.75 obs 3.47 mods []",
-   "Igniter t8559 base 3.75 pred 3.75 obs 3.47 mods []",
-   "Igniter t8560 base 3.75 pred 3.75 obs 3.48 mods []",
-   "Igniter t8561 base 3.75 pred 3.75 obs 3.49 mods []",
-   "Igniter t8562 base 3.75 pred 3.75 obs 3.50 mods []",
-   "Igniter t8563 base 3.75 pred 3.75 obs 3.51 mods []",
-   "Igniter t8564 base 3.75 pred 3.75 obs 3.51 mods []"
-  ],
-  "speed:ArenaInventoryManagerBuff+BlazeNewBuff+FrostDebuff": [
-   "Igniter t8566 base 3.75 pred 3.75 obs 3.53 mods []",
-   "Igniter t8567 base 3.75 pred 3.75 obs 3.53 mods []",
-   "Igniter t8568 base 3.75 pred 3.75 obs 3.54 mods []",
-   "Igniter t8569 base 3.75 pred 3.75 obs 3.55 mods []",
-   "Igniter t8570 base 3.75 pred 3.75 obs 3.55 mods []",
-   "Igniter t8571 base 3.75 pred 3.75 obs 3.56 mods []",
-   "Igniter t8572 base 3.75 pred 3.75 obs 3.57 mods []",
-   "Igniter t8573 base 3.75 pred 3.75 obs 3.57 mods []",
-   "Igniter t9503 base 3.75 pred 3.75 obs 3.71 mods []",
-   "Igniter t9504 base 3.75 pred 3.75 obs 3.71 mods []",
-   "Igniter t9505 base 3.75 pred 3.75 obs 3.71 mods []",
-   "Igniter t9506 base 3.75 pred 3.75 obs 3.71 mods []"
-  ],
-  "speed:ArenaInventoryManagerBuff+FrostDebuff+PrismaticStrike": [
-   "Astronomer t8589 base 3.9 pred 3.90 obs 3.30 mods []",
-   "Astronomer t8590 base 3.9 pred 3.90 obs 3.30 mods []",
-   "Astronomer t8591 base 3.9 pred 3.90 obs 3.30 mods []"
+   "Paladin t8557 base 3.9 pred 2.92 obs 3.50 mods [MovementSpeed Multiplicative 0.75 p1 #1571]",
+   "Paladin t8558 base 3.9 pred 2.92 obs 3.46 mods [MovementSpeed Multiplicative 0.75 p1 #1571]",
+   "Paladin t8559 base 3.9 pred 2.92 obs 3.43 mods [MovementSpeed Multiplicative 0.75 p1 #1571]",
+   "Paladin t8560 base 3.9 pred 2.92 obs 3.39 mods [MovementSpeed Multiplicative 0.75 p1 #1571]",
+   "Paladin t8561 base 3.9 pred 2.92 obs 3.35 mods [MovementSpeed Multiplicative 0.75 p1 #1571]",
+   "Paladin t8562 base 3.9 pred 2.92 obs 3.32 mods [MovementSpeed Multiplicative 0.75 p1 #1571]",
+   "Paladin t8563 base 3.9 pred 2.92 obs 3.28 mods [MovementSpeed Multiplicative 0.75 p1 #1571]",
+   "Paladin t8564 base 3.9 pred 2.92 obs 3.25 mods [MovementSpeed Multiplicative 0.75 p1 #1571]",
+   "Paladin t8565 base 3.9 pred 2.92 obs 3.21 mods [MovementSpeed Multiplicative 0.75 p1 #1571]",
+   "Paladin t8566 base 3.9 pred 2.92 obs 3.18 mods [MovementSpeed Multiplicative 0.75 p1 #1571]",
+   "Paladin t8567 base 3.9 pred 2.92 obs 3.14 mods [MovementSpeed Multiplicative 0.75 p1 #1571]",
+   "Paladin t8568 base 3.9 pred 2.92 obs 3.11 mods [MovementSpeed Multiplicative 0.75 p1 #1571]"
   ],
   "speed:ArenaInventoryManagerBuff+LawBringerLeap+Lightbringer+Slow": [
-   "Paladin t8600 base 3.9 pred 2.92 obs 3.90 mods [MovementSpeed Multiplicative 0.75 p1 #1539]"
+   "Paladin t8600 base 3.9 pred 2.92 obs 3.90 mods [MovementSpeed Multiplicative 0.75 p1 #1571]"
   ],
   "speed:ArenaInventoryManagerBuff+Ignite+Lightbringer+Weaken": [
-   "FrostMage t8607 base 3.75 pred 3.37 obs 3.75 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1530]"
+   "FrostMage t8607 base 3.75 pred 3.37 obs 3.75 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1561]"
   ],
   "speed:ArenaInventoryManagerBuff+FireStormWildfireChannel+Penitence": [
-   "Igniter t8904 base 3.75 pred 0.00 obs 3.75 mods [MovementSpeed Multiplicative 0 p1 #1543]"
+   "Igniter t8904 base 3.75 pred 0.00 obs 3.75 mods [MovementSpeed Multiplicative 0 p1 #1577]"
   ],
   "speed:ArenaInventoryManagerBuff+GlacialPrism+Snowboard+Weaken": [
    "FrostMage t8980 base 3.75 pred 3.75 obs 4.30 mods []",
@@ -7001,77 +6812,25 @@
    "FrostMage t8990 base 3.75 pred 3.75 obs 3.85 mods []",
    "FrostMage t8991 base 3.75 pred 3.75 obs 3.80 mods []"
   ],
+  "speed:ArenaInventoryManagerBuff+FrostDebuff+MountBuff": [
+   "Igniter t9091 base 3.75 pred 5.11 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1591, MovementSpeed Multiplicative 0.98407487230145185 p1 #1587]",
+   "Igniter t9092 base 3.75 pred 5.12 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1591, MovementSpeed Multiplicative 0.98496520657985853 p1 #1587]",
+   "Igniter t9093 base 3.75 pred 5.12 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1591, MovementSpeed Multiplicative 0.98582892571294134 p1 #1587]",
+   "Igniter t9094 base 3.75 pred 5.13 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1591, MovementSpeed Multiplicative 0.98667428729010576 p1 #1587]",
+   "Igniter t9095 base 3.75 pred 5.13 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1591, MovementSpeed Multiplicative 0.98749709329971225 p1 #1587]",
+   "Igniter t9096 base 3.75 pred 5.13 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1591, MovementSpeed Multiplicative 0.98829918534967054 p1 #1587]",
+   "Igniter t9097 base 3.75 pred 5.14 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1591, MovementSpeed Multiplicative 0.98908063311479 p1 #1587]",
+   "Igniter t9098 base 3.75 pred 5.14 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1591, MovementSpeed Multiplicative 0.9898451163233577 p1 #1587]",
+   "Igniter t9099 base 3.75 pred 5.15 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1591, MovementSpeed Multiplicative 0.99058696832063364 p1 #1587]",
+   "Igniter t9100 base 3.75 pred 5.15 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1591, MovementSpeed Multiplicative 0.99131272044522423 p1 #1587]",
+   "Igniter t9101 base 3.75 pred 5.15 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1591, MovementSpeed Multiplicative 0.99201960621710206 p1 #1587]",
+   "Igniter t9102 base 3.75 pred 5.16 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1591, MovementSpeed Multiplicative 0.99270861032809077 p1 #1587]"
+  ],
   "speed:ArenaInventoryManagerBuff+AstralBeamBuff+AstralSelfBuff+FrostDebuff": [
-   "Astronomer t9212 base 3.9 pred 3.90 obs 3.77 mods []",
-   "Astronomer t9213 base 3.9 pred 3.90 obs 3.78 mods []",
-   "Astronomer t9214 base 3.9 pred 3.90 obs 3.78 mods []",
-   "Astronomer t9215 base 3.9 pred 3.90 obs 3.79 mods []",
-   "Astronomer t9216 base 3.9 pred 3.90 obs 3.79 mods []",
-   "Astronomer t9217 base 3.9 pred 3.90 obs 3.80 mods []",
-   "Astronomer t9218 base 3.9 pred 3.90 obs 3.80 mods []",
-   "Astronomer t9219 base 3.9 pred 3.90 obs 3.80 mods []",
-   "Astronomer t9220 base 3.9 pred 3.90 obs 3.81 mods []",
-   "Astronomer t9221 base 3.9 pred 3.90 obs 3.81 mods []",
-   "Astronomer t9222 base 3.9 pred 3.90 obs 3.82 mods []",
-   "Astronomer t9223 base 3.9 pred 3.90 obs 3.82 mods []"
-  ],
-  "speed:ArenaInventoryManagerBuff+FrostDebuff+Knockback+Penitence": [
-   "Igniter t9551 base 3.75 pred 3.75 obs 3.28 mods []",
-   "Igniter t9552 base 3.75 pred 3.75 obs 3.29 mods []",
-   "Igniter t12851 base 3.75 pred 3.75 obs 3.54 mods []",
-   "Igniter t12852 base 3.75 pred 3.75 obs 3.55 mods []"
-  ],
-  "speed:ArenaInventoryManagerBuff+FrostDebuff+Penitence": [
-   "Igniter t9554 base 3.75 pred 3.75 obs 3.31 mods []",
-   "Igniter t9555 base 3.75 pred 3.75 obs 3.33 mods []",
-   "Igniter t9556 base 3.75 pred 3.75 obs 3.34 mods []",
-   "Igniter t9557 base 3.75 pred 3.75 obs 3.35 mods []",
-   "Igniter t9558 base 3.75 pred 3.75 obs 3.36 mods []",
-   "Igniter t9559 base 3.75 pred 3.75 obs 3.37 mods []",
-   "Igniter t9581 base 3.75 pred 3.75 obs 3.55 mods []",
-   "Igniter t9582 base 3.75 pred 3.75 obs 3.56 mods []",
-   "Igniter t9583 base 3.75 pred 3.75 obs 3.56 mods []",
-   "Igniter t9584 base 3.75 pred 3.75 obs 3.57 mods []",
-   "Igniter t9585 base 3.75 pred 3.75 obs 3.58 mods []",
-   "Igniter t9586 base 3.75 pred 3.75 obs 3.58 mods []"
-  ],
-  "speed:ArenaInventoryManagerBuff+FrostDebuff+Penitence+Stun": [
-   "Igniter t9566 base 3.75 pred 3.75 obs 3.43 mods []",
-   "Igniter t9567 base 3.75 pred 3.75 obs 3.44 mods []",
-   "Igniter t9568 base 3.75 pred 3.75 obs 3.45 mods []",
-   "Igniter t9569 base 3.75 pred 3.75 obs 3.46 mods []",
-   "Igniter t12867 base 3.75 pred 3.75 obs 3.63 mods []",
-   "Igniter t12868 base 3.75 pred 3.75 obs 3.64 mods []",
-   "Igniter t12869 base 3.75 pred 3.75 obs 3.64 mods []",
-   "Igniter t12870 base 3.75 pred 3.75 obs 3.65 mods []",
-   "Igniter t12871 base 3.75 pred 3.75 obs 3.65 mods []",
-   "Igniter t12872 base 3.75 pred 3.75 obs 3.66 mods []",
-   "Igniter t12873 base 3.75 pred 3.75 obs 3.66 mods []",
-   "Igniter t12874 base 3.75 pred 3.75 obs 3.66 mods []"
-  ],
-  "speed:ArenaInventoryManagerBuff+FrostDebuff+Knockback+Penitence+Stun": [
-   "Igniter t9572 base 3.75 pred 3.75 obs 3.48 mods []",
-   "Igniter t9573 base 3.75 pred 3.75 obs 3.49 mods []",
-   "Igniter t9574 base 3.75 pred 3.75 obs 3.50 mods []",
-   "Igniter t9575 base 3.75 pred 3.75 obs 3.51 mods []",
-   "Igniter t9576 base 3.75 pred 3.75 obs 3.52 mods []",
-   "Igniter t9577 base 3.75 pred 3.75 obs 3.52 mods []",
-   "Igniter t9578 base 3.75 pred 3.75 obs 3.53 mods []",
-   "Igniter t9579 base 3.75 pred 3.75 obs 3.54 mods []"
+   "Astronomer t9246 base 3.9 pred 3.72 obs 3.89 mods [MovementSpeed Multiplicative 0.9538807539853269 p1 #1592]"
   ],
   "speed:ArenaInventoryManagerBuff+FrostDebuff+InfernalDisplacement+Penitence": [
-   "Igniter t9629 base 3.75 pred 3.75 obs 3.71 mods []",
-   "Igniter t9630 base 3.75 pred 3.75 obs 3.71 mods []",
-   "Igniter t9631 base 3.75 pred 3.75 obs 3.71 mods []",
-   "Igniter t9632 base 3.75 pred 3.75 obs 3.71 mods []",
-   "Igniter t9633 base 3.75 pred 3.75 obs 3.71 mods []",
-   "Igniter t9634 base 3.75 pred 3.75 obs 3.71 mods []",
-   "Igniter t9635 base 3.75 pred 3.75 obs 3.71 mods []",
-   "Igniter t9636 base 3.75 pred 3.75 obs 3.71 mods []",
-   "Igniter t9637 base 3.75 pred 3.75 obs 3.71 mods []",
-   "Igniter t9638 base 3.75 pred 3.75 obs 3.71 mods []",
-   "Igniter t9639 base 3.75 pred 3.75 obs 3.71 mods []",
-   "Igniter t9640 base 3.75 pred 3.75 obs 3.71 mods []"
+   "Igniter t9658 base 3.75 pred 3.74 obs 3.75 mods [MovementSpeed Multiplicative 0.99994776222970672 p1 #1627]"
   ],
   "speed:ArenaInventoryManagerBuff+GlacialPrism+HaloShieldBuff": [
    "Paladin t11122 base 3.9 pred 3.90 obs 5.51 mods []",
@@ -7102,26 +6861,26 @@
    "Paladin t13392 base 3.9 pred 3.90 obs 5.66 mods []"
   ],
   "speed:ArenaInventoryManagerBuff+FireStormWildfireChannel+FireWardBuff": [
-   "Igniter t11254 base 3.75 pred 0.00 obs 3.75 mods [MovementSpeed Multiplicative 0 p1 #1606]"
+   "Igniter t11254 base 3.75 pred 0.00 obs 3.75 mods [MovementSpeed Multiplicative 0 p1 #1646]"
   ],
   "speed:ArenaInventoryManagerBuff+GlacialPrism+GradualSlow+Knockback": [
-   "Paladin t11892 base 3.9 pred 0.39 obs 0.55 mods [MovementSpeed Multiplicative 0.10199999999997544 p1 #1624]",
-   "Paladin t11893 base 3.9 pred 0.53 obs 0.73 mods [MovementSpeed Multiplicative 0.13599999999996726 p1 #1624]",
-   "Paladin t11894 base 3.9 pred 0.66 obs 0.90 mods [MovementSpeed Multiplicative 0.17000000000001592 p1 #1624]"
+   "Paladin t11892 base 3.9 pred 0.39 obs 0.55 mods [MovementSpeed Multiplicative 0.10199999999997544 p1 #1669]",
+   "Paladin t11893 base 3.9 pred 0.53 obs 0.73 mods [MovementSpeed Multiplicative 0.13599999999996726 p1 #1669]",
+   "Paladin t11894 base 3.9 pred 0.66 obs 0.90 mods [MovementSpeed Multiplicative 0.17000000000001592 p1 #1669]"
   ],
   "speed:ArenaInventoryManagerBuff+GlacialPrism+GradualSlow": [
-   "Paladin t11896 base 3.9 pred 0.92 obs 1.24 mods [MovementSpeed Multiplicative 0.23799999999999955 p1 #1624]",
-   "Paladin t11897 base 3.9 pred 1.06 obs 1.41 mods [MovementSpeed Multiplicative 0.27199999999999136 p1 #1624]",
-   "Paladin t11898 base 3.9 pred 1.19 obs 1.57 mods [MovementSpeed Multiplicative 0.30599999999998317 p1 #1624]",
-   "Paladin t11899 base 3.9 pred 1.32 obs 1.73 mods [MovementSpeed Multiplicative 0.339999999999975 p1 #1624]",
-   "Paladin t11900 base 3.9 pred 1.45 obs 1.88 mods [MovementSpeed Multiplicative 0.37299999999999045 p1 #1624]",
-   "Paladin t11901 base 3.9 pred 1.58 obs 2.03 mods [MovementSpeed Multiplicative 0.40699999999998226 p1 #1624]",
-   "Paladin t11902 base 3.9 pred 1.71 obs 2.18 mods [MovementSpeed Multiplicative 0.44099999999997408 p1 #1624]",
-   "Paladin t11903 base 3.9 pred 1.85 obs 2.33 mods [MovementSpeed Multiplicative 0.47499999999996589 p1 #1624]",
-   "Paladin t11904 base 3.9 pred 1.98 obs 2.47 mods [MovementSpeed Multiplicative 0.50900000000001455 p1 #1624]",
-   "Paladin t11905 base 3.9 pred 2.11 obs 2.61 mods [MovementSpeed Multiplicative 0.54300000000000637 p1 #1624]",
-   "Paladin t11906 base 3.9 pred 2.25 obs 2.74 mods [MovementSpeed Multiplicative 0.57699999999999818 p1 #1624]",
-   "Paladin t11907 base 3.9 pred 2.38 obs 2.88 mods [MovementSpeed Multiplicative 0.61099999999999 p1 #1624]"
+   "Paladin t11896 base 3.9 pred 0.92 obs 1.24 mods [MovementSpeed Multiplicative 0.23799999999999955 p1 #1669]",
+   "Paladin t11897 base 3.9 pred 1.06 obs 1.41 mods [MovementSpeed Multiplicative 0.27199999999999136 p1 #1669]",
+   "Paladin t11898 base 3.9 pred 1.19 obs 1.57 mods [MovementSpeed Multiplicative 0.30599999999998317 p1 #1669]",
+   "Paladin t11899 base 3.9 pred 1.32 obs 1.73 mods [MovementSpeed Multiplicative 0.339999999999975 p1 #1669]",
+   "Paladin t11900 base 3.9 pred 1.45 obs 1.88 mods [MovementSpeed Multiplicative 0.37299999999999045 p1 #1669]",
+   "Paladin t11901 base 3.9 pred 1.58 obs 2.03 mods [MovementSpeed Multiplicative 0.40699999999998226 p1 #1669]",
+   "Paladin t11902 base 3.9 pred 1.71 obs 2.18 mods [MovementSpeed Multiplicative 0.44099999999997408 p1 #1669]",
+   "Paladin t11903 base 3.9 pred 1.85 obs 2.33 mods [MovementSpeed Multiplicative 0.47499999999996589 p1 #1669]",
+   "Paladin t11904 base 3.9 pred 1.98 obs 2.47 mods [MovementSpeed Multiplicative 0.50900000000001455 p1 #1669]",
+   "Paladin t11905 base 3.9 pred 2.11 obs 2.61 mods [MovementSpeed Multiplicative 0.54300000000000637 p1 #1669]",
+   "Paladin t11906 base 3.9 pred 2.25 obs 2.74 mods [MovementSpeed Multiplicative 0.57699999999999818 p1 #1669]",
+   "Paladin t11907 base 3.9 pred 2.38 obs 2.88 mods [MovementSpeed Multiplicative 0.61099999999999 p1 #1669]"
   ],
   "speed:ArenaInventoryManagerBuff+GlacialPrism+HaloShieldBuff+LunarStrikePetrify+SmiteBuff": [
    "Paladin t11994 base 3.9 pred 3.90 obs 5.75 mods []",
@@ -7138,38 +6897,26 @@
    "Paladin t12005 base 3.9 pred 3.90 obs 5.23 mods []"
   ],
   "speed:ArenaInventoryManagerBuff+GlacialPrism+GradualSlow+Knockback+Weaken": [
-   "FrostMage t12882 base 3.75 pred 0.25 obs 0.28 mods [MovementSpeed Multiplicative 0.067999999999983629 p1 #1651]",
-   "FrostMage t12883 base 3.75 pred 0.38 obs 0.41 mods [MovementSpeed Multiplicative 0.10199999999997544 p1 #1651]",
-   "FrostMage t12884 base 3.75 pred 0.51 obs 0.55 mods [MovementSpeed Multiplicative 0.13599999999996726 p1 #1651]",
-   "FrostMage t12885 base 3.75 pred 0.63 obs 0.68 mods [MovementSpeed Multiplicative 0.16999999999995907 p1 #1651]"
+   "FrostMage t12882 base 3.75 pred 0.25 obs 0.28 mods [MovementSpeed Multiplicative 0.067999999999983629 p1 #1701]",
+   "FrostMage t12883 base 3.75 pred 0.38 obs 0.41 mods [MovementSpeed Multiplicative 0.10199999999997544 p1 #1701]",
+   "FrostMage t12884 base 3.75 pred 0.51 obs 0.55 mods [MovementSpeed Multiplicative 0.13599999999996726 p1 #1701]",
+   "FrostMage t12885 base 3.75 pred 0.63 obs 0.68 mods [MovementSpeed Multiplicative 0.16999999999995907 p1 #1701]"
   ],
   "speed:ArenaInventoryManagerBuff+GlacialPrism+GradualSlow+Weaken": [
-   "FrostMage t12887 base 3.75 pred 0.89 obs 0.93 mods [MovementSpeed Multiplicative 0.23799999999999955 p1 #1651]",
-   "FrostMage t12888 base 3.75 pred 1.02 obs 1.05 mods [MovementSpeed Multiplicative 0.27199999999999136 p1 #1651]",
-   "FrostMage t12889 base 3.75 pred 1.14 obs 1.17 mods [MovementSpeed Multiplicative 0.30599999999998317 p1 #1651]",
-   "FrostMage t12890 base 3.75 pred 1.27 obs 1.29 mods [MovementSpeed Multiplicative 0.339999999999975 p1 #1651]",
-   "FrostMage t12892 base 3.75 pred 1.53 obs 1.52 mods [MovementSpeed Multiplicative 0.40799999999995862 p1 #1651]"
-  ],
-  "speed:ArenaInventoryManagerBuff+BlazeNewBuff+FrostDebuff+MoltenFistLaunch+Penitence": [
-   "Igniter t12892 base 3.75 pred 3.75 obs 3.72 mods []",
-   "Igniter t12893 base 3.75 pred 3.75 obs 3.72 mods []",
-   "Igniter t12894 base 3.75 pred 3.75 obs 3.72 mods []",
-   "Igniter t12895 base 3.75 pred 3.75 obs 3.73 mods []",
-   "Igniter t12896 base 3.75 pred 3.75 obs 3.73 mods []"
+   "FrostMage t12887 base 3.75 pred 0.89 obs 0.93 mods [MovementSpeed Multiplicative 0.23799999999999955 p1 #1701]",
+   "FrostMage t12888 base 3.75 pred 1.02 obs 1.05 mods [MovementSpeed Multiplicative 0.27199999999999136 p1 #1701]",
+   "FrostMage t12889 base 3.75 pred 1.14 obs 1.17 mods [MovementSpeed Multiplicative 0.30599999999998317 p1 #1701]",
+   "FrostMage t12890 base 3.75 pred 1.27 obs 1.29 mods [MovementSpeed Multiplicative 0.339999999999975 p1 #1701]",
+   "FrostMage t12892 base 3.75 pred 1.53 obs 1.52 mods [MovementSpeed Multiplicative 0.40799999999995862 p1 #1701]"
   ],
   "speed:ArenaInventoryManagerBuff+BlazeNewBuff+FrostDebuff+Penitence": [
-   "Igniter t12898 base 3.75 pred 3.75 obs 3.73 mods []",
-   "Igniter t12899 base 3.75 pred 3.75 obs 3.74 mods []",
-   "Igniter t12900 base 3.75 pred 3.75 obs 3.74 mods []",
-   "Igniter t12901 base 3.75 pred 3.75 obs 3.74 mods []",
-   "Igniter t12902 base 3.75 pred 3.75 obs 3.74 mods []",
-   "Igniter t12903 base 3.75 pred 3.75 obs 3.74 mods []"
+   "Igniter t12904 base 3.75 pred 3.74 obs 3.75 mods [MovementSpeed Multiplicative 0.99976155395428346 p1 #1689]"
   ],
   "speed:ArenaInventoryManagerBuff+GradualSlow+Weaken": [
-   "FrostMage t12906 base 3.75 pred 3.31 obs 3.30 mods [MovementSpeed Multiplicative 0.88299999999998136 p1 #1651]"
+   "FrostMage t12906 base 3.75 pred 3.31 obs 3.30 mods [MovementSpeed Multiplicative 0.88299999999998136 p1 #1701]"
   ],
   "speed:ArenaInventoryManagerBuff+DivineShieldBuff+Ignite+Slow": [
-   "Paladin t12932 base 3.9 pred 2.63 obs 3.51 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1645, MovementSpeed Multiplicative 0.75 p1 #1655]"
+   "Paladin t12932 base 3.9 pred 2.63 obs 3.51 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1695, MovementSpeed Multiplicative 0.75 p1 #1705]"
   ],
   "speed:ArenaInventoryManagerBuff+GlacialPrism+LawBringerLeap": [
    "Paladin t13550 base 3.9 pred 3.90 obs 3.99 mods []",
@@ -7181,302 +6928,132 @@
    "Paladin t13855 base 3.9 pred 3.90 obs 4.19 mods []"
   ],
   "speed:ArenaInventoryManagerBuff+FireStormWildfireChannel+MountBuff": [
-   "Igniter t15788 base 3.75 pred 0.00 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1736, MovementSpeed Multiplicative 0 p1 #1733]",
-   "Igniter t15789 base 3.75 pred 0.00 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1736, MovementSpeed Multiplicative 0 p1 #1733]",
-   "Igniter t15790 base 3.75 pred 0.00 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1736, MovementSpeed Multiplicative 0 p1 #1733]",
-   "Igniter t15791 base 3.75 pred 0.00 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1736, MovementSpeed Multiplicative 0 p1 #1733]",
-   "Igniter t15792 base 3.75 pred 0.00 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1736, MovementSpeed Multiplicative 0 p1 #1733]",
-   "Igniter t15793 base 3.75 pred 0.00 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1736, MovementSpeed Multiplicative 0 p1 #1733]",
-   "Igniter t15794 base 3.75 pred 0.00 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1736, MovementSpeed Multiplicative 0 p1 #1733]",
-   "Igniter t15795 base 3.75 pred 0.00 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1736, MovementSpeed Multiplicative 0 p1 #1733]",
-   "Igniter t15796 base 3.75 pred 0.00 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1736, MovementSpeed Multiplicative 0 p1 #1733]",
-   "Igniter t15797 base 3.75 pred 0.00 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1736, MovementSpeed Multiplicative 0 p1 #1733]",
-   "Igniter t15798 base 3.75 pred 0.00 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1736, MovementSpeed Multiplicative 0 p1 #1733]",
-   "Igniter t15799 base 3.75 pred 0.00 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1736, MovementSpeed Multiplicative 0 p1 #1733]"
-  ],
-  "speed:FrostDebuff": [
-   "Astronomer t16236 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t16237 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t16253 base 3.9 pred 3.90 obs 3.76 mods []",
-   "Astronomer t16280 base 3.9 pred 3.90 obs 3.86 mods []",
-   "Astronomer t16281 base 3.9 pred 3.90 obs 3.87 mods []",
-   "Astronomer t16282 base 3.9 pred 3.90 obs 3.87 mods []",
-   "Astronomer t16283 base 3.9 pred 3.90 obs 3.87 mods []",
-   "Astronomer t16284 base 3.9 pred 3.90 obs 3.87 mods []",
-   "Astronomer t16285 base 3.9 pred 3.90 obs 3.88 mods []",
-   "Astronomer t16593 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t16594 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t16595 base 3.9 pred 3.90 obs 3.74 mods []"
+   "Igniter t15788 base 3.75 pred 0.00 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1793, MovementSpeed Multiplicative 0 p1 #1790]",
+   "Igniter t15789 base 3.75 pred 0.00 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1793, MovementSpeed Multiplicative 0 p1 #1790]",
+   "Igniter t15790 base 3.75 pred 0.00 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1793, MovementSpeed Multiplicative 0 p1 #1790]",
+   "Igniter t15791 base 3.75 pred 0.00 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1793, MovementSpeed Multiplicative 0 p1 #1790]",
+   "Igniter t15792 base 3.75 pred 0.00 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1793, MovementSpeed Multiplicative 0 p1 #1790]",
+   "Igniter t15793 base 3.75 pred 0.00 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1793, MovementSpeed Multiplicative 0 p1 #1790]",
+   "Igniter t15794 base 3.75 pred 0.00 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1793, MovementSpeed Multiplicative 0 p1 #1790]",
+   "Igniter t15795 base 3.75 pred 0.00 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1793, MovementSpeed Multiplicative 0 p1 #1790]",
+   "Igniter t15796 base 3.75 pred 0.00 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1793, MovementSpeed Multiplicative 0 p1 #1790]",
+   "Igniter t15797 base 3.75 pred 0.00 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1793, MovementSpeed Multiplicative 0 p1 #1790]",
+   "Igniter t15798 base 3.75 pred 0.00 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1793, MovementSpeed Multiplicative 0 p1 #1790]",
+   "Igniter t15799 base 3.75 pred 0.00 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #1793, MovementSpeed Multiplicative 0 p1 #1790]"
   ],
   "speed:FrostDebuff+SunriseTrance": [
-   "Astronomer t16627 base 3.9 pred 3.90 obs 3.85 mods []",
-   "Astronomer t16628 base 3.9 pred 3.90 obs 3.85 mods []",
-   "Astronomer t16629 base 3.9 pred 3.90 obs 3.85 mods []",
-   "Astronomer t16630 base 3.9 pred 3.90 obs 3.86 mods []",
-   "Astronomer t16631 base 3.9 pred 3.90 obs 3.86 mods []",
-   "Astronomer t16632 base 3.9 pred 3.90 obs 3.86 mods []",
-   "Astronomer t16633 base 3.9 pred 3.90 obs 3.86 mods []",
-   "Astronomer t16634 base 3.9 pred 3.90 obs 3.87 mods []",
-   "Astronomer t16635 base 3.9 pred 3.90 obs 3.87 mods []",
-   "Astronomer t16636 base 3.9 pred 3.90 obs 3.87 mods []",
-   "Astronomer t16637 base 3.9 pred 3.90 obs 3.87 mods []",
-   "Astronomer t16638 base 3.9 pred 3.90 obs 3.88 mods []"
+   "Astronomer t16647 base 3.9 pred 3.89 obs 3.90 mods [MovementSpeed Multiplicative 0.99988952394007735 p1 #1818]",
+   "Astronomer t23608 base 3.9 pred 3.89 obs 3.90 mods [MovementSpeed Multiplicative 0.99991649364919644 p1 #2083]"
   ],
   "speed:ArenaInventoryManagerBuff+FireStormWildfireChannel+FrostDebuff": [
-   "Igniter t16744 base 3.75 pred 0.00 obs 3.74 mods [MovementSpeed Multiplicative 0 p1 #1764]",
-   "Igniter t22750 base 3.75 pred 0.00 obs 3.59 mods [MovementSpeed Multiplicative 0 p1 #1975]"
-  ],
-  "speed:FrostDebuff+PrismaticStrikeChannel": [
-   "Astronomer t16854 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t16855 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t16856 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t16857 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t16858 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t16859 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t16860 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t16861 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t17991 base 3.9 pred 3.90 obs 3.63 mods []",
-   "Astronomer t17992 base 3.9 pred 3.90 obs 3.63 mods []",
-   "Astronomer t17993 base 3.9 pred 3.90 obs 3.63 mods []",
-   "Astronomer t17994 base 3.9 pred 3.90 obs 3.63 mods []"
+   "Igniter t16744 base 3.75 pred 0.00 obs 3.74 mods [MovementSpeed Multiplicative 0.99989635803822541 p1 #1825, MovementSpeed Multiplicative 0 p1 #1826]",
+   "Igniter t22750 base 3.75 pred 0.00 obs 3.59 mods [MovementSpeed Multiplicative 0 p1 #2051, MovementSpeed Multiplicative 0.95963385565082437 p1 #2054]"
   ],
   "speed:ArenaInventoryManagerBuff+GlacialPrism+Knockback+Slow": [
-   "Paladin t16976 base 3.9 pred 2.92 obs 3.07 mods [MovementSpeed Multiplicative 0.75 p1 #1776]",
-   "Paladin t16977 base 3.9 pred 2.92 obs 3.03 mods [MovementSpeed Multiplicative 0.75 p1 #1776]",
-   "Paladin t16978 base 3.9 pred 2.92 obs 3.00 mods [MovementSpeed Multiplicative 0.75 p1 #1776]",
-   "Paladin t16979 base 3.9 pred 2.92 obs 2.96 mods [MovementSpeed Multiplicative 0.75 p1 #1776]",
-   "Paladin t16980 base 3.9 pred 2.92 obs 2.93 mods [MovementSpeed Multiplicative 0.75 p1 #1776]"
+   "Paladin t16976 base 3.9 pred 2.92 obs 3.07 mods [MovementSpeed Multiplicative 0.75 p1 #1839]",
+   "Paladin t16977 base 3.9 pred 2.92 obs 3.03 mods [MovementSpeed Multiplicative 0.75 p1 #1839]",
+   "Paladin t16978 base 3.9 pred 2.92 obs 3.00 mods [MovementSpeed Multiplicative 0.75 p1 #1839]",
+   "Paladin t16979 base 3.9 pred 2.92 obs 2.96 mods [MovementSpeed Multiplicative 0.75 p1 #1839]",
+   "Paladin t16980 base 3.9 pred 2.92 obs 2.93 mods [MovementSpeed Multiplicative 0.75 p1 #1839]"
   ],
   "speed:ArenaInventoryManagerBuff+Intervene+Slow": [
-   "Paladin t17019 base 3.9 pred 2.92 obs 3.90 mods [MovementSpeed Multiplicative 0.75 p1 #1776]",
-   "Paladin t23994 base 3.9 pred 2.53 obs 3.90 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #2028]"
+   "Paladin t17019 base 3.9 pred 2.92 obs 3.90 mods [MovementSpeed Multiplicative 0.75 p1 #1839]",
+   "Paladin t23994 base 3.9 pred 2.53 obs 3.90 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #2112]"
   ],
-  "speed:ExtendedCelestialSplit+FrostDebuff": [
-   "Astronomer t17324 base 3.9 pred 3.90 obs 3.63 mods []",
-   "Astronomer t17325 base 3.9 pred 3.90 obs 3.63 mods []",
-   "Astronomer t17326 base 3.9 pred 3.90 obs 3.63 mods []",
-   "Astronomer t17327 base 3.9 pred 3.90 obs 3.64 mods []",
-   "Astronomer t17328 base 3.9 pred 3.90 obs 3.65 mods []",
-   "Astronomer t17329 base 3.9 pred 3.90 obs 3.66 mods []",
-   "Astronomer t17330 base 3.9 pred 3.90 obs 3.66 mods []",
-   "Astronomer t17331 base 3.9 pred 3.90 obs 3.67 mods []",
-   "Astronomer t17332 base 3.9 pred 3.90 obs 3.68 mods []",
-   "Astronomer t17333 base 3.9 pred 3.90 obs 3.69 mods []",
-   "Astronomer t17334 base 3.9 pred 3.90 obs 3.69 mods []",
-   "Astronomer t17335 base 3.9 pred 3.90 obs 3.70 mods []"
-  ],
-  "speed:FrostDebuff+Incapacitate": [
-   "Astronomer t17605 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t17606 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t17607 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t17608 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t17609 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t17610 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t17611 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t17612 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t17613 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t17614 base 3.9 pred 3.90 obs 3.75 mods []",
-   "Astronomer t17615 base 3.9 pred 3.90 obs 3.75 mods []",
-   "Astronomer t17616 base 3.9 pred 3.90 obs 3.76 mods []"
+  "speed:FrostDebuff": [
+   "Astronomer t17311 base 3.9 pred 3.63 obs 3.73 mods [MovementSpeed Multiplicative 0.932767764703932 p1 #1847]",
+   "Astronomer t17462 base 3.9 pred 3.89 obs 3.90 mods [MovementSpeed Multiplicative 0.99991313807664184 p1 #1853]",
+   "Astronomer t21371 base 3.9 pred 3.30 obs 3.50 mods [MovementSpeed Multiplicative 0.84810848333265 p1 #1993]",
+   "Astronomer t21447 base 3.9 pred 3.28 obs 3.58 mods [MovementSpeed Multiplicative 0.84268362089898408 p1 #1993]",
+   "Astronomer t22517 base 3.9 pred 3.89 obs 3.90 mods [MovementSpeed Multiplicative 0.99980453896733534 p1 #2045]",
+   "Astronomer t23202 base 3.9 pred 3.89 obs 3.90 mods [MovementSpeed Multiplicative 0.99952414619184626 p1 #2070]",
+   "Astronomer t23505 base 3.9 pred 3.89 obs 3.90 mods [MovementSpeed Multiplicative 0.99968305355282328 p1 #2076]",
+   "Astronomer t24431 base 3.9 pred 3.13 obs 3.50 mods [MovementSpeed Multiplicative 0.80320000768283306 p1 #2126]",
+   "Astronomer t24566 base 3.9 pred 3.71 obs 3.82 mods [MovementSpeed Multiplicative 0.9513347588613148 p1 #2126]"
   ],
   "speed:AegisOfValorBuff+ArenaInventoryManagerBuff+GlacialPrism+HaloShieldBuff+SmiteBuff": [
-   "Paladin t17754 base 3.9 pred 4.87 obs 6.30 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1822]",
-   "Paladin t17755 base 3.9 pred 4.87 obs 6.25 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1822]",
-   "Paladin t17756 base 3.9 pred 4.87 obs 6.21 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1822]",
-   "Paladin t17757 base 3.9 pred 4.87 obs 6.16 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1822]",
-   "Paladin t17758 base 3.9 pred 4.87 obs 6.11 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1822]",
-   "Paladin t17759 base 3.9 pred 4.87 obs 6.06 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1822]",
-   "Paladin t17760 base 3.9 pred 4.87 obs 6.02 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1822]",
-   "Paladin t17761 base 3.9 pred 4.87 obs 5.97 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1822]",
-   "Paladin t17762 base 3.9 pred 4.87 obs 5.92 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1822]",
-   "Paladin t17763 base 3.9 pred 4.87 obs 5.87 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1822]",
-   "Paladin t17764 base 3.9 pred 4.87 obs 5.83 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1822]"
+   "Paladin t17754 base 3.9 pred 4.87 obs 6.30 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1888]",
+   "Paladin t17755 base 3.9 pred 4.87 obs 6.25 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1888]",
+   "Paladin t17756 base 3.9 pred 4.87 obs 6.21 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1888]",
+   "Paladin t17757 base 3.9 pred 4.87 obs 6.16 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1888]",
+   "Paladin t17758 base 3.9 pred 4.87 obs 6.11 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1888]",
+   "Paladin t17759 base 3.9 pred 4.87 obs 6.06 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1888]",
+   "Paladin t17760 base 3.9 pred 4.87 obs 6.02 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1888]",
+   "Paladin t17761 base 3.9 pred 4.87 obs 5.97 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1888]",
+   "Paladin t17762 base 3.9 pred 4.87 obs 5.92 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1888]",
+   "Paladin t17763 base 3.9 pred 4.87 obs 5.87 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1888]",
+   "Paladin t17764 base 3.9 pred 4.87 obs 5.83 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1888]"
   ],
   "speed:AegisOfValorBuff+ArenaInventoryManagerBuff+HaloShieldBuff+SmiteBuff": [
-   "Paladin t17787 base 3.9 pred 4.87 obs 3.90 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1822]"
+   "Paladin t17787 base 3.9 pred 4.87 obs 3.90 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1888]"
   ],
   "speed:ArenaInventoryManagerBuff+BlindingLightBlind+MoltenFist+RadiantHitBuff": [
-   "Igniter t18366 base 3.75 pred 2.81 obs 3.75 mods [MovementSpeed Multiplicative 0.75 p1 #1848]",
-   "Igniter t18367 base 3.75 pred 2.81 obs 3.75 mods [MovementSpeed Multiplicative 0.75 p1 #1848]",
-   "Igniter t18368 base 3.75 pred 2.81 obs 3.75 mods [MovementSpeed Multiplicative 0.75 p1 #1848]"
+   "Igniter t18366 base 3.75 pred 2.81 obs 3.75 mods [MovementSpeed Multiplicative 0.75 p1 #1916]",
+   "Igniter t18367 base 3.75 pred 2.81 obs 3.75 mods [MovementSpeed Multiplicative 0.75 p1 #1916]",
+   "Igniter t18368 base 3.75 pred 2.81 obs 3.75 mods [MovementSpeed Multiplicative 0.75 p1 #1916]"
   ],
   "speed:ArenaInventoryManagerBuff+GradualSlow+Ignite+SmiteBuff+Weaken": [
-   "Paladin t18529 base 3.9 pred 1.42 obs 1.43 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1850, MovementSpeed Multiplicative 0.40700000000003911 p1 #1857]",
-   "Paladin t18533 base 3.9 pred 1.90 obs 2.11 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1850, MovementSpeed Multiplicative 0.54300000000000637 p1 #1857]"
+   "Paladin t18529 base 3.9 pred 1.42 obs 1.43 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1918, MovementSpeed Multiplicative 0.40700000000003911 p1 #1925]",
+   "Paladin t18533 base 3.9 pred 1.90 obs 2.11 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1918, MovementSpeed Multiplicative 0.54300000000000637 p1 #1925]"
   ],
   "speed:ArenaInventoryManagerBuff+MoltenFist+Penitence": [
-   "Igniter t18805 base 3.75 pred 2.81 obs 3.75 mods [MovementSpeed Multiplicative 0.75 p1 #1865]",
-   "Igniter t18806 base 3.75 pred 2.81 obs 3.75 mods [MovementSpeed Multiplicative 0.75 p1 #1865]",
-   "Igniter t18807 base 3.75 pred 2.81 obs 3.75 mods [MovementSpeed Multiplicative 0.75 p1 #1865]"
+   "Igniter t18805 base 3.75 pred 2.81 obs 3.75 mods [MovementSpeed Multiplicative 0.75 p1 #1933]",
+   "Igniter t18806 base 3.75 pred 2.81 obs 3.75 mods [MovementSpeed Multiplicative 0.75 p1 #1933]",
+   "Igniter t18807 base 3.75 pred 2.81 obs 3.75 mods [MovementSpeed Multiplicative 0.75 p1 #1933]"
   ],
   "speed:AegisOfValorBuff+ArenaInventoryManagerBuff+AstralBuff+Slow": [
-   "Paladin t18893 base 3.9 pred 3.16 obs 3.51 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1870, MovementSpeed Multiplicative 0.65000000596046448 p1 #1869]",
-   "Paladin t18894 base 3.9 pred 3.16 obs 3.51 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1870, MovementSpeed Multiplicative 0.65000000596046448 p1 #1869]",
-   "Paladin t18895 base 3.9 pred 3.16 obs 3.51 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1870, MovementSpeed Multiplicative 0.65000000596046448 p1 #1869]"
+   "Paladin t18893 base 3.9 pred 3.16 obs 3.51 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1938, MovementSpeed Multiplicative 0.65000000596046448 p1 #1937]",
+   "Paladin t18894 base 3.9 pred 3.16 obs 3.51 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1938, MovementSpeed Multiplicative 0.65000000596046448 p1 #1937]",
+   "Paladin t18895 base 3.9 pred 3.16 obs 3.51 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1938, MovementSpeed Multiplicative 0.65000000596046448 p1 #1937]"
   ],
   "speed:ArenaInventoryManagerBuff+GlacialPrism+Ignite+Knockback": [
-   "Paladin t20478 base 3.9 pred 3.51 obs 4.28 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1893]",
-   "Paladin t20479 base 3.9 pred 3.51 obs 4.24 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1893]",
-   "Paladin t20480 base 3.9 pred 3.51 obs 4.20 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1893]"
+   "Paladin t20478 base 3.9 pred 3.51 obs 4.28 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1961]",
+   "Paladin t20479 base 3.9 pred 3.51 obs 4.24 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1961]",
+   "Paladin t20480 base 3.9 pred 3.51 obs 4.20 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #1961]"
   ],
   "speed:ArenaInventoryManagerBuff+DivineShieldBuff+Slow+Weaken": [
-   "Paladin t20756 base 3.9 pred 2.92 obs 3.90 mods [MovementSpeed Multiplicative 0.75 p1 #1903]"
+   "Paladin t20756 base 3.9 pred 2.92 obs 3.90 mods [MovementSpeed Multiplicative 0.75 p1 #1971]"
   ],
-  "speed:FrostDebuff+PrismaticStrike": [
-   "Astronomer t20896 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t20897 base 3.9 pred 3.90 obs 3.74 mods []"
-  ],
-  "speed:AstralBeamBuff+AstralSelfBuff+FrostDebuff": [
-   "Astronomer t21482 base 3.9 pred 3.90 obs 3.54 mods []",
-   "Astronomer t21483 base 3.9 pred 3.90 obs 3.55 mods []",
-   "Astronomer t21484 base 3.9 pred 3.90 obs 3.56 mods []",
-   "Astronomer t21485 base 3.9 pred 3.90 obs 3.57 mods []",
-   "Astronomer t21486 base 3.9 pred 3.90 obs 3.58 mods []",
-   "Astronomer t21487 base 3.9 pred 3.90 obs 3.59 mods []",
-   "Astronomer t21488 base 3.9 pred 3.90 obs 3.60 mods []",
-   "Astronomer t21489 base 3.9 pred 3.90 obs 3.61 mods []",
-   "Astronomer t21490 base 3.9 pred 3.90 obs 3.62 mods []",
-   "Astronomer t21491 base 3.9 pred 3.90 obs 3.62 mods []",
-   "Astronomer t21492 base 3.9 pred 3.90 obs 3.63 mods []",
-   "Astronomer t21493 base 3.9 pred 3.90 obs 3.64 mods []"
+  "speed:ArenaInventoryManagerBuff+BlazeNewBuff+FrostDebuff": [
+   "Igniter t21135 base 3.75 pred 3.74 obs 3.75 mods [MovementSpeed Multiplicative 0.99950210179102184 p1 #1985]",
+   "Igniter t21994 base 3.75 pred 3.18 obs 3.37 mods [MovementSpeed Multiplicative 0.84810848333265 p1 #2019]",
+   "Igniter t23113 base 3.75 pred 3.74 obs 3.75 mods [MovementSpeed Multiplicative 0.999927925274071 p1 #2060]"
   ],
   "speed:ArenaInventoryManagerBuff+AstralBuff+GlacialPrism+Slow": [
-   "FrostMage t21486 base 3.75 pred 2.43 obs 3.38 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #1929]",
-   "FrostMage t21487 base 3.75 pred 2.43 obs 3.36 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #1929]",
-   "FrostMage t21488 base 3.75 pred 2.43 obs 3.33 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #1929]",
-   "FrostMage t21489 base 3.75 pred 2.43 obs 3.30 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #1929]",
-   "FrostMage t21490 base 3.75 pred 2.43 obs 3.27 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #1929]",
-   "FrostMage t21491 base 3.75 pred 2.43 obs 3.24 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #1929]",
-   "FrostMage t21494 base 3.75 pred 2.43 obs 3.15 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #1930]",
-   "FrostMage t21495 base 3.75 pred 2.43 obs 3.15 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #1930]",
-   "FrostMage t21496 base 3.75 pred 2.43 obs 3.09 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #1930]",
-   "FrostMage t21497 base 3.75 pred 2.43 obs 3.06 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #1930]",
-   "FrostMage t21498 base 3.75 pred 2.43 obs 3.03 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #1930]",
-   "FrostMage t21499 base 3.75 pred 2.43 obs 3.00 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #1930]"
-  ],
-  "speed:AstralBeamBuff+AstralSelfBuff+FrostDebuff+Knockback": [
-   "Astronomer t21516 base 3.9 pred 3.90 obs 3.78 mods []",
-   "Astronomer t21517 base 3.9 pred 3.90 obs 3.79 mods []",
-   "Astronomer t21518 base 3.9 pred 3.90 obs 3.79 mods []",
-   "Astronomer t21519 base 3.9 pred 3.90 obs 3.80 mods []",
-   "Astronomer t21520 base 3.9 pred 3.90 obs 3.80 mods []",
-   "Astronomer t21521 base 3.9 pred 3.90 obs 3.81 mods []",
-   "Astronomer t21522 base 3.9 pred 3.90 obs 3.81 mods []",
-   "Astronomer t21523 base 3.9 pred 3.90 obs 3.81 mods []"
+   "FrostMage t21486 base 3.75 pred 2.43 obs 3.38 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #2000]",
+   "FrostMage t21487 base 3.75 pred 2.43 obs 3.36 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #2000]",
+   "FrostMage t21488 base 3.75 pred 2.43 obs 3.33 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #2000]",
+   "FrostMage t21489 base 3.75 pred 2.43 obs 3.30 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #2000]",
+   "FrostMage t21490 base 3.75 pred 2.43 obs 3.27 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #2000]",
+   "FrostMage t21491 base 3.75 pred 2.43 obs 3.24 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #2000]",
+   "FrostMage t21494 base 3.75 pred 2.43 obs 3.15 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #2001]",
+   "FrostMage t21495 base 3.75 pred 2.43 obs 3.15 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #2001]",
+   "FrostMage t21496 base 3.75 pred 2.43 obs 3.09 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #2001]",
+   "FrostMage t21497 base 3.75 pred 2.43 obs 3.06 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #2001]",
+   "FrostMage t21498 base 3.75 pred 2.43 obs 3.03 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #2001]",
+   "FrostMage t21499 base 3.75 pred 2.43 obs 3.00 mods [MovementSpeed Multiplicative 0.65000000596046448 p1 #2001]"
   ],
   "speed:FrostDebuff+LawBringerInAir": [
-   "Astronomer t21541 base 3.9 pred 3.90 obs 3.87 mods []",
-   "Astronomer t21542 base 3.9 pred 3.90 obs 3.87 mods []",
-   "Astronomer t21543 base 3.9 pred 3.90 obs 3.88 mods []",
-   "Astronomer t21544 base 3.9 pred 3.90 obs 3.88 mods []",
-   "Astronomer t21545 base 3.9 pred 3.90 obs 3.88 mods []",
-   "Astronomer t21546 base 3.9 pred 3.90 obs 3.88 mods []",
-   "Astronomer t21547 base 3.9 pred 3.90 obs 3.89 mods []",
-   "Astronomer t21548 base 3.9 pred 3.90 obs 3.89 mods []",
-   "Astronomer t21549 base 3.9 pred 3.90 obs 3.89 mods []",
-   "Astronomer t21550 base 3.9 pred 3.90 obs 3.89 mods []",
-   "Astronomer t21551 base 3.9 pred 3.90 obs 3.89 mods []"
+   "Astronomer t21552 base 3.9 pred 3.89 obs 3.90 mods [MovementSpeed Multiplicative 0.99968815514495013 p1 #1993]"
   ],
-  "speed:ArenaInventoryManagerBuff+BlazeNewBuff+BlindingLightBlind+FrostDebuff+Knockback+RadiantHitBuff": [
-   "Igniter t22000 base 3.75 pred 3.75 obs 3.18 mods []",
-   "Igniter t22001 base 3.75 pred 3.75 obs 3.18 mods []"
-  ],
-  "speed:ArenaInventoryManagerBuff+BlazeNewBuff+BlindingLightBlind+FrostDebuff+RadiantHitBuff": [
-   "Igniter t22003 base 3.75 pred 3.75 obs 3.18 mods []",
-   "Igniter t22004 base 3.75 pred 3.75 obs 3.18 mods []",
-   "Igniter t22005 base 3.75 pred 3.75 obs 3.18 mods []",
-   "Igniter t22006 base 3.75 pred 3.75 obs 3.18 mods []",
-   "Igniter t22007 base 3.75 pred 3.75 obs 3.18 mods []",
-   "Igniter t22008 base 3.75 pred 3.75 obs 3.18 mods []",
-   "Igniter t22009 base 3.75 pred 3.75 obs 3.18 mods []",
-   "Igniter t22010 base 3.75 pred 3.75 obs 3.19 mods []",
-   "Igniter t22011 base 3.75 pred 3.75 obs 3.21 mods []",
-   "Igniter t22012 base 3.75 pred 3.75 obs 3.22 mods []",
-   "Igniter t22013 base 3.75 pred 3.75 obs 3.24 mods []"
-  ],
-  "speed:ArenaInventoryManagerBuff+BlazeNewBuff+BlindingLightBlind+FrostDebuff": [
-   "Igniter t22015 base 3.75 pred 3.75 obs 3.27 mods []",
-   "Igniter t22016 base 3.75 pred 3.75 obs 3.28 mods []",
-   "Igniter t22017 base 3.75 pred 3.75 obs 3.29 mods []",
-   "Igniter t22018 base 3.75 pred 3.75 obs 3.30 mods []",
-   "Igniter t22019 base 3.75 pred 3.75 obs 3.31 mods []"
-  ],
-  "speed:ArenaInventoryManagerBuff+BlindingLightBlind+FrostDebuff+Stun": [
-   "Igniter t22041 base 3.75 pred 3.75 obs 3.52 mods []",
-   "Igniter t22042 base 3.75 pred 3.75 obs 3.52 mods []",
-   "Igniter t22043 base 3.75 pred 3.75 obs 3.53 mods []",
-   "Igniter t22044 base 3.75 pred 3.75 obs 3.54 mods []",
-   "Igniter t22045 base 3.75 pred 3.75 obs 3.54 mods []"
-  ],
-  "speed:FrostDebuff+RecastBuff": [
-   "Astronomer t22048 base 3.9 pred 3.90 obs 3.43 mods []",
-   "Astronomer t22049 base 3.9 pred 3.90 obs 3.44 mods []",
-   "Astronomer t22050 base 3.9 pred 3.90 obs 3.45 mods []",
-   "Astronomer t22051 base 3.9 pred 3.90 obs 3.47 mods []",
-   "Astronomer t22065 base 3.9 pred 3.90 obs 3.60 mods []",
-   "Astronomer t22450 base 3.9 pred 3.90 obs 3.66 mods []",
-   "Astronomer t22451 base 3.9 pred 3.90 obs 3.66 mods []",
-   "Astronomer t22452 base 3.9 pred 3.90 obs 3.66 mods []",
-   "Astronomer t22466 base 3.9 pred 3.90 obs 3.70 mods []",
-   "Astronomer t24257 base 3.9 pred 3.90 obs 3.89 mods []"
+  "speed:ArenaInventoryManagerBuff+FrostDebuff+SearingDisplacement": [
+   "Igniter t22098 base 3.75 pred 3.74 obs 3.75 mods [MovementSpeed Multiplicative 0.99981193079191988 p1 #2019]"
   ],
   "speed:AegisOfValorBuff+ArenaInventoryManagerBuff+GlacialPrism": [
-   "Paladin t22383 base 3.9 pred 4.87 obs 5.88 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1964]",
-   "Paladin t22384 base 3.9 pred 4.87 obs 5.83 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1964]",
-   "Paladin t22385 base 3.9 pred 4.87 obs 5.78 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1964]",
-   "Paladin t22386 base 3.9 pred 4.87 obs 5.73 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1964]",
-   "Paladin t22387 base 3.9 pred 4.87 obs 5.69 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #1964]"
+   "Paladin t22383 base 3.9 pred 4.87 obs 5.88 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2038]",
+   "Paladin t22384 base 3.9 pred 4.87 obs 5.83 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2038]",
+   "Paladin t22385 base 3.9 pred 4.87 obs 5.78 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2038]",
+   "Paladin t22386 base 3.9 pred 4.87 obs 5.73 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2038]",
+   "Paladin t22387 base 3.9 pred 4.87 obs 5.69 mods [MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2038]"
   ],
   "speed:ArenaInventoryManagerBuff+GradualSlow+Snowboard": [
-   "FrostMage t22417 base 3.75 pred 3.69 obs 3.68 mods [MovementSpeed Multiplicative 0.98400000000003729 p1 #1966]"
-  ],
-  "speed:ArenaInventoryManagerBuff+AstralBuff+FrostDebuff": [
-   "Igniter t23055 base 3.75 pred 3.75 obs 3.59 mods []"
-  ],
-  "speed:ArenaInventoryManagerBuff+AstralBuff+BlazeNewBuff+FrostDebuff": [
-   "Igniter t23071 base 3.75 pred 3.75 obs 3.61 mods []",
-   "Igniter t23072 base 3.75 pred 3.75 obs 3.62 mods []",
-   "Igniter t23073 base 3.75 pred 3.75 obs 3.62 mods []",
-   "Igniter t23074 base 3.75 pred 3.75 obs 3.63 mods []",
-   "Igniter t23075 base 3.75 pred 3.75 obs 3.63 mods []",
-   "Igniter t23076 base 3.75 pred 3.75 obs 3.63 mods []",
-   "Igniter t23077 base 3.75 pred 3.75 obs 3.64 mods []",
-   "Igniter t23078 base 3.75 pred 3.75 obs 3.64 mods []",
-   "Igniter t23079 base 3.75 pred 3.75 obs 3.65 mods []",
-   "Igniter t23080 base 3.75 pred 3.75 obs 3.65 mods []",
-   "Igniter t23081 base 3.75 pred 3.75 obs 3.66 mods []",
-   "Igniter t23082 base 3.75 pred 3.75 obs 3.66 mods []"
-  ],
-  "speed:FrostDebuff+Stun": [
-   "Astronomer t23579 base 3.9 pred 3.90 obs 3.82 mods []",
-   "Astronomer t23580 base 3.9 pred 3.90 obs 3.82 mods []",
-   "Astronomer t23581 base 3.9 pred 3.90 obs 3.82 mods []",
-   "Astronomer t23582 base 3.9 pred 3.90 obs 3.83 mods []",
-   "Astronomer t23583 base 3.9 pred 3.90 obs 3.83 mods []",
-   "Astronomer t23584 base 3.9 pred 3.90 obs 3.83 mods []",
-   "Astronomer t23585 base 3.9 pred 3.90 obs 3.84 mods []",
-   "Astronomer t23586 base 3.9 pred 3.90 obs 3.84 mods []",
-   "Astronomer t23587 base 3.9 pred 3.90 obs 3.84 mods []",
-   "Astronomer t23588 base 3.9 pred 3.90 obs 3.85 mods []",
-   "Astronomer t23589 base 3.9 pred 3.90 obs 3.85 mods []",
-   "Astronomer t23590 base 3.9 pred 3.90 obs 3.85 mods []"
+   "FrostMage t22417 base 3.75 pred 3.69 obs 3.68 mods [MovementSpeed Multiplicative 0.98400000000003729 p1 #2040]"
   ],
   "speed:ArenaInventoryManagerBuff+AstralBuff+Ignite+Slow": [
-   "Paladin t23975 base 3.9 pred 2.28 obs 2.53 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #2011, MovementSpeed Multiplicative 0.65000000596046448 p1 #2027]"
+   "Paladin t23975 base 3.9 pred 2.28 obs 2.53 mods [MovementSpeed MultiplicativeBaseAdd -0.1 p0 #2095, MovementSpeed Multiplicative 0.65000000596046448 p1 #2111]"
   ],
-  "speed:FrostDebuff+SunriseFly": [
-   "Astronomer t24024 base 3.9 pred 3.90 obs 3.74 mods []",
-   "Astronomer t24025 base 3.9 pred 3.90 obs 3.75 mods []",
-   "Astronomer t24026 base 3.9 pred 3.90 obs 3.75 mods []",
-   "Astronomer t24027 base 3.9 pred 3.90 obs 3.76 mods []",
-   "Astronomer t24028 base 3.9 pred 3.90 obs 3.77 mods []",
-   "Astronomer t24029 base 3.9 pred 3.90 obs 3.77 mods []",
-   "Astronomer t24030 base 3.9 pred 3.90 obs 3.78 mods []",
-   "Astronomer t24031 base 3.9 pred 3.90 obs 3.78 mods []",
-   "Astronomer t24032 base 3.9 pred 3.90 obs 3.78 mods []",
-   "Astronomer t24033 base 3.9 pred 3.90 obs 3.79 mods []",
-   "Astronomer t24034 base 3.9 pred 3.90 obs 3.79 mods []",
-   "Astronomer t24035 base 3.9 pred 3.90 obs 3.80 mods []"
+  "speed:FrostDebuff+RecastBuff": [
+   "Astronomer t24258 base 3.9 pred 3.89 obs 3.90 mods [MovementSpeed Multiplicative 0.99987068249208333 p1 #2119]"
   ],
   "expiry:Incapacitate": [
    "spawn t3568 D 2.20000004768372 pred 3568 (DamageBreak) obs 3569",
@@ -7490,27 +7067,27 @@
    "spawn t8951 D 1.39999997615814 pred 8993 (Expired) obs 8996"
   ],
   "speed:AegisOfValorBuff+ArenaInventoryManagerBuff+MountBuff": [
-   "Paladin t1744 base 3.9 pred 6.17 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #2060, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2059]",
-   "Paladin t1745 base 3.9 pred 6.17 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #2060, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2059]",
-   "Paladin t1746 base 3.9 pred 6.17 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #2060, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2059]",
-   "Paladin t1747 base 3.9 pred 6.17 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #2060, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2059]",
-   "Paladin t1748 base 3.9 pred 6.17 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #2060, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2059]",
-   "Paladin t1749 base 3.9 pred 6.17 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #2060, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2059]",
-   "Paladin t1750 base 3.9 pred 6.17 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #2060, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2059]",
-   "Paladin t1751 base 3.9 pred 6.17 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #2060, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2059]",
-   "Paladin t1752 base 3.9 pred 6.17 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #2060, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2059]",
-   "Paladin t1753 base 3.9 pred 6.17 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #2060, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2059]",
-   "Paladin t1754 base 3.9 pred 6.17 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #2060, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2059]",
-   "Paladin t1755 base 3.9 pred 6.17 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #2060, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2059]"
+   "Paladin t1744 base 3.9 pred 6.17 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #2147, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2146]",
+   "Paladin t1745 base 3.9 pred 6.17 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #2147, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2146]",
+   "Paladin t1746 base 3.9 pred 6.17 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #2147, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2146]",
+   "Paladin t1747 base 3.9 pred 6.17 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #2147, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2146]",
+   "Paladin t1748 base 3.9 pred 6.17 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #2147, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2146]",
+   "Paladin t1749 base 3.9 pred 6.17 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #2147, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2146]",
+   "Paladin t1750 base 3.9 pred 6.17 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #2147, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2146]",
+   "Paladin t1751 base 3.9 pred 6.17 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #2147, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2146]",
+   "Paladin t1752 base 3.9 pred 6.17 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #2147, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2146]",
+   "Paladin t1753 base 3.9 pred 6.17 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #2147, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2146]",
+   "Paladin t1754 base 3.9 pred 6.17 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #2147, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2146]",
+   "Paladin t1755 base 3.9 pred 6.17 obs 5.20 mods [MovementSpeed Set 5.2 p-1 #2147, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2146]"
   ],
   "speed:AegisOfValorBuff+ArenaInventoryManagerBuff+Galopp+MountBuff": [
-   "Paladin t1768 base 3.9 pred 7.46 obs 6.48 mods [MovementSpeed Set 5.2 p-1 #2060, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2059, MovementSpeed MultiplicativeBaseAdd 0.33 p0 #2061]",
-   "Paladin t1769 base 3.9 pred 7.46 obs 6.48 mods [MovementSpeed Set 5.2 p-1 #2060, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2059, MovementSpeed MultiplicativeBaseAdd 0.33 p0 #2061]",
-   "Paladin t1770 base 3.9 pred 7.46 obs 6.48 mods [MovementSpeed Set 5.2 p-1 #2060, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2059, MovementSpeed MultiplicativeBaseAdd 0.33 p0 #2061]",
-   "Paladin t1771 base 3.9 pred 7.46 obs 6.48 mods [MovementSpeed Set 5.2 p-1 #2060, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2059, MovementSpeed MultiplicativeBaseAdd 0.33 p0 #2061]",
-   "Paladin t1772 base 3.9 pred 7.46 obs 6.48 mods [MovementSpeed Set 5.2 p-1 #2060, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2059, MovementSpeed MultiplicativeBaseAdd 0.33 p0 #2061]",
-   "Paladin t1773 base 3.9 pred 7.46 obs 6.48 mods [MovementSpeed Set 5.2 p-1 #2060, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2059, MovementSpeed MultiplicativeBaseAdd 0.33 p0 #2061]",
-   "Paladin t1774 base 3.9 pred 7.46 obs 6.48 mods [MovementSpeed Set 5.2 p-1 #2060, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2059, MovementSpeed MultiplicativeBaseAdd 0.33 p0 #2061]"
+   "Paladin t1768 base 3.9 pred 7.46 obs 6.48 mods [MovementSpeed Set 5.2 p-1 #2147, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2146, MovementSpeed MultiplicativeBaseAdd 0.33 p0 #2148]",
+   "Paladin t1769 base 3.9 pred 7.46 obs 6.48 mods [MovementSpeed Set 5.2 p-1 #2147, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2146, MovementSpeed MultiplicativeBaseAdd 0.33 p0 #2148]",
+   "Paladin t1770 base 3.9 pred 7.46 obs 6.48 mods [MovementSpeed Set 5.2 p-1 #2147, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2146, MovementSpeed MultiplicativeBaseAdd 0.33 p0 #2148]",
+   "Paladin t1771 base 3.9 pred 7.46 obs 6.48 mods [MovementSpeed Set 5.2 p-1 #2147, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2146, MovementSpeed MultiplicativeBaseAdd 0.33 p0 #2148]",
+   "Paladin t1772 base 3.9 pred 7.46 obs 6.48 mods [MovementSpeed Set 5.2 p-1 #2147, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2146, MovementSpeed MultiplicativeBaseAdd 0.33 p0 #2148]",
+   "Paladin t1773 base 3.9 pred 7.46 obs 6.48 mods [MovementSpeed Set 5.2 p-1 #2147, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2146, MovementSpeed MultiplicativeBaseAdd 0.33 p0 #2148]",
+   "Paladin t1774 base 3.9 pred 7.46 obs 6.48 mods [MovementSpeed Set 5.2 p-1 #2147, MovementSpeed MultiplicativeBaseAdd 0.25 p0 #2146, MovementSpeed MultiplicativeBaseAdd 0.33 p0 #2148]"
   ]
  }
 }

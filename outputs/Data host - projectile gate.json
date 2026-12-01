@@ -58,8 +58,8 @@
     },
     "rangeEnd": {
      "n": 1088,
-     "pass": 1055,
-     "rate": 96.97
+     "pass": 1060,
+     "rate": 97.43
     },
     "rangeEnd/redirected": {
      "n": 7,
@@ -78,8 +78,8 @@
     },
     "ALL": {
      "n": 2750,
-     "pass": 2665,
-     "rate": 96.91
+     "pass": 2670,
+     "rate": 97.09
     }
    },
    "genericStraightNonRedirected": {
@@ -142,8 +142,8 @@
     },
     "rangeEnd": {
      "n": 1095,
-     "pass": 1061,
-     "rate": 96.89
+     "pass": 1066,
+     "rate": 97.35
     },
     "wall": {
      "n": 113,
@@ -152,8 +152,8 @@
     },
     "ALL": {
      "n": 2296,
-     "pass": 2182,
-     "rate": 95.03
+     "pass": 2187,
+     "rate": 95.25
     }
    },
    "byTemplate": {
@@ -256,8 +256,8 @@
      },
      "rangeEnd": {
       "n": 1078,
-      "pass": 1046,
-      "rate": 97.03
+      "pass": 1051,
+      "rate": 97.5
      },
      "rangeEnd/redirected": {
       "n": 7,
@@ -276,8 +276,8 @@
      },
      "ALL": {
       "n": 2623,
-      "pass": 2541,
-      "rate": 96.87
+      "pass": 2546,
+      "rate": 97.06
      }
     }
    },
@@ -325,8 +325,8 @@
      },
      "rangeEnd": {
       "n": 577,
-      "pass": 567,
-      "rate": 98.27
+      "pass": 568,
+      "rate": 98.44
      },
      "rangeEnd/redirected": {
       "n": 1,
@@ -345,8 +345,8 @@
      },
      "ALL": {
       "n": 1475,
-      "pass": 1439,
-      "rate": 97.56
+      "pass": 1440,
+      "rate": 97.63
      }
     },
     "notAttributed": {
@@ -377,8 +377,8 @@
      },
      "rangeEnd": {
       "n": 511,
-      "pass": 488,
-      "rate": 95.5
+      "pass": 492,
+      "rate": 96.28
      },
      "rangeEnd/redirected": {
       "n": 6,
@@ -392,8 +392,8 @@
      },
      "ALL": {
       "n": 1275,
-      "pass": 1226,
-      "rate": 96.16
+      "pass": 1230,
+      "rate": 96.47
      }
     }
    },
@@ -1043,8 +1043,8 @@
      },
      "rangeEnd": {
       "n": 103,
-      "pass": 101,
-      "rate": 98.06
+      "pass": 102,
+      "rate": 99.03
      },
      "wall": {
       "n": 15,
@@ -1053,8 +1053,8 @@
      },
      "ALL": {
       "n": 333,
-      "pass": 322,
-      "rate": 96.7
+      "pass": 323,
+      "rate": 97
      }
     },
     "SoulBoltPixie": {
@@ -1303,8 +1303,8 @@
      },
      "rangeEnd": {
       "n": 124,
-      "pass": 121,
-      "rate": 97.58
+      "pass": 122,
+      "rate": 98.39
      },
      "rangeEnd/redirected": {
       "n": 2,
@@ -1318,8 +1318,8 @@
      },
      "ALL": {
       "n": 338,
-      "pass": 328,
-      "rate": 97.04
+      "pass": 329,
+      "rate": 97.34
      }
     },
     "TrickShotRight": {
@@ -1335,8 +1335,8 @@
      },
      "rangeEnd": {
       "n": 154,
-      "pass": 147,
-      "rate": 95.45
+      "pass": 150,
+      "rate": 97.4
      },
      "rangeEnd/redirected": {
       "n": 2,
@@ -1350,8 +1350,8 @@
      },
      "ALL": {
       "n": 338,
-      "pass": 327,
-      "rate": 96.75
+      "pass": 330,
+      "rate": 97.63
      }
     },
     "TrickShotSingleProjectile": {
@@ -1440,10 +1440,10 @@
     "rangeEnd -> Hit early": 13,
     "hit -> Hit early": 12,
     "hit -> RangeEnd late": 9,
-    "rangeEnd -> Hit sameTick": 9,
     "consistency:other -> Hit early": 6,
     "rangeEnd -> Wall early": 6,
     "rangeEnd -> Pierce sameTick": 5,
+    "rangeEnd -> Hit sameTick": 4,
     "pierceCountInfo:pierceCount actual=1 predicted=0": 3,
     "hit -> RangeEnd sameTick": 2,
     "pierceCountInfo:pierceCount actual=2 predicted=2": 2,
@@ -1984,32 +1984,6 @@
      "detail": null
     },
     {
-     "summary": "SoulBolt rangeEnd -> predicted Hit dt=0",
-     "recording": "261124-053721.clientreplay",
-     "entity": "31:2",
-     "objectName": "SoulBolt",
-     "seed": "replay",
-     "spawnTick": 8788,
-     "actual": {
-      "tick": 8800,
-      "class": "rangeEnd",
-      "target": null,
-      "removal": {
-       "elapsedSeconds": 0.407562255859375,
-       "missFlag": 1
-      }
-     },
-     "predicted": {
-      "tick": 8800,
-      "kind": "Hit",
-      "target": "380:2",
-      "elapsed": 0.408,
-      "wallPoint": null,
-      "wallGeometry": null
-     },
-     "detail": null
-    },
-    {
      "summary": "SoulBolt hit -> predicted RangeEnd dt=7",
      "recording": "261124-053721.clientreplay",
      "entity": "462:3",
@@ -2056,58 +2030,6 @@
       "kind": "Hit",
       "target": "386:2",
       "elapsed": 0.306,
-      "wallPoint": null,
-      "wallGeometry": null
-     },
-     "detail": null
-    },
-    {
-     "summary": "TrickShotLeft rangeEnd -> predicted Hit dt=0",
-     "recording": "261124-053721.clientreplay",
-     "entity": "563:3",
-     "objectName": "TrickShotLeft",
-     "seed": "replay",
-     "spawnTick": 9346,
-     "actual": {
-      "tick": 9357,
-      "class": "rangeEnd",
-      "target": null,
-      "removal": {
-       "elapsedSeconds": 0.37353515625,
-       "missFlag": 1
-      }
-     },
-     "predicted": {
-      "tick": 9357,
-      "kind": "Hit",
-      "target": "386:2",
-      "elapsed": 0.373,
-      "wallPoint": null,
-      "wallGeometry": null
-     },
-     "detail": null
-    },
-    {
-     "summary": "TrickShotRight rangeEnd -> predicted Hit dt=0",
-     "recording": "261124-053721.clientreplay",
-     "entity": "573:3",
-     "objectName": "TrickShotRight",
-     "seed": "replay",
-     "spawnTick": 9346,
-     "actual": {
-      "tick": 9357,
-      "class": "rangeEnd",
-      "target": null,
-      "removal": {
-       "elapsedSeconds": 0.37353515625,
-       "missFlag": 1
-      }
-     },
-     "predicted": {
-      "tick": 9357,
-      "kind": "Hit",
-      "target": "386:2",
-      "elapsed": 0.373,
       "wallPoint": null,
       "wallGeometry": null
      },
@@ -2502,6 +2424,85 @@
       "wallGeometry": null
      },
      "detail": null
+    },
+    {
+     "summary": "StackedDeckProjectile rangeEnd -> predicted Hit dt=0",
+     "recording": "261124-053721.clientreplay",
+     "entity": "836:5",
+     "objectName": "StackedDeckProjectile",
+     "seed": "replay",
+     "spawnTick": 17300,
+     "actual": {
+      "tick": 17311,
+      "class": "rangeEnd",
+      "target": null,
+      "removal": {
+       "elapsedSeconds": 0.37347412109375,
+       "missFlag": 1
+      }
+     },
+     "predicted": {
+      "tick": 17311,
+      "kind": "Hit",
+      "target": "430:5",
+      "elapsed": 0.373,
+      "wallPoint": null,
+      "wallGeometry": null
+     },
+     "detail": null
+    },
+    {
+     "summary": "MalevolentSpirit wall -> predicted Wall dt=0",
+     "recording": "261124-053721.clientreplay",
+     "entity": "222:6",
+     "objectName": "MalevolentSpirit",
+     "seed": "replay",
+     "spawnTick": 17950,
+     "actual": {
+      "tick": 17959,
+      "class": "wall",
+      "target": null,
+      "removal": {
+       "wallFlag": 1,
+       "wallPoint": [-1.0690131187438965, 9.7764062881469727],
+       "wallNormal": [-0.9839383363723756, -0.17850883305072784]
+      }
+     },
+     "predicted": {
+      "tick": 17959,
+      "kind": "Wall",
+      "target": null,
+      "elapsed": 0.306,
+      "wallPoint": [-1.015, 9.477],
+      "wallGeometry": "0/flags1"
+     },
+     "detail": "wallPoint err 0.305"
+    },
+    {
+     "summary": "SoulBolt hit -> predicted Hit dt=-1",
+     "recording": "261124-053721.clientreplay",
+     "entity": "359:6",
+     "objectName": "SoulBolt",
+     "seed": "replay",
+     "spawnTick": 18380,
+     "actual": {
+      "tick": 18386,
+      "class": "hit",
+      "target": "432:5",
+      "removal": {
+       "Target": [432, 5],
+       "elapsedSeconds": 0.20367431640625
+      }
+     },
+     "predicted": {
+      "tick": 18385,
+      "kind": "Hit",
+      "target": "432:5",
+      "elapsed": 0.17,
+      "wallPoint": null,
+      "wallGeometry": null
+     },
+     "detail": null
     }
    ]
   },
@@ -2554,8 +2555,8 @@
     },
     "rangeEnd": {
      "n": 1088,
-     "pass": 1048,
-     "rate": 96.32
+     "pass": 1053,
+     "rate": 96.78
     },
     "rangeEnd/redirected": {
      "n": 7,
@@ -2574,8 +2575,8 @@
     },
     "ALL": {
      "n": 2750,
-     "pass": 2640,
-     "rate": 96
+     "pass": 2645,
+     "rate": 96.18
     }
    },
    "genericStraightNonRedirected": {
@@ -2638,8 +2639,8 @@
     },
     "rangeEnd": {
      "n": 1095,
-     "pass": 1053,
-     "rate": 96.16
+     "pass": 1058,
+     "rate": 96.62
     },
     "wall": {
      "n": 113,
@@ -2648,8 +2649,8 @@
     },
     "ALL": {
      "n": 2296,
-     "pass": 2157,
-     "rate": 93.95
+     "pass": 2162,
+     "rate": 94.16
     }
    },
    "byTemplate": {
@@ -2752,8 +2753,8 @@
      },
      "rangeEnd": {
       "n": 1078,
-      "pass": 1038,
-      "rate": 96.29
+      "pass": 1043,
+      "rate": 96.75
      },
      "rangeEnd/redirected": {
       "n": 7,
@@ -2772,8 +2773,8 @@
      },
      "ALL": {
       "n": 2623,
-      "pass": 2514,
-      "rate": 95.84
+      "pass": 2519,
+      "rate": 96.04
      }
     }
    },
@@ -2821,8 +2822,8 @@
      },
      "rangeEnd": {
       "n": 577,
-      "pass": 559,
-      "rate": 96.88
+      "pass": 560,
+      "rate": 97.05
      },
      "rangeEnd/redirected": {
       "n": 1,
@@ -2841,8 +2842,8 @@
      },
      "ALL": {
       "n": 1475,
-      "pass": 1419,
-      "rate": 96.2
+      "pass": 1420,
+      "rate": 96.27
      }
     },
     "notAttributed": {
@@ -2873,8 +2874,8 @@
      },
      "rangeEnd": {
       "n": 511,
-      "pass": 489,
-      "rate": 95.69
+      "pass": 493,
+      "rate": 96.48
      },
      "rangeEnd/redirected": {
       "n": 6,
@@ -2888,8 +2889,8 @@
      },
      "ALL": {
       "n": 1275,
-      "pass": 1221,
-      "rate": 95.76
+      "pass": 1225,
+      "rate": 96.08
      }
     }
    },
@@ -3539,8 +3540,8 @@
      },
      "rangeEnd": {
       "n": 103,
-      "pass": 101,
-      "rate": 98.06
+      "pass": 102,
+      "rate": 99.03
      },
      "wall": {
       "n": 15,
@@ -3549,8 +3550,8 @@
      },
      "ALL": {
       "n": 333,
-      "pass": 322,
-      "rate": 96.7
+      "pass": 323,
+      "rate": 97
      }
     },
     "SoulBoltPixie": {
@@ -3799,8 +3800,8 @@
      },
      "rangeEnd": {
       "n": 124,
-      "pass": 121,
-      "rate": 97.58
+      "pass": 122,
+      "rate": 98.39
      },
      "rangeEnd/redirected": {
       "n": 2,
@@ -3814,8 +3815,8 @@
      },
      "ALL": {
       "n": 338,
-      "pass": 326,
-      "rate": 96.45
+      "pass": 327,
+      "rate": 96.75
      }
     },
     "TrickShotRight": {
@@ -3831,8 +3832,8 @@
      },
      "rangeEnd": {
       "n": 154,
-      "pass": 148,
-      "rate": 96.1
+      "pass": 151,
+      "rate": 98.05
      },
      "rangeEnd/redirected": {
       "n": 2,
@@ -3846,8 +3847,8 @@
      },
      "ALL": {
       "n": 338,
-      "pass": 325,
-      "rate": 96.15
+      "pass": 328,
+      "rate": 97.04
      }
     },
     "TrickShotSingleProjectile": {
@@ -3950,12 +3951,12 @@
     "rangeEnd -> Hit early": 11,
     "pierce -> Pierce early": 10,
     "hit -> RangeEnd late": 9,
-    "rangeEnd -> Hit sameTick": 9,
     "rangeEnd -> RangeEnd early": 9,
     "consistency:other -> Hit early": 6,
     "pierce/redirected -> Pierce early": 6,
     "rangeEnd -> Wall early": 6,
     "rangeEnd -> Pierce sameTick": 5,
+    "rangeEnd -> Hit sameTick": 4,
     "hit -> RangeEnd sameTick": 3,
     "pierceCountInfo:pierceCount actual=1 predicted=0": 3,
     "pierceCountInfo:pierceCount actual=2 predicted=1": 2,
@@ -4813,32 +4814,6 @@
      "detail": null
     },
     {
-     "summary": "SoulBolt rangeEnd -> predicted Hit dt=0",
-     "recording": "261124-053721.clientreplay",
-     "entity": "31:2",
-     "objectName": "SoulBolt",
-     "seed": "data",
-     "spawnTick": 8788,
-     "actual": {
-      "tick": 8800,
-      "class": "rangeEnd",
-      "target": null,
-      "removal": {
-       "elapsedSeconds": 0.407562255859375,
-       "missFlag": 1
-      }
-     },
-     "predicted": {
-      "tick": 8800,
-      "kind": "Hit",
-      "target": "380:2",
-      "elapsed": 0.408,
-      "wallPoint": null,
-      "wallGeometry": null
-     },
-     "detail": null
-    },
-    {
      "summary": "SoulBolt hit -> predicted RangeEnd dt=7",
      "recording": "261124-053721.clientreplay",
      "entity": "462:3",
@@ -4917,58 +4892,6 @@
      "detail": null
     },
     {
-     "summary": "TrickShotLeft rangeEnd -> predicted Hit dt=0",
-     "recording": "261124-053721.clientreplay",
-     "entity": "563:3",
-     "objectName": "TrickShotLeft",
-     "seed": "data",
-     "spawnTick": 9346,
-     "actual": {
-      "tick": 9357,
-      "class": "rangeEnd",
-      "target": null,
-      "removal": {
-       "elapsedSeconds": 0.37353515625,
-       "missFlag": 1
-      }
-     },
-     "predicted": {
-      "tick": 9357,
-      "kind": "Hit",
-      "target": "386:2",
-      "elapsed": 0.373,
-      "wallPoint": null,
-      "wallGeometry": null
-     },
-     "detail": null
-    },
-    {
-     "summary": "TrickShotRight rangeEnd -> predicted Hit dt=0",
-     "recording": "261124-053721.clientreplay",
-     "entity": "573:3",
-     "objectName": "TrickShotRight",
-     "seed": "data",
-     "spawnTick": 9346,
-     "actual": {
-      "tick": 9357,
-      "class": "rangeEnd",
-      "target": null,
-      "removal": {
-       "elapsedSeconds": 0.37353515625,
-       "missFlag": 1
-      }
-     },
-     "predicted": {
-      "tick": 9357,
-      "kind": "Hit",
-      "target": "386:2",
-      "elapsed": 0.373,
-      "wallPoint": null,
-      "wallGeometry": null
-     },
-     "detail": null
-    },
-    {
      "summary": "GrandConjuration pierce -> predicted Pierce dt=-2",
      "recording": "261124-053721.clientreplay",
      "entity": "579:3",
@@ -5016,6 +4939,85 @@
       "kind": "Hit",
       "target": "380:2",
       "elapsed": 0.238,
+      "wallPoint": null,
+      "wallGeometry": null
+     },
+     "detail": null
+    },
+    {
+     "summary": "GrandConjurationDuplicate rangeEnd/redirected -> predicted Pierce dt=0",
+     "recording": "261124-053721.clientreplay",
+     "entity": "681:3",
+     "objectName": "GrandConjurationDuplicate",
+     "seed": "replay",
+     "spawnTick": 9594,
+     "actual": {
+      "tick": 9613,
+      "class": "rangeEnd",
+      "target": null,
+      "removal": {
+       "elapsedSeconds": 0.4415283203125,
+       "missFlag": 1
+      }
+     },
+     "predicted": {
+      "tick": 9613,
+      "kind": "Pierce",
+      "target": "372:2",
+      "elapsed": 0.441,
+      "wallPoint": null,
+      "wallGeometry": null
+     },
+     "detail": null
+    },
+    {
+     "summary": "GrandConjuration pierce -> predicted Pierce dt=-2",
+     "recording": "261124-053721.clientreplay",
+     "entity": "671:3",
+     "objectName": "GrandConjuration",
+     "seed": "data",
+     "spawnTick": 9594,
+     "actual": {
+      "tick": 9607,
+      "class": "pierceHit",
+      "target": null,
+      "removal": {
+       "elapsedSeconds": 0.4412841796875,
+       "pierceTarget": [380, 2],
+       "pierceCount": 1
+      }
+     },
+     "predicted": {
+      "tick": 9605,
+      "kind": "Pierce",
+      "target": "380:2",
+      "elapsed": 0.374,
+      "wallPoint": null,
+      "wallGeometry": null
+     },
+     "detail": null
+    },
+    {
+     "summary": "TrickShotRight hit -> predicted Hit dt=1",
+     "recording": "261124-053721.clientreplay",
+     "entity": "848:3",
+     "objectName": "TrickShotRight",
+     "seed": "data",
+     "spawnTick": 9955,
+     "actual": {
+      "tick": 9962,
+      "class": "hit",
+      "target": "386:2",
+      "removal": {
+       "Target": [386, 2],
+       "elapsedSeconds": 0.23779296875
+      }
+     },
+     "predicted": {
+      "tick": 9963,
+      "kind": "Hit",
+      "target": "386:2",
+      "elapsed": 0.272,
       "wallPoint": null,
       "wallGeometry": null
      },
@@ -5072,8 +5074,8 @@
     },
     "rangeEnd": {
      "n": 1088,
-     "pass": 985,
-     "rate": 90.53
+     "pass": 991,
+     "rate": 91.08
     },
     "rangeEnd/redirected": {
      "n": 7,
@@ -5092,8 +5094,8 @@
     },
     "ALL": {
      "n": 2750,
-     "pass": 2340,
-     "rate": 85.09
+     "pass": 2346,
+     "rate": 85.31
     }
    },
    "genericStraightNonRedirected": {
@@ -5156,8 +5158,8 @@
     },
     "rangeEnd": {
      "n": 1095,
-     "pass": 990,
-     "rate": 90.41
+     "pass": 996,
+     "rate": 90.96
     },
     "wall": {
      "n": 113,
@@ -5166,8 +5168,8 @@
     },
     "ALL": {
      "n": 2296,
-     "pass": 1859,
-     "rate": 80.97
+     "pass": 1865,
+     "rate": 81.23
     }
    },
    "byTemplate": {
@@ -5270,8 +5272,8 @@
      },
      "rangeEnd": {
       "n": 1078,
-      "pass": 976,
-      "rate": 90.54
+      "pass": 982,
+      "rate": 91.09
      },
      "rangeEnd/redirected": {
       "n": 7,
@@ -5290,8 +5292,8 @@
      },
      "ALL": {
       "n": 2623,
-      "pass": 2221,
-      "rate": 84.67
+      "pass": 2227,
+      "rate": 84.9
      }
     }
    },
@@ -5391,8 +5393,8 @@
      },
      "rangeEnd": {
       "n": 511,
-      "pass": 451,
-      "rate": 88.26
+      "pass": 457,
+      "rate": 89.43
      },
      "rangeEnd/redirected": {
       "n": 6,
@@ -5406,8 +5408,8 @@
      },
      "ALL": {
       "n": 1275,
-      "pass": 1078,
-      "rate": 84.55
+      "pass": 1084,
+      "rate": 85.02
      }
     }
    },
@@ -6317,8 +6319,8 @@
      },
      "rangeEnd": {
       "n": 124,
-      "pass": 111,
-      "rate": 89.52
+      "pass": 114,
+      "rate": 91.94
      },
      "rangeEnd/redirected": {
       "n": 2,
@@ -6332,8 +6334,8 @@
      },
      "ALL": {
       "n": 338,
-      "pass": 271,
-      "rate": 80.18
+      "pass": 274,
+      "rate": 81.07
      }
     },
     "TrickShotRight": {
@@ -6349,8 +6351,8 @@
      },
      "rangeEnd": {
       "n": 154,
-      "pass": 135,
-      "rate": 87.66
+      "pass": 138,
+      "rate": 89.61
      },
      "rangeEnd/redirected": {
       "n": 2,
@@ -6364,8 +6366,8 @@
      },
      "ALL": {
       "n": 338,
-      "pass": 285,
-      "rate": 84.32
+      "pass": 288,
+      "rate": 85.21
      }
     },
     "TrickShotSingleProjectile": {
@@ -6482,13 +6484,13 @@
     "retailVsAnalyticDisagreements": 0
    },
    "mismatchClasses": {
-    "hit -> RangeEnd late": 63,
+    "hit -> RangeEnd late": 64,
     "hit -> Hit early": 60,
-    "hit -> Hit late": 56,
+    "hit -> Hit late": 55,
     "rangeEnd -> Hit early": 48,
     "wall -> Wall sameTick": 43,
-    "rangeEnd -> Hit sameTick": 20,
     "pierceCountInfo:pierceCount actual=1 predicted=1": 15,
+    "rangeEnd -> Hit sameTick": 14,
     "rangeEnd -> Wall early": 14,
     "rangeEnd -> Pierce sameTick": 12,
     "hit -> Wall late": 11,
